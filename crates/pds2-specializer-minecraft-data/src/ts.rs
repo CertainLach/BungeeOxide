@@ -1,12 +1,12 @@
 use anyhow::{Context as _, Result, anyhow, bail};
-use genco::lang::JavaScript;
 use genco::prelude::*;
+use pds2_core::lang::JavaScript;
 
 use pds2_core::generator::layout;
 use pds2_core::hir::TypeId;
 use pds2_core::mir;
 use pds2_core::specializer::ts::{
-	Ctx, Tokens, array_ty, construct_array, from_list, pds, typed_array, value_of,
+	Ctx, Tokens, array_ty, construct_array, from_list, pds, pds_type, typed_array, value_of,
 };
 use pds2_core::specializer::{LowerCx, Names, NativeCodegen, VALUE};
 
@@ -35,7 +35,10 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 		};
 		let ity = ity_use.target;
 		let read_inline = ctx.slot_new(iname, ctx.deserialize_call(ity_use));
-		let (pinput, poutput) = (&pds(ctx.names, "Input"), &pds(ctx.names, "Output"));
+		let (pinput, poutput) = (
+			&pds_type(ctx.names, "Input"),
+			&pds_type(ctx.names, "Output"),
+		);
 		Ok(quote! {
 			$((ctx.args_struct)())
 
@@ -104,8 +107,8 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 		let nty = nty_use.target;
 		let read_named = ctx.slot_new(nname, ctx.deserialize_call(nty_use));
 		let (pinput, poutput, perror) = (
-			&pds(ctx.names, "Input"),
-			&pds(ctx.names, "Output"),
+			&pds_type(ctx.names, "Input"),
+			&pds_type(ctx.names, "Output"),
 			&pds(ctx.names, "PdsError"),
 		);
 		let ids_ty = array_ty(ctx.names, varint);
@@ -195,8 +198,8 @@ impl NativeCodegen<JavaScript> for TopBitSetTerminatedArray {
 			.inline_ty(ctx.id, ctx.native, ctx.names)
 			.context("topBitSetTerminatedArray type")?;
 		let (pinput, poutput, perror) = (
-			&pds(ctx.names, "Input"),
-			&pds(ctx.names, "Output"),
+			&pds_type(ctx.names, "Input"),
+			&pds_type(ctx.names, "Output"),
 			&pds(ctx.names, "PdsError"),
 		);
 		Ok(quote! {
@@ -209,7 +212,7 @@ impl NativeCodegen<JavaScript> for TopBitSetTerminatedArray {
 					throw $(layout::call(quote!(new $perror), vec![quote!("InvalidValue"), quote!("top bit terminated array cannot be empty")]));
 				}
 				for (let i = 0; i < _0.length; i++) {
-					const item = new $poutput();
+					const item = new $(pds(ctx.names, "Output"))();
 					$(ctx.names.serialize(value))(_0[i], item);
 					const bytes = item.into_inner();
 					if (bytes.length === 0 || (bytes[0] & 0x80) !== 0) {

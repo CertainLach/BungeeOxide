@@ -1,4 +1,5 @@
-use genco::lang::{JavaScript, Rust};
+use genco::lang::Rust;
+use pds2_core::lang::JavaScript;
 use pds2_core::specializer::Registry;
 use pds2_specializer_bytes::register_encoder;
 use pds2_specializer_protodef::UpgradeRegistry;
