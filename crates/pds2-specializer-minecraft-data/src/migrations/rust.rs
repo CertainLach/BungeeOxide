@@ -6,6 +6,7 @@ use genco::lang::rust;
 use genco::prelude::*;
 use pds2_core::ast::{FieldRefSegment, Ident, Value};
 use pds2_core::generator::common::scalar_of;
+use pds2_core::generator::layout;
 use pds2_core::generator::naming::{Case, Scope};
 use pds2_core::generator::recursion::{Graph, feedback_vertices};
 use pds2_core::generator::rust::{DefinitionRustCtx, RustNames};
@@ -24,6 +25,20 @@ enum Conv {
 	Call(String),
 }
 
+struct Place {
+	t: rust::Tokens,
+	deref: usize,
+}
+
+impl Place {
+	fn base(&self) -> rust::Tokens {
+		self.t.clone()
+	}
+	fn borrow(&self) -> rust::Tokens {
+		quote!(&mut $("*".repeat(self.deref))$(&self.t))
+	}
+}
+
 struct ConvFn {
 	name: String,
 	from: rust::Tokens,
@@ -33,12 +48,46 @@ struct ConvFn {
 impl ConvFn {
 	fn emit(&self, guarded: bool) -> rust::Tokens {
 		let (name, from, ret, body) = (&self.name, &self.from, &self.ret, &self.body);
-		quote! {
-			pub fn $name(v: $from, cx: &mut crate::Session) -> crate::pds::convert::Result<$ret> {
-				$(if guarded => crate::pds::stack::check()?;)
-				$body
+		let result = "crate::pds::convert::Result";
+		let line = layout::width(ret).map(|w| ") -> ".len() + result.len() + w + "<>".len());
+		let tail = match line {
+			Some(w) if w + " {".len() <= 100 => quote!($[' ']-> $result<$ret>),
+			Some(w) if w <= 102 => quote!($[' ']-> $result<$ret>$['\r']$("{")),
+			_ => {
+				let mut tail = quote!($[' ']-> $result<);
+				tail.indent();
+				tail.append(ret);
+				tail.append(",");
+				tail.unindent();
+				tail.append(">");
+				tail
 			}
+		};
+		let signature = layout::signature(
+			quote!(pub fn $name),
+			vec![quote!(v: $from), quote!(cx: &mut crate::Session)],
+			tail,
+			0,
+		);
+		let brace_line = line.is_some_and(|w| w + " {".len() > 100 && w <= 102);
+		let body = layout::lines([
+			if guarded {
+				quote!(crate::pds::stack::check()?;)
+			} else {
+				quote!()
+			},
+			body.clone(),
+		]);
+		let mut out = signature;
+		if !brace_line {
+			out.space();
+			out.append("{");
 		}
+		out.indent();
+		out.append(body);
+		out.unindent();
+		out.append("}");
+		out
 	}
 }
 
@@ -200,13 +249,13 @@ impl<'a> Gen<'a> {
 		versions: (usize, usize),
 		id: TypeId,
 		r: &Rules,
-		place: rust::Tokens,
+		place: Place,
 		depth: usize,
 		out: &mut Vec<rust::Tokens>,
 	) {
 		let id = self.resolve(id);
 		let p = format!("__h{depth}");
-		let visit = |name: &str, ty: TypeId, value: rust::Tokens, body: &mut Vec<rust::Tokens>| {
+		let visit = |name: &str, ty: TypeId, value: Place, body: &mut Vec<rust::Tokens>| {
 			if let Some(Action::Custom(f)) = r.hooked.get(name).and_then(|c| c.get(dir))
 				&& self.leaf(ty)
 			{
@@ -215,7 +264,16 @@ impl<'a> Gen<'a> {
 					&self.version_variants[versions.0],
 					&self.version_variants[versions.1],
 				);
-				body.push(quote!($f(&mut $(&value), Version::$a, Version::$b, cx)?;));
+				let call = layout::call(
+					f,
+					vec![
+						value.borrow(),
+						quote!(Version::$a),
+						quote!(Version::$b),
+						quote!(cx),
+					],
+				);
+				body.push(quote!($call?;));
 				self.used(format!("{}/hooked({name})", r.path));
 			}
 			if let Some(nested) = r.updated.get(name) {
@@ -226,10 +284,9 @@ impl<'a> Gen<'a> {
 		if let Some(fields) = stored_fields(self.types, id) {
 			for (name, ty) in fields {
 				let ident = pds2_core::ast::Ident::new(&name);
-				let value = if self.names.boxed(id, &ident) {
-					quote!((*$(&place).$(self.names.field(id, &name))))
-				} else {
-					quote!($(&place).$(self.names.field(id, &name)))
+				let value = Place {
+					t: quote!($(place.base()).$(self.names.field(id, &name))),
+					deref: if self.names.boxed(id, &ident) { 1 } else { 0 },
 				};
 				visit(&name, ty, value, out);
 			}
@@ -239,12 +296,13 @@ impl<'a> Gen<'a> {
 			return;
 		};
 		let ty = self.names.ty(id);
-		let inner = |boxed: bool| {
-			if boxed {
-				quote!((**$(&p)))
-			} else {
-				quote!((*$(&p)))
-			}
+		let inner = |boxed: bool| Place {
+			t: quote!($(&p)),
+			deref: if boxed { 2 } else { 1 },
+		};
+		let arm = |pat: rust::Tokens, body: Vec<rust::Tokens>| match body.as_slice() {
+			[only] if layout::text_starts(only, "match ") => quote!($pat => $only,),
+			_ => quote!($pat => $(layout::block(body))),
 		};
 		if let Some(u) = union::view(n) {
 			let mut arms = Vec::new();
@@ -258,9 +316,10 @@ impl<'a> Gen<'a> {
 					&mut body,
 				);
 				if !body.is_empty() {
-					arms.push(
-						quote!($(&ty)::$(self.names.variant(id, name.as_str()))($(&p)) => { $(for b in body => $b) }),
-					);
+					arms.push(arm(
+						quote!($(&ty)::$(self.names.variant(id, name.as_str()))($(&p))),
+						body,
+					));
 				}
 			}
 			if let Some((name, t)) = u.default.filter(|(_, t)| !void(t.target)) {
@@ -272,11 +331,15 @@ impl<'a> Gen<'a> {
 					&mut body,
 				);
 				if !body.is_empty() {
-					arms.push(quote!($(&ty)::$(self.names.variant(id, name.as_str()))(_, $(&p)) => { $(for b in body => $b) }));
+					arms.push(arm(
+						quote!($(&ty)::$(self.names.variant(id, name.as_str()))(_, $(&p))),
+						body,
+					));
 				}
 			}
 			if !arms.is_empty() {
-				out.push(quote!(match &mut $(&place) { $(for a in arms => $a) _ => {} }));
+				arms.push(quote!(_ => {}));
+				out.push(quote!(match $(place.borrow()) $(layout::block(arms))));
 			}
 			return;
 		}
@@ -285,18 +348,18 @@ impl<'a> Gen<'a> {
 		match kind_of(self.types, id) {
 			Some("array" | "terminated" | "entityMetadataLoop" | "topBitSetTerminatedArray") => {
 				let Some(e) = self.element(id) else { return };
-				visit("items", e, quote!((*$(&p))), &mut body);
+				visit("items", e, inner(false), &mut body);
 				if !body.is_empty() {
-					out.push(quote!(for $(&p) in $(&place).iter_mut() { $(for b in body => $b) }));
+					out.push(
+						quote!(for $(&p) in $(place.base()).iter_mut() $(layout::block(body))),
+					);
 				}
 			}
 			Some("option") => {
 				let Some(e) = self.element(id) else { return };
 				visit("value", e, inner(self.names.boxed(id, &slot)), &mut body);
 				if !body.is_empty() {
-					out.push(
-						quote!(if let Some($(&p)) = &mut $(&place) { $(for b in body => $b) }),
-					);
+					out.push(quote!(if let Some($(&p)) = $(place.borrow()) $(layout::block(body))));
 				}
 			}
 			Some("registryEntryHolder") => {
@@ -311,7 +374,7 @@ impl<'a> Gen<'a> {
 				);
 				if !body.is_empty() {
 					out.push(
-						quote!(if let $(&ty)::Inline($(&p)) = &mut $(&place) { $(for b in body => $b) }),
+						quote!(if let $(&ty)::Inline($(&p)) = $(place.borrow()) $(layout::block(body))),
 					);
 				}
 			}
@@ -372,15 +435,15 @@ impl<'a> Gen<'a> {
 	fn apply(&self, conv: &Conv, value: rust::Tokens) -> rust::Tokens {
 		match conv {
 			Conv::Identity => value,
-			Conv::Call(f) => quote!($f($value, cx)?),
+			Conv::Call(f) => quote!($(layout::call(quote!($f), vec![value, quote!(cx)]))?),
 		}
 	}
 
 	fn cast(&self, value: rust::Tokens, to: TypeId) -> rust::Tokens {
 		if scalar_of(self.types, to) == Some(pds2_core::specializer::Scalar::Bool) {
-			quote!(($value != 0))
+			quote!($value != 0)
 		} else {
-			quote!(($value as $(self.names.ty(to))))
+			quote!($value as $(self.names.ty(to)))
 		}
 	}
 
@@ -578,7 +641,18 @@ impl<'a> Gen<'a> {
 				Dir::Up => (step.index, step.index + 1),
 				Dir::Down => (step.index + 1, step.index),
 			};
-			self.hook_tree(dir, versions, from, r, quote!(v), 0, &mut hooks);
+			self.hook_tree(
+				dir,
+				versions,
+				from,
+				r,
+				Place {
+					t: quote!(v),
+					deref: 0,
+				},
+				0,
+				&mut hooks,
+			);
 		}
 		let body = self.body(step, dir, from, to, rules, root, at);
 		let body = body.unwrap_or_else(|| quote!(unreachable!()));
@@ -587,7 +661,7 @@ impl<'a> Gen<'a> {
 		} else {
 			quote! {
 				let mut v = v;
-				$(for h in hooks => $h)
+				$(for h in hooks join($['\r']) => $h)
 				$body
 			}
 		};
@@ -632,10 +706,11 @@ impl<'a> Gen<'a> {
 				Action::Unsupported => Some(self.unsupported(at)),
 				Action::Expr(_) if !root => {
 					let value = self.field_value(action, from, to, at)?;
-					Some(quote! {
-						let _0 = &v;
-						Ok($value)
-					})
+					let bind = mentions_self(&layout::text(&value)).then(|| quote!(let _0 = &v;));
+					Some(layout::lines(
+						bind.into_iter()
+							.chain([layout::call(quote!(Ok), vec![value])]),
+					))
 				}
 				_ => {
 					self.error(format!(
@@ -648,9 +723,9 @@ impl<'a> Gen<'a> {
 		}
 		let wrap = |t: rust::Tokens| {
 			if root {
-				quote!(Ok(vec![$t]))
+				layout::call(quote!(Ok), vec![layout::array("vec![", vec![t])])
 			} else {
-				quote!(Ok($t))
+				layout::call(quote!(Ok), vec![t])
 			}
 		};
 		let (kf, kt) = (kind_of(self.types, from), kind_of(self.types, to));
@@ -658,9 +733,9 @@ impl<'a> Gen<'a> {
 			return Some(wrap(quote!(v)));
 		}
 		match (kf, kt) {
-			(Some("container" | "bitfield" | "bitflags"), Some(k2)) if kf == Some(k2) => {
-				self.record(step, dir, from, to, rules, at).map(wrap)
-			}
+			(Some("container" | "bitfield" | "bitflags"), Some(k2)) if kf == Some(k2) => self
+				.record(step, dir, from, to, rules, at)
+				.map(|(stmts, value)| layout::lines(stmts.into_iter().chain([wrap(value)]))),
 			(Some("union"), Some("union")) => self.union(step, dir, from, to, rules, root, at),
 			(Some(a), Some(b))
 				if a == b
@@ -679,8 +754,17 @@ impl<'a> Gen<'a> {
 				{
 					self.used(format!("{}/converted(items)", rules.expect("checked").path));
 					let cast = self.cast(quote!(x), rt);
-					let items = quote!(v.into_iter().map(|x| $cast).collect::<Vec<_>>());
-					return Some(wrap(items));
+					let links = vec![
+						quote!(.into_iter()),
+						quote!(.map(|x| $cast)),
+						quote!(.collect::<Vec<_>>()),
+					];
+					let items = layout::chain(quote!(v), links.clone(), quote!());
+					if layout::width(&items).is_some() {
+						return Some(wrap(items));
+					}
+					let items = layout::chain(quote!(let items = v), links, quote!(;));
+					return Some(layout::lines([items, wrap(quote!(items))]));
 				}
 				let nested = rules.and_then(|r| r.updated.get("items"));
 				if !self.same_args(
@@ -695,18 +779,46 @@ impl<'a> Gen<'a> {
 				match self.convert(step, dir, ef, et, nested, false, &format!("{at}/items")) {
 					Conv::Identity => Some(wrap(quote!(v))),
 					Conv::Call(f) => {
-						let items = quote! {
-							v.into_iter()
+						let closure = format!("|x| match {f}(x, cx) {{").len();
+						let filter = if closure <= 60 {
+							quote! {
 								.filter_map(|x| match $f(x, cx) {
 									Err(crate::pds::convert::Error::Dropped) => None,
 									r => Some(r),
 								})
-								.collect::<crate::pds::convert::Result<Vec<_>>>()
-						};
-						Some(if root {
-							quote!(Ok(vec![$items?]))
+							}
+						} else if closure <= 70 {
+							quote! {
+								.filter_map(
+									|x| match $f(x, cx) {
+										Err(crate::pds::convert::Error::Dropped) => None,
+										r => Some(r),
+									},
+								)
+							}
 						} else {
-							items
+							quote! {
+								.filter_map(|x| {
+									match $f(x, cx) {
+										Err(crate::pds::convert::Error::Dropped) => None,
+										r => Some(r),
+									}
+								})
+							}
+						};
+						let links = vec![
+							quote!(.into_iter()),
+							filter,
+							quote!(.collect::<crate::pds::convert::Result<Vec<_>>>()),
+						];
+						Some(if root {
+							let items = layout::chain(quote!(v), links, quote!(?;));
+							quote! {
+								let items = $items
+								Ok(vec![items])
+							}
+						} else {
+							layout::chain(quote!(v), links, quote!())
 						})
 					}
 				}
@@ -738,13 +850,21 @@ impl<'a> Gen<'a> {
 				}
 				let conv = self.convert(step, dir, ef, et, nested, false, &format!("{at}/value"));
 				let inner = rebox(self.apply(&conv, unbox));
-				let mapped = quote! {
-					match v.map(|x| -> crate::pds::convert::Result<_> { Ok($inner) }).transpose() {
+				let mapped = layout::chain(
+					quote!(v),
+					vec![
+						quote!(.map(|x| -> crate::pds::convert::Result<_> { Ok($inner) })),
+						quote!(.transpose()),
+					],
+					quote!(;),
+				);
+				let value = quote! {
+					match v {
 						Err(crate::pds::convert::Error::Dropped) => None,
 						r => r?,
 					}
 				};
-				Some(wrap(mapped))
+				Some(layout::lines([quote!(let v = $mapped), wrap(value)]))
 			}
 			(Some("registryEntryHolder"), Some("registryEntryHolder")) => {
 				let (fname, fty) = native(self.types, from)?.fields.first()?;
@@ -780,15 +900,29 @@ impl<'a> Gen<'a> {
 					value
 				};
 				let (fm, tm) = (self.names.ty(from), self.names.ty(to));
-				Some(wrap(
-					quote!(match v { $(&fm)::Id(i) => $(&tm)::Id(i), $(&fm)::Inline(p) => $(&tm)::Inline($value) }),
-				))
+				let arms = vec![
+					layout::arm(quote!($(&fm)::Id(i)), vec![], quote!($(&tm)::Id(i)), 2),
+					layout::arm(
+						quote!($(&fm)::Inline(p)),
+						vec![],
+						layout::call(quote!($(&tm)::Inline), vec![value]),
+						2,
+					),
+				];
+				Some(wrap(quote!(match v $(layout::block(arms)))))
 			}
 			(Some("registryEntryHolderSet"), Some("registryEntryHolderSet")) => {
 				let (fm, tm) = (self.names.ty(from), self.names.ty(to));
-				Some(wrap(
-					quote!(match v { $(&fm)::Named(n) => $(&tm)::Named(n), $(&fm)::Ids(i) => $(&tm)::Ids(i) }),
-				))
+				let arms = vec![
+					layout::arm(
+						quote!($(&fm)::Named(n)),
+						vec![],
+						quote!($(&tm)::Named(n)),
+						2,
+					),
+					layout::arm(quote!($(&fm)::Ids(i)), vec![], quote!($(&tm)::Ids(i)), 2),
+				];
+				Some(wrap(quote!(match v $(layout::block(arms)))))
 			}
 			_ if from == to && kf.is_some_and(|k| matches!(k, "buffer" | "pstring")) => {
 				Some(wrap(quote!(v)))
@@ -933,7 +1067,7 @@ impl<'a> Gen<'a> {
 		to: TypeId,
 		rules: Option<&Rules>,
 		at: &str,
-	) -> Option<rust::Tokens> {
+	) -> Option<(Vec<rust::Tokens>, rust::Tokens)> {
 		let src = stored_fields(self.types, from)?;
 		let dst = stored_fields(self.types, to)?;
 		let empty = Rules::default();
@@ -1010,7 +1144,7 @@ impl<'a> Gen<'a> {
 				} else {
 					value
 				};
-				fields.push(quote!($(self.names.field(to, d)): $value));
+				fields.push(layout::field(&self.names.field(to, d), value));
 			} else {
 				let (kind, map) = match dir {
 					Dir::Up => ("added", &r.added),
@@ -1032,7 +1166,7 @@ impl<'a> Gen<'a> {
 				} else {
 					quote!($(&local))
 				};
-				fields.push(quote!($(self.names.field(to, d)): $value));
+				fields.push(layout::field(&self.names.field(to, d), value));
 			}
 		}
 		for (s, _) in &src {
@@ -1053,14 +1187,15 @@ impl<'a> Gen<'a> {
 			}
 		}
 		let (from_ty, to_ty) = (self.names.ty(from), self.names.ty(to));
-		Some(quote! {
-			{
-				let _0 = &v;
-				$(for c in computed => $c)
-				let $from_ty { $(for m in &moved => $m,) .. } = v;
-				$to_ty { $(for f in fields join(, ) => $f) }
-			}
-		})
+		let mut stmts = Vec::new();
+		if computed.iter().any(|c| mentions_self(&layout::text(c))) {
+			stmts.push(quote!(let _0 = &v;));
+		}
+		stmts.extend(computed);
+		if !moved.is_empty() {
+			stmts.push(quote!(let $(rest_pattern(from_ty, moved)) = v;));
+		}
+		Some((stmts, layout::record(to_ty, fields)))
 	}
 
 	fn union(
@@ -1091,7 +1226,16 @@ impl<'a> Gen<'a> {
 					.unwrap_or_else(|| n.to_owned()),
 			}
 		};
-		let one = |t: rust::Tokens| if root { quote!(vec![$t]) } else { t };
+		let one = |t: rust::Tokens| {
+			if root {
+				layout::array("vec![", vec![t])
+			} else {
+				t
+			}
+		};
+		let arm = |pat: rust::Tokens, stmts: Vec<rust::Tokens>, value: rust::Tokens| {
+			layout::arm(pat, stmts, value, 2)
+		};
 		let mut arms = Vec::new();
 		for (tag_value, name, ty) in &uf.arms {
 			let n = name.as_str();
@@ -1167,17 +1311,21 @@ impl<'a> Gen<'a> {
 						};
 						let _ = tty;
 						let tag = self.cast(quote!($(*tag as i64)), self.resolve(ut.tag_type));
-						one(quote!($(&to_ty)::$(self.names.variant(to, tname.as_str()))($tag)))
+						one(layout::call(
+							quote!($(&to_ty)::$(self.names.variant(to, tname.as_str()))),
+							vec![tag],
+						))
 					}
 					Action::Drop if root => quote!(return Ok(vec![])),
 					Action::Drop => quote!(return Err(crate::pds::convert::Error::Dropped)),
 					Action::Unsupported => self.unsupported(&arm_at),
 					Action::Custom(f) => {
 						let f = self.custom(f);
+						let call = layout::call(f, vec![unboxed, quote!(cx)]);
 						if root {
-							quote!(return $f($unboxed, cx))
+							quote!(return $call)
 						} else {
-							quote!($f($unboxed, cx)?)
+							quote!($call?)
 						}
 					}
 					Action::Expr(_) => {
@@ -1198,7 +1346,10 @@ impl<'a> Gen<'a> {
 								} else {
 									v
 								};
-								quote!($(&to_ty)::$(self.names.variant(to, tname.as_str()))($v))
+								layout::call(
+									quote!($(&to_ty)::$(self.names.variant(to, tname.as_str()))),
+									vec![v],
+								)
 							}
 							Some(_) => {
 								self.error(format!(
@@ -1214,17 +1365,22 @@ impl<'a> Gen<'a> {
 								v
 							}
 						};
-						let value = one(value);
-						quote!({ $bind $value })
+						let bind = if mentions_self(&layout::text(&value)) {
+							bind
+						} else {
+							quote!()
+						};
+						arms.push(arm(src_pat(!void(ty.target)), vec![bind], one(value)));
+						continue;
 					}
 				};
-				arms.push(quote!($(src_pat(!void(ty.target))) => $body,));
+				arms.push(arm(src_pat(!void(ty.target)), vec![], body));
 				continue;
 			}
 			let (_, tname, tty) = target.expect("checked above");
 			let to_arm = quote!($(&to_ty)::$(self.names.variant(to, tname.as_str())));
 			match (void(ty.target), void(tty.target)) {
-				(true, true) => arms.push(quote!($(src_pat(false)) => $(one(to_arm)),)),
+				(true, true) => arms.push(arm(src_pat(false), vec![], one(to_arm))),
 				(false, false) => {
 					let unbox = if self.names.boxed(from, name) {
 						quote!(*p)
@@ -1264,7 +1420,11 @@ impl<'a> Gen<'a> {
 					} else {
 						value
 					};
-					arms.push(quote!($(src_pat(true)) => $(one(quote!($to_arm($value)))),));
+					arms.push(arm(
+						src_pat(true),
+						vec![],
+						one(layout::call(to_arm, vec![value])),
+					));
 				}
 				_ => {
 					self.error(format!(
@@ -1294,9 +1454,11 @@ impl<'a> Gen<'a> {
 			let to_d = quote!($(&to_ty)::$(self.names.variant(to, tname.as_str())));
 			let from_d = self.names.variant(from, dname.as_str());
 			match (void(dty.target), void(tty.target)) {
-				(true, true) => {
-					arms.push(quote!($src_ty::$(&from_d)(t) => $(one(quote!($to_d($tag)))),))
-				}
+				(true, true) => arms.push(arm(
+					quote!($src_ty::$(&from_d)(t)),
+					vec![],
+					one(layout::call(to_d, vec![tag])),
+				)),
 				(false, false) => {
 					let unbox = if self.names.boxed(from, dname) {
 						quote!(*p)
@@ -1329,9 +1491,11 @@ impl<'a> Gen<'a> {
 					} else {
 						value
 					};
-					arms.push(
-						quote!($src_ty::$(&from_d)(t, p) => $(one(quote!($to_d($tag, $value)))),),
-					);
+					arms.push(arm(
+						quote!($src_ty::$(&from_d)(t, p)),
+						vec![],
+						one(layout::call(to_d, vec![tag, value])),
+					));
 				}
 				_ => {
 					self.error(format!("{at}: the default arm changed shape"));
@@ -1339,12 +1503,69 @@ impl<'a> Gen<'a> {
 				}
 			}
 		}
-		Some(quote! {
-			Ok(match v {
-				$(for a in arms => $a)
-			})
-		})
+		Some(quote!(Ok(match v $(layout::block(arms)))))
 	}
+}
+
+fn mentions_self(text: &str) -> bool {
+	let ident = |c: char| c.is_alphanumeric() || c == '_';
+	text.match_indices("_0")
+		.any(|(i, _)| !text[..i].ends_with(ident) && !text[i + 2..].starts_with(ident))
+}
+
+fn rest_pattern(path: rust::Tokens, fields: Vec<String>) -> rust::Tokens {
+	let short = fields.iter().all(|f| f.len() <= 10);
+	let lens: Vec<usize> = fields.iter().map(String::len).collect();
+	let inner: usize = lens.iter().map(|l| l + ", ".len()).sum::<usize>() + "..".len();
+	let one_line = inner <= 18
+		&& layout::width(&path)
+			.is_some_and(|h| layout::TAB + "let ".len() + h + inner + " {  } = v;".len() <= 100);
+	let mut out = path;
+	out.space();
+	out.append("{");
+	if one_line {
+		for f in fields {
+			out.space();
+			out.append(f);
+			out.append(",");
+		}
+		out.space();
+		out.append("..");
+		out.space();
+	} else if short {
+		out.indent();
+		let mut col = 2 * layout::TAB;
+		for (f, len) in fields.into_iter().zip(lens) {
+			if col > 2 * layout::TAB && col + 1 + len + 1 > 100 {
+				out.push();
+				col = 2 * layout::TAB;
+			} else if col > 2 * layout::TAB {
+				out.space();
+				col += 1;
+			}
+			out.append(f);
+			out.append(",");
+			col += len + 1;
+		}
+		if col > 2 * layout::TAB && col + 3 > 100 {
+			out.push();
+		} else if col > 2 * layout::TAB {
+			out.space();
+		}
+		out.append("..");
+		out.unindent();
+	} else {
+		out.indent();
+		for f in fields {
+			out.append(f);
+			out.append(",");
+			out.push();
+		}
+		out.append("..");
+		out.unindent();
+	}
+	out.append("}");
+	out
 }
 
 fn root_variant(name: &str) -> String {
@@ -1358,43 +1579,44 @@ fn root_variant(name: &str) -> String {
 		.collect()
 }
 
-fn version_range_macro(variants: &[String]) -> String {
+fn version_range_macro(variants: &[String]) -> rust::Tokens {
 	let all = variants.join(" ");
-	let mut arms = String::new();
+	let mut arms = vec![
+		"($a:ident ..= $b:ident) => { $crate::version_range!(@from $a [= $b]) };".to_owned(),
+		"($a:ident .. $b:ident) => { $crate::version_range!(@from $a [$b]) };".to_owned(),
+		"($a:ident ..) => { $crate::version_range!(@from $a []) };".to_owned(),
+		format!("(..= $b:ident) => {{ $crate::version_range!(@take [= $b] [] {all}) }};"),
+		format!("(.. $b:ident) => {{ $crate::version_range!(@take [$b] [] {all}) }};"),
+	];
 	for (i, v) in variants.iter().enumerate() {
 		let rest = variants[i..].join(" ");
-		arms += &format!(
-			"    (@from {v} $end:tt) => {{ $crate::version_range!(@take $end [] {rest}) }};\n"
-		);
+		arms.push(format!(
+			"(@from {v} $end:tt) => {{ $crate::version_range!(@take $end [] {rest}) }};"
+		));
 	}
 	for v in variants {
-		arms += &format!(
-			"    (@take [= {v}] [$($acc:ident)*] {v} $($rest:ident)*) => {{ $(Version::$acc |)* Version::{v} }};\n"
-		);
-		arms += &format!(
-			"    (@take [{v}] [] {v} $($rest:ident)*) => {{ compile_error!(\"empty version range\") }};\n"
-		);
-		arms += &format!(
-			"    (@take [{v}] [$($acc:ident)+] {v} $($rest:ident)*) => {{ $(Version::$acc)|+ }};\n"
-		);
+		arms.push(format!(
+			"(@take [= {v}] [$($acc:ident)*] {v} $($rest:ident)*) => {{ $(Version::$acc |)* Version::{v} }};"
+		));
+		arms.push(format!(
+			"(@take [{v}] [] {v} $($rest:ident)*) => {{ compile_error!(\"empty version range\") }};"
+		));
+		arms.push(format!(
+			"(@take [{v}] [$($acc:ident)+] {v} $($rest:ident)*) => {{ $(Version::$acc)|+ }};"
+		));
 	}
-	format!(
-		"#[macro_export]\n\
-		macro_rules! version_range {{\n    \
-		($a:ident ..= $b:ident) => {{ $crate::version_range!(@from $a [= $b]) }};\n    \
-		($a:ident .. $b:ident) => {{ $crate::version_range!(@from $a [$b]) }};\n    \
-		($a:ident ..) => {{ $crate::version_range!(@from $a []) }};\n    \
-		(..= $b:ident) => {{ $crate::version_range!(@take [= $b] [] {all}) }};\n    \
-		(.. $b:ident) => {{ $crate::version_range!(@take [$b] [] {all}) }};\n\
-		{arms}    \
-		(@from $a:ident $end:tt) => {{ compile_error!(concat!(\"unknown version \", stringify!($a))) }};\n    \
-		(@take [] [$($acc:ident)*]) => {{ $(Version::$acc)|* }};\n    \
-		(@take $end:tt [$($acc:ident)*]) => {{ compile_error!(concat!(\"version range end not reached: \", stringify!($end))) }};\n    \
-		(@take $end:tt [$($acc:ident)*] $head:ident $($rest:ident)*) => {{ $crate::version_range!(@take $end [$($acc)* $head] $($rest)*) }};\n\
-		}}"
-	)
+	arms.extend([
+		"(@from $a:ident $end:tt) => { compile_error!(concat!(\"unknown version \", stringify!($a))) };".to_owned(),
+		"(@take [] [$($acc:ident)*]) => { $(Version::$acc)|* };".to_owned(),
+		"(@take $end:tt [$($acc:ident)*]) => { compile_error!(concat!(\"version range end not reached: \", stringify!($end))) };".to_owned(),
+		"(@take $end:tt [$($acc:ident)*] $head:ident $($rest:ident)*) => { $crate::version_range!(@take $end [$($acc)* $head] $($rest)*) };".to_owned(),
+	]);
+	let arms = arms.into_iter().map(|a| quote!($a)).collect();
+	quote! {
+		#[macro_export]
+		macro_rules! version_range $(layout::block(arms))
+	}
 }
-
 pub fn generate(
 	data: &MigrationsData,
 	ctx: &DefinitionRustCtx,
@@ -1533,17 +1755,40 @@ pub fn generate(
 					let Conv::Call(f) = g.convert(&step, dir, from, to, None, true, root) else {
 						unreachable!("roots always get a function");
 					};
-					quote! {
-						let v: $fm = $fd(&mut crate::pds::Input::new(data))
-							.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?;
-						let out: Vec<$tm> = match $f(v, cx) {
+					let write = layout::chain(
+						quote!($ts(p, &mut o)),
+						vec![
+							quote!(.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?),
+						],
+						quote!(;),
+					);
+					let read = layout::chain(
+						layout::call_at(
+							fd,
+							vec![quote!(&mut crate::pds::Input::new(data))],
+							2 * layout::TAB,
+						),
+						vec![
+							quote!(.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?),
+						],
+						quote!(;),
+					);
+					let read = layout::assign(quote!(let v: $fm), read, 1, quote!());
+					let converted = quote! {
+						match $f(v, cx) {
 							Err(crate::pds::convert::Error::Dropped) => return Ok(vec![]),
 							out => out?,
-						};
+						}
+					};
+					let converted =
+						layout::assign(quote!(let out: Vec<$tm>), converted, 1, quote!(;));
+					quote! {
+						$read
+						$converted
 						out.iter()
 							.map(|p| {
 								let mut o = crate::pds::Output::new();
-								$ts(p, &mut o).map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?;
+								$write
 								Ok(o.into_inner())
 							})
 							.collect()
@@ -1551,11 +1796,20 @@ pub fn generate(
 				};
 				let arm = format!("step_{}_{fi}_{ti}", variant.to_lowercase());
 				let (vf, vt) = (&variant_names[fi], &variant_names[ti]);
-				dispatch.push(
-					quote!((Root::$(&variant), Version::$vf, Version::$vt) => $(&arm)(data, cx),),
+				dispatch.push(layout::arm(
+					quote!((Root::$(&variant), Version::$vf, Version::$vt)),
+					vec![],
+					quote!($(&arm)(data, cx)),
+					2,
+				));
+				let signature = layout::signature(
+					quote!(fn $(&arm)),
+					vec![quote!(data: &[u8]), quote!(cx: &mut crate::Session)],
+					quote!($[' ']-> crate::pds::convert::Result<Vec<Vec<u8>>>),
+					0,
 				);
 				arms.push(quote! {
-					fn $(&arm)(data: &[u8], cx: &mut crate::Session) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+					$signature {
 						$body
 					}
 				});
@@ -1609,32 +1863,60 @@ pub fn generate(
 					})
 					.collect();
 				let de = g.names.item(u.tag_type, "deserialize");
+				let table = layout::array(
+					"&[",
+					arms.iter()
+						.map(|(t, n)| quote!(($(*t as i64), $(quoted(n)))))
+						.collect(),
+				);
 				names.push(quote! {
-						(Root::$(&variant), Version::$(&variant_names[i])) => {
-							let tag = $de(&mut input).ok()? as i64;
-							let table: &[(i64, &str)] = &[$(for (t, n) in &arms join(, ) => ($(*t as i64), $(quoted(n))))];
-							table
-								.iter()
-								.find(|(t, _)| *t == tag)
-								.map(|(_, n)| *n)
-						}
-					});
+					(Root::$(&variant), Version::$(&variant_names[i])) => {
+						let tag = $de(&mut input).ok()? as i64;
+						let table: &[(i64, &str)] = $table;
+						$(layout::chain_at(
+							quote!(table),
+							vec![
+								quote!(.iter()),
+								quote!(.find(|(t, _)| *t == tag)),
+								quote!(.map(|(_, n)| *n)),
+							],
+							quote!(),
+							3 * layout::TAB,
+						))
+					}
+				});
 			}
 			let de = g.names.item(id, "deserialize");
 			let name = match native(types, id).and_then(union::view) {
-				Some(_) => quote!($(g.names.item(id, "name"))(&p).to_owned()),
-				None => quote! {
-					format!("{p:?}").split(|c| c == '(' || c == ' ').next().unwrap_or_default().to_owned()
-				},
+				Some(_) => quote!($(g.names.item(id, "name"))(&p).to_owned();),
+				None => layout::chain(
+					quote!(format!("{p:?}")),
+					vec![
+						quote!(.split(|c| c == '(' || c == ' ')),
+						quote!(.next()),
+						quote!(.unwrap_or_default()),
+						quote!(.to_owned()),
+					],
+					quote!(;),
+				),
 			};
 			let arm = format!("inspect_{}_{i}", variant.to_lowercase());
-			inspect
-				.push(quote!((Root::$(&variant), Version::$(&variant_names[i])) => $(&arm)(data),));
+			inspect.push(layout::arm(
+				quote!((Root::$(&variant), Version::$(&variant_names[i]))),
+				vec![],
+				quote!($(&arm)(data)),
+				2,
+			));
 			arms.push(quote! {
 				fn $(&arm)(data: &[u8]) -> std::result::Result<String, String> {
 					let mut input = crate::pds::Input::new(data);
-					let p = $de(&mut input).map_err(|e| format!("{e:?}"))?;
-					let name = $name;
+					$(layout::chain_at(
+						quote!(let p = $de(&mut input)),
+						vec![quote!(.map_err(|e| format!("{e:?}"))?)],
+						quote!(;),
+						layout::TAB,
+					))
+					let name = $name
 					match input.remaining() {
 						0 => Ok(name),
 						n => Err(format!("{n} bytes left after {name}")),
@@ -1665,11 +1947,12 @@ pub fn generate(
 					false => format!("super::{module}"),
 				}
 			};
-			Ok(quote! {
-				pub mod $(&tags[i]) {
-					$(for (name, id) in &names join($['\r']) => pub use $(path(*id)) as $(scope.get(name));)
-				}
-			})
+			let mut uses: Vec<rust::Tokens> = names
+				.iter()
+				.map(|(name, id)| layout::use_as(path(*id), &scope.get(name)))
+				.collect();
+			layout::sort_uses(&mut uses);
+			Ok(quote!(pub mod $(&tags[i]) $(layout::block(uses))))
 		})
 		.collect::<Result<_>>()?;
 	let guarded = feedback_vertices(&g.calls.borrow());
@@ -1679,17 +1962,65 @@ pub fn generate(
 		.iter()
 		.map(|f| f.emit(guarded.contains(&f.name)))
 		.collect();
+	let list = |items: Vec<rust::Tokens>| layout::array_at("&[", items, 1);
+	let versions_list = list(versions.iter().map(|v| quote!($(quoted(v)))).collect());
+	let all_list = list(variant_names.iter().map(|t| quote!(Version::$t)).collect());
+	let version_list = |pairs: &[(i32, usize)]| {
+		list(
+			pairs
+				.iter()
+				.map(|(p, i)| quote!(($(*p), Version::$(&variant_names[*i]))))
+				.collect(),
+		)
+	};
+	let protocols_list = version_list(&protocols);
+	let legacy_list = version_list(&legacy);
+	let snapshots_list = list(
+		snapshots
+			.iter()
+			.map(|(p, n, i)| quote!(($(*p), $(quoted(*n)), Version::$(&variant_names[*i]))))
+			.collect(),
+	);
+	let steps_list = list(
+		migrations
+			.iter()
+			.map(|m| quote!($(if m.is_some() { true } else { false })))
+			.collect(),
+	);
+	let to_client = {
+		let pats: Vec<rust::Tokens> = variants
+			.iter()
+			.filter(|v| v.ends_with("ToClient"))
+			.map(|v| quote!(Root::$v))
+			.collect();
+		let width = <genco::lang::Rust as layout::Layout>::CALL_WIDTH;
+		match layout::flat_width(&pats, " | ".len()) {
+			Some(w) if "self, ".len() + w <= width => layout::call(
+				quote!(matches!),
+				vec![quote!(self), layout::binary(pats, "|", width, quote!())],
+			),
+			_ => {
+				let mut out = rust::Tokens::new();
+				out.append("matches!(");
+				out.indent();
+				out.append("self,");
+				out.push();
+				out.append(layout::binary(pats, "|", 0, quote!(,)));
+				out.unindent();
+				out.append(")");
+				out
+			}
+		}
+	};
 	let file: rust::Tokens = quote! {
-		pub const VERSIONS: &[&str] = &[$(for v in &versions join(, ) => $(quoted(v)))];
+		pub const VERSIONS: &[&str] = $versions_list;
 
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 		#[repr(usize)]
-		pub enum Version {
-			$(for t in &variant_names join(, ) => $t)
-		}
+		pub enum Version $(layout::block(variant_names.iter().map(|t| quote!($t,)).collect()))
 
 		impl Version {
-			pub const ALL: &[Version] = &[$(for t in &variant_names join(, ) => Version::$t)];
+			pub const ALL: &[Version] = $all_list;
 			pub const FIRST: Version = Version::$(variant_names.first().expect("at least one version"));
 			pub const LATEST: Version = Version::$(variant_names.last().expect("at least one version"));
 
@@ -1749,19 +2080,25 @@ pub fn generate(
 
 		$(version_range_macro(&variant_names))
 
-		pub const PROTOCOLS: &[(i32, Version)] = &[$(for (p, i) in &protocols join(, ) => ($(*p), Version::$(&variant_names[*i])))];
+		pub const PROTOCOLS: &[(i32, Version)] = $protocols_list;
 
 		pub fn version_of(protocol: i32) -> Option<Version> {
-			PROTOCOLS.iter().find(|(p, _)| *p == protocol).map(|(_, v)| *v)
+			PROTOCOLS
+				.iter()
+				.find(|(p, _)| *p == protocol)
+				.map(|(_, v)| *v)
 		}
 
-		pub const LEGACY_PROTOCOLS: &[(i32, Version)] = &[$(for (p, i) in &legacy join(, ) => ($(*p), Version::$(&variant_names[*i])))];
+		pub const LEGACY_PROTOCOLS: &[(i32, Version)] = $legacy_list;
 
 		pub fn legacy_version_of(protocol: i32) -> Option<Version> {
-			LEGACY_PROTOCOLS.iter().find(|(p, _)| *p == protocol).map(|(_, v)| *v)
+			LEGACY_PROTOCOLS
+				.iter()
+				.find(|(p, _)| *p == protocol)
+				.map(|(_, v)| *v)
 		}
 
-		pub const SNAPSHOTS: &[(i32, &str, Version)] = &[$(for (p, n, i) in &snapshots join(, ) => ($(*p), $(quoted(*n)), Version::$(&variant_names[*i])))];
+		pub const SNAPSHOTS: &[(i32, &str, Version)] = $snapshots_list;
 
 		pub fn snapshots_of(protocol: i32) -> &'static [(i32, &'static str, Version)] {
 			let start = SNAPSHOTS.partition_point(|(p, _, _)| *p < protocol);
@@ -1769,24 +2106,30 @@ pub fn generate(
 			&SNAPSHOTS[start..end]
 		}
 
-		pub const STEPS: &[bool] = &[$(for m in migrations join(, ) => $(if m.is_some() { true } else { false }))];
+		pub const STEPS: &[bool] = $steps_list;
 
 		pub fn reachable(a: Version, b: Version) -> bool {
-			STEPS[a.min(b) as usize..a.max(b) as usize].iter().all(|s| *s)
+			STEPS[a.min(b) as usize..a.max(b) as usize]
+				.iter()
+				.all(|s| *s)
 		}
 
 		#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-		pub enum Root {
-			$(for v in &variants join(, ) => $v)
-		}
+		pub enum Root $(layout::block(variants.iter().map(|v| quote!($v,)).collect()))
 
 		impl Root {
 			pub fn to_client(self) -> bool {
-				matches!(self, $(for v in variants.iter().filter(|v| v.ends_with("ToClient")) join( | ) => Root::$v))
+				$to_client
 			}
 		}
 
-		pub fn step(root: Root, from: Version, to: Version, data: &[u8], cx: &mut crate::Session) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+		pub fn step(
+			root: Root,
+			from: Version,
+			to: Version,
+			data: &[u8],
+			cx: &mut crate::Session,
+		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
 			match (root, from, to) {
 				$(for d in dispatch join($['\r']) => $d)
 				_ => crate::pds::convert::unconvertible(format!("no step {from} -> {to} for {root:?}")),
@@ -1796,7 +2139,7 @@ pub fn generate(
 		pub fn packet_name(root: Root, version: Version, data: &[u8]) -> Option<&'static str> {
 			let mut input = crate::pds::Input::new(data);
 			match (root, version) {
-				$(for n in names => $n)
+				$(for n in names join($['\r']) => $n)
 				_ => None,
 			}
 		}
@@ -1809,7 +2152,8 @@ pub fn generate(
 		}
 
 		fn toward(at: Version, to: Version) -> Version {
-			if to > at { at.next() } else { at.prev() }.expect("a version between two versions")
+			if to > at { at.next() } else { at.prev() }
+				.expect("a version between two versions")
 		}
 
 		$(if virtual_packets {
@@ -1818,7 +2162,13 @@ pub fn generate(
 				Virtual(crate::custom::Virtual),
 			}
 
-			pub fn convert(root: Root, from: Version, to: Version, data: &[u8], cx: &mut crate::Session) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+			pub fn convert(
+				root: Root,
+				from: Version,
+				to: Version,
+				data: &[u8],
+				cx: &mut crate::Session,
+			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
 				let packets = match crate::custom::virtual_start(root, from, to, data, cx)? {
 					Some(carried) => carried,
 					None => vec![Carrier::Wire(data.to_vec())],
@@ -1826,18 +2176,32 @@ pub fn generate(
 				carry(root, from, to, packets, cx)
 			}
 
-			pub fn carry(root: Root, from: Version, to: Version, mut packets: Vec<Carrier>, cx: &mut crate::Session) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+			pub fn carry(
+				root: Root,
+				from: Version,
+				to: Version,
+				mut packets: Vec<Carrier>,
+				cx: &mut crate::Session,
+			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
 				let mut at = from;
 				while at != to {
 					let next = toward(at, to);
 					let mut out = Vec::new();
 					for p in packets {
 						match p {
-							Carrier::Wire(bytes) => match crate::custom::virtual_wire(root, at, next, &bytes, cx)? {
-								Some(carried) => out.extend(carried),
-								None => out.extend(step(root, at, next, &bytes, cx)?.into_iter().map(Carrier::Wire)),
-							},
-							Carrier::Virtual(model) => out.extend(crate::custom::virtual_step(root, at, next, model, cx)?),
+							Carrier::Wire(bytes) => {
+								match crate::custom::virtual_wire(root, at, next, &bytes, cx)? {
+									Some(carried) => out.extend(carried),
+									None => out.extend(
+										step(root, at, next, &bytes, cx)?
+											.into_iter()
+											.map(Carrier::Wire),
+									),
+								}
+							}
+							Carrier::Virtual(model) => {
+								out.extend(crate::custom::virtual_step(root, at, next, model, cx)?)
+							}
 						}
 					}
 					packets = out;
@@ -1847,13 +2211,21 @@ pub fn generate(
 				for p in packets {
 					match p {
 						Carrier::Wire(bytes) => wire.push(bytes),
-						Carrier::Virtual(model) => wire.extend(crate::custom::virtual_finish(root, to, model, cx)?),
+						Carrier::Virtual(model) => {
+							wire.extend(crate::custom::virtual_finish(root, to, model, cx)?)
+						}
 					}
 				}
 				Ok(wire)
 			}
 		} else {
-			pub fn convert(root: Root, from: Version, to: Version, data: &[u8], cx: &mut crate::Session) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+			pub fn convert(
+				root: Root,
+				from: Version,
+				to: Version,
+				data: &[u8],
+				cx: &mut crate::Session,
+			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
 				let mut packets = vec![data.to_vec()];
 				let mut at = from;
 				while at != to {

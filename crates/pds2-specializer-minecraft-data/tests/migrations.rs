@@ -142,7 +142,7 @@ fn generates_steps_into_the_module_package() {
 		out.keys()
 	);
 	assert!(
-		out[&PathBuf::from("mc-v3/src/lib.rs")].contains("pub use ::mc_v2::entity as entity;"),
+		out[&PathBuf::from("mc-v3/src/lib.rs")].contains("pub use ::mc_v2::entity;"),
 		"{}",
 		out[&PathBuf::from("mc-v3/src/lib.rs")]
 	);
@@ -242,7 +242,7 @@ fn lists_snapshots_by_protocol() {
 	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
 	assert!(
 		convert.contains(
-			r#"pub const SNAPSHOTS: &[(i32, &str, Version)] = &[(1073741825, "2-pre1", Version::V2), (1073741826, "2-rc1", Version::V2), (1073741826, "3-snapshot-1", Version::V3)];"#
+			"pub const SNAPSHOTS: &[(i32, &str, Version)] = &[\n\t(1073741825, \"2-pre1\", Version::V2),\n\t(1073741826, \"2-rc1\", Version::V2),\n\t(1073741826, \"3-snapshot-1\", Version::V3),\n];"
 		),
 		"{convert}"
 	);

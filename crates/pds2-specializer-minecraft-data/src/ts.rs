@@ -2,6 +2,7 @@ use anyhow::{Context as _, Result, anyhow, bail};
 use genco::lang::JavaScript;
 use genco::prelude::*;
 
+use pds2_core::generator::layout;
 use pds2_core::hir::TypeId;
 use pds2_core::mir;
 use pds2_core::specializer::ts::{
@@ -10,6 +11,7 @@ use pds2_core::specializer::ts::{
 use pds2_core::specializer::{LowerCx, Names, NativeCodegen, VALUE};
 
 use crate::natives::{RegistryEntryHolder, RegistryEntryHolderSet, TopBitSetTerminatedArray};
+use pds2_specializer_protodef::union::object_type;
 
 impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 	fn construct(
@@ -20,7 +22,10 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 		c: &mir::Construction,
 	) -> Result<Tokens> {
 		let (kind, value) = crate::natives::holder_payload_js(cx, c, None)?;
-		Ok(quote!({ kind: $(quoted(kind)), value: $value }))
+		Ok(layout::record(
+			quote!(),
+			vec![quote!(kind: $(quoted(kind))), quote!(value: $value)],
+		))
 	}
 	fn generate(&self, ctx: &Ctx) -> Result<Tokens> {
 		let varint = (ctx.resolve)("varint")
@@ -33,9 +38,11 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 		let (pinput, poutput) = (&pds(ctx.names, "Input"), &pds(ctx.names, "Output"));
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			export type Ty =
-				| { kind: "id"; value: $(ctx.names.ty(varint)) }
-				| { kind: "inline"; value: $(ctx.slot_ty(iname, ity)) };
+				| $(object_type(vec![quote!(kind: "id"), quote!(value: $(ctx.names.ty(varint)))]))
+				| $(object_type(vec![quote!(kind: "inline"), quote!(value: $(ctx.slot_ty(iname, ity)))]));
+
 			export function serialize(_0: Ty, output: $poutput): void {
 				switch (_0.kind) {
 					case "id":
@@ -47,16 +54,20 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 						return;
 				}
 			}
-			export function deserialize(input: $pinput$(if !ctx.params.is_empty() => , $((ctx.args_param)()))): Ty {
+
+			export function deserialize$(ctx.de_params(quote!(input: $pinput))): Ty {
 				const n = $(ctx.names.deserialize(varint))(input);
-				return n === 0 ? { kind: "inline", value: $read_inline } : { kind: "id", value: n - 1 };
+				return n === 0
+					? $(layout::record(quote!(), vec![quote!(kind: "inline"), quote!(value: $read_inline)]))
+					: { kind: "id", value: n - 1 };
 			}
+
 			export function size_of(_0: Ty): number {
 				switch (_0.kind) {
 					case "id":
 						return $(ctx.names.size_of(varint))(_0.value + 1);
 					case "inline":
-						return $(ctx.names.size_of(varint))(0) + $(ctx.names.size_of(ity))(_0.value);
+						return $(layout::fill(vec![quote!($(ctx.names.size_of(varint))(0)), quote!($(ctx.names.size_of(ity))(_0.value))], "+", 3 * layout::TS_TAB + 7, 3, quote!(;)))
 				}
 			}
 		})
@@ -79,7 +90,10 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 			.map(|(id, _)| *id);
 		let typed = varint.and_then(|v| typed_array(cx.names, v));
 		let (kind, value) = crate::natives::holder_payload_js(cx, c, typed)?;
-		Ok(quote!({ kind: $(quoted(kind)), value: $value }))
+		Ok(layout::record(
+			quote!(),
+			vec![quote!(kind: $(quoted(kind))), quote!(value: $value)],
+		))
 	}
 	fn generate(&self, ctx: &Ctx) -> Result<Tokens> {
 		let varint = (ctx.resolve)("varint")
@@ -101,9 +115,11 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 		};
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			export type Ty =
-				| { kind: "named"; value: $(ctx.slot_ty(nname, nty)) }
-				| { kind: "ids"; value: $(&ids_ty) };
+				| $(object_type(vec![quote!(kind: "named"), quote!(value: $(ctx.slot_ty(nname, nty)))]))
+				| $(object_type(vec![quote!(kind: "ids"), quote!(value: $(&ids_ty))]));
+
 			export function serialize(_0: Ty, output: $poutput): void {
 				switch (_0.kind) {
 					case "named":
@@ -118,7 +134,8 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 						return;
 				}
 			}
-			export function deserialize(input: $pinput$(if !ctx.params.is_empty() => , $((ctx.args_param)()))): Ty {
+
+			export function deserialize$(ctx.de_params(quote!(input: $pinput))): Ty {
 				const n = $(ctx.names.deserialize(varint))(input);
 				if (n === 0) {
 					return { kind: "named", value: $read_named };
@@ -133,6 +150,7 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 				}
 				return { kind: "ids", value: ids };
 			}
+
 			export function size_of(_0: Ty): number {
 				switch (_0.kind) {
 					case "named":
@@ -183,17 +201,19 @@ impl NativeCodegen<JavaScript> for TopBitSetTerminatedArray {
 		);
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			export type Ty = $ty;
+
 			export function serialize(_0: Ty, output: $poutput): void {
 				if (_0.length === 0) {
-					throw new $perror("InvalidValue", "top bit terminated array cannot be empty");
+					throw $(layout::call(quote!(new $perror), vec![quote!("InvalidValue"), quote!("top bit terminated array cannot be empty")]));
 				}
 				for (let i = 0; i < _0.length; i++) {
 					const item = new $poutput();
 					$(ctx.names.serialize(value))(_0[i], item);
 					const bytes = item.into_inner();
 					if (bytes.length === 0 || (bytes[0] & 0x80) !== 0) {
-						throw new $perror("InvalidValue", "element must start with a 7-bit byte");
+						throw $(layout::call(quote!(new $perror), vec![quote!("InvalidValue"), quote!("element must start with a 7-bit byte")]));
 					}
 					if (i + 1 < _0.length) {
 						bytes[0] |= 0x80;
@@ -201,7 +221,8 @@ impl NativeCodegen<JavaScript> for TopBitSetTerminatedArray {
 					output.write(bytes);
 				}
 			}
-			export function deserialize(input: $pinput$(if !ctx.params.is_empty() => , $((ctx.args_param)()))): Ty {
+
+			export function deserialize$(ctx.de_params(quote!(input: $pinput))): Ty {
 				const out: Array<$(ctx.names.ty(value))> = [];
 				while (true) {
 					const more = (input.peek() & 0x80) !== 0;
@@ -212,6 +233,7 @@ impl NativeCodegen<JavaScript> for TopBitSetTerminatedArray {
 					}
 				}
 			}
+
 			export function size_of(_0: Ty): number {
 				let n = 0;
 				for (const e of _0) {

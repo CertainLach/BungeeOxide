@@ -5,6 +5,7 @@ use genco::lang::{JavaScript, Rust, js, rust};
 use genco::prelude::*;
 
 use pds2_core::ast::{self, Ident};
+use pds2_core::generator::layout;
 use pds2_core::hir::{self, HirSpecializerCtx, TypeId};
 use pds2_core::mir::{self, Construction, Expr};
 use pds2_core::specializer::eval::{Args, Target, Val, int_of};
@@ -74,7 +75,9 @@ impl NativeCodegen<Rust> for TopBitSetTerminatedArray {
 		let this = &ctx.this();
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			pub type $this = $ty;
+
 			pub fn serialize$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
 				if _0.is_empty() {
 					return Err($perror::InvalidValue);
@@ -96,7 +99,8 @@ impl NativeCodegen<Rust> for TopBitSetTerminatedArray {
 				}
 				Ok(())
 			}
-			pub fn deserialize$lt(input: &mut $(ctx.input()), $((ctx.args_param)())) -> $presult<$this> {
+
+			pub fn deserialize$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
 				let mut out = Vec::new();
 				loop {
 					let more = input.peek()? & 0x80 != 0;
@@ -107,11 +111,15 @@ impl NativeCodegen<Rust> for TopBitSetTerminatedArray {
 					}
 				}
 			}
+
 			pub fn size_of$lt(_0: &$this) -> usize {
 				let mut n = 0;
-				for e in _0.iter() { n += $(ctx.names.size_of(value))(e); }
+				for e in _0.iter() {
+					n += $(ctx.names.size_of(value))(e);
+				}
 				n
 			}
+
 			$(if ctx.view => $(view_vec(ctx, value)))
 		})
 	}
@@ -237,13 +245,21 @@ impl NativeCodegen<Rust> for RegistryEntryHolder {
 		let ity = ity_use.target;
 		let read_inline = ctx.slot_new(iname, quote!($(ctx.deserialize_call(ity_use))?));
 		let view_inline = ctx.slot_new(iname, quote!($(ctx.names.view_fn(ity))(v)));
+		let inline_size = layout::arm(
+			quote!(Ty::Inline(v)),
+			vec![],
+			quote!($(ctx.names.size_of(varint))(&0) + $(ctx.names.size_of(ity))(v)),
+			2,
+		);
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			#[derive(Debug, Clone, PartialEq)]
 			pub enum $(ctx.nominal()) {
 				Id($(ctx.names.ty(varint))),
 				Inline($(ctx.slot_ty(iname, ity))),
 			}
+
 			pub fn serialize$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
 				match _0 {
 					Ty::Id(id) => $(ctx.names.serialize(varint))(&(id + 1), output),
@@ -253,7 +269,8 @@ impl NativeCodegen<Rust> for RegistryEntryHolder {
 					}
 				}
 			}
-			pub fn deserialize$lt(input: &mut $(ctx.input()), $((ctx.args_param)())) -> $presult<$this> {
+
+			pub fn deserialize$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
 				let n = $(ctx.names.deserialize(varint))(input)?;
 				Ok(if n == 0 {
 					Ty::Inline($read_inline)
@@ -261,12 +278,14 @@ impl NativeCodegen<Rust> for RegistryEntryHolder {
 					Ty::Id(n - 1)
 				})
 			}
+
 			pub fn size_of$lt(_0: &$this) -> usize {
 				match _0 {
 					Ty::Id(id) => $(ctx.names.size_of(varint))(&(id + 1)),
-					Ty::Inline(v) => $(ctx.names.size_of(varint))(&0) + $(ctx.names.size_of(ity))(v),
+					$inline_size
 				}
 			}
+
 			$(if ctx.view =>
 				pub fn view<'i>(_0: &'i $owned) -> Ty<'i> {
 					match _0 {
@@ -477,13 +496,35 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 		let nty = nty_use.target;
 		let read_named = ctx.slot_new(nname, quote!($(ctx.deserialize_call(nty_use))?));
 		let view_named = ctx.slot_new(nname, quote!($(ctx.names.view_fn(nty))(v)));
+		let perror = &rust::import("crate::pds", "Error");
+		let write_len = layout::call(
+			ctx.names.serialize(varint),
+			vec![
+				quote!(&(ids.len() + 1).try_into().map_err(|_| $perror::InvalidValue)?),
+				quote!(output),
+			],
+		);
+		let read_len = layout::chain(
+			quote!($(ctx.names.deserialize(varint))(input)?),
+			vec![
+				quote!(.try_into()),
+				quote!(.map_err(|_| $perror::InvalidValue)?),
+			],
+			quote!(;),
+		);
+		let len_size = layout::call(
+			ctx.names.size_of(varint),
+			vec![quote!(&(ids.len() + 1).try_into().unwrap_or_default())],
+		);
 		Ok(quote! {
 			$((ctx.args_struct)())
+
 			#[derive(Debug, Clone, PartialEq)]
 			pub enum $(ctx.nominal()) {
 				Named($(ctx.slot_ty(nname, nty))),
 				Ids(Vec<$(ctx.names.ty(varint))>),
 			}
+
 			pub fn serialize$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
 				match _0 {
 					Ty::Named(v) => {
@@ -491,7 +532,7 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 						$(ctx.names.serialize(nty))(v, output)
 					}
 					Ty::Ids(ids) => {
-						$(ctx.names.serialize(varint))(&(ids.len() + 1).try_into().map_err(|_| $(rust::import("crate::pds", "Error"))::InvalidValue)?, output)?;
+						$write_len?;
 						for id in ids.iter() {
 							$(ctx.names.serialize(varint))(id, output)?;
 						}
@@ -499,8 +540,9 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 					}
 				}
 			}
-			pub fn deserialize$lt(input: &mut $(ctx.input()), $((ctx.args_param)())) -> $presult<$this> {
-				let n: usize = $(ctx.names.deserialize(varint))(input)?.try_into().map_err(|_| $(rust::import("crate::pds", "Error"))::InvalidValue)?;
+
+			pub fn deserialize$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
+				let n: usize = $read_len
 				Ok(if n == 0 {
 					Ty::Named($read_named)
 				} else {
@@ -511,16 +553,20 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 					Ty::Ids(ids)
 				})
 			}
+
 			pub fn size_of$lt(_0: &$this) -> usize {
 				match _0 {
 					Ty::Named(v) => 1 + $(ctx.names.size_of(nty))(v),
 					Ty::Ids(ids) => {
-						let mut n = $(ctx.names.size_of(varint))(&(ids.len() + 1).try_into().unwrap_or_default());
-						for id in ids.iter() { n += $(ctx.names.size_of(varint))(id); }
+						let mut n = $len_size;
+						for id in ids.iter() {
+							n += $(ctx.names.size_of(varint))(id);
+						}
 						n
 					}
 				}
 			}
+
 			$(if ctx.view =>
 				pub fn view<'i>(_0: &'i $owned) -> Ty<'i> {
 					match _0 {
@@ -851,14 +897,16 @@ pub fn construct_holder_rust(
 	let (kind, payload) = variant_of(c)?;
 	let ty = cx.names.ty(id);
 	Ok(match (kind.as_str(), payload) {
-		("id", [n]) => quote!($ty::Id($((cx.lower)(n)?))),
-		("ids", [list]) => quote!($ty::Ids($((cx.lower)(list)?))),
-		("inline", [v]) => {
-			quote!($ty::Inline($(cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?))))
-		}
-		("named", [v]) => {
-			quote!($ty::Named($(cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?))))
-		}
+		("id", [n]) => layout::call(quote!($ty::Id), vec![(cx.lower)(n)?]),
+		("ids", [list]) => layout::call(quote!($ty::Ids), vec![(cx.lower)(list)?]),
+		("inline", [v]) => layout::call(
+			quote!($ty::Inline),
+			vec![cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?)],
+		),
+		("named", [v]) => layout::call(
+			quote!($ty::Named),
+			vec![cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?)],
+		),
 		(k, p) => bail!("holder variant {k:?} with {} values", p.len()),
 	})
 }
@@ -878,7 +926,7 @@ pub fn holder_payload_js(
 				.iter()
 				.map(|i| (cx.lower)(i))
 				.collect::<Result<Vec<_>>>()?;
-			quote!(new $array([$(for i in items join(, ) => $i)]))
+			quote!(new $array($(layout::array("[", items))))
 		}
 		_ => (cx.lower)(value)?,
 	};
