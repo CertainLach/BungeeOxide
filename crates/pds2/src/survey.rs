@@ -85,6 +85,7 @@ fn item_paths(v: &Value, out: &mut Vec<ast::Path>) {
 			}
 		}
 		Value::List(xs) => xs.iter().for_each(|x| item_paths(x, out)),
+		Value::Concat(xs) => xs.iter().for_each(|x| item_paths(x, out)),
 		Value::Record(fs) => fs.iter().for_each(|(_, x)| item_paths(x, out)),
 		Value::Binary(_, a, b) => {
 			item_paths(a, out);
