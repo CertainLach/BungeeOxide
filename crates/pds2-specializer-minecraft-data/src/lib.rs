@@ -1,6 +1,6 @@
 use genco::lang::Rust;
 use pds2_core::lang::JavaScript;
-use pds2_core::specializer::Registry;
+use pds2_core::specializer::{Facets, Registry};
 use pds2_specializer_bytes::register_encoder;
 use pds2_specializer_protodef::UpgradeRegistry;
 
@@ -10,8 +10,7 @@ mod ts;
 
 use natives::*;
 
-pub fn register(reg: &mut Registry) {
-	reg.register_definition("migrations", migrations::Migrations);
+fn register_facets(reg: &mut Facets) {
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
 
 	reg.register_layout("topBitSetTerminatedArray", TopBitSetTerminatedArray);
@@ -33,6 +32,17 @@ pub fn register(reg: &mut Registry) {
 	reg.register_codegen::<JavaScript>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_value("registryEntryHolderSet", RegistryEntryHolderSet);
 	register_encoder(reg, "registryEntryHolderSet", RegistryEntryHolderSet);
+}
+
+pub fn register(reg: &mut Registry) {
+	reg.register_definition("migrations", migrations::Migrations);
+	register_facets(reg);
+	let library = reg.library("minecraft_data");
+	library
+		.set_prelude(include_str!("../prelude.pds"))
+		.add_helpers("registryEntryHolder", &["varint"])
+		.add_helpers("registryEntryHolderSet", &["varint"]);
+	register_facets(library);
 }
 
 pub fn register_upgraders(reg: &mut UpgradeRegistry) {

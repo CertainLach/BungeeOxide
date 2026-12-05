@@ -1,0 +1,34 @@
+import("specializer:bytes", varint);
+
+@specializer entityMetadataLoop
+def_native(entityMetadataLoop) {
+	argument(end) => End;
+	type(End);
+	type(Value);
+	body;
+};
+
+@specializer topBitSetTerminatedArray
+def_native(topBitSetTerminatedArray) {
+	type(Value);
+};
+
+@specializer registryEntryHolder
+def_native(registryEntryHolder) {
+	argument(baseName);
+	body {
+		item(field) {
+			type(Value);
+		};
+	};
+};
+
+@specializer registryEntryHolderSet
+def_native(registryEntryHolderSet) {
+	argument(baseName);
+	body {
+		item(field) {
+			type(Value);
+		};
+	};
+};
