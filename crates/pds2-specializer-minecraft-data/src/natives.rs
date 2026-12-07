@@ -232,8 +232,7 @@ impl NativeCodegen<Rust> for RegistryEntryHolder {
 		})))
 	}
 	fn generate(&self, ctx: &NativeCodegenCtx<Rust>) -> Result<rust::Tokens> {
-		let varint = (ctx.resolve)("varint")
-			.ok_or_else(|| anyhow!("registryEntryHolder needs the `varint` native"))?;
+		let varint = ctx.specialization("Id")?;
 		let (_, poutput, presult) = pds_io();
 		let (poutput, presult) = (&poutput, &presult);
 		let lt = &ctx.lt();
@@ -484,8 +483,7 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 		})))
 	}
 	fn generate(&self, ctx: &NativeCodegenCtx<Rust>) -> Result<rust::Tokens> {
-		let varint = (ctx.resolve)("varint")
-			.ok_or_else(|| anyhow!("registryEntryHolderSet needs the `varint` native"))?;
+		let varint = ctx.specialization("Id")?;
 		let (_, poutput, presult) = pds_io();
 		let (poutput, presult) = (&poutput, &presult);
 		let lt = &ctx.lt();
@@ -685,7 +683,7 @@ fn holder_value(
 			given.len()
 		);
 	};
-	let varint = cx.resolve_name("varint")?;
+	let varint = use_of(native, "Id")?.target;
 	if key.as_str() == list_key {
 		let payload = match list_kind {
 			"ids" => {
@@ -758,11 +756,12 @@ fn holder_literal(
 }
 
 impl Encoder for RegistryEntryHolder {
-	fn min_size(&self, cx: &Encoding, _id: TypeId, _native: &mir::NativeType) -> usize {
-		cx.min_size_of("varint")
+	fn min_size(&self, cx: &Encoding, _id: TypeId, native: &mir::NativeType) -> usize {
+		pds2_core::specializer::specialization_use(native, "Id")
+			.map_or(0, |id| cx.min_size(id.target))
 	}
 	fn encode(&self, cx: &Encoding, v: &Val, out: &mut Vec<u8>) -> Result<()> {
-		let varint = cx.resolve_name("varint")?;
+		let varint = use_of(v.native, "Id")?.target;
 		match variant_of(v.c)? {
 			(k, [id]) if k.as_str() == "id" => {
 				let n = int_of(id).ok_or_else(|| anyhow!("id {} is not a number", describe(id)))?;
@@ -781,7 +780,7 @@ impl Encoder for RegistryEntryHolder {
 		}
 	}
 	fn decode(&self, cx: &Encoding, t: &Target, input: &mut Input) -> Result<Construction> {
-		let varint = cx.resolve_name("varint")?;
+		let varint = use_of(t.native, "Id")?.target;
 		let n = cx.decode(varint, &Args::new(), input)?;
 		match int_of(&n) {
 			Some(0) => {
@@ -824,11 +823,12 @@ impl ValueModel for RegistryEntryHolderSet {
 }
 
 impl Encoder for RegistryEntryHolderSet {
-	fn min_size(&self, cx: &Encoding, _id: TypeId, _native: &mir::NativeType) -> usize {
-		cx.min_size_of("varint")
+	fn min_size(&self, cx: &Encoding, _id: TypeId, native: &mir::NativeType) -> usize {
+		pds2_core::specializer::specialization_use(native, "Id")
+			.map_or(0, |id| cx.min_size(id.target))
 	}
 	fn encode(&self, cx: &Encoding, v: &Val, out: &mut Vec<u8>) -> Result<()> {
-		let varint = cx.resolve_name("varint")?;
+		let varint = use_of(v.native, "Id")?.target;
 		match variant_of(v.c)? {
 			(k, [Expr::List(ids)]) if k.as_str() == "ids" => {
 				cx.encode_number(varint, ids.len() as i128 + 1, out)?;
@@ -853,7 +853,7 @@ impl Encoder for RegistryEntryHolderSet {
 		}
 	}
 	fn decode(&self, cx: &Encoding, t: &Target, input: &mut Input) -> Result<Construction> {
-		let varint = cx.resolve_name("varint")?;
+		let varint = use_of(t.native, "Id")?.target;
 		let n = cx.decode(varint, &Args::new(), input)?;
 		match cx.count(&n)? {
 			0 => {

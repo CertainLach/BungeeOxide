@@ -14,8 +14,9 @@ def_native(topBitSetTerminatedArray) {
 };
 
 @specializer registryEntryHolder
-def_native(registryEntryHolder) {
+def_native(minecraft_data_registryEntryHolder) {
 	argument(baseName);
+	type(Id);
 	body {
 		item(field) {
 			type(Value);
@@ -24,11 +25,20 @@ def_native(registryEntryHolder) {
 };
 
 @specializer registryEntryHolderSet
-def_native(registryEntryHolderSet) {
+def_native(minecraft_data_registryEntryHolderSet) {
 	argument(baseName);
+	type(Id);
 	body {
 		item(field) {
 			type(Value);
 		};
 	};
 };
+
+def(registryEntryHolder) {
+	names_target;
+} => minecraft_data_registryEntryHolder(Id: varint);
+
+def(registryEntryHolderSet) {
+	names_target;
+} => minecraft_data_registryEntryHolderSet(Id: varint);

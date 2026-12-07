@@ -1,4 +1,4 @@
-use anyhow::{Context as _, Result, anyhow, bail};
+use anyhow::{Context as _, Result, bail};
 use genco::prelude::*;
 use pds2_core::lang::JavaScript;
 
@@ -28,8 +28,7 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolder {
 		))
 	}
 	fn generate(&self, ctx: &Ctx) -> Result<Tokens> {
-		let varint = (ctx.resolve)("varint")
-			.ok_or_else(|| anyhow!("registryEntryHolder needs the `varint` native"))?;
+		let varint = ctx.specialization("Id")?;
 		let Some((iname, ity_use)) = ctx.native.fields.first() else {
 			bail!("registryEntryHolder needs an inline field from its body");
 		};
@@ -99,8 +98,7 @@ impl NativeCodegen<JavaScript> for RegistryEntryHolderSet {
 		))
 	}
 	fn generate(&self, ctx: &Ctx) -> Result<Tokens> {
-		let varint = (ctx.resolve)("varint")
-			.ok_or_else(|| anyhow!("registryEntryHolderSet needs the `varint` native"))?;
+		let varint = ctx.specialization("Id")?;
 		let Some((nname, nty_use)) = ctx.native.fields.first() else {
 			bail!("registryEntryHolderSet needs a named field from its body");
 		};
