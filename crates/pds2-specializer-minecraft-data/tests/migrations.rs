@@ -8,19 +8,19 @@ use pds2_core::specializer::Registry;
 use pds2_core::{ast, hir, mir};
 
 const NATIVES: &str = r#"
-@encoding be @scalar u8 def_native(u8);
-@encoding be @scalar i32 def_native(i32);
-@encoding be @scalar f64 def_native(f64);
-@encoding varint @scalar i32 def_native(varint);
+@encoding bytes::be @scalar u8 def_native(u8);
+@encoding bytes::be @scalar i32 def_native(i32);
+@encoding bytes::be @scalar f64 def_native(f64);
+@encoding bytes::varint @scalar i32 def_native(varint);
 def_native(void) { is_void; };
-@specializer container
+@specializer protodef::container
 def_native(container) {
 	body {
 		item(field) { type(Value); };
 		item(virtual_field) { argument(value); type(Value); };
 	};
 };
-@specializer union
+@specializer protodef::union
 def_native(union) {
 	body {
 		item(variant) { argument(match); type(Value) => void; };
@@ -175,7 +175,7 @@ fn grid(name: &str, protocol: i32, outer: &str, inner: &str) -> String {
 		r#"package({name}) {{
 	@!protocol [{protocol}]
 	{NATIVES}
-	@specializer array
+	@specializer protodef::array
 	def_native(array) {{
 		type(Value);
 		variant(inline) {{ type(Count); }};

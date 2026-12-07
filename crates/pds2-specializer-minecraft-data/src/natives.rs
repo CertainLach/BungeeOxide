@@ -132,7 +132,7 @@ impl Upgrade for TopBitSetTerminatedArray {
 	}
 	fn sig(&self) -> NativeSig {
 		NativeSig {
-			specializer: Some("topBitSetTerminatedArray".to_owned()),
+			specializer: Some("minecraft_data::topBitSetTerminatedArray".to_owned()),
 			default: NativeSigVariant {
 				value_generic: true,
 				..Default::default()
@@ -306,7 +306,7 @@ impl Upgrade for RegistryEntryHolder {
 
 	fn sig(&self) -> NativeSig {
 		NativeSig {
-			specializer: Some("registryEntryHolder".to_owned()),
+			specializer: Some("minecraft_data::registryEntryHolder".to_owned()),
 			default: NativeSigVariant {
 				args: BTreeSet::from_iter(["baseName".to_owned()]),
 				accepts_body: Some("item(field) { type(Value); };"),
@@ -331,7 +331,7 @@ impl Upgrade for EntityMetadataLoop {
 	}
 	fn sig(&self) -> NativeSig {
 		NativeSig {
-			specializer: Some("entityMetadataLoop".to_owned()),
+			specializer: Some("minecraft_data::entityMetadataLoop".to_owned()),
 			default: NativeSigVariant {
 				value_generic: true,
 				accepts_body: Some(""),
@@ -586,7 +586,7 @@ impl Upgrade for RegistryEntryHolderSet {
 	}
 	fn sig(&self) -> NativeSig {
 		NativeSig {
-			specializer: Some("registryEntryHolderSet".to_owned()),
+			specializer: Some("minecraft_data::registryEntryHolderSet".to_owned()),
 			default: NativeSigVariant {
 				args: BTreeSet::from_iter(["baseName".to_owned()]),
 				accepts_body: Some("item(field) { type(Value); };"),

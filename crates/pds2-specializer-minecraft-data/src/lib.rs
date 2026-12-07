@@ -36,7 +36,6 @@ fn register_facets(reg: &mut Facets) {
 
 pub fn register(reg: &mut Registry) {
 	reg.register_definition("migrations", migrations::Migrations);
-	register_facets(reg);
 	let library = reg.library("minecraft_data");
 	library
 		.set_prelude(include_str!("../prelude.pds"))
