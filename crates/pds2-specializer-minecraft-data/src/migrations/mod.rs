@@ -68,6 +68,7 @@ impl Definition for Migrations {
 		Ok(vec![ExtraModule {
 			namespace: u.namespace.clone(),
 			tokens: rust::generate(u.data()?, ctx, &u.namespace)?,
+			file: None,
 		}])
 	}
 }

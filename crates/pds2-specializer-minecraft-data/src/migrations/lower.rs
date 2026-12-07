@@ -234,5 +234,6 @@ pub fn lower(
 			virtual_packets,
 			base,
 		}),
+		paths: Vec::new(),
 	})
 }

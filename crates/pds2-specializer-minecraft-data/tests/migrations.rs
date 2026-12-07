@@ -4,8 +4,9 @@ use std::path::PathBuf;
 use anyhow::Result;
 use pds2_core::generator::rust;
 use pds2_core::generator::split::Split;
+use pds2_core::module::{ModuleSpec, NoFiles, parse_program};
 use pds2_core::specializer::Registry;
-use pds2_core::{ast, hir, mir};
+use pds2_core::{ast, mir};
 
 const NATIVES: &str = r#"
 @encoding bytes::be @scalar u8 def_native(u8);
@@ -78,8 +79,13 @@ const CONVERT_X: &str =
 
 fn compile(schema: &str) -> Result<BTreeMap<PathBuf, String>> {
 	let reg = registry();
-	let (block, uses) = pds2_core::prepare(ast::parse(schema)?, &reg)?;
-	let types = mir::from_hir(&hir::parse_ast(block, &reg)?, &reg)?;
+	let program = parse_program(
+		&ModuleSpec::File("schema.pds".to_owned()),
+		Some(ast::parse(schema)?),
+		&NoFiles,
+		&reg,
+	)?;
+	let (types, uses) = (mir::from_hir(&program.ns, &reg)?, program.definitions);
 	let split = Split {
 		name: "mc".to_owned(),
 		prelude: String::new(),
