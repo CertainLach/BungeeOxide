@@ -1662,7 +1662,7 @@ pub fn generate(
 	let g = Gen {
 		types,
 		names: ctx.names_in(namespace)?,
-		elab: Elaborator { types, reg },
+		elab: Elaborator::new(types, reg),
 		alias_base: {
 			let mut found: BTreeMap<TypeId, Option<String>> = BTreeMap::new();
 			for (id, def) in &types.0 {
@@ -1672,7 +1672,7 @@ pub fn generate(
 				let Some(name) = base.get(&full_name(types, *id)) else {
 					continue;
 				};
-				let target = Elaborator { types, reg }.resolve(*id);
+				let target = Elaborator::new(types, reg).resolve(*id);
 				if base.contains_key(&full_name(types, target))
 					|| matches!(&types[target].kind, TypeKind::Native(n) if n.specializer.is_none())
 				{
