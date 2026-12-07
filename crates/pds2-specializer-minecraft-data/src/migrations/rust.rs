@@ -985,7 +985,7 @@ impl<'a> Gen<'a> {
 					.join(", ")
 			),
 			Expr::List(items) => format!("[{}]", list(items)),
-			Expr::Call(n, args) => format!("{}({})", n.as_str(), list(args)),
+			Expr::Call(n, args) => format!("{n}({})", list(args)),
 			Expr::Construct(t, c) => format!("{}({c:?})", ty(*t)),
 			Expr::Cast(e, t) | Expr::Typed(e, t) => format!("{}({})", ty(*t), self.expr_key(e)),
 			Expr::Binary(op, a, b) => format!("({} {op:?} {})", self.expr_key(a), self.expr_key(b)),
