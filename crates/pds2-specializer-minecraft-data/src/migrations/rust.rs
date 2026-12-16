@@ -489,6 +489,7 @@ impl<'a> Gen<'a> {
 						from: Cell::new(cur),
 						segment: seg.clone(),
 						to: Cell::new(*ty),
+						local: Cell::new(false),
 					});
 					cur = self.resolve(*ty);
 				}
@@ -990,6 +991,17 @@ impl<'a> Gen<'a> {
 			Expr::Cast(e, t) | Expr::Typed(e, t) => format!("{}({})", ty(*t), self.expr_key(e)),
 			Expr::Binary(op, a, b) => format!("({} {op:?} {})", self.expr_key(a), self.expr_key(b)),
 			Expr::Eq(a, b) => format!("({} == {})", self.expr_key(a), self.expr_key(b)),
+			Expr::Match {
+				scrutinee, arms, ..
+			} => format!(
+				"match({}) {{ {} }}",
+				self.expr_key(scrutinee),
+				arms.iter()
+					.map(|(p, r)| format!("{p:?} => {}", self.expr_key(r)))
+					.collect::<Vec<_>>()
+					.join("; ")
+			),
+			Expr::Pattern(p) => format!("{p:?}"),
 		}
 	}
 
@@ -1305,7 +1317,7 @@ impl<'a> Gen<'a> {
 							));
 							continue;
 						};
-						let mir::Value::Signed(tag) = tag_value else {
+						let union::ArmMatch::Const(mir::Value::Signed(tag)) = tag_value else {
 							self.error(format!("{arm_at}: `default` needs a numeric tag"));
 							continue;
 						};
@@ -1858,7 +1870,7 @@ pub fn generate(
 					.arms
 					.iter()
 					.filter_map(|(v, n, _)| match v {
-						mir::Value::Signed(t) => Some((*t, n.as_str().to_owned())),
+						union::ArmMatch::Const(mir::Value::Signed(t)) => Some((*t, n.as_str().to_owned())),
 						_ => None,
 					})
 					.collect();
