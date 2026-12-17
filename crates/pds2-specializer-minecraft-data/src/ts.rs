@@ -83,12 +83,12 @@ impl RegistryEntryHolder {
 					: { kind: "id", value: n - 1 };
 			}
 
-			export function $(ctx.func("size_of"))(_0: Ty): number {
+			export function $(ctx.func("size_of"))(_0: Ty$(ctx.size_context())): number {
 				switch (_0.kind) {
 					case "id":
-						return $(ctx.core.names.size_of(varint))(_0.value + 1);
+						return $(ctx.core.names.sized(varint, quote!(_0.value + 1)));
 					case "inline":
-						return $(layout::fill(vec![quote!($(ctx.core.names.size_of(varint))(0)), quote!($(ctx.core.names.size_of(ity))(_0.value))], "+", 3 * layout::TS_TAB + 7, 3, quote!(;)))
+						return $(layout::fill(vec![quote!($(ctx.core.names.sized(varint, quote!(0)))), quote!($(ctx.core.names.sized(ity, quote!(_0.value))))], "+", 3 * layout::TS_TAB + 7, 3, quote!(;)))
 				}
 			}
 		})
@@ -191,14 +191,14 @@ impl RegistryEntryHolderSet {
 				return { kind: "ids", value: ids };
 			}
 
-			export function $(ctx.func("size_of"))(_0: Ty): number {
+			export function $(ctx.func("size_of"))(_0: Ty$(ctx.size_context())): number {
 				switch (_0.kind) {
 					case "named":
-						return 1 + $(ctx.core.names.size_of(nty))(_0.value);
+						return 1 + $(ctx.core.names.sized(nty, quote!(_0.value)));
 					case "ids": {
-						let n = $(ctx.core.names.size_of(varint))(_0.value.length + 1);
+						let n = $(ctx.core.names.sized(varint, quote!(_0.value.length + 1)));
 						for (const id of _0.value) {
-							n += $(ctx.core.names.size_of(varint))(id);
+							n += $(ctx.core.names.sized(varint, quote!(id)));
 						}
 						return n;
 					}
@@ -293,10 +293,10 @@ impl TopBitSetTerminatedArray {
 				}
 			}
 
-			export function $(ctx.func("size_of"))(_0: Ty): number {
+			export function $(ctx.func("size_of"))(_0: Ty$(ctx.size_context())): number {
 				let n = 0;
 				for (const e of _0) {
-					n += $(ctx.core.names.size_of(value))(e);
+					n += $(ctx.core.names.sized(value, quote!(e)));
 				}
 				return n;
 			}

@@ -103,13 +103,14 @@ impl TopBitSetTerminatedArray {
 		let perror = &rust::import("crate::pds", "Error");
 		let lt = &ctx.lt();
 		let this = &ctx.this();
+		let scratch = ctx.scratch_output()?;
 		Ok(quote! {
-			pub fn $(ctx.func("serialize"))$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
+			pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 				if _0.is_empty() {
 					return Err($perror::InvalidValue);
 				}
 				for (i, e) in _0.iter().enumerate() {
-					let mut item = $poutput::new();
+					let mut item = $scratch;
 					$(ctx.core.names.serialize(value))(e, &mut item)?;
 					let mut item = item.into_inner();
 					let Some(first) = item.first_mut() else {
@@ -126,7 +127,7 @@ impl TopBitSetTerminatedArray {
 				Ok(())
 			}
 
-			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
+			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
 				let mut out = Vec::new();
 				loop {
 					let more = input.peek()? & 0x80 != 0;
@@ -138,10 +139,10 @@ impl TopBitSetTerminatedArray {
 				}
 			}
 
-			pub fn $(ctx.func("size_of"))$lt(_0: &$this) -> usize {
+			pub fn $(ctx.func("size_of"))$lt$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 				let mut n = 0;
 				for e in _0.iter() {
-					n += $(ctx.core.names.size_of(value))(e);
+					n += $(ctx.core.names.sized(value, quote!(e)));
 				}
 				n
 			}
@@ -311,11 +312,11 @@ impl RegistryEntryHolder {
 		let inline_size = layout::arm(
 			quote!(Ty::Inline(v)),
 			vec![],
-			quote!($(ctx.core.names.size_of(varint))(&0) + $(ctx.core.names.size_of(ity))(v)),
+			quote!($(ctx.core.names.sized(varint, quote!(&0))) + $(ctx.core.names.sized(ity, quote!(v)))),
 			2,
 		);
 		Ok(quote! {
-			pub fn $(ctx.func("serialize"))$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
+			pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 				match _0 {
 					Ty::Id(id) => $(ctx.core.names.serialize(varint))(&(id + 1), output),
 					Ty::Inline(v) => {
@@ -325,7 +326,7 @@ impl RegistryEntryHolder {
 				}
 			}
 
-			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
+			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
 				let n = $(ctx.core.names.deserialize(varint))(input)?;
 				Ok(if n == 0 {
 					Ty::Inline($read_inline)
@@ -334,9 +335,9 @@ impl RegistryEntryHolder {
 				})
 			}
 
-			pub fn $(ctx.func("size_of"))$lt(_0: &$this) -> usize {
+			pub fn $(ctx.func("size_of"))$lt$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 				match _0 {
-					Ty::Id(id) => $(ctx.core.names.size_of(varint))(&(id + 1)),
+					Ty::Id(id) => $(ctx.core.names.sized(varint, quote!(&(id + 1)))),
 					$inline_size
 				}
 			}
@@ -597,12 +598,13 @@ impl RegistryEntryHolderSet {
 			],
 			quote!(;),
 		);
-		let len_size = layout::call(
-			ctx.core.names.size_of(varint),
-			vec![quote!(&(ids.len() + 1).try_into().unwrap_or_default())],
-		);
+		let mut len_args = vec![quote!(&(ids.len() + 1).try_into().unwrap_or_default())];
+		if ctx.core.names.sized_in_context(varint) {
+			len_args.push(quote!(context));
+		}
+		let len_size = layout::call(ctx.core.names.size_of(varint), len_args);
 		Ok(quote! {
-			pub fn $(ctx.func("serialize"))$lt(_0: &$this, output: &mut $poutput) -> $presult<()> {
+			pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 				match _0 {
 					Ty::Named(v) => {
 						$(ctx.core.names.serialize(varint))(&0, output)?;
@@ -618,7 +620,7 @@ impl RegistryEntryHolderSet {
 				}
 			}
 
-			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this> {
+			pub fn $(ctx.func("deserialize"))$lt$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
 				let n: usize = $read_len
 				Ok(if n == 0 {
 					Ty::Named($read_named)
@@ -631,13 +633,13 @@ impl RegistryEntryHolderSet {
 				})
 			}
 
-			pub fn $(ctx.func("size_of"))$lt(_0: &$this) -> usize {
+			pub fn $(ctx.func("size_of"))$lt$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 				match _0 {
-					Ty::Named(v) => 1 + $(ctx.core.names.size_of(nty))(v),
+					Ty::Named(v) => 1 + $(ctx.core.names.sized(nty, quote!(v))),
 					Ty::Ids(ids) => {
 						let mut n = $len_size;
 						for id in ids.iter() {
-							n += $(ctx.core.names.size_of(varint))(id);
+							n += $(ctx.core.names.sized(varint, quote!(id)));
 						}
 						n
 					}
