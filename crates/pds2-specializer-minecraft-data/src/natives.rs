@@ -51,10 +51,10 @@ impl NativeCodegen<Rust> for TopBitSetTerminatedArray {
 	fn view_policy(&self) -> ViewPolicy {
 		ViewPolicy::Composite
 	}
-	fn view_take(&self) -> bool {
+	fn view_take(&self, _native: &mir::NativeType) -> bool {
 		true
 	}
-	fn view_heap(&self) -> bool {
+	fn view_heap(&self, _native: &mir::NativeType) -> bool {
 		true
 	}
 	fn into_view(&self, ctx: &NativeCodegenCtx<Rust>) -> Result<Option<rust::Tokens>> {
@@ -463,7 +463,7 @@ impl NativeCodegen<Rust> for RegistryEntryHolderSet {
 	fn view_policy(&self) -> ViewPolicy {
 		ViewPolicy::Composite
 	}
-	fn view_heap(&self) -> bool {
+	fn view_heap(&self, _native: &mir::NativeType) -> bool {
 		true
 	}
 	fn view_moves(&self) -> bool {

@@ -2,6 +2,19 @@
 
 <!-- bureaucrate goes here -->
 
+## [v0.3.5] 2026-12-17
+
+### Added features
+
+- Le scalars, fixed arrays
+
+### Dependencies
+
+- Updated `pds2-core` to 0.3.5
+- Updated `pds2-specializer-bytes` to 0.2.5
+- Updated `pds2-specializer-generic` to 0.2.5
+- Updated `pds2-specializer-protodef` to 0.2.5
+
 ## [v0.3.4] 2026-12-16
 
 ### Added features
