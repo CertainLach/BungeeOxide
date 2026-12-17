@@ -1,5 +1,3 @@
-use genco::lang::Rust;
-use pds2_core::lang::JavaScript;
 use pds2_core::specializer::{Facets, Registry};
 use pds2_specializer_bytes::register_encoder;
 use pds2_specializer_protodef::UpgradeRegistry;
@@ -14,22 +12,40 @@ fn register_facets(reg: &mut Facets) {
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
 
 	reg.register_layout("topBitSetTerminatedArray", TopBitSetTerminatedArray);
-	reg.register_codegen::<Rust>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
-	reg.register_codegen::<JavaScript>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codegen::<pds2_core::specializer::RustDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codegen::<pds2_core::specializer::RustShared>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codegen::<pds2_core::specializer::RustView>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustShared>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustView>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codegen::<pds2_core::specializer::TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_value("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	register_encoder(reg, "topBitSetTerminatedArray", TopBitSetTerminatedArray);
 
 	reg.register_asthir("registryEntryHolder", RegistryEntryHolder);
 	reg.register_layout("registryEntryHolder", RegistryEntryHolder);
-	reg.register_codegen::<Rust>("registryEntryHolder", RegistryEntryHolder);
-	reg.register_codegen::<JavaScript>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_codegen::<pds2_core::specializer::RustDefault>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_codegen::<pds2_core::specializer::RustShared>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_codegen::<pds2_core::specializer::RustView>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustDefault>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustShared>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustView>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_codegen::<pds2_core::specializer::TsDefault>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_value("registryEntryHolder", RegistryEntryHolder);
 	register_encoder(reg, "registryEntryHolder", RegistryEntryHolder);
 
 	reg.register_asthir("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_layout("registryEntryHolderSet", RegistryEntryHolderSet);
-	reg.register_codegen::<Rust>("registryEntryHolderSet", RegistryEntryHolderSet);
-	reg.register_codegen::<JavaScript>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codegen::<pds2_core::specializer::RustDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codegen::<pds2_core::specializer::RustShared>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codegen::<pds2_core::specializer::RustView>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustShared>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::RustView>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codegen::<pds2_core::specializer::TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_value("registryEntryHolderSet", RegistryEntryHolderSet);
 	register_encoder(reg, "registryEntryHolderSet", RegistryEntryHolderSet);
 }
