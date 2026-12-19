@@ -1,4 +1,5 @@
 import("specializer:bytes", varint);
+import("specializer:protodef", LengthOverflow);
 
 @specializer entityMetadataLoop
 def_native(entityMetadataLoop) {
@@ -8,9 +9,16 @@ def_native(entityMetadataLoop) {
 	body;
 };
 
+@display("array is empty")
+error(EmptyArray) {};
+
+@display("element starts with its top bit set")
+error(ElementTopBitSet) {};
+
 @specializer topBitSetTerminatedArray
 def_native(topBitSetTerminatedArray) {
 	type(Value);
+	throws(EmptyArray, ElementTopBitSet);
 };
 
 @specializer registryEntryHolder
@@ -28,6 +36,7 @@ def_native(minecraft_data_registryEntryHolder) {
 def_native(minecraft_data_registryEntryHolderSet) {
 	argument(baseName);
 	type(Id);
+	throws(LengthOverflow);
 	body {
 		item(field) {
 			type(Value);

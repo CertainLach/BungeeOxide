@@ -153,7 +153,7 @@ impl RegistryEntryHolderSet {
 		let (pinput, poutput, perror) = (
 			&ctx.input(),
 			&ctx.output(),
-			&pds(ctx.core.names, "PdsError"),
+			&pds(ctx.core.names, "errors"),
 		);
 		let new_ids = match typed_array(ctx.core.names, varint) {
 			Some(a) => quote!(new $a(count)),
@@ -182,7 +182,7 @@ impl RegistryEntryHolderSet {
 				}
 				const count = n - 1;
 				if (count < 0 || count > input.remaining()) {
-					throw new $perror("InvalidValue", "invalid id set length");
+					throw new $perror.InvalidLength.Error();
 				}
 				const ids = $new_ids;
 				for (let i = 0; i < count; i++) {
@@ -257,22 +257,18 @@ impl TopBitSetTerminatedArray {
 			.specialization_use(VALUE)
 			.context("topBitSetTerminatedArray value")?;
 		let value = value_use.target;
-		let (pinput, poutput, perror) = (
-			&ctx.input(),
-			&ctx.output(),
-			&pds(ctx.core.names, "PdsError"),
-		);
+		let (pinput, poutput) = (&ctx.input(), &ctx.output());
 		Ok(quote! {
 			export function $(ctx.func("serialize"))(_0: Ty, output: $poutput): void {
 				if (_0.length === 0) {
-					throw $(layout::call(quote!(new $perror), vec![quote!("InvalidValue"), quote!("top bit terminated array cannot be empty")]));
+					throw new $(ctx.core.names.item(ctx.core.thrown_id("EmptyArray")?, "Error"))();
 				}
 				for (let i = 0; i < _0.length; i++) {
 					const item = new $(pds(ctx.core.names, "Output"))();
 					$(ctx.core.names.serialize(value))(_0[i], item);
 					const bytes = item.into_inner();
 					if (bytes.length === 0 || (bytes[0] & 0x80) !== 0) {
-						throw $(layout::call(quote!(new $perror), vec![quote!("InvalidValue"), quote!("element must start with a 7-bit byte")]));
+						throw new $(ctx.core.names.item(ctx.core.thrown_id("ElementTopBitSet")?, "Error"))();
 					}
 					if (i + 1 < _0.length) {
 						bytes[0] |= 0x80;

@@ -181,9 +181,11 @@ fn grid(name: &str, protocol: i32, outer: &str, inner: &str) -> String {
 		r#"package({name}) {{
 	@!protocol [{protocol}]
 	{NATIVES}
+	import("specializer:protodef", LengthMismatch, LengthOverflow);
 	@specializer protodef::array
 	def_native(array) {{
 		type(Value);
+		throws(LengthMismatch, LengthOverflow);
 		variant(inline) {{ type(Count); }};
 		variant(sized) {{ argument(count); virtual_field(size) => varint; }};
 	}};

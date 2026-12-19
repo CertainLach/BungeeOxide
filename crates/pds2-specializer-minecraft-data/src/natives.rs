@@ -100,24 +100,23 @@ impl TopBitSetTerminatedArray {
 		let value = value_use.target;
 		let (_, poutput, presult) = ctx.io();
 		let (poutput, presult) = (&poutput, &presult);
-		let perror = &rust::import("crate::pds", "Error");
 		let lt = &ctx.lt();
 		let this = &ctx.this();
 		let scratch = ctx.scratch_output()?;
 		Ok(quote! {
 			pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 				if _0.is_empty() {
-					return Err($perror::InvalidValue);
+					return Err($(ctx.core.thrown("EmptyArray")?) {}.into());
 				}
 				for (i, e) in _0.iter().enumerate() {
 					let mut item = $scratch;
 					$(ctx.core.names.serialize(value))(e, &mut item)?;
 					let mut item = item.into_inner();
 					let Some(first) = item.first_mut() else {
-						return Err($perror::InvalidValue);
+						return Err($(ctx.core.thrown("ElementTopBitSet")?) {}.into());
 					};
 					if *first & 0x80 != 0 {
-						return Err($perror::InvalidValue);
+						return Err($(ctx.core.thrown("ElementTopBitSet")?) {}.into());
 					}
 					if i + 1 < _0.len() {
 						*first |= 0x80;
@@ -582,11 +581,10 @@ impl RegistryEntryHolderSet {
 		};
 		let nty = nty_use.target;
 		let read_named = ctx.core.slot_new(nname, quote!($(ctx.deserialize_call(nty_use))?));
-		let perror = &rust::import("crate::pds", "Error");
 		let write_len = layout::call(
 			ctx.core.names.serialize(varint),
 			vec![
-				quote!(&(ids.len() + 1).try_into().map_err(|_| $perror::InvalidValue)?),
+				quote!(&(ids.len() + 1).try_into().map_err(|_| $(ctx.core.thrown("LengthOverflow")?) {})?),
 				quote!(output),
 			],
 		);
@@ -594,7 +592,7 @@ impl RegistryEntryHolderSet {
 			quote!($(ctx.core.names.deserialize(varint))(input)?),
 			vec![
 				quote!(.try_into()),
-				quote!(.map_err(|_| $perror::InvalidValue)?),
+				quote!(.map_err(|_| $(rust::import("crate::pds", "Error"))::from($(rust::import("crate::pds", "InvalidLength")) {}))?),
 			],
 			quote!(;),
 		);
