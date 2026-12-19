@@ -989,7 +989,9 @@ impl<'a> Gen<'a> {
 			Expr::Call(n, args) => format!("{n}({})", list(args)),
 			Expr::Construct(t, c) => format!("{}({c:?})", ty(*t)),
 			Expr::Cast(e, t) | Expr::Typed(e, t) => format!("{}({})", ty(*t), self.expr_key(e)),
-			Expr::Binary(op, a, b) => format!("({} {op:?} {})", self.expr_key(a), self.expr_key(b)),
+			Expr::Binary(op, a, b) | Expr::Compare(op, a, b, _) => {
+				format!("({} {op:?} {})", self.expr_key(a), self.expr_key(b))
+			}
 			Expr::Eq(a, b) => format!("({} == {})", self.expr_key(a), self.expr_key(b)),
 			Expr::Match {
 				scrutinee, arms, ..
