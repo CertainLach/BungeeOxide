@@ -1,60 +1,33 @@
+#[cfg(not(prefer_ir))]
 use anyhow::{Context as _, Result, bail};
+#[cfg(not(prefer_ir))]
 use genco::prelude::*;
+#[cfg(not(prefer_ir))]
 use pds2_core::lang::JavaScript;
 
+#[cfg(not(prefer_ir))]
 use pds2_core::generator::layout;
-use pds2_core::hir::TypeId;
-use pds2_core::mir;
-use pds2_core::specializer::ts::{
-	Ctx, Tokens, array_ty, construct_array, from_list, pds, typed_array, value_of,
-};
+#[cfg(not(prefer_ir))]
+use pds2_core::specializer::ts::{Ctx, Tokens, from_list, pds, typed_array};
+#[cfg(not(prefer_ir))]
 use pds2_core::specializer::{
-	CodecCx, FunctionCodegen, LowerCx, Names, StructCodegen, VALUE, TsCodecCx, TsDefault, TsWireCodec,
+	CodecCx, FunctionCodegen, TsCodecCx, TsDefault, TsWireCodec, VALUE,
 };
 
 use crate::natives::{RegistryEntryHolder, RegistryEntryHolderSet, TopBitSetTerminatedArray};
-use pds2_specializer_protodef::union::object_type;
 
-impl StructCodegen<JavaScript, TsDefault> for RegistryEntryHolder {
-	fn construct(
-		&self,
-		cx: &LowerCx<JavaScript>,
-		_id: TypeId,
-		_native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<Tokens> {
-		let (kind, value) = crate::natives::holder_payload_js(cx, c, None)?;
-		Ok(layout::record(
-			quote!(),
-			vec![quote!(kind: $(quoted(kind))), quote!(value: $value)],
-		))
-	}
-	fn declare(&self, ctx: &Ctx) -> Result<Tokens> {
-		self.ts_declaration(ctx)
-	}
-}
+#[cfg(prefer_ir)]
+pds2_core::delegate_ts_codec_ir!(RegistryEntryHolder);
 
+#[cfg(not(prefer_ir))]
 impl<C: TsWireCodec> FunctionCodegen<JavaScript, C, TsDefault> for RegistryEntryHolder {
 	fn functions(&self, ctx: &Ctx) -> Result<Tokens> {
 		self.ts_codec_functions(&ctx.of_codec::<C>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl RegistryEntryHolder {
-	fn ts_declaration(&self, ctx: &Ctx) -> Result<Tokens> {
-		let varint = ctx.core.specialization("Id")?;
-		let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolder needs an inline field from its body");
-		};
-		let ity = ity_use.target;
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			export type Ty =
-				| $(object_type(vec![quote!(kind: "id"), quote!(value: $(ctx.core.names.ty(varint)))]))
-				| $(object_type(vec![quote!(kind: "inline"), quote!(value: $(ctx.core.slot_ty(iname, ity)))]));
-		})
-	}
 	fn ts_codec_functions(&self, ctx: &TsCodecCx) -> Result<Tokens> {
 		let varint = ctx.core.specialization("Id")?;
 		let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
@@ -95,54 +68,18 @@ impl RegistryEntryHolder {
 	}
 }
 
-impl StructCodegen<JavaScript, TsDefault> for RegistryEntryHolderSet {
-	fn construct(
-		&self,
-		cx: &LowerCx<JavaScript>,
-		_id: TypeId,
-		_native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<Tokens> {
-		let varint = cx
-			.types
-			.0
-			.iter()
-			.find(|(_, d)| d.name.readable_name() == "varint")
-			.map(|(id, _)| *id);
-		let typed = varint.and_then(|v| typed_array(cx.names, v));
-		let (kind, value) = crate::natives::holder_payload_js(cx, c, typed)?;
-		Ok(layout::record(
-			quote!(),
-			vec![quote!(kind: $(quoted(kind))), quote!(value: $value)],
-		))
-	}
-	fn declare(&self, ctx: &Ctx) -> Result<Tokens> {
-		self.ts_declaration(ctx)
-	}
-}
+#[cfg(prefer_ir)]
+pds2_core::delegate_ts_codec_ir!(RegistryEntryHolderSet);
 
+#[cfg(not(prefer_ir))]
 impl<C: TsWireCodec> FunctionCodegen<JavaScript, C, TsDefault> for RegistryEntryHolderSet {
 	fn functions(&self, ctx: &Ctx) -> Result<Tokens> {
 		self.ts_codec_functions(&ctx.of_codec::<C>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl RegistryEntryHolderSet {
-	fn ts_declaration(&self, ctx: &Ctx) -> Result<Tokens> {
-		let varint = ctx.core.specialization("Id")?;
-		let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolderSet needs a named field from its body");
-		};
-		let nty = nty_use.target;
-		let ids_ty = array_ty(ctx.core.names, varint);
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			export type Ty =
-				| $(object_type(vec![quote!(kind: "named"), quote!(value: $(ctx.core.slot_ty(nname, nty)))]))
-				| $(object_type(vec![quote!(kind: "ids"), quote!(value: $(&ids_ty))]));
-		})
-	}
 	fn ts_codec_functions(&self, ctx: &TsCodecCx) -> Result<Tokens> {
 		let varint = ctx.core.specialization("Id")?;
 		let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
@@ -208,49 +145,18 @@ impl RegistryEntryHolderSet {
 	}
 }
 
-impl StructCodegen<JavaScript, TsDefault> for TopBitSetTerminatedArray {
-	fn construct(
-		&self,
-		cx: &LowerCx<JavaScript>,
-		_id: TypeId,
-		native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<Tokens> {
-		construct_array(cx, native, c)
-	}
-	fn inline_ty(
-		&self,
-		_id: TypeId,
-		native: &mir::NativeType,
-		names: &dyn Names<JavaScript>,
-	) -> Option<Tokens> {
-		Some(array_ty(names, value_of(native)?))
-	}
-	fn declare(&self, ctx: &Ctx) -> Result<Tokens> {
-		self.ts_declaration(ctx)
-	}
-}
+#[cfg(prefer_ir)]
+pds2_core::delegate_ts_codec_ir!(TopBitSetTerminatedArray);
 
+#[cfg(not(prefer_ir))]
 impl<C: TsWireCodec> FunctionCodegen<JavaScript, C, TsDefault> for TopBitSetTerminatedArray {
 	fn functions(&self, ctx: &Ctx) -> Result<Tokens> {
 		self.ts_codec_functions(&ctx.of_codec::<C>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl TopBitSetTerminatedArray {
-	fn ts_declaration(&self, ctx: &Ctx) -> Result<Tokens> {
-		ctx.core
-			.specialization_use(VALUE)
-			.context("topBitSetTerminatedArray value")?;
-		let ty = self
-			.inline_ty(ctx.core.id, ctx.core.native, ctx.core.names)
-			.context("topBitSetTerminatedArray type")?;
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			export type Ty = $ty;
-		})
-	}
 	fn ts_codec_functions(&self, ctx: &TsCodecCx) -> Result<Tokens> {
 		let value_use = ctx
 			.core

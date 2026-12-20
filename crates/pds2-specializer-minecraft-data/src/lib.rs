@@ -1,5 +1,4 @@
 use pds2_core::specializer::{Facets, Registry};
-use pds2_specializer_bytes::register_encoder;
 use pds2_specializer_protodef::UpgradeRegistry;
 
 pub mod migrations;
@@ -12,6 +11,8 @@ fn register_facets(reg: &mut Facets) {
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
 
 	reg.register_layout("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_struct_lowering("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codegen::<pds2_core::specializer::LeanModel>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_codegen::<pds2_core::specializer::RustDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_codegen::<pds2_core::specializer::RustShared>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_codegen::<pds2_core::specializer::RustView>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
@@ -21,10 +22,12 @@ fn register_facets(reg: &mut Facets) {
 	reg.register_codegen::<pds2_core::specializer::TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_value("topBitSetTerminatedArray", TopBitSetTerminatedArray);
-	register_encoder(reg, "topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_codec_lowering("topBitSetTerminatedArray", "bytes", TopBitSetTerminatedArray);
 
 	reg.register_asthir("registryEntryHolder", RegistryEntryHolder);
 	reg.register_layout("registryEntryHolder", RegistryEntryHolder);
+	reg.register_struct_lowering("registryEntryHolder", RegistryEntryHolder);
+	reg.register_codegen::<pds2_core::specializer::LeanModel>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_codegen::<pds2_core::specializer::RustDefault>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_codegen::<pds2_core::specializer::RustShared>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_codegen::<pds2_core::specializer::RustView>("registryEntryHolder", RegistryEntryHolder);
@@ -34,10 +37,12 @@ fn register_facets(reg: &mut Facets) {
 	reg.register_codegen::<pds2_core::specializer::TsDefault>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_value("registryEntryHolder", RegistryEntryHolder);
-	register_encoder(reg, "registryEntryHolder", RegistryEntryHolder);
+	reg.register_codec_lowering("registryEntryHolder", "bytes", RegistryEntryHolder);
 
 	reg.register_asthir("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_layout("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_struct_lowering("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codegen::<pds2_core::specializer::LeanModel>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_codegen::<pds2_core::specializer::RustDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_codegen::<pds2_core::specializer::RustShared>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_codegen::<pds2_core::specializer::RustView>("registryEntryHolderSet", RegistryEntryHolderSet);
@@ -47,7 +52,7 @@ fn register_facets(reg: &mut Facets) {
 	reg.register_codegen::<pds2_core::specializer::TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_value("registryEntryHolderSet", RegistryEntryHolderSet);
-	register_encoder(reg, "registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_codec_lowering("registryEntryHolderSet", "bytes", RegistryEntryHolderSet);
 }
 
 pub fn register(reg: &mut Registry) {

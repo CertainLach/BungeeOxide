@@ -1,0 +1,12 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"[missing]\\n{missing}\\n\\n[unused]\\n{unused}\")"
+---
+[missing]
+generating `migrations` definitions: migrations are incomplete:
+1 -> 2: entity/x: f64 became i32, mention it with `converted`
+1 -> 2: entity/x: i32 became f64, mention it with `converted`
+
+[unused]
+generating `migrations` definitions: migrations are incomplete:
+1 -> 2: rule entity/removed(gone) is not used

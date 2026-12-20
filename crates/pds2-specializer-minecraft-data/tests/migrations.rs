@@ -97,41 +97,13 @@ fn compile(schema: &str) -> Result<BTreeMap<PathBuf, String>> {
 		modules: [("convert".to_owned(), PathBuf::from("/host/src/convert.rs"))].into(),
 	};
 	let mut out = Default::default();
-	rust::generate(&types, &mut out, &reg, None, Some(&split), &uses)?;
+	rust::generate(&types, &mut out, &reg, Some(&split), &uses)?;
 	Ok(out.into_iter().collect())
 }
 
 #[test]
 fn generates_steps_into_the_module_package() {
 	let out = compile(&schema(CONVERT_X)).unwrap();
-	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
-	assert!(
-		convert.starts_with("#![allow(unreachable_code)]"),
-		"{convert}"
-	);
-	assert!(
-		convert.contains(r#"pub const VERSIONS: &[&str] = &["1", "2", "3"];"#),
-		"{convert}"
-	);
-	assert!(convert.contains("(1, Version::V1)"), "{convert}");
-	assert!(
-		convert.contains("pub const SNAPSHOTS: &[(i32, &str, Version)] = &[];"),
-		"{convert}"
-	);
-	assert!(
-		convert.contains("::mc::v1::play::to_client::Packet"),
-		"{convert}"
-	);
-	assert!(
-		convert.contains("::mc::v2::play::to_client::Packet"),
-		"{convert}"
-	);
-	assert!(
-		convert.contains(
-			"(Root::PlayToClient, Version::V2, Version::V3) => step_playtoclient_1_2(data, cx),"
-		),
-		"{convert}"
-	);
 	assert!(
 		!out.contains_key(&PathBuf::from("convert/Cargo.toml")),
 		"{:?}",
@@ -147,33 +119,25 @@ fn generates_steps_into_the_module_package() {
 		"v3 re-exports v2: {:?}",
 		out.keys()
 	);
-	assert!(
-		out[&PathBuf::from("mc-v3/src/lib.rs")].contains("pub use ::mc_v2::entity;"),
-		"{}",
-		out[&PathBuf::from("mc-v3/src/lib.rs")]
-	);
-	let umbrella = &out[&PathBuf::from("mc/src/lib.rs")];
-	assert!(!umbrella.contains("convert"), "{umbrella}");
+	insta::assert_snapshot!(format!(
+		"=== /host/src/convert.rs ===\n{}\n=== mc-v3/src/lib.rs ===\n{}\n=== mc/src/lib.rs ===\n{}",
+		out[&PathBuf::from("/host/src/convert.rs")],
+		out[&PathBuf::from("mc-v3/src/lib.rs")],
+		out[&PathBuf::from("mc/src/lib.rs")],
+	));
 }
 
 #[test]
 fn reports_missing_and_unused_rules() {
-	let err = format!("{:#}", compile(&schema("")).unwrap_err());
-	assert!(
-		err.contains("1 -> 2: entity/x: i32 became f64, mention it with `converted`"),
-		"{err}"
-	);
-	let err = format!(
+	let missing = format!("{:#}", compile(&schema("")).unwrap_err());
+	let unused = format!(
 		"{:#}",
 		compile(&schema(
 			"updated(entity) { converted(x, up: f64(./x), down: i32(./x)); removed(gone); };"
 		))
 		.unwrap_err()
 	);
-	assert!(
-		err.contains("1 -> 2: rule entity/removed(gone) is not used"),
-		"{err}"
-	);
+	insta::assert_snapshot!(format!("[missing]\n{missing}\n\n[unused]\n{unused}"));
 }
 
 fn grid(name: &str, protocol: i32, outer: &str, inner: &str) -> String {
@@ -216,10 +180,7 @@ fn grid_schema(rules: &str) -> String {
 #[test]
 fn lists_counted_differently_need_a_rule() {
 	let err = format!("{:#}", compile(&grid_schema("")).unwrap_err());
-	assert!(
-		err.contains("1 -> 2: play::toClient::packet/grid/cells: argument count changed from w to h, it can't be converted automatically, add a rule"),
-		"{err}"
-	);
+	insta::assert_snapshot!(err);
 	compile(&grid_schema(
 		"namespace(play) { namespace(toClient) { updated(packet) { updated(grid) { updated(cells, up: unsupported, down: unsupported); }; }; }; };",
 	))
@@ -233,7 +194,7 @@ fn every_version_needs_a_package() {
 		version("v1", 1, "i32", "")
 	);
 	let err = format!("{:#}", compile(&schema).unwrap_err());
-	assert!(err.contains("version 9: there is no package(v9)"), "{err}");
+	insta::assert_snapshot!(err);
 }
 
 #[test]
@@ -247,19 +208,7 @@ fn lists_snapshots_by_protocol() {
 		],
 	))
 	.unwrap();
-	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
-	assert!(
-		convert.contains(
-			"pub const SNAPSHOTS: &[(i32, &str, Version)] = &[\n\t(1073741825, \"2-pre1\", Version::V2),\n\t(1073741826, \"2-rc1\", Version::V2),\n\t(1073741826, \"3-snapshot-1\", Version::V3),\n];"
-		),
-		"{convert}"
-	);
-	assert!(
-		convert.contains(
-			"pub fn snapshots_of(protocol: i32) -> &'static [(i32, &'static str, Version)]"
-		),
-		"{convert}"
-	);
+	insta::assert_snapshot!(out[&PathBuf::from("/host/src/convert.rs")]);
 }
 
 #[test]
@@ -270,33 +219,36 @@ fn rejects_bad_snapshots() {
 			compile(&schema_with(CONVERT_X, attributes)).unwrap_err()
 		)
 	};
-	let e = err(["", "@!snapshots [1073741825]", ""]);
-	assert!(
-		e.contains(
-			r#"version 2: `@!snapshots` lists `(protocol: <number>, name: "...")`, got Int(1073741825)"#
+	let errors = [
+		("not_record", ["", "@!snapshots [1073741825]", ""]),
+		(
+			"missing_name",
+			["", r#"@!snapshots [(protocol: 1073741825)]"#, ""],
 		),
-		"{e}"
-	);
-	let e = err(["", r#"@!snapshots [(protocol: 1073741825)]"#, ""]);
-	assert!(e.contains("version 2: `@!snapshots` lists"), "{e}");
-	let e = err([
-		"",
-		r#"@!snapshots [(protocol: 4294967296, name: "big")]"#,
-		"",
-	]);
-	assert!(
-		e.contains("version 2: protocol 4294967296 is out of range"),
-		"{e}"
-	);
-	let e = err(["", "", r#"@!snapshots [(protocol: 1, name: "3-pre1")]"#]);
-	assert!(
-		e.contains("snapshot 3-pre1 of version 3: protocol 1 is a release protocol"),
-		"{e}"
-	);
-	let e = err([
-		"",
-		r#"@!snapshots [(protocol: 1073741825, name: "twice")]"#,
-		r#"@!snapshots [(protocol: 1073741826, name: "twice")]"#,
-	]);
-	assert!(e.contains("snapshot twice is listed twice"), "{e}");
+		(
+			"protocol_overflow",
+			[
+				"",
+				r#"@!snapshots [(protocol: 4294967296, name: "big")]"#,
+				"",
+			],
+		),
+		(
+			"release_protocol_collision",
+			["", "", r#"@!snapshots [(protocol: 1, name: "3-pre1")]"#],
+		),
+		(
+			"duplicate_name",
+			[
+				"",
+				r#"@!snapshots [(protocol: 1073741825, name: "twice")]"#,
+				r#"@!snapshots [(protocol: 1073741826, name: "twice")]"#,
+			],
+		),
+	]
+	.into_iter()
+	.map(|(label, attrs)| format!("[{label}]\n{}", err(attrs)))
+	.collect::<Vec<_>>()
+	.join("\n\n");
+	insta::assert_snapshot!(errors);
 }

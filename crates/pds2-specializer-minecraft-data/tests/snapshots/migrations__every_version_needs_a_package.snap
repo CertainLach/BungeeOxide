@@ -1,0 +1,5 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: err
+---
+schema.pds: lowering custom definitions: package convert: in `migrations`: version 9: there is no package(v9)

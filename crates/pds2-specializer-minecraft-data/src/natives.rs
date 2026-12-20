@@ -1,97 +1,67 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, anyhow, bail, ensure};
+#[cfg(not(prefer_ir))]
 use genco::lang::{Rust, rust};
+#[cfg(not(prefer_ir))]
 use genco::prelude::*;
-use pds2_core::lang::{JavaScript, js};
 
 use pds2_core::ast::{self, Ident};
+use pds2_core::codec::builder::{int, int_bin, int_cmp, not, unit};
+use pds2_core::codec::{
+	Block, CodecError, CodecIr, CodecLowering, CmpOp, ConstructKind, IntBinOp, IrConst, IrExpr,
+	IrPattern, IrType, LoweringCx, MirScope, Op, SizeCx,
+};
+#[cfg(not(prefer_ir))]
 use pds2_core::generator::layout;
 use pds2_core::hir::{self, HirSpecializerCtx, TypeId};
 use pds2_core::mir::{self, Construction, Expr};
-use pds2_core::specializer::eval::{Args, Target, Val, int_of};
-use pds2_core::specializer::expr::{Elaborator, ValueModel, describe};
-use pds2_core::specializer::reflect::{list_of, use_of, variant_of};
+use pds2_core::specializer::expr::{Elaborator, ValueModel};
+use pds2_core::specializer::reflect::{use_of, variant_of};
+use pds2_core::specializer::{AstHir, BoxCost, VALUE, ViewPolicy, specialization_use};
+#[cfg(not(prefer_ir))]
 use pds2_core::specializer::{
-	CodecCx, AstHir, BoxCost, Embed, FunctionCodegen, LowerCx, Names, StructCodegen,
-	NativeLayout, SlotVisitor, VALUE, ViewPolicy, construct_vec, into_view_vec, vec_of_value, view_vec,
-	visit_specialization, RustRepr, RustCx, RustCodecCx, RustWireCodec,
+	CodecCx, FunctionCodegen, RustCodecCx, RustCx, RustRepr, RustWireCodec,
 };
-use pds2_specializer_bytes::{Encoder, Encoding, Input};
+use pds2_core::struct_ir::{StructEnv, StructIr, StructLowering, SumRepr, Type, Variant};
 use pds2_specializer_protodef::upgrade::{NativeSig, NativeSigVariant, Upgrade, UpgradeCtx};
 
 pub struct EntityMetadataLoop;
 
 pub struct TopBitSetTerminatedArray;
 
-impl NativeLayout for TopBitSetTerminatedArray {
-	fn visit(&self, native: &mir::NativeType, v: &mut dyn SlotVisitor) {
-		visit_specialization(native, VALUE, Embed::Indirect, v);
-	}
-}
-
-impl<R: RustRepr> StructCodegen<Rust, R> for TopBitSetTerminatedArray {
-	fn construct(
-		&self,
-		cx: &LowerCx<Rust>,
-		_id: TypeId,
-		_native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<rust::Tokens> {
-		construct_vec(cx, c)
-	}
-	fn inline_ty(
-		&self,
-		_id: TypeId,
-		native: &mir::NativeType,
-		names: &dyn Names<Rust>,
-	) -> Option<rust::Tokens> {
-		vec_of_value(native, names)
-	}
+impl StructLowering for TopBitSetTerminatedArray {
 	fn view_policy(&self) -> ViewPolicy {
 		ViewPolicy::Composite
 	}
-	fn view_take(&self, _native: &mir::NativeType) -> bool {
-		true
-	}
-	fn view_heap(&self, _native: &mir::NativeType) -> bool {
-		true
-	}
-	fn into_view(&self, ctx: &RustCx) -> Result<Option<rust::Tokens>> {
-		let value = ctx
-			.core
-			.specialization("Value")
-			.context("topBitSetTerminatedArray value")?;
-		Ok(Some(into_view_vec(ctx, value)))
-	}
-	fn declare(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		self.declaration(ctx)
+	fn lower_struct(&self, env: &StructEnv) -> Result<StructIr> {
+		let elem = specialization_use(env.native, VALUE)
+			.ok_or_else(|| anyhow!("topBitSetTerminatedArray value"))?
+			.target;
+		Ok(StructIr::alias(Type::seq(Type::ref_indirect(
+			elem,
+			Some(Ident::new(VALUE)),
+		))))
 	}
 }
 
+pds2_core::delegate_layout_ir!(TopBitSetTerminatedArray);
+pds2_core::delegate_value_model_ir!(TopBitSetTerminatedArray);
+pds2_core::delegate_lean_struct_ir!(TopBitSetTerminatedArray);
+pds2_core::delegate_rust_struct_ir!(TopBitSetTerminatedArray);
+pds2_core::delegate_ts_struct_ir!(TopBitSetTerminatedArray);
+#[cfg(prefer_ir)]
+pds2_core::delegate_rust_codec_ir!(TopBitSetTerminatedArray);
+
+#[cfg(not(prefer_ir))]
 impl<R: RustRepr, C: RustWireCodec<R>> FunctionCodegen<Rust, C, R> for TopBitSetTerminatedArray {
 	fn functions(&self, ctx: &RustCx) -> Result<rust::Tokens> {
 		self.codec_functions(&ctx.of_codec::<C, R>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl TopBitSetTerminatedArray {
-	fn declaration(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		let value_use = ctx
-			.core
-			.specialization_use("Value")
-			.context("topBitSetTerminatedArray value")?;
-		let value = value_use.target;
-		let ty = vec_of_value(ctx.core.native, ctx.core.names).context("topBitSetTerminatedArray type")?;
-		let this = &ctx.this();
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			pub type $this = $ty;
-
-			$(if ctx.converts => $(view_vec(ctx, value)))
-		})
-	}
 	fn codec_functions(&self, ctx: &RustCodecCx) -> Result<rust::Tokens> {
 		let value_use = ctx
 			.core
@@ -220,83 +190,51 @@ impl AstHir for RegistryEntryHolder {
 	}
 }
 
-impl NativeLayout for RegistryEntryHolder {
-	fn visit(&self, native: &mir::NativeType, v: &mut dyn SlotVisitor) {
-		if let Some((name, ty)) = native.fields.first() {
-			v.slot(name, ty.target, Embed::Boxable(BoxCost::Low));
-		}
-	}
-}
-
-impl<R: RustRepr> StructCodegen<Rust, R> for RegistryEntryHolder {
-	fn nominal(&self) -> bool {
+impl StructLowering for RegistryEntryHolder {
+	fn is_nominal(&self) -> bool {
 		true
-	}
-	fn construct(
-		&self,
-		cx: &LowerCx<Rust>,
-		id: TypeId,
-		native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<rust::Tokens> {
-		construct_holder_rust(cx, id, native, c)
 	}
 	fn view_policy(&self) -> ViewPolicy {
 		ViewPolicy::Composite
 	}
-	fn into_view(&self, ctx: &RustCx) -> Result<Option<rust::Tokens>> {
-		let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolder needs an inline field from its body");
-		};
-		let (owned, path) = (&ctx.owned_this(), &ctx.into_path());
-		let inline = ctx.core.slot_new(iname, quote!($(ctx.core.names.into_view_fn(ity_use.target))(v)));
-		Ok(Some(ctx.into_view_fn(quote! {
-			match _0 {
-				$owned::Id(id) => $path::Id(*id),
-				$owned::Inline(v) => $path::Inline($inline),
-			}
-		})))
-	}
-	fn declare(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		self.declaration(ctx)
+	fn lower_struct(&self, env: &StructEnv) -> Result<StructIr> {
+		let varint = specialization_use(env.native, "Id")
+			.ok_or_else(|| anyhow!("registryEntryHolder needs Id"))?
+			.target;
+		let (iname, ity) = env
+			.native
+			.fields
+			.first()
+			.ok_or_else(|| anyhow!("registryEntryHolder needs an inline field from its body"))?;
+		Ok(StructIr::nominal(Type::sum(
+			vec![
+				Variant::with_payload(Ident::new("id"), Type::ref_fixed(varint, None)),
+				Variant::with_payload(
+					Ident::new("inline"),
+					Type::ref_boxable(ity.target, iname.clone(), BoxCost::Low),
+				),
+			],
+			SumRepr::Tagged,
+		)))
 	}
 }
 
+pds2_core::delegate_layout_ir!(RegistryEntryHolder);
+pds2_core::delegate_lean_struct_ir!(RegistryEntryHolder);
+pds2_core::delegate_rust_struct_ir!(RegistryEntryHolder);
+pds2_core::delegate_ts_struct_ir!(RegistryEntryHolder);
+#[cfg(prefer_ir)]
+pds2_core::delegate_rust_codec_ir!(RegistryEntryHolder);
+
+#[cfg(not(prefer_ir))]
 impl<R: RustRepr, C: RustWireCodec<R>> FunctionCodegen<Rust, C, R> for RegistryEntryHolder {
 	fn functions(&self, ctx: &RustCx) -> Result<rust::Tokens> {
 		self.codec_functions(&ctx.of_codec::<C, R>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl RegistryEntryHolder {
-	fn declaration(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		let varint = ctx.core.specialization("Id")?;
-		let owned = &ctx.owned_this();
-		// the projected use-site body field is the inline (id 0) representation
-		let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolder needs an inline field from its body");
-		};
-		let ity = ity_use.target;
-		let view_inline = ctx.core.slot_new(iname, quote!($(ctx.core.names.view_fn(ity))(v)));
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			#[derive(Debug, Clone, PartialEq)]
-			pub enum $(ctx.nominal()) {
-				Id($(ctx.core.names.ty(varint))),
-				Inline($(ctx.core.slot_ty(iname, ity))),
-			}
-
-			$(if ctx.converts =>
-				pub fn view<'i>(_0: &'i $owned) -> Ty<'i> {
-					match _0 {
-						$owned::Id(id) => Ty::Id(*id),
-						$owned::Inline(v) => Ty::Inline($view_inline),
-					}
-				}
-			)
-		})
-	}
 	fn codec_functions(&self, ctx: &RustCodecCx) -> Result<rust::Tokens> {
 		let varint = ctx.core.specialization("Id")?;
 		let (_, poutput, presult) = ctx.io();
@@ -488,88 +426,57 @@ impl AstHir for RegistryEntryHolderSet {
 	}
 }
 
-impl NativeLayout for RegistryEntryHolderSet {
-	fn visit(&self, native: &mir::NativeType, v: &mut dyn SlotVisitor) {
-		if let Some((name, ty)) = native.fields.first() {
-			v.slot(name, ty.target, Embed::Boxable(BoxCost::Low));
-		}
-	}
-}
-
-impl<R: RustRepr> StructCodegen<Rust, R> for RegistryEntryHolderSet {
-	fn nominal(&self) -> bool {
+impl StructLowering for RegistryEntryHolderSet {
+	fn is_nominal(&self) -> bool {
 		true
-	}
-	fn construct(
-		&self,
-		cx: &LowerCx<Rust>,
-		id: TypeId,
-		native: &mir::NativeType,
-		c: &mir::Construction,
-	) -> Result<rust::Tokens> {
-		construct_holder_rust(cx, id, native, c)
 	}
 	fn view_policy(&self) -> ViewPolicy {
 		ViewPolicy::Composite
 	}
-	fn view_heap(&self, _native: &mir::NativeType) -> bool {
-		true
-	}
 	fn view_moves(&self) -> bool {
 		true
 	}
-	fn into_view(&self, ctx: &RustCx) -> Result<Option<rust::Tokens>> {
-		let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolderSet needs a named field from its body");
-		};
-		let (owned, path) = (&ctx.owned_this(), &ctx.into_path());
-		let named = ctx.core.slot_new(nname, quote!($(ctx.core.names.into_view_fn(nty_use.target))(v)));
-		Ok(Some(ctx.into_view_fn(quote! {
-			match _0 {
-				$owned::Named(v) => $path::Named($named),
-				$owned::Ids(ids) => $path::Ids(::core::mem::take(ids)),
-			}
-		})))
-	}
-	fn declare(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		self.declaration(ctx)
+	fn lower_struct(&self, env: &StructEnv) -> Result<StructIr> {
+		let varint = specialization_use(env.native, "Id")
+			.ok_or_else(|| anyhow!("registryEntryHolderSet needs Id"))?
+			.target;
+		let (nname, nty) = env
+			.native
+			.fields
+			.first()
+			.ok_or_else(|| anyhow!("registryEntryHolderSet needs a named field from its body"))?;
+		Ok(StructIr::nominal(Type::sum(
+			vec![
+				Variant::with_payload(
+					Ident::new("named"),
+					Type::ref_boxable(nty.target, nname.clone(), BoxCost::Low),
+				),
+				Variant::with_payload(
+					Ident::new("ids"),
+					Type::seq(Type::ref_indirect(varint, None)),
+				),
+			],
+			SumRepr::Tagged,
+		)))
 	}
 }
 
+pds2_core::delegate_layout_ir!(RegistryEntryHolderSet);
+pds2_core::delegate_lean_struct_ir!(RegistryEntryHolderSet);
+pds2_core::delegate_rust_struct_ir!(RegistryEntryHolderSet);
+pds2_core::delegate_ts_struct_ir!(RegistryEntryHolderSet);
+#[cfg(prefer_ir)]
+pds2_core::delegate_rust_codec_ir!(RegistryEntryHolderSet);
+
+#[cfg(not(prefer_ir))]
 impl<R: RustRepr, C: RustWireCodec<R>> FunctionCodegen<Rust, C, R> for RegistryEntryHolderSet {
 	fn functions(&self, ctx: &RustCx) -> Result<rust::Tokens> {
 		self.codec_functions(&ctx.of_codec::<C, R>())
 	}
 }
 
+#[cfg(not(prefer_ir))]
 impl RegistryEntryHolderSet {
-	fn declaration(&self, ctx: &RustCx) -> Result<rust::Tokens> {
-		let varint = ctx.core.specialization("Id")?;
-		let owned = &ctx.owned_this();
-		let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
-			bail!("registryEntryHolderSet needs a named field from its body");
-		};
-		let nty = nty_use.target;
-		let view_named = ctx.core.slot_new(nname, quote!($(ctx.core.names.view_fn(nty))(v)));
-		Ok(quote! {
-			$((ctx.code.args_struct)())
-
-			#[derive(Debug, Clone, PartialEq)]
-			pub enum $(ctx.nominal()) {
-				Named($(ctx.core.slot_ty(nname, nty))),
-				Ids(Vec<$(ctx.core.names.ty(varint))>),
-			}
-
-			$(if ctx.converts =>
-				pub fn view<'i>(_0: &'i $owned) -> Ty<'i> {
-					match _0 {
-						$owned::Named(v) => Ty::Named($view_named),
-						$owned::Ids(ids) => Ty::Ids(ids.clone()),
-					}
-				}
-			)
-		})
-	}
 	fn codec_functions(&self, ctx: &RustCodecCx) -> Result<rust::Tokens> {
 		let varint = ctx.core.specialization("Id")?;
 		let (_, poutput, presult) = ctx.io();
@@ -672,64 +579,6 @@ impl Upgrade for RegistryEntryHolderSet {
 	}
 }
 
-impl Encoder for TopBitSetTerminatedArray {
-	fn encode(&self, cx: &Encoding, v: &Val, out: &mut Vec<u8>) -> Result<()> {
-		let items = list_of(v.c)?;
-		ensure!(
-			!items.is_empty(),
-			"a top-bit terminated array needs at least one item"
-		);
-		let value = use_of(v.native, VALUE)?;
-		for (i, item) in items.iter().enumerate() {
-			let mut buf = Vec::new();
-			cx.encode_use(value, item, &v.scope(), &mut buf)
-				.with_context(|| format!("item {i}"))?;
-			let first = buf
-				.first_mut()
-				.ok_or_else(|| anyhow!("item {i} encodes to no bytes"))?;
-			ensure!(*first & 0x80 == 0, "item {i} already sets the top bit");
-			if i + 1 < items.len() {
-				*first |= 0x80;
-			}
-			out.extend(buf);
-		}
-		Ok(())
-	}
-	fn decode(&self, cx: &Encoding, t: &Target, input: &mut Input) -> Result<Construction> {
-		let value = use_of(t.native, VALUE)?;
-		let mut items = Vec::new();
-		loop {
-			let mut masked = input.peek().to_vec();
-			let first = masked.first_mut().ok_or_else(|| {
-				anyhow!("byte {}: item {} is missing", input.position(), items.len())
-			})?;
-			let more = *first & 0x80 != 0;
-			*first &= 0x7f;
-			let mut item_input = Input::at(&masked, input.position());
-			let item = cx
-				.decode_use(value, &t.scope(), &mut item_input)
-				.with_context(|| format!("item {}", items.len()))?;
-			input.take(item_input.offset())?;
-			items.push(item);
-			if !more {
-				return Ok(Construction::List(items));
-			}
-		}
-	}
-}
-
-impl ValueModel for TopBitSetTerminatedArray {
-	fn construct(
-		&self,
-		cx: &Elaborator,
-		id: TypeId,
-		native: &mir::NativeType,
-		value: &Expr,
-	) -> Result<Construction> {
-		pds2_core::specializer::list_value(cx, id, native, value)
-	}
-}
-
 fn holder_value(
 	cx: &Elaborator,
 	id: TypeId,
@@ -824,52 +673,6 @@ fn holder_literal(
 	Ok(Expr::Record(vec![(key, cx.literal(value)?)]))
 }
 
-impl Encoder for RegistryEntryHolder {
-	fn min_size(&self, cx: &Encoding, _id: TypeId, native: &mir::NativeType) -> usize {
-		pds2_core::specializer::specialization_use(native, "Id")
-			.map_or(0, |id| cx.min_size(id.target))
-	}
-	fn encode(&self, cx: &Encoding, v: &Val, out: &mut Vec<u8>) -> Result<()> {
-		let varint = use_of(v.native, "Id")?.target;
-		match variant_of(v.c)? {
-			(k, [id]) if k.as_str() == "id" => {
-				let n = int_of(id).ok_or_else(|| anyhow!("id {} is not a number", describe(id)))?;
-				cx.encode_number(varint, n + 1, out)
-			}
-			(_, [value]) => {
-				cx.encode_number(varint, 0, out)?;
-				let (_, ty) = v
-					.native
-					.fields
-					.first()
-					.ok_or_else(|| anyhow!("no body field"))?;
-				cx.encode_use(ty, value, &v.scope(), out)
-			}
-			(k, p) => bail!("registryEntryHolder variant {k:?} with {} values", p.len()),
-		}
-	}
-	fn decode(&self, cx: &Encoding, t: &Target, input: &mut Input) -> Result<Construction> {
-		let varint = use_of(t.native, "Id")?.target;
-		let n = cx.decode(varint, &Args::new(), input)?;
-		match int_of(&n) {
-			Some(0) => {
-				let (_, ty) = t
-					.native
-					.fields
-					.first()
-					.ok_or_else(|| anyhow!("no body field"))?;
-				let value = cx.decode_use(ty, &t.scope(), input)?;
-				Ok(Construction::Variant(Ident::new("inline"), vec![value]))
-			}
-			Some(n) => Ok(Construction::Variant(
-				Ident::new("id"),
-				vec![cx.number(varint, n - 1)?],
-			)),
-			None => bail!("{} is not a number", describe(&n)),
-		}
-	}
-}
-
 impl ValueModel for RegistryEntryHolderSet {
 	fn construct(
 		&self,
@@ -891,62 +694,397 @@ impl ValueModel for RegistryEntryHolderSet {
 	}
 }
 
-impl Encoder for RegistryEntryHolderSet {
-	fn min_size(&self, cx: &Encoding, _id: TypeId, native: &mir::NativeType) -> usize {
+impl CodecLowering for TopBitSetTerminatedArray {
+	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
+		let value = cx.specialization_use(VALUE)?;
+
+		let enc_scope = MirScope::for_self(cx.id);
+		let mut enc = cx.block();
+		let items = enc.let_val(
+			"items",
+			IrType::List(Box::new(IrType::Pds(value.target))),
+			IrExpr::AsList(Box::new(IrExpr::SelfVal)),
+		);
+		let total = enc.let_val("total", IrType::INT, IrExpr::Len(Box::new(items.clone())));
+		let empty_err = match cx.thrown_id("EmptyArray") {
+			Ok(ty) => CodecError::Thrown {
+				ty,
+				value: None,
+				context: Some("a top-bit terminated array needs at least one item".to_owned()),
+			},
+			Err(_) => CodecError::message("a top-bit terminated array needs at least one item"),
+		};
+		let top_bit_err = |msg: &str| match cx.thrown_id("ElementTopBitSet") {
+			Ok(ty) => CodecError::Thrown {
+				ty,
+				value: None,
+				context: Some(msg.to_owned()),
+			},
+			Err(_) => CodecError::message(msg),
+		};
+		enc.guard(int_cmp(CmpOp::Gt, total.clone(), int(0)), empty_err);
+		enc.for_each(items, "item", IrType::Pds(value.target), |b, item, idx| {
+			let mut cap = b.sub();
+			cx.encode_use(&mut cap, value, item, &enc_scope)?;
+			let buf = b.let_(
+				"buf",
+				IrType::Bytes,
+				Op::CaptureEncode {
+					wire: pds2_core::specializer::Wire::Bytes,
+					body: cap.finish_unit(),
+				},
+			);
+			b.guard(
+				int_cmp(CmpOp::Gt, IrExpr::Len(Box::new(buf.clone())), int(0)),
+				top_bit_err("item encodes to no bytes"),
+			);
+			let first = b.let_val(
+				"first",
+				IrType::INT,
+				IrExpr::Index {
+					target: Box::new(buf.clone()),
+					index: Box::new(int(0)),
+				},
+			);
+			b.guard(
+				int_cmp(
+					CmpOp::Eq,
+					int_bin(IntBinOp::BitAnd, first.clone(), int(0x80)),
+					int(0),
+				),
+				top_bit_err("item already sets the top bit"),
+			);
+			let out_buf = IrExpr::Cond {
+				cond: Box::new(int_cmp(
+					CmpOp::Lt,
+					int_bin(IntBinOp::Add, idx, int(1)),
+					total.clone(),
+				)),
+				then_val: Box::new(IrExpr::WithByteAt {
+					bytes: Box::new(buf.clone()),
+					index: Box::new(int(0)),
+					val: Box::new(int_bin(IntBinOp::BitOr, first, int(0x80))),
+				}),
+				else_val: Box::new(buf),
+			};
+			b.do_(Op::WriteBytes(out_buf));
+			Ok(())
+		})?;
+
+		let dec_scope = MirScope::empty();
+		let mut dec = cx.block();
+		let items = dec.let_mut(
+			"items",
+			IrType::List(Box::new(IrType::Pds(value.target))),
+			IrExpr::Const(IrConst::EmptyList(IrType::Pds(value.target))),
+		);
+		let mut loop_blk = dec.sub();
+		let rest_var = cx.fresh_var();
+		let mut peek = loop_blk.sub();
+		peek.guard(
+			int_cmp(
+				CmpOp::Gt,
+				IrExpr::Len(Box::new(IrExpr::Var(rest_var))),
+				int(0),
+			),
+			CodecError::runtime_ctx("NotEnoughData", "top-bit terminated item is missing"),
+		);
+		let first = peek.let_val(
+			"first",
+			IrType::INT,
+			IrExpr::Index {
+				target: Box::new(IrExpr::Var(rest_var)),
+				index: Box::new(int(0)),
+			},
+		);
+		let more = peek.let_val(
+			"more",
+			IrType::Bool,
+			int_cmp(
+				CmpOp::Ne,
+				int_bin(IntBinOp::BitAnd, first.clone(), int(0x80)),
+				int(0),
+			),
+		);
+		let masked = peek.let_val(
+			"masked",
+			IrType::Bytes,
+			IrExpr::WithByteAt {
+				bytes: Box::new(IrExpr::Var(rest_var)),
+				index: Box::new(int(0)),
+				val: Box::new(int_bin(IntBinOp::BitAnd, first, int(0x7f))),
+			},
+		);
+		let mut sub = peek.sub();
+		let item = cx.decode_use(&mut sub, "item", value, &dec_scope)?;
+		let decoded = peek.let_(
+			"decoded",
+			IrType::Tuple(vec![IrType::Pds(value.target), IrType::INT]),
+			Op::DecodeFrom {
+				wire: pds2_core::specializer::Wire::Bytes,
+				buf: masked,
+				body: sub.finish(item),
+			},
+		);
+		let item_val = IrExpr::TupleGet {
+			tuple: Box::new(decoded.clone()),
+			index: 0,
+		};
+		let consumed = IrExpr::TupleGet {
+			tuple: Box::new(decoded),
+			index: 1,
+		};
+		let step = loop_blk.let_(
+			"step",
+			IrType::Tuple(vec![IrType::Pds(value.target), IrType::Bool]),
+			Op::PeekAndConsume {
+				rest_var,
+				body: peek.finish(IrExpr::Tuple(vec![
+					IrExpr::Tuple(vec![item_val, more]),
+					consumed,
+				])),
+			},
+		);
+		loop_blk.assign(
+			items,
+			IrExpr::ListPush {
+				list: Box::new(IrExpr::Var(items)),
+				item: Box::new(IrExpr::TupleGet {
+					tuple: Box::new(step.clone()),
+					index: 0,
+				}),
+			},
+		);
+		loop_blk.if_then(
+			not(IrExpr::TupleGet {
+				tuple: Box::new(step),
+				index: 1,
+			}),
+			|b| {
+				b.break_(unit());
+				Ok(())
+			},
+		)?;
+		dec.do_(Op::Loop {
+			body: loop_blk.finish_unit(),
+		});
+		let ret = IrExpr::Construct {
+			ty: cx.id,
+			kind: ConstructKind::ListExpr(Box::new(IrExpr::Var(items))),
+		};
+		Ok(cx.ir(enc.finish_unit(), dec.finish(ret)))
+	}
+}
+
+impl CodecLowering for RegistryEntryHolder {
+	fn min_size(&self, cx: &SizeCx, _id: TypeId, native: &mir::NativeType) -> usize {
 		pds2_core::specializer::specialization_use(native, "Id")
 			.map_or(0, |id| cx.min_size(id.target))
 	}
-	fn encode(&self, cx: &Encoding, v: &Val, out: &mut Vec<u8>) -> Result<()> {
-		let varint = use_of(v.native, "Id")?.target;
-		match variant_of(v.c)? {
-			(k, [Expr::List(ids)]) if k.as_str() == "ids" => {
-				cx.encode_number(varint, ids.len() as i128 + 1, out)?;
-				for id in ids {
-					cx.encode(id, &Args::new(), out)?;
-				}
-				Ok(())
-			}
-			(_, [value]) => {
-				cx.encode_number(varint, 0, out)?;
-				let (_, ty) = v
-					.native
-					.fields
-					.first()
-					.ok_or_else(|| anyhow!("no body field"))?;
-				cx.encode_use(ty, value, &v.scope(), out)
-			}
-			(k, p) => bail!(
-				"registryEntryHolderSet variant {k:?} with {} values",
-				p.len()
+	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
+		let varint = cx.specialization_use("Id")?.target;
+		let (_, body_ty) = cx
+			.native
+			.fields
+			.first()
+			.ok_or_else(|| anyhow!("no body field"))?;
+
+		let enc_scope = MirScope::for_self(cx.id);
+		let mut enc = cx.block();
+		let id_var = cx.fresh_var();
+		let mut id_blk = enc.sub();
+		cx.encode_type(
+			&mut id_blk,
+			varint,
+			IrExpr::Number {
+				ty: varint,
+				val: Box::new(int_bin(
+					IntBinOp::Add,
+					IrExpr::AsInt(Box::new(IrExpr::Var(id_var))),
+					int(1),
+				)),
+			},
+		)?;
+		let val_var = cx.fresh_var();
+		let mut inline_blk = enc.sub();
+		cx.encode_type(
+			&mut inline_blk,
+			varint,
+			IrExpr::Number {
+				ty: varint,
+				val: Box::new(int(0)),
+			},
+		)?;
+		cx.encode_use(&mut inline_blk, body_ty, IrExpr::Var(val_var), &enc_scope)?;
+		enc.do_(Op::Match {
+			scrutinee: IrExpr::SelfVal,
+			arms: vec![
+				(
+					IrPattern::Variant {
+						name: Ident::new("id"),
+						payloads: vec![IrPattern::Bind(id_var, IrType::Pds(varint))],
+					},
+					id_blk.finish_unit(),
+				),
+				(
+					IrPattern::Variant {
+						name: Ident::new("inline"),
+						payloads: vec![IrPattern::Bind(val_var, IrType::Pds(body_ty.target))],
+					},
+					inline_blk.finish_unit(),
+				),
+			],
+		});
+
+		let dec_scope = MirScope::empty();
+		let mut dec = cx.block();
+		let n_raw = cx.decode_type(&mut dec, "n_raw", varint)?;
+		let n = dec.let_val("n", IrType::INT, IrExpr::AsInt(Box::new(n_raw)));
+		let mut inline_dec = dec.sub();
+		let value = cx.decode_use(&mut inline_dec, "value", body_ty, &dec_scope)?;
+		let id_dec = Block::ret(IrExpr::Construct {
+			ty: cx.id,
+			kind: ConstructKind::Variant(
+				Ident::new("id"),
+				vec![IrExpr::Number {
+					ty: varint,
+					val: Box::new(int_bin(IntBinOp::Sub, n.clone(), int(1))),
+				}],
 			),
-		}
+		});
+		let ret = dec.let_(
+			"holder",
+			IrType::Pds(cx.id),
+			Op::If {
+				cond: int_cmp(CmpOp::Eq, n, int(0)),
+				then_blk: inline_dec.finish(IrExpr::Construct {
+					ty: cx.id,
+					kind: ConstructKind::Variant(Ident::new("inline"), vec![value]),
+				}),
+				else_blk: id_dec,
+			},
+		);
+		Ok(cx.ir(enc.finish_unit(), dec.finish(ret)))
 	}
-	fn decode(&self, cx: &Encoding, t: &Target, input: &mut Input) -> Result<Construction> {
-		let varint = use_of(t.native, "Id")?.target;
-		let n = cx.decode(varint, &Args::new(), input)?;
-		match cx.count(&n)? {
-			0 => {
-				let (_, ty) = t
-					.native
-					.fields
-					.first()
-					.ok_or_else(|| anyhow!("no body field"))?;
-				let value = cx.decode_use(ty, &t.scope(), input)?;
-				Ok(Construction::Variant(Ident::new("named"), vec![value]))
-			}
-			n => {
-				let ids = (0..n - 1)
-					.map(|i| {
-						cx.decode(varint, &Args::new(), input)
-							.with_context(|| format!("id {i}"))
-					})
-					.collect::<Result<_>>()?;
-				Ok(Construction::Variant(
-					Ident::new("ids"),
-					vec![Expr::List(ids)],
-				))
-			}
-		}
+}
+
+impl CodecLowering for RegistryEntryHolderSet {
+	fn min_size(&self, cx: &SizeCx, _id: TypeId, native: &mir::NativeType) -> usize {
+		pds2_core::specializer::specialization_use(native, "Id")
+			.map_or(0, |id| cx.min_size(id.target))
+	}
+	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
+		let varint = cx.specialization_use("Id")?.target;
+		let (_, body_ty) = cx
+			.native
+			.fields
+			.first()
+			.ok_or_else(|| anyhow!("no body field"))?;
+
+		let enc_scope = MirScope::for_self(cx.id);
+		let mut enc = cx.block();
+		let ids_var = cx.fresh_var();
+		let mut ids_blk = enc.sub();
+		let ids = ids_blk.let_val(
+			"ids",
+			IrType::List(Box::new(IrType::Pds(varint))),
+			IrExpr::AsList(Box::new(IrExpr::Var(ids_var))),
+		);
+		cx.encode_type(
+			&mut ids_blk,
+			varint,
+			IrExpr::Number {
+				ty: varint,
+				val: Box::new(int_bin(
+					IntBinOp::Add,
+					IrExpr::Len(Box::new(ids.clone())),
+					int(1),
+				)),
+			},
+		)?;
+		ids_blk.for_each(ids, "id", IrType::Pds(varint), |b, id, _| {
+			cx.encode_type(b, varint, id)
+		})?;
+		let val_var = cx.fresh_var();
+		let mut named_blk = enc.sub();
+		cx.encode_type(
+			&mut named_blk,
+			varint,
+			IrExpr::Number {
+				ty: varint,
+				val: Box::new(int(0)),
+			},
+		)?;
+		cx.encode_use(&mut named_blk, body_ty, IrExpr::Var(val_var), &enc_scope)?;
+		enc.do_(Op::Match {
+			scrutinee: IrExpr::SelfVal,
+			arms: vec![
+				(
+					IrPattern::Variant {
+						name: Ident::new("ids"),
+						payloads: vec![IrPattern::Bind(
+							ids_var,
+							IrType::List(Box::new(IrType::Pds(varint))),
+						)],
+					},
+					ids_blk.finish_unit(),
+				),
+				(
+					IrPattern::Variant {
+						name: Ident::new("named"),
+						payloads: vec![IrPattern::Bind(val_var, IrType::Pds(body_ty.target))],
+					},
+					named_blk.finish_unit(),
+				),
+			],
+		});
+
+		let dec_scope = MirScope::empty();
+		let mut dec = cx.block();
+		let n_raw = cx.decode_type(&mut dec, "n_raw", varint)?;
+		let n = dec.let_val("n", IrType::INT, IrExpr::AsInt(Box::new(n_raw)));
+		dec.guard(
+			int_cmp(CmpOp::Ge, n.clone(), int(0)),
+			CodecError::runtime_ctx("InvalidLength", "count is negative"),
+		);
+		let mut named_dec = dec.sub();
+		let value = cx.decode_use(&mut named_dec, "value", body_ty, &dec_scope)?;
+		let mut ids_dec = dec.sub();
+		let ids = ids_dec.let_mut(
+			"ids",
+			IrType::List(Box::new(IrType::Pds(varint))),
+			IrExpr::Const(IrConst::EmptyList(IrType::Pds(varint))),
+		);
+		ids_dec.repeat(int_bin(IntBinOp::Sub, n.clone(), int(1)), |b, _| {
+			let id = cx.decode_type(b, "id", varint)?;
+			b.assign(
+				ids,
+				IrExpr::ListPush {
+					list: Box::new(IrExpr::Var(ids)),
+					item: Box::new(id),
+				},
+			);
+			Ok(())
+		})?;
+		let ret = dec.let_(
+			"set",
+			IrType::Pds(cx.id),
+			Op::If {
+				cond: int_cmp(CmpOp::Eq, n, int(0)),
+				then_blk: named_dec.finish(IrExpr::Construct {
+					ty: cx.id,
+					kind: ConstructKind::Variant(Ident::new("named"), vec![value]),
+				}),
+				else_blk: ids_dec.finish(IrExpr::Construct {
+					ty: cx.id,
+					kind: ConstructKind::Variant(
+						Ident::new("ids"),
+						vec![IrExpr::PdsList(Box::new(IrExpr::Var(ids)))],
+					),
+				}),
+			},
+		);
+		Ok(cx.ir(enc.finish_unit(), dec.finish(ret)))
 	}
 }
 
@@ -956,49 +1094,4 @@ fn holder_slot(native: &mir::NativeType) -> Result<&Ident> {
 		.first()
 		.map(|(n, _)| n)
 		.ok_or_else(|| anyhow!("holder without a body field"))
-}
-
-pub fn construct_holder_rust(
-	cx: &LowerCx<Rust>,
-	id: TypeId,
-	native: &mir::NativeType,
-	c: &Construction,
-) -> Result<rust::Tokens> {
-	let (kind, payload) = variant_of(c)?;
-	let ty = cx.names.ty(id);
-	Ok(match (kind.as_str(), payload) {
-		("id", [n]) => layout::call(quote!($ty::Id), vec![(cx.lower)(n)?]),
-		("ids", [list]) => layout::call(quote!($ty::Ids), vec![(cx.lower)(list)?]),
-		("inline", [v]) => layout::call(
-			quote!($ty::Inline),
-			vec![cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?)],
-		),
-		("named", [v]) => layout::call(
-			quote!($ty::Named),
-			vec![cx.names.slot_new(id, holder_slot(native)?, (cx.lower)(v)?)],
-		),
-		(k, p) => bail!("holder variant {k:?} with {} values", p.len()),
-	})
-}
-
-pub fn holder_payload_js(
-	cx: &LowerCx<JavaScript>,
-	c: &Construction,
-	typed_ids: Option<&'static str>,
-) -> Result<(String, js::Tokens)> {
-	let (kind, payload) = variant_of(c)?;
-	let [value] = payload else {
-		bail!("holder variant {kind:?} with {} values", payload.len());
-	};
-	let value = match (kind.as_str(), value, typed_ids) {
-		("ids", Expr::List(items), Some(array)) => {
-			let items = items
-				.iter()
-				.map(|i| (cx.lower)(i))
-				.collect::<Result<Vec<_>>>()?;
-			quote!(new $array($(layout::array("[", items))))
-		}
-		_ => (cx.lower)(value)?,
-	};
-	Ok((kind.as_str().to_owned(), value))
 }

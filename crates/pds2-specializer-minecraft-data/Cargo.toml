@@ -13,3 +13,9 @@ pds2-specializer-bytes.workspace = true
 pds2-specializer-generic.workspace = true
 pds2-specializer-protodef.workspace = true
 serde_json.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(prefer_ir)'] }
