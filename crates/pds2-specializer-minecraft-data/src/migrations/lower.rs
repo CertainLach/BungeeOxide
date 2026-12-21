@@ -7,17 +7,10 @@ use pds2_core::definition::{LowerCtx, Lowered};
 use super::rules::{parse_every, parse_migration};
 use super::{MigrationsData, Version};
 
-fn first_name(item: &Item) -> Option<String> {
-	match item.args.positional().first()? {
-		Value::Item(i) => Some(i.name.item.as_str().to_owned()),
-		_ => None,
-	}
-}
-
 fn package<'r>(root: &'r Block, name: &str) -> Option<&'r Block> {
 	root.statements.iter().find_map(|s| {
 		let head = s.head()?;
-		(head.head_name() == Some("package") && first_name(head).as_deref() == Some(name))
+		(head.head_name() == Some("package") && head.first_name() == Some(name))
 			.then_some(&head.block)
 	})
 }
@@ -75,7 +68,7 @@ fn snapshots(attributes: &Attributes) -> Result<Vec<(i32, String)>> {
 fn defs(block: &Block, ns: &mut Vec<String>, out: &mut Vec<String>) {
 	for stmt in &block.statements {
 		let Some(head) = stmt.head() else { continue };
-		let Some(name) = first_name(head) else {
+		let Some(name) = head.first_name().map(str::to_owned) else {
 			continue;
 		};
 		match head.head_name() {

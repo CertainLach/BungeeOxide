@@ -4,6 +4,10 @@ expression: "format!(\"=== /host/src/convert.rs ===\\n{}\\n=== mc-v3/src/lib.rs 
 ---
 === /host/src/convert.rs ===
 #![allow(unreachable_code)]
+
+use std::fmt;
+use std::str::FromStr;
+
 pub const VERSIONS: &[&str] = &["1", "2", "3"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -59,13 +63,13 @@ impl Version {
 	}
 }
 
-impl std::fmt::Display for Version {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl fmt::Display for Version {
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		f.write_str(self.name())
 	}
 }
 
-impl std::str::FromStr for Version {
+impl FromStr for Version {
 	type Err = String;
 
 	fn from_str(name: &str) -> Result<Self, String> {

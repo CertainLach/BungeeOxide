@@ -5,7 +5,7 @@ use pds2_core::ast::{self, Ident};
 use pds2_core::codec::builder::{int, int_bin, int_cmp};
 use pds2_core::codec::{
 	Block, CodecError, CodecIr, CodecLowering, CmpOp, ConstructKind, IntBinOp, IrConst, IrExpr,
-	IrPattern, IrType, LoweringCx, MirScope, Op, SizeCx,
+	IrPattern, IrType, LoweringCx, MirScope, Op,
 };
 use pds2_core::hir::{self, HirSpecializerCtx, TypeId};
 use pds2_core::mir::{self, Construction, Expr};
@@ -229,9 +229,6 @@ impl ValueModel for RegistryEntryHolder {
 }
 
 impl CodecLowering for RegistryEntryHolder {
-	fn min_size(&self, cx: &SizeCx, _id: TypeId, native: &mir::NativeType) -> usize {
-		specialization_use(native, "Id").map_or(0, |id| cx.min_size(id.target))
-	}
 	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
 		let varint = cx.specialization_use("Id")?.target;
 		let (_, body_ty) = cx
@@ -410,9 +407,6 @@ impl ValueModel for RegistryEntryHolderSet {
 }
 
 impl CodecLowering for RegistryEntryHolderSet {
-	fn min_size(&self, cx: &SizeCx, _id: TypeId, native: &mir::NativeType) -> usize {
-		specialization_use(native, "Id").map_or(0, |id| cx.min_size(id.target))
-	}
 	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
 		let varint = cx.specialization_use("Id")?.target;
 		let (_, body_ty) = cx

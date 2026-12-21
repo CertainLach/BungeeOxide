@@ -2,7 +2,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, anyhow, bail, ensure};
-use genco::lang::rust;
+use genco::lang::{Rust, rust};
 use genco::prelude::*;
 use pds2_core::ast::{FieldRefSegment, Ident, Value};
 use pds2_core::generator::common::scalar_of;
@@ -13,7 +13,7 @@ use pds2_core::generator::rust::{DefinitionRustCtx, RustNames};
 use pds2_core::hir::TypeId;
 use pds2_core::mir::{self, Expr, FieldItem, TypeKind, TypeMap};
 use pds2_core::specializer::expr::Elaborator;
-use pds2_core::specializer::{VALUE, specialization_use};
+use pds2_core::specializer::{Scalar, VALUE, specialization_use};
 use pds2_specializer_protodef::{container, union};
 
 use super::rules::{Action, Rules, merge_rules};
@@ -283,7 +283,7 @@ impl<'a> Gen<'a> {
 		};
 		if let Some(fields) = stored_fields(self.types, id) {
 			for (name, ty) in fields {
-				let ident = pds2_core::ast::Ident::new(&name);
+				let ident = Ident::new(&name);
 				let value = Place {
 					t: quote!($(place.base()).$(self.names.field(id, &name))),
 					deref: if self.names.boxed(id, &ident) { 1 } else { 0 },
@@ -343,7 +343,7 @@ impl<'a> Gen<'a> {
 			}
 			return;
 		}
-		let slot = pds2_core::ast::Ident::new(VALUE);
+		let slot = Ident::new(VALUE);
 		let mut body = Vec::new();
 		match kind_of(self.types, id) {
 			Some("array" | "terminated" | "entityMetadataLoop" | "topBitSetTerminatedArray") => {
@@ -418,7 +418,7 @@ impl<'a> Gen<'a> {
 
 	fn numeric(&self, id: TypeId) -> bool {
 		scalar_of(self.types, id)
-			.is_some_and(|s| s.is_number() || s == pds2_core::specializer::Scalar::Bool)
+			.is_some_and(|s| s.is_number() || s == Scalar::Bool)
 	}
 
 	fn fresh(&self, step: &Step, dir: Dir, to: TypeId) -> String {
@@ -440,7 +440,7 @@ impl<'a> Gen<'a> {
 	}
 
 	fn cast(&self, value: rust::Tokens, to: TypeId) -> rust::Tokens {
-		if scalar_of(self.types, to) == Some(pds2_core::specializer::Scalar::Bool) {
+		if scalar_of(self.types, to) == Some(Scalar::Bool) {
 			quote!($value != 0)
 		} else {
 			quote!($value as $(self.names.ty(to)))
@@ -527,7 +527,7 @@ impl<'a> Gen<'a> {
 			}
 			Value::Item(item) if item.args.is_empty() => match item.name.item.as_str() {
 				"true" => Expr::Const(mir::Value::Bool(true)),
-				"self" => Expr::Var(pds2_core::ast::Ident::new("_0"), self.resolve(src)),
+				"self" => Expr::Var(Ident::new("_0"), self.resolve(src)),
 				"false" => Expr::Const(mir::Value::Bool(false)),
 				_ => Expr::Const(mir::Value::UnionDescriminator(item.name.item.clone())),
 			},
@@ -826,7 +826,7 @@ impl<'a> Gen<'a> {
 			}
 			(Some("option"), Some("option")) => {
 				let (ef, et) = (self.element(from)?, self.element(to)?);
-				let slot = pds2_core::ast::Ident::new(VALUE);
+				let slot = Ident::new(VALUE);
 				let unbox = if self.names.boxed(from, &slot) {
 					quote!(*x)
 				} else {
@@ -1128,7 +1128,7 @@ impl<'a> Gen<'a> {
 					}
 					None => {
 						let nested = r.updated.get(&newer);
-						let unbox = if self.names.boxed(from, &pds2_core::ast::Ident::new(&s)) {
+						let unbox = if self.names.boxed(from, &Ident::new(&s)) {
 							quote!(*$(self.names.field(from, &s)))
 						} else {
 							quote!($(self.names.field(from, &s)))
@@ -1153,7 +1153,7 @@ impl<'a> Gen<'a> {
 						}
 					}
 				};
-				let value = if self.names.boxed(to, &pds2_core::ast::Ident::new(d)) {
+				let value = if self.names.boxed(to, &Ident::new(d)) {
 					quote!(Box::new($value))
 				} else {
 					value
@@ -1175,7 +1175,7 @@ impl<'a> Gen<'a> {
 				self.used(rule_key(kind, d));
 				let v = self.field_value(action, from, *dty, &field_at)?;
 				computed.push(quote!(let $(&local) = $v;));
-				let value = if self.names.boxed(to, &pds2_core::ast::Ident::new(d)) {
+				let value = if self.names.boxed(to, &Ident::new(d)) {
 					quote!(Box::new($(&local)))
 				} else {
 					quote!($(&local))
@@ -2007,7 +2007,7 @@ pub fn generate(
 			.filter(|v| v.ends_with("ToClient"))
 			.map(|v| quote!(Root::$v))
 			.collect();
-		let width = <genco::lang::Rust as layout::Layout>::CALL_WIDTH;
+		let width = <Rust as layout::Layout>::CALL_WIDTH;
 		match layout::flat_width(&pats, " | ".len()) {
 			Some(w) if "self, ".len() + w <= width => layout::call(
 				quote!(matches!),
@@ -2078,13 +2078,13 @@ pub fn generate(
 			}
 		}
 
-		impl std::fmt::Display for Version {
-			fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		impl fmt::Display for Version {
+			fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 				f.write_str(self.name())
 			}
 		}
 
-		impl std::str::FromStr for Version {
+		impl FromStr for Version {
 			type Err = String;
 
 			fn from_str(name: &str) -> Result<Self, String> {
@@ -2263,6 +2263,10 @@ pub fn generate(
 	};
 	Ok(quote! {
 		$("#![allow(unreachable_code)]")
+
+		use std::fmt;
+		use std::str::FromStr;
+
 		$file
 	})
 }

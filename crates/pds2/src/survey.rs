@@ -61,13 +61,6 @@ fn format_statement(stmt: &Statement) -> String {
 	statement_text(stmt)
 }
 
-fn first_name(item: &Item) -> Option<String> {
-	match item.args.positional().first()? {
-		Value::Item(i) => Some(i.name.item.as_str().to_owned()),
-		_ => None,
-	}
-}
-
 fn item_paths(v: &Value, out: &mut Vec<ast::Path>) {
 	match v {
 		Value::Item(i) => {
@@ -108,9 +101,9 @@ fn shape(ty: Option<&Value>) -> Shape {
 					let Value::Item(head) = s.items.first()? else {
 						return None;
 					};
-					let name = first_name(head)?;
+					let name = head.first_name()?;
 					let full = format_values(&s.items);
-					Some((name.clone(), full.replacen(&format!("({name}"), "(", 1)))
+					Some((name.to_owned(), full.replacen(&format!("({name}"), "(", 1)))
 				})
 				.collect(),
 		),
@@ -128,8 +121,10 @@ fn shape(ty: Option<&Value>) -> Shape {
 					let Value::Item(head) = s.items.first()? else {
 						return None;
 					};
-					let name =
-						first_name(head).unwrap_or_else(|| head.name.item.as_str().to_owned());
+					let name = head
+						.first_name()
+						.unwrap_or_else(|| head.name.item.as_str())
+						.to_owned();
 					let matched = head
 						.args
 						.named_values()
@@ -159,7 +154,7 @@ fn collect(block: &Block, ns: &mut Vec<String>, out: &mut BTreeMap<String, Raw>)
 		};
 		match head.name.item.as_str() {
 			"namespace" => {
-				let Some(name) = first_name(head) else {
+				let Some(name) = head.first_name().map(str::to_owned) else {
 					continue;
 				};
 				ns.push(name);
@@ -167,7 +162,7 @@ fn collect(block: &Block, ns: &mut Vec<String>, out: &mut BTreeMap<String, Raw>)
 				ns.pop();
 			}
 			kind @ ("def" | "def_native") => {
-				let Some(name) = first_name(head) else {
+				let Some(name) = head.first_name().map(str::to_owned) else {
 					continue;
 				};
 				let mut paths = Vec::new();

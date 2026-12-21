@@ -1,4 +1,5 @@
-use pds2_core::specializer::{Facets, Registry};
+use pds2_core::specializer::{Facets, Registry, TsDefault};
+use pds2_specializer_bytes::Bytes;
 use pds2_specializer_protodef::UpgradeRegistry;
 
 pub mod migrations;
@@ -14,21 +15,21 @@ fn register_facets(reg: &mut Facets) {
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
 
 	reg.register_struct_lowering("topBitSetTerminatedArray", TopBitSetTerminatedArray);
-	reg.register_rust_functions::<pds2_specializer_bytes::Bytes>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
-	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_rust_functions::<Bytes>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
+	reg.register_functions::<Bytes, TsDefault>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_codec_lowering("topBitSetTerminatedArray", "bytes", TopBitSetTerminatedArray);
 
 	reg.register_asthir("registryEntryHolder", RegistryEntryHolder);
 	reg.register_struct_lowering("registryEntryHolder", RegistryEntryHolder);
-	reg.register_rust_functions::<pds2_specializer_bytes::Bytes>("registryEntryHolder", RegistryEntryHolder);
-	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_rust_functions::<Bytes>("registryEntryHolder", RegistryEntryHolder);
+	reg.register_functions::<Bytes, TsDefault>("registryEntryHolder", RegistryEntryHolder);
 	reg.register_value("registryEntryHolder", RegistryEntryHolder);
 	reg.register_codec_lowering("registryEntryHolder", "bytes", RegistryEntryHolder);
 
 	reg.register_asthir("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_struct_lowering("registryEntryHolderSet", RegistryEntryHolderSet);
-	reg.register_rust_functions::<pds2_specializer_bytes::Bytes>("registryEntryHolderSet", RegistryEntryHolderSet);
-	reg.register_functions::<pds2_specializer_bytes::Bytes, pds2_core::specializer::TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_rust_functions::<Bytes>("registryEntryHolderSet", RegistryEntryHolderSet);
+	reg.register_functions::<Bytes, TsDefault>("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_value("registryEntryHolderSet", RegistryEntryHolderSet);
 	reg.register_codec_lowering("registryEntryHolderSet", "bytes", RegistryEntryHolderSet);
 }
