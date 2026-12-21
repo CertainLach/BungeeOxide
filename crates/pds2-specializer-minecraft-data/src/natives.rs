@@ -28,6 +28,7 @@ use pds2_specializer_protodef::upgrade::{NativeSig, NativeSigVariant, Upgrade, U
 
 pub struct EntityMetadataLoop;
 
+#[derive(Clone, Copy)]
 pub struct TopBitSetTerminatedArray;
 
 impl StructLowering for TopBitSetTerminatedArray {
@@ -45,11 +46,6 @@ impl StructLowering for TopBitSetTerminatedArray {
 	}
 }
 
-pds2_core::delegate_layout_ir!(TopBitSetTerminatedArray);
-pds2_core::delegate_value_model_ir!(TopBitSetTerminatedArray);
-pds2_core::delegate_lean_struct_ir!(TopBitSetTerminatedArray);
-pds2_core::delegate_rust_struct_ir!(TopBitSetTerminatedArray);
-pds2_core::delegate_ts_struct_ir!(TopBitSetTerminatedArray);
 #[cfg(prefer_ir)]
 pds2_core::delegate_rust_codec_ir!(TopBitSetTerminatedArray);
 
@@ -182,6 +178,7 @@ fn body_fields(ctx: &HirSpecializerCtx) -> Result<Vec<(Ident, hir::TypeKind)>> {
 	Ok(out)
 }
 
+#[derive(Clone, Copy)]
 pub struct RegistryEntryHolder;
 
 impl AstHir for RegistryEntryHolder {
@@ -219,10 +216,6 @@ impl StructLowering for RegistryEntryHolder {
 	}
 }
 
-pds2_core::delegate_layout_ir!(RegistryEntryHolder);
-pds2_core::delegate_lean_struct_ir!(RegistryEntryHolder);
-pds2_core::delegate_rust_struct_ir!(RegistryEntryHolder);
-pds2_core::delegate_ts_struct_ir!(RegistryEntryHolder);
 #[cfg(prefer_ir)]
 pds2_core::delegate_rust_codec_ir!(RegistryEntryHolder);
 
@@ -418,6 +411,7 @@ impl Upgrade for LpVec3 {
 	}
 }
 
+#[derive(Clone, Copy)]
 pub struct RegistryEntryHolderSet;
 
 impl AstHir for RegistryEntryHolderSet {
@@ -461,10 +455,6 @@ impl StructLowering for RegistryEntryHolderSet {
 	}
 }
 
-pds2_core::delegate_layout_ir!(RegistryEntryHolderSet);
-pds2_core::delegate_lean_struct_ir!(RegistryEntryHolderSet);
-pds2_core::delegate_rust_struct_ir!(RegistryEntryHolderSet);
-pds2_core::delegate_ts_struct_ir!(RegistryEntryHolderSet);
 #[cfg(prefer_ir)]
 pds2_core::delegate_rust_codec_ir!(RegistryEntryHolderSet);
 
