@@ -2,10 +2,13 @@ use pds2_core::specializer::{Facets, Registry};
 use pds2_specializer_protodef::UpgradeRegistry;
 
 pub mod migrations;
-mod natives;
-mod ts;
+mod registry_holder;
+mod top_bit_set;
+mod upgraders;
 
-use natives::*;
+use registry_holder::{RegistryEntryHolder, RegistryEntryHolderSet};
+use top_bit_set::TopBitSetTerminatedArray;
+use upgraders::{AnonOptionalNbt, AnonymousNbt, EntityMetadataLoop, LpVec3, Opaque, UUID};
 
 fn register_facets(reg: &mut Facets) {
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
