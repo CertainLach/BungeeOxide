@@ -337,7 +337,10 @@ impl<'a> Gen<'a> {
 				);
 				if !body.is_empty() {
 					arms.push(arm(
-						quote!($(&ty)::$(self.names.variant(id, name.as_str()))(_, $(&p))),
+						match u.default_tag {
+							Some(_) => quote!($(&ty)::$(self.names.variant(id, name.as_str()))($(&p))),
+							None => quote!($(&ty)::$(self.names.variant(id, name.as_str()))(_, $(&p))),
+						},
 						body,
 					));
 				}
@@ -746,6 +749,15 @@ impl<'a> Gen<'a> {
 		}
 	}
 
+	fn versions(&self, step: &Step, dir: Dir) -> [rust::Tokens; 2] {
+		let (old, new) = (step.index, step.index + 1);
+		match dir {
+			Dir::Up => [old, new],
+			Dir::Down => [new, old],
+		}
+		.map(|i| quote!(Version::$(&self.version_variants[i])))
+	}
+
 	fn remapped(
 		&self,
 		step: &Step,
@@ -768,17 +780,12 @@ impl<'a> Gen<'a> {
 				return None;
 			}
 		}
-		let (old, new) = (step.index, step.index + 1);
-		let (a, b) = match dir {
-			Dir::Up => (old, new),
-			Dir::Down => (new, old),
-		};
-		let version = |i: usize| quote!(Version::$(&self.version_variants[i]));
+		let [a, b] = self.versions(step, dir);
 		let repr = self.names.ty(self.elab.resolve(to));
 		let f = self.custom(f);
 		let call = layout::call(
 			f,
-			vec![quote!(v.0 as i32), version(a), version(b), quote!(cx)],
+			vec![quote!(v.0 as i32), a, b, quote!(cx)],
 		);
 		Some(quote!(Ok($(self.names.ty(to))($call? as $repr))))
 	}
@@ -797,6 +804,11 @@ impl<'a> Gen<'a> {
 			return match action {
 				Action::Custom(f) if self.types[from].nominal || self.types[to].nominal => {
 					self.remapped(step, dir, from, to, f, at)
+				}
+				Action::Custom(f) if rules.is_some_and(|r| r.whole.every) => {
+					let [a, b] = self.versions(step, dir);
+					let f = self.custom(f);
+					Some(layout::call(f, vec![quote!(v), a, b, quote!(cx)]))
 				}
 				Action::Custom(f) => {
 					let f = self.custom(f);
@@ -1555,6 +1567,11 @@ impl<'a> Gen<'a> {
 				self.error(format!("{at}: the default arm disappeared"));
 				return None;
 			};
+			if uf.default_tag.is_some() != ut.default_tag.is_some() {
+				self.error(format!("{at}: the default arm changed shape"));
+				return None;
+			}
+			let holds_tag = uf.default_tag.is_some();
 			let tf = self.resolve(uf.tag_type);
 			let tt = self.resolve(ut.tag_type);
 			let tag = if tf == tt {
@@ -1609,9 +1626,18 @@ impl<'a> Gen<'a> {
 						value
 					};
 					arms.push(arm(
-						quote!($src_ty::$(&from_d)(t, p)),
+						match holds_tag {
+							true => quote!($src_ty::$(&from_d)(p)),
+							false => quote!($src_ty::$(&from_d)(t, p)),
+						},
 						vec![],
-						one(layout::call(to_d, vec![tag, value])),
+						one(layout::call(
+							to_d,
+							match holds_tag {
+								true => vec![value],
+								false => vec![tag, value],
+							},
+						)),
 					));
 				}
 				_ => {

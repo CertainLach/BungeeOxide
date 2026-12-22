@@ -1,0 +1,103 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "&code[code.find(\"pub fn up_v1_2\").unwrap()..]"
+---
+pub fn up_v1_2_v1_LegacyItem_3(
+	v: ::mc::v1::LegacyItem,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::LegacyItem> {
+	crate::custom::item(v, Version::V1, Version::V2, cx)
+}
+
+pub fn up_v1_2_v1_slot_default_2(
+	v: ::mc::v1::SlotDefault,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::SlotDefault> {
+	let ::mc::v1::SlotDefault { count, item, .. } = v;
+	Ok(::mc::v1::SlotDefault {
+		count,
+		item: up_v1_2_v1_LegacyItem_3(item, cx)?,
+	})
+}
+
+pub fn up_v1_2_v1_slot_1(
+	v: ::mc::v1::Slot,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Slot> {
+	Ok(match v {
+		::mc::v1::Slot::Empty => ::mc::v1::Slot::Empty,
+		::mc::v1::Slot::Default(p) => ::mc::v1::Slot::Default(up_v1_2_v1_slot_default_2(p, cx)?),
+	})
+}
+
+pub fn up_v1_2_v1_play_toClient_packet_0(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::SetSlot(p) => {
+			vec![::mc::v1::play::to_client::Packet::SetSlot(up_v1_2_v1_slot_1(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_LegacyItem_7(
+	v: ::mc::v1::LegacyItem,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::LegacyItem> {
+	crate::custom::item(v, Version::V2, Version::V1, cx)
+}
+
+pub fn down_v1_2_v1_slot_default_6(
+	v: ::mc::v1::SlotDefault,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::SlotDefault> {
+	let ::mc::v1::SlotDefault { count, item, .. } = v;
+	Ok(::mc::v1::SlotDefault {
+		count,
+		item: down_v1_2_v1_LegacyItem_7(item, cx)?,
+	})
+}
+
+pub fn down_v1_2_v1_slot_5(
+	v: ::mc::v1::Slot,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Slot> {
+	Ok(match v {
+		::mc::v1::Slot::Empty => ::mc::v1::Slot::Empty,
+		::mc::v1::Slot::Default(p) => ::mc::v1::Slot::Default(down_v1_2_v1_slot_default_6(p, cx)?),
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_4(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::SetSlot(p) => {
+			vec![::mc::v1::play::to_client::Packet::SetSlot(down_v1_2_v1_slot_5(p, cx)?)]
+		}
+	})
+}
+
+pub fn up_v1_2_v1_play_toServer_packet_8(
+	v: ::mc::v1::play::to_server::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_server::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_server::Packet::SetSlot(p) => {
+			vec![::mc::v1::play::to_server::Packet::SetSlot(up_v1_2_v1_slot_1(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_play_toServer_packet_9(
+	v: ::mc::v1::play::to_server::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_server::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_server::Packet::SetSlot(p) => {
+			vec![::mc::v1::play::to_server::Packet::SetSlot(down_v1_2_v1_slot_5(p, cx)?)]
+		}
+	})
+}

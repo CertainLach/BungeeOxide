@@ -440,3 +440,78 @@ fn a_rule_on_an_id_type_reaches_every_use() {
 	let e = format!("{:#}", convert("f64", vec![]).unwrap_err());
 	assert!(e.contains("fits i32"), "{e}");
 }
+
+const SPLIT_ITEM_VERSION: &str = r#"
+import("specializer:bytes", i8, i16be, varint, void);
+import("specializer:protodef", container, union);
+def(LegacyItem) => container { field(id) => i16be; field(damage) => i16be; };
+def(slot) => union(Tag: i16be) {
+	variant(empty, match: -1);
+	default(value: ./item/id) => container {
+		field(count) => i8;
+		virtual_field(damage, value: ./item/damage) => i16be;
+		computed_field(item, value: (id: ../$tag, damage: ./damage)) => LegacyItem;
+	};
+};
+namespace(play) {
+	namespace(toClient) {
+		def(packet) => union(Tag: varint) { variant(set_slot, match: 0) => slot; };
+	};
+	namespace(toServer) {
+		def(packet) => union(Tag: varint) { variant(set_slot, match: 0) => slot; };
+	};
+};
+"#;
+
+#[test]
+fn a_rule_reaches_items_split_on_the_wire() {
+	let versions = [("v1", 1), ("v2", 2)].map(|(package, protocol)| {
+		let mut body = ast::parse(SPLIT_ITEM_VERSION).unwrap();
+		body.root = false;
+		body.attributes.insert(
+			Ident::new("protocol"),
+			vec![Value::List(vec![Value::Int(protocol)])],
+		);
+		statement("package", name(package), body)
+	});
+	let custom = Value::Item(
+		Item::simple_builder("custom")
+			.argsb(name("item"))
+			.build(),
+	);
+	let rule = statement(
+		"updated",
+		name("LegacyItem")
+			.named("up", custom.clone())
+			.named("down", custom),
+		Block::default(),
+	);
+	let version = |package: &str, label: &str| {
+		statement(
+			"version",
+			name(package).named("name", Value::new_string(label.to_owned())),
+			Block::default(),
+		)
+	};
+	let migrations = statement(
+		"migrations",
+		ItemArgs::builder(),
+		block([
+			version("v1", "1"),
+			version("v2", "2"),
+			statement("every", ItemArgs::builder(), block([rule])),
+		]),
+	);
+	let mut schema = block(versions);
+	schema
+		.statements
+		.push(statement("package", name("convert"), block([migrations])));
+	schema.attributes.insert(
+		Ident::new("deduplicate"),
+		vec![Value::new_simple_item("true")],
+	);
+	schema.root = true;
+	let out = compile_ast(schema).unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	insta::assert_snapshot!(&code[code.find("pub fn up_v1_2").unwrap()..]);
+}

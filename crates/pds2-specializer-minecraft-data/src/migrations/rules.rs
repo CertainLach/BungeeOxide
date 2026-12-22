@@ -19,6 +19,7 @@ pub enum Action {
 pub struct Change {
 	pub up: Option<Action>,
 	pub down: Option<Action>,
+	pub every: bool,
 }
 
 impl Change {
@@ -60,10 +61,11 @@ impl Rules {
 				&& self.removed.is_empty()
 				&& self.converted.is_empty()
 				&& self.renamed.is_empty(),
-			"{}: rules for every step can only be `hooked`, `updated` or a custom function of a `nominal` type",
+			"{}: rules for every step can only be `hooked`, `updated` or a custom function of a type",
 			self.path
 		);
 		self.own = self.whole.up.is_some() || self.whole.down.is_some();
+		self.whole.every = self.own;
 		self.updated.values_mut().try_for_each(Rules::disown)
 	}
 }
@@ -94,6 +96,7 @@ fn change(item: &Item) -> Change {
 	Change {
 		up: action(item, "up"),
 		down: action(item, "down"),
+		every: false,
 	}
 }
 
@@ -166,6 +169,15 @@ fn merge_change(into: &mut Change, from: Change, at: &str) -> Result<()> {
 
 pub(super) fn merge_rules(into: &mut Rules, from: Rules) -> Result<()> {
 	into.own |= from.own;
+	let given = |c: &Change| c.up.is_some() || c.down.is_some();
+	if given(&from.whole) {
+		ensure!(
+			!given(&into.whole) || into.whole.every == from.whole.every,
+			"{}: a step and `every` both replace this conversion",
+			into.path
+		);
+		into.whole.every = from.whole.every;
+	}
 	merge_change(&mut into.whole, from.whole, &into.path)?;
 	for (map, other, kind) in [
 		(&mut into.added, from.added, "added"),
