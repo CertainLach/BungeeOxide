@@ -1,0 +1,38 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: once
+---
+@!protocol [1]
+
+def(ItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(Slot) => union(Tag: varint) {
+	variant(v0, match: 0);
+
+	default => container {
+		field(itemId) => ItemId;
+
+		field(count) => varint;
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		def(packet_cooldown) => container {
+			field(item) => ItemId;
+		};
+
+		def(packet_recipes) => container {
+			field(items) => array(Count: varint) => option => ItemId;
+
+			field(trades) => array(Count: varint) => container {
+				field(input) => ItemId;
+			};
+		};
+	};
+};

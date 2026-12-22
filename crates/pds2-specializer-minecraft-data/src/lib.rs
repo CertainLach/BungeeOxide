@@ -3,6 +3,7 @@ use pds2_specializer_bytes::Bytes;
 use pds2_specializer_protodef::UpgradeRegistry;
 
 pub mod migrations;
+pub mod named;
 mod registry_holder;
 mod top_bit_set;
 mod upgraders;
