@@ -271,7 +271,7 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 				z: -1.0,
 			}),
 			explosion_particle: a::particle::Ty::ExplosionEmitter,
-			sound: a::item_sound_holder::Ty::Id(id(OLD, "sounds", "entity.generic.explode") - 1),
+			sound: a::item_sound_holder::Ty::Id(id(OLD, "sounds", "entity.generic.explode")),
 			block_particles: vec![],
 			play_sound: true,
 		});
@@ -292,9 +292,7 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 		panic!("{e:?}")
 	};
 	assert_eq!(
-		registry::names(NEW, "sounds")
-			.unwrap()
-			.name(sound as u32 + 1),
+		registry::names(NEW, "sounds").unwrap().name(sound as u32),
 		Some("entity.generic.explode")
 	);
 	let mut cx = Session::new();

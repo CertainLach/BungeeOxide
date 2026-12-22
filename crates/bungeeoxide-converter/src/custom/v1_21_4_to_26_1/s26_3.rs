@@ -297,13 +297,6 @@ pub fn late_trim_asset_down_26_2(
 	Ok(path.strip_prefix("trim/").unwrap_or(path).to_owned())
 }
 
-pub fn late_trim_overrides_down_26_2(
-	_v: &b::armor_trim_material::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::armor_trim_material_override_armor_assets_items::Ty>> {
-	Ok(Vec::new())
-}
-
 pub fn late_teleport_effect_up_26_3(
 	diameter: f32,
 	_cx: &mut Session,
@@ -959,17 +952,6 @@ pub fn late_world_event_down_26_2(
 	}
 	v.data = late_world_event_data_down_26_2(&v, cx)?;
 	Ok(vec![a::play_to_client_packet::Ty::WorldEvent(v)])
-}
-
-pub fn late_dig_status_up_26_3(
-	v: &a::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if v.status >= 1 {
-		v.status + 1
-	} else {
-		v.status
-	})
 }
 
 pub fn late_dig_status_down_26_2(
@@ -1666,6 +1648,7 @@ pub fn late_registry_data_down_26_2(
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V26_3, Version::V26_2, &mut p);
 	let id = short(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());

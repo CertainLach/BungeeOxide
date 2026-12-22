@@ -66,9 +66,7 @@ fn config(
 }
 
 fn id(version: Version, kind: &str, name: &str) -> i32 {
-	let table = names(version, kind).unwrap();
-	let base = u32::from(kind == "sounds" && table.name(0).is_none());
-	(table.id(name).unwrap() - base) as i32
+	names(version, kind).unwrap().id(name).unwrap() as i32
 }
 
 fn state(version: Version, text: &str) -> i32 {

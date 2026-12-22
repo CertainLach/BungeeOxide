@@ -51,7 +51,7 @@ namespace(play) {
 
 		updated(packet_resource_pack_send) {
 			added(forced, up: false);
-			added(promptMessage, up: custom(nether_resource_pack_prompt_1_17));
+			added(promptMessage, up: none);
 		};
 
 		updated(packet_update_light, up: custom(nether_update_light_1_17), down: custom(nether_update_light_1_16_2));

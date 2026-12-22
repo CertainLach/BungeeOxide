@@ -1699,13 +1699,6 @@ pub fn trails_declare_recipes_1_20_5_to_1_20_3(
 	Ok(vec![ClientOld::DeclareRecipes(recipes)])
 }
 
-pub fn trails_no_factor_1_20_5_to_1_20_3(
-	_src: &new::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Tag>> {
-	Ok(None)
-}
-
 const HORSES: &[&str] = &[
 	"horse",
 	"donkey",

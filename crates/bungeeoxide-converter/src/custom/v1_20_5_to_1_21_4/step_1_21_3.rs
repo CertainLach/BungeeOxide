@@ -436,13 +436,6 @@ pub fn tricky_play_tags_down_1_21_1(
 	Ok(vec![ClientA::Tags(p)])
 }
 
-pub fn tricky_strict_errors_down_1_21_1(
-	_src: &b::login_to_client_packet_success::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(true)
-}
-
 pub fn tricky_item_id_1_21_3(src: &a::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
 	Ok(item_up(src.item_id))
 }
@@ -650,27 +643,6 @@ pub fn tricky_pot_decorations_down_1_21_1(p: Vec<i32>, _cx: &mut Session) -> Res
 	Ok(ComponentA::PotDecorations(
 		p.into_iter().map(item_down).collect(),
 	))
-}
-
-pub fn tricky_potion_name_1_21_3(
-	_src: &a::slot_component_potion_contents::Ty,
-	_cx: &mut Session,
-) -> Result<Option<String>> {
-	Ok(None)
-}
-
-pub fn tricky_painting_title_1_21_3(
-	_src: &a::entity_metadata_painting_variant::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Tag>> {
-	Ok(None)
-}
-
-pub fn tricky_painting_author_1_21_3(
-	_src: &a::entity_metadata_painting_variant::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Tag>> {
-	Ok(None)
 }
 
 pub fn tricky_attribute_type_1_21_3(
@@ -1189,13 +1161,6 @@ pub fn tricky_cooldown_item_down_1_21_1(
 	item_id(TO, &src.cooldown_group)
 		.map(item_down)
 		.ok_or(Error::Dropped)
-}
-
-pub fn tricky_tick_day_time_1_21_3(
-	src: &a::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(src.time >= 0)
 }
 
 pub fn tricky_day_time_1_21_3(

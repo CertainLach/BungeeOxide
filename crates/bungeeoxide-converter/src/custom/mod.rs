@@ -5,6 +5,7 @@ mod flattening;
 pub mod localize;
 mod prenetty;
 mod rewind;
+mod sound_refs;
 mod v1_13_2_to_1_14;
 mod v1_14_to_1_15_2;
 mod v1_15_2_to_1_17_1;

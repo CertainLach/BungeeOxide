@@ -171,7 +171,7 @@ namespace(play) {
 
 		updated(packet_entity_effect) {
 			converted(amplifier);
-			removed(factorCodec, down: custom(trails_no_factor_1_20_5_to_1_20_3));
+			removed(factorCodec, down: none);
 			renamed(hideParticles, to: flags);
 			converted(flags);
 		};

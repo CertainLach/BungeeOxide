@@ -606,6 +606,7 @@ pub fn late_registry_data_down_26_1(
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V26_2, Version::V26_1, &mut p);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());

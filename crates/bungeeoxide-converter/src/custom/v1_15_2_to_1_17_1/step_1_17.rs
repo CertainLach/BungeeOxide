@@ -1121,13 +1121,6 @@ pub fn nether_map_1_16_2(
 	})
 }
 
-pub fn nether_resource_pack_prompt_1_17(
-	_src: &old::play_to_client_packet_resource_pack_send::Ty,
-	_cx: &mut Session,
-) -> Result<Option<String>> {
-	Ok(None)
-}
-
 pub fn nether_title_1_17(
 	p: old::play_to_client_packet_title::Ty,
 	_cx: &mut Session,

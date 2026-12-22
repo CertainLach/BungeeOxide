@@ -27,7 +27,7 @@ updated(ItemBlockPredicate) {
 
 updated(ArmorTrimMaterial) {
 	removed(assetBase, down: custom(late_trim_asset_down_26_2));
-	removed(overrideArmorAssets, down: custom(late_trim_overrides_down_26_2));
+	removed(overrideArmorAssets, down: []);
 	added(paletteId, up: custom(late_trim_palette_up_26_3));
 };
 
@@ -302,7 +302,7 @@ namespace(play) {
 		};
 
 		updated(packet_block_dig) {
-			converted(status, up: custom(late_dig_status_up_26_3), down: custom(late_dig_status_down_26_2));
+			converted(status, up: match(bool(./status >= 1)) { true => ./status + 1; false => ./status; }, down: custom(late_dig_status_down_26_2));
 		};
 	};
 };

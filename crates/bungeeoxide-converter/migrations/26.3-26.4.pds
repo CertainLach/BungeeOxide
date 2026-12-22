@@ -142,7 +142,7 @@ updated(entityMetadataEntry) {
 };
 
 updated(packet_common_transfer) {
-	added(properties, up: custom(late_transfer_properties_up_26_4));
+	added(properties, up: []);
 };
 
 namespace(login) {
@@ -194,7 +194,7 @@ namespace(play) {
 		};
 
 		updated(packet_block_dig) {
-			converted(status, up: custom(late_dig_status_up_26_4), down: custom(late_dig_status_down_26_3));
+			converted(status, up: match(./status) { 7 => 8; 8 => 9; _ => ./status; }, down: match(./status) { 7 => 6; 8 => 7; 9 => 8; _ => ./status; });
 		};
 	};
 
@@ -250,7 +250,7 @@ namespace(play) {
 		};
 
 		updated(packet_open_window) {
-			converted(inventoryType, up: custom(late_menu_up_26_4), down: custom(late_menu_down_26_3));
+			converted(inventoryType, up: match(bool(./inventoryType >= 8)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: custom(late_menu_down_26_3));
 		};
 
 		updated(packet_map_chunk) {
@@ -270,7 +270,7 @@ namespace(play) {
 		};
 
 		updated(packet_world_event) {
-			converted(effectId, down: custom(late_world_event_id_down_26_3));
+			converted(effectId, down: match(./effectId) { 1055 => 1045; 1056 => 1040; 1057 => 1041; 1058 => 1041; _ => ./effectId; });
 			converted(data, up: custom(late_world_event_up_26_4), down: custom(late_world_event_down_26_3));
 		};
 

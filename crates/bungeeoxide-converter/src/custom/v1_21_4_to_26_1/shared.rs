@@ -80,6 +80,14 @@ pub fn registry_entries(
 	}
 }
 
+pub fn registry_sounds(from: Version, to: Version, p: &mut registry_data::Ty) {
+	for e in &mut p.entries {
+		if let Some(tag) = &mut e.value {
+			crate::custom::sound_refs::registry_sounds(from, to, &mut tag.value_mut());
+		}
+	}
+}
+
 pub fn count_biomes(p: &registry_data::Ty, cx: &mut Session) {
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "worldgen/biome" {
 		world::world(cx).biomes = Some(p.entries.len() as u32);

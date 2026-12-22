@@ -1,6 +1,6 @@
 updated(EntityMetadataPaintingVariant) {
-	added(title, up: custom(tricky_painting_title_1_21_3));
-	added(author, up: custom(tricky_painting_author_1_21_3));
+	added(title, up: none);
+	added(author, up: none);
 };
 
 updated(Particle) {
@@ -39,7 +39,7 @@ updated(SlotComponent) {
 	converted(pot_decorations, up: custom(tricky_pot_decorations_1_21_3), down: custom(tricky_pot_decorations_down_1_21_1));
 	converted(instrument, up: custom(tricky_instrument_1_21_3), down: custom(tricky_instrument_down_1_21_1));
 	updated(potion_contents) {
-		added(customName, up: custom(tricky_potion_name_1_21_3));
+		added(customName, up: none);
 	};
 	updated(block_state) {
 		updated(items) {
@@ -115,7 +115,7 @@ namespace(configuration) {
 namespace(login) {
 	namespace(toClient) {
 		updated(packet_success) {
-			removed(strictErrorHandling, down: custom(tricky_strict_errors_down_1_21_1));
+			removed(strictErrorHandling, down: true);
 		};
 	};
 };
@@ -230,7 +230,7 @@ namespace(play) {
 		};
 
 		updated(packet_update_time) {
-			added(tickDayTime, up: custom(tricky_tick_day_time_1_21_3));
+			added(tickDayTime, up: ./time >= 0);
 			converted(time, up: custom(tricky_day_time_1_21_3), down: custom(tricky_day_time_down_1_21_1));
 		};
 

@@ -112,17 +112,6 @@ pub fn late_matchers_down_1_21_5(
 	})
 }
 
-pub fn late_attribute_up_1_21_6(
-	v: &a::slot_component_attribute_modifiers_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if v.type_id >= 8 {
-		v.type_id + 1
-	} else {
-		v.type_id
-	})
-}
-
 pub fn late_attribute_down_1_21_5(
 	v: &b::slot_component_attribute_modifiers_items::Ty,
 	_cx: &mut Session,
@@ -287,10 +276,11 @@ untrusted_step!(late_untrusted_up_1_21_6: a => b, Version::V1_21_5 => Version::V
 untrusted_step!(late_untrusted_down_1_21_5: b => a, Version::V1_21_6 => Version::V1_21_5, slots::late_to_slot_1_21_6, slots::late_to_untrusted_1_21_5);
 
 pub fn late_registry_data_down_1_21_5(
-	p: b::configuration_to_client_packet_registry_data::Ty,
+	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V1_21_6, Version::V1_21_5, &mut p);
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "dialog" {
 		return Ok(Vec::new());
 	}

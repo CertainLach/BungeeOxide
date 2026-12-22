@@ -598,13 +598,6 @@ pub fn tricky_food_remainder_1_21_1(
 	Ok(b::slot::Ty::V0)
 }
 
-pub fn tricky_potion_name_down_1_20_5(
-	_src: &b::slot_component_potion_contents::Ty,
-	_cx: &mut Session,
-) -> Result<Option<String>> {
-	Ok(None)
-}
-
 pub fn tricky_attribute_type_1_21_1(
 	src: &a::slot_component_attribute_modifiers_attributes_items::Ty,
 	_cx: &mut Session,

@@ -21,7 +21,7 @@ updated(SlotComponent) {
 	updated(attribute_modifiers) {
 		updated(items) {
 			added(display, up: custom(late_attribute_display_up_1_21_6));
-			converted(typeId, up: custom(late_attribute_up_1_21_6), down: custom(late_attribute_down_1_21_5));
+			converted(typeId, up: match(bool(./typeId >= 8)) { true => ./typeId + 1; false => ./typeId; }, down: custom(late_attribute_down_1_21_5));
 		};
 	};
 	updated(equippable) {

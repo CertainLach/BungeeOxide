@@ -890,8 +890,7 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 				registry::names(Version::V1_21_4, "sounds")
 					.unwrap()
 					.id("entity.pig.ambient")
-					.unwrap() as i32
-					- 1,
+					.unwrap() as i32,
 			),
 			sound_category: a::sound_source::Ty::Neutral,
 			x: 0,
@@ -915,8 +914,7 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 				registry::names(Version::V1_21_4, "sounds")
 					.unwrap()
 					.id("entity.generic.explode")
-					.unwrap() as i32
-					- 1,
+					.unwrap() as i32,
 			),
 		}),
 		P::UpdateTime(a::play_to_client_packet_update_time::Ty {

@@ -1491,6 +1491,7 @@ pub fn late_registry_data_down_1_21_4(
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V1_21_5, Version::V1_21_4, &mut p);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	cx.state::<hash::Keys>().0.insert(
 		id.clone(),

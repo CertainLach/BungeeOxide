@@ -110434,9 +110434,8 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_resource_pack_send_1812(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketResourcePackSend,
 > {
-	let _0 = &v;
 	let __f_forced = false;
-	let __f_promptMessage = crate::custom::nether_resource_pack_prompt_1_17(_0, cx)?;
+	let __f_promptMessage = None;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketResourcePackSend {
 		url, hash, ..
 	} = v;
@@ -157560,8 +157559,7 @@ pub fn down_v1_20_3_1_20_5_v1_20_2_play_toClient_packet_entity_effect_3439(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketEntityEffect,
 > {
-	let _0 = &v;
-	let __f_factorCodec = crate::custom::trails_no_factor_1_20_5_to_1_20_3(_0, cx)?;
+	let __f_factorCodec = None;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityEffect {
 		entity_id, effect_id, amplifier, duration, flags, ..
 	} = v;
@@ -163167,8 +163165,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_3614(
 	v: ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::SlotComponentPotionContents> {
-	let _0 = &v;
-	let __f_customName = crate::custom::tricky_potion_name_down_1_20_5(_0, cx)?;
+	let __f_customName = None;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents {
 		potion_id,
 		custom_color,
@@ -167816,8 +167813,7 @@ pub fn down_v1_21_1_1_21_3_v1_20_5_login_toClient_packet_success_3741(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::login::to_client::PacketSuccess>
 {
-	let _0 = &v;
-	let __f_strictErrorHandling = crate::custom::tricky_strict_errors_down_1_21_1(_0, cx)?;
+	let __f_strictErrorHandling = true;
 	let ::bungeeoxide_minecraft::v1_19::login::to_client::PacketSuccess {
 		uuid, username, properties, ..
 	} = v;
@@ -168368,8 +168364,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_potion_contents_3777(
 	v: ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::SlotComponentPotionContents> {
-	let _0 = &v;
-	let __f_customName = crate::custom::tricky_potion_name_1_21_3(_0, cx)?;
+	let __f_customName = None;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents {
 		potion_id,
 		custom_color,
@@ -170299,9 +170294,8 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_EntityMetadataPaintingVariant_3839(
 	v: ::bungeeoxide_minecraft::v1_21_1::EntityMetadataPaintingVariant,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::EntityMetadataPaintingVariant> {
-	let _0 = &v;
-	let __f_title = crate::custom::tricky_painting_title_1_21_3(_0, cx)?;
-	let __f_author = crate::custom::tricky_painting_author_1_21_3(_0, cx)?;
+	let __f_title = None;
+	let __f_author = None;
 	let ::bungeeoxide_minecraft::v1_21_1::EntityMetadataPaintingVariant {
 		width, height, asset_id, ..
 	} = v;
@@ -170577,7 +170571,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_update_time_3845(
 {
 	let _0 = &v;
 	let __f_time = crate::custom::tricky_day_time_1_21_3(_0, cx)?;
-	let __f_tickDayTime = crate::custom::tricky_tick_day_time_1_21_3(_0, cx)?;
+	let __f_tickDayTime = _0.time >= 0_i64;
 	let ::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime { age, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketUpdateTime {
@@ -194294,7 +194288,11 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_attribute_modifiers_Value_4623(
 	::bungeeoxide_minecraft::v1_21_6::SlotComponentAttributeModifiersValue,
 > {
 	let _0 = &v;
-	let __f_typeId = crate::custom::late_attribute_up_1_21_6(_0, cx)?;
+	let __f_typeId = match &(_0.type_id >= 8_i32) {
+		true => _0.type_id.wrapping_add(1_i32),
+		false => _0.type_id,
+		_ => unreachable!("non-exhaustive match"),
+	};
 	let __f_display = crate::custom::late_attribute_display_up_1_21_6(_0, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::SlotComponentAttributeModifiersValue {
 		name, value, operation, slot, ..
@@ -205178,7 +205176,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_configuration_toClient_packet_4991(
 			vec![::bungeeoxide_minecraft::v1_21_6::configuration::to_client::Packet::ResetChat(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_6::configuration::to_client::Packet::RegistryData(p) => {
-			vec![::bungeeoxide_minecraft::v1_21_6::configuration::to_client::Packet::RegistryData(p)]
+			return crate::custom::late_registry_data_down_1_21_6(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_21_6::configuration::to_client::Packet::RemoveResourcePack(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_6::configuration::to_client::Packet::RemoveResourcePack(p)]
@@ -265984,7 +265982,7 @@ pub fn down_v26_2_26_3_v1_21_5_ArmorTrimMaterial_6991(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial> {
 	let _0 = &v;
 	let __f_assetBase = crate::custom::late_trim_asset_down_26_2(_0, cx)?;
-	let __f_overrideArmorAssets = crate::custom::late_trim_overrides_down_26_2(_0, cx)?;
+	let __f_overrideArmorAssets = vec![];
 	let ::bungeeoxide_minecraft::v26_3::ArmorTrimMaterial { description, .. } = v;
 	Ok(::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial {
 		asset_base: __f_assetBase,
@@ -270196,7 +270194,11 @@ pub fn up_v26_2_26_3_v1_19_play_toServer_packet_block_dig_7119(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
 	let _0 = &v;
-	let __f_status = crate::custom::late_dig_status_up_26_3(_0, cx)?;
+	let __f_status = match &(_0.status >= 1_i32) {
+		true => _0.status.wrapping_add(1_i32),
+		false => _0.status,
+		_ => unreachable!("non-exhaustive match"),
+	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig {
 		location, face, sequence, ..
 	} = v;
@@ -270944,8 +270946,7 @@ pub fn up_v26_3_26_4_v26_4_packet_common_transfer_7138(
 	v: ::bungeeoxide_minecraft::v1_20_5::PacketCommonTransfer,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::PacketCommonTransfer> {
-	let _0 = &v;
-	let __f_properties = crate::custom::late_transfer_properties_up_26_4(_0, cx)?;
+	let __f_properties = vec![];
 	let ::bungeeoxide_minecraft::v1_20_5::PacketCommonTransfer { host, port, .. } = v;
 	Ok(::bungeeoxide_minecraft::v26_4::PacketCommonTransfer {
 		host,
@@ -276258,7 +276259,11 @@ pub fn up_v26_3_26_4_v1_20_3_play_toClient_packet_open_window_7328(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow>
 {
 	let _0 = &v;
-	let __f_inventoryType = crate::custom::late_menu_up_26_4(_0, cx)?;
+	let __f_inventoryType = match &(_0.inventory_type >= 8_i32) {
+		true => _0.inventory_type.wrapping_add(1_i32),
+		false => _0.inventory_type,
+		_ => unreachable!("non-exhaustive match"),
+	};
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow {
 		window_id,
 		window_title,
@@ -282131,7 +282136,13 @@ pub fn down_v26_3_26_4_v1_14_play_toClient_packet_world_event_7538(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
 	let _0 = &v;
-	let __f_effectId = crate::custom::late_world_event_id_down_26_3(_0, cx)?;
+	let __f_effectId = match &_0.effect_id {
+		1055_i32 => 1045_i32,
+		1056_i32 => 1040_i32,
+		1057_i32 => 1041_i32,
+		1058_i32 => 1041_i32,
+		_ => _0.effect_id,
+	};
 	let __f_data = crate::custom::late_world_event_down_26_3(_0, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		location, global, ..
@@ -285171,7 +285182,11 @@ pub fn up_v26_3_26_4_v1_19_play_toServer_packet_block_dig_7629(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
 	let _0 = &v;
-	let __f_status = crate::custom::late_dig_status_up_26_4(_0, cx)?;
+	let __f_status = match &_0.status {
+		7_i32 => 8_i32,
+		8_i32 => 9_i32,
+		_ => _0.status,
+	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig {
 		location, face, sequence, ..
 	} = v;
@@ -285573,7 +285588,12 @@ pub fn down_v26_3_26_4_v1_19_play_toServer_packet_block_dig_7641(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
 	let _0 = &v;
-	let __f_status = crate::custom::late_dig_status_down_26_3(_0, cx)?;
+	let __f_status = match &_0.status {
+		7_i32 => 6_i32,
+		8_i32 => 7_i32,
+		9_i32 => 8_i32,
+		_ => _0.status,
+	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig {
 		location, face, sequence, ..
 	} = v;

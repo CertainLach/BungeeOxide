@@ -55,18 +55,14 @@ fn item_id(version: Version, name: &str) -> Option<i32> {
 		.map(|v| v as i32)
 }
 
-fn sound_base(version: Version) -> u32 {
-	registry::names(version, "sounds").map_or(0, |n| u32::from(n.name(0).is_none()))
-}
-
 fn sound_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "sounds")?.name(u32::try_from(id).ok()? + sound_base(version))
+	registry::names(version, "sounds")?.name(u32::try_from(id).ok()?)
 }
 
 fn sound_id(version: Version, name: &str) -> Option<i32> {
 	registry::names(version, "sounds")?
 		.id(name)
-		.map(|v| (v - sound_base(version)) as i32)
+		.map(|v| v as i32)
 }
 
 fn sound(from: Version, to: Version, holder: SoundHolder) -> SoundHolder {
@@ -392,6 +388,7 @@ fn registry_down(
 	}
 	for e in &mut p.entries {
 		if let Some(tag) = &mut e.value {
+			super::sound_refs::registry_sounds(from, to, &mut tag.value_mut());
 			fix(&p.id, tag);
 		}
 	}

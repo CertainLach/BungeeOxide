@@ -329,6 +329,22 @@ impl Names {
 		}
 	}
 
+	fn zero_based(mut self) -> Self {
+		let first = self.names.keys().copied().min().unwrap_or(0);
+		self.names = self
+			.names
+			.into_iter()
+			.map(|(k, v)| (k - first, v))
+			.collect();
+		self.extra = self
+			.extra
+			.into_iter()
+			.map(|(k, v)| (k - first, v))
+			.collect();
+		self.by_name.values_mut().for_each(|v| *v -= first);
+		self
+	}
+
 	pub fn name(&self, id: u32) -> Option<&str> {
 		self.names.get(&id).map(String::as_str)
 	}
@@ -347,6 +363,7 @@ pub fn names(version: Version, kind: &str) -> Option<&'static Names> {
 			Some(match kind {
 				"entities" => Names::parse(text, |t| t != Some("object")),
 				"objects" => Names::parse(text, |t| t == Some("object")),
+				"sounds" => Names::parse(text, |_| true).zero_based(),
 				_ => Names::parse(text, |_| true),
 			})
 		})

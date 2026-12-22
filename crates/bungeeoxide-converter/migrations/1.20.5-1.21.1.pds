@@ -41,7 +41,7 @@ updated(SlotComponent) {
 		added(usingConvertsTo, up: custom(tricky_food_remainder_1_21_1));
 	};
 	updated(potion_contents) {
-		removed(customName, down: custom(tricky_potion_name_down_1_20_5));
+		removed(customName, down: none);
 	};
 };
 

@@ -840,6 +840,7 @@ pub fn late_registry_data_down_1_21_9(
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V1_21_11, Version::V1_21_9, &mut p);
 	if matches!(
 		p.id.strip_prefix("minecraft:").unwrap_or(&p.id),
 		"zombie_nautilus_variant" | "timeline"

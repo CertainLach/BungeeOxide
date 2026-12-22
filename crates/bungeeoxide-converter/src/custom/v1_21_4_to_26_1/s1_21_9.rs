@@ -635,10 +635,11 @@ fn scales(p: &a::configuration_to_client_packet_registry_data::Ty) -> Vec<f64> {
 }
 
 pub fn late_registry_data_down_1_21_8(
-	p: b::configuration_to_client_packet_registry_data::Ty,
+	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V1_21_9, Version::V1_21_8, &mut p);
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "dimension_type" {
 		cx.state::<Dimensions>().scales = scales(&p);
 	}

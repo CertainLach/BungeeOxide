@@ -19,7 +19,7 @@ fn main() {
 	for (&id, name) in &names.names {
 		let p = v26_1::play_to_client_packet::Ty::SoundEffect(
 			v26_1::play_to_client_packet_sound_effect::Ty {
-				sound: v26_1::item_sound_holder::Ty::Id(id as i32 - 1),
+				sound: v26_1::item_sound_holder::Ty::Id(id as i32),
 				sound_category: v26_1::sound_source::Ty::Hostile,
 				x: 0,
 				y: 512,

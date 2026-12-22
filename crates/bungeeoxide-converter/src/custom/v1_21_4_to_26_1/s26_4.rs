@@ -364,17 +364,6 @@ pub fn late_login_entity_down_26_3(
 
 const JUKEBOX_MENU: i32 = 8;
 
-pub fn late_menu_up_26_4(
-	v: &a::play_to_client_packet_open_window::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if v.inventory_type >= JUKEBOX_MENU {
-		v.inventory_type + 1
-	} else {
-		v.inventory_type
-	})
-}
-
 pub fn late_menu_down_26_3(
 	v: &b::play_to_client_packet_open_window::Ty,
 	cx: &mut Session,
@@ -392,13 +381,6 @@ pub fn late_menu_down_26_3(
 		t if t > JUKEBOX_MENU => Ok(t - 1),
 		t => Ok(t),
 	}
-}
-
-pub fn late_transfer_properties_up_26_4(
-	_v: &a::packet_common_transfer::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::packet_common_transfer_properties_items::Ty>> {
-	Ok(Vec::new())
 }
 
 #[derive(Default)]
@@ -491,51 +473,6 @@ pub fn late_play_payload_up_26_4(
 		return Ok(Vec::new());
 	}
 	Ok(vec![b::play_to_server_packet::Ty::CustomPayload(v)])
-}
-
-const RELEASE_USE_ITEM: i32 = 6;
-const CANCEL_USE_ITEM: i32 = 7;
-
-pub fn late_dig_status_up_26_4(
-	v: &a::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if v.status >= CANCEL_USE_ITEM {
-		v.status + 1
-	} else {
-		v.status
-	})
-}
-
-pub fn late_dig_status_down_26_3(
-	v: &b::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(match v.status {
-		CANCEL_USE_ITEM => RELEASE_USE_ITEM,
-		s if s > CANCEL_USE_ITEM => s - 1,
-		s => s,
-	})
-}
-
-const ICICLE_LAND: i32 = 1055;
-const ZOMBIE_TO_FROSTBITE: i32 = 1056;
-const FROSTBITE_TO_ZOMBIE: i32 = 1057;
-const DROWNED_TO_ZOMBIE: i32 = 1058;
-const POINTED_DRIPSTONE_LAND: i32 = 1045;
-const ZOMBIE_TO_DROWNED: i32 = 1040;
-const HUSK_TO_ZOMBIE: i32 = 1041;
-
-pub fn late_world_event_id_down_26_3(
-	v: &b::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(match v.effect_id {
-		ICICLE_LAND => POINTED_DRIPSTONE_LAND,
-		ZOMBIE_TO_FROSTBITE => ZOMBIE_TO_DROWNED,
-		FROSTBITE_TO_ZOMBIE | DROWNED_TO_ZOMBIE => HUSK_TO_ZOMBIE,
-		id => id,
-	})
 }
 
 const AIR: i32 = 0;
@@ -1214,10 +1151,11 @@ fn stand_ins(id: &str, entries: &mut [(String, Option<Tag>)]) -> Result<()> {
 }
 
 pub fn late_registry_data_down_26_3(
-	p: b::configuration_to_client_packet_registry_data::Ty,
+	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	shared::count_biomes(&p, cx);
+	shared::registry_sounds(Version::V26_4, Version::V26_3, &mut p);
 	let id = short(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());

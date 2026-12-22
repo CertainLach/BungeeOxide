@@ -24,6 +24,7 @@ updated(SlotComponent) {
 namespace(configuration) {
 	namespace(toClient) {
 		updated(packet) {
+			converted(registry_data, down: custom(late_registry_data_down_1_21_6));
 			converted(tags, up: custom(late_config_tags_up_1_21_8), down: custom(late_config_tags_down_1_21_6));
 		};
 	};

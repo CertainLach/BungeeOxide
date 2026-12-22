@@ -21,13 +21,13 @@ pub fn entity(from: Version, to: Version, v: i32) -> Result<i32> {
 }
 
 pub fn sound_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "sounds")?.name(u32::try_from(id + 1).ok()?)
+	registry::names(version, "sounds")?.name(u32::try_from(id).ok()?)
 }
 
 pub fn sound_id(version: Version, name: &str) -> Option<i32> {
 	registry::names(version, "sounds")?
 		.id(name)
-		.map(|v| v as i32 - 1)
+		.map(|v| v as i32)
 }
 
 pub fn sound(
@@ -38,8 +38,8 @@ pub fn sound(
 	let item_sound_holder::Ty::Id(id) = v else {
 		return Ok(v);
 	};
-	if let Some(new) = remap("sounds", from, to, id + 1) {
-		return Ok(item_sound_holder::Ty::Id(new - 1));
+	if let Some(new) = remap("sounds", from, to, id) {
+		return Ok(item_sound_holder::Ty::Id(new));
 	}
 	match sound_name(from, id) {
 		Some(name) => Ok(item_sound_holder::Ty::Inline(item_sound_event::Ty {
