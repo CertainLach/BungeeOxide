@@ -7,3 +7,8 @@ export type Ty = ReturnType<typeof pds_string.deserialize>;
 export const serialize = pds_string.serialize;
 export const deserialize = pds_string.deserialize;
 export const size_of = pds_string.size_of;
+export {
+	deserialize as deserialize_bytes,
+	serialize as serialize_bytes,
+	size_of as size_of_bytes,
+};

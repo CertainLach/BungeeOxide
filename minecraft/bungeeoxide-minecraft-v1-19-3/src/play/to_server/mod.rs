@@ -2,7 +2,8 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub mod packet;
 pub mod packet_chat_command;
-pub mod packet_chat_command_0;
+pub mod packet_chat_command_argument_signatures_value;
+pub mod packet_chat_command_argument_signatures_value_array_inline_varint;
 pub mod packet_chat_message;
 pub mod packet_chat_session_update;
 
@@ -13,7 +14,8 @@ pub use self::packet_arm_animation::Ty as PacketArmAnimation;
 pub use self::packet_block_dig::Ty as PacketBlockDig;
 pub use self::packet_block_place::Ty as PacketBlockPlace;
 pub use self::packet_chat_command::PacketChatCommand;
-pub use self::packet_chat_command_0::PacketChatCommand0;
+pub use self::packet_chat_command_argument_signatures_value::PacketChatCommandArgumentSignaturesValue;
+pub use self::packet_chat_command_argument_signatures_value_array_inline_varint::Ty as PacketChatCommandArgumentSignaturesValueArrayInlineVarint;
 pub use self::packet_chat_message::PacketChatMessage;
 pub use self::packet_chat_session_update::PacketChatSessionUpdate;
 pub use self::packet_client_command::Ty as PacketClientCommand;
@@ -64,8 +66,8 @@ pub use ::bungeeoxide_minecraft_root::i8 as packet_abilities;
 pub use ::bungeeoxide_minecraft_root::i16 as packet_held_item_slot;
 pub use ::bungeeoxide_minecraft_root::i32 as packet_pong;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_displayed_recipe;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_name_item;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_displayed_recipe;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_name_item;
 pub use ::bungeeoxide_minecraft_root::u8 as packet_close_window;
 pub use ::bungeeoxide_minecraft_root::uuid as packet_spectate;
 pub use ::bungeeoxide_minecraft_root::varint as packet_arm_animation;

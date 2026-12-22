@@ -1,93 +1,10 @@
-@scalar u8 @encoding be
-def_native(u8);
+import("specializer:bytes", f32be as f32, f64be as f64, i16be as i16, i32be as i32, i64be as i64, i8, u8);
 
-@scalar i8 @encoding be
-def_native(i8);
+import("specializer:generic", terminated);
 
-@scalar i16 @encoding be
-def_native(i16);
-
-@scalar i32 @encoding be
-def_native(i32);
-
-@scalar i64 @encoding be
-def_native(i64);
-
-@scalar f32 @encoding be
-def_native(f32);
-
-@scalar f64 @encoding be
-def_native(f64);
+import("specializer:protodef", array, container, union);
 
 @view borrow def_native(string);
-
-def_native(void) {
-	is_void;
-};
-
-@specializer array
-def_native(array) {
-	type(Value);
-
-	variant(inline) {
-		type(Count);
-	};
-
-	variant(sized) {
-		argument(count);
-	};
-};
-
-@specializer terminated
-def_native(terminated) {
-	type(Value);
-
-	type(End);
-
-	argument(end) => End;
-
-	body;
-};
-
-@specializer container
-def_native(container) {
-	body {
-		item(field) {
-			type(Value);
-		};
-
-		item(virtual_field) {
-			argument(value);
-
-			type(Value);
-		};
-	};
-};
-
-@specializer union
-def_native(union) {
-	body {
-		item(variant) {
-			argument(match);
-
-			type(Value) => void;
-		};
-
-		item(default) {
-			anonymous;
-
-			type(Value) => void;
-		};
-	};
-
-	variant(external) {
-		argument(tag);
-	};
-
-	variant(inline) {
-		type(Tag);
-	};
-};
 
 def(Payload) {
 	argument(type);
@@ -167,4 +84,26 @@ def(Tag) {
 	virtual_field(type, value: ./value/@tag) => u8;
 
 	field(value) => Payload(type: ../type);
+};
+
+output() {
+	repr(rust::default) {
+		codec(bytes) {
+			def(Tag);
+		};
+	};
+
+	repr(ts::default) {
+		codec(bytes) {
+			def(Tag);
+		};
+	};
+};
+
+output(view) {
+	repr(rust::view) {
+		codec(bytes) {
+			def(Tag);
+		};
+	};
 };

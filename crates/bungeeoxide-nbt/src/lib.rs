@@ -22,7 +22,17 @@ pub mod pds {
 
 pub use value::{CompoundExt, CompoundVecExt};
 
-pub use generated::{Compound, Entry, List, List0 as ListItems, Payload, Tag};
+pub use generated::{Compound, Entry, List, ListItems, Payload, Tag};
+
+impl From<generated::BytesError> for pds::Error {
+	fn from(e: generated::BytesError) -> Self {
+		match e {
+			generated::BytesError::Error(e) => e,
+			generated::BytesError::LengthMismatch(_) => pds::InvalidLength {}.into(),
+			generated::BytesError::LengthOverflow(_) => pds::IntegerOverflow {}.into(),
+		}
+	}
+}
 
 #[cfg(test)]
 mod tests {
@@ -86,6 +96,7 @@ mod tests {
 
 	#[test]
 	fn deep_nesting_fails_past_stack_budget() {
+		use crate::generated::BytesError;
 		use crate::pds::{Error, stack};
 		let nested = |depth: usize| {
 			let mut bytes = vec![9];
@@ -98,7 +109,10 @@ mod tests {
 		let decode =
 			|bytes: &[u8]| stack::budget(256 << 10, || tag::deserialize(&mut Input::new(bytes)));
 		assert!(decode(&nested(8)).is_ok());
-		assert!(matches!(decode(&nested(1 << 20)), Err(Error::TooDeep)));
+		assert!(matches!(
+			decode(&nested(1 << 20)),
+			Err(BytesError::Error(Error::TooDeep(_)))
+		));
 		let snbt = "[".repeat(1 << 20);
 		assert!(stack::budget(256 << 10, || crate::snbt::parse(&snbt)).is_none());
 	}
@@ -186,6 +200,7 @@ mod tests {
 
 	#[test]
 	fn views_keep_the_stack_guard() {
+		use crate::generated::BytesError;
 		use crate::generated::view::tag;
 		use crate::pds::{Error, stack};
 		let mut bytes = vec![9];
@@ -196,6 +211,6 @@ mod tests {
 		let r = stack::budget(256 << 10, || {
 			tag::deserialize(&mut Input::new(&bytes)).map(drop)
 		});
-		assert!(matches!(r, Err(Error::TooDeep)));
+		assert!(matches!(r, Err(BytesError::Error(Error::TooDeep(_)))));
 	}
 }

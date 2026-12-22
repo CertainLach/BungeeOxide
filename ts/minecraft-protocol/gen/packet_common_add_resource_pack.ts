@@ -3,9 +3,9 @@
 // deno-lint-ignore-file
 import * as pds$UUID from "./UUID.ts";
 import type * as pds$anonymousNbt from "./anonymousNbt.ts";
+import * as pds$anonymousNbt_option from "./anonymousNbt_option.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$option_8 from "./option_8.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -16,20 +16,20 @@ export type Ty = {
 	promptMessage: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$UUID.serialize(_0.uuid, output);
-	pds$pstring_39.serialize(_0.url, output);
-	pds$pstring_39.serialize(_0.hash, output);
-	pds$bool.serialize(_0.forced, output);
-	pds$option_8.serialize(_0.promptMessage, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(_0.uuid, output);
+	pds$pstring_varint.serialize_bytes(_0.url, output);
+	pds$pstring_varint.serialize_bytes(_0.hash, output);
+	pds$bool.serialize_bytes(_0.forced, output);
+	pds$anonymousNbt_option.serialize_bytes(_0.promptMessage, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize(input);
-	const f_url = pds$pstring_39.deserialize(input);
-	const f_hash = pds$pstring_39.deserialize(input);
-	const f_forced = pds$bool.deserialize(input);
-	const f_promptMessage = pds$option_8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_uuid = pds$UUID.deserialize_bytes(input);
+	const f_url = pds$pstring_varint.deserialize_bytes(input);
+	const f_hash = pds$pstring_varint.deserialize_bytes(input);
+	const f_forced = pds$bool.deserialize_bytes(input);
+	const f_promptMessage = pds$anonymousNbt_option.deserialize_bytes(input);
 	return {
 		uuid: f_uuid,
 		url: f_url,
@@ -39,8 +39,16 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$UUID.size_of(_0.uuid) + pds$pstring_39.size_of(_0.url) +
-		pds$pstring_39.size_of(_0.hash) + pds$bool.size_of(_0.forced) +
-		pds$option_8.size_of(_0.promptMessage);
+export function size_of_bytes(_0: Ty): number {
+	return pds$UUID.size_of_bytes(_0.uuid) +
+		pds$pstring_varint.size_of_bytes(_0.url) +
+		pds$pstring_varint.size_of_bytes(_0.hash) +
+		pds$bool.size_of_bytes(_0.forced) +
+		pds$anonymousNbt_option.size_of_bytes(_0.promptMessage);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

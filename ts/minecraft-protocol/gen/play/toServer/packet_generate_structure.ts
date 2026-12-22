@@ -12,20 +12,27 @@ export type Ty = {
 	keepJigsaws: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.location, output);
-	pds$varint.serialize(_0.levels, output);
-	pds$bool.serialize(_0.keepJigsaws, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.location, output);
+	pds$varint.serialize_bytes(_0.levels, output);
+	pds$bool.serialize_bytes(_0.keepJigsaws, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_location = pds$position.deserialize(input);
-	const f_levels = pds$varint.deserialize(input);
-	const f_keepJigsaws = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_location = pds$position.deserialize_bytes(input);
+	const f_levels = pds$varint.deserialize_bytes(input);
+	const f_keepJigsaws = pds$bool.deserialize_bytes(input);
 	return { location: f_location, levels: f_levels, keepJigsaws: f_keepJigsaws };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.location) + pds$varint.size_of(_0.levels) +
-		pds$bool.size_of(_0.keepJigsaws);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.location) +
+		pds$varint.size_of_bytes(_0.levels) +
+		pds$bool.size_of_bytes(_0.keepJigsaws);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

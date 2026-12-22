@@ -10,47 +10,6 @@ export type Ty =
 	| { kind: "target" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "content":
-			return;
-		case "sender":
-			return;
-		case "target":
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return { kind: "content" };
-	}
-	if (__tag === 1) {
-		return { kind: "sender" };
-	}
-	if (__tag === 2) {
-		return { kind: "target" };
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "content":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "sender":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "target":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
-
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
 		case "content":
@@ -63,3 +22,50 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "content":
+			return;
+		case "sender":
+			return;
+		case "target":
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return { kind: "content" };
+	}
+	if (__tag === 1) {
+		return { kind: "sender" };
+	}
+	if (__tag === 2) {
+		return { kind: "target" };
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "content":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "sender":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "target":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

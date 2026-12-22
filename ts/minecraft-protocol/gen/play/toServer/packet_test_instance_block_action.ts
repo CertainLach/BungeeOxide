@@ -3,32 +3,43 @@
 // deno-lint-ignore-file
 import * as pds$position from "../../position.ts";
 import * as pds$varint from "../../varint.ts";
-import * as pds$play$toServer$packet_test_instance_block_action_0 from "./packet_test_instance_block_action_0.ts";
+import * as pds$play$toServer$packet_test_instance_block_action_data from "./packet_test_instance_block_action_data.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	pos: pds$position.Ty;
 	action: pds$varint.Ty;
-	data: pds$play$toServer$packet_test_instance_block_action_0.Ty;
+	data: pds$play$toServer$packet_test_instance_block_action_data.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.pos, output);
-	pds$varint.serialize(_0.action, output);
-	pds$play$toServer$packet_test_instance_block_action_0.serialize(
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.pos, output);
+	pds$varint.serialize_bytes(_0.action, output);
+	pds$play$toServer$packet_test_instance_block_action_data.serialize_bytes(
 		_0.data,
 		output,
 	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_pos = pds$position.deserialize(input);
-	const f_action = pds$varint.deserialize(input);
-	const f_data = pds$play$toServer$packet_test_instance_block_action_0.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_pos = pds$position.deserialize_bytes(input);
+	const f_action = pds$varint.deserialize_bytes(input);
+	const f_data = pds$play$toServer$packet_test_instance_block_action_data.deserialize_bytes(
+		input,
+	);
 	return { pos: f_pos, action: f_action, data: f_data };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.pos) + pds$varint.size_of(_0.action) +
-		pds$play$toServer$packet_test_instance_block_action_0.size_of(_0.data);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.pos) +
+		pds$varint.size_of_bytes(_0.action) +
+		pds$play$toServer$packet_test_instance_block_action_data.size_of_bytes(
+			_0.data,
+		);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

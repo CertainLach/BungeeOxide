@@ -29,12 +29,12 @@ pub fn state(cx: &mut Session) -> &mut State {
 	cx.state::<State>()
 }
 
-pub fn reply<T>(
+pub fn reply<T, E: std::fmt::Debug>(
 	cx: &mut Session,
 	root: Root,
 	version: Version,
 	packet: &T,
-	serialize: fn(&T, &mut Output) -> crate::pds::Result<()>,
+	serialize: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
 ) -> Result<()> {
 	let data = encode(packet, serialize)?;
 	cx.send(root, version, data);
@@ -276,13 +276,19 @@ pub fn read_string(data: &[u8]) -> Result<(String, &[u8])> {
 	Ok((String::from_utf8_lossy(bytes).into_owned(), &rest[n..]))
 }
 
-pub fn encode<T>(v: &T, f: fn(&T, &mut Output) -> crate::pds::Result<()>) -> Result<Vec<u8>> {
+pub fn encode<T, E: std::fmt::Debug>(
+	v: &T,
+	f: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
+) -> Result<Vec<u8>> {
 	let mut o = Output::new();
 	f(v, &mut o).map_err(|e| Error::Encoding(format!("{e:?}")))?;
 	Ok(o.into_inner())
 }
 
-pub fn decode<T>(data: &[u8], f: impl FnOnce(&mut Input) -> crate::pds::Result<T>) -> Result<T> {
+pub fn decode<T, E: std::fmt::Debug>(
+	data: &[u8],
+	f: impl FnOnce(&mut Input) -> crate::pds::Result<T, E>,
+) -> Result<T> {
 	let mut input = Input::new(data);
 	let v = f(&mut input).map_err(|e| Error::Encoding(format!("{e:?}")))?;
 	match input.remaining() {

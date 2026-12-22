@@ -11,20 +11,26 @@ export type Ty = {
 	state: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.slot_id, output);
-	pds$varint.serialize(_0.window_id, output);
-	pds$bool.serialize(_0.state, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.slot_id, output);
+	pds$varint.serialize_bytes(_0.window_id, output);
+	pds$bool.serialize_bytes(_0.state, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_slot_id = pds$varint.deserialize(input);
-	const f_window_id = pds$varint.deserialize(input);
-	const f_state = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_slot_id = pds$varint.deserialize_bytes(input);
+	const f_window_id = pds$varint.deserialize_bytes(input);
+	const f_state = pds$bool.deserialize_bytes(input);
 	return { slot_id: f_slot_id, window_id: f_window_id, state: f_state };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.slot_id) + pds$varint.size_of(_0.window_id) +
-		pds$bool.size_of(_0.state);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.slot_id) +
+		pds$varint.size_of_bytes(_0.window_id) + pds$bool.size_of_bytes(_0.state);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

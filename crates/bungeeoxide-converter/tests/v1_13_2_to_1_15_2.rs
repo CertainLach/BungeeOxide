@@ -5,7 +5,7 @@ use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::generated::entry::Ty as Nbt;
 use bungeeoxide_nbt::generated::list::Ty as NbtList;
-use bungeeoxide_nbt::generated::list_0::Ty as NbtItems;
+use bungeeoxide_nbt::generated::list_items::Ty as NbtItems;
 use bungeeoxide_nbt::generated::payload::Ty as Tag;
 use v1_13_2::play_to_client_packet::Ty as C13;
 use v1_14::play_to_client_packet::Ty as C14;
@@ -20,11 +20,11 @@ const ZOMBIE_13: i32 = 87;
 const VILLAGER_13: i32 = 79;
 const HORSE_13: i32 = 29;
 
-fn up<T>(
+fn up<T, E: std::fmt::Debug>(
 	p: &C13,
 	to: Version,
 	cx: &mut Session,
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T>,
+	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> Vec<T> {
 	let mut o = Output::new();
 	v1_13_2::play_to_client_packet::serialize(p, &mut o).unwrap();

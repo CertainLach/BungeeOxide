@@ -10,18 +10,24 @@ export type Ty = {
 	update: pds$DebugSubscriptionUpdate.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$DebugSubscriptionUpdate.serialize(_0.update, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$DebugSubscriptionUpdate.serialize_bytes(_0.update, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_update = pds$DebugSubscriptionUpdate.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_update = pds$DebugSubscriptionUpdate.deserialize_bytes(input);
 	return { entityId: f_entityId, update: f_update };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) +
-		pds$DebugSubscriptionUpdate.size_of(_0.update);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$DebugSubscriptionUpdate.size_of_bytes(_0.update);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

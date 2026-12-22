@@ -15,15 +15,19 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
-pub mod array;
 pub mod play;
 pub mod slot;
-pub mod slot_0;
+pub mod slot_array_inline_i16;
+pub mod slot_default;
 
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::Ty as EntityMetadataItem;
@@ -31,7 +35,8 @@ pub use self::position_ibi::Ty as PositionIbi;
 pub use self::position_iii::Ty as PositionIii;
 pub use self::position_isi::Ty as PositionIsi;
 pub use self::slot::Slot;
-pub use self::slot_0::Slot0;
+pub use self::slot_array_inline_i16::Ty as SlotArrayInlineI16;
+pub use self::slot_default::SlotDefault;
 pub use self::string::Ty as String;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use ::bungeeoxide_minecraft_root::string16 as string;

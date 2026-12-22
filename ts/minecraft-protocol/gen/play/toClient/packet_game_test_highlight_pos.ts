@@ -9,18 +9,24 @@ export type Ty = {
 	relativePos: pds$position.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.absolutePos, output);
-	pds$position.serialize(_0.relativePos, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.absolutePos, output);
+	pds$position.serialize_bytes(_0.relativePos, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_absolutePos = pds$position.deserialize(input);
-	const f_relativePos = pds$position.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_absolutePos = pds$position.deserialize_bytes(input);
+	const f_relativePos = pds$position.deserialize_bytes(input);
 	return { absolutePos: f_absolutePos, relativePos: f_relativePos };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.absolutePos) +
-		pds$position.size_of(_0.relativePos);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.absolutePos) +
+		pds$position.size_of_bytes(_0.relativePos);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

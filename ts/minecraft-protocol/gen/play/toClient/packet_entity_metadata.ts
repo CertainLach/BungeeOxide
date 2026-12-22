@@ -11,18 +11,24 @@ export type Ty = {
 	metadata: Array<pds$entityMetadataEntry.Ty>;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$entityMetadata.serialize(_0.metadata, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$entityMetadata.serialize_bytes(_0.metadata, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_metadata = pds$entityMetadata.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_metadata = pds$entityMetadata.deserialize_bytes(input);
 	return { entityId: f_entityId, metadata: f_metadata };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) +
-		pds$entityMetadata.size_of(_0.metadata);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$entityMetadata.size_of_bytes(_0.metadata);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

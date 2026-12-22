@@ -1,0 +1,11 @@
+include("netty.pds");
+
+output() {
+	repr(rust::default) {
+		codec(bytes) {
+			def(configuration::toClient::packet);
+
+			def(configuration::toServer::packet);
+		};
+	};
+};

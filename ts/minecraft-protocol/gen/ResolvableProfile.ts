@@ -2,26 +2,32 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$PlayerSkinPatch from "./PlayerSkinPatch.ts";
-import * as pds$ResolvableProfile_24 from "./ResolvableProfile_24.ts";
+import * as pds$ResolvableProfile_ANON from "./ResolvableProfile_ANON.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	ANON: pds$ResolvableProfile_24.Ty;
+	ANON: pds$ResolvableProfile_ANON.Ty;
 	skinPatch: pds$PlayerSkinPatch.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$ResolvableProfile_24.serialize(_0.ANON, output);
-	pds$PlayerSkinPatch.serialize(_0.skinPatch, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$ResolvableProfile_ANON.serialize_bytes(_0.ANON, output);
+	pds$PlayerSkinPatch.serialize_bytes(_0.skinPatch, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_ANON = pds$ResolvableProfile_24.deserialize(input);
-	const f_skinPatch = pds$PlayerSkinPatch.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_ANON = pds$ResolvableProfile_ANON.deserialize_bytes(input);
+	const f_skinPatch = pds$PlayerSkinPatch.deserialize_bytes(input);
 	return { ANON: f_ANON, skinPatch: f_skinPatch };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$ResolvableProfile_24.size_of(_0.ANON) +
-		pds$PlayerSkinPatch.size_of(_0.skinPatch);
+export function size_of_bytes(_0: Ty): number {
+	return pds$ResolvableProfile_ANON.size_of_bytes(_0.ANON) +
+		pds$PlayerSkinPatch.size_of_bytes(_0.skinPatch);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

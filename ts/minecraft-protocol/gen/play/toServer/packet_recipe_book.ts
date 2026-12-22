@@ -11,20 +11,27 @@ export type Ty = {
 	filterActive: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.bookId, output);
-	pds$bool.serialize(_0.bookOpen, output);
-	pds$bool.serialize(_0.filterActive, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.bookId, output);
+	pds$bool.serialize_bytes(_0.bookOpen, output);
+	pds$bool.serialize_bytes(_0.filterActive, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_bookId = pds$varint.deserialize(input);
-	const f_bookOpen = pds$bool.deserialize(input);
-	const f_filterActive = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_bookId = pds$varint.deserialize_bytes(input);
+	const f_bookOpen = pds$bool.deserialize_bytes(input);
+	const f_filterActive = pds$bool.deserialize_bytes(input);
 	return { bookId: f_bookId, bookOpen: f_bookOpen, filterActive: f_filterActive };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.bookId) + pds$bool.size_of(_0.bookOpen) +
-		pds$bool.size_of(_0.filterActive);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.bookId) +
+		pds$bool.size_of_bytes(_0.bookOpen) +
+		pds$bool.size_of_bytes(_0.filterActive);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

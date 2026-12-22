@@ -41,3 +41,4 @@ bungeeoxide-minecraft-v26-1.workspace = true
 bungeeoxide-minecraft-v26-2.workspace = true
 bungeeoxide-pds-natives.workspace = true
 pds-bytes-runtime.workspace = true
+thiserror.workspace = true

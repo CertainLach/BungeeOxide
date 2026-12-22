@@ -12,22 +12,29 @@ export type Ty = {
 	flags: pds$play$toServer$MovementFlags.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$f64.serialize(_0.x, output);
-	pds$f64.serialize(_0.y, output);
-	pds$f64.serialize(_0.z, output);
-	pds$play$toServer$MovementFlags.serialize(_0.flags, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$f64.serialize_bytes(_0.x, output);
+	pds$f64.serialize_bytes(_0.y, output);
+	pds$f64.serialize_bytes(_0.z, output);
+	pds$play$toServer$MovementFlags.serialize_bytes(_0.flags, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_x = pds$f64.deserialize(input);
-	const f_y = pds$f64.deserialize(input);
-	const f_z = pds$f64.deserialize(input);
-	const f_flags = pds$play$toServer$MovementFlags.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_x = pds$f64.deserialize_bytes(input);
+	const f_y = pds$f64.deserialize_bytes(input);
+	const f_z = pds$f64.deserialize_bytes(input);
+	const f_flags = pds$play$toServer$MovementFlags.deserialize_bytes(input);
 	return { x: f_x, y: f_y, z: f_z, flags: f_flags };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$f64.size_of(_0.x) + pds$f64.size_of(_0.y) + pds$f64.size_of(_0.z) +
-		pds$play$toServer$MovementFlags.size_of(_0.flags);
+export function size_of_bytes(_0: Ty): number {
+	return pds$f64.size_of_bytes(_0.x) + pds$f64.size_of_bytes(_0.y) +
+		pds$f64.size_of_bytes(_0.z) +
+		pds$play$toServer$MovementFlags.size_of_bytes(_0.flags);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

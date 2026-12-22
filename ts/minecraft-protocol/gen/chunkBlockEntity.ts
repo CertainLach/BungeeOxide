@@ -2,34 +2,41 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonOptionalNbt from "./anonOptionalNbt.ts";
-import * as pds$chunkBlockEntity_78 from "./chunkBlockEntity_78.ts";
+import * as pds$chunkBlockEntity_ANON from "./chunkBlockEntity_ANON.ts";
 import * as pds$i16 from "./i16.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	ANON: pds$chunkBlockEntity_78.Ty;
+	ANON: pds$chunkBlockEntity_ANON.Ty;
 	y: pds$i16.Ty;
 	type: pds$varint.Ty;
 	nbtData: pds$anonOptionalNbt.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$chunkBlockEntity_78.serialize(_0.ANON, output);
-	pds$i16.serialize(_0.y, output);
-	pds$varint.serialize(_0.type, output);
-	pds$anonOptionalNbt.serialize(_0.nbtData, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$chunkBlockEntity_ANON.serialize_bytes(_0.ANON, output);
+	pds$i16.serialize_bytes(_0.y, output);
+	pds$varint.serialize_bytes(_0.type, output);
+	pds$anonOptionalNbt.serialize_bytes(_0.nbtData, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_ANON = pds$chunkBlockEntity_78.deserialize(input);
-	const f_y = pds$i16.deserialize(input);
-	const f_type = pds$varint.deserialize(input);
-	const f_nbtData = pds$anonOptionalNbt.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_ANON = pds$chunkBlockEntity_ANON.deserialize_bytes(input);
+	const f_y = pds$i16.deserialize_bytes(input);
+	const f_type = pds$varint.deserialize_bytes(input);
+	const f_nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
 	return { ANON: f_ANON, y: f_y, type: f_type, nbtData: f_nbtData };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$chunkBlockEntity_78.size_of(_0.ANON) + pds$i16.size_of(_0.y) +
-		pds$varint.size_of(_0.type) + pds$anonOptionalNbt.size_of(_0.nbtData);
+export function size_of_bytes(_0: Ty): number {
+	return pds$chunkBlockEntity_ANON.size_of_bytes(_0.ANON) +
+		pds$i16.size_of_bytes(_0.y) + pds$varint.size_of_bytes(_0.type) +
+		pds$anonOptionalNbt.size_of_bytes(_0.nbtData);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

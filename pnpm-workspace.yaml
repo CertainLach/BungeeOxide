@@ -10,5 +10,5 @@ minimumReleaseAgeExclude:
   - '@deltarocks/*'
 
 catalog:
-  '@deltarocks/pds-bytes-runtime': ^0.1.0
+  '@deltarocks/pds-bytes-runtime': ^0.2.4
   '@std/assert': jsr:^1.0.19

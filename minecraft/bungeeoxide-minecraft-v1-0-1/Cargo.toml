@@ -10,3 +10,4 @@ license.workspace = true
 bungeeoxide-minecraft-root.workspace = true
 bungeeoxide-pds-natives.workspace = true
 pds-bytes-runtime.workspace = true
+thiserror.workspace = true

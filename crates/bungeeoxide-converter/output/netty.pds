@@ -1,0 +1,19 @@
+include("play.pds");
+
+output() {
+	repr(rust::default) {
+		codec(bytes) {
+			def(handshaking::toClient::packet);
+
+			def(handshaking::toServer::packet);
+
+			def(login::toClient::packet);
+
+			def(login::toServer::packet);
+
+			def(status::toClient::packet);
+
+			def(status::toServer::packet);
+		};
+	};
+};

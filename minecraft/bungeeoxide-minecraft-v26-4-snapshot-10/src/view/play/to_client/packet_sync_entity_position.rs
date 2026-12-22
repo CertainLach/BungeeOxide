@@ -3,7 +3,7 @@
 pub fn into_view(_0: &mut super::super::super::super::play::to_client::PacketSyncEntityPosition) -> super::super::super::super::play::to_client::PacketSyncEntityPosition {
 	super::super::super::super::play::to_client::PacketSyncEntityPosition {
 		entity_id: ::core::clone::Clone::clone(&mut _0.entity_id),
-		anon: super::packet_sync_entity_position_21::into_view(&mut _0.anon),
+		anon: super::packet_sync_entity_position_anon::into_view(&mut _0.anon),
 		yaw: ::core::clone::Clone::clone(&mut _0.yaw),
 		pitch: ::core::clone::Clone::clone(&mut _0.pitch),
 		head_yaw: ::core::clone::Clone::clone(&mut _0.head_yaw),

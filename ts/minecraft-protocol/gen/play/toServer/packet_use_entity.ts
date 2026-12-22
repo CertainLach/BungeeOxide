@@ -3,30 +3,36 @@
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
 import * as pds$varint from "../../varint.ts";
-import * as pds$play$toServer$packet_use_entity_1 from "./packet_use_entity_1.ts";
+import * as pds$play$toServer$packet_use_entity_mouse from "./packet_use_entity_mouse.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	target: pds$varint.Ty;
-	mouse: pds$play$toServer$packet_use_entity_1.Ty;
+	mouse: pds$play$toServer$packet_use_entity_mouse.Ty;
 	sneaking: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.target, output);
-	pds$play$toServer$packet_use_entity_1.serialize(_0.mouse, output);
-	pds$bool.serialize(_0.sneaking, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.target, output);
+	pds$play$toServer$packet_use_entity_mouse.serialize_bytes(_0.mouse, output);
+	pds$bool.serialize_bytes(_0.sneaking, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_target = pds$varint.deserialize(input);
-	const f_mouse = pds$play$toServer$packet_use_entity_1.deserialize(input);
-	const f_sneaking = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_target = pds$varint.deserialize_bytes(input);
+	const f_mouse = pds$play$toServer$packet_use_entity_mouse.deserialize_bytes(input);
+	const f_sneaking = pds$bool.deserialize_bytes(input);
 	return { target: f_target, mouse: f_mouse, sneaking: f_sneaking };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.target) +
-		pds$play$toServer$packet_use_entity_1.size_of(_0.mouse) +
-		pds$bool.size_of(_0.sneaking);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.target) +
+		pds$play$toServer$packet_use_entity_mouse.size_of_bytes(_0.mouse) +
+		pds$bool.size_of_bytes(_0.sneaking);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -164,10 +164,10 @@ fn skip_string(data: &[u8], at: &mut usize) -> Result<()> {
 	take(data, at, n).map(|_| ())
 }
 
-fn skip_with<T>(
+fn skip_with<T, E: std::fmt::Debug>(
 	data: &[u8],
 	at: &mut usize,
-	de: fn(&mut Input) -> crate::pds::Result<T>,
+	de: fn(&mut Input) -> crate::pds::Result<T, E>,
 ) -> Result<()> {
 	let input = &mut Input::new(&data[*at..]);
 	de(input).map_err(encoding)?;

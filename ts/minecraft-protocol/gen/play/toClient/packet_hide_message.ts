@@ -9,39 +9,6 @@ export type Ty =
 	| { kind: "v0"; value: Uint8Array }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "v0":
-			pds$buffer$sized.check_count(_0.value, 256);
-			pds$buffer$sized.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return {
-			kind: "v0",
-			value: pds$buffer$sized.deserialize(input, { count: 256 }),
-		};
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "v0":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$buffer$sized.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
-
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
 		case "v0":
@@ -50,3 +17,42 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "v0":
+			pds$buffer$sized.check_count(_0.value, 256);
+			pds$buffer$sized.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "v0",
+			value: pds$buffer$sized.deserialize_bytes(input, 256),
+		};
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "v0":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$buffer$sized.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

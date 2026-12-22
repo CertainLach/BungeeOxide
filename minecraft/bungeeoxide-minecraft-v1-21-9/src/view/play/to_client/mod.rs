@@ -3,16 +3,18 @@
 pub mod packet_entity_velocity;
 pub mod packet_move_minecart;
 pub mod packet_player_info;
-pub mod packet_player_info_14;
-pub mod packet_player_info_15;
-pub mod packet_player_info_19;
-pub mod packet_player_info_22;
+pub mod packet_player_info_data_value;
+pub mod packet_player_info_data_value_array_inline_varint;
+pub mod packet_player_info_data_value_chat_session;
+pub mod packet_player_info_data_value_display_name;
+pub mod packet_player_info_data_value_player;
 pub mod packet_spawn_entity;
 
 pub use self::packet_entity_velocity::PacketEntityVelocity;
 pub use self::packet_player_info::PacketPlayerInfo;
-pub use self::packet_player_info_14::PacketPlayerInfo14;
-pub use self::packet_player_info_15::PacketPlayerInfo15;
-pub use self::packet_player_info_19::PacketPlayerInfo19;
-pub use self::packet_player_info_22::PacketPlayerInfo22;
+pub use self::packet_player_info_data_value::PacketPlayerInfoDataValue;
+pub use self::packet_player_info_data_value_array_inline_varint::Ty as PacketPlayerInfoDataValueArrayInlineVarint;
+pub use self::packet_player_info_data_value_chat_session::PacketPlayerInfoDataValueChatSession;
+pub use self::packet_player_info_data_value_display_name::PacketPlayerInfoDataValueDisplayName;
+pub use self::packet_player_info_data_value_player::PacketPlayerInfoDataValuePlayer;
 pub use self::packet_spawn_entity::PacketSpawnEntity;

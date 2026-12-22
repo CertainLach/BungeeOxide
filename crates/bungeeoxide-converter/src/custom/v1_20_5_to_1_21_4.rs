@@ -480,12 +480,12 @@ fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 
-fn carry<A, B, T>(
+fn carry<A, B, T, E: std::fmt::Debug, F: std::fmt::Debug>(
 	root: Root,
 	(from, to): (Version, Version),
 	packet: &A,
-	ser: fn(&A, &mut Output) -> crate::pds::Result<()>,
-	de: fn(&mut Input) -> crate::pds::Result<B>,
+	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
+	de: fn(&mut Input) -> crate::pds::Result<B, F>,
 	pick: impl Fn(B) -> Option<T>,
 	cx: &mut Session,
 ) -> Result<T> {
@@ -499,12 +499,12 @@ fn carry<A, B, T>(
 	Err(Error::Dropped)
 }
 
-fn send<A>(
+fn send<A, E: std::fmt::Debug>(
 	cx: &mut Session,
 	root: Root,
 	version: Version,
 	packet: &A,
-	ser: fn(&A, &mut Output) -> crate::pds::Result<()>,
+	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
 ) -> Result<()> {
 	let mut out = Output::new();
 	ser(packet, &mut out).map_err(encoding)?;

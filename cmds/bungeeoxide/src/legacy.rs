@@ -40,7 +40,7 @@ macro_rules! lengths {
 			})?;
 			match read {
 				Ok(()) => Ok(Frame::Complete(input.offset())),
-				Err(pds::Error::NotEnoughData) => Ok(Frame::Need(input.needed().max(data.len() + 1))),
+				Err(e) if pds::CodecError::is_not_enough_data(&e) => Ok(Frame::Need(input.needed().max(data.len() + 1))),
 				Err(e) => Err(format!("malformed {} packet {:#04x}: {e:?}", version, data[0])),
 			}
 		}

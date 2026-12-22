@@ -3,7 +3,8 @@
 pub mod packet;
 pub mod packet_set_creative_slot;
 pub mod packet_window_click;
-pub mod packet_window_click_0;
+pub mod packet_window_click_changed_slots_value;
+pub mod packet_window_click_changed_slots_value_array_inline_varint;
 
 pub use self::movement_flags::Ty as MovementFlags;
 pub use self::packet::Packet;
@@ -70,7 +71,8 @@ pub use self::packet_use_entity::Ty as PacketUseEntity;
 pub use self::packet_use_item::Ty as PacketUseItem;
 pub use self::packet_vehicle_move::Ty as PacketVehicleMove;
 pub use self::packet_window_click::PacketWindowClick;
-pub use self::packet_window_click_0::PacketWindowClick0;
+pub use self::packet_window_click_changed_slots_value::PacketWindowClickChangedSlotsValue;
+pub use self::packet_window_click_changed_slots_value_array_inline_varint::Ty as PacketWindowClickChangedSlotsValueArrayInlineVarint;
 pub use ::bungeeoxide_minecraft_root::bool as packet_lock_difficulty;
 pub use ::bungeeoxide_minecraft_root::f32 as packet_chunk_batch_received;
 pub use ::bungeeoxide_minecraft_root::i8 as packet_abilities;
@@ -78,8 +80,8 @@ pub use ::bungeeoxide_minecraft_root::i16 as packet_held_item_slot;
 pub use ::bungeeoxide_minecraft_root::i32 as packet_pong;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_ping_request;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_chat_command;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_name_item;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_chat_command;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_name_item;
 pub use ::bungeeoxide_minecraft_root::uuid as packet_spectate;
 pub use ::bungeeoxide_minecraft_root::varint as packet_arm_animation;
 pub use ::bungeeoxide_minecraft_root::varint as packet_close_window;
@@ -132,4 +134,4 @@ pub use ::bungeeoxide_minecraft_v1_21_5::play::to_server::packet_test_instance_b
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_server::packet_change_gamemode;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_server::packet_entity_action;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_server::packet_set_difficulty;
-pub use ::bungeeoxide_minecraft_v1_21_9::array::inline_91 as packet_debug_subscription_request;
+pub use ::bungeeoxide_minecraft_v1_21_9::debug_subscription_data_type_array_inline_varint as packet_debug_subscription_request;

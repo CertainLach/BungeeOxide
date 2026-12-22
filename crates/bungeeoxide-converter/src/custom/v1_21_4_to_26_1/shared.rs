@@ -48,13 +48,13 @@ pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) -> Option<&
 	crate::registry::names(version, "entities")?.name(ty.max(0) as u32)
 }
 
-pub fn via_step<A, B>(
+pub fn via_step<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	from: Version,
 	to: Version,
 	root: Root,
 	packet: &A,
-	ser: impl Fn(&A, &mut crate::pds::Output) -> crate::pds::Result<()>,
-	de: impl Fn(&mut crate::pds::Input) -> crate::pds::Result<B>,
+	ser: impl Fn(&A, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
+	de: impl Fn(&mut crate::pds::Input) -> crate::pds::Result<B, F>,
 	cx: &mut Session,
 ) -> Result<B> {
 	let out = step(root, from, to, &encode(packet, ser)?, cx)?;

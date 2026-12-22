@@ -2,9 +2,9 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$array$inline_25 from "../../array/inline_25.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import type * as pds$play$toClient$ChatTypeParameterType from "./ChatTypeParameterType.ts";
+import * as pds$play$toClient$ChatTypeParameterType_array_inline_varint from "./ChatTypeParameterType_array_inline_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -13,16 +13,21 @@ export type Ty = {
 	style: pds$anonymousNbt.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.translationKey, output);
-	pds$array$inline_25.serialize(_0.parameters, output);
-	pds$anonymousNbt.serialize(_0.style, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.translationKey, output);
+	pds$play$toClient$ChatTypeParameterType_array_inline_varint.serialize_bytes(
+		_0.parameters,
+		output,
+	);
+	pds$anonymousNbt.serialize_bytes(_0.style, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_translationKey = pds$pstring_39.deserialize(input);
-	const f_parameters = pds$array$inline_25.deserialize(input);
-	const f_style = pds$anonymousNbt.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_translationKey = pds$pstring_varint.deserialize_bytes(input);
+	const f_parameters = pds$play$toClient$ChatTypeParameterType_array_inline_varint.deserialize_bytes(
+		input,
+	);
+	const f_style = pds$anonymousNbt.deserialize_bytes(input);
 	return {
 		translationKey: f_translationKey,
 		parameters: f_parameters,
@@ -30,8 +35,16 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.translationKey) +
-		pds$array$inline_25.size_of(_0.parameters) +
-		pds$anonymousNbt.size_of(_0.style);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.translationKey) +
+		pds$play$toClient$ChatTypeParameterType_array_inline_varint.size_of_bytes(
+			_0.parameters,
+		) +
+		pds$anonymousNbt.size_of_bytes(_0.style);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

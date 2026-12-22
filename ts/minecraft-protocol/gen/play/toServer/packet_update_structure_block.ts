@@ -4,9 +4,9 @@
 import * as pds$f32 from "../../f32.ts";
 import * as pds$i8 from "../../i8.ts";
 import * as pds$position from "../../position.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
-import * as pds$play$toServer$packet_update_structure_block_0 from "./packet_update_structure_block_0.ts";
+import * as pds$play$toServer$packet_update_structure_block_flags from "./packet_update_structure_block_flags.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -25,48 +25,50 @@ export type Ty = {
 	metadata: string;
 	integrity: pds$f32.Ty;
 	seed: pds$varint.Ty;
-	flags: pds$play$toServer$packet_update_structure_block_0.Ty;
+	flags: pds$play$toServer$packet_update_structure_block_flags.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.location, output);
-	pds$varint.serialize(_0.action, output);
-	pds$varint.serialize(_0.mode, output);
-	pds$pstring_39.serialize(_0.name, output);
-	pds$i8.serialize(_0.offset_x, output);
-	pds$i8.serialize(_0.offset_y, output);
-	pds$i8.serialize(_0.offset_z, output);
-	pds$i8.serialize(_0.size_x, output);
-	pds$i8.serialize(_0.size_y, output);
-	pds$i8.serialize(_0.size_z, output);
-	pds$varint.serialize(_0.mirror, output);
-	pds$varint.serialize(_0.rotation, output);
-	pds$pstring_39.serialize(_0.metadata, output);
-	pds$f32.serialize(_0.integrity, output);
-	pds$varint.serialize(_0.seed, output);
-	pds$play$toServer$packet_update_structure_block_0.serialize(
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.location, output);
+	pds$varint.serialize_bytes(_0.action, output);
+	pds$varint.serialize_bytes(_0.mode, output);
+	pds$pstring_varint.serialize_bytes(_0.name, output);
+	pds$i8.serialize_bytes(_0.offset_x, output);
+	pds$i8.serialize_bytes(_0.offset_y, output);
+	pds$i8.serialize_bytes(_0.offset_z, output);
+	pds$i8.serialize_bytes(_0.size_x, output);
+	pds$i8.serialize_bytes(_0.size_y, output);
+	pds$i8.serialize_bytes(_0.size_z, output);
+	pds$varint.serialize_bytes(_0.mirror, output);
+	pds$varint.serialize_bytes(_0.rotation, output);
+	pds$pstring_varint.serialize_bytes(_0.metadata, output);
+	pds$f32.serialize_bytes(_0.integrity, output);
+	pds$varint.serialize_bytes(_0.seed, output);
+	pds$play$toServer$packet_update_structure_block_flags.serialize_bytes(
 		_0.flags,
 		output,
 	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_location = pds$position.deserialize(input);
-	const f_action = pds$varint.deserialize(input);
-	const f_mode = pds$varint.deserialize(input);
-	const f_name = pds$pstring_39.deserialize(input);
-	const f_offset_x = pds$i8.deserialize(input);
-	const f_offset_y = pds$i8.deserialize(input);
-	const f_offset_z = pds$i8.deserialize(input);
-	const f_size_x = pds$i8.deserialize(input);
-	const f_size_y = pds$i8.deserialize(input);
-	const f_size_z = pds$i8.deserialize(input);
-	const f_mirror = pds$varint.deserialize(input);
-	const f_rotation = pds$varint.deserialize(input);
-	const f_metadata = pds$pstring_39.deserialize(input);
-	const f_integrity = pds$f32.deserialize(input);
-	const f_seed = pds$varint.deserialize(input);
-	const f_flags = pds$play$toServer$packet_update_structure_block_0.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_location = pds$position.deserialize_bytes(input);
+	const f_action = pds$varint.deserialize_bytes(input);
+	const f_mode = pds$varint.deserialize_bytes(input);
+	const f_name = pds$pstring_varint.deserialize_bytes(input);
+	const f_offset_x = pds$i8.deserialize_bytes(input);
+	const f_offset_y = pds$i8.deserialize_bytes(input);
+	const f_offset_z = pds$i8.deserialize_bytes(input);
+	const f_size_x = pds$i8.deserialize_bytes(input);
+	const f_size_y = pds$i8.deserialize_bytes(input);
+	const f_size_z = pds$i8.deserialize_bytes(input);
+	const f_mirror = pds$varint.deserialize_bytes(input);
+	const f_rotation = pds$varint.deserialize_bytes(input);
+	const f_metadata = pds$pstring_varint.deserialize_bytes(input);
+	const f_integrity = pds$f32.deserialize_bytes(input);
+	const f_seed = pds$varint.deserialize_bytes(input);
+	const f_flags = pds$play$toServer$packet_update_structure_block_flags.deserialize_bytes(
+		input,
+	);
 	return {
 		location: f_location,
 		action: f_action,
@@ -87,14 +89,24 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.location) + pds$varint.size_of(_0.action) +
-		pds$varint.size_of(_0.mode) + pds$pstring_39.size_of(_0.name) +
-		pds$i8.size_of(_0.offset_x) + pds$i8.size_of(_0.offset_y) +
-		pds$i8.size_of(_0.offset_z) + pds$i8.size_of(_0.size_x) +
-		pds$i8.size_of(_0.size_y) + pds$i8.size_of(_0.size_z) +
-		pds$varint.size_of(_0.mirror) + pds$varint.size_of(_0.rotation) +
-		pds$pstring_39.size_of(_0.metadata) + pds$f32.size_of(_0.integrity) +
-		pds$varint.size_of(_0.seed) +
-		pds$play$toServer$packet_update_structure_block_0.size_of(_0.flags);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.location) +
+		pds$varint.size_of_bytes(_0.action) + pds$varint.size_of_bytes(_0.mode) +
+		pds$pstring_varint.size_of_bytes(_0.name) +
+		pds$i8.size_of_bytes(_0.offset_x) + pds$i8.size_of_bytes(_0.offset_y) +
+		pds$i8.size_of_bytes(_0.offset_z) + pds$i8.size_of_bytes(_0.size_x) +
+		pds$i8.size_of_bytes(_0.size_y) + pds$i8.size_of_bytes(_0.size_z) +
+		pds$varint.size_of_bytes(_0.mirror) +
+		pds$varint.size_of_bytes(_0.rotation) +
+		pds$pstring_varint.size_of_bytes(_0.metadata) +
+		pds$f32.size_of_bytes(_0.integrity) + pds$varint.size_of_bytes(_0.seed) +
+		pds$play$toServer$packet_update_structure_block_flags.size_of_bytes(
+			_0.flags,
+		);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -2,26 +2,32 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$UUID from "../../UUID.ts";
-import * as pds$play$toClient$packet_boss_bar_14 from "./packet_boss_bar_14.ts";
+import * as pds$play$toClient$packet_boss_bar_action from "./packet_boss_bar_action.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	entityUUID: pds$UUID.Ty;
-	action: pds$play$toClient$packet_boss_bar_14.Ty;
+	action: pds$play$toClient$packet_boss_bar_action.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$UUID.serialize(_0.entityUUID, output);
-	pds$play$toClient$packet_boss_bar_14.serialize(_0.action, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(_0.entityUUID, output);
+	pds$play$toClient$packet_boss_bar_action.serialize_bytes(_0.action, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityUUID = pds$UUID.deserialize(input);
-	const f_action = pds$play$toClient$packet_boss_bar_14.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityUUID = pds$UUID.deserialize_bytes(input);
+	const f_action = pds$play$toClient$packet_boss_bar_action.deserialize_bytes(input);
 	return { entityUUID: f_entityUUID, action: f_action };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$UUID.size_of(_0.entityUUID) +
-		pds$play$toClient$packet_boss_bar_14.size_of(_0.action);
+export function size_of_bytes(_0: Ty): number {
+	return pds$UUID.size_of_bytes(_0.entityUUID) +
+		pds$play$toClient$packet_boss_bar_action.size_of_bytes(_0.action);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

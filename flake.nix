@@ -13,12 +13,14 @@
     url = "github:ipetkov/crane";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  inputs.pds2.url = "github:deltarocks/pds2";
   outputs = {
     self,
     nixpkgs,
     rust-overlay,
     flake-utils,
     crane,
+    pds2,
   }:
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs =
@@ -38,6 +40,7 @@
           cargo-edit
           pkg-config
           openssl
+          pds2.packages.${system}.default
         ];
       };
     });

@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$buffer$inline_0 from "../../buffer/inline_0.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$buffer_inline_varint from "../../buffer_inline_varint.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -13,18 +13,18 @@ export type Ty = {
 	shouldAuthenticate: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.serverId, output);
-	pds$buffer$inline_0.serialize(_0.publicKey, output);
-	pds$buffer$inline_0.serialize(_0.verifyToken, output);
-	pds$bool.serialize(_0.shouldAuthenticate, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.serverId, output);
+	pds$buffer_inline_varint.serialize_bytes(_0.publicKey, output);
+	pds$buffer_inline_varint.serialize_bytes(_0.verifyToken, output);
+	pds$bool.serialize_bytes(_0.shouldAuthenticate, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_serverId = pds$pstring_39.deserialize(input);
-	const f_publicKey = pds$buffer$inline_0.deserialize(input);
-	const f_verifyToken = pds$buffer$inline_0.deserialize(input);
-	const f_shouldAuthenticate = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_serverId = pds$pstring_varint.deserialize_bytes(input);
+	const f_publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
+	const f_verifyToken = pds$buffer_inline_varint.deserialize_bytes(input);
+	const f_shouldAuthenticate = pds$bool.deserialize_bytes(input);
 	return {
 		serverId: f_serverId,
 		publicKey: f_publicKey,
@@ -33,9 +33,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.serverId) +
-		pds$buffer$inline_0.size_of(_0.publicKey) +
-		pds$buffer$inline_0.size_of(_0.verifyToken) +
-		pds$bool.size_of(_0.shouldAuthenticate);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.serverId) +
+		pds$buffer_inline_varint.size_of_bytes(_0.publicKey) +
+		pds$buffer_inline_varint.size_of_bytes(_0.verifyToken) +
+		pds$bool.size_of_bytes(_0.shouldAuthenticate);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

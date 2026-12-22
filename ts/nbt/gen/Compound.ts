@@ -7,30 +7,36 @@ import type { Input, Output } from "../pds.ts";
 
 export type Ty = Array<pds$Entry.Ty>;
 
-export function serialize(_0: Ty, output: Output): void {
+export function serialize_bytes(_0: Ty, output: Output): void {
 	for (const e of _0) {
-		pds$Entry.serialize(e, output);
+		pds$Entry.serialize_bytes(e, output);
 	}
-	pds$u8.serialize(0, output);
+	pds$u8.serialize_bytes(0, output);
 }
 
-export function deserialize(input: Input): Ty {
+export function deserialize_bytes(input: Input): Ty {
 	const out: Array<pds$Entry.Ty> = [];
 	for (;;) {
 		const at = input.offset;
-		if (pds$u8.deserialize(input) === 0) {
+		if (pds$u8.deserialize_bytes(input) === 0) {
 			break;
 		}
 		input.rewind(at);
-		out.push(pds$Entry.deserialize(input));
+		out.push(pds$Entry.deserialize_bytes(input));
 	}
 	return out;
 }
 
-export function size_of(_0: Ty): number {
-	let n = pds$u8.size_of(0);
+export function size_of_bytes(_0: Ty): number {
+	let n = pds$u8.size_of_bytes(0);
 	for (const e of _0) {
-		n += pds$Entry.size_of(e);
+		n += pds$Entry.size_of_bytes(e);
 	}
 	return n;
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

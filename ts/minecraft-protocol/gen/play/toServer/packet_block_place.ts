@@ -19,28 +19,28 @@ export type Ty = {
 	sequence: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.hand, output);
-	pds$position.serialize(_0.location, output);
-	pds$varint.serialize(_0.direction, output);
-	pds$f32.serialize(_0.cursorX, output);
-	pds$f32.serialize(_0.cursorY, output);
-	pds$f32.serialize(_0.cursorZ, output);
-	pds$bool.serialize(_0.insideBlock, output);
-	pds$bool.serialize(_0.worldBorderHit, output);
-	pds$varint.serialize(_0.sequence, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.hand, output);
+	pds$position.serialize_bytes(_0.location, output);
+	pds$varint.serialize_bytes(_0.direction, output);
+	pds$f32.serialize_bytes(_0.cursorX, output);
+	pds$f32.serialize_bytes(_0.cursorY, output);
+	pds$f32.serialize_bytes(_0.cursorZ, output);
+	pds$bool.serialize_bytes(_0.insideBlock, output);
+	pds$bool.serialize_bytes(_0.worldBorderHit, output);
+	pds$varint.serialize_bytes(_0.sequence, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_hand = pds$varint.deserialize(input);
-	const f_location = pds$position.deserialize(input);
-	const f_direction = pds$varint.deserialize(input);
-	const f_cursorX = pds$f32.deserialize(input);
-	const f_cursorY = pds$f32.deserialize(input);
-	const f_cursorZ = pds$f32.deserialize(input);
-	const f_insideBlock = pds$bool.deserialize(input);
-	const f_worldBorderHit = pds$bool.deserialize(input);
-	const f_sequence = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_hand = pds$varint.deserialize_bytes(input);
+	const f_location = pds$position.deserialize_bytes(input);
+	const f_direction = pds$varint.deserialize_bytes(input);
+	const f_cursorX = pds$f32.deserialize_bytes(input);
+	const f_cursorY = pds$f32.deserialize_bytes(input);
+	const f_cursorZ = pds$f32.deserialize_bytes(input);
+	const f_insideBlock = pds$bool.deserialize_bytes(input);
+	const f_worldBorderHit = pds$bool.deserialize_bytes(input);
+	const f_sequence = pds$varint.deserialize_bytes(input);
 	return {
 		hand: f_hand,
 		location: f_location,
@@ -54,10 +54,18 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.hand) + pds$position.size_of(_0.location) +
-		pds$varint.size_of(_0.direction) + pds$f32.size_of(_0.cursorX) +
-		pds$f32.size_of(_0.cursorY) + pds$f32.size_of(_0.cursorZ) +
-		pds$bool.size_of(_0.insideBlock) + pds$bool.size_of(_0.worldBorderHit) +
-		pds$varint.size_of(_0.sequence);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.hand) +
+		pds$position.size_of_bytes(_0.location) +
+		pds$varint.size_of_bytes(_0.direction) + pds$f32.size_of_bytes(_0.cursorX) +
+		pds$f32.size_of_bytes(_0.cursorY) + pds$f32.size_of_bytes(_0.cursorZ) +
+		pds$bool.size_of_bytes(_0.insideBlock) +
+		pds$bool.size_of_bytes(_0.worldBorderHit) +
+		pds$varint.size_of_bytes(_0.sequence);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

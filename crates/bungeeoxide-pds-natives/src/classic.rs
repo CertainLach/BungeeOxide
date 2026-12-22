@@ -1,4 +1,4 @@
-use pds_bytes_runtime::{Error, Input, Output, Result};
+use pds_bytes_runtime::{ExceedsFixedSize, Input, InvalidCharacter, Output, Result};
 
 pub const CP437: [char; 256] = {
 	let high: [u16; 129] = [
@@ -53,8 +53,8 @@ pub mod pds_classicString {
 	pub fn serialize(value: &Ty, output: &mut Output) -> Result<()> {
 		let mut out = [b' '; SIZE];
 		for (i, c) in value.chars().enumerate() {
-			*out.get_mut(i).ok_or(Error::InvalidValue)? =
-				cp437_byte(c).ok_or(Error::InvalidValue)?;
+			*out.get_mut(i).ok_or(ExceedsFixedSize {})? =
+				cp437_byte(c).ok_or(InvalidCharacter {})?;
 		}
 		output.write(&out);
 		Ok(())

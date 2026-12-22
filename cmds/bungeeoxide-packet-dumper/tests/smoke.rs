@@ -11,7 +11,7 @@ use pds_bytes_runtime::{self as pds, Output};
 
 const THRESHOLD: usize = 64;
 
-fn ser<T>(v: &T, f: fn(&T, &mut Output) -> pds::Result<()>) -> Vec<u8> {
+fn ser<T, E: std::fmt::Debug>(v: &T, f: fn(&T, &mut Output) -> pds::Result<(), E>) -> Vec<u8> {
 	let mut out = Output::new();
 	f(v, &mut out).unwrap();
 	out.into_inner()

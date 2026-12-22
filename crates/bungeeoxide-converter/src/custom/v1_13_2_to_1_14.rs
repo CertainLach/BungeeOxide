@@ -2316,7 +2316,7 @@ pub fn village_open_horse_window_1_13_2(
 	)])
 }
 
-fn bad(e: crate::pds::Error) -> Error {
+fn bad(e: impl std::fmt::Debug) -> Error {
 	Error::Unconvertible(format!("malformed payload: {e:?}"))
 }
 

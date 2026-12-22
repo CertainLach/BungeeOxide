@@ -2,68 +2,68 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$BannerPatternLayer from "./BannerPatternLayer.ts";
+import * as pds$BannerPatternLayer_array_inline_varint from "./BannerPatternLayer_array_inline_varint.ts";
 import * as pds$IDSet from "./IDSet.ts";
 import type * as pds$ItemBlockPredicate from "./ItemBlockPredicate.ts";
+import * as pds$ItemBlockPredicate_array_inline_varint from "./ItemBlockPredicate_array_inline_varint.ts";
 import type * as pds$ItemBookPage from "./ItemBookPage.ts";
+import * as pds$ItemBookPage_array_inline_varint from "./ItemBookPage_array_inline_varint.ts";
 import type * as pds$ItemConsumeEffect from "./ItemConsumeEffect.ts";
+import * as pds$ItemConsumeEffect_array_inline_varint from "./ItemConsumeEffect_array_inline_varint.ts";
 import * as pds$ItemFireworkExplosion from "./ItemFireworkExplosion.ts";
 import * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$ResolvableProfile from "./ResolvableProfile.ts";
 import * as pds$Slot from "./Slot.ts";
-import * as pds$SlotComponent_26 from "./SlotComponent_26.ts";
-import type * as pds$SlotComponent_27 from "./SlotComponent_27.ts";
-import type * as pds$SlotComponent_31 from "./SlotComponent_31.ts";
-import * as pds$SlotComponent_32 from "./SlotComponent_32.ts";
-import * as pds$SlotComponent_33 from "./SlotComponent_33.ts";
-import * as pds$SlotComponent_34 from "./SlotComponent_34.ts";
-import * as pds$SlotComponent_36 from "./SlotComponent_36.ts";
-import * as pds$SlotComponent_37 from "./SlotComponent_37.ts";
-import * as pds$SlotComponent_39 from "./SlotComponent_39.ts";
-import * as pds$SlotComponent_40 from "./SlotComponent_40.ts";
-import * as pds$SlotComponent_41 from "./SlotComponent_41.ts";
-import * as pds$SlotComponent_43 from "./SlotComponent_43.ts";
-import * as pds$SlotComponent_46 from "./SlotComponent_46.ts";
-import * as pds$SlotComponent_47 from "./SlotComponent_47.ts";
-import * as pds$SlotComponent_48 from "./SlotComponent_48.ts";
-import * as pds$SlotComponent_50 from "./SlotComponent_50.ts";
-import type * as pds$SlotComponent_51 from "./SlotComponent_51.ts";
-import * as pds$SlotComponent_52 from "./SlotComponent_52.ts";
-import * as pds$SlotComponent_53 from "./SlotComponent_53.ts";
-import type * as pds$SlotComponent_54 from "./SlotComponent_54.ts";
-import * as pds$SlotComponent_55 from "./SlotComponent_55.ts";
-import * as pds$SlotComponent_58 from "./SlotComponent_58.ts";
-import * as pds$SlotComponent_59 from "./SlotComponent_59.ts";
-import * as pds$SlotComponent_60 from "./SlotComponent_60.ts";
-import * as pds$SlotComponent_62 from "./SlotComponent_62.ts";
-import * as pds$SlotComponent_64 from "./SlotComponent_64.ts";
-import * as pds$SlotComponent_66 from "./SlotComponent_66.ts";
-import * as pds$SlotComponent_67 from "./SlotComponent_67.ts";
-import * as pds$SlotComponent_68 from "./SlotComponent_68.ts";
-import type * as pds$SlotComponent_69 from "./SlotComponent_69.ts";
-import type * as pds$SlotComponent_70 from "./SlotComponent_70.ts";
-import * as pds$SlotComponent_72 from "./SlotComponent_72.ts";
-import * as pds$SlotComponent_73 from "./SlotComponent_73.ts";
-import * as pds$SlotComponent_74 from "./SlotComponent_74.ts";
-import * as pds$SlotComponent_75 from "./SlotComponent_75.ts";
+import * as pds$SlotComponent_attack_range from "./SlotComponent_attack_range.ts";
+import type * as pds$SlotComponent_attribute_modifiers_Value from "./SlotComponent_attribute_modifiers_Value.ts";
+import * as pds$SlotComponent_attribute_modifiers_Value_array_inline_varint from "./SlotComponent_attribute_modifiers_Value_array_inline_varint.ts";
+import type * as pds$SlotComponent_bees_Value from "./SlotComponent_bees_Value.ts";
+import * as pds$SlotComponent_bees_Value_array_inline_varint from "./SlotComponent_bees_Value_array_inline_varint.ts";
+import * as pds$SlotComponent_block_entity_data from "./SlotComponent_block_entity_data.ts";
+import type * as pds$SlotComponent_block_state_Value from "./SlotComponent_block_state_Value.ts";
+import * as pds$SlotComponent_block_state_Value_array_inline_varint from "./SlotComponent_block_state_Value_array_inline_varint.ts";
+import * as pds$SlotComponent_blocks_attacks from "./SlotComponent_blocks_attacks.ts";
+import * as pds$SlotComponent_chicken_variant from "./SlotComponent_chicken_variant.ts";
+import * as pds$SlotComponent_consumable from "./SlotComponent_consumable.ts";
+import * as pds$SlotComponent_custom_model_data from "./SlotComponent_custom_model_data.ts";
+import * as pds$SlotComponent_damage_type from "./SlotComponent_damage_type.ts";
+import type * as pds$SlotComponent_enchantments_Value from "./SlotComponent_enchantments_Value.ts";
+import * as pds$SlotComponent_enchantments_Value_array_inline_varint from "./SlotComponent_enchantments_Value_array_inline_varint.ts";
+import * as pds$SlotComponent_entity_data from "./SlotComponent_entity_data.ts";
+import * as pds$SlotComponent_equippable from "./SlotComponent_equippable.ts";
+import * as pds$SlotComponent_fireworks from "./SlotComponent_fireworks.ts";
+import * as pds$SlotComponent_food from "./SlotComponent_food.ts";
+import * as pds$SlotComponent_instrument from "./SlotComponent_instrument.ts";
+import * as pds$SlotComponent_jukebox_playable from "./SlotComponent_jukebox_playable.ts";
+import * as pds$SlotComponent_kinetic_weapon from "./SlotComponent_kinetic_weapon.ts";
+import * as pds$SlotComponent_lodestone_tracker from "./SlotComponent_lodestone_tracker.ts";
+import * as pds$SlotComponent_painting_variant from "./SlotComponent_painting_variant.ts";
+import * as pds$SlotComponent_piercing_weapon from "./SlotComponent_piercing_weapon.ts";
+import * as pds$SlotComponent_potion_contents from "./SlotComponent_potion_contents.ts";
+import * as pds$SlotComponent_provides_trim_material from "./SlotComponent_provides_trim_material.ts";
+import * as pds$SlotComponent_rarity from "./SlotComponent_rarity.ts";
+import type * as pds$SlotComponent_stored_enchantments_Value from "./SlotComponent_stored_enchantments_Value.ts";
+import * as pds$SlotComponent_stored_enchantments_Value_array_inline_varint from "./SlotComponent_stored_enchantments_Value_array_inline_varint.ts";
+import type * as pds$SlotComponent_suspicious_stew_effects_Value from "./SlotComponent_suspicious_stew_effects_Value.ts";
+import * as pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint from "./SlotComponent_suspicious_stew_effects_Value_array_inline_varint.ts";
+import * as pds$SlotComponent_swing_animation from "./SlotComponent_swing_animation.ts";
+import * as pds$SlotComponent_tool from "./SlotComponent_tool.ts";
+import * as pds$SlotComponent_tooltip_display from "./SlotComponent_tooltip_display.ts";
+import * as pds$SlotComponent_trim from "./SlotComponent_trim.ts";
+import * as pds$SlotComponent_use_cooldown from "./SlotComponent_use_cooldown.ts";
+import * as pds$SlotComponent_use_effects from "./SlotComponent_use_effects.ts";
+import * as pds$SlotComponent_weapon from "./SlotComponent_weapon.ts";
+import * as pds$SlotComponent_written_book_content from "./SlotComponent_written_book_content.ts";
+import * as pds$SlotComponent_zombie_nautilus_variant from "./SlotComponent_zombie_nautilus_variant.ts";
+import * as pds$Slot_array_inline_varint from "./Slot_array_inline_varint.ts";
 import * as pds$anonymousNbt from "./anonymousNbt.ts";
-import * as pds$array$inline_0 from "./array/inline_0.ts";
-import * as pds$array$inline_14 from "./array/inline_14.ts";
-import * as pds$array$inline_18 from "./array/inline_18.ts";
-import * as pds$array$inline_31 from "./array/inline_31.ts";
-import * as pds$array$inline_36 from "./array/inline_36.ts";
-import * as pds$array$inline_37 from "./array/inline_37.ts";
-import * as pds$array$inline_40 from "./array/inline_40.ts";
-import * as pds$array$inline_41 from "./array/inline_41.ts";
-import * as pds$array$inline_42 from "./array/inline_42.ts";
-import * as pds$array$inline_43 from "./array/inline_43.ts";
-import * as pds$array$inline_5 from "./array/inline_5.ts";
-import * as pds$array$inline_7 from "./array/inline_7.ts";
-import * as pds$array$inline_8 from "./array/inline_8.ts";
+import * as pds$anonymousNbt_array_inline_varint from "./anonymousNbt_array_inline_varint.ts";
 import * as pds$bool from "./bool.ts";
 import * as pds$f32 from "./f32.ts";
 import * as pds$i32 from "./i32.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import * as pds$varint from "./varint.ts";
+import * as pds$varint_array_inline_varint from "./varint_array_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty =
@@ -75,39 +75,51 @@ export type Ty =
 	| { kind: "sheep_color"; value: pds$varint.Ty }
 	| { kind: "shulker_color"; value: pds$varint.Ty }
 	| { kind: "lore"; value: Array<pds$anonymousNbt.Ty> }
-	| { kind: "rarity"; value: pds$SlotComponent_26.Ty }
-	| { kind: "enchantments"; value: Array<pds$SlotComponent_27.Ty> }
+	| { kind: "rarity"; value: pds$SlotComponent_rarity.Ty }
+	| {
+		kind: "enchantments";
+		value: Array<pds$SlotComponent_enchantments_Value.Ty>;
+	}
 	| { kind: "can_place_on"; value: Array<pds$ItemBlockPredicate.Ty> }
 	| { kind: "can_break"; value: Array<pds$ItemBlockPredicate.Ty> }
-	| { kind: "attribute_modifiers"; value: Array<pds$SlotComponent_31.Ty> }
-	| { kind: "custom_model_data"; value: pds$SlotComponent_32.Ty }
-	| { kind: "tooltip_display"; value: pds$SlotComponent_33.Ty }
+	| {
+		kind: "attribute_modifiers";
+		value: Array<pds$SlotComponent_attribute_modifiers_Value.Ty>;
+	}
+	| {
+		kind: "custom_model_data";
+		value: pds$SlotComponent_custom_model_data.Ty;
+	}
+	| { kind: "tooltip_display"; value: pds$SlotComponent_tooltip_display.Ty }
 	| { kind: "repair_cost"; value: pds$varint.Ty }
 	| { kind: "max_damage"; value: pds$varint.Ty }
 	| { kind: "creative_slot_lock" }
 	| { kind: "enchantment_glint_override"; value: pds$bool.Ty }
 	| { kind: "intangible_projectile" }
-	| { kind: "food"; value: pds$SlotComponent_34.Ty }
-	| { kind: "consumable"; value: pds$SlotComponent_36.Ty }
+	| { kind: "food"; value: pds$SlotComponent_food.Ty }
+	| { kind: "consumable"; value: pds$SlotComponent_consumable.Ty }
 	| { kind: "use_remainder"; value: pds$Slot.Ty }
-	| { kind: "use_cooldown"; value: pds$SlotComponent_37.Ty }
+	| { kind: "use_cooldown"; value: pds$SlotComponent_use_cooldown.Ty }
 	| { kind: "damage_resistant"; value: string }
-	| { kind: "tool"; value: pds$SlotComponent_39.Ty }
-	| { kind: "weapon"; value: pds$SlotComponent_40.Ty }
+	| { kind: "tool"; value: pds$SlotComponent_tool.Ty }
+	| { kind: "weapon"; value: pds$SlotComponent_weapon.Ty }
 	| { kind: "damage"; value: pds$varint.Ty }
-	| { kind: "attack_range"; value: pds$SlotComponent_41.Ty }
+	| { kind: "attack_range"; value: pds$SlotComponent_attack_range.Ty }
 	| { kind: "enchantable"; value: pds$varint.Ty }
-	| { kind: "equippable"; value: pds$SlotComponent_43.Ty }
+	| { kind: "equippable"; value: pds$SlotComponent_equippable.Ty }
 	| { kind: "repairable"; value: pds$IDSet.Ty }
 	| { kind: "glider" }
 	| { kind: "tooltip_style"; value: string }
 	| { kind: "death_protection"; value: Array<pds$ItemConsumeEffect.Ty> }
-	| { kind: "blocks_attacks"; value: pds$SlotComponent_46.Ty }
-	| { kind: "piercing_weapon"; value: pds$SlotComponent_47.Ty }
-	| { kind: "kinetic_weapon"; value: pds$SlotComponent_48.Ty }
+	| { kind: "blocks_attacks"; value: pds$SlotComponent_blocks_attacks.Ty }
+	| { kind: "piercing_weapon"; value: pds$SlotComponent_piercing_weapon.Ty }
+	| { kind: "kinetic_weapon"; value: pds$SlotComponent_kinetic_weapon.Ty }
 	| { kind: "unbreakable" }
-	| { kind: "swing_animation"; value: pds$SlotComponent_50.Ty }
-	| { kind: "stored_enchantments"; value: Array<pds$SlotComponent_51.Ty> }
+	| { kind: "swing_animation"; value: pds$SlotComponent_swing_animation.Ty }
+	| {
+		kind: "stored_enchantments";
+		value: Array<pds$SlotComponent_stored_enchantments_Value.Ty>;
+	}
 	| { kind: "dyed_color"; value: pds$i32.Ty }
 	| { kind: "map_color"; value: pds$i32.Ty }
 	| { kind: "map_id"; value: pds$varint.Ty }
@@ -115,27 +127,42 @@ export type Ty =
 	| { kind: "map_post_processing"; value: pds$varint.Ty }
 	| { kind: "charged_projectiles"; value: Array<pds$Slot.Ty> }
 	| { kind: "bundle_contents"; value: Array<pds$Slot.Ty> }
-	| { kind: "potion_contents"; value: pds$SlotComponent_52.Ty }
-	| { kind: "use_effects"; value: pds$SlotComponent_53.Ty }
+	| { kind: "potion_contents"; value: pds$SlotComponent_potion_contents.Ty }
+	| { kind: "use_effects"; value: pds$SlotComponent_use_effects.Ty }
 	| { kind: "potion_duration_scale"; value: pds$f32.Ty }
-	| { kind: "suspicious_stew_effects"; value: Array<pds$SlotComponent_54.Ty> }
+	| {
+		kind: "suspicious_stew_effects";
+		value: Array<pds$SlotComponent_suspicious_stew_effects_Value.Ty>;
+	}
 	| { kind: "writable_book_content"; value: Array<pds$ItemBookPage.Ty> }
-	| { kind: "written_book_content"; value: pds$SlotComponent_55.Ty }
-	| { kind: "trim"; value: pds$SlotComponent_58.Ty }
+	| {
+		kind: "written_book_content";
+		value: pds$SlotComponent_written_book_content.Ty;
+	}
+	| { kind: "trim"; value: pds$SlotComponent_trim.Ty }
 	| { kind: "debug_stick_state"; value: pds$anonymousNbt.Ty }
-	| { kind: "entity_data"; value: pds$SlotComponent_59.Ty }
+	| { kind: "entity_data"; value: pds$SlotComponent_entity_data.Ty }
 	| { kind: "bucket_entity_data"; value: pds$anonymousNbt.Ty }
-	| { kind: "block_entity_data"; value: pds$SlotComponent_60.Ty }
-	| { kind: "instrument"; value: pds$SlotComponent_62.Ty }
+	| {
+		kind: "block_entity_data";
+		value: pds$SlotComponent_block_entity_data.Ty;
+	}
+	| { kind: "instrument"; value: pds$SlotComponent_instrument.Ty }
 	| { kind: "custom_name"; value: pds$anonymousNbt.Ty }
-	| { kind: "provides_trim_material"; value: pds$SlotComponent_64.Ty }
+	| {
+		kind: "provides_trim_material";
+		value: pds$SlotComponent_provides_trim_material.Ty;
+	}
 	| { kind: "ominous_bottle_amplifier"; value: pds$varint.Ty }
-	| { kind: "jukebox_playable"; value: pds$SlotComponent_66.Ty }
+	| { kind: "jukebox_playable"; value: pds$SlotComponent_jukebox_playable.Ty }
 	| { kind: "provides_banner_patterns"; value: string }
 	| { kind: "recipes"; value: pds$anonymousNbt.Ty }
-	| { kind: "lodestone_tracker"; value: pds$SlotComponent_67.Ty }
+	| {
+		kind: "lodestone_tracker";
+		value: pds$SlotComponent_lodestone_tracker.Ty;
+	}
 	| { kind: "firework_explosion"; value: pds$ItemFireworkExplosion.Ty }
-	| { kind: "fireworks"; value: pds$SlotComponent_68.Ty }
+	| { kind: "fireworks"; value: pds$SlotComponent_fireworks.Ty }
 	| { kind: "profile"; value: pds$ResolvableProfile.Ty }
 	| { kind: "note_block_sound"; value: string }
 	| { kind: "minimum_attack_charge"; value: pds$f32.Ty }
@@ -143,13 +170,16 @@ export type Ty =
 	| { kind: "base_color"; value: pds$varint.Ty }
 	| { kind: "pot_decorations"; value: Int32Array }
 	| { kind: "container"; value: Array<pds$Slot.Ty> }
-	| { kind: "block_state"; value: Array<pds$SlotComponent_69.Ty> }
-	| { kind: "bees"; value: Array<pds$SlotComponent_70.Ty> }
+	| {
+		kind: "block_state";
+		value: Array<pds$SlotComponent_block_state_Value.Ty>;
+	}
+	| { kind: "bees"; value: Array<pds$SlotComponent_bees_Value.Ty> }
 	| { kind: "lock"; value: pds$anonymousNbt.Ty }
 	| { kind: "container_loot"; value: pds$anonymousNbt.Ty }
 	| { kind: "break_sound"; value: pds$ItemSoundHolder.Ty }
 	| { kind: "villager_variant"; value: pds$varint.Ty }
-	| { kind: "damage_type"; value: pds$SlotComponent_72.Ty }
+	| { kind: "damage_type"; value: pds$SlotComponent_damage_type.Ty }
 	| { kind: "wolf_variant"; value: pds$varint.Ty }
 	| { kind: "wolf_sound_variant"; value: pds$varint.Ty }
 	| { kind: "wolf_collar"; value: pds$varint.Ty }
@@ -164,1077 +194,17 @@ export type Ty =
 	| { kind: "rabbit_variant"; value: pds$varint.Ty }
 	| { kind: "pig_variant"; value: pds$varint.Ty }
 	| { kind: "cow_variant"; value: pds$varint.Ty }
-	| { kind: "chicken_variant"; value: pds$SlotComponent_73.Ty }
-	| { kind: "zombie_nautilus_variant"; value: pds$SlotComponent_74.Ty }
+	| { kind: "chicken_variant"; value: pds$SlotComponent_chicken_variant.Ty }
+	| {
+		kind: "zombie_nautilus_variant";
+		value: pds$SlotComponent_zombie_nautilus_variant.Ty;
+	}
 	| { kind: "frog_variant"; value: pds$varint.Ty }
 	| { kind: "horse_variant"; value: pds$varint.Ty }
-	| { kind: "painting_variant"; value: pds$SlotComponent_75.Ty }
+	| { kind: "painting_variant"; value: pds$SlotComponent_painting_variant.Ty }
 	| { kind: "llama_variant"; value: pds$varint.Ty }
 	| { kind: "axolotl_variant"; value: pds$varint.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
-
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "custom_data":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "max_stack_size":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "item_model":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "cat_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "cat_collar":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "sheep_color":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "shulker_color":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "lore":
-			pds$array$inline_18.serialize(_0.value, output);
-			return;
-		case "rarity":
-			pds$SlotComponent_26.serialize(_0.value, output);
-			return;
-		case "enchantments":
-			pds$array$inline_36.serialize(_0.value, output);
-			return;
-		case "can_place_on":
-			pds$array$inline_5.serialize(_0.value, output);
-			return;
-		case "can_break":
-			pds$array$inline_5.serialize(_0.value, output);
-			return;
-		case "attribute_modifiers":
-			pds$array$inline_37.serialize(_0.value, output);
-			return;
-		case "custom_model_data":
-			pds$SlotComponent_32.serialize(_0.value, output);
-			return;
-		case "tooltip_display":
-			pds$SlotComponent_33.serialize(_0.value, output);
-			return;
-		case "repair_cost":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "max_damage":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "creative_slot_lock":
-			return;
-		case "enchantment_glint_override":
-			pds$bool.serialize(_0.value, output);
-			return;
-		case "intangible_projectile":
-			return;
-		case "food":
-			pds$SlotComponent_34.serialize(_0.value, output);
-			return;
-		case "consumable":
-			pds$SlotComponent_36.serialize(_0.value, output);
-			return;
-		case "use_remainder":
-			pds$Slot.serialize(_0.value, output);
-			return;
-		case "use_cooldown":
-			pds$SlotComponent_37.serialize(_0.value, output);
-			return;
-		case "damage_resistant":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "tool":
-			pds$SlotComponent_39.serialize(_0.value, output);
-			return;
-		case "weapon":
-			pds$SlotComponent_40.serialize(_0.value, output);
-			return;
-		case "damage":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "attack_range":
-			pds$SlotComponent_41.serialize(_0.value, output);
-			return;
-		case "enchantable":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "equippable":
-			pds$SlotComponent_43.serialize(_0.value, output);
-			return;
-		case "repairable":
-			pds$IDSet.serialize(_0.value, output);
-			return;
-		case "glider":
-			return;
-		case "tooltip_style":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "death_protection":
-			pds$array$inline_8.serialize(_0.value, output);
-			return;
-		case "blocks_attacks":
-			pds$SlotComponent_46.serialize(_0.value, output);
-			return;
-		case "piercing_weapon":
-			pds$SlotComponent_47.serialize(_0.value, output);
-			return;
-		case "kinetic_weapon":
-			pds$SlotComponent_48.serialize(_0.value, output);
-			return;
-		case "unbreakable":
-			return;
-		case "swing_animation":
-			pds$SlotComponent_50.serialize(_0.value, output);
-			return;
-		case "stored_enchantments":
-			pds$array$inline_40.serialize(_0.value, output);
-			return;
-		case "dyed_color":
-			pds$i32.serialize(_0.value, output);
-			return;
-		case "map_color":
-			pds$i32.serialize(_0.value, output);
-			return;
-		case "map_id":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "map_decorations":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "map_post_processing":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "charged_projectiles":
-			pds$array$inline_14.serialize(_0.value, output);
-			return;
-		case "bundle_contents":
-			pds$array$inline_14.serialize(_0.value, output);
-			return;
-		case "potion_contents":
-			pds$SlotComponent_52.serialize(_0.value, output);
-			return;
-		case "use_effects":
-			pds$SlotComponent_53.serialize(_0.value, output);
-			return;
-		case "potion_duration_scale":
-			pds$f32.serialize(_0.value, output);
-			return;
-		case "suspicious_stew_effects":
-			pds$array$inline_41.serialize(_0.value, output);
-			return;
-		case "writable_book_content":
-			pds$array$inline_7.serialize(_0.value, output);
-			return;
-		case "written_book_content":
-			pds$SlotComponent_55.serialize(_0.value, output);
-			return;
-		case "trim":
-			pds$SlotComponent_58.serialize(_0.value, output);
-			return;
-		case "debug_stick_state":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "entity_data":
-			pds$SlotComponent_59.serialize(_0.value, output);
-			return;
-		case "bucket_entity_data":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "block_entity_data":
-			pds$SlotComponent_60.serialize(_0.value, output);
-			return;
-		case "instrument":
-			pds$SlotComponent_62.serialize(_0.value, output);
-			return;
-		case "custom_name":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "provides_trim_material":
-			pds$SlotComponent_64.serialize(_0.value, output);
-			return;
-		case "ominous_bottle_amplifier":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "jukebox_playable":
-			pds$SlotComponent_66.serialize(_0.value, output);
-			return;
-		case "provides_banner_patterns":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "recipes":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "lodestone_tracker":
-			pds$SlotComponent_67.serialize(_0.value, output);
-			return;
-		case "firework_explosion":
-			pds$ItemFireworkExplosion.serialize(_0.value, output);
-			return;
-		case "fireworks":
-			pds$SlotComponent_68.serialize(_0.value, output);
-			return;
-		case "profile":
-			pds$ResolvableProfile.serialize(_0.value, output);
-			return;
-		case "note_block_sound":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "minimum_attack_charge":
-			pds$f32.serialize(_0.value, output);
-			return;
-		case "banner_patterns":
-			pds$array$inline_0.serialize(_0.value, output);
-			return;
-		case "base_color":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "pot_decorations":
-			pds$array$inline_31.serialize(_0.value, output);
-			return;
-		case "container":
-			pds$array$inline_14.serialize(_0.value, output);
-			return;
-		case "block_state":
-			pds$array$inline_42.serialize(_0.value, output);
-			return;
-		case "bees":
-			pds$array$inline_43.serialize(_0.value, output);
-			return;
-		case "lock":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "container_loot":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "break_sound":
-			pds$ItemSoundHolder.serialize(_0.value, output);
-			return;
-		case "villager_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "damage_type":
-			pds$SlotComponent_72.serialize(_0.value, output);
-			return;
-		case "wolf_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "wolf_sound_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "wolf_collar":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "fox_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "salmon_size":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "parrot_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "tropical_fish_pattern":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "tropical_fish_base_color":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "tropical_fish_pattern_color":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "mooshroom_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "item_name":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "rabbit_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "pig_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "cow_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "chicken_variant":
-			pds$SlotComponent_73.serialize(_0.value, output);
-			return;
-		case "zombie_nautilus_variant":
-			pds$SlotComponent_74.serialize(_0.value, output);
-			return;
-		case "frog_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "horse_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "painting_variant":
-			pds$SlotComponent_75.serialize(_0.value, output);
-			return;
-		case "llama_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "axolotl_variant":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return { kind: "custom_data", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 1) {
-		return { kind: "max_stack_size", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 10) {
-		return { kind: "item_model", value: pds$pstring_39.deserialize(input) };
-	}
-	if (__tag === 100) {
-		return { kind: "cat_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 101) {
-		return { kind: "cat_collar", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 102) {
-		return { kind: "sheep_color", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 103) {
-		return { kind: "shulker_color", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 11) {
-		return { kind: "lore", value: pds$array$inline_18.deserialize(input) };
-	}
-	if (__tag === 12) {
-		return { kind: "rarity", value: pds$SlotComponent_26.deserialize(input) };
-	}
-	if (__tag === 13) {
-		return {
-			kind: "enchantments",
-			value: pds$array$inline_36.deserialize(input),
-		};
-	}
-	if (__tag === 14) {
-		return {
-			kind: "can_place_on",
-			value: pds$array$inline_5.deserialize(input),
-		};
-	}
-	if (__tag === 15) {
-		return { kind: "can_break", value: pds$array$inline_5.deserialize(input) };
-	}
-	if (__tag === 16) {
-		return {
-			kind: "attribute_modifiers",
-			value: pds$array$inline_37.deserialize(input),
-		};
-	}
-	if (__tag === 17) {
-		return {
-			kind: "custom_model_data",
-			value: pds$SlotComponent_32.deserialize(input),
-		};
-	}
-	if (__tag === 18) {
-		return {
-			kind: "tooltip_display",
-			value: pds$SlotComponent_33.deserialize(input),
-		};
-	}
-	if (__tag === 19) {
-		return { kind: "repair_cost", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 2) {
-		return { kind: "max_damage", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 20) {
-		return { kind: "creative_slot_lock" };
-	}
-	if (__tag === 21) {
-		return {
-			kind: "enchantment_glint_override",
-			value: pds$bool.deserialize(input),
-		};
-	}
-	if (__tag === 22) {
-		return { kind: "intangible_projectile" };
-	}
-	if (__tag === 23) {
-		return { kind: "food", value: pds$SlotComponent_34.deserialize(input) };
-	}
-	if (__tag === 24) {
-		return {
-			kind: "consumable",
-			value: pds$SlotComponent_36.deserialize(input),
-		};
-	}
-	if (__tag === 25) {
-		return { kind: "use_remainder", value: pds$Slot.deserialize(input) };
-	}
-	if (__tag === 26) {
-		return {
-			kind: "use_cooldown",
-			value: pds$SlotComponent_37.deserialize(input),
-		};
-	}
-	if (__tag === 27) {
-		return {
-			kind: "damage_resistant",
-			value: pds$pstring_39.deserialize(input),
-		};
-	}
-	if (__tag === 28) {
-		return { kind: "tool", value: pds$SlotComponent_39.deserialize(input) };
-	}
-	if (__tag === 29) {
-		return { kind: "weapon", value: pds$SlotComponent_40.deserialize(input) };
-	}
-	if (__tag === 3) {
-		return { kind: "damage", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 30) {
-		return {
-			kind: "attack_range",
-			value: pds$SlotComponent_41.deserialize(input),
-		};
-	}
-	if (__tag === 31) {
-		return { kind: "enchantable", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 32) {
-		return {
-			kind: "equippable",
-			value: pds$SlotComponent_43.deserialize(input),
-		};
-	}
-	if (__tag === 33) {
-		return { kind: "repairable", value: pds$IDSet.deserialize(input) };
-	}
-	if (__tag === 34) {
-		return { kind: "glider" };
-	}
-	if (__tag === 35) {
-		return { kind: "tooltip_style", value: pds$pstring_39.deserialize(input) };
-	}
-	if (__tag === 36) {
-		return {
-			kind: "death_protection",
-			value: pds$array$inline_8.deserialize(input),
-		};
-	}
-	if (__tag === 37) {
-		return {
-			kind: "blocks_attacks",
-			value: pds$SlotComponent_46.deserialize(input),
-		};
-	}
-	if (__tag === 38) {
-		return {
-			kind: "piercing_weapon",
-			value: pds$SlotComponent_47.deserialize(input),
-		};
-	}
-	if (__tag === 39) {
-		return {
-			kind: "kinetic_weapon",
-			value: pds$SlotComponent_48.deserialize(input),
-		};
-	}
-	if (__tag === 4) {
-		return { kind: "unbreakable" };
-	}
-	if (__tag === 40) {
-		return {
-			kind: "swing_animation",
-			value: pds$SlotComponent_50.deserialize(input),
-		};
-	}
-	if (__tag === 41) {
-		return {
-			kind: "stored_enchantments",
-			value: pds$array$inline_40.deserialize(input),
-		};
-	}
-	if (__tag === 42) {
-		return { kind: "dyed_color", value: pds$i32.deserialize(input) };
-	}
-	if (__tag === 43) {
-		return { kind: "map_color", value: pds$i32.deserialize(input) };
-	}
-	if (__tag === 44) {
-		return { kind: "map_id", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 45) {
-		return {
-			kind: "map_decorations",
-			value: pds$anonymousNbt.deserialize(input),
-		};
-	}
-	if (__tag === 46) {
-		return {
-			kind: "map_post_processing",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 47) {
-		return {
-			kind: "charged_projectiles",
-			value: pds$array$inline_14.deserialize(input),
-		};
-	}
-	if (__tag === 48) {
-		return {
-			kind: "bundle_contents",
-			value: pds$array$inline_14.deserialize(input),
-		};
-	}
-	if (__tag === 49) {
-		return {
-			kind: "potion_contents",
-			value: pds$SlotComponent_52.deserialize(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "use_effects",
-			value: pds$SlotComponent_53.deserialize(input),
-		};
-	}
-	if (__tag === 50) {
-		return { kind: "potion_duration_scale", value: pds$f32.deserialize(input) };
-	}
-	if (__tag === 51) {
-		return {
-			kind: "suspicious_stew_effects",
-			value: pds$array$inline_41.deserialize(input),
-		};
-	}
-	if (__tag === 52) {
-		return {
-			kind: "writable_book_content",
-			value: pds$array$inline_7.deserialize(input),
-		};
-	}
-	if (__tag === 53) {
-		return {
-			kind: "written_book_content",
-			value: pds$SlotComponent_55.deserialize(input),
-		};
-	}
-	if (__tag === 54) {
-		return { kind: "trim", value: pds$SlotComponent_58.deserialize(input) };
-	}
-	if (__tag === 55) {
-		return {
-			kind: "debug_stick_state",
-			value: pds$anonymousNbt.deserialize(input),
-		};
-	}
-	if (__tag === 56) {
-		return {
-			kind: "entity_data",
-			value: pds$SlotComponent_59.deserialize(input),
-		};
-	}
-	if (__tag === 57) {
-		return {
-			kind: "bucket_entity_data",
-			value: pds$anonymousNbt.deserialize(input),
-		};
-	}
-	if (__tag === 58) {
-		return {
-			kind: "block_entity_data",
-			value: pds$SlotComponent_60.deserialize(input),
-		};
-	}
-	if (__tag === 59) {
-		return {
-			kind: "instrument",
-			value: pds$SlotComponent_62.deserialize(input),
-		};
-	}
-	if (__tag === 6) {
-		return { kind: "custom_name", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 60) {
-		return {
-			kind: "provides_trim_material",
-			value: pds$SlotComponent_64.deserialize(input),
-		};
-	}
-	if (__tag === 61) {
-		return {
-			kind: "ominous_bottle_amplifier",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 62) {
-		return {
-			kind: "jukebox_playable",
-			value: pds$SlotComponent_66.deserialize(input),
-		};
-	}
-	if (__tag === 63) {
-		return {
-			kind: "provides_banner_patterns",
-			value: pds$pstring_39.deserialize(input),
-		};
-	}
-	if (__tag === 64) {
-		return { kind: "recipes", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 65) {
-		return {
-			kind: "lodestone_tracker",
-			value: pds$SlotComponent_67.deserialize(input),
-		};
-	}
-	if (__tag === 66) {
-		return {
-			kind: "firework_explosion",
-			value: pds$ItemFireworkExplosion.deserialize(input),
-		};
-	}
-	if (__tag === 67) {
-		return {
-			kind: "fireworks",
-			value: pds$SlotComponent_68.deserialize(input),
-		};
-	}
-	if (__tag === 68) {
-		return { kind: "profile", value: pds$ResolvableProfile.deserialize(input) };
-	}
-	if (__tag === 69) {
-		return {
-			kind: "note_block_sound",
-			value: pds$pstring_39.deserialize(input),
-		};
-	}
-	if (__tag === 7) {
-		return { kind: "minimum_attack_charge", value: pds$f32.deserialize(input) };
-	}
-	if (__tag === 70) {
-		return {
-			kind: "banner_patterns",
-			value: pds$array$inline_0.deserialize(input),
-		};
-	}
-	if (__tag === 71) {
-		return { kind: "base_color", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 72) {
-		return {
-			kind: "pot_decorations",
-			value: pds$array$inline_31.deserialize(input),
-		};
-	}
-	if (__tag === 73) {
-		return { kind: "container", value: pds$array$inline_14.deserialize(input) };
-	}
-	if (__tag === 74) {
-		return {
-			kind: "block_state",
-			value: pds$array$inline_42.deserialize(input),
-		};
-	}
-	if (__tag === 75) {
-		return { kind: "bees", value: pds$array$inline_43.deserialize(input) };
-	}
-	if (__tag === 76) {
-		return { kind: "lock", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 77) {
-		return {
-			kind: "container_loot",
-			value: pds$anonymousNbt.deserialize(input),
-		};
-	}
-	if (__tag === 78) {
-		return {
-			kind: "break_sound",
-			value: pds$ItemSoundHolder.deserialize(input),
-		};
-	}
-	if (__tag === 79) {
-		return { kind: "villager_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 8) {
-		return {
-			kind: "damage_type",
-			value: pds$SlotComponent_72.deserialize(input),
-		};
-	}
-	if (__tag === 80) {
-		return { kind: "wolf_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 81) {
-		return { kind: "wolf_sound_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 82) {
-		return { kind: "wolf_collar", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 83) {
-		return { kind: "fox_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 84) {
-		return { kind: "salmon_size", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 85) {
-		return { kind: "parrot_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 86) {
-		return {
-			kind: "tropical_fish_pattern",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 87) {
-		return {
-			kind: "tropical_fish_base_color",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 88) {
-		return {
-			kind: "tropical_fish_pattern_color",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 89) {
-		return { kind: "mooshroom_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 9) {
-		return { kind: "item_name", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 90) {
-		return { kind: "rabbit_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 91) {
-		return { kind: "pig_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 92) {
-		return { kind: "cow_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 93) {
-		return {
-			kind: "chicken_variant",
-			value: pds$SlotComponent_73.deserialize(input),
-		};
-	}
-	if (__tag === 94) {
-		return {
-			kind: "zombie_nautilus_variant",
-			value: pds$SlotComponent_74.deserialize(input),
-		};
-	}
-	if (__tag === 95) {
-		return { kind: "frog_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 96) {
-		return { kind: "horse_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 97) {
-		return {
-			kind: "painting_variant",
-			value: pds$SlotComponent_75.deserialize(input),
-		};
-	}
-	if (__tag === 98) {
-		return { kind: "llama_variant", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 99) {
-		return { kind: "axolotl_variant", value: pds$varint.deserialize(input) };
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "custom_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "max_stack_size":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "item_model":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "cat_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "cat_collar":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "sheep_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "shulker_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "lore":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_18.size_of(_0.value);
-		case "rarity":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_26.size_of(_0.value);
-		case "enchantments":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_36.size_of(_0.value);
-		case "can_place_on":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_5.size_of(_0.value);
-		case "can_break":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_5.size_of(_0.value);
-		case "attribute_modifiers":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_37.size_of(_0.value);
-		case "custom_model_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_32.size_of(_0.value);
-		case "tooltip_display":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_33.size_of(_0.value);
-		case "repair_cost":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "max_damage":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "creative_slot_lock":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "enchantment_glint_override":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$bool.size_of(_0.value);
-		case "intangible_projectile":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "food":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_34.size_of(_0.value);
-		case "consumable":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_36.size_of(_0.value);
-		case "use_remainder":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$Slot.size_of(_0.value);
-		case "use_cooldown":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_37.size_of(_0.value);
-		case "damage_resistant":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "tool":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_39.size_of(_0.value);
-		case "weapon":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_40.size_of(_0.value);
-		case "damage":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "attack_range":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_41.size_of(_0.value);
-		case "enchantable":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "equippable":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_43.size_of(_0.value);
-		case "repairable":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$IDSet.size_of(_0.value);
-		case "glider":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "tooltip_style":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "death_protection":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_8.size_of(_0.value);
-		case "blocks_attacks":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_46.size_of(_0.value);
-		case "piercing_weapon":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_47.size_of(_0.value);
-		case "kinetic_weapon":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_48.size_of(_0.value);
-		case "unbreakable":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "swing_animation":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_50.size_of(_0.value);
-		case "stored_enchantments":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_40.size_of(_0.value);
-		case "dyed_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i32.size_of(_0.value);
-		case "map_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i32.size_of(_0.value);
-		case "map_id":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "map_decorations":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "map_post_processing":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "charged_projectiles":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_14.size_of(_0.value);
-		case "bundle_contents":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_14.size_of(_0.value);
-		case "potion_contents":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_52.size_of(_0.value);
-		case "use_effects":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_53.size_of(_0.value);
-		case "potion_duration_scale":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$f32.size_of(_0.value);
-		case "suspicious_stew_effects":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_41.size_of(_0.value);
-		case "writable_book_content":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_7.size_of(_0.value);
-		case "written_book_content":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_55.size_of(_0.value);
-		case "trim":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_58.size_of(_0.value);
-		case "debug_stick_state":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "entity_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_59.size_of(_0.value);
-		case "bucket_entity_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "block_entity_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_60.size_of(_0.value);
-		case "instrument":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_62.size_of(_0.value);
-		case "custom_name":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "provides_trim_material":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_64.size_of(_0.value);
-		case "ominous_bottle_amplifier":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "jukebox_playable":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_66.size_of(_0.value);
-		case "provides_banner_patterns":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "recipes":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "lodestone_tracker":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_67.size_of(_0.value);
-		case "firework_explosion":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$ItemFireworkExplosion.size_of(_0.value);
-		case "fireworks":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_68.size_of(_0.value);
-		case "profile":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$ResolvableProfile.size_of(_0.value);
-		case "note_block_sound":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "minimum_attack_charge":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$f32.size_of(_0.value);
-		case "banner_patterns":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_0.size_of(_0.value);
-		case "base_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "pot_decorations":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_31.size_of(_0.value);
-		case "container":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_14.size_of(_0.value);
-		case "block_state":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_42.size_of(_0.value);
-		case "bees":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_43.size_of(_0.value);
-		case "lock":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "container_loot":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "break_sound":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$ItemSoundHolder.size_of(_0.value);
-		case "villager_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "damage_type":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_72.size_of(_0.value);
-		case "wolf_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "wolf_sound_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "wolf_collar":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "fox_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "salmon_size":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "parrot_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "tropical_fish_pattern":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "tropical_fish_base_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "tropical_fish_pattern_color":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "mooshroom_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "item_name":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "rabbit_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "pig_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "cow_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "chicken_variant":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_73.size_of(_0.value);
-		case "zombie_nautilus_variant":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_74.size_of(_0.value);
-		case "frog_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "horse_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "painting_variant":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$SlotComponent_75.size_of(_0.value);
-		case "llama_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "axolotl_variant":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
 
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
@@ -1450,3 +420,1204 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "custom_data":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "max_stack_size":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "item_model":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "cat_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "cat_collar":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "sheep_color":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "shulker_color":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "lore":
+			pds$anonymousNbt_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "rarity":
+			pds$SlotComponent_rarity.serialize_bytes(_0.value, output);
+			return;
+		case "enchantments":
+			pds$SlotComponent_enchantments_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "can_place_on":
+			pds$ItemBlockPredicate_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "can_break":
+			pds$ItemBlockPredicate_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "attribute_modifiers":
+			pds$SlotComponent_attribute_modifiers_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "custom_model_data":
+			pds$SlotComponent_custom_model_data.serialize_bytes(_0.value, output);
+			return;
+		case "tooltip_display":
+			pds$SlotComponent_tooltip_display.serialize_bytes(_0.value, output);
+			return;
+		case "repair_cost":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "max_damage":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "creative_slot_lock":
+			return;
+		case "enchantment_glint_override":
+			pds$bool.serialize_bytes(_0.value, output);
+			return;
+		case "intangible_projectile":
+			return;
+		case "food":
+			pds$SlotComponent_food.serialize_bytes(_0.value, output);
+			return;
+		case "consumable":
+			pds$SlotComponent_consumable.serialize_bytes(_0.value, output);
+			return;
+		case "use_remainder":
+			pds$Slot.serialize_bytes(_0.value, output);
+			return;
+		case "use_cooldown":
+			pds$SlotComponent_use_cooldown.serialize_bytes(_0.value, output);
+			return;
+		case "damage_resistant":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "tool":
+			pds$SlotComponent_tool.serialize_bytes(_0.value, output);
+			return;
+		case "weapon":
+			pds$SlotComponent_weapon.serialize_bytes(_0.value, output);
+			return;
+		case "damage":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "attack_range":
+			pds$SlotComponent_attack_range.serialize_bytes(_0.value, output);
+			return;
+		case "enchantable":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "equippable":
+			pds$SlotComponent_equippable.serialize_bytes(_0.value, output);
+			return;
+		case "repairable":
+			pds$IDSet.serialize_bytes(_0.value, output);
+			return;
+		case "glider":
+			return;
+		case "tooltip_style":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "death_protection":
+			pds$ItemConsumeEffect_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "blocks_attacks":
+			pds$SlotComponent_blocks_attacks.serialize_bytes(_0.value, output);
+			return;
+		case "piercing_weapon":
+			pds$SlotComponent_piercing_weapon.serialize_bytes(_0.value, output);
+			return;
+		case "kinetic_weapon":
+			pds$SlotComponent_kinetic_weapon.serialize_bytes(_0.value, output);
+			return;
+		case "unbreakable":
+			return;
+		case "swing_animation":
+			pds$SlotComponent_swing_animation.serialize_bytes(_0.value, output);
+			return;
+		case "stored_enchantments":
+			pds$SlotComponent_stored_enchantments_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "dyed_color":
+			pds$i32.serialize_bytes(_0.value, output);
+			return;
+		case "map_color":
+			pds$i32.serialize_bytes(_0.value, output);
+			return;
+		case "map_id":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "map_decorations":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "map_post_processing":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "charged_projectiles":
+			pds$Slot_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "bundle_contents":
+			pds$Slot_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "potion_contents":
+			pds$SlotComponent_potion_contents.serialize_bytes(_0.value, output);
+			return;
+		case "use_effects":
+			pds$SlotComponent_use_effects.serialize_bytes(_0.value, output);
+			return;
+		case "potion_duration_scale":
+			pds$f32.serialize_bytes(_0.value, output);
+			return;
+		case "suspicious_stew_effects":
+			pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "writable_book_content":
+			pds$ItemBookPage_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "written_book_content":
+			pds$SlotComponent_written_book_content.serialize_bytes(_0.value, output);
+			return;
+		case "trim":
+			pds$SlotComponent_trim.serialize_bytes(_0.value, output);
+			return;
+		case "debug_stick_state":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "entity_data":
+			pds$SlotComponent_entity_data.serialize_bytes(_0.value, output);
+			return;
+		case "bucket_entity_data":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "block_entity_data":
+			pds$SlotComponent_block_entity_data.serialize_bytes(_0.value, output);
+			return;
+		case "instrument":
+			pds$SlotComponent_instrument.serialize_bytes(_0.value, output);
+			return;
+		case "custom_name":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "provides_trim_material":
+			pds$SlotComponent_provides_trim_material.serialize_bytes(_0.value, output);
+			return;
+		case "ominous_bottle_amplifier":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "jukebox_playable":
+			pds$SlotComponent_jukebox_playable.serialize_bytes(_0.value, output);
+			return;
+		case "provides_banner_patterns":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "recipes":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "lodestone_tracker":
+			pds$SlotComponent_lodestone_tracker.serialize_bytes(_0.value, output);
+			return;
+		case "firework_explosion":
+			pds$ItemFireworkExplosion.serialize_bytes(_0.value, output);
+			return;
+		case "fireworks":
+			pds$SlotComponent_fireworks.serialize_bytes(_0.value, output);
+			return;
+		case "profile":
+			pds$ResolvableProfile.serialize_bytes(_0.value, output);
+			return;
+		case "note_block_sound":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "minimum_attack_charge":
+			pds$f32.serialize_bytes(_0.value, output);
+			return;
+		case "banner_patterns":
+			pds$BannerPatternLayer_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "base_color":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "pot_decorations":
+			pds$varint_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "container":
+			pds$Slot_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "block_state":
+			pds$SlotComponent_block_state_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "bees":
+			pds$SlotComponent_bees_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "lock":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "container_loot":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "break_sound":
+			pds$ItemSoundHolder.serialize_bytes(_0.value, output);
+			return;
+		case "villager_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "damage_type":
+			pds$SlotComponent_damage_type.serialize_bytes(_0.value, output);
+			return;
+		case "wolf_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "wolf_sound_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "wolf_collar":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "fox_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "salmon_size":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "parrot_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "tropical_fish_pattern":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "tropical_fish_base_color":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "tropical_fish_pattern_color":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "mooshroom_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "item_name":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "rabbit_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "pig_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "cow_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "chicken_variant":
+			pds$SlotComponent_chicken_variant.serialize_bytes(_0.value, output);
+			return;
+		case "zombie_nautilus_variant":
+			pds$SlotComponent_zombie_nautilus_variant.serialize_bytes(_0.value, output);
+			return;
+		case "frog_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "horse_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "painting_variant":
+			pds$SlotComponent_painting_variant.serialize_bytes(_0.value, output);
+			return;
+		case "llama_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "axolotl_variant":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "custom_data",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 1) {
+		return {
+			kind: "max_stack_size",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 10) {
+		return {
+			kind: "item_model",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 100) {
+		return { kind: "cat_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 101) {
+		return { kind: "cat_collar", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 102) {
+		return { kind: "sheep_color", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 103) {
+		return {
+			kind: "shulker_color",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 11) {
+		return {
+			kind: "lore",
+			value: pds$anonymousNbt_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 12) {
+		return {
+			kind: "rarity",
+			value: pds$SlotComponent_rarity.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 13) {
+		return {
+			kind: "enchantments",
+			value: pds$SlotComponent_enchantments_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 14) {
+		return {
+			kind: "can_place_on",
+			value: pds$ItemBlockPredicate_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 15) {
+		return {
+			kind: "can_break",
+			value: pds$ItemBlockPredicate_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 16) {
+		return {
+			kind: "attribute_modifiers",
+			value: pds$SlotComponent_attribute_modifiers_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 17) {
+		return {
+			kind: "custom_model_data",
+			value: pds$SlotComponent_custom_model_data.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 18) {
+		return {
+			kind: "tooltip_display",
+			value: pds$SlotComponent_tooltip_display.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 19) {
+		return { kind: "repair_cost", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 2) {
+		return { kind: "max_damage", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 20) {
+		return { kind: "creative_slot_lock" };
+	}
+	if (__tag === 21) {
+		return {
+			kind: "enchantment_glint_override",
+			value: pds$bool.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 22) {
+		return { kind: "intangible_projectile" };
+	}
+	if (__tag === 23) {
+		return {
+			kind: "food",
+			value: pds$SlotComponent_food.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 24) {
+		return {
+			kind: "consumable",
+			value: pds$SlotComponent_consumable.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 25) {
+		return { kind: "use_remainder", value: pds$Slot.deserialize_bytes(input) };
+	}
+	if (__tag === 26) {
+		return {
+			kind: "use_cooldown",
+			value: pds$SlotComponent_use_cooldown.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 27) {
+		return {
+			kind: "damage_resistant",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 28) {
+		return {
+			kind: "tool",
+			value: pds$SlotComponent_tool.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 29) {
+		return {
+			kind: "weapon",
+			value: pds$SlotComponent_weapon.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 3) {
+		return { kind: "damage", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 30) {
+		return {
+			kind: "attack_range",
+			value: pds$SlotComponent_attack_range.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 31) {
+		return { kind: "enchantable", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 32) {
+		return {
+			kind: "equippable",
+			value: pds$SlotComponent_equippable.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 33) {
+		return { kind: "repairable", value: pds$IDSet.deserialize_bytes(input) };
+	}
+	if (__tag === 34) {
+		return { kind: "glider" };
+	}
+	if (__tag === 35) {
+		return {
+			kind: "tooltip_style",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 36) {
+		return {
+			kind: "death_protection",
+			value: pds$ItemConsumeEffect_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 37) {
+		return {
+			kind: "blocks_attacks",
+			value: pds$SlotComponent_blocks_attacks.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 38) {
+		return {
+			kind: "piercing_weapon",
+			value: pds$SlotComponent_piercing_weapon.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 39) {
+		return {
+			kind: "kinetic_weapon",
+			value: pds$SlotComponent_kinetic_weapon.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 4) {
+		return { kind: "unbreakable" };
+	}
+	if (__tag === 40) {
+		return {
+			kind: "swing_animation",
+			value: pds$SlotComponent_swing_animation.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 41) {
+		return {
+			kind: "stored_enchantments",
+			value: pds$SlotComponent_stored_enchantments_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 42) {
+		return { kind: "dyed_color", value: pds$i32.deserialize_bytes(input) };
+	}
+	if (__tag === 43) {
+		return { kind: "map_color", value: pds$i32.deserialize_bytes(input) };
+	}
+	if (__tag === 44) {
+		return { kind: "map_id", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 45) {
+		return {
+			kind: "map_decorations",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 46) {
+		return {
+			kind: "map_post_processing",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 47) {
+		return {
+			kind: "charged_projectiles",
+			value: pds$Slot_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 48) {
+		return {
+			kind: "bundle_contents",
+			value: pds$Slot_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 49) {
+		return {
+			kind: "potion_contents",
+			value: pds$SlotComponent_potion_contents.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 5) {
+		return {
+			kind: "use_effects",
+			value: pds$SlotComponent_use_effects.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 50) {
+		return {
+			kind: "potion_duration_scale",
+			value: pds$f32.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 51) {
+		return {
+			kind: "suspicious_stew_effects",
+			value: pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 52) {
+		return {
+			kind: "writable_book_content",
+			value: pds$ItemBookPage_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 53) {
+		return {
+			kind: "written_book_content",
+			value: pds$SlotComponent_written_book_content.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 54) {
+		return {
+			kind: "trim",
+			value: pds$SlotComponent_trim.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 55) {
+		return {
+			kind: "debug_stick_state",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 56) {
+		return {
+			kind: "entity_data",
+			value: pds$SlotComponent_entity_data.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 57) {
+		return {
+			kind: "bucket_entity_data",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 58) {
+		return {
+			kind: "block_entity_data",
+			value: pds$SlotComponent_block_entity_data.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 59) {
+		return {
+			kind: "instrument",
+			value: pds$SlotComponent_instrument.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 6) {
+		return {
+			kind: "custom_name",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 60) {
+		return {
+			kind: "provides_trim_material",
+			value: pds$SlotComponent_provides_trim_material.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 61) {
+		return {
+			kind: "ominous_bottle_amplifier",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 62) {
+		return {
+			kind: "jukebox_playable",
+			value: pds$SlotComponent_jukebox_playable.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 63) {
+		return {
+			kind: "provides_banner_patterns",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 64) {
+		return {
+			kind: "recipes",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 65) {
+		return {
+			kind: "lodestone_tracker",
+			value: pds$SlotComponent_lodestone_tracker.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 66) {
+		return {
+			kind: "firework_explosion",
+			value: pds$ItemFireworkExplosion.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 67) {
+		return {
+			kind: "fireworks",
+			value: pds$SlotComponent_fireworks.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 68) {
+		return {
+			kind: "profile",
+			value: pds$ResolvableProfile.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 69) {
+		return {
+			kind: "note_block_sound",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 7) {
+		return {
+			kind: "minimum_attack_charge",
+			value: pds$f32.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 70) {
+		return {
+			kind: "banner_patterns",
+			value: pds$BannerPatternLayer_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 71) {
+		return { kind: "base_color", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 72) {
+		return {
+			kind: "pot_decorations",
+			value: pds$varint_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 73) {
+		return {
+			kind: "container",
+			value: pds$Slot_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 74) {
+		return {
+			kind: "block_state",
+			value: pds$SlotComponent_block_state_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 75) {
+		return {
+			kind: "bees",
+			value: pds$SlotComponent_bees_Value_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 76) {
+		return { kind: "lock", value: pds$anonymousNbt.deserialize_bytes(input) };
+	}
+	if (__tag === 77) {
+		return {
+			kind: "container_loot",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 78) {
+		return {
+			kind: "break_sound",
+			value: pds$ItemSoundHolder.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 79) {
+		return {
+			kind: "villager_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 8) {
+		return {
+			kind: "damage_type",
+			value: pds$SlotComponent_damage_type.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 80) {
+		return { kind: "wolf_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 81) {
+		return {
+			kind: "wolf_sound_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 82) {
+		return { kind: "wolf_collar", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 83) {
+		return { kind: "fox_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 84) {
+		return { kind: "salmon_size", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 85) {
+		return {
+			kind: "parrot_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 86) {
+		return {
+			kind: "tropical_fish_pattern",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 87) {
+		return {
+			kind: "tropical_fish_base_color",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 88) {
+		return {
+			kind: "tropical_fish_pattern_color",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 89) {
+		return {
+			kind: "mooshroom_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 9) {
+		return {
+			kind: "item_name",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 90) {
+		return {
+			kind: "rabbit_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 91) {
+		return { kind: "pig_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 92) {
+		return { kind: "cow_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 93) {
+		return {
+			kind: "chicken_variant",
+			value: pds$SlotComponent_chicken_variant.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 94) {
+		return {
+			kind: "zombie_nautilus_variant",
+			value: pds$SlotComponent_zombie_nautilus_variant.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 95) {
+		return { kind: "frog_variant", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 96) {
+		return {
+			kind: "horse_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 97) {
+		return {
+			kind: "painting_variant",
+			value: pds$SlotComponent_painting_variant.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 98) {
+		return {
+			kind: "llama_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 99) {
+		return {
+			kind: "axolotl_variant",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "custom_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "max_stack_size":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "item_model":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "cat_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "cat_collar":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "sheep_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "shulker_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "lore":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt_array_inline_varint.size_of_bytes(_0.value);
+		case "rarity":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_rarity.size_of_bytes(_0.value);
+		case "enchantments":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_enchantments_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "can_place_on":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemBlockPredicate_array_inline_varint.size_of_bytes(_0.value);
+		case "can_break":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemBlockPredicate_array_inline_varint.size_of_bytes(_0.value);
+		case "attribute_modifiers":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_attribute_modifiers_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "custom_model_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_custom_model_data.size_of_bytes(_0.value);
+		case "tooltip_display":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_tooltip_display.size_of_bytes(_0.value);
+		case "repair_cost":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "max_damage":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "creative_slot_lock":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "enchantment_glint_override":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$bool.size_of_bytes(_0.value);
+		case "intangible_projectile":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "food":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_food.size_of_bytes(_0.value);
+		case "consumable":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_consumable.size_of_bytes(_0.value);
+		case "use_remainder":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$Slot.size_of_bytes(_0.value);
+		case "use_cooldown":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_use_cooldown.size_of_bytes(_0.value);
+		case "damage_resistant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "tool":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_tool.size_of_bytes(_0.value);
+		case "weapon":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_weapon.size_of_bytes(_0.value);
+		case "damage":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "attack_range":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_attack_range.size_of_bytes(_0.value);
+		case "enchantable":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "equippable":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_equippable.size_of_bytes(_0.value);
+		case "repairable":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$IDSet.size_of_bytes(_0.value);
+		case "glider":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "tooltip_style":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "death_protection":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemConsumeEffect_array_inline_varint.size_of_bytes(_0.value);
+		case "blocks_attacks":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_blocks_attacks.size_of_bytes(_0.value);
+		case "piercing_weapon":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_piercing_weapon.size_of_bytes(_0.value);
+		case "kinetic_weapon":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_kinetic_weapon.size_of_bytes(_0.value);
+		case "unbreakable":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "swing_animation":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_swing_animation.size_of_bytes(_0.value);
+		case "stored_enchantments":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_stored_enchantments_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "dyed_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i32.size_of_bytes(_0.value);
+		case "map_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i32.size_of_bytes(_0.value);
+		case "map_id":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "map_decorations":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "map_post_processing":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "charged_projectiles":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$Slot_array_inline_varint.size_of_bytes(_0.value);
+		case "bundle_contents":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$Slot_array_inline_varint.size_of_bytes(_0.value);
+		case "potion_contents":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_potion_contents.size_of_bytes(_0.value);
+		case "use_effects":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_use_effects.size_of_bytes(_0.value);
+		case "potion_duration_scale":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$f32.size_of_bytes(_0.value);
+		case "suspicious_stew_effects":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "writable_book_content":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemBookPage_array_inline_varint.size_of_bytes(_0.value);
+		case "written_book_content":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_written_book_content.size_of_bytes(_0.value);
+		case "trim":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_trim.size_of_bytes(_0.value);
+		case "debug_stick_state":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "entity_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_entity_data.size_of_bytes(_0.value);
+		case "bucket_entity_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "block_entity_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_block_entity_data.size_of_bytes(_0.value);
+		case "instrument":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_instrument.size_of_bytes(_0.value);
+		case "custom_name":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "provides_trim_material":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_provides_trim_material.size_of_bytes(_0.value);
+		case "ominous_bottle_amplifier":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "jukebox_playable":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_jukebox_playable.size_of_bytes(_0.value);
+		case "provides_banner_patterns":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "recipes":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "lodestone_tracker":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_lodestone_tracker.size_of_bytes(_0.value);
+		case "firework_explosion":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemFireworkExplosion.size_of_bytes(_0.value);
+		case "fireworks":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_fireworks.size_of_bytes(_0.value);
+		case "profile":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ResolvableProfile.size_of_bytes(_0.value);
+		case "note_block_sound":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "minimum_attack_charge":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$f32.size_of_bytes(_0.value);
+		case "banner_patterns":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$BannerPatternLayer_array_inline_varint.size_of_bytes(_0.value);
+		case "base_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "pot_decorations":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint_array_inline_varint.size_of_bytes(_0.value);
+		case "container":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$Slot_array_inline_varint.size_of_bytes(_0.value);
+		case "block_state":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_block_state_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "bees":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_bees_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "lock":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "container_loot":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "break_sound":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemSoundHolder.size_of_bytes(_0.value);
+		case "villager_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "damage_type":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_damage_type.size_of_bytes(_0.value);
+		case "wolf_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "wolf_sound_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "wolf_collar":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "fox_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "salmon_size":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "parrot_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "tropical_fish_pattern":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "tropical_fish_base_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "tropical_fish_pattern_color":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "mooshroom_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "item_name":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "rabbit_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "pig_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "cow_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "chicken_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_chicken_variant.size_of_bytes(_0.value);
+		case "zombie_nautilus_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_zombie_nautilus_variant.size_of_bytes(_0.value);
+		case "frog_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "horse_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "painting_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$SlotComponent_painting_variant.size_of_bytes(_0.value);
+		case "llama_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "axolotl_variant":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

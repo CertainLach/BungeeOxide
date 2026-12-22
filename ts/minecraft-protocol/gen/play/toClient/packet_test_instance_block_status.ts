@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$option_19 from "../../option_19.ts";
 import type * as pds$vec3i from "../../vec3i.ts";
+import * as pds$vec3i_option from "../../vec3i_option.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -11,17 +11,24 @@ export type Ty = {
 	size: pds$vec3i.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize(_0.status, output);
-	pds$option_19.serialize(_0.size, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(_0.status, output);
+	pds$vec3i_option.serialize_bytes(_0.size, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_status = pds$anonymousNbt.deserialize(input);
-	const f_size = pds$option_19.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_status = pds$anonymousNbt.deserialize_bytes(input);
+	const f_size = pds$vec3i_option.deserialize_bytes(input);
 	return { status: f_status, size: f_size };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$anonymousNbt.size_of(_0.status) + pds$option_19.size_of(_0.size);
+export function size_of_bytes(_0: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(_0.status) +
+		pds$vec3i_option.size_of_bytes(_0.size);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

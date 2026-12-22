@@ -19,6 +19,28 @@
 	(protocol: 1073742068, name: "25w14craftmine"),
 ]
 
+import("specializer:bytes", bool, i8, u8, varint, varlong, void);
+
+import(
+	"specializer:minecraft_data",
+	entityMetadataLoop,
+	registryEntryHolder,
+	registryEntryHolderSet,
+	topBitSetTerminatedArray,
+);
+
+import(
+	"specializer:protodef",
+	array,
+	bitfield,
+	bitflags,
+	buffer,
+	container,
+	option,
+	pstring,
+	union,
+);
+
 def(ArmorTrimMaterial) => container {
 	field(assetBase) => string;
 
@@ -1247,56 +1269,6 @@ def(UntrustedSlotComponent) => container {
 
 @view take def_native(anonymousNbt);
 
-@specializer array
-def_native(array) {
-	type(Value);
-
-	variant(inline) {
-		type(Count);
-	};
-
-	variant(sized) {
-		argument(count);
-
-		virtual_field(size) => varint;
-	};
-};
-
-@specializer bitfield
-def_native(bitfield) {
-	body {
-		item(field) {
-			argument(size);
-
-			argument(signed) => false;
-		};
-	};
-};
-
-@specializer bitflags
-def_native(bitflags) {
-	type(Value);
-
-	body {
-		item(flag);
-	};
-};
-
-@encoding be @scalar bool def_native(bool);
-
-@specializer buffer
-def_native(buffer) {
-	variant(inline) {
-		type(Count);
-	};
-
-	variant(sized) {
-		argument(count);
-
-		virtual_field(size) => varint;
-	};
-};
-
 def(chat_session) => option => container {
 	field(uuid) => UUID;
 
@@ -1575,21 +1547,6 @@ def(command_node) => container {
 	};
 };
 
-@specializer container
-def_native(container) {
-	body {
-		item(field) {
-			type(Value);
-		};
-
-		item(virtual_field) {
-			argument(value);
-
-			type(Value);
-		};
-	};
-};
-
 def(entityMetadata) => entityMetadataLoop(end: u8(255)) => entityMetadataEntry;
 
 def(entityMetadataEntry) => container {
@@ -1688,20 +1645,9 @@ def(entityMetadataEntry) => container {
 	};
 };
 
-@specializer entityMetadataLoop
-def_native(entityMetadataLoop) {
-	argument(end) => End;
+@encoding bytes::be @scalar f32 def_native(f32);
 
-	type(End);
-
-	type(Value);
-
-	body;
-};
-
-@encoding be @scalar f32 def_native(f32);
-
-@encoding be @scalar f64 def_native(f64);
+@encoding bytes::be @scalar f64 def_native(f64);
 
 def(game_profile) => container {
 	field(name) => string;
@@ -1715,20 +1661,13 @@ def(game_profile) => container {
 	};
 };
 
-@encoding be @scalar i16 def_native(i16);
+@encoding bytes::be @scalar i16 def_native(i16);
 
-@encoding be @scalar i32 def_native(i32);
+@encoding bytes::be @scalar i32 def_native(i32);
 
-@encoding be @scalar i64 def_native(i64);
-
-@encoding be @scalar i8 def_native(i8);
+@encoding bytes::be @scalar i64 def_native(i64);
 
 def(ingredient) => array(Count: varint) => Slot;
-
-@specializer option
-def_native(option) {
-	type(Value);
-};
 
 def(optvarint) => varint;
 
@@ -1838,34 +1777,7 @@ def(previousMessages) => array(Count: varint) => union(Tag: varint) {
 	default => void;
 };
 
-@specializer pstring
-def_native(pstring) {
-	type(Count);
-};
-
-@specializer registryEntryHolder
-def_native(registryEntryHolder) {
-	argument(baseName);
-
-	body {
-		item(field) {
-			type(Value);
-		};
-	};
-};
-
-@specializer registryEntryHolderSet
-def_native(registryEntryHolderSet) {
-	argument(baseName);
-
-	body {
-		item(field) {
-			type(Value);
-		};
-	};
-};
-
-@encoding raw @scalar bytes def_native(restBuffer);
+@encoding bytes::raw @scalar bytes def_native(restBuffer);
 
 def(soundSource) => union(Tag: varint) {
 	variant(master, match: 0);
@@ -1893,53 +1805,17 @@ def(soundSource) => union(Tag: varint) {
 
 def(string) => pstring(Count: varint);
 
-@specializer union
-def_native(union) {
-	body {
-		item(variant) {
-			argument(match);
-
-			type(Value) => void;
-		};
-
-		item(default) {
-			anonymous;
-
-			type(Value) => void;
-		};
-	};
-
-	variant(external) {
-		argument(tag);
-	};
-
-	variant(inline) {
-		type(Tag);
-	};
-};
-
 def(tags) => array(Count: varint) => container {
 	field(tagName) => string;
 
 	field(entries) => array(Count: varint) => varint;
 };
 
-@specializer topBitSetTerminatedArray
-def_native(topBitSetTerminatedArray) {
-	type(Value);
-};
+@encoding bytes::be @scalar u16 def_native(u16);
 
-@encoding be @scalar u16 def_native(u16);
+@encoding bytes::be @scalar u32 def_native(u32);
 
-@encoding be @scalar u32 def_native(u32);
-
-@encoding be @scalar u64 def_native(u64);
-
-@encoding be @scalar u8 def_native(u8);
-
-@encoding varint @scalar i32 def_native(varint);
-
-@encoding varint @scalar i64 def_native(varlong);
+@encoding bytes::be @scalar u64 def_native(u64);
 
 def(vec2f) => container {
 	field(x) => f32;
@@ -1987,10 +1863,6 @@ def(vec4f) => container {
 	field(z) => f32;
 
 	field(w) => f32;
-};
-
-def_native(void) {
-	is_void;
 };
 
 namespace(configuration) {

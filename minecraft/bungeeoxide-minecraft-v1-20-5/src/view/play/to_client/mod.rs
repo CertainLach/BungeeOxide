@@ -2,11 +2,13 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub mod chat_type;
 pub mod chat_types;
-pub mod packet_chunk_biomes_7;
+pub mod packet_chunk_biomes_value;
+pub mod packet_chunk_biomes_value_array_inline_varint;
 pub mod packet_debug_sample;
 pub mod packet_server_data;
 
 pub use self::chat_type::ChatType;
 pub use self::chat_types::ChatTypes;
-pub use self::packet_chunk_biomes_7::PacketChunkBiomes7;
+pub use self::packet_chunk_biomes_value::PacketChunkBiomesValue;
+pub use self::packet_chunk_biomes_value_array_inline_varint::Ty as PacketChunkBiomesValueArrayInlineVarint;
 pub use self::packet_server_data::PacketServerData;

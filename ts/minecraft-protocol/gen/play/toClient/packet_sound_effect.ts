@@ -19,26 +19,26 @@ export type Ty = {
 	seed: pds$i64.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$ItemSoundHolder.serialize(_0.sound, output);
-	pds$soundSource.serialize(_0.soundCategory, output);
-	pds$i32.serialize(_0.x, output);
-	pds$i32.serialize(_0.y, output);
-	pds$i32.serialize(_0.z, output);
-	pds$f32.serialize(_0.volume, output);
-	pds$f32.serialize(_0.pitch, output);
-	pds$i64.serialize(_0.seed, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
+	pds$soundSource.serialize_bytes(_0.soundCategory, output);
+	pds$i32.serialize_bytes(_0.x, output);
+	pds$i32.serialize_bytes(_0.y, output);
+	pds$i32.serialize_bytes(_0.z, output);
+	pds$f32.serialize_bytes(_0.volume, output);
+	pds$f32.serialize_bytes(_0.pitch, output);
+	pds$i64.serialize_bytes(_0.seed, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_sound = pds$ItemSoundHolder.deserialize(input);
-	const f_soundCategory = pds$soundSource.deserialize(input);
-	const f_x = pds$i32.deserialize(input);
-	const f_y = pds$i32.deserialize(input);
-	const f_z = pds$i32.deserialize(input);
-	const f_volume = pds$f32.deserialize(input);
-	const f_pitch = pds$f32.deserialize(input);
-	const f_seed = pds$i64.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const f_soundCategory = pds$soundSource.deserialize_bytes(input);
+	const f_x = pds$i32.deserialize_bytes(input);
+	const f_y = pds$i32.deserialize_bytes(input);
+	const f_z = pds$i32.deserialize_bytes(input);
+	const f_volume = pds$f32.deserialize_bytes(input);
+	const f_pitch = pds$f32.deserialize_bytes(input);
+	const f_seed = pds$i64.deserialize_bytes(input);
 	return {
 		sound: f_sound,
 		soundCategory: f_soundCategory,
@@ -51,9 +51,16 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$ItemSoundHolder.size_of(_0.sound) +
-		pds$soundSource.size_of(_0.soundCategory) + pds$i32.size_of(_0.x) +
-		pds$i32.size_of(_0.y) + pds$i32.size_of(_0.z) + pds$f32.size_of(_0.volume) +
-		pds$f32.size_of(_0.pitch) + pds$i64.size_of(_0.seed);
+export function size_of_bytes(_0: Ty): number {
+	return pds$ItemSoundHolder.size_of_bytes(_0.sound) +
+		pds$soundSource.size_of_bytes(_0.soundCategory) +
+		pds$i32.size_of_bytes(_0.x) + pds$i32.size_of_bytes(_0.y) +
+		pds$i32.size_of_bytes(_0.z) + pds$f32.size_of_bytes(_0.volume) +
+		pds$f32.size_of_bytes(_0.pitch) + pds$i64.size_of_bytes(_0.seed);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -11,46 +11,6 @@ export type Ty =
 	| { kind: "ping"; value: pds$i64.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "ping_start":
-			pds$status$toServer$packet_ping_start.serialize(_0.value, output);
-			return;
-		case "ping":
-			pds$i64.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return {
-			kind: "ping_start",
-			value: pds$status$toServer$packet_ping_start.deserialize(input),
-		};
-	}
-	if (__tag === 1) {
-		return { kind: "ping", value: pds$i64.deserialize(input) };
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "ping_start":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$status$toServer$packet_ping_start.size_of(_0.value);
-		case "ping":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i64.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
-
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
 		case "ping_start":
@@ -61,3 +21,50 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "ping_start":
+			pds$status$toServer$packet_ping_start.serialize_bytes(_0.value, output);
+			return;
+		case "ping":
+			pds$i64.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "ping_start",
+			value: pds$status$toServer$packet_ping_start.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 1) {
+		return { kind: "ping", value: pds$i64.deserialize_bytes(input) };
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "ping_start":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$status$toServer$packet_ping_start.size_of_bytes(_0.value);
+		case "ping":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i64.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

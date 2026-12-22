@@ -61,7 +61,7 @@ Deno.test("inline tag mapper", () => {
 });
 
 Deno.test("merged mapper switch", () => {
-	const t = gen.SlotComponent_30;
+	const t = gen.SlotComponent_attribute_modifiers_Value_display;
 	assertEquals([...encode(t, { kind: "hidden" })], [1]);
 	assertEquals(roundtrip(t, [1]), { kind: "hidden" });
 });
@@ -148,11 +148,11 @@ Deno.test("entityDelta stepped", () => {
 });
 
 Deno.test("entityDelta invalid", () => {
-	const kind = (f: () => unknown) => assertThrows(f, PdsError).kind;
+	const kind = (f: () => unknown) => assertThrows(f, PdsError).name;
 	const decode = (s: number[]) => () => pds_entityDelta.deserialize(new Input(Uint8Array.from(s)));
 	assertEquals(
 		kind(() => encode(pds_entityDelta, { onGround: true, delta: { kind: "stepped", value: [] } })),
-		"InvalidValue",
+		"InvalidLength",
 	);
 	assertEquals(kind(decode(hex("05c801ffff00028000037fff"))), "NotEnoughData");
 	assertEquals(kind(decode(hex("010301ff6f"))), "NotEnoughData");
@@ -183,7 +183,7 @@ Deno.test("vecDelta stepped carries startImmediately", () => {
 });
 
 Deno.test("vecDelta invalid", () => {
-	const kind = (f: () => unknown) => assertThrows(f, PdsError).kind;
+	const kind = (f: () => unknown) => assertThrows(f, PdsError).name;
 	const decode = (s: number[]) => () => pds_vecDelta.deserialize(new Input(Uint8Array.from(s)));
 	assertEquals(
 		kind(() =>
@@ -192,9 +192,9 @@ Deno.test("vecDelta invalid", () => {
 				delta: { kind: "stepped", value: { startImmediately: false, steps: [] } },
 			})
 		),
-		"InvalidValue",
+		"InvalidLength",
 	);
-	assertEquals(kind(decode(hex("020200000000000000"))), "InvalidValue");
+	assertEquals(kind(decode(hex("020200000000000000"))), "NonCanonicalBool");
 	assertEquals(kind(decode(hex("0400000001000200"))), "NotEnoughData");
 });
 

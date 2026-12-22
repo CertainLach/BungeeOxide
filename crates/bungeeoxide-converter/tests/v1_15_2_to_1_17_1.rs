@@ -6,7 +6,7 @@ use bungeeoxide_converter::pds::{Input, Output, Result};
 use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::CompoundExt;
 use bungeeoxide_nbt::generated::entry::Ty as Entry;
-use bungeeoxide_nbt::generated::list_0::Ty as Items;
+use bungeeoxide_nbt::generated::list_items::Ty as Items;
 use bungeeoxide_nbt::generated::payload::Ty as P;
 
 type C15 = v1_15_2::play_to_client_packet::Ty;
@@ -20,13 +20,13 @@ fn one<T: std::fmt::Debug>(v: Vec<T>) -> T {
 	x
 }
 
-fn enc<T>(v: &T, f: fn(&T, &mut Output) -> Result<()>) -> Vec<u8> {
+fn enc<T, E: std::fmt::Debug>(v: &T, f: fn(&T, &mut Output) -> Result<(), E>) -> Vec<u8> {
 	let mut o = Output::new();
 	f(v, &mut o).unwrap();
 	o.into_inner()
 }
 
-fn dec<T>(b: &[u8], f: fn(&mut Input) -> Result<T>) -> T {
+fn dec<T, E: std::fmt::Debug>(b: &[u8], f: fn(&mut Input) -> Result<T, E>) -> T {
 	let mut i = Input::new(b);
 	let v = f(&mut i).unwrap();
 	assert_eq!(i.remaining(), 0, "leftover bytes");
@@ -37,7 +37,12 @@ fn run(root: Root, from: Version, to: Version, data: &[u8], cx: &mut Session) ->
 	convert(root, from, to, data, cx).unwrap()
 }
 
-fn up_15<T>(p: &C15, to: Version, cx: &mut Session, f: fn(&mut Input) -> Result<T>) -> Vec<T> {
+fn up_15<T, E: std::fmt::Debug>(
+	p: &C15,
+	to: Version,
+	cx: &mut Session,
+	f: fn(&mut Input) -> Result<T, E>,
+) -> Vec<T> {
 	run(
 		Root::PlayToClient,
 		Version::V1_15_2,
@@ -457,7 +462,11 @@ fn chunk_15(full: bool) -> (C15, Vec<Vec<u32>>) {
 		heightmaps,
 		biomes: if full {
 			v1_15_2::play_to_client_packet_map_chunk_biomes::Ty::True(
-				(0..1024).map(|i| i % 3).collect(),
+				(0..1024)
+					.map(|i| i % 3)
+					.collect::<Vec<i32>>()
+					.try_into()
+					.unwrap(),
 			)
 		} else {
 			v1_15_2::play_to_client_packet_map_chunk_biomes::Ty::False

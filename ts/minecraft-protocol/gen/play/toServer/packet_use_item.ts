@@ -11,20 +11,27 @@ export type Ty = {
 	rotation: pds$vec2f.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.hand, output);
-	pds$varint.serialize(_0.sequence, output);
-	pds$vec2f.serialize(_0.rotation, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.hand, output);
+	pds$varint.serialize_bytes(_0.sequence, output);
+	pds$vec2f.serialize_bytes(_0.rotation, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_hand = pds$varint.deserialize(input);
-	const f_sequence = pds$varint.deserialize(input);
-	const f_rotation = pds$vec2f.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_hand = pds$varint.deserialize_bytes(input);
+	const f_sequence = pds$varint.deserialize_bytes(input);
+	const f_rotation = pds$vec2f.deserialize_bytes(input);
 	return { hand: f_hand, sequence: f_sequence, rotation: f_rotation };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.hand) + pds$varint.size_of(_0.sequence) +
-		pds$vec2f.size_of(_0.rotation);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.hand) +
+		pds$varint.size_of_bytes(_0.sequence) +
+		pds$vec2f.size_of_bytes(_0.rotation);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

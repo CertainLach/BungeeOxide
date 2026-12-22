@@ -780,11 +780,11 @@ pub fn remap(from: Version, to: Version, id: i32) -> Option<i32> {
 	self::id(to, name(from, id)?)
 }
 
-pub fn retag<A, B>(
+pub fn retag<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	map: impl Fn(i32) -> Option<i32>,
 	v: &A,
-	ser: impl Fn(&A, &mut crate::pds::Output) -> crate::pds::Result<()>,
-	de: impl Fn(&mut crate::pds::Input) -> crate::pds::Result<B>,
+	ser: impl Fn(&A, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
+	de: impl Fn(&mut crate::pds::Input) -> crate::pds::Result<B, F>,
 ) -> crate::pds::convert::Result<Option<B>> {
 	use super::util::{decode, encode, read_varint, write_varint};
 	let bytes = encode(v, ser)?;

@@ -2,9 +2,9 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$buffer$sized from "../../buffer/sized.ts";
+import * as pds$buffer$sized_option from "../../buffer/sized_option.ts";
 import * as pds$i64 from "../../i64.ts";
-import * as pds$option_10 from "../../option_10.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
@@ -19,25 +19,25 @@ export type Ty = {
 	checksum: pds$u8.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.message, output);
-	pds$i64.serialize(_0.timestamp, output);
-	pds$i64.serialize(_0.salt, output);
-	pds$option_10.serialize(_0.signature, output);
-	pds$varint.serialize(_0.offset, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.message, output);
+	pds$i64.serialize_bytes(_0.timestamp, output);
+	pds$i64.serialize_bytes(_0.salt, output);
+	pds$buffer$sized_option.serialize_bytes(_0.signature, output);
+	pds$varint.serialize_bytes(_0.offset, output);
 	pds$buffer$sized.check_count(_0.acknowledged, 3);
-	pds$buffer$sized.serialize(_0.acknowledged, output);
-	pds$u8.serialize(_0.checksum, output);
+	pds$buffer$sized.serialize_bytes(_0.acknowledged, output);
+	pds$u8.serialize_bytes(_0.checksum, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_message = pds$pstring_39.deserialize(input);
-	const f_timestamp = pds$i64.deserialize(input);
-	const f_salt = pds$i64.deserialize(input);
-	const f_signature = pds$option_10.deserialize(input);
-	const f_offset = pds$varint.deserialize(input);
-	const f_acknowledged = pds$buffer$sized.deserialize(input, { count: 3 });
-	const f_checksum = pds$u8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_message = pds$pstring_varint.deserialize_bytes(input);
+	const f_timestamp = pds$i64.deserialize_bytes(input);
+	const f_salt = pds$i64.deserialize_bytes(input);
+	const f_signature = pds$buffer$sized_option.deserialize_bytes(input);
+	const f_offset = pds$varint.deserialize_bytes(input);
+	const f_acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
+	const f_checksum = pds$u8.deserialize_bytes(input);
 	return {
 		message: f_message,
 		timestamp: f_timestamp,
@@ -49,9 +49,17 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.message) + pds$i64.size_of(_0.timestamp) +
-		pds$i64.size_of(_0.salt) + pds$option_10.size_of(_0.signature) +
-		pds$varint.size_of(_0.offset) + pds$buffer$sized.size_of(_0.acknowledged) +
-		pds$u8.size_of(_0.checksum);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.message) +
+		pds$i64.size_of_bytes(_0.timestamp) + pds$i64.size_of_bytes(_0.salt) +
+		pds$buffer$sized_option.size_of_bytes(_0.signature) +
+		pds$varint.size_of_bytes(_0.offset) +
+		pds$buffer$sized.size_of_bytes(_0.acknowledged) +
+		pds$u8.size_of_bytes(_0.checksum);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

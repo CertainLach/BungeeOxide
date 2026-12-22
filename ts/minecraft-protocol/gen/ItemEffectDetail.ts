@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$ItemEffectDetail from "./ItemEffectDetail.ts";
+import * as pds$ItemEffectDetail_option from "./ItemEffectDetail_option.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$option_4 from "./option_4.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
@@ -16,22 +16,22 @@ export type Ty = {
 	hiddenEffect: pds$ItemEffectDetail.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.amplifier, output);
-	pds$varint.serialize(_0.duration, output);
-	pds$bool.serialize(_0.ambient, output);
-	pds$bool.serialize(_0.showParticles, output);
-	pds$bool.serialize(_0.showIcon, output);
-	pds$option_4.serialize(_0.hiddenEffect, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.amplifier, output);
+	pds$varint.serialize_bytes(_0.duration, output);
+	pds$bool.serialize_bytes(_0.ambient, output);
+	pds$bool.serialize_bytes(_0.showParticles, output);
+	pds$bool.serialize_bytes(_0.showIcon, output);
+	pds$ItemEffectDetail_option.serialize_bytes(_0.hiddenEffect, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_amplifier = pds$varint.deserialize(input);
-	const f_duration = pds$varint.deserialize(input);
-	const f_ambient = pds$bool.deserialize(input);
-	const f_showParticles = pds$bool.deserialize(input);
-	const f_showIcon = pds$bool.deserialize(input);
-	const f_hiddenEffect = pds$option_4.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_amplifier = pds$varint.deserialize_bytes(input);
+	const f_duration = pds$varint.deserialize_bytes(input);
+	const f_ambient = pds$bool.deserialize_bytes(input);
+	const f_showParticles = pds$bool.deserialize_bytes(input);
+	const f_showIcon = pds$bool.deserialize_bytes(input);
+	const f_hiddenEffect = pds$ItemEffectDetail_option.deserialize_bytes(input);
 	return {
 		amplifier: f_amplifier,
 		duration: f_duration,
@@ -42,8 +42,16 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.amplifier) + pds$varint.size_of(_0.duration) +
-		pds$bool.size_of(_0.ambient) + pds$bool.size_of(_0.showParticles) +
-		pds$bool.size_of(_0.showIcon) + pds$option_4.size_of(_0.hiddenEffect);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.amplifier) +
+		pds$varint.size_of_bytes(_0.duration) + pds$bool.size_of_bytes(_0.ambient) +
+		pds$bool.size_of_bytes(_0.showParticles) +
+		pds$bool.size_of_bytes(_0.showIcon) +
+		pds$ItemEffectDetail_option.size_of_bytes(_0.hiddenEffect);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
 import * as pds$position from "../../position.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -15,22 +15,22 @@ export type Ty = {
 	text4: string;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.location, output);
-	pds$bool.serialize(_0.isFrontText, output);
-	pds$pstring_39.serialize(_0.text1, output);
-	pds$pstring_39.serialize(_0.text2, output);
-	pds$pstring_39.serialize(_0.text3, output);
-	pds$pstring_39.serialize(_0.text4, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.location, output);
+	pds$bool.serialize_bytes(_0.isFrontText, output);
+	pds$pstring_varint.serialize_bytes(_0.text1, output);
+	pds$pstring_varint.serialize_bytes(_0.text2, output);
+	pds$pstring_varint.serialize_bytes(_0.text3, output);
+	pds$pstring_varint.serialize_bytes(_0.text4, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_location = pds$position.deserialize(input);
-	const f_isFrontText = pds$bool.deserialize(input);
-	const f_text1 = pds$pstring_39.deserialize(input);
-	const f_text2 = pds$pstring_39.deserialize(input);
-	const f_text3 = pds$pstring_39.deserialize(input);
-	const f_text4 = pds$pstring_39.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_location = pds$position.deserialize_bytes(input);
+	const f_isFrontText = pds$bool.deserialize_bytes(input);
+	const f_text1 = pds$pstring_varint.deserialize_bytes(input);
+	const f_text2 = pds$pstring_varint.deserialize_bytes(input);
+	const f_text3 = pds$pstring_varint.deserialize_bytes(input);
+	const f_text4 = pds$pstring_varint.deserialize_bytes(input);
 	return {
 		location: f_location,
 		isFrontText: f_isFrontText,
@@ -41,8 +41,17 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.location) + pds$bool.size_of(_0.isFrontText) +
-		pds$pstring_39.size_of(_0.text1) + pds$pstring_39.size_of(_0.text2) +
-		pds$pstring_39.size_of(_0.text3) + pds$pstring_39.size_of(_0.text4);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.location) +
+		pds$bool.size_of_bytes(_0.isFrontText) +
+		pds$pstring_varint.size_of_bytes(_0.text1) +
+		pds$pstring_varint.size_of_bytes(_0.text2) +
+		pds$pstring_varint.size_of_bytes(_0.text3) +
+		pds$pstring_varint.size_of_bytes(_0.text4);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -11,20 +11,26 @@ export type Ty = {
 	makeAll: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.windowId, output);
-	pds$varint.serialize(_0.recipeId, output);
-	pds$bool.serialize(_0.makeAll, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.windowId, output);
+	pds$varint.serialize_bytes(_0.recipeId, output);
+	pds$bool.serialize_bytes(_0.makeAll, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize(input);
-	const f_recipeId = pds$varint.deserialize(input);
-	const f_makeAll = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_windowId = pds$varint.deserialize_bytes(input);
+	const f_recipeId = pds$varint.deserialize_bytes(input);
+	const f_makeAll = pds$bool.deserialize_bytes(input);
 	return { windowId: f_windowId, recipeId: f_recipeId, makeAll: f_makeAll };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.windowId) + pds$varint.size_of(_0.recipeId) +
-		pds$bool.size_of(_0.makeAll);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.windowId) +
+		pds$varint.size_of_bytes(_0.recipeId) + pds$bool.size_of_bytes(_0.makeAll);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

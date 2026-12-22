@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$position from "../../position.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
@@ -17,26 +17,26 @@ export type Ty = {
 	placement_priority: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$position.serialize(_0.location, output);
-	pds$pstring_39.serialize(_0.name, output);
-	pds$pstring_39.serialize(_0.target, output);
-	pds$pstring_39.serialize(_0.pool, output);
-	pds$pstring_39.serialize(_0.finalState, output);
-	pds$pstring_39.serialize(_0.jointType, output);
-	pds$varint.serialize(_0.selection_priority, output);
-	pds$varint.serialize(_0.placement_priority, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$position.serialize_bytes(_0.location, output);
+	pds$pstring_varint.serialize_bytes(_0.name, output);
+	pds$pstring_varint.serialize_bytes(_0.target, output);
+	pds$pstring_varint.serialize_bytes(_0.pool, output);
+	pds$pstring_varint.serialize_bytes(_0.finalState, output);
+	pds$pstring_varint.serialize_bytes(_0.jointType, output);
+	pds$varint.serialize_bytes(_0.selection_priority, output);
+	pds$varint.serialize_bytes(_0.placement_priority, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_location = pds$position.deserialize(input);
-	const f_name = pds$pstring_39.deserialize(input);
-	const f_target = pds$pstring_39.deserialize(input);
-	const f_pool = pds$pstring_39.deserialize(input);
-	const f_finalState = pds$pstring_39.deserialize(input);
-	const f_jointType = pds$pstring_39.deserialize(input);
-	const f_selection_priority = pds$varint.deserialize(input);
-	const f_placement_priority = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_location = pds$position.deserialize_bytes(input);
+	const f_name = pds$pstring_varint.deserialize_bytes(input);
+	const f_target = pds$pstring_varint.deserialize_bytes(input);
+	const f_pool = pds$pstring_varint.deserialize_bytes(input);
+	const f_finalState = pds$pstring_varint.deserialize_bytes(input);
+	const f_jointType = pds$pstring_varint.deserialize_bytes(input);
+	const f_selection_priority = pds$varint.deserialize_bytes(input);
+	const f_placement_priority = pds$varint.deserialize_bytes(input);
 	return {
 		location: f_location,
 		name: f_name,
@@ -49,11 +49,19 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$position.size_of(_0.location) + pds$pstring_39.size_of(_0.name) +
-		pds$pstring_39.size_of(_0.target) + pds$pstring_39.size_of(_0.pool) +
-		pds$pstring_39.size_of(_0.finalState) +
-		pds$pstring_39.size_of(_0.jointType) +
-		pds$varint.size_of(_0.selection_priority) +
-		pds$varint.size_of(_0.placement_priority);
+export function size_of_bytes(_0: Ty): number {
+	return pds$position.size_of_bytes(_0.location) +
+		pds$pstring_varint.size_of_bytes(_0.name) +
+		pds$pstring_varint.size_of_bytes(_0.target) +
+		pds$pstring_varint.size_of_bytes(_0.pool) +
+		pds$pstring_varint.size_of_bytes(_0.finalState) +
+		pds$pstring_varint.size_of_bytes(_0.jointType) +
+		pds$varint.size_of_bytes(_0.selection_priority) +
+		pds$varint.size_of_bytes(_0.placement_priority);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

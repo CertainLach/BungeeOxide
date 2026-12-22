@@ -1,7 +1,7 @@
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
 
-pub(super) fn encoding(e: crate::pds::Error) -> Error {
+pub(super) fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 
@@ -48,7 +48,10 @@ impl<'a> Reader<'a> {
 		self.bytes(self.remaining())
 	}
 
-	pub fn with<T>(&mut self, f: fn(&mut Input<'a>) -> crate::pds::Result<T>) -> Result<T> {
+	pub fn with<T, E: std::fmt::Debug>(
+		&mut self,
+		f: fn(&mut Input<'a>) -> crate::pds::Result<T, E>,
+	) -> Result<T> {
 		f(&mut self.0).map_err(encoding)
 	}
 
@@ -78,10 +81,10 @@ pub(super) fn put_string(out: &mut Vec<u8>, s: &str) {
 	out.extend_from_slice(s.as_bytes());
 }
 
-pub(super) fn put<T>(
+pub(super) fn put<T, E: std::fmt::Debug>(
 	out: &mut Vec<u8>,
 	v: &T,
-	f: fn(&T, &mut Output) -> crate::pds::Result<()>,
+	f: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
 ) -> Result<()> {
 	let mut o = Output::new();
 	f(v, &mut o).map_err(encoding)?;

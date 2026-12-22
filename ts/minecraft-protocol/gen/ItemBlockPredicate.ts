@@ -2,32 +2,38 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$DataComponentMatchers from "./DataComponentMatchers.ts";
-import type * as pds$ItemBlockPredicate_16 from "./ItemBlockPredicate_16.ts";
+import type * as pds$ItemBlockPredicate_blockSet_Value from "./ItemBlockPredicate_blockSet_Value.ts";
+import * as pds$ItemBlockPredicate_blockSet_Value_option from "./ItemBlockPredicate_blockSet_Value_option.ts";
 import type * as pds$ItemBlockProperty from "./ItemBlockProperty.ts";
+import * as pds$ItemBlockProperty_array_inline_varint_option from "./ItemBlockProperty_array_inline_varint_option.ts";
 import * as pds$anonOptionalNbt from "./anonOptionalNbt.ts";
-import * as pds$option_28 from "./option_28.ts";
-import * as pds$option_37 from "./option_37.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	blockSet: pds$ItemBlockPredicate_16.Ty | null;
+	blockSet: pds$ItemBlockPredicate_blockSet_Value.Ty | null;
 	properties: Array<pds$ItemBlockProperty.Ty> | null;
 	nbt: pds$anonOptionalNbt.Ty;
 	components: pds$DataComponentMatchers.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$option_28.serialize(_0.blockSet, output);
-	pds$option_37.serialize(_0.properties, output);
-	pds$anonOptionalNbt.serialize(_0.nbt, output);
-	pds$DataComponentMatchers.serialize(_0.components, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$ItemBlockPredicate_blockSet_Value_option.serialize_bytes(
+		_0.blockSet,
+		output,
+	);
+	pds$ItemBlockProperty_array_inline_varint_option.serialize_bytes(
+		_0.properties,
+		output,
+	);
+	pds$anonOptionalNbt.serialize_bytes(_0.nbt, output);
+	pds$DataComponentMatchers.serialize_bytes(_0.components, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_blockSet = pds$option_28.deserialize(input);
-	const f_properties = pds$option_37.deserialize(input);
-	const f_nbt = pds$anonOptionalNbt.deserialize(input);
-	const f_components = pds$DataComponentMatchers.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_blockSet = pds$ItemBlockPredicate_blockSet_Value_option.deserialize_bytes(input);
+	const f_properties = pds$ItemBlockProperty_array_inline_varint_option.deserialize_bytes(input);
+	const f_nbt = pds$anonOptionalNbt.deserialize_bytes(input);
+	const f_components = pds$DataComponentMatchers.deserialize_bytes(input);
 	return {
 		blockSet: f_blockSet,
 		properties: f_properties,
@@ -36,8 +42,17 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$option_28.size_of(_0.blockSet) +
-		pds$option_37.size_of(_0.properties) + pds$anonOptionalNbt.size_of(_0.nbt) +
-		pds$DataComponentMatchers.size_of(_0.components);
+export function size_of_bytes(_0: Ty): number {
+	return pds$ItemBlockPredicate_blockSet_Value_option.size_of_bytes(_0.blockSet) +
+		pds$ItemBlockProperty_array_inline_varint_option.size_of_bytes(
+			_0.properties,
+		) +
+		pds$anonOptionalNbt.size_of_bytes(_0.nbt) +
+		pds$DataComponentMatchers.size_of_bytes(_0.components);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

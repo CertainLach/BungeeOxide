@@ -254,11 +254,11 @@ fn world_effects_and_particles() {
 	};
 	assert_eq!(name(particles(D::Default(26)), &mut cx), "flame");
 	assert_eq!(
-		name(particles(D::V37(vec![1 | 3 << 12])), &mut cx),
+		name(particles(D::V37([1 | 3 << 12])), &mut cx),
 		"blockcrack_1_0"
 	);
 	assert_eq!(
-		name(particles(D::V36(vec![409, 0])), &mut cx),
+		name(particles(D::V36([409, 0])), &mut cx),
 		"iconcrack_406_0"
 	);
 	assert_eq!(name(particles(D::Default(41)), &mut cx), "[]");

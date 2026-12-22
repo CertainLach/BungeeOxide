@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$position from "./position.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -10,18 +10,24 @@ export type Ty = {
 	location: pds$position.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.dimensionName, output);
-	pds$position.serialize(_0.location, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.dimensionName, output);
+	pds$position.serialize_bytes(_0.location, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_dimensionName = pds$pstring_39.deserialize(input);
-	const f_location = pds$position.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_dimensionName = pds$pstring_varint.deserialize_bytes(input);
+	const f_location = pds$position.deserialize_bytes(input);
 	return { dimensionName: f_dimensionName, location: f_location };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.dimensionName) +
-		pds$position.size_of(_0.location);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.dimensionName) +
+		pds$position.size_of_bytes(_0.location);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

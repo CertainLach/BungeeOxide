@@ -7,3 +7,13 @@ export type Ty = ReturnType<typeof pds_void.deserialize>;
 export const serialize = pds_void.serialize;
 export const deserialize = pds_void.deserialize;
 export const size_of = pds_void.size_of;
+export {
+	deserialize as deserialize_bytes,
+	serialize as serialize_bytes,
+	size_of as size_of_bytes,
+};
+export {
+	deserialize as deserialize_bits,
+	serialize as serialize_bits,
+	size_of as size_of_bits,
+};

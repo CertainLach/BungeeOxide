@@ -10,18 +10,24 @@ export type Ty = {
 	filteredContent: pds$anonOptionalNbt.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize(_0.content, output);
-	pds$anonOptionalNbt.serialize(_0.filteredContent, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(_0.content, output);
+	pds$anonOptionalNbt.serialize_bytes(_0.filteredContent, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_content = pds$anonymousNbt.deserialize(input);
-	const f_filteredContent = pds$anonOptionalNbt.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_content = pds$anonymousNbt.deserialize_bytes(input);
+	const f_filteredContent = pds$anonOptionalNbt.deserialize_bytes(input);
 	return { content: f_content, filteredContent: f_filteredContent };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$anonymousNbt.size_of(_0.content) +
-		pds$anonOptionalNbt.size_of(_0.filteredContent);
+export function size_of_bytes(_0: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(_0.content) +
+		pds$anonOptionalNbt.size_of_bytes(_0.filteredContent);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

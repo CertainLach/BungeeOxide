@@ -3,7 +3,7 @@
 pub mod packet;
 pub mod packet_change_gamemode;
 pub mod packet_entity_action;
-pub mod packet_entity_action_0;
+pub mod packet_entity_action_action_id;
 pub mod packet_set_difficulty;
 
 pub use self::movement_flags::Ty as MovementFlags;
@@ -29,7 +29,7 @@ pub use self::packet_displayed_recipe::Ty as PacketDisplayedRecipe;
 pub use self::packet_edit_book::Ty as PacketEditBook;
 pub use self::packet_enchant_item::Ty as PacketEnchantItem;
 pub use self::packet_entity_action::PacketEntityAction;
-pub use self::packet_entity_action_0::PacketEntityAction0;
+pub use self::packet_entity_action_action_id::PacketEntityActionActionId;
 pub use self::packet_flying::Ty as PacketFlying;
 pub use self::packet_generate_structure::Ty as PacketGenerateStructure;
 pub use self::packet_held_item_slot::Ty as PacketHeldItemSlot;
@@ -79,8 +79,8 @@ pub use ::bungeeoxide_minecraft_root::i16 as packet_held_item_slot;
 pub use ::bungeeoxide_minecraft_root::i32 as packet_pong;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_ping_request;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_chat_command;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_name_item;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_chat_command;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_name_item;
 pub use ::bungeeoxide_minecraft_root::uuid as packet_spectate;
 pub use ::bungeeoxide_minecraft_root::varint as packet_arm_animation;
 pub use ::bungeeoxide_minecraft_root::varint as packet_close_window;

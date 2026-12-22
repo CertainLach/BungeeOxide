@@ -15,8 +15,12 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
@@ -88,26 +92,25 @@ pub use self::vec3f64::Ty as Vec3f64;
 pub use self::vec3i::Ty as Vec3i;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use self::vec4f::Ty as Vec4f;
-pub use ::bungeeoxide_minecraft_root::buffer::inline_3 as byte_array;
-pub use ::bungeeoxide_minecraft_root::option_0 as packet_common_remove_resource_pack;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_common_cookie_request;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as string;
+pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_common_cookie_request;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
+pub use ::bungeeoxide_minecraft_root::uuid_option as packet_common_remove_resource_pack;
 pub use ::bungeeoxide_minecraft_root::varint as container_id;
 pub use ::bungeeoxide_minecraft_root::varint as optvarint;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
-pub use ::bungeeoxide_minecraft_v1_14::array::inline_161 as tags;
 pub use ::bungeeoxide_minecraft_v1_14::position;
-pub use ::bungeeoxide_minecraft_v1_19_3::array::inline_182 as previous_messages;
+pub use ::bungeeoxide_minecraft_v1_14::tags_value_array_inline_varint as tags;
+pub use ::bungeeoxide_minecraft_v1_19_3::chat_session_value_option as chat_session;
 pub use ::bungeeoxide_minecraft_v1_19_3::game_profile;
 pub use ::bungeeoxide_minecraft_v1_19_3::item_sound_event;
 pub use ::bungeeoxide_minecraft_v1_19_3::item_sound_holder;
-pub use ::bungeeoxide_minecraft_v1_19_3::option_47 as chat_session;
+pub use ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint as previous_messages;
 pub use ::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos;
 pub use ::bungeeoxide_minecraft_v1_19_4::vec3f;
 pub use ::bungeeoxide_minecraft_v1_19_4::vec3f64;
 pub use ::bungeeoxide_minecraft_v1_19_4::vec4f;
 pub use ::bungeeoxide_minecraft_v1_20_2::chunk_block_entity;
-pub use ::bungeeoxide_minecraft_v1_20_5::array::inline_217 as packet_common_select_known_packs;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer;
 pub use ::bungeeoxide_minecraft_v1_20_5::entity_metadata_painting_variant;
@@ -120,11 +123,12 @@ pub use ::bungeeoxide_minecraft_v1_20_5::item_potion_effect;
 pub use ::bungeeoxide_minecraft_v1_20_5::item_written_book_page;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_add_resource_pack;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response;
+pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint as packet_common_select_known_packs;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_store_cookie;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_transfer;
-pub use ::bungeeoxide_minecraft_v1_21_1::array::inline_238 as packet_common_custom_report_details;
-pub use ::bungeeoxide_minecraft_v1_21_1::array::inline_239 as packet_common_server_links;
 pub use ::bungeeoxide_minecraft_v1_21_1::jukebox_song_data;
+pub use ::bungeeoxide_minecraft_v1_21_1::packet_common_custom_report_details_value_array_inline_varint as packet_common_custom_report_details;
+pub use ::bungeeoxide_minecraft_v1_21_1::packet_common_server_links_value_array_inline_varint as packet_common_server_links;
 pub use ::bungeeoxide_minecraft_v1_21_1::server_link_type;
 pub use ::bungeeoxide_minecraft_v1_21_1::vec2f;
 pub use ::bungeeoxide_minecraft_v1_21_3::instrument_data;
@@ -137,8 +141,6 @@ pub use ::bungeeoxide_minecraft_v1_21_5::slot_component_type;
 pub use ::bungeeoxide_minecraft_v1_21_5::untrusted_slot;
 pub use ::bungeeoxide_minecraft_v1_21_5::untrusted_slot_component;
 pub use ::bungeeoxide_minecraft_v1_21_5::vec3i;
-pub use ::bungeeoxide_minecraft_v1_21_6::array::inline_86 as ingredient;
-pub use ::bungeeoxide_minecraft_v1_21_6::array::inline_87 as exact_component_matcher;
 pub use ::bungeeoxide_minecraft_v1_21_6::command_node;
 pub use ::bungeeoxide_minecraft_v1_21_6::data_component_matchers;
 pub use ::bungeeoxide_minecraft_v1_21_6::entity_metadata;
@@ -148,5 +150,7 @@ pub use ::bungeeoxide_minecraft_v1_21_6::packet_common_clear_dialog;
 pub use ::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action;
 pub use ::bungeeoxide_minecraft_v1_21_6::particle;
 pub use ::bungeeoxide_minecraft_v1_21_6::slot;
+pub use ::bungeeoxide_minecraft_v1_21_6::slot_array_inline_varint as ingredient;
 pub use ::bungeeoxide_minecraft_v1_21_6::slot_component;
+pub use ::bungeeoxide_minecraft_v1_21_6::slot_component_array_inline_varint as exact_component_matcher;
 pub use ::bungeeoxide_minecraft_v1_21_6::sound_source;

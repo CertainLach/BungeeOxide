@@ -15,8 +15,12 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
@@ -39,17 +43,17 @@ pub use self::slot::Ty as Slot;
 pub use self::string::Ty as String;
 pub use self::tags::Ty as Tags;
 pub use self::vec3i16::Ty as Vec3i16;
-pub use ::bungeeoxide_minecraft_root::buffer::inline_3 as byte_array;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as string;
+pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
 pub use ::bungeeoxide_minecraft_root::varint as optvarint;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
 pub use ::bungeeoxide_minecraft_v1_13::command_node;
-pub use ::bungeeoxide_minecraft_v1_13_2::array::inline_37 as ingredient;
 pub use ::bungeeoxide_minecraft_v1_13_2::slot;
-pub use ::bungeeoxide_minecraft_v1_14::array::inline_161 as tags;
+pub use ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint as ingredient;
 pub use ::bungeeoxide_minecraft_v1_14::entity_metadata;
 pub use ::bungeeoxide_minecraft_v1_14::entity_metadata_item;
 pub use ::bungeeoxide_minecraft_v1_14::minecraft_smelting_format;
 pub use ::bungeeoxide_minecraft_v1_14::particle;
 pub use ::bungeeoxide_minecraft_v1_14::particle_data;
 pub use ::bungeeoxide_minecraft_v1_14::position;
+pub use ::bungeeoxide_minecraft_v1_14::tags_value_array_inline_varint as tags;

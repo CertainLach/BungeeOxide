@@ -84,9 +84,9 @@ pub fn late_matchers_down_1_21_9(
 	})
 }
 
-fn late_known_in_1_21_9<T>(
+fn late_known_in_1_21_9<T, E: std::fmt::Debug>(
 	v: &T,
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<()>,
+	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
 ) -> Result<bool> {
 	let bytes = encode(v, ser)?;
 	let mut at = 0;

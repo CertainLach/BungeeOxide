@@ -108,11 +108,11 @@ fn component(from: Version, to: Version, id: i32) -> Option<i32> {
 	components::id(to, name)
 }
 
-fn surviving<T>(
+fn surviving<T, E: std::fmt::Debug>(
 	from: Version,
 	to: Version,
 	items: &[T],
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<()>,
+	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
 ) -> Result<i32> {
 	let mut n = 0;
 	for c in items {

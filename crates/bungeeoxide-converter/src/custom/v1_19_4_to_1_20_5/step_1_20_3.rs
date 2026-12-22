@@ -91,9 +91,9 @@ fn meta_entry(key: u8, ty: i32, value: &[u8]) -> Vec<u8> {
 	out
 }
 
-fn type_id<T>(
+fn type_id<T, E: std::fmt::Debug>(
 	ty: &T,
-	serialize: fn(&T, &mut crate::pds::Output) -> crate::pds::Result<()>,
+	serialize: fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
 ) -> Result<i32> {
 	Ok(common::read_varint(&encode(ty, serialize)?)?.0)
 }

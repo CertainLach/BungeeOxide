@@ -1701,16 +1701,19 @@ async fn run_script(script: Script, name: String) -> Result<()> {
 	Ok(())
 }
 
-fn ser<T>(
+fn ser<T, E: std::fmt::Debug>(
 	value: &T,
-	f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<()>,
+	f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
 ) -> Result<Vec<u8>> {
 	let mut out = Output::new();
 	f(value, &mut out).map_err(|e| anyhow!("encoding: {e:?}"))?;
 	Ok(out.into_inner())
 }
 
-fn de<T>(data: &[u8], f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T>) -> Result<T> {
+fn de<T, E: std::fmt::Debug>(
+	data: &[u8],
+	f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+) -> Result<T> {
 	f(&mut Input::new(data)).map_err(|e| anyhow!("decoding: {e:?}"))
 }
 

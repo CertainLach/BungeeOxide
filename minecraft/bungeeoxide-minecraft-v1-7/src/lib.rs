@@ -15,34 +15,47 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
-pub mod array;
+pub mod byte_array_option;
 pub mod entity_metadata;
-pub mod entity_metadata_0;
-pub mod entity_metadata_2;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_2;
-pub mod entity_metadata_item_3;
+pub mod entity_metadata_item_v6;
+pub mod entity_metadata_item_v7;
+pub mod entity_metadata_value;
+pub mod entity_metadata_value_anon;
 pub mod handshaking;
 pub mod login;
 pub mod play;
 pub mod status;
+pub mod string_array_inline_i16;
+pub mod string_array_inline_varint;
+pub mod string_array_inline_varint_array_inline_varint;
+pub mod string_option;
 pub mod view;
 
+pub use self::byte_array_option::Ty as ByteArrayOption;
 pub use self::entity_metadata::Ty as EntityMetadata;
-pub use self::entity_metadata_0::EntityMetadata0;
-pub use self::entity_metadata_2::EntityMetadata2;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_2::EntityMetadataItem2;
-pub use self::entity_metadata_item_3::EntityMetadataItem3;
+pub use self::entity_metadata_item_v6::EntityMetadataItemV6;
+pub use self::entity_metadata_item_v7::EntityMetadataItemV7;
+pub use self::entity_metadata_value::EntityMetadataValue;
+pub use self::entity_metadata_value_anon::EntityMetadataValueAnon;
 pub use self::position_ibi::Ty as PositionIbi;
 pub use self::position_iii::Ty as PositionIii;
 pub use self::position_isi::Ty as PositionIsi;
 pub use self::slot::Ty as Slot;
+pub use self::string_array_inline_i16::Ty as StringArrayInlineI16;
+pub use self::string_array_inline_varint::Ty as StringArrayInlineVarint;
+pub use self::string_array_inline_varint_array_inline_varint::Ty as StringArrayInlineVarintArrayInlineVarint;
+pub use self::string_option::Ty as StringOption;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use ::bungeeoxide_minecraft_v1_0_1::position_ibi;
 pub use ::bungeeoxide_minecraft_v1_0_1::position_iii;

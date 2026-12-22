@@ -49,12 +49,12 @@ function pack(_0: Ty): bigint {
 	return acc;
 }
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$u32.serialize(Number(pack(_0)), output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$u32.serialize_bytes(Number(pack(_0)), output);
 }
 
-export function deserialize(input: Input): Ty {
-	const acc = BigInt(pds$u32.deserialize(input));
+export function deserialize_bytes(input: Input): Ty {
+	const acc = BigInt(pds$u32.deserialize_bytes(input));
 	return {
 		x: (acc & 0x1n) !== 0n,
 		y: (acc & 0x2n) !== 0n,
@@ -68,6 +68,12 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$u32.size_of(Number(pack(_0)));
+export function size_of_bytes(_0: Ty): number {
+	return pds$u32.size_of_bytes(Number(pack(_0)));
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

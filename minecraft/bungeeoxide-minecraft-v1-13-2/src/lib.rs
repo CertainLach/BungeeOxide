@@ -15,46 +15,57 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
-pub mod array;
 pub mod entity_metadata;
-pub mod entity_metadata_1;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_1;
+pub mod entity_metadata_item_v8;
+pub mod entity_metadata_value;
 pub mod handshaking;
+pub mod ingredient_array_inline_varint;
+pub mod ingredient_array_sized;
+pub mod ingredient_array_sized_array_sized;
 pub mod login;
-pub mod option_36;
-pub mod option_9;
 pub mod particle;
 pub mod particle_data;
-pub mod particle_data_1;
+pub mod particle_data_v11;
 pub mod play;
 pub mod slot;
-pub mod slot_1;
+pub mod slot_array_inline_i16;
+pub mod slot_array_inline_varint;
+pub mod slot_option;
+pub mod slot_true;
 pub mod status;
 
 pub use self::byte_array::Ty as ByteArray;
 pub use self::command_node::Ty as CommandNode;
 pub use self::entity_metadata::Ty as EntityMetadata;
-pub use self::entity_metadata_1::EntityMetadata1;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_1::EntityMetadataItem1;
-pub use self::option_9::Ty as Option9;
-pub use self::option_36::Ty as Option36;
+pub use self::entity_metadata_item_v8::EntityMetadataItemV8;
+pub use self::entity_metadata_value::EntityMetadataValue;
+pub use self::ingredient_array_inline_varint::Ty as IngredientArrayInlineVarint;
+pub use self::ingredient_array_sized::Ty as IngredientArraySized;
+pub use self::ingredient_array_sized_array_sized::Ty as IngredientArraySizedArraySized;
 pub use self::particle::Particle;
 pub use self::particle_data::ParticleData;
-pub use self::particle_data_1::ParticleData1;
+pub use self::particle_data_v11::ParticleDataV11;
 pub use self::position::Ty as Position;
 pub use self::slot::Slot;
-pub use self::slot_1::Slot1;
+pub use self::slot_array_inline_i16::Ty as SlotArrayInlineI16;
+pub use self::slot_array_inline_varint::Ty as SlotArrayInlineVarint;
+pub use self::slot_option::Ty as SlotOption;
+pub use self::slot_true::SlotTrue;
 pub use self::string::Ty as String;
 pub use self::vec3i16::Ty as Vec3i16;
-pub use ::bungeeoxide_minecraft_root::buffer::inline_3 as byte_array;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as string;
+pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
 pub use ::bungeeoxide_minecraft_v1_8::position;
 pub use ::bungeeoxide_minecraft_v1_13::command_node;

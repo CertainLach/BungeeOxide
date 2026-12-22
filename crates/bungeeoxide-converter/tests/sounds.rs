@@ -5,7 +5,10 @@ use bungeeoxide_converter::generated::convert::{
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::registry;
 
-fn encode<T>(v: &T, ser: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<()>) -> Vec<u8> {
+fn encode<T, E: std::fmt::Debug>(
+	v: &T,
+	ser: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
+) -> Vec<u8> {
 	let mut o = Output::new();
 	ser(v, &mut o).unwrap();
 	o.into_inner()

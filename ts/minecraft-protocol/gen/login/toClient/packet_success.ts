@@ -2,31 +2,45 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$UUID from "../../UUID.ts";
-import * as pds$array$inline_46 from "../../array/inline_46.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
-import type * as pds$login$toClient$packet_success_0 from "./packet_success_0.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
+import type * as pds$login$toClient$packet_success_properties_Value from "./packet_success_properties_Value.ts";
+import * as pds$login$toClient$packet_success_properties_Value_array_inline_varint from "./packet_success_properties_Value_array_inline_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	uuid: pds$UUID.Ty;
 	username: string;
-	properties: Array<pds$login$toClient$packet_success_0.Ty>;
+	properties: Array<pds$login$toClient$packet_success_properties_Value.Ty>;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$UUID.serialize(_0.uuid, output);
-	pds$pstring_39.serialize(_0.username, output);
-	pds$array$inline_46.serialize(_0.properties, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(_0.uuid, output);
+	pds$pstring_varint.serialize_bytes(_0.username, output);
+	pds$login$toClient$packet_success_properties_Value_array_inline_varint.serialize_bytes(
+		_0.properties,
+		output,
+	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize(input);
-	const f_username = pds$pstring_39.deserialize(input);
-	const f_properties = pds$array$inline_46.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_uuid = pds$UUID.deserialize_bytes(input);
+	const f_username = pds$pstring_varint.deserialize_bytes(input);
+	const f_properties = pds$login$toClient$packet_success_properties_Value_array_inline_varint.deserialize_bytes(
+		input,
+	);
 	return { uuid: f_uuid, username: f_username, properties: f_properties };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$UUID.size_of(_0.uuid) + pds$pstring_39.size_of(_0.username) +
-		pds$array$inline_46.size_of(_0.properties);
+export function size_of_bytes(_0: Ty): number {
+	return pds$UUID.size_of_bytes(_0.uuid) +
+		pds$pstring_varint.size_of_bytes(_0.username) +
+		pds$login$toClient$packet_success_properties_Value_array_inline_varint.size_of_bytes(
+			_0.properties,
+		);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

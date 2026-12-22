@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$Node from "./Node.ts";
-import * as pds$array$inline_12 from "./array/inline_12.ts";
+import * as pds$Node_array_inline_varint from "./Node_array_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -11,21 +11,27 @@ export type Ty = {
 	targetNodes: Array<pds$Node.Ty>;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$array$inline_12.serialize(_0.openSet, output);
-	pds$array$inline_12.serialize(_0.closedSet, output);
-	pds$array$inline_12.serialize(_0.targetNodes, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$Node_array_inline_varint.serialize_bytes(_0.openSet, output);
+	pds$Node_array_inline_varint.serialize_bytes(_0.closedSet, output);
+	pds$Node_array_inline_varint.serialize_bytes(_0.targetNodes, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_openSet = pds$array$inline_12.deserialize(input);
-	const f_closedSet = pds$array$inline_12.deserialize(input);
-	const f_targetNodes = pds$array$inline_12.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_openSet = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const f_closedSet = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const f_targetNodes = pds$Node_array_inline_varint.deserialize_bytes(input);
 	return { openSet: f_openSet, closedSet: f_closedSet, targetNodes: f_targetNodes };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$array$inline_12.size_of(_0.openSet) +
-		pds$array$inline_12.size_of(_0.closedSet) +
-		pds$array$inline_12.size_of(_0.targetNodes);
+export function size_of_bytes(_0: Ty): number {
+	return pds$Node_array_inline_varint.size_of_bytes(_0.openSet) +
+		pds$Node_array_inline_varint.size_of_bytes(_0.closedSet) +
+		pds$Node_array_inline_varint.size_of_bytes(_0.targetNodes);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

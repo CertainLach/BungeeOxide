@@ -4,33 +4,36 @@
 import * as pds$Payload from "./Payload.ts";
 import * as pds$string from "./string.ts";
 import * as pds$u8 from "./u8.ts";
-import { equal, type Input, type Output, PdsError } from "../pds.ts";
+import { equal, errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = {
 	name: pds$string.Ty;
 	value: pds$Payload.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$u8.serialize(pds$Payload.virtual_tag(_0.value), output);
-	pds$string.serialize(_0.name, output);
-	pds$Payload.serialize(_0.value, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$u8.serialize_bytes(pds$Payload.virtual_tag(_0.value), output);
+	pds$string.serialize_bytes(_0.name, output);
+	pds$Payload.serialize_bytes(_0.value, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_type = pds$u8.deserialize(input);
-	const f_name = pds$string.deserialize(input);
-	const f_value = pds$Payload.deserialize(input, { type: f_type });
+export function deserialize_bytes(input: Input): Ty {
+	const f_type = pds$u8.deserialize_bytes(input);
+	const f_name = pds$string.deserialize_bytes(input);
+	const f_value = pds$Payload.deserialize_bytes(input, f_type);
 	if (!equal(f_type, pds$Payload.virtual_tag(f_value))) {
-		throw new PdsError(
-			"InvalidValue",
-			"virtual field type does not match its value source",
-		);
+		throw new errors.VirtualFieldMismatch.Error();
 	}
 	return { name: f_name, value: f_value };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$u8.size_of(pds$Payload.virtual_tag(_0.value)) +
-		pds$string.size_of(_0.name) + pds$Payload.size_of(_0.value);
+export function size_of_bytes(_0: Ty): number {
+	return pds$u8.size_of_bytes(pds$Payload.virtual_tag(_0.value)) +
+		pds$string.size_of_bytes(_0.name) + pds$Payload.size_of_bytes(_0.value);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -1,17 +1,33 @@
-import { Input, type Native, Output, PdsError } from "./pds.ts";
+import {
+	Input,
+	IntegerOverflow,
+	InvalidLength,
+	type Native,
+	NonCanonicalBool,
+	Output,
+	VarintTooLong,
+} from "./pds.ts";
 import * as pds_Tag from "../nbt/gen/Tag.ts";
 
 export {
 	pds_bool,
-	pds_f32,
-	pds_f64,
-	pds_i16,
-	pds_i32,
-	pds_i64,
+	pds_f32be,
+	pds_f32be as pds_f32,
+	pds_f64be,
+	pds_f64be as pds_f64,
+	pds_i16be,
+	pds_i16be as pds_i16,
+	pds_i32be,
+	pds_i32be as pds_i32,
+	pds_i64be,
+	pds_i64be as pds_i64,
 	pds_i8,
-	pds_u16,
-	pds_u32,
-	pds_u64,
+	pds_u16be,
+	pds_u16be as pds_u16,
+	pds_u32be,
+	pds_u32be as pds_u32,
+	pds_u64be,
+	pds_u64be as pds_u64,
 	pds_u8,
 	pds_void,
 } from "./pds.ts";
@@ -33,7 +49,7 @@ export const pds_varint: Native<number> = {
 		let out = 0;
 		for (let shift = 0;; shift += 7) {
 			if (shift >= 35) {
-				throw new PdsError("TooLargeInteger");
+				throw new VarintTooLong.Error();
 			}
 			const b = input.read();
 			out |= (b & 0x7f) << shift;
@@ -68,7 +84,7 @@ export const pds_varlong: Native<bigint> = {
 		let out = 0n;
 		for (let shift = 0n;; shift += 7n) {
 			if (shift >= 70n) {
-				throw new PdsError("TooLargeInteger");
+				throw new VarintTooLong.Error();
 			}
 			const b = input.read();
 			out |= BigInt(b & 0x7f) << shift;
@@ -197,10 +213,10 @@ export const pds_entityDelta: Native<EntityDelta> = {
 	serialize(v: EntityDelta, output: Output): void {
 		if (v.delta.kind === "stepped") {
 			if (v.delta.value.length === 0) {
-				throw new PdsError("InvalidValue");
+				throw new InvalidLength.Error();
 			}
 			if (v.delta.value.length > 0x7fffffff) {
-				throw new PdsError("TooLargeInteger");
+				throw new IntegerOverflow.Error();
 			}
 		}
 		pds_varint.serialize(entityDelta_properties(v), output);
@@ -257,10 +273,10 @@ export const pds_vecDelta: Native<VecDelta> = {
 	serialize(v: VecDelta, output: Output): void {
 		if (v.delta.kind === "stepped") {
 			if (v.delta.value.steps.length === 0) {
-				throw new PdsError("InvalidValue");
+				throw new InvalidLength.Error();
 			}
 			if (v.delta.value.steps.length > 0x7fffffff) {
-				throw new PdsError("TooLargeInteger");
+				throw new IntegerOverflow.Error();
 			}
 		}
 		pds_varint.serialize(vecDelta_properties(v), output);
@@ -284,7 +300,7 @@ export const pds_vecDelta: Native<VecDelta> = {
 		}
 		const flag = input.read_bytes(1)[0];
 		if (flag > 1) {
-			throw new PdsError("InvalidValue");
+			throw new NonCanonicalBool.Error();
 		}
 		const steps: EntityDeltaStep[] = [];
 		for (let i = 0; i < count; i++) {

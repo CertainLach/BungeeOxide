@@ -9,18 +9,24 @@ export type Ty = {
 	footer: pds$anonymousNbt.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize(_0.header, output);
-	pds$anonymousNbt.serialize(_0.footer, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(_0.header, output);
+	pds$anonymousNbt.serialize_bytes(_0.footer, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_header = pds$anonymousNbt.deserialize(input);
-	const f_footer = pds$anonymousNbt.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_header = pds$anonymousNbt.deserialize_bytes(input);
+	const f_footer = pds$anonymousNbt.deserialize_bytes(input);
 	return { header: f_header, footer: f_footer };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$anonymousNbt.size_of(_0.header) +
-		pds$anonymousNbt.size_of(_0.footer);
+export function size_of_bytes(_0: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(_0.header) +
+		pds$anonymousNbt.size_of_bytes(_0.footer);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

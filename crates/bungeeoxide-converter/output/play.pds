@@ -1,0 +1,9 @@
+output() {
+	repr(rust::default) {
+		codec(bytes) {
+			def(play::toClient::packet);
+
+			def(play::toServer::packet);
+		};
+	};
+};

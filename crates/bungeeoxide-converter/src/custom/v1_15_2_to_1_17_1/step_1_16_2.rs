@@ -196,7 +196,7 @@ pub fn nether_map_chunk_up_1_16_2(
 		bit_map: v.bit_map,
 		heightmaps: v.heightmaps,
 		biomes: match v.biomes {
-			old::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b),
+			old::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b.to_vec()),
 			old::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
 		chunk_data: chunk::convert_sections(&v.chunk_data, present, F1_16, F1_16_2)?,
@@ -230,7 +230,12 @@ pub fn nether_map_chunk_1_16_1(
 		heightmaps: v.heightmaps,
 		biomes: match v.biomes {
 			new::play_to_client_packet_map_chunk_biomes::Ty::True(b) => {
-				B::True(nether_biomes_1_16_1(cx, b))
+				let b = nether_biomes_1_16_1(cx, b)
+					.try_into()
+					.map_err(|b: Vec<i32>| {
+						Error::Unconvertible(format!("{} biomes instead of 1024", b.len()))
+					})?;
+				B::True(b)
 			}
 			new::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},

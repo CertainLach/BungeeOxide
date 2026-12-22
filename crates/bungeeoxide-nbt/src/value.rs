@@ -492,7 +492,7 @@ mod tests {
 	use crate::generated::{entry, list, tag};
 	use crate::pds::Output;
 
-	fn type_byte<T>(v: &T, ser: fn(&T, &mut Output) -> crate::pds::Result<()>) -> u8 {
+	fn type_byte<T>(v: &T, ser: fn(&T, &mut Output) -> crate::generated::BytesResult<()>) -> u8 {
 		let mut out = Output::new();
 		ser(v, &mut out).unwrap();
 		out.into_inner()[0]

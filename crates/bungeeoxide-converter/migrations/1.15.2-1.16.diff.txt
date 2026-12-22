@@ -1,5 +1,4 @@
 + play::toServer::packet_generate_structure
-+ topBitSetTerminatedArray
 - play::toClient::packet_spawn_entity_weather
 = entityMetadata (references changed)
 = entityMetadataItem (references changed)

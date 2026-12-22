@@ -2,7 +2,8 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub mod packet;
 pub mod packet_registry_data;
-pub mod packet_registry_data_0;
+pub mod packet_registry_data_entries_value;
+pub mod packet_registry_data_entries_value_array_inline_varint;
 pub mod packet_reset_chat;
 
 pub use self::packet::Packet;
@@ -13,13 +14,14 @@ pub use self::packet_finish_configuration::Ty as PacketFinishConfiguration;
 pub use self::packet_keep_alive::Ty as PacketKeepAlive;
 pub use self::packet_ping::Ty as PacketPing;
 pub use self::packet_registry_data::PacketRegistryData;
-pub use self::packet_registry_data_0::PacketRegistryData0;
+pub use self::packet_registry_data_entries_value::PacketRegistryDataEntriesValue;
+pub use self::packet_registry_data_entries_value_array_inline_varint::Ty as PacketRegistryDataEntriesValueArrayInlineVarint;
 pub use self::packet_reset_chat::PacketResetChat;
 pub use self::packet_tags::Ty as PacketTags;
 pub use ::bungeeoxide_minecraft_root::anonymous_nbt as packet_disconnect;
-pub use ::bungeeoxide_minecraft_root::array::inline_100 as packet_feature_flags;
 pub use ::bungeeoxide_minecraft_root::i32 as packet_ping;
 pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
-pub use ::bungeeoxide_minecraft_v1_20_2::array::inline_190 as packet_tags;
+pub use ::bungeeoxide_minecraft_v1_7::string_array_inline_varint as packet_feature_flags;
 pub use ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload;
 pub use ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration;
+pub use ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint as packet_tags;

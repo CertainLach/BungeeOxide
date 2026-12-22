@@ -2,20 +2,20 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$GlobalPos from "../../GlobalPos.ts";
+import * as pds$GlobalPos_option from "../../GlobalPos_option.ts";
 import * as pds$bool from "../../bool.ts";
 import * as pds$i64 from "../../i64.ts";
-import * as pds$option_1 from "../../option_1.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
-import * as pds$play$toClient$SpawnInfo_6 from "./SpawnInfo_6.ts";
+import * as pds$play$toClient$SpawnInfo_gamemode from "./SpawnInfo_gamemode.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	dimension: pds$varint.Ty;
 	name: string;
 	hashedSeed: pds$i64.Ty;
-	gamemode: pds$play$toClient$SpawnInfo_6.Ty;
+	gamemode: pds$play$toClient$SpawnInfo_gamemode.Ty;
 	previousGamemode: pds$u8.Ty;
 	isDebug: pds$bool.Ty;
 	isFlat: pds$bool.Ty;
@@ -24,30 +24,30 @@ export type Ty = {
 	seaLevel: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.dimension, output);
-	pds$pstring_39.serialize(_0.name, output);
-	pds$i64.serialize(_0.hashedSeed, output);
-	pds$play$toClient$SpawnInfo_6.serialize(_0.gamemode, output);
-	pds$u8.serialize(_0.previousGamemode, output);
-	pds$bool.serialize(_0.isDebug, output);
-	pds$bool.serialize(_0.isFlat, output);
-	pds$option_1.serialize(_0.death, output);
-	pds$varint.serialize(_0.portalCooldown, output);
-	pds$varint.serialize(_0.seaLevel, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.dimension, output);
+	pds$pstring_varint.serialize_bytes(_0.name, output);
+	pds$i64.serialize_bytes(_0.hashedSeed, output);
+	pds$play$toClient$SpawnInfo_gamemode.serialize_bytes(_0.gamemode, output);
+	pds$u8.serialize_bytes(_0.previousGamemode, output);
+	pds$bool.serialize_bytes(_0.isDebug, output);
+	pds$bool.serialize_bytes(_0.isFlat, output);
+	pds$GlobalPos_option.serialize_bytes(_0.death, output);
+	pds$varint.serialize_bytes(_0.portalCooldown, output);
+	pds$varint.serialize_bytes(_0.seaLevel, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_dimension = pds$varint.deserialize(input);
-	const f_name = pds$pstring_39.deserialize(input);
-	const f_hashedSeed = pds$i64.deserialize(input);
-	const f_gamemode = pds$play$toClient$SpawnInfo_6.deserialize(input);
-	const f_previousGamemode = pds$u8.deserialize(input);
-	const f_isDebug = pds$bool.deserialize(input);
-	const f_isFlat = pds$bool.deserialize(input);
-	const f_death = pds$option_1.deserialize(input);
-	const f_portalCooldown = pds$varint.deserialize(input);
-	const f_seaLevel = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_dimension = pds$varint.deserialize_bytes(input);
+	const f_name = pds$pstring_varint.deserialize_bytes(input);
+	const f_hashedSeed = pds$i64.deserialize_bytes(input);
+	const f_gamemode = pds$play$toClient$SpawnInfo_gamemode.deserialize_bytes(input);
+	const f_previousGamemode = pds$u8.deserialize_bytes(input);
+	const f_isDebug = pds$bool.deserialize_bytes(input);
+	const f_isFlat = pds$bool.deserialize_bytes(input);
+	const f_death = pds$GlobalPos_option.deserialize_bytes(input);
+	const f_portalCooldown = pds$varint.deserialize_bytes(input);
+	const f_seaLevel = pds$varint.deserialize_bytes(input);
 	return {
 		dimension: f_dimension,
 		name: f_name,
@@ -62,11 +62,20 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.dimension) + pds$pstring_39.size_of(_0.name) +
-		pds$i64.size_of(_0.hashedSeed) +
-		pds$play$toClient$SpawnInfo_6.size_of(_0.gamemode) +
-		pds$u8.size_of(_0.previousGamemode) + pds$bool.size_of(_0.isDebug) +
-		pds$bool.size_of(_0.isFlat) + pds$option_1.size_of(_0.death) +
-		pds$varint.size_of(_0.portalCooldown) + pds$varint.size_of(_0.seaLevel);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.dimension) +
+		pds$pstring_varint.size_of_bytes(_0.name) +
+		pds$i64.size_of_bytes(_0.hashedSeed) +
+		pds$play$toClient$SpawnInfo_gamemode.size_of_bytes(_0.gamemode) +
+		pds$u8.size_of_bytes(_0.previousGamemode) +
+		pds$bool.size_of_bytes(_0.isDebug) + pds$bool.size_of_bytes(_0.isFlat) +
+		pds$GlobalPos_option.size_of_bytes(_0.death) +
+		pds$varint.size_of_bytes(_0.portalCooldown) +
+		pds$varint.size_of_bytes(_0.seaLevel);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

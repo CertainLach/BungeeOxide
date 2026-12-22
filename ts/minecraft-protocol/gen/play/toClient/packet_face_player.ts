@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$f64 from "../../f64.ts";
 import * as pds$varint from "../../varint.ts";
-import * as pds$play$toClient$packet_face_player_18 from "./packet_face_player_18.ts";
+import * as pds$play$toClient$packet_face_player_isEntity from "./packet_face_player_isEntity.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -11,28 +11,37 @@ export type Ty = {
 	x: pds$f64.Ty;
 	y: pds$f64.Ty;
 	z: pds$f64.Ty;
-	isEntity: pds$play$toClient$packet_face_player_18.Ty;
+	isEntity: pds$play$toClient$packet_face_player_isEntity.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.feet_eyes, output);
-	pds$f64.serialize(_0.x, output);
-	pds$f64.serialize(_0.y, output);
-	pds$f64.serialize(_0.z, output);
-	pds$play$toClient$packet_face_player_18.serialize(_0.isEntity, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.feet_eyes, output);
+	pds$f64.serialize_bytes(_0.x, output);
+	pds$f64.serialize_bytes(_0.y, output);
+	pds$f64.serialize_bytes(_0.z, output);
+	pds$play$toClient$packet_face_player_isEntity.serialize_bytes(
+		_0.isEntity,
+		output,
+	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_feet_eyes = pds$varint.deserialize(input);
-	const f_x = pds$f64.deserialize(input);
-	const f_y = pds$f64.deserialize(input);
-	const f_z = pds$f64.deserialize(input);
-	const f_isEntity = pds$play$toClient$packet_face_player_18.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_feet_eyes = pds$varint.deserialize_bytes(input);
+	const f_x = pds$f64.deserialize_bytes(input);
+	const f_y = pds$f64.deserialize_bytes(input);
+	const f_z = pds$f64.deserialize_bytes(input);
+	const f_isEntity = pds$play$toClient$packet_face_player_isEntity.deserialize_bytes(input);
 	return { feet_eyes: f_feet_eyes, x: f_x, y: f_y, z: f_z, isEntity: f_isEntity };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.feet_eyes) + pds$f64.size_of(_0.x) +
-		pds$f64.size_of(_0.y) + pds$f64.size_of(_0.z) +
-		pds$play$toClient$packet_face_player_18.size_of(_0.isEntity);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.feet_eyes) + pds$f64.size_of_bytes(_0.x) +
+		pds$f64.size_of_bytes(_0.y) + pds$f64.size_of_bytes(_0.z) +
+		pds$play$toClient$packet_face_player_isEntity.size_of_bytes(_0.isEntity);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

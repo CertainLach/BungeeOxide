@@ -9,17 +9,24 @@ export type Ty = {
 	entityId: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.transactionId, output);
-	pds$varint.serialize(_0.entityId, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.transactionId, output);
+	pds$varint.serialize_bytes(_0.entityId, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_transactionId = pds$varint.deserialize(input);
-	const f_entityId = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_transactionId = pds$varint.deserialize_bytes(input);
+	const f_entityId = pds$varint.deserialize_bytes(input);
 	return { transactionId: f_transactionId, entityId: f_entityId };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.transactionId) + pds$varint.size_of(_0.entityId);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.transactionId) +
+		pds$varint.size_of_bytes(_0.entityId);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

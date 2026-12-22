@@ -9,17 +9,23 @@ export type Ty = {
 	z: pds$f64.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$f64.serialize(_0.x, output);
-	pds$f64.serialize(_0.z, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$f64.serialize_bytes(_0.x, output);
+	pds$f64.serialize_bytes(_0.z, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_x = pds$f64.deserialize(input);
-	const f_z = pds$f64.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_x = pds$f64.deserialize_bytes(input);
+	const f_z = pds$f64.deserialize_bytes(input);
 	return { x: f_x, z: f_z };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$f64.size_of(_0.x) + pds$f64.size_of(_0.z);
+export function size_of_bytes(_0: Ty): number {
+	return pds$f64.size_of_bytes(_0.x) + pds$f64.size_of_bytes(_0.z);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

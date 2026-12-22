@@ -3,20 +3,23 @@ use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
 use crate::registry;
 
-pub fn encoding(e: crate::pds::Error) -> Error {
+pub fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 
-pub fn encode<T>(
+pub fn encode<T, E: std::fmt::Debug>(
 	v: &T,
-	ser: impl Fn(&T, &mut Output) -> crate::pds::Result<()>,
+	ser: impl Fn(&T, &mut Output) -> crate::pds::Result<(), E>,
 ) -> Result<Vec<u8>> {
 	let mut o = Output::new();
 	ser(v, &mut o).map_err(encoding)?;
 	Ok(o.into_inner())
 }
 
-pub fn decode<T>(b: &[u8], de: impl Fn(&mut Input) -> crate::pds::Result<T>) -> Result<T> {
+pub fn decode<T, E: std::fmt::Debug>(
+	b: &[u8],
+	de: impl Fn(&mut Input) -> crate::pds::Result<T, E>,
+) -> Result<T> {
 	let mut input = Input::new(b);
 	let v = de(&mut input).map_err(encoding)?;
 	match input.remaining() {
@@ -25,10 +28,10 @@ pub fn decode<T>(b: &[u8], de: impl Fn(&mut Input) -> crate::pds::Result<T>) -> 
 	}
 }
 
-pub fn recode<A, B>(
+pub fn recode<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	a: &A,
-	ser: impl Fn(&A, &mut Output) -> crate::pds::Result<()>,
-	de: impl Fn(&mut Input) -> crate::pds::Result<B>,
+	ser: impl Fn(&A, &mut Output) -> crate::pds::Result<(), E>,
+	de: impl Fn(&mut Input) -> crate::pds::Result<B, F>,
 ) -> Result<B> {
 	decode(&encode(a, ser)?, de)
 }

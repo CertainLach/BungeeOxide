@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$DebugSubscriptionDataType from "../../DebugSubscriptionDataType.ts";
+import * as pds$DebugSubscriptionDataType_array_inline_varint from "../../DebugSubscriptionDataType_array_inline_varint.ts";
 import * as pds$UUID from "../../UUID.ts";
-import * as pds$array$inline_2 from "../../array/inline_2.ts";
 import * as pds$bool from "../../bool.ts";
 import * as pds$f32 from "../../f32.ts";
 import * as pds$i16 from "../../i16.ts";
@@ -13,7 +13,7 @@ import * as pds$i8 from "../../i8.ts";
 import * as pds$packet_common_cookie_response from "../../packet_common_cookie_response.ts";
 import * as pds$packet_common_custom_click_action from "../../packet_common_custom_click_action.ts";
 import * as pds$packet_common_settings from "../../packet_common_settings.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$play$toServer$MovementFlags from "./MovementFlags.ts";
 import * as pds$play$toServer$packet_advancement_tab from "./packet_advancement_tab.ts";
@@ -209,755 +209,6 @@ export type Ty =
 	}
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "teleport_confirm":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "query_block_nbt":
-			pds$play$toServer$packet_query_block_nbt.serialize(_0.value, output);
-			return;
-		case "select_bundle_item":
-			pds$play$toServer$packet_select_bundle_item.serialize(_0.value, output);
-			return;
-		case "set_difficulty":
-			pds$play$toServer$packet_set_difficulty.serialize(_0.value, output);
-			return;
-		case "change_gamemode":
-			pds$play$toServer$packet_change_gamemode.serialize(_0.value, output);
-			return;
-		case "message_acknowledgement":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "chat_command":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "chat_command_signed":
-			pds$play$toServer$packet_chat_command_signed.serialize(_0.value, output);
-			return;
-		case "chat_message":
-			pds$play$toServer$packet_chat_message.serialize(_0.value, output);
-			return;
-		case "chat_session_update":
-			pds$play$toServer$packet_chat_session_update.serialize(_0.value, output);
-			return;
-		case "chunk_batch_received":
-			pds$f32.serialize(_0.value, output);
-			return;
-		case "client_command":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "tick_end":
-			pds$play$toServer$packet_tick_end.serialize(_0.value, output);
-			return;
-		case "settings":
-			pds$packet_common_settings.serialize(_0.value, output);
-			return;
-		case "tab_complete":
-			pds$play$toServer$packet_tab_complete.serialize(_0.value, output);
-			return;
-		case "configuration_acknowledged":
-			pds$play$toServer$packet_configuration_acknowledged.serialize(_0.value, output);
-			return;
-		case "enchant_item":
-			pds$play$toServer$packet_enchant_item.serialize(_0.value, output);
-			return;
-		case "window_click":
-			pds$play$toServer$packet_window_click.serialize(_0.value, output);
-			return;
-		case "close_window":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "set_slot_state":
-			pds$play$toServer$packet_set_slot_state.serialize(_0.value, output);
-			return;
-		case "cookie_response":
-			pds$packet_common_cookie_response.serialize(_0.value, output);
-			return;
-		case "custom_payload":
-			pds$play$toServer$packet_custom_payload.serialize(_0.value, output);
-			return;
-		case "debug_subscription_request":
-			pds$array$inline_2.serialize(_0.value, output);
-			return;
-		case "edit_book":
-			pds$play$toServer$packet_edit_book.serialize(_0.value, output);
-			return;
-		case "query_entity_nbt":
-			pds$play$toServer$packet_query_entity_nbt.serialize(_0.value, output);
-			return;
-		case "use_entity":
-			pds$play$toServer$packet_use_entity.serialize(_0.value, output);
-			return;
-		case "generate_structure":
-			pds$play$toServer$packet_generate_structure.serialize(_0.value, output);
-			return;
-		case "keep_alive":
-			pds$i64.serialize(_0.value, output);
-			return;
-		case "lock_difficulty":
-			pds$bool.serialize(_0.value, output);
-			return;
-		case "position":
-			pds$play$toServer$packet_position.serialize(_0.value, output);
-			return;
-		case "position_look":
-			pds$play$toServer$packet_position_look.serialize(_0.value, output);
-			return;
-		case "look":
-			pds$play$toServer$packet_look.serialize(_0.value, output);
-			return;
-		case "flying":
-			pds$play$toServer$MovementFlags.serialize(_0.value, output);
-			return;
-		case "vehicle_move":
-			pds$play$toServer$packet_vehicle_move.serialize(_0.value, output);
-			return;
-		case "steer_boat":
-			pds$play$toServer$packet_steer_boat.serialize(_0.value, output);
-			return;
-		case "pick_item_from_block":
-			pds$play$toServer$packet_pick_item_from_block.serialize(_0.value, output);
-			return;
-		case "pick_item_from_entity":
-			pds$play$toServer$packet_pick_item_from_entity.serialize(_0.value, output);
-			return;
-		case "ping_request":
-			pds$i64.serialize(_0.value, output);
-			return;
-		case "craft_recipe_request":
-			pds$play$toServer$packet_craft_recipe_request.serialize(_0.value, output);
-			return;
-		case "abilities":
-			pds$i8.serialize(_0.value, output);
-			return;
-		case "block_dig":
-			pds$play$toServer$packet_block_dig.serialize(_0.value, output);
-			return;
-		case "entity_action":
-			pds$play$toServer$packet_entity_action.serialize(_0.value, output);
-			return;
-		case "player_input":
-			pds$play$toServer$packet_player_input.serialize(_0.value, output);
-			return;
-		case "player_loaded":
-			pds$play$toServer$packet_player_loaded.serialize(_0.value, output);
-			return;
-		case "pong":
-			pds$i32.serialize(_0.value, output);
-			return;
-		case "recipe_book":
-			pds$play$toServer$packet_recipe_book.serialize(_0.value, output);
-			return;
-		case "displayed_recipe":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "name_item":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "resource_pack_receive":
-			pds$play$toServer$packet_resource_pack_receive.serialize(_0.value, output);
-			return;
-		case "advancement_tab":
-			pds$play$toServer$packet_advancement_tab.serialize(_0.value, output);
-			return;
-		case "select_trade":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "set_beacon_effect":
-			pds$play$toServer$packet_set_beacon_effect.serialize(_0.value, output);
-			return;
-		case "held_item_slot":
-			pds$i16.serialize(_0.value, output);
-			return;
-		case "update_command_block":
-			pds$play$toServer$packet_update_command_block.serialize(_0.value, output);
-			return;
-		case "update_command_block_minecart":
-			pds$play$toServer$packet_update_command_block_minecart.serialize(_0.value, output);
-			return;
-		case "set_creative_slot":
-			pds$play$toServer$packet_set_creative_slot.serialize(_0.value, output);
-			return;
-		case "update_jigsaw_block":
-			pds$play$toServer$packet_update_jigsaw_block.serialize(_0.value, output);
-			return;
-		case "update_structure_block":
-			pds$play$toServer$packet_update_structure_block.serialize(_0.value, output);
-			return;
-		case "set_test_block":
-			pds$play$toServer$packet_set_test_block.serialize(_0.value, output);
-			return;
-		case "update_sign":
-			pds$play$toServer$packet_update_sign.serialize(_0.value, output);
-			return;
-		case "arm_animation":
-			pds$varint.serialize(_0.value, output);
-			return;
-		case "spectate":
-			pds$UUID.serialize(_0.value, output);
-			return;
-		case "test_instance_block_action":
-			pds$play$toServer$packet_test_instance_block_action.serialize(_0.value, output);
-			return;
-		case "block_place":
-			pds$play$toServer$packet_block_place.serialize(_0.value, output);
-			return;
-		case "use_item":
-			pds$play$toServer$packet_use_item.serialize(_0.value, output);
-			return;
-		case "custom_click_action":
-			pds$packet_common_custom_click_action.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return { kind: "teleport_confirm", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 1) {
-		return {
-			kind: "query_block_nbt",
-			value: pds$play$toServer$packet_query_block_nbt.deserialize(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "select_bundle_item",
-			value: pds$play$toServer$packet_select_bundle_item.deserialize(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "set_difficulty",
-			value: pds$play$toServer$packet_set_difficulty.deserialize(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "change_gamemode",
-			value: pds$play$toServer$packet_change_gamemode.deserialize(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "message_acknowledgement",
-			value: pds$varint.deserialize(input),
-		};
-	}
-	if (__tag === 6) {
-		return { kind: "chat_command", value: pds$pstring_39.deserialize(input) };
-	}
-	if (__tag === 7) {
-		return {
-			kind: "chat_command_signed",
-			value: pds$play$toServer$packet_chat_command_signed.deserialize(input),
-		};
-	}
-	if (__tag === 8) {
-		return {
-			kind: "chat_message",
-			value: pds$play$toServer$packet_chat_message.deserialize(input),
-		};
-	}
-	if (__tag === 9) {
-		return {
-			kind: "chat_session_update",
-			value: pds$play$toServer$packet_chat_session_update.deserialize(input),
-		};
-	}
-	if (__tag === 10) {
-		return { kind: "chunk_batch_received", value: pds$f32.deserialize(input) };
-	}
-	if (__tag === 11) {
-		return { kind: "client_command", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 12) {
-		return {
-			kind: "tick_end",
-			value: pds$play$toServer$packet_tick_end.deserialize(input),
-		};
-	}
-	if (__tag === 13) {
-		return {
-			kind: "settings",
-			value: pds$packet_common_settings.deserialize(input),
-		};
-	}
-	if (__tag === 14) {
-		return {
-			kind: "tab_complete",
-			value: pds$play$toServer$packet_tab_complete.deserialize(input),
-		};
-	}
-	if (__tag === 15) {
-		return {
-			kind: "configuration_acknowledged",
-			value: pds$play$toServer$packet_configuration_acknowledged.deserialize(input),
-		};
-	}
-	if (__tag === 16) {
-		return {
-			kind: "enchant_item",
-			value: pds$play$toServer$packet_enchant_item.deserialize(input),
-		};
-	}
-	if (__tag === 17) {
-		return {
-			kind: "window_click",
-			value: pds$play$toServer$packet_window_click.deserialize(input),
-		};
-	}
-	if (__tag === 18) {
-		return { kind: "close_window", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 19) {
-		return {
-			kind: "set_slot_state",
-			value: pds$play$toServer$packet_set_slot_state.deserialize(input),
-		};
-	}
-	if (__tag === 20) {
-		return {
-			kind: "cookie_response",
-			value: pds$packet_common_cookie_response.deserialize(input),
-		};
-	}
-	if (__tag === 21) {
-		return {
-			kind: "custom_payload",
-			value: pds$play$toServer$packet_custom_payload.deserialize(input),
-		};
-	}
-	if (__tag === 22) {
-		return {
-			kind: "debug_subscription_request",
-			value: pds$array$inline_2.deserialize(input),
-		};
-	}
-	if (__tag === 23) {
-		return {
-			kind: "edit_book",
-			value: pds$play$toServer$packet_edit_book.deserialize(input),
-		};
-	}
-	if (__tag === 24) {
-		return {
-			kind: "query_entity_nbt",
-			value: pds$play$toServer$packet_query_entity_nbt.deserialize(input),
-		};
-	}
-	if (__tag === 25) {
-		return {
-			kind: "use_entity",
-			value: pds$play$toServer$packet_use_entity.deserialize(input),
-		};
-	}
-	if (__tag === 26) {
-		return {
-			kind: "generate_structure",
-			value: pds$play$toServer$packet_generate_structure.deserialize(input),
-		};
-	}
-	if (__tag === 27) {
-		return { kind: "keep_alive", value: pds$i64.deserialize(input) };
-	}
-	if (__tag === 28) {
-		return { kind: "lock_difficulty", value: pds$bool.deserialize(input) };
-	}
-	if (__tag === 29) {
-		return {
-			kind: "position",
-			value: pds$play$toServer$packet_position.deserialize(input),
-		};
-	}
-	if (__tag === 30) {
-		return {
-			kind: "position_look",
-			value: pds$play$toServer$packet_position_look.deserialize(input),
-		};
-	}
-	if (__tag === 31) {
-		return {
-			kind: "look",
-			value: pds$play$toServer$packet_look.deserialize(input),
-		};
-	}
-	if (__tag === 32) {
-		return {
-			kind: "flying",
-			value: pds$play$toServer$MovementFlags.deserialize(input),
-		};
-	}
-	if (__tag === 33) {
-		return {
-			kind: "vehicle_move",
-			value: pds$play$toServer$packet_vehicle_move.deserialize(input),
-		};
-	}
-	if (__tag === 34) {
-		return {
-			kind: "steer_boat",
-			value: pds$play$toServer$packet_steer_boat.deserialize(input),
-		};
-	}
-	if (__tag === 35) {
-		return {
-			kind: "pick_item_from_block",
-			value: pds$play$toServer$packet_pick_item_from_block.deserialize(input),
-		};
-	}
-	if (__tag === 36) {
-		return {
-			kind: "pick_item_from_entity",
-			value: pds$play$toServer$packet_pick_item_from_entity.deserialize(input),
-		};
-	}
-	if (__tag === 37) {
-		return { kind: "ping_request", value: pds$i64.deserialize(input) };
-	}
-	if (__tag === 38) {
-		return {
-			kind: "craft_recipe_request",
-			value: pds$play$toServer$packet_craft_recipe_request.deserialize(input),
-		};
-	}
-	if (__tag === 39) {
-		return { kind: "abilities", value: pds$i8.deserialize(input) };
-	}
-	if (__tag === 40) {
-		return {
-			kind: "block_dig",
-			value: pds$play$toServer$packet_block_dig.deserialize(input),
-		};
-	}
-	if (__tag === 41) {
-		return {
-			kind: "entity_action",
-			value: pds$play$toServer$packet_entity_action.deserialize(input),
-		};
-	}
-	if (__tag === 42) {
-		return {
-			kind: "player_input",
-			value: pds$play$toServer$packet_player_input.deserialize(input),
-		};
-	}
-	if (__tag === 43) {
-		return {
-			kind: "player_loaded",
-			value: pds$play$toServer$packet_player_loaded.deserialize(input),
-		};
-	}
-	if (__tag === 44) {
-		return { kind: "pong", value: pds$i32.deserialize(input) };
-	}
-	if (__tag === 45) {
-		return {
-			kind: "recipe_book",
-			value: pds$play$toServer$packet_recipe_book.deserialize(input),
-		};
-	}
-	if (__tag === 46) {
-		return { kind: "displayed_recipe", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 47) {
-		return { kind: "name_item", value: pds$pstring_39.deserialize(input) };
-	}
-	if (__tag === 48) {
-		return {
-			kind: "resource_pack_receive",
-			value: pds$play$toServer$packet_resource_pack_receive.deserialize(input),
-		};
-	}
-	if (__tag === 49) {
-		return {
-			kind: "advancement_tab",
-			value: pds$play$toServer$packet_advancement_tab.deserialize(input),
-		};
-	}
-	if (__tag === 50) {
-		return { kind: "select_trade", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 51) {
-		return {
-			kind: "set_beacon_effect",
-			value: pds$play$toServer$packet_set_beacon_effect.deserialize(input),
-		};
-	}
-	if (__tag === 52) {
-		return { kind: "held_item_slot", value: pds$i16.deserialize(input) };
-	}
-	if (__tag === 53) {
-		return {
-			kind: "update_command_block",
-			value: pds$play$toServer$packet_update_command_block.deserialize(input),
-		};
-	}
-	if (__tag === 54) {
-		return {
-			kind: "update_command_block_minecart",
-			value: pds$play$toServer$packet_update_command_block_minecart.deserialize(input),
-		};
-	}
-	if (__tag === 55) {
-		return {
-			kind: "set_creative_slot",
-			value: pds$play$toServer$packet_set_creative_slot.deserialize(input),
-		};
-	}
-	if (__tag === 56) {
-		return {
-			kind: "update_jigsaw_block",
-			value: pds$play$toServer$packet_update_jigsaw_block.deserialize(input),
-		};
-	}
-	if (__tag === 57) {
-		return {
-			kind: "update_structure_block",
-			value: pds$play$toServer$packet_update_structure_block.deserialize(input),
-		};
-	}
-	if (__tag === 58) {
-		return {
-			kind: "set_test_block",
-			value: pds$play$toServer$packet_set_test_block.deserialize(input),
-		};
-	}
-	if (__tag === 59) {
-		return {
-			kind: "update_sign",
-			value: pds$play$toServer$packet_update_sign.deserialize(input),
-		};
-	}
-	if (__tag === 60) {
-		return { kind: "arm_animation", value: pds$varint.deserialize(input) };
-	}
-	if (__tag === 61) {
-		return { kind: "spectate", value: pds$UUID.deserialize(input) };
-	}
-	if (__tag === 62) {
-		return {
-			kind: "test_instance_block_action",
-			value: pds$play$toServer$packet_test_instance_block_action.deserialize(input),
-		};
-	}
-	if (__tag === 63) {
-		return {
-			kind: "block_place",
-			value: pds$play$toServer$packet_block_place.deserialize(input),
-		};
-	}
-	if (__tag === 64) {
-		return {
-			kind: "use_item",
-			value: pds$play$toServer$packet_use_item.deserialize(input),
-		};
-	}
-	if (__tag === 65) {
-		return {
-			kind: "custom_click_action",
-			value: pds$packet_common_custom_click_action.deserialize(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "teleport_confirm":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "query_block_nbt":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_query_block_nbt.size_of(_0.value);
-		case "select_bundle_item":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_select_bundle_item.size_of(_0.value);
-		case "set_difficulty":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_set_difficulty.size_of(_0.value);
-		case "change_gamemode":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_change_gamemode.size_of(_0.value);
-		case "message_acknowledgement":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "chat_command":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "chat_command_signed":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_chat_command_signed.size_of(_0.value);
-		case "chat_message":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_chat_message.size_of(_0.value);
-		case "chat_session_update":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_chat_session_update.size_of(_0.value);
-		case "chunk_batch_received":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$f32.size_of(_0.value);
-		case "client_command":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "tick_end":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_tick_end.size_of(_0.value);
-		case "settings":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_settings.size_of(_0.value);
-		case "tab_complete":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_tab_complete.size_of(_0.value);
-		case "configuration_acknowledged":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_configuration_acknowledged.size_of(_0.value);
-		case "enchant_item":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_enchant_item.size_of(_0.value);
-		case "window_click":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_window_click.size_of(_0.value);
-		case "close_window":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "set_slot_state":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_set_slot_state.size_of(_0.value);
-		case "cookie_response":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_cookie_response.size_of(_0.value);
-		case "custom_payload":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_custom_payload.size_of(_0.value);
-		case "debug_subscription_request":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_2.size_of(_0.value);
-		case "edit_book":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_edit_book.size_of(_0.value);
-		case "query_entity_nbt":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_query_entity_nbt.size_of(_0.value);
-		case "use_entity":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_use_entity.size_of(_0.value);
-		case "generate_structure":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_generate_structure.size_of(_0.value);
-		case "keep_alive":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i64.size_of(_0.value);
-		case "lock_difficulty":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$bool.size_of(_0.value);
-		case "position":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_position.size_of(_0.value);
-		case "position_look":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_position_look.size_of(_0.value);
-		case "look":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_look.size_of(_0.value);
-		case "flying":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$MovementFlags.size_of(_0.value);
-		case "vehicle_move":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_vehicle_move.size_of(_0.value);
-		case "steer_boat":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_steer_boat.size_of(_0.value);
-		case "pick_item_from_block":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_pick_item_from_block.size_of(_0.value);
-		case "pick_item_from_entity":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_pick_item_from_entity.size_of(_0.value);
-		case "ping_request":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i64.size_of(_0.value);
-		case "craft_recipe_request":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_craft_recipe_request.size_of(_0.value);
-		case "abilities":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i8.size_of(_0.value);
-		case "block_dig":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_block_dig.size_of(_0.value);
-		case "entity_action":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_entity_action.size_of(_0.value);
-		case "player_input":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_player_input.size_of(_0.value);
-		case "player_loaded":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_player_loaded.size_of(_0.value);
-		case "pong":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i32.size_of(_0.value);
-		case "recipe_book":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_recipe_book.size_of(_0.value);
-		case "displayed_recipe":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "name_item":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "resource_pack_receive":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_resource_pack_receive.size_of(_0.value);
-		case "advancement_tab":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_advancement_tab.size_of(_0.value);
-		case "select_trade":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "set_beacon_effect":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_set_beacon_effect.size_of(_0.value);
-		case "held_item_slot":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i16.size_of(_0.value);
-		case "update_command_block":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_update_command_block.size_of(_0.value);
-		case "update_command_block_minecart":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_update_command_block_minecart.size_of(_0.value);
-		case "set_creative_slot":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_set_creative_slot.size_of(_0.value);
-		case "update_jigsaw_block":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_update_jigsaw_block.size_of(_0.value);
-		case "update_structure_block":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_update_structure_block.size_of(_0.value);
-		case "set_test_block":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_set_test_block.size_of(_0.value);
-		case "update_sign":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_update_sign.size_of(_0.value);
-		case "arm_animation":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$varint.size_of(_0.value);
-		case "spectate":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$UUID.size_of(_0.value);
-		case "test_instance_block_action":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_test_instance_block_action.size_of(_0.value);
-		case "block_place":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_block_place.size_of(_0.value);
-		case "use_item":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$play$toServer$packet_use_item.size_of(_0.value);
-		case "custom_click_action":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_custom_click_action.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
-
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
 		case "teleport_confirm":
@@ -1096,3 +347,799 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "teleport_confirm":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "query_block_nbt":
+			pds$play$toServer$packet_query_block_nbt.serialize_bytes(_0.value, output);
+			return;
+		case "select_bundle_item":
+			pds$play$toServer$packet_select_bundle_item.serialize_bytes(_0.value, output);
+			return;
+		case "set_difficulty":
+			pds$play$toServer$packet_set_difficulty.serialize_bytes(_0.value, output);
+			return;
+		case "change_gamemode":
+			pds$play$toServer$packet_change_gamemode.serialize_bytes(_0.value, output);
+			return;
+		case "message_acknowledgement":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "chat_command":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "chat_command_signed":
+			pds$play$toServer$packet_chat_command_signed.serialize_bytes(_0.value, output);
+			return;
+		case "chat_message":
+			pds$play$toServer$packet_chat_message.serialize_bytes(_0.value, output);
+			return;
+		case "chat_session_update":
+			pds$play$toServer$packet_chat_session_update.serialize_bytes(_0.value, output);
+			return;
+		case "chunk_batch_received":
+			pds$f32.serialize_bytes(_0.value, output);
+			return;
+		case "client_command":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "tick_end":
+			pds$play$toServer$packet_tick_end.serialize_bytes(_0.value, output);
+			return;
+		case "settings":
+			pds$packet_common_settings.serialize_bytes(_0.value, output);
+			return;
+		case "tab_complete":
+			pds$play$toServer$packet_tab_complete.serialize_bytes(_0.value, output);
+			return;
+		case "configuration_acknowledged":
+			pds$play$toServer$packet_configuration_acknowledged.serialize_bytes(_0.value, output);
+			return;
+		case "enchant_item":
+			pds$play$toServer$packet_enchant_item.serialize_bytes(_0.value, output);
+			return;
+		case "window_click":
+			pds$play$toServer$packet_window_click.serialize_bytes(_0.value, output);
+			return;
+		case "close_window":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "set_slot_state":
+			pds$play$toServer$packet_set_slot_state.serialize_bytes(_0.value, output);
+			return;
+		case "cookie_response":
+			pds$packet_common_cookie_response.serialize_bytes(_0.value, output);
+			return;
+		case "custom_payload":
+			pds$play$toServer$packet_custom_payload.serialize_bytes(_0.value, output);
+			return;
+		case "debug_subscription_request":
+			pds$DebugSubscriptionDataType_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "edit_book":
+			pds$play$toServer$packet_edit_book.serialize_bytes(_0.value, output);
+			return;
+		case "query_entity_nbt":
+			pds$play$toServer$packet_query_entity_nbt.serialize_bytes(_0.value, output);
+			return;
+		case "use_entity":
+			pds$play$toServer$packet_use_entity.serialize_bytes(_0.value, output);
+			return;
+		case "generate_structure":
+			pds$play$toServer$packet_generate_structure.serialize_bytes(_0.value, output);
+			return;
+		case "keep_alive":
+			pds$i64.serialize_bytes(_0.value, output);
+			return;
+		case "lock_difficulty":
+			pds$bool.serialize_bytes(_0.value, output);
+			return;
+		case "position":
+			pds$play$toServer$packet_position.serialize_bytes(_0.value, output);
+			return;
+		case "position_look":
+			pds$play$toServer$packet_position_look.serialize_bytes(_0.value, output);
+			return;
+		case "look":
+			pds$play$toServer$packet_look.serialize_bytes(_0.value, output);
+			return;
+		case "flying":
+			pds$play$toServer$MovementFlags.serialize_bytes(_0.value, output);
+			return;
+		case "vehicle_move":
+			pds$play$toServer$packet_vehicle_move.serialize_bytes(_0.value, output);
+			return;
+		case "steer_boat":
+			pds$play$toServer$packet_steer_boat.serialize_bytes(_0.value, output);
+			return;
+		case "pick_item_from_block":
+			pds$play$toServer$packet_pick_item_from_block.serialize_bytes(_0.value, output);
+			return;
+		case "pick_item_from_entity":
+			pds$play$toServer$packet_pick_item_from_entity.serialize_bytes(_0.value, output);
+			return;
+		case "ping_request":
+			pds$i64.serialize_bytes(_0.value, output);
+			return;
+		case "craft_recipe_request":
+			pds$play$toServer$packet_craft_recipe_request.serialize_bytes(_0.value, output);
+			return;
+		case "abilities":
+			pds$i8.serialize_bytes(_0.value, output);
+			return;
+		case "block_dig":
+			pds$play$toServer$packet_block_dig.serialize_bytes(_0.value, output);
+			return;
+		case "entity_action":
+			pds$play$toServer$packet_entity_action.serialize_bytes(_0.value, output);
+			return;
+		case "player_input":
+			pds$play$toServer$packet_player_input.serialize_bytes(_0.value, output);
+			return;
+		case "player_loaded":
+			pds$play$toServer$packet_player_loaded.serialize_bytes(_0.value, output);
+			return;
+		case "pong":
+			pds$i32.serialize_bytes(_0.value, output);
+			return;
+		case "recipe_book":
+			pds$play$toServer$packet_recipe_book.serialize_bytes(_0.value, output);
+			return;
+		case "displayed_recipe":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "name_item":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "resource_pack_receive":
+			pds$play$toServer$packet_resource_pack_receive.serialize_bytes(_0.value, output);
+			return;
+		case "advancement_tab":
+			pds$play$toServer$packet_advancement_tab.serialize_bytes(_0.value, output);
+			return;
+		case "select_trade":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "set_beacon_effect":
+			pds$play$toServer$packet_set_beacon_effect.serialize_bytes(_0.value, output);
+			return;
+		case "held_item_slot":
+			pds$i16.serialize_bytes(_0.value, output);
+			return;
+		case "update_command_block":
+			pds$play$toServer$packet_update_command_block.serialize_bytes(_0.value, output);
+			return;
+		case "update_command_block_minecart":
+			pds$play$toServer$packet_update_command_block_minecart.serialize_bytes(_0.value, output);
+			return;
+		case "set_creative_slot":
+			pds$play$toServer$packet_set_creative_slot.serialize_bytes(_0.value, output);
+			return;
+		case "update_jigsaw_block":
+			pds$play$toServer$packet_update_jigsaw_block.serialize_bytes(_0.value, output);
+			return;
+		case "update_structure_block":
+			pds$play$toServer$packet_update_structure_block.serialize_bytes(_0.value, output);
+			return;
+		case "set_test_block":
+			pds$play$toServer$packet_set_test_block.serialize_bytes(_0.value, output);
+			return;
+		case "update_sign":
+			pds$play$toServer$packet_update_sign.serialize_bytes(_0.value, output);
+			return;
+		case "arm_animation":
+			pds$varint.serialize_bytes(_0.value, output);
+			return;
+		case "spectate":
+			pds$UUID.serialize_bytes(_0.value, output);
+			return;
+		case "test_instance_block_action":
+			pds$play$toServer$packet_test_instance_block_action.serialize_bytes(_0.value, output);
+			return;
+		case "block_place":
+			pds$play$toServer$packet_block_place.serialize_bytes(_0.value, output);
+			return;
+		case "use_item":
+			pds$play$toServer$packet_use_item.serialize_bytes(_0.value, output);
+			return;
+		case "custom_click_action":
+			pds$packet_common_custom_click_action.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "teleport_confirm",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 1) {
+		return {
+			kind: "query_block_nbt",
+			value: pds$play$toServer$packet_query_block_nbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 2) {
+		return {
+			kind: "select_bundle_item",
+			value: pds$play$toServer$packet_select_bundle_item.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 3) {
+		return {
+			kind: "set_difficulty",
+			value: pds$play$toServer$packet_set_difficulty.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 4) {
+		return {
+			kind: "change_gamemode",
+			value: pds$play$toServer$packet_change_gamemode.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 5) {
+		return {
+			kind: "message_acknowledgement",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 6) {
+		return {
+			kind: "chat_command",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 7) {
+		return {
+			kind: "chat_command_signed",
+			value: pds$play$toServer$packet_chat_command_signed.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 8) {
+		return {
+			kind: "chat_message",
+			value: pds$play$toServer$packet_chat_message.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 9) {
+		return {
+			kind: "chat_session_update",
+			value: pds$play$toServer$packet_chat_session_update.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 10) {
+		return {
+			kind: "chunk_batch_received",
+			value: pds$f32.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 11) {
+		return {
+			kind: "client_command",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 12) {
+		return {
+			kind: "tick_end",
+			value: pds$play$toServer$packet_tick_end.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 13) {
+		return {
+			kind: "settings",
+			value: pds$packet_common_settings.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 14) {
+		return {
+			kind: "tab_complete",
+			value: pds$play$toServer$packet_tab_complete.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 15) {
+		return {
+			kind: "configuration_acknowledged",
+			value: pds$play$toServer$packet_configuration_acknowledged.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 16) {
+		return {
+			kind: "enchant_item",
+			value: pds$play$toServer$packet_enchant_item.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 17) {
+		return {
+			kind: "window_click",
+			value: pds$play$toServer$packet_window_click.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 18) {
+		return { kind: "close_window", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 19) {
+		return {
+			kind: "set_slot_state",
+			value: pds$play$toServer$packet_set_slot_state.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 20) {
+		return {
+			kind: "cookie_response",
+			value: pds$packet_common_cookie_response.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 21) {
+		return {
+			kind: "custom_payload",
+			value: pds$play$toServer$packet_custom_payload.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 22) {
+		return {
+			kind: "debug_subscription_request",
+			value: pds$DebugSubscriptionDataType_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 23) {
+		return {
+			kind: "edit_book",
+			value: pds$play$toServer$packet_edit_book.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 24) {
+		return {
+			kind: "query_entity_nbt",
+			value: pds$play$toServer$packet_query_entity_nbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 25) {
+		return {
+			kind: "use_entity",
+			value: pds$play$toServer$packet_use_entity.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 26) {
+		return {
+			kind: "generate_structure",
+			value: pds$play$toServer$packet_generate_structure.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 27) {
+		return { kind: "keep_alive", value: pds$i64.deserialize_bytes(input) };
+	}
+	if (__tag === 28) {
+		return {
+			kind: "lock_difficulty",
+			value: pds$bool.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 29) {
+		return {
+			kind: "position",
+			value: pds$play$toServer$packet_position.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 30) {
+		return {
+			kind: "position_look",
+			value: pds$play$toServer$packet_position_look.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 31) {
+		return {
+			kind: "look",
+			value: pds$play$toServer$packet_look.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 32) {
+		return {
+			kind: "flying",
+			value: pds$play$toServer$MovementFlags.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 33) {
+		return {
+			kind: "vehicle_move",
+			value: pds$play$toServer$packet_vehicle_move.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 34) {
+		return {
+			kind: "steer_boat",
+			value: pds$play$toServer$packet_steer_boat.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 35) {
+		return {
+			kind: "pick_item_from_block",
+			value: pds$play$toServer$packet_pick_item_from_block.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 36) {
+		return {
+			kind: "pick_item_from_entity",
+			value: pds$play$toServer$packet_pick_item_from_entity.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 37) {
+		return { kind: "ping_request", value: pds$i64.deserialize_bytes(input) };
+	}
+	if (__tag === 38) {
+		return {
+			kind: "craft_recipe_request",
+			value: pds$play$toServer$packet_craft_recipe_request.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 39) {
+		return { kind: "abilities", value: pds$i8.deserialize_bytes(input) };
+	}
+	if (__tag === 40) {
+		return {
+			kind: "block_dig",
+			value: pds$play$toServer$packet_block_dig.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 41) {
+		return {
+			kind: "entity_action",
+			value: pds$play$toServer$packet_entity_action.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 42) {
+		return {
+			kind: "player_input",
+			value: pds$play$toServer$packet_player_input.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 43) {
+		return {
+			kind: "player_loaded",
+			value: pds$play$toServer$packet_player_loaded.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 44) {
+		return { kind: "pong", value: pds$i32.deserialize_bytes(input) };
+	}
+	if (__tag === 45) {
+		return {
+			kind: "recipe_book",
+			value: pds$play$toServer$packet_recipe_book.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 46) {
+		return {
+			kind: "displayed_recipe",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 47) {
+		return {
+			kind: "name_item",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 48) {
+		return {
+			kind: "resource_pack_receive",
+			value: pds$play$toServer$packet_resource_pack_receive.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 49) {
+		return {
+			kind: "advancement_tab",
+			value: pds$play$toServer$packet_advancement_tab.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 50) {
+		return { kind: "select_trade", value: pds$varint.deserialize_bytes(input) };
+	}
+	if (__tag === 51) {
+		return {
+			kind: "set_beacon_effect",
+			value: pds$play$toServer$packet_set_beacon_effect.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 52) {
+		return { kind: "held_item_slot", value: pds$i16.deserialize_bytes(input) };
+	}
+	if (__tag === 53) {
+		return {
+			kind: "update_command_block",
+			value: pds$play$toServer$packet_update_command_block.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 54) {
+		return {
+			kind: "update_command_block_minecart",
+			value: pds$play$toServer$packet_update_command_block_minecart.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 55) {
+		return {
+			kind: "set_creative_slot",
+			value: pds$play$toServer$packet_set_creative_slot.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 56) {
+		return {
+			kind: "update_jigsaw_block",
+			value: pds$play$toServer$packet_update_jigsaw_block.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 57) {
+		return {
+			kind: "update_structure_block",
+			value: pds$play$toServer$packet_update_structure_block.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 58) {
+		return {
+			kind: "set_test_block",
+			value: pds$play$toServer$packet_set_test_block.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 59) {
+		return {
+			kind: "update_sign",
+			value: pds$play$toServer$packet_update_sign.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 60) {
+		return {
+			kind: "arm_animation",
+			value: pds$varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 61) {
+		return { kind: "spectate", value: pds$UUID.deserialize_bytes(input) };
+	}
+	if (__tag === 62) {
+		return {
+			kind: "test_instance_block_action",
+			value: pds$play$toServer$packet_test_instance_block_action.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 63) {
+		return {
+			kind: "block_place",
+			value: pds$play$toServer$packet_block_place.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 64) {
+		return {
+			kind: "use_item",
+			value: pds$play$toServer$packet_use_item.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 65) {
+		return {
+			kind: "custom_click_action",
+			value: pds$packet_common_custom_click_action.deserialize_bytes(input),
+		};
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "teleport_confirm":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "query_block_nbt":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_query_block_nbt.size_of_bytes(_0.value);
+		case "select_bundle_item":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_select_bundle_item.size_of_bytes(_0.value);
+		case "set_difficulty":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_set_difficulty.size_of_bytes(_0.value);
+		case "change_gamemode":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_change_gamemode.size_of_bytes(_0.value);
+		case "message_acknowledgement":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "chat_command":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "chat_command_signed":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_chat_command_signed.size_of_bytes(_0.value);
+		case "chat_message":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_chat_message.size_of_bytes(_0.value);
+		case "chat_session_update":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_chat_session_update.size_of_bytes(_0.value);
+		case "chunk_batch_received":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$f32.size_of_bytes(_0.value);
+		case "client_command":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "tick_end":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_tick_end.size_of_bytes(_0.value);
+		case "settings":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_settings.size_of_bytes(_0.value);
+		case "tab_complete":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_tab_complete.size_of_bytes(_0.value);
+		case "configuration_acknowledged":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_configuration_acknowledged.size_of_bytes(_0.value);
+		case "enchant_item":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_enchant_item.size_of_bytes(_0.value);
+		case "window_click":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_window_click.size_of_bytes(_0.value);
+		case "close_window":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "set_slot_state":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_set_slot_state.size_of_bytes(_0.value);
+		case "cookie_response":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_cookie_response.size_of_bytes(_0.value);
+		case "custom_payload":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_custom_payload.size_of_bytes(_0.value);
+		case "debug_subscription_request":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$DebugSubscriptionDataType_array_inline_varint.size_of_bytes(_0.value);
+		case "edit_book":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_edit_book.size_of_bytes(_0.value);
+		case "query_entity_nbt":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_query_entity_nbt.size_of_bytes(_0.value);
+		case "use_entity":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_use_entity.size_of_bytes(_0.value);
+		case "generate_structure":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_generate_structure.size_of_bytes(_0.value);
+		case "keep_alive":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i64.size_of_bytes(_0.value);
+		case "lock_difficulty":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$bool.size_of_bytes(_0.value);
+		case "position":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_position.size_of_bytes(_0.value);
+		case "position_look":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_position_look.size_of_bytes(_0.value);
+		case "look":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_look.size_of_bytes(_0.value);
+		case "flying":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$MovementFlags.size_of_bytes(_0.value);
+		case "vehicle_move":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_vehicle_move.size_of_bytes(_0.value);
+		case "steer_boat":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_steer_boat.size_of_bytes(_0.value);
+		case "pick_item_from_block":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_pick_item_from_block.size_of_bytes(_0.value);
+		case "pick_item_from_entity":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_pick_item_from_entity.size_of_bytes(_0.value);
+		case "ping_request":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i64.size_of_bytes(_0.value);
+		case "craft_recipe_request":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_craft_recipe_request.size_of_bytes(_0.value);
+		case "abilities":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i8.size_of_bytes(_0.value);
+		case "block_dig":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_block_dig.size_of_bytes(_0.value);
+		case "entity_action":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_entity_action.size_of_bytes(_0.value);
+		case "player_input":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_player_input.size_of_bytes(_0.value);
+		case "player_loaded":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_player_loaded.size_of_bytes(_0.value);
+		case "pong":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i32.size_of_bytes(_0.value);
+		case "recipe_book":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_recipe_book.size_of_bytes(_0.value);
+		case "displayed_recipe":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "name_item":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "resource_pack_receive":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_resource_pack_receive.size_of_bytes(_0.value);
+		case "advancement_tab":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_advancement_tab.size_of_bytes(_0.value);
+		case "select_trade":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "set_beacon_effect":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_set_beacon_effect.size_of_bytes(_0.value);
+		case "held_item_slot":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i16.size_of_bytes(_0.value);
+		case "update_command_block":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_update_command_block.size_of_bytes(_0.value);
+		case "update_command_block_minecart":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_update_command_block_minecart.size_of_bytes(_0.value);
+		case "set_creative_slot":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_set_creative_slot.size_of_bytes(_0.value);
+		case "update_jigsaw_block":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_update_jigsaw_block.size_of_bytes(_0.value);
+		case "update_structure_block":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_update_structure_block.size_of_bytes(_0.value);
+		case "set_test_block":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_set_test_block.size_of_bytes(_0.value);
+		case "update_sign":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_update_sign.size_of_bytes(_0.value);
+		case "arm_animation":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$varint.size_of_bytes(_0.value);
+		case "spectate":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$UUID.size_of_bytes(_0.value);
+		case "test_instance_block_action":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_test_instance_block_action.size_of_bytes(_0.value);
+		case "block_place":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_block_place.size_of_bytes(_0.value);
+		case "use_item":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$play$toServer$packet_use_item.size_of_bytes(_0.value);
+		case "custom_click_action":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_custom_click_action.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

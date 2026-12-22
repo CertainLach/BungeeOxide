@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$f32 from "./f32.ts";
-import * as pds$option_11 from "./option_11.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$f32_option from "./f32_option.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -11,18 +11,24 @@ export type Ty = {
 	fixedRange: pds$f32.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.soundName, output);
-	pds$option_11.serialize(_0.fixedRange, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.soundName, output);
+	pds$f32_option.serialize_bytes(_0.fixedRange, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_soundName = pds$pstring_39.deserialize(input);
-	const f_fixedRange = pds$option_11.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_soundName = pds$pstring_varint.deserialize_bytes(input);
+	const f_fixedRange = pds$f32_option.deserialize_bytes(input);
 	return { soundName: f_soundName, fixedRange: f_fixedRange };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.soundName) +
-		pds$option_11.size_of(_0.fixedRange);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.soundName) +
+		pds$f32_option.size_of_bytes(_0.fixedRange);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

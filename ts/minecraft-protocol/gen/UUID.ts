@@ -7,3 +7,8 @@ export type Ty = ReturnType<typeof pds_UUID.deserialize>;
 export const serialize = pds_UUID.serialize;
 export const deserialize = pds_UUID.deserialize;
 export const size_of = pds_UUID.size_of;
+export {
+	deserialize as deserialize_bytes,
+	serialize as serialize_bytes,
+	size_of as size_of_bytes,
+};

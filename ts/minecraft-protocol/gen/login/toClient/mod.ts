@@ -5,4 +5,5 @@ export * as packet from "./packet.ts";
 export * as packet_encryption_begin from "./packet_encryption_begin.ts";
 export * as packet_login_plugin_request from "./packet_login_plugin_request.ts";
 export * as packet_success from "./packet_success.ts";
-export * as packet_success_0 from "./packet_success_0.ts";
+export * as packet_success_properties_Value from "./packet_success_properties_Value.ts";
+export * as packet_success_properties_Value_array_inline_varint from "./packet_success_properties_Value_array_inline_varint.ts";

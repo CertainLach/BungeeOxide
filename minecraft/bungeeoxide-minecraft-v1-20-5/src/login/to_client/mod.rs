@@ -3,7 +3,8 @@
 pub mod packet;
 pub mod packet_encryption_begin;
 pub mod packet_success;
-pub mod packet_success_0;
+pub mod packet_success_properties_value;
+pub mod packet_success_properties_value_array_inline_varint;
 
 pub use self::packet::Packet;
 pub use self::packet_compress::Ty as PacketCompress;
@@ -11,7 +12,8 @@ pub use self::packet_disconnect::Ty as PacketDisconnect;
 pub use self::packet_encryption_begin::PacketEncryptionBegin;
 pub use self::packet_login_plugin_request::Ty as PacketLoginPluginRequest;
 pub use self::packet_success::PacketSuccess;
-pub use self::packet_success_0::PacketSuccess0;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as packet_disconnect;
+pub use self::packet_success_properties_value::PacketSuccessPropertiesValue;
+pub use self::packet_success_properties_value_array_inline_varint::Ty as PacketSuccessPropertiesValueArrayInlineVarint;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_disconnect;
 pub use ::bungeeoxide_minecraft_root::varint as packet_compress;
 pub use ::bungeeoxide_minecraft_v1_13::login::to_client::packet_login_plugin_request;

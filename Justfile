@@ -1,11 +1,11 @@
 minecraft: nbt
 	rm -rf ts/minecraft-protocol/gen
 	pds2 minecraft-data upgrade protocol.json
-	pds2 compile protocol.pds typescript --to ts/minecraft-protocol/gen
+	pds2 compile ts/minecraft-protocol/protocol.pds typescript --to ts/minecraft-protocol/gen
 
 nbt:
 	rm -rf crates/bungeeoxide-nbt/src/generated ts/nbt/gen
-	pds2 compile crates/bungeeoxide-nbt/nbt.pds rust --to crates/bungeeoxide-nbt/src/generated --view ''
+	pds2 compile crates/bungeeoxide-nbt/nbt.pds rust --to crates/bungeeoxide-nbt/src/generated
 	pds2 compile crates/bungeeoxide-nbt/nbt.pds typescript --to ts/nbt/gen
 
 mcdata := "target/minecraft-data"

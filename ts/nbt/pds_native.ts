@@ -1,6 +1,15 @@
-import { Input, type Native, Output, PdsError } from "./pds.ts";
+import { Input, IntegerOverflow, InvalidUtf8, type Native, Output } from "./pds.ts";
 
-export { pds_f32, pds_f64, pds_i16, pds_i32, pds_i64, pds_i8, pds_u8, pds_void } from "./pds.ts";
+export {
+	pds_f32be,
+	pds_f64be,
+	pds_i16be,
+	pds_i32be,
+	pds_i64be,
+	pds_i8,
+	pds_u8,
+	pds_void,
+} from "./pds.ts";
 
 export function mutf8_encode(s: string): Uint8Array {
 	const out: number[] = [];
@@ -20,7 +29,7 @@ export function mutf8_encode(s: string): Uint8Array {
 export function mutf8_decode(b: Uint8Array): string {
 	const cont = (i: number): number => {
 		if (i >= b.length || (b[i] & 0xc0) !== 0x80) {
-			throw new PdsError("InvalidValue", "invalid modified utf-8");
+			throw new InvalidUtf8.Error();
 		}
 		return b[i] & 0x3f;
 	};
@@ -38,7 +47,7 @@ export function mutf8_decode(b: Uint8Array): string {
 			units.push(((c & 0x0f) << 12) | (cont(i + 1) << 6) | cont(i + 2));
 			i += 3;
 		} else {
-			throw new PdsError("InvalidValue", "invalid modified utf-8");
+			throw new InvalidUtf8.Error();
 		}
 	}
 	let s = "";
@@ -46,7 +55,7 @@ export function mutf8_decode(b: Uint8Array): string {
 		s += String.fromCharCode(...units.slice(j, j + 0x2000));
 	}
 	if (!s.isWellFormed()) {
-		throw new PdsError("InvalidValue", "unpaired surrogate");
+		throw new InvalidUtf8.Error();
 	}
 	return s;
 }
@@ -55,7 +64,7 @@ export const pds_string: Native<string> = {
 	serialize(v: string, output: Output): void {
 		const bytes = mutf8_encode(v);
 		if (bytes.length > 0xffff) {
-			throw new PdsError("InvalidValue", "string too long");
+			throw new IntegerOverflow.Error();
 		}
 		output.write([bytes.length >> 8, bytes.length & 0xff]);
 		output.write(bytes);

@@ -1,9 +1,9 @@
 pub use pds_bytes_runtime::natives::{
-	pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_void,
+	pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_void,
 };
 
 pub mod pds_string {
-	use crate::pds::{Error, Input, Output, Result};
+	use crate::pds::{Input, IntegerOverflow, InvalidUtf8, Output, Result};
 
 	pub type Ty = String;
 
@@ -13,7 +13,7 @@ pub mod pds_string {
 
 	pub fn write(s: &str, output: &mut Output) -> Result<()> {
 		let bytes = encode(s);
-		let len = u16::try_from(bytes.len()).map_err(|_| Error::InvalidValue)?;
+		let len = u16::try_from(bytes.len()).map_err(|_| IntegerOverflow {})?;
 		output.write(&len.to_be_bytes());
 		output.write(&bytes);
 		Ok(())
@@ -21,7 +21,7 @@ pub mod pds_string {
 
 	pub fn deserialize(input: &mut Input) -> Result<Ty> {
 		let len = u16::from_be_bytes(input.exact()?) as usize;
-		decode(input.bytes(len)?)
+		decode(input.u8_slice(len)?)
 	}
 
 	pub fn size_of(_0: &Ty) -> usize {
@@ -52,7 +52,7 @@ pub mod pds_string {
 			b.get(i)
 				.filter(|x| *x & 0xc0 == 0x80)
 				.map(|x| (*x & 0x3f) as u16)
-				.ok_or(Error::InvalidValue)
+				.ok_or(InvalidUtf8 {})
 		};
 		let mut units = Vec::with_capacity(b.len());
 		let mut i = 0;
@@ -68,10 +68,10 @@ pub mod pds_string {
 				units.push(((c & 0x0f) << 12) | (cont(i + 1)? << 6) | cont(i + 2)?);
 				i += 3;
 			} else {
-				return Err(Error::InvalidValue);
+				return Err(InvalidUtf8 {}.into());
 			}
 		}
-		String::from_utf16(&units).map_err(|_| Error::InvalidValue)
+		Ok(String::from_utf16(&units).map_err(|_| InvalidUtf8 {})?)
 	}
 }
 
@@ -90,7 +90,7 @@ pub mod view {
 
 		pub fn deserialize<'i>(input: &mut Input<'i>) -> Result<Ty<'i>> {
 			let len = u16::from_be_bytes(input.exact()?) as usize;
-			let bytes = input.bytes(len)?;
+			let bytes = input.u8_slice(len)?;
 			match std::str::from_utf8(bytes) {
 				Ok(s) if bytes.iter().all(|b| *b < 0xf0) => Ok(Cow::Borrowed(s)),
 				_ => decode(bytes).map(Cow::Owned),

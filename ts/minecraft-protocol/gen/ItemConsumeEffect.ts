@@ -2,86 +2,19 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$IDSet from "./IDSet.ts";
-import * as pds$ItemConsumeEffect_17 from "./ItemConsumeEffect_17.ts";
+import * as pds$ItemConsumeEffect_apply_effects from "./ItemConsumeEffect_apply_effects.ts";
 import * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$f32 from "./f32.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty =
-	| { kind: "apply_effects"; value: pds$ItemConsumeEffect_17.Ty }
+	| { kind: "apply_effects"; value: pds$ItemConsumeEffect_apply_effects.Ty }
 	| { kind: "remove_effects"; value: pds$IDSet.Ty }
 	| { kind: "clear_all_effects" }
 	| { kind: "teleport_randomly"; value: pds$f32.Ty }
 	| { kind: "play_sound"; value: pds$ItemSoundHolder.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
-
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "apply_effects":
-			pds$ItemConsumeEffect_17.serialize(_0.value, output);
-			return;
-		case "remove_effects":
-			pds$IDSet.serialize(_0.value, output);
-			return;
-		case "clear_all_effects":
-			return;
-		case "teleport_randomly":
-			pds$f32.serialize(_0.value, output);
-			return;
-		case "play_sound":
-			pds$ItemSoundHolder.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return {
-			kind: "apply_effects",
-			value: pds$ItemConsumeEffect_17.deserialize(input),
-		};
-	}
-	if (__tag === 1) {
-		return { kind: "remove_effects", value: pds$IDSet.deserialize(input) };
-	}
-	if (__tag === 2) {
-		return { kind: "clear_all_effects" };
-	}
-	if (__tag === 3) {
-		return { kind: "teleport_randomly", value: pds$f32.deserialize(input) };
-	}
-	if (__tag === 4) {
-		return {
-			kind: "play_sound",
-			value: pds$ItemSoundHolder.deserialize(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "apply_effects":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$ItemConsumeEffect_17.size_of(_0.value);
-		case "remove_effects":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$IDSet.size_of(_0.value);
-		case "clear_all_effects":
-			return pds$varint.size_of(virtual_tag(_0));
-		case "teleport_randomly":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$f32.size_of(_0.value);
-		case "play_sound":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$ItemSoundHolder.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
 
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
@@ -99,3 +32,84 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "apply_effects":
+			pds$ItemConsumeEffect_apply_effects.serialize_bytes(_0.value, output);
+			return;
+		case "remove_effects":
+			pds$IDSet.serialize_bytes(_0.value, output);
+			return;
+		case "clear_all_effects":
+			return;
+		case "teleport_randomly":
+			pds$f32.serialize_bytes(_0.value, output);
+			return;
+		case "play_sound":
+			pds$ItemSoundHolder.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "apply_effects",
+			value: pds$ItemConsumeEffect_apply_effects.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 1) {
+		return {
+			kind: "remove_effects",
+			value: pds$IDSet.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 2) {
+		return { kind: "clear_all_effects" };
+	}
+	if (__tag === 3) {
+		return {
+			kind: "teleport_randomly",
+			value: pds$f32.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 4) {
+		return {
+			kind: "play_sound",
+			value: pds$ItemSoundHolder.deserialize_bytes(input),
+		};
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "apply_effects":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemConsumeEffect_apply_effects.size_of_bytes(_0.value);
+		case "remove_effects":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$IDSet.size_of_bytes(_0.value);
+		case "clear_all_effects":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+		case "teleport_randomly":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$f32.size_of_bytes(_0.value);
+		case "play_sound":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$ItemSoundHolder.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

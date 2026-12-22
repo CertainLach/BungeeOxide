@@ -611,7 +611,7 @@ pub fn village_map_chunk_1_15(
 				.chunks_exact(4)
 				.map(|c| i32::from_be_bytes(c.try_into().expect("4 bytes")))
 				.collect();
-			Biomes::True(village_biomes_1_15(&old))
+			Biomes::True(village_biomes_1_15(&old).try_into().expect("1024 cells"))
 		}
 		(false, 0) => Biomes::False,
 		(_, n) => return unconvertible(format!("{n} bytes follow the chunk sections")),
@@ -639,13 +639,12 @@ pub fn village_map_chunk_1_14_4(
 		return unconvertible(format!("{} bytes follow the chunk sections", rest.len()));
 	}
 	let ground_up = match p.biomes {
-		Biomes::True(b) if b.len() == 1024 => {
-			for v in village_biomes_1_14_4(&b) {
+		Biomes::True(b) => {
+			for v in village_biomes_1_14_4(&b[..]) {
 				chunk_data.extend(v.to_be_bytes());
 			}
 			true
 		}
-		Biomes::True(b) => return unconvertible(format!("{} biomes instead of 1024", b.len())),
 		Biomes::False => false,
 	};
 	Ok(vec![Client144::MapChunk(

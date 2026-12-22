@@ -14,18 +14,18 @@ export type Ty = {
 	comparatorOutput: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$ItemSoundHolder.serialize(_0.soundEvent, output);
-	pds$anonymousNbt.serialize(_0.description, output);
-	pds$f32.serialize(_0.lengthInSeconds, output);
-	pds$varint.serialize(_0.comparatorOutput, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$ItemSoundHolder.serialize_bytes(_0.soundEvent, output);
+	pds$anonymousNbt.serialize_bytes(_0.description, output);
+	pds$f32.serialize_bytes(_0.lengthInSeconds, output);
+	pds$varint.serialize_bytes(_0.comparatorOutput, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_soundEvent = pds$ItemSoundHolder.deserialize(input);
-	const f_description = pds$anonymousNbt.deserialize(input);
-	const f_lengthInSeconds = pds$f32.deserialize(input);
-	const f_comparatorOutput = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_soundEvent = pds$ItemSoundHolder.deserialize_bytes(input);
+	const f_description = pds$anonymousNbt.deserialize_bytes(input);
+	const f_lengthInSeconds = pds$f32.deserialize_bytes(input);
+	const f_comparatorOutput = pds$varint.deserialize_bytes(input);
 	return {
 		soundEvent: f_soundEvent,
 		description: f_description,
@@ -34,9 +34,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$ItemSoundHolder.size_of(_0.soundEvent) +
-		pds$anonymousNbt.size_of(_0.description) +
-		pds$f32.size_of(_0.lengthInSeconds) +
-		pds$varint.size_of(_0.comparatorOutput);
+export function size_of_bytes(_0: Ty): number {
+	return pds$ItemSoundHolder.size_of_bytes(_0.soundEvent) +
+		pds$anonymousNbt.size_of_bytes(_0.description) +
+		pds$f32.size_of_bytes(_0.lengthInSeconds) +
+		pds$varint.size_of_bytes(_0.comparatorOutput);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

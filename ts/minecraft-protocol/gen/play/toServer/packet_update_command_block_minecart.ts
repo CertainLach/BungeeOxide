@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
@@ -12,20 +12,27 @@ export type Ty = {
 	track_output: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$pstring_39.serialize(_0.command, output);
-	pds$bool.serialize(_0.track_output, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$pstring_varint.serialize_bytes(_0.command, output);
+	pds$bool.serialize_bytes(_0.track_output, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_command = pds$pstring_39.deserialize(input);
-	const f_track_output = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_command = pds$pstring_varint.deserialize_bytes(input);
+	const f_track_output = pds$bool.deserialize_bytes(input);
 	return { entityId: f_entityId, command: f_command, track_output: f_track_output };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) + pds$pstring_39.size_of(_0.command) +
-		pds$bool.size_of(_0.track_output);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$pstring_varint.size_of_bytes(_0.command) +
+		pds$bool.size_of_bytes(_0.track_output);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

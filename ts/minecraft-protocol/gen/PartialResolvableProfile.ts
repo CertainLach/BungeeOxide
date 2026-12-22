@@ -2,10 +2,10 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$GameProfileProperty from "./GameProfileProperty.ts";
+import * as pds$GameProfileProperty_array_inline_varint from "./GameProfileProperty_array_inline_varint.ts";
 import type * as pds$UUID from "./UUID.ts";
-import * as pds$array$inline_3 from "./array/inline_3.ts";
-import * as pds$option_16 from "./option_16.ts";
-import * as pds$option_7 from "./option_7.ts";
+import * as pds$UUID_option from "./UUID_option.ts";
+import * as pds$string_option from "./string_option.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -14,20 +14,30 @@ export type Ty = {
 	properties: Array<pds$GameProfileProperty.Ty>;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$option_16.serialize(_0.name, output);
-	pds$option_7.serialize(_0.uuid, output);
-	pds$array$inline_3.serialize(_0.properties, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$string_option.serialize_bytes(_0.name, output);
+	pds$UUID_option.serialize_bytes(_0.uuid, output);
+	pds$GameProfileProperty_array_inline_varint.serialize_bytes(
+		_0.properties,
+		output,
+	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_name = pds$option_16.deserialize(input);
-	const f_uuid = pds$option_7.deserialize(input);
-	const f_properties = pds$array$inline_3.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_name = pds$string_option.deserialize_bytes(input);
+	const f_uuid = pds$UUID_option.deserialize_bytes(input);
+	const f_properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
 	return { name: f_name, uuid: f_uuid, properties: f_properties };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$option_16.size_of(_0.name) + pds$option_7.size_of(_0.uuid) +
-		pds$array$inline_3.size_of(_0.properties);
+export function size_of_bytes(_0: Ty): number {
+	return pds$string_option.size_of_bytes(_0.name) +
+		pds$UUID_option.size_of_bytes(_0.uuid) +
+		pds$GameProfileProperty_array_inline_varint.size_of_bytes(_0.properties);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

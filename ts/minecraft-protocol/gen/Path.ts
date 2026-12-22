@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$Node from "./Node.ts";
+import * as pds$Node_array_inline_varint from "./Node_array_inline_varint.ts";
 import * as pds$PathDebugData from "./PathDebugData.ts";
-import * as pds$array$inline_12 from "./array/inline_12.ts";
 import * as pds$bool from "./bool.ts";
 import * as pds$i32 from "./i32.ts";
 import * as pds$position from "./position.ts";
@@ -17,20 +17,20 @@ export type Ty = {
 	debugData: pds$PathDebugData.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$bool.serialize(_0.reached, output);
-	pds$i32.serialize(_0.nextNodeIndex, output);
-	pds$position.serialize(_0.target, output);
-	pds$array$inline_12.serialize(_0.nodes, output);
-	pds$PathDebugData.serialize(_0.debugData, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$bool.serialize_bytes(_0.reached, output);
+	pds$i32.serialize_bytes(_0.nextNodeIndex, output);
+	pds$position.serialize_bytes(_0.target, output);
+	pds$Node_array_inline_varint.serialize_bytes(_0.nodes, output);
+	pds$PathDebugData.serialize_bytes(_0.debugData, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_reached = pds$bool.deserialize(input);
-	const f_nextNodeIndex = pds$i32.deserialize(input);
-	const f_target = pds$position.deserialize(input);
-	const f_nodes = pds$array$inline_12.deserialize(input);
-	const f_debugData = pds$PathDebugData.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_reached = pds$bool.deserialize_bytes(input);
+	const f_nextNodeIndex = pds$i32.deserialize_bytes(input);
+	const f_target = pds$position.deserialize_bytes(input);
+	const f_nodes = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const f_debugData = pds$PathDebugData.deserialize_bytes(input);
 	return {
 		reached: f_reached,
 		nextNodeIndex: f_nextNodeIndex,
@@ -40,8 +40,16 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$bool.size_of(_0.reached) + pds$i32.size_of(_0.nextNodeIndex) +
-		pds$position.size_of(_0.target) + pds$array$inline_12.size_of(_0.nodes) +
-		pds$PathDebugData.size_of(_0.debugData);
+export function size_of_bytes(_0: Ty): number {
+	return pds$bool.size_of_bytes(_0.reached) +
+		pds$i32.size_of_bytes(_0.nextNodeIndex) +
+		pds$position.size_of_bytes(_0.target) +
+		pds$Node_array_inline_varint.size_of_bytes(_0.nodes) +
+		pds$PathDebugData.size_of_bytes(_0.debugData);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

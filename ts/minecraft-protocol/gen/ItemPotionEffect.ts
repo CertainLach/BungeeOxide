@@ -10,17 +10,24 @@ export type Ty = {
 	details: pds$ItemEffectDetail.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.id, output);
-	pds$ItemEffectDetail.serialize(_0.details, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.id, output);
+	pds$ItemEffectDetail.serialize_bytes(_0.details, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_id = pds$varint.deserialize(input);
-	const f_details = pds$ItemEffectDetail.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_id = pds$varint.deserialize_bytes(input);
+	const f_details = pds$ItemEffectDetail.deserialize_bytes(input);
 	return { id: f_id, details: f_details };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.id) + pds$ItemEffectDetail.size_of(_0.details);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.id) +
+		pds$ItemEffectDetail.size_of_bytes(_0.details);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

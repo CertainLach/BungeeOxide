@@ -16,26 +16,26 @@ export type Ty = {
 	warningTime: pds$varint.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$f64.serialize(_0.x, output);
-	pds$f64.serialize(_0.z, output);
-	pds$f64.serialize(_0.oldDiameter, output);
-	pds$f64.serialize(_0.newDiameter, output);
-	pds$varint.serialize(_0.speed, output);
-	pds$varint.serialize(_0.portalTeleportBoundary, output);
-	pds$varint.serialize(_0.warningBlocks, output);
-	pds$varint.serialize(_0.warningTime, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$f64.serialize_bytes(_0.x, output);
+	pds$f64.serialize_bytes(_0.z, output);
+	pds$f64.serialize_bytes(_0.oldDiameter, output);
+	pds$f64.serialize_bytes(_0.newDiameter, output);
+	pds$varint.serialize_bytes(_0.speed, output);
+	pds$varint.serialize_bytes(_0.portalTeleportBoundary, output);
+	pds$varint.serialize_bytes(_0.warningBlocks, output);
+	pds$varint.serialize_bytes(_0.warningTime, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_x = pds$f64.deserialize(input);
-	const f_z = pds$f64.deserialize(input);
-	const f_oldDiameter = pds$f64.deserialize(input);
-	const f_newDiameter = pds$f64.deserialize(input);
-	const f_speed = pds$varint.deserialize(input);
-	const f_portalTeleportBoundary = pds$varint.deserialize(input);
-	const f_warningBlocks = pds$varint.deserialize(input);
-	const f_warningTime = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_x = pds$f64.deserialize_bytes(input);
+	const f_z = pds$f64.deserialize_bytes(input);
+	const f_oldDiameter = pds$f64.deserialize_bytes(input);
+	const f_newDiameter = pds$f64.deserialize_bytes(input);
+	const f_speed = pds$varint.deserialize_bytes(input);
+	const f_portalTeleportBoundary = pds$varint.deserialize_bytes(input);
+	const f_warningBlocks = pds$varint.deserialize_bytes(input);
+	const f_warningTime = pds$varint.deserialize_bytes(input);
 	return {
 		x: f_x,
 		z: f_z,
@@ -48,10 +48,17 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$f64.size_of(_0.x) + pds$f64.size_of(_0.z) +
-		pds$f64.size_of(_0.oldDiameter) + pds$f64.size_of(_0.newDiameter) +
-		pds$varint.size_of(_0.speed) +
-		pds$varint.size_of(_0.portalTeleportBoundary) +
-		pds$varint.size_of(_0.warningBlocks) + pds$varint.size_of(_0.warningTime);
+export function size_of_bytes(_0: Ty): number {
+	return pds$f64.size_of_bytes(_0.x) + pds$f64.size_of_bytes(_0.z) +
+		pds$f64.size_of_bytes(_0.oldDiameter) +
+		pds$f64.size_of_bytes(_0.newDiameter) + pds$varint.size_of_bytes(_0.speed) +
+		pds$varint.size_of_bytes(_0.portalTeleportBoundary) +
+		pds$varint.size_of_bytes(_0.warningBlocks) +
+		pds$varint.size_of_bytes(_0.warningTime);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

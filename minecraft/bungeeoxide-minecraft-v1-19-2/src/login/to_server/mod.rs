@@ -2,12 +2,14 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub mod packet;
 pub mod packet_login_start;
-pub mod packet_login_start_0;
+pub mod packet_login_start_signature_value;
+pub mod packet_login_start_signature_value_option;
 
 pub use self::packet::Packet;
 pub use self::packet_encryption_begin::Ty as PacketEncryptionBegin;
 pub use self::packet_login_plugin_response::Ty as PacketLoginPluginResponse;
 pub use self::packet_login_start::PacketLoginStart;
-pub use self::packet_login_start_0::PacketLoginStart0;
+pub use self::packet_login_start_signature_value::PacketLoginStartSignatureValue;
+pub use self::packet_login_start_signature_value_option::Ty as PacketLoginStartSignatureValueOption;
 pub use ::bungeeoxide_minecraft_v1_13::login::to_server::packet_login_plugin_response;
 pub use ::bungeeoxide_minecraft_v1_19::login::to_server::packet_encryption_begin;

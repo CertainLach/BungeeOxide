@@ -7,3 +7,8 @@ export type Ty = ReturnType<typeof pds_anonymousNbt.deserialize>;
 export const serialize = pds_anonymousNbt.serialize;
 export const deserialize = pds_anonymousNbt.deserialize;
 export const size_of = pds_anonymousNbt.size_of;
+export {
+	deserialize as deserialize_bytes,
+	serialize as serialize_bytes,
+	size_of as size_of_bytes,
+};

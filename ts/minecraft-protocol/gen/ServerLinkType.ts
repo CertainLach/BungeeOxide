@@ -17,8 +17,35 @@ export type Ty =
 	| { kind: "announcements" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
+export function virtual_tag(_0: Ty): pds$varint.Ty {
+	switch (_0.kind) {
+		case "bug_report":
+			return 0;
+		case "community_guidelines":
+			return 1;
+		case "support":
+			return 2;
+		case "status":
+			return 3;
+		case "feedback":
+			return 4;
+		case "community":
+			return 5;
+		case "website":
+			return 6;
+		case "forums":
+			return 7;
+		case "news":
+			return 8;
+		case "announcements":
+			return 9;
+		case "default":
+			return _0.tag;
+	}
+}
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
 	switch (_0.kind) {
 		case "bug_report":
 			return;
@@ -45,8 +72,8 @@ export function serialize(_0: Ty, output: Output): void {
 	}
 }
 
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
 	if (__tag === 0) {
 		return { kind: "bug_report" };
 	}
@@ -80,56 +107,35 @@ export function deserialize(input: Input): Ty {
 	return { kind: "default", tag: __tag };
 }
 
-export function size_of(_0: Ty): number {
+export function size_of_bytes(_0: Ty): number {
 	switch (_0.kind) {
 		case "bug_report":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "community_guidelines":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "support":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "status":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "feedback":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "community":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "website":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "forums":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "news":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "announcements":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
+			return pds$varint.size_of_bytes(virtual_tag(_0));
 	}
 }
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
-		case "bug_report":
-			return 0;
-		case "community_guidelines":
-			return 1;
-		case "support":
-			return 2;
-		case "status":
-			return 3;
-		case "feedback":
-			return 4;
-		case "community":
-			return 5;
-		case "website":
-			return 6;
-		case "forums":
-			return 7;
-		case "news":
-			return 8;
-		case "announcements":
-			return 9;
-		case "default":
-			return _0.tag;
-	}
-}
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

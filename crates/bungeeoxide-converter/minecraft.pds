@@ -5,360 +5,482 @@ package(v1_0_1) {
 	@!doc "Minecraft 1.0.1 protocol types"
 
 	include("pds/1.0.1.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_1) {
 	@!doc "Minecraft 1.1 protocol types"
 
 	include("pds/1.1.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_2_3) {
 	@!doc "Minecraft 1.2.3 protocol types"
 
 	include("pds/1.2.3.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_2_5) {
 	@!doc "Minecraft 1.2.5 protocol types"
 
 	include("pds/1.2.5.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_3_2) {
 	@!doc "Minecraft 1.3.2 protocol types"
 
 	include("pds/1.3.2.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_4_2) {
 	@!doc "Minecraft 1.4.2 protocol types"
 
 	include("pds/1.4.2.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_4_5) {
 	@!doc "Minecraft 1.4.5 protocol types"
 
 	include("pds/1.4.5.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_4_7) {
 	@!doc "Minecraft 1.4.7 protocol types"
 
 	include("pds/1.4.7.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_5_1) {
 	@!doc "Minecraft 1.5.1 protocol types"
 
 	include("pds/1.5.1.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_5_2) {
 	@!doc "Minecraft 1.5.2 protocol types"
 
 	include("pds/1.5.2.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_6_1) {
 	@!doc "Minecraft 1.6.1 protocol types"
 
 	include("pds/1.6.1.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_6_2) {
 	@!doc "Minecraft 1.6.2 protocol types"
 
 	include("pds/1.6.2.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_6_4) {
 	@!doc "Minecraft 1.6.4 protocol types"
 
 	include("pds/1.6.4.pds");
+
+	include("output/play.pds");
 };
 
 package(v1_7) {
 	@!doc "Minecraft 1.7 protocol types"
 
 	include("pds/1.7.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_8) {
 	@!doc "Minecraft 1.8 protocol types"
 
 	include("pds/1.8.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_9) {
 	@!doc "Minecraft 1.9 protocol types"
 
 	include("pds/1.9.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_9_2) {
 	@!doc "Minecraft 1.9.2 protocol types"
 
 	include("pds/1.9.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_9_4) {
 	@!doc "Minecraft 1.9.4 protocol types"
 
 	include("pds/1.9.4.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_10) {
 	@!doc "Minecraft 1.10 protocol types"
 
 	include("pds/1.10.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_11) {
 	@!doc "Minecraft 1.11 protocol types"
 
 	include("pds/1.11.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_12) {
 	@!doc "Minecraft 1.12 protocol types"
 
 	include("pds/1.12.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_12_1) {
 	@!doc "Minecraft 1.12.1 protocol types"
 
 	include("pds/1.12.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_12_2) {
 	@!doc "Minecraft 1.12.2 protocol types"
 
 	include("pds/1.12.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_13) {
 	@!doc "Minecraft 1.13 protocol types"
 
 	include("pds/1.13.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_13_1) {
 	@!doc "Minecraft 1.13.1 protocol types"
 
 	include("pds/1.13.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_13_2) {
 	@!doc "Minecraft 1.13.2 protocol types"
 
 	include("pds/1.13.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_14) {
 	@!doc "Minecraft 1.14 protocol types"
 
 	include("pds/1.14.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_14_1) {
 	@!doc "Minecraft 1.14.1 protocol types"
 
 	include("pds/1.14.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_14_3) {
 	@!doc "Minecraft 1.14.3 protocol types"
 
 	include("pds/1.14.3.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_14_4) {
 	@!doc "Minecraft 1.14.4 protocol types"
 
 	include("pds/1.14.4.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_15) {
 	@!doc "Minecraft 1.15 protocol types"
 
 	include("pds/1.15.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_15_1) {
 	@!doc "Minecraft 1.15.1 protocol types"
 
 	include("pds/1.15.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_15_2) {
 	@!doc "Minecraft 1.15.2 protocol types"
 
 	include("pds/1.15.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_16) {
 	@!doc "Minecraft 1.16 protocol types"
 
 	include("pds/1.16.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_16_1) {
 	@!doc "Minecraft 1.16.1 protocol types"
 
 	include("pds/1.16.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_16_2) {
 	@!doc "Minecraft 1.16.2 protocol types"
 
 	include("pds/1.16.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_17) {
 	@!doc "Minecraft 1.17 protocol types"
 
 	include("pds/1.17.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_17_1) {
 	@!doc "Minecraft 1.17.1 protocol types"
 
 	include("pds/1.17.1.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_18) {
 	@!doc "Minecraft 1.18 protocol types"
 
 	include("pds/1.18.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_18_2) {
 	@!doc "Minecraft 1.18.2 protocol types"
 
 	include("pds/1.18.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_19) {
 	@!doc "Minecraft 1.19 protocol types"
 
 	include("pds/1.19.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_19_2) {
 	@!doc "Minecraft 1.19.2 protocol types"
 
 	include("pds/1.19.2.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_19_3) {
 	@!doc "Minecraft 1.19.3 protocol types"
 
 	include("pds/1.19.3.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_19_4) {
 	@!doc "Minecraft 1.19.4 protocol types"
 
 	include("pds/1.19.4.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_20) {
 	@!doc "Minecraft 1.20 protocol types"
 
 	include("pds/1.20.pds");
+
+	include("output/netty.pds");
 };
 
 package(v1_20_2) {
 	@!doc "Minecraft 1.20.2 protocol types"
 
 	include("pds/1.20.2.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_20_3) {
 	@!doc "Minecraft 1.20.3 protocol types"
 
 	include("pds/1.20.3.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_20_5) {
 	@!doc "Minecraft 1.20.5 protocol types"
 
 	include("pds/1.20.5.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_1) {
 	@!doc "Minecraft 1.21.1 protocol types"
 
 	include("pds/1.21.1.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_3) {
 	@!doc "Minecraft 1.21.3 protocol types"
 
 	include("pds/1.21.3.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_4) {
 	@!doc "Minecraft 1.21.4 protocol types"
 
 	include("pds/1.21.4.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_5) {
 	@!doc "Minecraft 1.21.5 protocol types"
 
 	include("pds/1.21.5.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_6) {
 	@!doc "Minecraft 1.21.6 protocol types"
 
 	include("pds/1.21.6.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_8) {
 	@!doc "Minecraft 1.21.8 protocol types"
 
 	include("pds/1.21.8.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_9) {
 	@!doc "Minecraft 1.21.9 protocol types"
 
 	include("pds/1.21.9.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v1_21_11) {
 	@!doc "Minecraft 1.21.11 protocol types"
 
 	include("pds/1.21.11.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v26_1) {
 	@!doc "Minecraft 26.1 protocol types"
 
 	include("pds/26.1.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v26_2) {
 	@!doc "Minecraft 26.2 protocol types"
 
 	include("pds/26.2.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v26_3) {
 	@!doc "Minecraft 26.3 protocol types"
 
 	include("pds/26.3.pds");
+
+	include("output/configuration.pds");
 };
 
 package(v26_4_snapshot_10) {
 	@!doc "Minecraft 26.4-snapshot-10 protocol types"
 
 	include("pds/26.4-snapshot-10.pds");
+
+	include("output/configuration.pds");
+
+	include("output/view.pds");
 };
 
 package(convert) {

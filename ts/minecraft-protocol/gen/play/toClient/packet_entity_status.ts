@@ -10,17 +10,24 @@ export type Ty = {
 	entityStatus: pds$i8.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$i32.serialize(_0.entityId, output);
-	pds$i8.serialize(_0.entityStatus, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$i32.serialize_bytes(_0.entityId, output);
+	pds$i8.serialize_bytes(_0.entityStatus, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$i32.deserialize(input);
-	const f_entityStatus = pds$i8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$i32.deserialize_bytes(input);
+	const f_entityStatus = pds$i8.deserialize_bytes(input);
 	return { entityId: f_entityId, entityStatus: f_entityStatus };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$i32.size_of(_0.entityId) + pds$i8.size_of(_0.entityStatus);
+export function size_of_bytes(_0: Ty): number {
+	return pds$i32.size_of_bytes(_0.entityId) +
+		pds$i8.size_of_bytes(_0.entityStatus);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -2,29 +2,29 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$UUID from "../../UUID.ts";
+import * as pds$UUID_option from "../../UUID_option.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$array$inline_29 from "../../array/inline_29.ts";
-import * as pds$array$inline_45 from "../../array/inline_45.ts";
-import * as pds$array$inline_47 from "../../array/inline_47.ts";
-import * as pds$array$inline_48 from "../../array/inline_48.ts";
-import * as pds$array$inline_49 from "../../array/inline_49.ts";
 import * as pds$i32 from "../../i32.ts";
 import * as pds$i64 from "../../i64.ts";
-import * as pds$option_7 from "../../option_7.ts";
 import * as pds$packet_common_add_resource_pack from "../../packet_common_add_resource_pack.ts";
 import * as pds$packet_common_clear_dialog from "../../packet_common_clear_dialog.ts";
-import type * as pds$packet_common_custom_report_details_106 from "../../packet_common_custom_report_details_106.ts";
-import type * as pds$packet_common_select_known_packs_106 from "../../packet_common_select_known_packs_106.ts";
-import type * as pds$packet_common_server_links_107 from "../../packet_common_server_links_107.ts";
+import type * as pds$packet_common_custom_report_details_Value from "../../packet_common_custom_report_details_Value.ts";
+import * as pds$packet_common_custom_report_details_Value_array_inline_varint from "../../packet_common_custom_report_details_Value_array_inline_varint.ts";
+import type * as pds$packet_common_select_known_packs_Value from "../../packet_common_select_known_packs_Value.ts";
+import * as pds$packet_common_select_known_packs_Value_array_inline_varint from "../../packet_common_select_known_packs_Value_array_inline_varint.ts";
+import type * as pds$packet_common_server_links_Value from "../../packet_common_server_links_Value.ts";
+import * as pds$packet_common_server_links_Value_array_inline_varint from "../../packet_common_server_links_Value_array_inline_varint.ts";
 import * as pds$packet_common_store_cookie from "../../packet_common_store_cookie.ts";
 import * as pds$packet_common_transfer from "../../packet_common_transfer.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
+import * as pds$string_array_inline_varint from "../../string_array_inline_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$configuration$toClient$packet_custom_payload from "./packet_custom_payload.ts";
 import * as pds$configuration$toClient$packet_finish_configuration from "./packet_finish_configuration.ts";
 import * as pds$configuration$toClient$packet_registry_data from "./packet_registry_data.ts";
 import * as pds$configuration$toClient$packet_reset_chat from "./packet_reset_chat.ts";
-import type * as pds$configuration$toClient$packet_tags_0 from "./packet_tags_0.ts";
+import type * as pds$configuration$toClient$packet_tags_Value from "./packet_tags_Value.ts";
+import * as pds$configuration$toClient$packet_tags_Value_array_inline_varint from "./packet_tags_Value_array_inline_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty =
@@ -56,263 +56,26 @@ export type Ty =
 	| { kind: "store_cookie"; value: pds$packet_common_store_cookie.Ty }
 	| { kind: "transfer"; value: pds$packet_common_transfer.Ty }
 	| { kind: "feature_flags"; value: Array<string> }
-	| { kind: "tags"; value: Array<pds$configuration$toClient$packet_tags_0.Ty> }
+	| {
+		kind: "tags";
+		value: Array<pds$configuration$toClient$packet_tags_Value.Ty>;
+	}
 	| {
 		kind: "select_known_packs";
-		value: Array<pds$packet_common_select_known_packs_106.Ty>;
+		value: Array<pds$packet_common_select_known_packs_Value.Ty>;
 	}
 	| {
 		kind: "custom_report_details";
-		value: Array<pds$packet_common_custom_report_details_106.Ty>;
+		value: Array<pds$packet_common_custom_report_details_Value.Ty>;
 	}
 	| {
 		kind: "server_links";
-		value: Array<pds$packet_common_server_links_107.Ty>;
+		value: Array<pds$packet_common_server_links_Value.Ty>;
 	}
 	| { kind: "clear_dialog"; value: pds$packet_common_clear_dialog.Ty }
 	| { kind: "show_dialog"; value: pds$anonymousNbt.Ty }
 	| { kind: "code_of_conduct"; value: string }
 	| { kind: "default"; tag: pds$varint.Ty };
-
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(virtual_tag(_0), output);
-	switch (_0.kind) {
-		case "cookie_request":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "custom_payload":
-			pds$configuration$toClient$packet_custom_payload.serialize(_0.value, output);
-			return;
-		case "disconnect":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "finish_configuration":
-			pds$configuration$toClient$packet_finish_configuration.serialize(_0.value, output);
-			return;
-		case "keep_alive":
-			pds$i64.serialize(_0.value, output);
-			return;
-		case "ping":
-			pds$i32.serialize(_0.value, output);
-			return;
-		case "reset_chat":
-			pds$configuration$toClient$packet_reset_chat.serialize(_0.value, output);
-			return;
-		case "registry_data":
-			pds$configuration$toClient$packet_registry_data.serialize(_0.value, output);
-			return;
-		case "remove_resource_pack":
-			pds$option_7.serialize(_0.value, output);
-			return;
-		case "add_resource_pack":
-			pds$packet_common_add_resource_pack.serialize(_0.value, output);
-			return;
-		case "store_cookie":
-			pds$packet_common_store_cookie.serialize(_0.value, output);
-			return;
-		case "transfer":
-			pds$packet_common_transfer.serialize(_0.value, output);
-			return;
-		case "feature_flags":
-			pds$array$inline_29.serialize(_0.value, output);
-			return;
-		case "tags":
-			pds$array$inline_45.serialize(_0.value, output);
-			return;
-		case "select_known_packs":
-			pds$array$inline_48.serialize(_0.value, output);
-			return;
-		case "custom_report_details":
-			pds$array$inline_47.serialize(_0.value, output);
-			return;
-		case "server_links":
-			pds$array$inline_49.serialize(_0.value, output);
-			return;
-		case "clear_dialog":
-			pds$packet_common_clear_dialog.serialize(_0.value, output);
-			return;
-		case "show_dialog":
-			pds$anonymousNbt.serialize(_0.value, output);
-			return;
-		case "code_of_conduct":
-			pds$pstring_39.serialize(_0.value, output);
-			return;
-		case "default":
-			return;
-	}
-}
-
-export function deserialize(input: Input): Ty {
-	const __tag = pds$varint.deserialize(input);
-	if (__tag === 0) {
-		return { kind: "cookie_request", value: pds$pstring_39.deserialize(input) };
-	}
-	if (__tag === 1) {
-		return {
-			kind: "custom_payload",
-			value: pds$configuration$toClient$packet_custom_payload.deserialize(input),
-		};
-	}
-	if (__tag === 2) {
-		return { kind: "disconnect", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 3) {
-		return {
-			kind: "finish_configuration",
-			value: pds$configuration$toClient$packet_finish_configuration.deserialize(input),
-		};
-	}
-	if (__tag === 4) {
-		return { kind: "keep_alive", value: pds$i64.deserialize(input) };
-	}
-	if (__tag === 5) {
-		return { kind: "ping", value: pds$i32.deserialize(input) };
-	}
-	if (__tag === 6) {
-		return {
-			kind: "reset_chat",
-			value: pds$configuration$toClient$packet_reset_chat.deserialize(input),
-		};
-	}
-	if (__tag === 7) {
-		return {
-			kind: "registry_data",
-			value: pds$configuration$toClient$packet_registry_data.deserialize(input),
-		};
-	}
-	if (__tag === 8) {
-		return {
-			kind: "remove_resource_pack",
-			value: pds$option_7.deserialize(input),
-		};
-	}
-	if (__tag === 9) {
-		return {
-			kind: "add_resource_pack",
-			value: pds$packet_common_add_resource_pack.deserialize(input),
-		};
-	}
-	if (__tag === 10) {
-		return {
-			kind: "store_cookie",
-			value: pds$packet_common_store_cookie.deserialize(input),
-		};
-	}
-	if (__tag === 11) {
-		return {
-			kind: "transfer",
-			value: pds$packet_common_transfer.deserialize(input),
-		};
-	}
-	if (__tag === 12) {
-		return {
-			kind: "feature_flags",
-			value: pds$array$inline_29.deserialize(input),
-		};
-	}
-	if (__tag === 13) {
-		return { kind: "tags", value: pds$array$inline_45.deserialize(input) };
-	}
-	if (__tag === 14) {
-		return {
-			kind: "select_known_packs",
-			value: pds$array$inline_48.deserialize(input),
-		};
-	}
-	if (__tag === 15) {
-		return {
-			kind: "custom_report_details",
-			value: pds$array$inline_47.deserialize(input),
-		};
-	}
-	if (__tag === 16) {
-		return {
-			kind: "server_links",
-			value: pds$array$inline_49.deserialize(input),
-		};
-	}
-	if (__tag === 17) {
-		return {
-			kind: "clear_dialog",
-			value: pds$packet_common_clear_dialog.deserialize(input),
-		};
-	}
-	if (__tag === 18) {
-		return { kind: "show_dialog", value: pds$anonymousNbt.deserialize(input) };
-	}
-	if (__tag === 19) {
-		return {
-			kind: "code_of_conduct",
-			value: pds$pstring_39.deserialize(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
-}
-
-export function size_of(_0: Ty): number {
-	switch (_0.kind) {
-		case "cookie_request":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "custom_payload":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$configuration$toClient$packet_custom_payload.size_of(_0.value);
-		case "disconnect":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "finish_configuration":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$configuration$toClient$packet_finish_configuration.size_of(_0.value);
-		case "keep_alive":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i64.size_of(_0.value);
-		case "ping":
-			return pds$varint.size_of(virtual_tag(_0)) + pds$i32.size_of(_0.value);
-		case "reset_chat":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$configuration$toClient$packet_reset_chat.size_of(_0.value);
-		case "registry_data":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$configuration$toClient$packet_registry_data.size_of(_0.value);
-		case "remove_resource_pack":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$option_7.size_of(_0.value);
-		case "add_resource_pack":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_add_resource_pack.size_of(_0.value);
-		case "store_cookie":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_store_cookie.size_of(_0.value);
-		case "transfer":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_transfer.size_of(_0.value);
-		case "feature_flags":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_29.size_of(_0.value);
-		case "tags":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_45.size_of(_0.value);
-		case "select_known_packs":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_48.size_of(_0.value);
-		case "custom_report_details":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_47.size_of(_0.value);
-		case "server_links":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$array$inline_49.size_of(_0.value);
-		case "clear_dialog":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$packet_common_clear_dialog.size_of(_0.value);
-		case "show_dialog":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of(_0.value);
-		case "code_of_conduct":
-			return pds$varint.size_of(virtual_tag(_0)) +
-				pds$pstring_39.size_of(_0.value);
-		case "default":
-			return pds$varint.size_of(virtual_tag(_0));
-	}
-}
 
 export function virtual_tag(_0: Ty): pds$varint.Ty {
 	switch (_0.kind) {
@@ -360,3 +123,273 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 			return _0.tag;
 	}
 }
+
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(virtual_tag(_0), output);
+	switch (_0.kind) {
+		case "cookie_request":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "custom_payload":
+			pds$configuration$toClient$packet_custom_payload.serialize_bytes(_0.value, output);
+			return;
+		case "disconnect":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "finish_configuration":
+			pds$configuration$toClient$packet_finish_configuration.serialize_bytes(_0.value, output);
+			return;
+		case "keep_alive":
+			pds$i64.serialize_bytes(_0.value, output);
+			return;
+		case "ping":
+			pds$i32.serialize_bytes(_0.value, output);
+			return;
+		case "reset_chat":
+			pds$configuration$toClient$packet_reset_chat.serialize_bytes(_0.value, output);
+			return;
+		case "registry_data":
+			pds$configuration$toClient$packet_registry_data.serialize_bytes(_0.value, output);
+			return;
+		case "remove_resource_pack":
+			pds$UUID_option.serialize_bytes(_0.value, output);
+			return;
+		case "add_resource_pack":
+			pds$packet_common_add_resource_pack.serialize_bytes(_0.value, output);
+			return;
+		case "store_cookie":
+			pds$packet_common_store_cookie.serialize_bytes(_0.value, output);
+			return;
+		case "transfer":
+			pds$packet_common_transfer.serialize_bytes(_0.value, output);
+			return;
+		case "feature_flags":
+			pds$string_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "tags":
+			pds$configuration$toClient$packet_tags_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "select_known_packs":
+			pds$packet_common_select_known_packs_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "custom_report_details":
+			pds$packet_common_custom_report_details_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "server_links":
+			pds$packet_common_server_links_Value_array_inline_varint.serialize_bytes(_0.value, output);
+			return;
+		case "clear_dialog":
+			pds$packet_common_clear_dialog.serialize_bytes(_0.value, output);
+			return;
+		case "show_dialog":
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
+			return;
+		case "code_of_conduct":
+			pds$pstring_varint.serialize_bytes(_0.value, output);
+			return;
+		case "default":
+			return;
+	}
+}
+
+export function deserialize_bytes(input: Input): Ty {
+	const __tag = pds$varint.deserialize_bytes(input);
+	if (__tag === 0) {
+		return {
+			kind: "cookie_request",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 1) {
+		return {
+			kind: "custom_payload",
+			value: pds$configuration$toClient$packet_custom_payload.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 2) {
+		return {
+			kind: "disconnect",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 3) {
+		return {
+			kind: "finish_configuration",
+			value: pds$configuration$toClient$packet_finish_configuration.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 4) {
+		return { kind: "keep_alive", value: pds$i64.deserialize_bytes(input) };
+	}
+	if (__tag === 5) {
+		return { kind: "ping", value: pds$i32.deserialize_bytes(input) };
+	}
+	if (__tag === 6) {
+		return {
+			kind: "reset_chat",
+			value: pds$configuration$toClient$packet_reset_chat.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 7) {
+		return {
+			kind: "registry_data",
+			value: pds$configuration$toClient$packet_registry_data.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 8) {
+		return {
+			kind: "remove_resource_pack",
+			value: pds$UUID_option.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 9) {
+		return {
+			kind: "add_resource_pack",
+			value: pds$packet_common_add_resource_pack.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 10) {
+		return {
+			kind: "store_cookie",
+			value: pds$packet_common_store_cookie.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 11) {
+		return {
+			kind: "transfer",
+			value: pds$packet_common_transfer.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 12) {
+		return {
+			kind: "feature_flags",
+			value: pds$string_array_inline_varint.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 13) {
+		return {
+			kind: "tags",
+			value: pds$configuration$toClient$packet_tags_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 14) {
+		return {
+			kind: "select_known_packs",
+			value: pds$packet_common_select_known_packs_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 15) {
+		return {
+			kind: "custom_report_details",
+			value: pds$packet_common_custom_report_details_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 16) {
+		return {
+			kind: "server_links",
+			value: pds$packet_common_server_links_Value_array_inline_varint.deserialize_bytes(
+				input,
+			),
+		};
+	}
+	if (__tag === 17) {
+		return {
+			kind: "clear_dialog",
+			value: pds$packet_common_clear_dialog.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 18) {
+		return {
+			kind: "show_dialog",
+			value: pds$anonymousNbt.deserialize_bytes(input),
+		};
+	}
+	if (__tag === 19) {
+		return {
+			kind: "code_of_conduct",
+			value: pds$pstring_varint.deserialize_bytes(input),
+		};
+	}
+	return { kind: "default", tag: __tag };
+}
+
+export function size_of_bytes(_0: Ty): number {
+	switch (_0.kind) {
+		case "cookie_request":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "custom_payload":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$configuration$toClient$packet_custom_payload.size_of_bytes(_0.value);
+		case "disconnect":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "finish_configuration":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$configuration$toClient$packet_finish_configuration.size_of_bytes(_0.value);
+		case "keep_alive":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i64.size_of_bytes(_0.value);
+		case "ping":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$i32.size_of_bytes(_0.value);
+		case "reset_chat":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$configuration$toClient$packet_reset_chat.size_of_bytes(_0.value);
+		case "registry_data":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$configuration$toClient$packet_registry_data.size_of_bytes(_0.value);
+		case "remove_resource_pack":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$UUID_option.size_of_bytes(_0.value);
+		case "add_resource_pack":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_add_resource_pack.size_of_bytes(_0.value);
+		case "store_cookie":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_store_cookie.size_of_bytes(_0.value);
+		case "transfer":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_transfer.size_of_bytes(_0.value);
+		case "feature_flags":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$string_array_inline_varint.size_of_bytes(_0.value);
+		case "tags":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$configuration$toClient$packet_tags_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "select_known_packs":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_select_known_packs_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "custom_report_details":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_custom_report_details_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "server_links":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_server_links_Value_array_inline_varint.size_of_bytes(_0.value);
+		case "clear_dialog":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$packet_common_clear_dialog.size_of_bytes(_0.value);
+		case "show_dialog":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
+		case "code_of_conduct":
+			return pds$varint.size_of_bytes(virtual_tag(_0)) +
+				pds$pstring_varint.size_of_bytes(_0.value);
+		case "default":
+			return pds$varint.size_of_bytes(virtual_tag(_0));
+	}
+}
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

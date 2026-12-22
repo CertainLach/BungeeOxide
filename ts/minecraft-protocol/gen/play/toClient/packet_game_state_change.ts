@@ -2,26 +2,35 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$f32 from "../../f32.ts";
-import * as pds$play$toClient$packet_game_state_change_18 from "./packet_game_state_change_18.ts";
+import * as pds$play$toClient$packet_game_state_change_reason from "./packet_game_state_change_reason.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	reason: pds$play$toClient$packet_game_state_change_18.Ty;
+	reason: pds$play$toClient$packet_game_state_change_reason.Ty;
 	gameMode: pds$f32.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$play$toClient$packet_game_state_change_18.serialize(_0.reason, output);
-	pds$f32.serialize(_0.gameMode, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$play$toClient$packet_game_state_change_reason.serialize_bytes(
+		_0.reason,
+		output,
+	);
+	pds$f32.serialize_bytes(_0.gameMode, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_reason = pds$play$toClient$packet_game_state_change_18.deserialize(input);
-	const f_gameMode = pds$f32.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_reason = pds$play$toClient$packet_game_state_change_reason.deserialize_bytes(input);
+	const f_gameMode = pds$f32.deserialize_bytes(input);
 	return { reason: f_reason, gameMode: f_gameMode };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$play$toClient$packet_game_state_change_18.size_of(_0.reason) +
-		pds$f32.size_of(_0.gameMode);
+export function size_of_bytes(_0: Ty): number {
+	return pds$play$toClient$packet_game_state_change_reason.size_of_bytes(_0.reason) +
+		pds$f32.size_of_bytes(_0.gameMode);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

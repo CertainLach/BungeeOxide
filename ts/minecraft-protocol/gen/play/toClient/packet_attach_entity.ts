@@ -9,17 +9,24 @@ export type Ty = {
 	vehicleId: pds$i32.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$i32.serialize(_0.entityId, output);
-	pds$i32.serialize(_0.vehicleId, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$i32.serialize_bytes(_0.entityId, output);
+	pds$i32.serialize_bytes(_0.vehicleId, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$i32.deserialize(input);
-	const f_vehicleId = pds$i32.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$i32.deserialize_bytes(input);
+	const f_vehicleId = pds$i32.deserialize_bytes(input);
 	return { entityId: f_entityId, vehicleId: f_vehicleId };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$i32.size_of(_0.entityId) + pds$i32.size_of(_0.vehicleId);
+export function size_of_bytes(_0: Ty): number {
+	return pds$i32.size_of_bytes(_0.entityId) +
+		pds$i32.size_of_bytes(_0.vehicleId);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

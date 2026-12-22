@@ -15,27 +15,31 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
 pub mod entity_metadata;
-pub mod entity_metadata_0;
-pub mod entity_metadata_2;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_2;
-pub mod entity_metadata_item_3;
-pub mod entity_metadata_item_4;
+pub mod entity_metadata_item_v5;
+pub mod entity_metadata_item_v5_default;
+pub mod entity_metadata_item_v6;
+pub mod entity_metadata_value;
+pub mod entity_metadata_value_anon;
 pub mod play;
 
 pub use self::entity_metadata::Ty as EntityMetadata;
-pub use self::entity_metadata_0::EntityMetadata0;
-pub use self::entity_metadata_2::EntityMetadata2;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_2::EntityMetadataItem2;
-pub use self::entity_metadata_item_3::EntityMetadataItem3;
-pub use self::entity_metadata_item_4::EntityMetadataItem4;
+pub use self::entity_metadata_item_v5::EntityMetadataItemV5;
+pub use self::entity_metadata_item_v5_default::EntityMetadataItemV5Default;
+pub use self::entity_metadata_item_v6::EntityMetadataItemV6;
+pub use self::entity_metadata_value::EntityMetadataValue;
+pub use self::entity_metadata_value_anon::EntityMetadataValueAnon;
 pub use self::position_ibi::Ty as PositionIbi;
 pub use self::position_iii::Ty as PositionIii;
 pub use self::position_isi::Ty as PositionIsi;

@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$SlotComponent from "./SlotComponent.ts";
-import * as pds$array$inline_15 from "./array/inline_15.ts";
-import * as pds$array$inline_31 from "./array/inline_31.ts";
+import * as pds$SlotComponent_array_inline_varint from "./SlotComponent_array_inline_varint.ts";
+import * as pds$varint_array_inline_varint from "./varint_array_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -11,18 +11,27 @@ export type Ty = {
 	partialMatchers: Int32Array;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$array$inline_15.serialize(_0.exactMatchers, output);
-	pds$array$inline_31.serialize(_0.partialMatchers, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$SlotComponent_array_inline_varint.serialize_bytes(
+		_0.exactMatchers,
+		output,
+	);
+	pds$varint_array_inline_varint.serialize_bytes(_0.partialMatchers, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_exactMatchers = pds$array$inline_15.deserialize(input);
-	const f_partialMatchers = pds$array$inline_31.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_exactMatchers = pds$SlotComponent_array_inline_varint.deserialize_bytes(input);
+	const f_partialMatchers = pds$varint_array_inline_varint.deserialize_bytes(input);
 	return { exactMatchers: f_exactMatchers, partialMatchers: f_partialMatchers };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$array$inline_15.size_of(_0.exactMatchers) +
-		pds$array$inline_31.size_of(_0.partialMatchers);
+export function size_of_bytes(_0: Ty): number {
+	return pds$SlotComponent_array_inline_varint.size_of_bytes(_0.exactMatchers) +
+		pds$varint_array_inline_varint.size_of_bytes(_0.partialMatchers);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

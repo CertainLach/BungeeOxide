@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$option_8 from "../../option_8.ts";
+import * as pds$anonymousNbt_option from "../../anonymousNbt_option.ts";
 import * as pds$play$toClient$ChatTypesHolder from "./ChatTypesHolder.ts";
 import type { Input, Output } from "../../../pds.ts";
 
@@ -13,23 +13,30 @@ export type Ty = {
 	target: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize(_0.message, output);
-	pds$play$toClient$ChatTypesHolder.serialize(_0.type, output);
-	pds$anonymousNbt.serialize(_0.name, output);
-	pds$option_8.serialize(_0.target, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(_0.message, output);
+	pds$play$toClient$ChatTypesHolder.serialize_bytes(_0.type, output);
+	pds$anonymousNbt.serialize_bytes(_0.name, output);
+	pds$anonymousNbt_option.serialize_bytes(_0.target, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_message = pds$anonymousNbt.deserialize(input);
-	const f_type = pds$play$toClient$ChatTypesHolder.deserialize(input);
-	const f_name = pds$anonymousNbt.deserialize(input);
-	const f_target = pds$option_8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_message = pds$anonymousNbt.deserialize_bytes(input);
+	const f_type = pds$play$toClient$ChatTypesHolder.deserialize_bytes(input);
+	const f_name = pds$anonymousNbt.deserialize_bytes(input);
+	const f_target = pds$anonymousNbt_option.deserialize_bytes(input);
 	return { message: f_message, type: f_type, name: f_name, target: f_target };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$anonymousNbt.size_of(_0.message) +
-		pds$play$toClient$ChatTypesHolder.size_of(_0.type) +
-		pds$anonymousNbt.size_of(_0.name) + pds$option_8.size_of(_0.target);
+export function size_of_bytes(_0: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(_0.message) +
+		pds$play$toClient$ChatTypesHolder.size_of_bytes(_0.type) +
+		pds$anonymousNbt.size_of_bytes(_0.name) +
+		pds$anonymousNbt_option.size_of_bytes(_0.target);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -10,18 +10,24 @@ export type Ty = {
 	recipeDisplay: pds$play$toClient$RecipeDisplay.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.windowId, output);
-	pds$play$toClient$RecipeDisplay.serialize(_0.recipeDisplay, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.windowId, output);
+	pds$play$toClient$RecipeDisplay.serialize_bytes(_0.recipeDisplay, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize(input);
-	const f_recipeDisplay = pds$play$toClient$RecipeDisplay.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_windowId = pds$varint.deserialize_bytes(input);
+	const f_recipeDisplay = pds$play$toClient$RecipeDisplay.deserialize_bytes(input);
 	return { windowId: f_windowId, recipeDisplay: f_recipeDisplay };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.windowId) +
-		pds$play$toClient$RecipeDisplay.size_of(_0.recipeDisplay);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.windowId) +
+		pds$play$toClient$RecipeDisplay.size_of_bytes(_0.recipeDisplay);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

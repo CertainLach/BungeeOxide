@@ -54,7 +54,7 @@ fn roundtrip_inline_tag_mapper() {
 fn roundtrip_merged_mapper_switch() {
 	// SlotComponent_57: a mapper+switch merged into one self-contained inline-tag
 	// union (mixed void / payload arms).
-	use v1_21_11::slot_component_13 as t;
+	use v1_21_11::slot_component_attribute_modifiers_value_display as t;
 	let v = t::Ty::Hidden; // tag 1, void payload
 	let mut out = Output::new();
 	t::serialize(&v, &mut out).unwrap();
@@ -80,7 +80,7 @@ fn scalar_tag_merged_into_union() {
 
 #[test]
 fn option_tag_derived_from_union() {
-	use v1_20_3::play::to_client::packet_scoreboard_score_31 as styling;
+	use v1_20_3::play::to_client::packet_scoreboard_score_styling as styling;
 	use v1_21_11::play::to_client::packet_scoreboard_score as t;
 	let end = bungeeoxide_nbt::Tag {
 		value: bungeeoxide_nbt::Payload::End,

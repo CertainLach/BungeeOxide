@@ -15,53 +15,60 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
-pub mod array;
 pub mod entity_metadata;
-pub mod entity_metadata_1;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_1;
-pub mod entity_metadata_item_2;
+pub mod entity_metadata_item_v16;
+pub mod entity_metadata_item_v8;
+pub mod entity_metadata_value;
 pub mod handshaking;
 pub mod login;
 pub mod minecraft_smelting_format;
-pub mod option_10;
-pub mod option_127;
 pub mod particle;
 pub mod particle_data;
-pub mod particle_data_2;
+pub mod particle_data_v14;
 pub mod play;
 pub mod position;
+pub mod position_array_inline_varint;
+pub mod position_array_inline_varint_option;
+pub mod position_option;
 pub mod status;
-pub mod tags_2;
+pub mod tags_value;
+pub mod tags_value_array_inline_varint;
 pub mod view;
 
 pub use self::byte_array::Ty as ByteArray;
 pub use self::command_node::Ty as CommandNode;
 pub use self::entity_metadata::Ty as EntityMetadata;
-pub use self::entity_metadata_1::EntityMetadata1;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_1::EntityMetadataItem1;
-pub use self::entity_metadata_item_2::EntityMetadataItem2;
+pub use self::entity_metadata_item_v8::EntityMetadataItemV8;
+pub use self::entity_metadata_item_v16::EntityMetadataItemV16;
+pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::ingredient::Ty as Ingredient;
 pub use self::minecraft_smelting_format::MinecraftSmeltingFormat;
-pub use self::option_10::Ty as Option10;
-pub use self::option_127::Ty as Option127;
 pub use self::particle::Particle;
 pub use self::particle_data::ParticleData;
-pub use self::particle_data_2::ParticleData2;
+pub use self::particle_data_v14::ParticleDataV14;
 pub use self::position::Position;
+pub use self::position_array_inline_varint::Ty as PositionArrayInlineVarint;
+pub use self::position_array_inline_varint_option::Ty as PositionArrayInlineVarintOption;
+pub use self::position_option::Ty as PositionOption;
 pub use self::slot::Ty as Slot;
 pub use self::string::Ty as String;
-pub use self::tags_2::Tags2;
+pub use self::tags_value::TagsValue;
+pub use self::tags_value_array_inline_varint::Ty as TagsValueArrayInlineVarint;
 pub use self::vec3i16::Ty as Vec3i16;
-pub use ::bungeeoxide_minecraft_root::buffer::inline_3 as byte_array;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as string;
+pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
 pub use ::bungeeoxide_minecraft_v1_13::command_node;
-pub use ::bungeeoxide_minecraft_v1_13_2::array::inline_37 as ingredient;
 pub use ::bungeeoxide_minecraft_v1_13_2::slot;
+pub use ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint as ingredient;

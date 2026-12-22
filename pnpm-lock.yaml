@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@deltarocks/pds-bytes-runtime':
-      specifier: ^0.1.0
-      version: 0.1.0
+      specifier: ^0.2.4
+      version: 0.2.4
     '@std/assert':
       specifier: jsr:^1.0.19
       version: 1.0.19
@@ -28,7 +28,7 @@ importers:
     dependencies:
       '@deltarocks/pds-bytes-runtime':
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.2.4
       '@std/assert':
         specifier: 'catalog:'
         version: '@jsr/std__assert@1.0.19'
@@ -39,7 +39,7 @@ importers:
     dependencies:
       '@deltarocks/pds-bytes-runtime':
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.2.4
       '@std/assert':
         specifier: 'catalog:'
         version: '@jsr/std__assert@1.0.19'
@@ -50,7 +50,7 @@ importers:
     dependencies:
       '@deltarocks/pds-bytes-runtime':
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.2.4
       '@std/assert':
         specifier: 'catalog:'
         version: '@jsr/std__assert@1.0.19'
@@ -208,8 +208,8 @@ packages:
     resolution: {integrity: sha512-uXt6qt2f5G61jZwNIzK1RKu7l5Xjt1VXtPPOGuVveha9fxbx0QM94U1kM4pFZKTRLjWK+X8vmwjwbIemJjiQTA==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@deltarocks/pds-bytes-runtime@0.1.0':
-    resolution: {integrity: sha512-Pdb7yl+AjG68bNvr9Xso8toRLRD3l7lnGui1i1CsFfG6tn2u37HC4ftXMjCTyGjY0L9UAJdCbBnc5zrVX+gupg==, tarball: https://registry.npmjs.org/@deltarocks/pds-bytes-runtime/-/pds-bytes-runtime-0.1.0.tgz}
+  '@deltarocks/pds-bytes-runtime@0.2.4':
+    resolution: {integrity: sha512-QvBN4kXV+v9vrhXC013CnXY++5jzjxEm8kt1CxykU+enGnbkCiIaDguEeDi5U3g9AJ1pdpzt1+2PbuIqfDbvog==, tarball: https://registry.npmjs.org/@deltarocks/pds-bytes-runtime/-/pds-bytes-runtime-0.2.4.tgz}
 
   '@deltarocks/raphus@0.1.1':
     resolution: {integrity: sha512-TwP/a6PLKVBCFsmZOu6NBTk/lTJOn4JCHLvzIhVrQ2Q0ezf3xmcAM0FZOb3W/jq31jzxuPZVturijBT6maPUaQ==, tarball: https://registry.npmjs.org/@deltarocks/raphus/-/raphus-0.1.1.tgz}
@@ -522,7 +522,7 @@ snapshots:
       '@babel/helper-string-parser': 8.1.2
       '@babel/helper-validator-identifier': 8.0.6
 
-  '@deltarocks/pds-bytes-runtime@0.1.0': {}
+  '@deltarocks/pds-bytes-runtime@0.2.4': {}
 
   '@deltarocks/raphus@0.1.1':
     dependencies:

@@ -1,40 +1,14 @@
 @!classic_protocol [0]
 
-@specializer buffer
-def_native(buffer) {
-	variant(inline) {
-		type(Count);
-	};
+import("specializer:bytes", u8);
 
-	variant(sized) {
-		argument(count);
-
-		virtual_field(size) => varint;
-	};
-};
+import("specializer:protodef", buffer, container, union);
 
 @scalar string def_native(classicString);
 
-@specializer container
-def_native(container) {
-	body {
-		item(field) {
-			type(Value);
-		};
+@encoding bytes::be @scalar i16 def_native(i16);
 
-		item(virtual_field) {
-			argument(value);
-
-			type(Value);
-		};
-	};
-};
-
-@encoding be @scalar i16 def_native(i16);
-
-@encoding be @scalar i32 def_native(i32);
-
-@encoding be @scalar i8 def_native(i8);
+@encoding bytes::be @scalar i32 def_native(i32);
 
 def(blockPosition) => container {
 	field(x) => u16;
@@ -66,40 +40,7 @@ def(position) => container {
 	field(z) => i16;
 };
 
-@specializer union
-def_native(union) {
-	body {
-		item(variant) {
-			argument(match);
-
-			type(Value) => void;
-		};
-
-		item(default) {
-			anonymous;
-
-			type(Value) => void;
-		};
-	};
-
-	variant(external) {
-		argument(tag);
-	};
-
-	variant(inline) {
-		type(Tag);
-	};
-};
-
-@encoding be @scalar u16 def_native(u16);
-
-@encoding be @scalar u8 def_native(u8);
-
-@encoding varint @scalar i32 def_native(varint);
-
-def_native(void) {
-	is_void;
-};
+@encoding bytes::be @scalar u16 def_native(u16);
 
 namespace(play) {
 	namespace(toClient) {

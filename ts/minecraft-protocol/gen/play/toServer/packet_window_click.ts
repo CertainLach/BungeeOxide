@@ -2,12 +2,12 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$HashedSlot from "../../HashedSlot.ts";
-import * as pds$array$inline_68 from "../../array/inline_68.ts";
+import * as pds$HashedSlot_option from "../../HashedSlot_option.ts";
 import * as pds$i16 from "../../i16.ts";
 import * as pds$i8 from "../../i8.ts";
-import * as pds$option_2 from "../../option_2.ts";
 import * as pds$varint from "../../varint.ts";
-import type * as pds$play$toServer$packet_window_click_1 from "./packet_window_click_1.ts";
+import type * as pds$play$toServer$packet_window_click_changedSlots_Value from "./packet_window_click_changedSlots_Value.ts";
+import * as pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint from "./packet_window_click_changedSlots_Value_array_inline_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -16,28 +16,33 @@ export type Ty = {
 	slot: pds$i16.Ty;
 	mouseButton: pds$i8.Ty;
 	mode: pds$varint.Ty;
-	changedSlots: Array<pds$play$toServer$packet_window_click_1.Ty>;
+	changedSlots: Array<pds$play$toServer$packet_window_click_changedSlots_Value.Ty>;
 	cursorItem: pds$HashedSlot.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.windowId, output);
-	pds$varint.serialize(_0.stateId, output);
-	pds$i16.serialize(_0.slot, output);
-	pds$i8.serialize(_0.mouseButton, output);
-	pds$varint.serialize(_0.mode, output);
-	pds$array$inline_68.serialize(_0.changedSlots, output);
-	pds$option_2.serialize(_0.cursorItem, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.windowId, output);
+	pds$varint.serialize_bytes(_0.stateId, output);
+	pds$i16.serialize_bytes(_0.slot, output);
+	pds$i8.serialize_bytes(_0.mouseButton, output);
+	pds$varint.serialize_bytes(_0.mode, output);
+	pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.serialize_bytes(
+		_0.changedSlots,
+		output,
+	);
+	pds$HashedSlot_option.serialize_bytes(_0.cursorItem, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize(input);
-	const f_stateId = pds$varint.deserialize(input);
-	const f_slot = pds$i16.deserialize(input);
-	const f_mouseButton = pds$i8.deserialize(input);
-	const f_mode = pds$varint.deserialize(input);
-	const f_changedSlots = pds$array$inline_68.deserialize(input);
-	const f_cursorItem = pds$option_2.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_windowId = pds$varint.deserialize_bytes(input);
+	const f_stateId = pds$varint.deserialize_bytes(input);
+	const f_slot = pds$i16.deserialize_bytes(input);
+	const f_mouseButton = pds$i8.deserialize_bytes(input);
+	const f_mode = pds$varint.deserialize_bytes(input);
+	const f_changedSlots = pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.deserialize_bytes(
+		input,
+	);
+	const f_cursorItem = pds$HashedSlot_option.deserialize_bytes(input);
 	return {
 		windowId: f_windowId,
 		stateId: f_stateId,
@@ -49,9 +54,18 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.windowId) + pds$varint.size_of(_0.stateId) +
-		pds$i16.size_of(_0.slot) + pds$i8.size_of(_0.mouseButton) +
-		pds$varint.size_of(_0.mode) + pds$array$inline_68.size_of(_0.changedSlots) +
-		pds$option_2.size_of(_0.cursorItem);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.windowId) +
+		pds$varint.size_of_bytes(_0.stateId) + pds$i16.size_of_bytes(_0.slot) +
+		pds$i8.size_of_bytes(_0.mouseButton) + pds$varint.size_of_bytes(_0.mode) +
+		pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.size_of_bytes(
+			_0.changedSlots,
+		) +
+		pds$HashedSlot_option.size_of_bytes(_0.cursorItem);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

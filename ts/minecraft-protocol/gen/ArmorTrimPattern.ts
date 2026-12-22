@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "./anonymousNbt.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -12,20 +12,27 @@ export type Ty = {
 	decal: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.assetId, output);
-	pds$anonymousNbt.serialize(_0.description, output);
-	pds$bool.serialize(_0.decal, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.assetId, output);
+	pds$anonymousNbt.serialize_bytes(_0.description, output);
+	pds$bool.serialize_bytes(_0.decal, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_assetId = pds$pstring_39.deserialize(input);
-	const f_description = pds$anonymousNbt.deserialize(input);
-	const f_decal = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
+	const f_description = pds$anonymousNbt.deserialize_bytes(input);
+	const f_decal = pds$bool.deserialize_bytes(input);
 	return { assetId: f_assetId, description: f_description, decal: f_decal };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.assetId) +
-		pds$anonymousNbt.size_of(_0.description) + pds$bool.size_of(_0.decal);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.assetId) +
+		pds$anonymousNbt.size_of_bytes(_0.description) +
+		pds$bool.size_of_bytes(_0.decal);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

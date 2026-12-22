@@ -1,5 +1,15 @@
 pub mod pds_nbt {
-	pub use crate::generated::entry::*;
+	use crate::generated::entry;
+	use crate::pds::{Input, Output, Result};
+	pub use entry::*;
+
+	pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
+		Ok(entry::serialize(_0, output)?)
+	}
+
+	pub fn deserialize(input: &mut Input) -> Result<Ty> {
+		Ok(entry::deserialize(input)?)
+	}
 }
 
 pub mod pds_optionalNbt {
@@ -10,7 +20,7 @@ pub mod pds_optionalNbt {
 
 	pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
 		match _0 {
-			Some(tag) => entry::serialize(tag, output),
+			Some(tag) => Ok(entry::serialize(tag, output)?),
 			None => {
 				output.write(&[0]);
 				Ok(())
@@ -32,7 +42,17 @@ pub mod pds_optionalNbt {
 }
 
 pub mod pds_anonymousNbt {
-	pub use crate::generated::tag::*;
+	use crate::generated::tag;
+	use crate::pds::{Input, Output, Result};
+	pub use tag::*;
+
+	pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
+		Ok(tag::serialize(_0, output)?)
+	}
+
+	pub fn deserialize(input: &mut Input) -> Result<Ty> {
+		Ok(tag::deserialize(input)?)
+	}
 }
 
 pub mod pds_anonOptionalNbt {
@@ -43,7 +63,7 @@ pub mod pds_anonOptionalNbt {
 
 	pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
 		match _0 {
-			Some(tag) => tag::serialize(tag, output),
+			Some(tag) => Ok(tag::serialize(tag, output)?),
 			None => {
 				output.write(&[0]);
 				Ok(())
@@ -65,14 +85,14 @@ pub mod pds_anonOptionalNbt {
 }
 
 pub mod pds_compressedNbt {
-	use crate::pds::{Error, Input, Output, Result};
+	use crate::pds::{Input, IntegerOverflow, Output, Result};
 
 	pub type Ty = Option<Vec<u8>>;
 
 	pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
 		match _0 {
 			Some(gzip) => {
-				let len = i16::try_from(gzip.len()).map_err(|_| Error::TooLargeInteger)?;
+				let len = i16::try_from(gzip.len()).map_err(|_| IntegerOverflow {})?;
 				output.write(&len.to_be_bytes());
 				output.write(gzip);
 			}
@@ -86,7 +106,7 @@ pub mod pds_compressedNbt {
 		let Ok(len) = usize::try_from(len) else {
 			return Ok(None);
 		};
-		Ok(Some(input.bytes(len)?.to_vec()))
+		Ok(Some(input.u8_slice(len)?.to_vec()))
 	}
 
 	pub fn size_of(_0: &Ty) -> usize {
@@ -105,7 +125,7 @@ pub mod view {
 
 				pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
 					match _0 {
-						Some(tag) => $inner::serialize(tag, output),
+						Some(tag) => Ok($inner::serialize(tag, output)?),
 						None => {
 							output.write(&[0]);
 							Ok(())
@@ -137,11 +157,31 @@ pub mod view {
 	}
 
 	pub mod pds_nbt {
-		pub use crate::generated::view::entry::*;
+		use crate::generated::view::entry;
+		use crate::pds::{Input, Output, Result};
+		pub use entry::*;
+
+		pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
+			Ok(entry::serialize(_0, output)?)
+		}
+
+		pub fn deserialize<'i>(input: &mut Input<'i>) -> Result<Ty<'i>> {
+			Ok(entry::deserialize(input)?)
+		}
 	}
 
 	pub mod pds_anonymousNbt {
-		pub use crate::generated::view::tag::*;
+		use crate::generated::view::tag;
+		use crate::pds::{Input, Output, Result};
+		pub use tag::*;
+
+		pub fn serialize(_0: &Ty, output: &mut Output) -> Result<()> {
+			Ok(tag::serialize(_0, output)?)
+		}
+
+		pub fn deserialize<'i>(input: &mut Input<'i>) -> Result<Ty<'i>> {
+			Ok(tag::deserialize(input)?)
+		}
 	}
 
 	optional!(pds_optionalNbt, entry);

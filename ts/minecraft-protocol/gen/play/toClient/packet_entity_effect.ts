@@ -13,20 +13,20 @@ export type Ty = {
 	flags: pds$u8.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$varint.serialize(_0.effectId, output);
-	pds$varint.serialize(_0.amplifier, output);
-	pds$varint.serialize(_0.duration, output);
-	pds$u8.serialize(_0.flags, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$varint.serialize_bytes(_0.effectId, output);
+	pds$varint.serialize_bytes(_0.amplifier, output);
+	pds$varint.serialize_bytes(_0.duration, output);
+	pds$u8.serialize_bytes(_0.flags, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_effectId = pds$varint.deserialize(input);
-	const f_amplifier = pds$varint.deserialize(input);
-	const f_duration = pds$varint.deserialize(input);
-	const f_flags = pds$u8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_effectId = pds$varint.deserialize_bytes(input);
+	const f_amplifier = pds$varint.deserialize_bytes(input);
+	const f_duration = pds$varint.deserialize_bytes(input);
+	const f_flags = pds$u8.deserialize_bytes(input);
 	return {
 		entityId: f_entityId,
 		effectId: f_effectId,
@@ -36,8 +36,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) + pds$varint.size_of(_0.effectId) +
-		pds$varint.size_of(_0.amplifier) + pds$varint.size_of(_0.duration) +
-		pds$u8.size_of(_0.flags);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$varint.size_of_bytes(_0.effectId) +
+		pds$varint.size_of_bytes(_0.amplifier) +
+		pds$varint.size_of_bytes(_0.duration) + pds$u8.size_of_bytes(_0.flags);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

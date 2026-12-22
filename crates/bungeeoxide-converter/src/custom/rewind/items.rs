@@ -125,13 +125,10 @@ fn item_back(target: Version, id: i16, damage: i16) -> Option<(i16, i16)> {
 	})
 }
 
-pub(super) fn item_pair_back(target: Version, data: &[i32]) -> Vec<i32> {
-	let (id, damage) = (
-		data.first().copied().unwrap_or(1) as i16,
-		data.get(1).copied().unwrap_or(0) as i16,
-	);
+pub(super) fn item_pair_back(target: Version, [id, damage]: [i32; 2]) -> [i32; 2] {
+	let (id, damage) = (id as i16, damage as i16);
 	let (id, damage) = item_back(target, id, damage).unwrap_or((id, damage));
-	vec![id as i32, damage as i32]
+	[id as i32, damage as i32]
 }
 
 const POTIONS: [(i16, &str); 36] = [

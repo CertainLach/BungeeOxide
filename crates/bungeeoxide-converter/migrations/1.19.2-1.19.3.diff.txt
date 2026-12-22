@@ -7,8 +7,6 @@
 + play::toClient::packet_player_remove
 + play::toClient::packet_profileless_chat
 + play::toServer::packet_chat_session_update
-+ registryEntryHolder
-+ registryEntryHolderSet
 + soundSource
 - play::toClient::packet_chat_preview
 - play::toClient::packet_message_header

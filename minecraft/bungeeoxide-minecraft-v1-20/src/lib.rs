@@ -15,31 +15,31 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
-pub mod array;
 pub mod entity_metadata;
-pub mod entity_metadata_0;
-pub mod entity_metadata_2;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_2;
-pub mod entity_metadata_item_3;
+pub mod entity_metadata_item_rotations;
+pub mod entity_metadata_item_villager_data;
+pub mod entity_metadata_value;
+pub mod entity_metadata_value_type;
 pub mod handshaking;
 pub mod login;
-pub mod option_49;
-pub mod option_50;
-pub mod option_51;
 pub mod particle;
 pub mod particle_data;
-pub mod particle_data_3;
-pub mod particle_data_4;
-pub mod particle_data_5;
-pub mod particle_data_6;
-pub mod particle_data_7;
-pub mod particle_data_8;
+pub mod particle_data_v14;
+pub mod particle_data_v15;
+pub mod particle_data_v41;
+pub mod particle_data_v41_destination;
+pub mod particle_data_v41_entity_eye_height;
+pub mod particle_data_v41_entity_id;
 pub mod play;
 pub mod status;
 pub mod view;
@@ -49,30 +49,27 @@ pub use self::chat_session::Ty as ChatSession;
 pub use self::chunk_block_entity::Ty as ChunkBlockEntity;
 pub use self::command_node::Ty as CommandNode;
 pub use self::entity_metadata::Ty as EntityMetadata;
-pub use self::entity_metadata_0::EntityMetadata0;
-pub use self::entity_metadata_2::EntityMetadata2;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_2::EntityMetadataItem2;
-pub use self::entity_metadata_item_3::EntityMetadataItem3;
+pub use self::entity_metadata_item_rotations::EntityMetadataItemRotations;
+pub use self::entity_metadata_item_villager_data::EntityMetadataItemVillagerData;
+pub use self::entity_metadata_value::EntityMetadataValue;
+pub use self::entity_metadata_value_type::EntityMetadataValueType;
 pub use self::game_profile::Ty as GameProfile;
 pub use self::ingredient::Ty as Ingredient;
 pub use self::item_sound_event::Ty as ItemSoundEvent;
 pub use self::item_sound_holder::Ty as ItemSoundHolder;
 pub use self::minecraft_simple_recipe_format::Ty as MinecraftSimpleRecipeFormat;
 pub use self::minecraft_smelting_format::Ty as MinecraftSmeltingFormat;
-pub use self::option_49::Ty as Option49;
-pub use self::option_50::Ty as Option50;
-pub use self::option_51::Ty as Option51;
 pub use self::optvarint::Ty as Optvarint;
 pub use self::packed_chunk_pos::Ty as PackedChunkPos;
 pub use self::particle::Particle;
 pub use self::particle_data::ParticleData;
-pub use self::particle_data_3::ParticleData3;
-pub use self::particle_data_4::ParticleData4;
-pub use self::particle_data_5::ParticleData5;
-pub use self::particle_data_6::ParticleData6;
-pub use self::particle_data_7::ParticleData7;
-pub use self::particle_data_8::ParticleData8;
+pub use self::particle_data_v14::ParticleDataV14;
+pub use self::particle_data_v15::ParticleDataV15;
+pub use self::particle_data_v41::ParticleDataV41;
+pub use self::particle_data_v41_destination::ParticleDataV41Destination;
+pub use self::particle_data_v41_entity_eye_height::ParticleDataV41EntityEyeHeight;
+pub use self::particle_data_v41_entity_id::ParticleDataV41EntityId;
 pub use self::position::Ty as Position;
 pub use self::previous_messages::Ty as PreviousMessages;
 pub use self::slot::Ty as Slot;
@@ -83,22 +80,22 @@ pub use self::vec3f::Ty as Vec3f;
 pub use self::vec3f64::Ty as Vec3f64;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use self::vec4f::Ty as Vec4f;
-pub use ::bungeeoxide_minecraft_root::buffer::inline_3 as byte_array;
-pub use ::bungeeoxide_minecraft_root::pstring_131 as string;
+pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
+pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
 pub use ::bungeeoxide_minecraft_root::varint as minecraft_simple_recipe_format;
 pub use ::bungeeoxide_minecraft_root::varint as optvarint;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
-pub use ::bungeeoxide_minecraft_v1_13_2::array::inline_37 as ingredient;
 pub use ::bungeeoxide_minecraft_v1_13_2::slot;
-pub use ::bungeeoxide_minecraft_v1_14::array::inline_161 as tags;
+pub use ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint as ingredient;
 pub use ::bungeeoxide_minecraft_v1_14::position;
+pub use ::bungeeoxide_minecraft_v1_14::tags_value_array_inline_varint as tags;
 pub use ::bungeeoxide_minecraft_v1_18::chunk_block_entity;
-pub use ::bungeeoxide_minecraft_v1_19_3::array::inline_182 as previous_messages;
+pub use ::bungeeoxide_minecraft_v1_19_3::chat_session_value_option as chat_session;
 pub use ::bungeeoxide_minecraft_v1_19_3::game_profile;
 pub use ::bungeeoxide_minecraft_v1_19_3::item_sound_event;
 pub use ::bungeeoxide_minecraft_v1_19_3::item_sound_holder;
 pub use ::bungeeoxide_minecraft_v1_19_3::minecraft_smelting_format;
-pub use ::bungeeoxide_minecraft_v1_19_3::option_47 as chat_session;
+pub use ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint as previous_messages;
 pub use ::bungeeoxide_minecraft_v1_19_3::sound_source;
 pub use ::bungeeoxide_minecraft_v1_19_4::command_node;
 pub use ::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos;

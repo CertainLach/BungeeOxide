@@ -5,12 +5,18 @@ import type { Input, Output } from "../pds.ts";
 
 export type Ty = {};
 
-export function serialize(_0: Ty, output: Output): void {}
+export function serialize_bytes(_0: Ty, output: Output): void {}
 
-export function deserialize(input: Input): Ty {
+export function deserialize_bytes(input: Input): Ty {
 	return {};
 }
 
-export function size_of(_0: Ty): number {
+export function size_of_bytes(_0: Ty): number {
 	return 0;
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

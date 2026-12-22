@@ -48,13 +48,13 @@ pub fn decompress(data: &[u8]) -> io::Result<Vec<u8>> {
 
 pub fn write(entry: &Entry) -> Result<Vec<u8>, Error> {
 	let mut o = Output::new();
-	entry::serialize(entry, &mut o).map_err(Error::Nbt)?;
+	entry::serialize(entry, &mut o).map_err(|e| Error::Nbt(e.into()))?;
 	compress(&o.into_inner()).map_err(Error::Io)
 }
 
 pub fn read(data: &[u8]) -> Result<Entry, Error> {
 	let raw = decompress(data).map_err(Error::Io)?;
-	entry::deserialize(&mut Input::new(&raw)).map_err(Error::Nbt)
+	entry::deserialize(&mut Input::new(&raw)).map_err(|e| Error::Nbt(e.into()))
 }
 
 #[cfg(test)]

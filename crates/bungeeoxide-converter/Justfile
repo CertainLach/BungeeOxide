@@ -2,14 +2,13 @@ mcdata := "../../target/minecraft-data"
 languages := "../../target/minecraft-languages"
 pds2 := "pds2"
 crates := "../../minecraft"
-split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --module convert=src/generated/convert.rs"
+split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --crate-dependency thiserror --module convert=src/generated/convert.rs"
 
 gen:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	latest=$(grep -oE 'version\(v[0-9a-z_]+' minecraft.pds | tail -n1 | cut -c9-)
 	rm -rf {{crates}}/*/src
-	{{pds2}} compile minecraft.pds rust --to {{crates}} --view "$latest" {{split}}
+	{{pds2}} compile minecraft.pds rust --to {{crates}} {{split}}
 	deno run --allow-read=../.. --allow-write=../../Cargo.toml ../../scripts/workspace-crates.ts ../../Cargo.toml {{crates}}
 	cargo test -q -p bungeeoxide-converter
 

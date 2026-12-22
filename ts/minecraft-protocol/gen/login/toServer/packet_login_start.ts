@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$UUID from "../../UUID.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -10,17 +10,24 @@ export type Ty = {
 	playerUUID: pds$UUID.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.username, output);
-	pds$UUID.serialize(_0.playerUUID, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.username, output);
+	pds$UUID.serialize_bytes(_0.playerUUID, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_username = pds$pstring_39.deserialize(input);
-	const f_playerUUID = pds$UUID.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_username = pds$pstring_varint.deserialize_bytes(input);
+	const f_playerUUID = pds$UUID.deserialize_bytes(input);
 	return { username: f_username, playerUUID: f_playerUUID };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.username) + pds$UUID.size_of(_0.playerUUID);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.username) +
+		pds$UUID.size_of_bytes(_0.playerUUID);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

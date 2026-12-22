@@ -11,18 +11,18 @@ export type Ty = {
 	smoker: pds$play$toClient$RecipeBookSetting.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$play$toClient$RecipeBookSetting.serialize(_0.crafting, output);
-	pds$play$toClient$RecipeBookSetting.serialize(_0.furnace, output);
-	pds$play$toClient$RecipeBookSetting.serialize(_0.blast, output);
-	pds$play$toClient$RecipeBookSetting.serialize(_0.smoker, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$play$toClient$RecipeBookSetting.serialize_bytes(_0.crafting, output);
+	pds$play$toClient$RecipeBookSetting.serialize_bytes(_0.furnace, output);
+	pds$play$toClient$RecipeBookSetting.serialize_bytes(_0.blast, output);
+	pds$play$toClient$RecipeBookSetting.serialize_bytes(_0.smoker, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_crafting = pds$play$toClient$RecipeBookSetting.deserialize(input);
-	const f_furnace = pds$play$toClient$RecipeBookSetting.deserialize(input);
-	const f_blast = pds$play$toClient$RecipeBookSetting.deserialize(input);
-	const f_smoker = pds$play$toClient$RecipeBookSetting.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_crafting = pds$play$toClient$RecipeBookSetting.deserialize_bytes(input);
+	const f_furnace = pds$play$toClient$RecipeBookSetting.deserialize_bytes(input);
+	const f_blast = pds$play$toClient$RecipeBookSetting.deserialize_bytes(input);
+	const f_smoker = pds$play$toClient$RecipeBookSetting.deserialize_bytes(input);
 	return {
 		crafting: f_crafting,
 		furnace: f_furnace,
@@ -31,9 +31,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$play$toClient$RecipeBookSetting.size_of(_0.crafting) +
-		pds$play$toClient$RecipeBookSetting.size_of(_0.furnace) +
-		pds$play$toClient$RecipeBookSetting.size_of(_0.blast) +
-		pds$play$toClient$RecipeBookSetting.size_of(_0.smoker);
+export function size_of_bytes(_0: Ty): number {
+	return pds$play$toClient$RecipeBookSetting.size_of_bytes(_0.crafting) +
+		pds$play$toClient$RecipeBookSetting.size_of_bytes(_0.furnace) +
+		pds$play$toClient$RecipeBookSetting.size_of_bytes(_0.blast) +
+		pds$play$toClient$RecipeBookSetting.size_of_bytes(_0.smoker);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

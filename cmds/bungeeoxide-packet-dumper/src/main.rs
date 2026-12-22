@@ -171,10 +171,10 @@ fn variant_name(debug: &str) -> String {
 	debug.split(['(', '{', ' ']).next().unwrap_or("").to_owned()
 }
 
-fn check<T: Debug>(
+fn check<T: Debug, E: std::fmt::Debug, F: std::fmt::Debug>(
 	data: &[u8],
-	de: fn(&mut Input) -> pds::Result<T>,
-	ser: fn(&T, &mut Output) -> pds::Result<()>,
+	de: fn(&mut Input) -> pds::Result<T, E>,
+	ser: fn(&T, &mut Output) -> pds::Result<(), F>,
 	size: fn(&T) -> usize,
 	opts: &Opts,
 ) -> (Option<T>, Report) {
@@ -586,11 +586,17 @@ mod tests {
 	#[test]
 	fn reports_panics_and_mismatches() {
 		install_panic_hook();
-		let (_, r) = check::<u8>(&[1], |_| todo!("nope"), |_, _| Ok(()), |_| 1, &opts());
+		let (_, r) = check::<u8, pds::Error, pds::Error>(
+			&[1],
+			|_| todo!("nope"),
+			|_, _| Ok(()),
+			|_| 1,
+			&opts(),
+		);
 		assert_eq!(r.outcome, Outcome::Panic);
 		assert!(r.detail.contains("nope"), "{}", r.detail);
 
-		let (_, r) = check::<u8>(
+		let (_, r) = check::<u8, pds::Error, pds::Error>(
 			&[1, 2],
 			|i| i.read(),
 			|v, o| {

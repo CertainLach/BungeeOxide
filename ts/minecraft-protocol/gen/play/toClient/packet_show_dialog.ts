@@ -9,30 +9,37 @@ export type Ty =
 	| { kind: "id"; value: pds$varint.Ty }
 	| { kind: "inline"; value: pds$anonymousNbt.Ty };
 
-export function serialize(_0: Ty, output: Output): void {
+export function serialize_bytes(_0: Ty, output: Output): void {
 	switch (_0.kind) {
 		case "id":
-			pds$varint.serialize(_0.value + 1, output);
+			pds$varint.serialize_bytes(_0.value + 1, output);
 			return;
 		case "inline":
-			pds$varint.serialize(0, output);
-			pds$anonymousNbt.serialize(_0.value, output);
+			pds$varint.serialize_bytes(0, output);
+			pds$anonymousNbt.serialize_bytes(_0.value, output);
 			return;
 	}
 }
 
-export function deserialize(input: Input): Ty {
-	const n = pds$varint.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const n = pds$varint.deserialize_bytes(input);
 	return n === 0
-		? { kind: "inline", value: pds$anonymousNbt.deserialize(input) }
+		? { kind: "inline", value: pds$anonymousNbt.deserialize_bytes(input) }
 		: { kind: "id", value: n - 1 };
 }
 
-export function size_of(_0: Ty): number {
+export function size_of_bytes(_0: Ty): number {
 	switch (_0.kind) {
 		case "id":
-			return pds$varint.size_of(_0.value + 1);
+			return pds$varint.size_of_bytes(_0.value + 1);
 		case "inline":
-			return pds$varint.size_of(0) + pds$anonymousNbt.size_of(_0.value);
+			return pds$varint.size_of_bytes(0) +
+				pds$anonymousNbt.size_of_bytes(_0.value);
 	}
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

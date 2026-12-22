@@ -1,5 +1,8 @@
 #![allow(non_snake_case)]
-use pds_bytes_runtime::{Error, Input, Output, Result};
+use pds_bytes_runtime::{
+	Input, IntegerOverflow, InvalidCharacter, InvalidLength, NoArmMatched, NonCanonicalBool,
+	Output, Result, VarintTooLong,
+};
 
 pub use bungeeoxide_nbt::natives::*;
 
@@ -28,7 +31,7 @@ pub mod pds_varint {
 		let mut shift = 0;
 		loop {
 			if shift >= 35 {
-				return Err(Error::TooLargeInteger);
+				return Err(VarintTooLong {}.into());
 			}
 			let b = input.read()?;
 			out |= ((b & 0x7f) as u32) << shift;
@@ -71,7 +74,7 @@ pub mod pds_varlong {
 		let mut shift = 0;
 		loop {
 			if shift >= 70 {
-				return Err(Error::TooLargeInteger);
+				return Err(VarintTooLong {}.into());
 			}
 			let b = input.read()?;
 			out |= ((b & 0x7f) as u64) << shift;
@@ -126,8 +129,7 @@ pub mod pds_string16 {
 	use super::*;
 	pub type Ty = String;
 	pub fn serialize(value: &Ty, output: &mut Output) -> Result<()> {
-		let len =
-			i16::try_from(value.encode_utf16().count()).map_err(|_| Error::TooLargeInteger)?;
+		let len = i16::try_from(value.encode_utf16().count()).map_err(|_| IntegerOverflow {})?;
 		output.write(&len.to_be_bytes());
 		for unit in value.encode_utf16() {
 			output.write(&unit.to_be_bytes());
@@ -136,15 +138,15 @@ pub mod pds_string16 {
 	}
 	pub fn deserialize(input: &mut Input) -> Result<Ty> {
 		let len = i16::from_be_bytes(input.exact()?);
-		let len = usize::try_from(len).map_err(|_| Error::InvalidValue)?;
+		let len = usize::try_from(len).map_err(|_| InvalidLength {})?;
 		let units: Vec<u16> = input
-			.bytes(len * 2)?
+			.u8_slice(len * 2)?
 			.as_chunks::<2>()
 			.0
 			.iter()
 			.map(|c| u16::from_be_bytes([c[0], c[1]]))
 			.collect();
-		String::from_utf16(&units).map_err(|_| Error::InvalidValue)
+		Ok(String::from_utf16(&units).map_err(|_| InvalidCharacter {})?)
 	}
 	pub fn size_of(value: &Ty) -> usize {
 		2 + 2 * value.encode_utf16().count()
@@ -170,7 +172,7 @@ pub mod pds_legacySlot {
 			return Ok(());
 		};
 		if item.id < 0 || (item.nbtData.is_some() && !has_nbt(item.id)) {
-			return Err(Error::InvalidValue);
+			return Err(NoArmMatched {}.into());
 		}
 		output.write(&item.id.to_be_bytes());
 		output.write(&item.itemCount.to_be_bytes());
@@ -257,11 +259,11 @@ pub mod pds_entityDelta {
 	fn properties(value: &Ty) -> Result<i32> {
 		let steps = match &value.delta {
 			Delta::Linear { .. } => 0,
-			Delta::Stepped(steps) if steps.is_empty() => return Err(Error::InvalidValue),
+			Delta::Stepped(steps) if steps.is_empty() => return Err(InvalidLength {}.into()),
 			Delta::Stepped(steps) => u32::try_from(steps.len())
 				.ok()
 				.filter(|n| *n <= u32::MAX >> 1)
-				.ok_or(Error::TooLargeInteger)?,
+				.ok_or(IntegerOverflow {})?,
 		};
 		Ok((steps << 1 | value.onGround as u32) as i32)
 	}
@@ -349,11 +351,11 @@ pub mod pds_vecDelta {
 	fn properties(value: &Ty) -> Result<i32> {
 		let steps = match &value.delta {
 			Delta::Linear { .. } => 0,
-			Delta::Stepped { steps, .. } if steps.is_empty() => return Err(Error::InvalidValue),
+			Delta::Stepped { steps, .. } if steps.is_empty() => return Err(InvalidLength {}.into()),
 			Delta::Stepped { steps, .. } => u32::try_from(steps.len())
 				.ok()
 				.filter(|n| *n <= u32::MAX >> 1)
-				.ok_or(Error::TooLargeInteger)?,
+				.ok_or(IntegerOverflow {})?,
 		};
 		Ok((steps << 1 | value.onGround as u32) as i32)
 	}
@@ -400,7 +402,7 @@ pub mod pds_vecDelta {
 		let startImmediately = match input.read()? {
 			0 => false,
 			1 => true,
-			_ => return Err(Error::InvalidValue),
+			_ => return Err(NonCanonicalBool {}.into()),
 		};
 		let mut steps = Vec::new();
 		for _ in 0..count {
@@ -465,14 +467,14 @@ pub mod view {
 			let start = input.offset();
 			let first = input.read()?;
 			if first != 0 {
-				input.bytes(5)?;
+				input.u8_slice(5)?;
 				if first & 4 != 0 {
 					crate::pds_varint::deserialize(input)?;
 				}
 			}
 			let end = input.offset();
 			input.rewind(start);
-			input.bytes(end - start)
+			input.u8_slice(end - start)
 		}
 		pub fn size_of(value: &Ty) -> usize {
 			value.len()
@@ -486,6 +488,7 @@ pub mod view {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use pds_bytes_runtime::Error;
 
 	fn encode<T>(value: &T, serialize: fn(&T, &mut Output) -> Result<()>) -> Vec<u8> {
 		let mut out = Output::new();
@@ -521,20 +524,20 @@ mod tests {
 		use pds_string16::*;
 		assert!(matches!(
 			decode(&[0xff, 0xff], deserialize),
-			Err(Error::InvalidValue)
+			Err(Error::InvalidLength(_))
 		));
 		assert!(matches!(
 			decode(&[0, 1, 0xd8, 0x3d], deserialize),
-			Err(Error::InvalidValue)
+			Err(Error::InvalidCharacter(_))
 		));
 		assert!(matches!(
 			decode(&[0, 2, 0, b'a'], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 		let mut out = Output::new();
 		assert!(matches!(
 			serialize(&"a".repeat(0x8000), &mut out),
-			Err(Error::TooLargeInteger)
+			Err(Error::IntegerOverflow(_))
 		));
 	}
 
@@ -648,19 +651,19 @@ mod tests {
 		};
 		assert!(matches!(
 			serialize(&empty, &mut Output::new()),
-			Err(Error::InvalidValue)
+			Err(Error::InvalidLength(_))
 		));
 		assert!(matches!(
 			decode(&[0x04, 0x00, 0, 1, 0, 2, 0, 3, 0x00, 0, 1], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 		assert!(matches!(
 			decode(&[0xff, 0xff, 0xff, 0xff, 0x0f], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 		assert!(matches!(
 			decode(&[0x01, 0x00, 0x01], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 	}
 
@@ -740,19 +743,19 @@ mod tests {
 		};
 		assert!(matches!(
 			serialize(&empty, &mut Output::new()),
-			Err(Error::InvalidValue)
+			Err(Error::InvalidLength(_))
 		));
 		assert!(matches!(
 			decode(&[0x02, 0x02, 0x00, 0, 0, 0, 0, 0, 0], deserialize),
-			Err(Error::InvalidValue)
+			Err(Error::NonCanonicalBool(_))
 		));
 		assert!(matches!(
 			decode(&[0x04, 0x00, 0x00, 0, 1, 0, 2, 0, 3], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 		assert!(matches!(
 			decode(&[0xff, 0xff, 0xff, 0xff, 0x0f, 0x00], deserialize),
-			Err(Error::NotEnoughData)
+			Err(Error::NotEnoughData(_))
 		));
 	}
 
@@ -767,7 +770,7 @@ mod tests {
 		});
 		assert!(matches!(
 			serialize(&item, &mut Output::new()),
-			Err(Error::InvalidValue)
+			Err(Error::NoArmMatched(_))
 		));
 	}
 }

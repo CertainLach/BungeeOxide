@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$Slot from "../../Slot.ts";
-import * as pds$array$inline_14 from "../../array/inline_14.ts";
+import * as pds$Slot_array_inline_varint from "../../Slot_array_inline_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
@@ -13,18 +13,18 @@ export type Ty = {
 	carriedItem: pds$Slot.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.windowId, output);
-	pds$varint.serialize(_0.stateId, output);
-	pds$array$inline_14.serialize(_0.items, output);
-	pds$Slot.serialize(_0.carriedItem, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.windowId, output);
+	pds$varint.serialize_bytes(_0.stateId, output);
+	pds$Slot_array_inline_varint.serialize_bytes(_0.items, output);
+	pds$Slot.serialize_bytes(_0.carriedItem, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize(input);
-	const f_stateId = pds$varint.deserialize(input);
-	const f_items = pds$array$inline_14.deserialize(input);
-	const f_carriedItem = pds$Slot.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_windowId = pds$varint.deserialize_bytes(input);
+	const f_stateId = pds$varint.deserialize_bytes(input);
+	const f_items = pds$Slot_array_inline_varint.deserialize_bytes(input);
+	const f_carriedItem = pds$Slot.deserialize_bytes(input);
 	return {
 		windowId: f_windowId,
 		stateId: f_stateId,
@@ -33,7 +33,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.windowId) + pds$varint.size_of(_0.stateId) +
-		pds$array$inline_14.size_of(_0.items) + pds$Slot.size_of(_0.carriedItem);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.windowId) +
+		pds$varint.size_of_bytes(_0.stateId) +
+		pds$Slot_array_inline_varint.size_of_bytes(_0.items) +
+		pds$Slot.size_of_bytes(_0.carriedItem);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

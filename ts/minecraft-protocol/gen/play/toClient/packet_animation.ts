@@ -10,17 +10,24 @@ export type Ty = {
 	animation: pds$u8.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$u8.serialize(_0.animation, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$u8.serialize_bytes(_0.animation, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_animation = pds$u8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_animation = pds$u8.deserialize_bytes(input);
 	return { entityId: f_entityId, animation: f_animation };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) + pds$u8.size_of(_0.animation);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$u8.size_of_bytes(_0.animation);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

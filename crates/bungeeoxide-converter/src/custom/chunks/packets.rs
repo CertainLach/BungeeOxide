@@ -51,20 +51,23 @@ pub enum Packet {
 	Unload(i32, i32),
 }
 
-fn encoding(e: crate::pds::Error) -> Error {
+fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 
-pub(super) fn body<T>(
+pub(super) fn body<T, E: std::fmt::Debug>(
 	value: &T,
-	ser: fn(&T, &mut Output) -> crate::pds::Result<()>,
+	ser: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
 ) -> Result<Vec<u8>> {
 	let mut o = Output::new();
 	ser(value, &mut o).map_err(encoding)?;
 	Ok(o.into_inner())
 }
 
-fn read<T>(data: &[u8], de: fn(&mut Input) -> crate::pds::Result<T>) -> Result<T> {
+fn read<T, E: std::fmt::Debug>(
+	data: &[u8],
+	de: fn(&mut Input) -> crate::pds::Result<T, E>,
+) -> Result<T> {
 	let mut input = Input::new(data);
 	let out = de(&mut input).map_err(encoding)?;
 	match input.remaining() {
@@ -563,7 +566,7 @@ pub fn chunk_body(version: Version, col: &Column) -> Result<Vec<u8>> {
 			use v1_15::play_to_client_packet_map_chunk_biomes::Ty as B;
 			let (mask, chunk_data) = encode_14(col, version, false);
 			let biomes = if col.full {
-				B::True(cells_i32(col, 1024))
+				B::True(cells_i32(col, 1024).try_into().expect("1024 cells"))
 			} else {
 				B::False
 			};
@@ -583,7 +586,7 @@ pub fn chunk_body(version: Version, col: &Column) -> Result<Vec<u8>> {
 			let (present, chunk_data) = encode_16(col, version);
 			let mask = present.iter().fold(0i32, |m, s| m | 1 << s);
 			let biomes = if col.full {
-				B::True(cells_i32(col, 1024))
+				B::True(cells_i32(col, 1024).try_into().expect("1024 cells"))
 			} else {
 				B::False
 			};
@@ -604,7 +607,7 @@ pub fn chunk_body(version: Version, col: &Column) -> Result<Vec<u8>> {
 			let (present, chunk_data) = encode_16(col, version);
 			let mask = present.iter().fold(0i32, |m, s| m | 1 << s);
 			let biomes = if col.full {
-				B::True(cells_i32(col, 1024))
+				B::True(cells_i32(col, 1024).try_into().expect("1024 cells"))
 			} else {
 				B::False
 			};
@@ -1082,7 +1085,7 @@ fn decode_chunk_body(version: Version, data: &[u8], sections: Option<usize>) -> 
 			let mut col = Column::new(p.x, p.z, matches!(p.biomes, B::True(_)), version);
 			decode_14(&mut col, &p.chunk_data, p.bit_map as u32, false)?;
 			if let B::True(b) = p.biomes {
-				col.biomes = Biomes::Cells(b);
+				col.biomes = Biomes::Cells(b.to_vec());
 			}
 			col.heightmaps = Some(heightmaps_named(p.heightmaps.value));
 			col.entities = named_entities(p.block_entities);
@@ -1095,7 +1098,7 @@ fn decode_chunk_body(version: Version, data: &[u8], sections: Option<usize>) -> 
 			let present: Vec<usize> = (0..16).filter(|s| p.bit_map & 1 << s != 0).collect();
 			decode_16(&mut col, &p.chunk_data, &present, 16)?;
 			if let B::True(b) = p.biomes {
-				col.biomes = Biomes::Cells(b);
+				col.biomes = Biomes::Cells(b.to_vec());
 			}
 			col.heightmaps = Some(heightmaps_named(p.heightmaps.value));
 			col.entities = named_entities(p.block_entities);

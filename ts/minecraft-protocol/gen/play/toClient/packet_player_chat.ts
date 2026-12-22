@@ -3,15 +3,15 @@
 // deno-lint-ignore-file
 import * as pds$UUID from "../../UUID.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$array$inline_69 from "../../array/inline_69.ts";
+import * as pds$anonymousNbt_option from "../../anonymousNbt_option.ts";
+import * as pds$buffer$sized_option from "../../buffer/sized_option.ts";
 import * as pds$i64 from "../../i64.ts";
-import * as pds$option_10 from "../../option_10.ts";
-import * as pds$option_8 from "../../option_8.ts";
-import type * as pds$previousMessages_107 from "../../previousMessages_107.ts";
-import * as pds$pstring_39 from "../../pstring_39.ts";
+import type * as pds$previousMessages_Value from "../../previousMessages_Value.ts";
+import * as pds$previousMessages_Value_array_inline_varint from "../../previousMessages_Value_array_inline_varint.ts";
+import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$play$toClient$ChatTypesHolder from "./ChatTypesHolder.ts";
-import * as pds$play$toClient$packet_player_chat_21 from "./packet_player_chat_21.ts";
+import * as pds$play$toClient$packet_player_chat_filterTypeMask from "./packet_player_chat_filterTypeMask.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -22,44 +22,50 @@ export type Ty = {
 	plainMessage: string;
 	timestamp: pds$i64.Ty;
 	salt: pds$i64.Ty;
-	previousMessages: Array<pds$previousMessages_107.Ty>;
+	previousMessages: Array<pds$previousMessages_Value.Ty>;
 	unsignedChatContent: pds$anonymousNbt.Ty | null;
-	filterTypeMask: pds$play$toClient$packet_player_chat_21.Ty;
+	filterTypeMask: pds$play$toClient$packet_player_chat_filterTypeMask.Ty;
 	type: pds$play$toClient$ChatTypesHolder.Ty;
 	networkName: pds$anonymousNbt.Ty;
 	networkTargetName: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.globalIndex, output);
-	pds$UUID.serialize(_0.senderUuid, output);
-	pds$varint.serialize(_0.index, output);
-	pds$option_10.serialize(_0.signature, output);
-	pds$pstring_39.serialize(_0.plainMessage, output);
-	pds$i64.serialize(_0.timestamp, output);
-	pds$i64.serialize(_0.salt, output);
-	pds$array$inline_69.serialize(_0.previousMessages, output);
-	pds$option_8.serialize(_0.unsignedChatContent, output);
-	pds$play$toClient$packet_player_chat_21.serialize(_0.filterTypeMask, output);
-	pds$play$toClient$ChatTypesHolder.serialize(_0.type, output);
-	pds$anonymousNbt.serialize(_0.networkName, output);
-	pds$option_8.serialize(_0.networkTargetName, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.globalIndex, output);
+	pds$UUID.serialize_bytes(_0.senderUuid, output);
+	pds$varint.serialize_bytes(_0.index, output);
+	pds$buffer$sized_option.serialize_bytes(_0.signature, output);
+	pds$pstring_varint.serialize_bytes(_0.plainMessage, output);
+	pds$i64.serialize_bytes(_0.timestamp, output);
+	pds$i64.serialize_bytes(_0.salt, output);
+	pds$previousMessages_Value_array_inline_varint.serialize_bytes(
+		_0.previousMessages,
+		output,
+	);
+	pds$anonymousNbt_option.serialize_bytes(_0.unsignedChatContent, output);
+	pds$play$toClient$packet_player_chat_filterTypeMask.serialize_bytes(
+		_0.filterTypeMask,
+		output,
+	);
+	pds$play$toClient$ChatTypesHolder.serialize_bytes(_0.type, output);
+	pds$anonymousNbt.serialize_bytes(_0.networkName, output);
+	pds$anonymousNbt_option.serialize_bytes(_0.networkTargetName, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_globalIndex = pds$varint.deserialize(input);
-	const f_senderUuid = pds$UUID.deserialize(input);
-	const f_index = pds$varint.deserialize(input);
-	const f_signature = pds$option_10.deserialize(input);
-	const f_plainMessage = pds$pstring_39.deserialize(input);
-	const f_timestamp = pds$i64.deserialize(input);
-	const f_salt = pds$i64.deserialize(input);
-	const f_previousMessages = pds$array$inline_69.deserialize(input);
-	const f_unsignedChatContent = pds$option_8.deserialize(input);
-	const f_filterTypeMask = pds$play$toClient$packet_player_chat_21.deserialize(input);
-	const f_type = pds$play$toClient$ChatTypesHolder.deserialize(input);
-	const f_networkName = pds$anonymousNbt.deserialize(input);
-	const f_networkTargetName = pds$option_8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_globalIndex = pds$varint.deserialize_bytes(input);
+	const f_senderUuid = pds$UUID.deserialize_bytes(input);
+	const f_index = pds$varint.deserialize_bytes(input);
+	const f_signature = pds$buffer$sized_option.deserialize_bytes(input);
+	const f_plainMessage = pds$pstring_varint.deserialize_bytes(input);
+	const f_timestamp = pds$i64.deserialize_bytes(input);
+	const f_salt = pds$i64.deserialize_bytes(input);
+	const f_previousMessages = pds$previousMessages_Value_array_inline_varint.deserialize_bytes(input);
+	const f_unsignedChatContent = pds$anonymousNbt_option.deserialize_bytes(input);
+	const f_filterTypeMask = pds$play$toClient$packet_player_chat_filterTypeMask.deserialize_bytes(input);
+	const f_type = pds$play$toClient$ChatTypesHolder.deserialize_bytes(input);
+	const f_networkName = pds$anonymousNbt.deserialize_bytes(input);
+	const f_networkTargetName = pds$anonymousNbt_option.deserialize_bytes(input);
 	return {
 		globalIndex: f_globalIndex,
 		senderUuid: f_senderUuid,
@@ -77,15 +83,26 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.globalIndex) + pds$UUID.size_of(_0.senderUuid) +
-		pds$varint.size_of(_0.index) + pds$option_10.size_of(_0.signature) +
-		pds$pstring_39.size_of(_0.plainMessage) + pds$i64.size_of(_0.timestamp) +
-		pds$i64.size_of(_0.salt) +
-		pds$array$inline_69.size_of(_0.previousMessages) +
-		pds$option_8.size_of(_0.unsignedChatContent) +
-		pds$play$toClient$packet_player_chat_21.size_of(_0.filterTypeMask) +
-		pds$play$toClient$ChatTypesHolder.size_of(_0.type) +
-		pds$anonymousNbt.size_of(_0.networkName) +
-		pds$option_8.size_of(_0.networkTargetName);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.globalIndex) +
+		pds$UUID.size_of_bytes(_0.senderUuid) + pds$varint.size_of_bytes(_0.index) +
+		pds$buffer$sized_option.size_of_bytes(_0.signature) +
+		pds$pstring_varint.size_of_bytes(_0.plainMessage) +
+		pds$i64.size_of_bytes(_0.timestamp) + pds$i64.size_of_bytes(_0.salt) +
+		pds$previousMessages_Value_array_inline_varint.size_of_bytes(
+			_0.previousMessages,
+		) +
+		pds$anonymousNbt_option.size_of_bytes(_0.unsignedChatContent) +
+		pds$play$toClient$packet_player_chat_filterTypeMask.size_of_bytes(
+			_0.filterTypeMask,
+		) +
+		pds$play$toClient$ChatTypesHolder.size_of_bytes(_0.type) +
+		pds$anonymousNbt.size_of_bytes(_0.networkName) +
+		pds$anonymousNbt_option.size_of_bytes(_0.networkTargetName);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

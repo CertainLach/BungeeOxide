@@ -2,26 +2,35 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$play$toClient$packet_difficulty_15 from "./packet_difficulty_15.ts";
+import * as pds$play$toClient$packet_difficulty_difficulty from "./packet_difficulty_difficulty.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	difficulty: pds$play$toClient$packet_difficulty_15.Ty;
+	difficulty: pds$play$toClient$packet_difficulty_difficulty.Ty;
 	difficultyLocked: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$play$toClient$packet_difficulty_15.serialize(_0.difficulty, output);
-	pds$bool.serialize(_0.difficultyLocked, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$play$toClient$packet_difficulty_difficulty.serialize_bytes(
+		_0.difficulty,
+		output,
+	);
+	pds$bool.serialize_bytes(_0.difficultyLocked, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_difficulty = pds$play$toClient$packet_difficulty_15.deserialize(input);
-	const f_difficultyLocked = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_difficulty = pds$play$toClient$packet_difficulty_difficulty.deserialize_bytes(input);
+	const f_difficultyLocked = pds$bool.deserialize_bytes(input);
 	return { difficulty: f_difficulty, difficultyLocked: f_difficultyLocked };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$play$toClient$packet_difficulty_15.size_of(_0.difficulty) +
-		pds$bool.size_of(_0.difficultyLocked);
+export function size_of_bytes(_0: Ty): number {
+	return pds$play$toClient$packet_difficulty_difficulty.size_of_bytes(_0.difficulty) +
+		pds$bool.size_of_bytes(_0.difficultyLocked);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

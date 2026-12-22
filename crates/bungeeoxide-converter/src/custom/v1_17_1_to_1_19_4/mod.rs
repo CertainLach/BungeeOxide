@@ -204,17 +204,23 @@ fn ceil_log2(n: usize) -> u32 {
 	}
 }
 
-fn encoding(e: crate::pds::Error) -> Error {
+fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 
-fn encode<A>(v: &A, ser: fn(&A, &mut Output) -> crate::pds::Result<()>) -> Result<Vec<u8>> {
+fn encode<A, E: std::fmt::Debug>(
+	v: &A,
+	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
+) -> Result<Vec<u8>> {
 	let mut o = Output::new();
 	ser(v, &mut o).map_err(encoding)?;
 	Ok(o.into_inner())
 }
 
-fn decode<B>(bytes: &[u8], de: fn(&mut Input) -> crate::pds::Result<B>) -> Result<B> {
+fn decode<B, E: std::fmt::Debug>(
+	bytes: &[u8],
+	de: fn(&mut Input) -> crate::pds::Result<B, E>,
+) -> Result<B> {
 	let mut input = Input::new(bytes);
 	let v = de(&mut input).map_err(encoding)?;
 	match input.remaining() {
@@ -463,12 +469,12 @@ fn particle_data(from: V, to: V, id: i32, data: &[u8]) -> Result<Option<(i32, Ve
 	Ok(write_data(from, to, target_name, source)?.map(|d| (target, d)))
 }
 
-fn particle<A, B>(
+fn particle<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	from: V,
 	to: V,
 	v: &A,
-	ser: fn(&A, &mut Output) -> crate::pds::Result<()>,
-	de: fn(&mut Input) -> crate::pds::Result<B>,
+	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
+	de: fn(&mut Input) -> crate::pds::Result<B, F>,
 ) -> Result<B> {
 	let bytes = encode(v, ser)?;
 	let mut at = 0;

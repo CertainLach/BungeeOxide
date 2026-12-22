@@ -11,20 +11,26 @@ export type Ty = {
 	pitch: pds$f32.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$GlobalPos.serialize(_0.globalPos, output);
-	pds$f32.serialize(_0.yaw, output);
-	pds$f32.serialize(_0.pitch, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$GlobalPos.serialize_bytes(_0.globalPos, output);
+	pds$f32.serialize_bytes(_0.yaw, output);
+	pds$f32.serialize_bytes(_0.pitch, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_globalPos = pds$GlobalPos.deserialize(input);
-	const f_yaw = pds$f32.deserialize(input);
-	const f_pitch = pds$f32.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_globalPos = pds$GlobalPos.deserialize_bytes(input);
+	const f_yaw = pds$f32.deserialize_bytes(input);
+	const f_pitch = pds$f32.deserialize_bytes(input);
 	return { globalPos: f_globalPos, yaw: f_yaw, pitch: f_pitch };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$GlobalPos.size_of(_0.globalPos) + pds$f32.size_of(_0.yaw) +
-		pds$f32.size_of(_0.pitch);
+export function size_of_bytes(_0: Ty): number {
+	return pds$GlobalPos.size_of_bytes(_0.globalPos) +
+		pds$f32.size_of_bytes(_0.yaw) + pds$f32.size_of_bytes(_0.pitch);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

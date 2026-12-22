@@ -6,12 +6,12 @@ use bungeeoxide_converter::generated::convert::{
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::registry::{blocks, names};
 
-fn run<A, B>(
+fn run<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	root: Root,
 	(from, to): (Version, Version),
 	packet: &A,
-	ser: fn(&A, &mut Output) -> bungeeoxide_converter::pds::Result<()>,
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<B>,
+	ser: fn(&A, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
+	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<B, F>,
 	cx: &mut Session,
 ) -> Vec<B> {
 	let mut o = Output::new();
@@ -1177,12 +1177,12 @@ fn write_dumps() {
 	}
 }
 
-fn dump<A>(
+fn dump<A, E: std::fmt::Debug>(
 	file: &str,
 	root: Root,
 	(from, to): (Version, Version),
 	packets: &[A],
-	ser: fn(&A, &mut Output) -> bungeeoxide_converter::pds::Result<()>,
+	ser: fn(&A, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
 ) {
 	let mut cx = Session::new();
 	let mut out = Vec::new();
@@ -1650,7 +1650,7 @@ fn registries_rebuilt_from_server_going_down() {
 	let music = bungeeoxide_nbt::generated::entry::Ty::new(
 		"music",
 		bungeeoxide_nbt::generated::payload::Ty::List(bungeeoxide_nbt::generated::list::Ty::new(
-			bungeeoxide_nbt::generated::list_0::Ty::Compound(vec![vec![
+			bungeeoxide_nbt::generated::list_items::Ty::Compound(vec![vec![
 				bungeeoxide_nbt::generated::entry::Ty::new(
 					"data",
 					bungeeoxide_nbt::generated::payload::Ty::Compound(vec![text(
@@ -1714,7 +1714,7 @@ fn registries_rebuilt_from_server_going_down() {
 		panic!()
 	};
 	assert!(
-		matches!(field(options, "color"), bungeeoxide_nbt::generated::payload::Ty::List(bungeeoxide_nbt::generated::list::Ty { items: bungeeoxide_nbt::generated::list_0::Ty::Float(c), .. }) if c == &[1.0, 0.0, 0.0]),
+		matches!(field(options, "color"), bungeeoxide_nbt::generated::payload::Ty::List(bungeeoxide_nbt::generated::list::Ty { items: bungeeoxide_nbt::generated::list_items::Ty::Float(c), .. }) if c == &[1.0, 0.0, 0.0]),
 		"dust color is a float list again"
 	);
 
@@ -2066,7 +2066,7 @@ fn world_and_recipes_going_down() {
 		&bungeeoxide_nbt::Payload::String("red".to_owned())
 	);
 	let bungeeoxide_nbt::generated::payload::Ty::List(bungeeoxide_nbt::generated::list::Ty {
-		items: bungeeoxide_nbt::generated::list_0::Ty::Compound(with),
+		items: bungeeoxide_nbt::generated::list_items::Ty::Compound(with),
 		..
 	}) = field(content, "with")
 	else {

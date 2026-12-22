@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$GameProfileProperty from "./GameProfileProperty.ts";
-import * as pds$array$inline_3 from "./array/inline_3.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$GameProfileProperty_array_inline_varint from "./GameProfileProperty_array_inline_varint.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -11,18 +11,27 @@ export type Ty = {
 	properties: Array<pds$GameProfileProperty.Ty>;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$pstring_39.serialize(_0.name, output);
-	pds$array$inline_3.serialize(_0.properties, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(_0.name, output);
+	pds$GameProfileProperty_array_inline_varint.serialize_bytes(
+		_0.properties,
+		output,
+	);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_name = pds$pstring_39.deserialize(input);
-	const f_properties = pds$array$inline_3.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_name = pds$pstring_varint.deserialize_bytes(input);
+	const f_properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
 	return { name: f_name, properties: f_properties };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$pstring_39.size_of(_0.name) +
-		pds$array$inline_3.size_of(_0.properties);
+export function size_of_bytes(_0: Ty): number {
+	return pds$pstring_varint.size_of_bytes(_0.name) +
+		pds$GameProfileProperty_array_inline_varint.size_of_bytes(_0.properties);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

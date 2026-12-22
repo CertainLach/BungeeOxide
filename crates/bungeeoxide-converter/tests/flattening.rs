@@ -9,13 +9,19 @@ type Client12 = a::play_to_client_packet::Ty;
 type Client13 = b::play_to_client_packet::Ty;
 type Client132 = d::play_to_client_packet::Ty;
 
-fn encode<T>(v: &T, f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<()>) -> Vec<u8> {
+fn encode<T, E: std::fmt::Debug>(
+	v: &T,
+	f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
+) -> Vec<u8> {
 	let mut o = Output::new();
 	f(v, &mut o).unwrap();
 	o.into_inner()
 }
 
-fn decode<T>(bytes: &[u8], f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T>) -> T {
+fn decode<T, E: std::fmt::Debug>(
+	bytes: &[u8],
+	f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+) -> T {
 	let mut input = Input::new(bytes);
 	let v = f(&mut input).unwrap();
 	assert_eq!(input.remaining(), 0);
@@ -841,7 +847,7 @@ fn block_particles_use_states() {
 		offset_z: 0.0,
 		particle_data: 0.0,
 		particles: 4,
-		data: a::play_to_client_packet_world_particles_data::Ty::V37(vec![1 | 3 << 12]),
+		data: a::play_to_client_packet_world_particles_data::Ty::V37([1 | 3 << 12]),
 	});
 	let out = to_1_13_2(p, &mut Session::new());
 	let [Client132::WorldParticles(w)] = out.as_slice() else {
@@ -1189,7 +1195,7 @@ fn particles_reach_1_12_2_clients() {
 	let [Client12::WorldParticles(p)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(p.data, Old::V46(vec![12]));
+	assert_eq!(p.data, Old::V46([12]));
 	let sword = registry::names(Version::V1_13_2, "items")
 		.unwrap()
 		.id("diamond_sword")
@@ -1203,7 +1209,7 @@ fn particles_reach_1_12_2_clients() {
 	let [Client12::WorldParticles(p)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(p.data, Old::V36(vec![276, 0]));
+	assert_eq!(p.data, Old::V36([276, 0]));
 	let out = to_1_12_2(particle(39, d::particle_data::Ty::Default(39)), &mut cx);
 	let [Client12::WorldParticles(p)] = out.as_slice() else {
 		panic!("{out:?}")

@@ -11,22 +11,28 @@ export type Ty = {
 	w: pds$f32.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$f32.serialize(_0.x, output);
-	pds$f32.serialize(_0.y, output);
-	pds$f32.serialize(_0.z, output);
-	pds$f32.serialize(_0.w, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$f32.serialize_bytes(_0.x, output);
+	pds$f32.serialize_bytes(_0.y, output);
+	pds$f32.serialize_bytes(_0.z, output);
+	pds$f32.serialize_bytes(_0.w, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_x = pds$f32.deserialize(input);
-	const f_y = pds$f32.deserialize(input);
-	const f_z = pds$f32.deserialize(input);
-	const f_w = pds$f32.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_x = pds$f32.deserialize_bytes(input);
+	const f_y = pds$f32.deserialize_bytes(input);
+	const f_z = pds$f32.deserialize_bytes(input);
+	const f_w = pds$f32.deserialize_bytes(input);
 	return { x: f_x, y: f_y, z: f_z, w: f_w };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$f32.size_of(_0.x) + pds$f32.size_of(_0.y) + pds$f32.size_of(_0.z) +
-		pds$f32.size_of(_0.w);
+export function size_of_bytes(_0: Ty): number {
+	return pds$f32.size_of_bytes(_0.x) + pds$f32.size_of_bytes(_0.y) +
+		pds$f32.size_of_bytes(_0.z) + pds$f32.size_of_bytes(_0.w);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

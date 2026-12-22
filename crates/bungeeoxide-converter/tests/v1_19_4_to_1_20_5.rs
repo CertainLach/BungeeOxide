@@ -9,13 +9,19 @@ use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
 use serde_json::Value;
 
-fn encode<T>(v: &T, f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<()>) -> Vec<u8> {
+fn encode<T, E: std::fmt::Debug>(
+	v: &T,
+	f: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
+) -> Vec<u8> {
 	let mut o = Output::new();
 	f(v, &mut o).unwrap();
 	o.into_inner()
 }
 
-fn decode<T>(b: &[u8], f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T>) -> T {
+fn decode<T, E: std::fmt::Debug>(
+	b: &[u8],
+	f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+) -> T {
 	let mut i = Input::new(b);
 	let v = f(&mut i).unwrap();
 	assert_eq!(i.remaining(), 0, "leftover bytes");

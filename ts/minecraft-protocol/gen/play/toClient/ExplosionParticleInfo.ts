@@ -11,20 +11,26 @@ export type Ty = {
 	speed: pds$f32.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$Particle.serialize(_0.particle, output);
-	pds$f32.serialize(_0.scaling, output);
-	pds$f32.serialize(_0.speed, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$Particle.serialize_bytes(_0.particle, output);
+	pds$f32.serialize_bytes(_0.scaling, output);
+	pds$f32.serialize_bytes(_0.speed, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_particle = pds$Particle.deserialize(input);
-	const f_scaling = pds$f32.deserialize(input);
-	const f_speed = pds$f32.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_particle = pds$Particle.deserialize_bytes(input);
+	const f_scaling = pds$f32.deserialize_bytes(input);
+	const f_speed = pds$f32.deserialize_bytes(input);
 	return { particle: f_particle, scaling: f_scaling, speed: f_speed };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$Particle.size_of(_0.particle) + pds$f32.size_of(_0.scaling) +
-		pds$f32.size_of(_0.speed);
+export function size_of_bytes(_0: Ty): number {
+	return pds$Particle.size_of_bytes(_0.particle) +
+		pds$f32.size_of_bytes(_0.scaling) + pds$f32.size_of_bytes(_0.speed);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

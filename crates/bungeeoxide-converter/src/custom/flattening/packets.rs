@@ -37,12 +37,12 @@ struct Legacy {
 	counter: i32,
 }
 
-fn send<T>(
+fn send<T, E: std::fmt::Debug>(
 	cx: &mut Session,
 	root: Root,
 	version: crate::generated::convert::Version,
 	packet: &T,
-	f: fn(&T, &mut Output) -> crate::pds::Result<()>,
+	f: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
 ) {
 	let mut o = Output::new();
 	if f(packet, &mut o).is_ok() {

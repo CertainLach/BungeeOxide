@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$SlotComponentType from "./SlotComponentType.ts";
-import * as pds$buffer$inline_0 from "./buffer/inline_0.ts";
+import * as pds$buffer_inline_varint from "./buffer_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -10,18 +10,24 @@ export type Ty = {
 	data: Uint8Array;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$SlotComponentType.serialize(_0.type, output);
-	pds$buffer$inline_0.serialize(_0.data, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$SlotComponentType.serialize_bytes(_0.type, output);
+	pds$buffer_inline_varint.serialize_bytes(_0.data, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_type = pds$SlotComponentType.deserialize(input);
-	const f_data = pds$buffer$inline_0.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_type = pds$SlotComponentType.deserialize_bytes(input);
+	const f_data = pds$buffer_inline_varint.deserialize_bytes(input);
 	return { type: f_type, data: f_data };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$SlotComponentType.size_of(_0.type) +
-		pds$buffer$inline_0.size_of(_0.data);
+export function size_of_bytes(_0: Ty): number {
+	return pds$SlotComponentType.size_of_bytes(_0.type) +
+		pds$buffer_inline_varint.size_of_bytes(_0.data);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

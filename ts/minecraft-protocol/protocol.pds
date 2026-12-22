@@ -1,0 +1,27 @@
+include("../../protocol.pds");
+
+output() {
+	repr(ts::default) {
+		codec(bytes) {
+			def(configuration::toClient::packet);
+
+			def(configuration::toServer::packet);
+
+			def(handshaking::toClient::packet);
+
+			def(handshaking::toServer::packet);
+
+			def(login::toClient::packet);
+
+			def(login::toServer::packet);
+
+			def(play::toClient::packet);
+
+			def(play::toServer::packet);
+
+			def(status::toClient::packet);
+
+			def(status::toServer::packet);
+		};
+	};
+};

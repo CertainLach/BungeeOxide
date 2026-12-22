@@ -79,13 +79,19 @@ fn named(name: &str, value: Payload) -> Entry {
 	Entry::new(name, value)
 }
 
-fn encode<T>(v: &T, ser: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<()>) -> Vec<u8> {
+fn encode<T, E: std::fmt::Debug>(
+	v: &T,
+	ser: fn(&T, &mut Output) -> bungeeoxide_converter::pds::Result<(), E>,
+) -> Vec<u8> {
 	let mut o = Output::new();
 	ser(v, &mut o).unwrap();
 	o.into_inner()
 }
 
-fn decode<T>(b: &[u8], de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T>) -> T {
+fn decode<T, E: std::fmt::Debug>(
+	b: &[u8],
+	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+) -> T {
 	let mut i = Input::new(b);
 	let v = de(&mut i).unwrap();
 	assert_eq!(i.remaining(), 0);

@@ -109,9 +109,9 @@ pub fn late_template_item_down_26_1(
 	remap::item(Version::V26_2, Version::V26_1, v.item_id)
 }
 
-fn surviving<T>(
+fn surviving<T, E: std::fmt::Debug>(
 	items: &[T],
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<()>,
+	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
 ) -> Result<i32> {
 	let mut n = 0;
 	for c in items {

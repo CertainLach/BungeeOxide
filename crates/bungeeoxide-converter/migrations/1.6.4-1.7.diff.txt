@@ -1,5 +1,4 @@
 + ByteArray
-+ bitflags
 + handshaking::toClient::packet
 + handshaking::toServer::packet
 + handshaking::toServer::packet_legacy_server_list_ping
@@ -12,8 +11,6 @@
 + login::toServer::packet_encryption_begin
 + login::toServer::packet_login_start
 + nbt
-+ option
-+ pstring
 + restBuffer
 + status::toClient::packet
 + status::toClient::packet_ping

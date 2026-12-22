@@ -73,7 +73,7 @@ pub(super) fn window_for(cx: &Session) -> i32 {
 	}
 }
 
-fn encoding(e: crate::pds::Error) -> Error {
+fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
 }
 

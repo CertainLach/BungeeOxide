@@ -708,17 +708,9 @@ fn particles_down(
 		_ => 48,
 	};
 	p.data = match p.data {
-		D::V36(d) => D::V36(items::item_pair_back(target, &d)),
-		D::V37(d) => D::V37(
-			d.into_iter()
-				.map(|s| items::state_back(target, s))
-				.collect(),
-		),
-		D::V38(d) => D::V38(
-			d.into_iter()
-				.map(|s| items::state_back(target, s))
-				.collect(),
-		),
+		D::V36(d) => D::V36(items::item_pair_back(target, d)),
+		D::V37(d) => D::V37(d.map(|s| items::state_back(target, s))),
+		D::V38(d) => D::V38(d.map(|s| items::state_back(target, s))),
 		D::Default(id) if id > limit => match (target, id) {
 			(Version::V1_8, 42) => D::Default(24),
 			(Version::V1_8, 43) => D::Default(3),
@@ -784,22 +776,10 @@ pub fn legacy_down_world_particles_1_10(
 ) -> Result<Vec<C10>> {
 	use v1_10::play_to_client_packet_world_particles_data::Ty as D;
 	p.data = match p.data {
-		D::V36(d) => D::V36(items::item_pair_back(Version::V1_10, &d)),
-		D::V37(d) => D::V37(
-			d.into_iter()
-				.map(|s| items::state_back(Version::V1_10, s))
-				.collect(),
-		),
-		D::V38(d) => D::V38(
-			d.into_iter()
-				.map(|s| items::state_back(Version::V1_10, s))
-				.collect(),
-		),
-		D::V46(d) => D::V46(
-			d.into_iter()
-				.map(|s| items::state_back(Version::V1_10, s))
-				.collect(),
-		),
+		D::V36(d) => D::V36(items::item_pair_back(Version::V1_10, d)),
+		D::V37(d) => D::V37(d.map(|s| items::state_back(Version::V1_10, s))),
+		D::V38(d) => D::V38(d.map(|s| items::state_back(Version::V1_10, s))),
+		D::V46(d) => D::V46(d.map(|s| items::state_back(Version::V1_10, s))),
 		D::Default(id) if id > 46 => return Ok(vec![]),
 		d => d,
 	};

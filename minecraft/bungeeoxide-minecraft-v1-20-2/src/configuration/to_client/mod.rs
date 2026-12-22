@@ -4,10 +4,12 @@ pub mod packet;
 pub mod packet_custom_payload;
 pub mod packet_finish_configuration;
 pub mod packet_resource_pack_send;
-pub mod packet_tags_0;
+pub mod packet_tags_value;
+pub mod packet_tags_value_array_inline_varint;
 
 pub use self::packet::Packet;
 pub use self::packet_custom_payload::PacketCustomPayload;
 pub use self::packet_finish_configuration::PacketFinishConfiguration;
 pub use self::packet_resource_pack_send::PacketResourcePackSend;
-pub use self::packet_tags_0::PacketTags0;
+pub use self::packet_tags_value::PacketTagsValue;
+pub use self::packet_tags_value_array_inline_varint::Ty as PacketTagsValueArrayInlineVarint;

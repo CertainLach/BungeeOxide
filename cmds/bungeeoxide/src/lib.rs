@@ -81,12 +81,18 @@ impl Config {
 	}
 }
 
-pub fn decode<T>(data: &[u8], de: fn(&mut Input<'_>) -> pds::Result<T>) -> Result<T> {
+pub fn decode<T, E: std::fmt::Debug>(
+	data: &[u8],
+	de: fn(&mut Input<'_>) -> pds::Result<T, E>,
+) -> Result<T> {
 	pds::stack::budget(STACK_BUDGET, || de(&mut Input::new(data)))
 		.map_err(|e| anyhow!("malformed packet: {e:?}"))
 }
 
-pub fn encode<T>(value: &T, ser: fn(&T, &mut Output) -> pds::Result<()>) -> Result<Vec<u8>> {
+pub fn encode<T, E: std::fmt::Debug>(
+	value: &T,
+	ser: fn(&T, &mut Output) -> pds::Result<(), E>,
+) -> Result<Vec<u8>> {
 	let mut out = Output::new();
 	pds::stack::budget(STACK_BUDGET, || ser(value, &mut out))
 		.map_err(|e| anyhow!("can't encode packet: {e:?}"))?;

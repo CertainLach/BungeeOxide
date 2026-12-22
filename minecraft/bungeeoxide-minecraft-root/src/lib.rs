@@ -15,94 +15,547 @@ use ::pds_bytes_runtime as pds;
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
-		pds_bool, pds_f32, pds_f64, pds_i8, pds_i16, pds_i32, pds_i64, pds_u8, pds_u16, pds_u32,
-		pds_u64, pds_void,
+		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
+		pds_u32be, pds_u64be, pds_void,
+	};
+	pub use pds_bytes_runtime::natives::{
+		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
+		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
 	};
 }
 
 pub mod anon_optional_nbt;
+pub mod anon_optional_nbt_array_inline_varint;
 pub mod anonymous_nbt;
-pub mod array;
+pub mod anonymous_nbt_array_inline_varint;
+pub mod anonymous_nbt_array_sized_4;
+pub mod anonymous_nbt_option;
 pub mod bool;
+pub mod bool_array_inline_varint;
+pub mod bool_option;
 pub mod buffer;
+pub mod buffer_inline_i16;
+pub mod buffer_inline_i32;
+pub mod buffer_inline_u8;
+pub mod buffer_inline_varint;
+pub mod buffer_inline_varint_option;
 pub mod compressed_nbt;
+pub mod constructed_in_der;
+pub mod default_encoded;
+pub mod element_top_bit_set;
+pub mod empty_array;
+pub mod empty_integer;
+pub mod empty_oid;
+pub mod empty_union;
 pub mod entity_delta;
+pub mod error;
+pub mod exceeds_fixed_size;
+pub mod expected_constructed;
+pub mod expected_primitive;
 pub mod f32;
+pub mod f32_array_inline_varint;
+pub mod f32_option;
 pub mod f64;
 pub mod i16;
+pub mod i16be;
 pub mod i32;
+pub mod i32_array_inline_i8;
+pub mod i32_array_inline_varint;
+pub mod i32_array_sized_1024;
+pub mod i32_option;
+pub mod i32be;
 pub mod i64;
+pub mod i64_array_inline_varint;
+pub mod i64_option;
 pub mod i8;
+pub mod indefinite_length;
+pub mod indefinite_primitive;
+pub mod integer_overflow;
+pub mod invalid_character;
+pub mod invalid_field_number;
+pub mod invalid_length;
+pub mod invalid_oid;
+pub mod invalid_oid_text;
+pub mod invalid_time;
+pub mod invalid_unused_bits;
+pub mod invalid_utf8;
+pub mod invalid_wire_type;
 pub mod legacy_slot;
+pub mod length_mismatch;
+pub mod length_overflow;
 pub mod lp_vec3;
+pub mod malformed_end_of_contents;
 pub mod nbt;
-pub mod option_0;
-pub mod option_1;
-pub mod option_122;
-pub mod option_2;
-pub mod option_20;
-pub mod option_21;
-pub mod option_3;
-pub mod option_32;
-pub mod option_33;
-pub mod option_4;
-pub mod option_5;
-pub mod option_6;
-pub mod option_7;
-pub mod option_8;
+pub mod nbt_array_inline_varint;
+pub mod nbt_option;
+pub mod no_arm_matched;
+pub mod non_canonical_bool;
+pub mod non_minimal_integer;
+pub mod non_minimal_length;
+pub mod non_minimal_subidentifier;
+pub mod non_minimal_tag;
+pub mod non_scalar_tag;
+pub mod non_zero_padding_bits;
+pub mod not_enough_data;
 pub mod optional_nbt;
-pub mod pstring_131;
+pub mod pstring_varint;
+pub mod reserved_length;
 pub mod rest_buffer;
+pub mod rest_buffer_option;
 pub mod string16;
+pub mod tag_mismatch;
+pub mod too_deep;
+pub mod trailing_data;
+pub mod truncated_subidentifier;
 pub mod u16;
 pub mod u32;
+pub mod u32be;
 pub mod u64;
 pub mod u8;
+pub mod u8_array_inline_varint;
+pub mod u8_array_inline_varint_array_inline_varint;
+pub mod u8_array_sized;
+pub mod unexpected_tag;
+pub mod unknown_enum_value;
+pub mod unsorted_set;
 pub mod uuid;
+pub mod uuid_array_inline_varint;
+pub mod uuid_option;
 pub mod varint;
+pub mod varint_array_inline_varint;
+pub mod varint_array_sized_1;
+pub mod varint_array_sized_2;
+pub mod varint_option;
+pub mod varint_too_long;
 pub mod varlong;
+pub mod varlong_array_inline_varint;
 pub mod vec_delta;
 pub mod view;
+pub mod virtual_field_mismatch;
 pub mod void;
+pub mod void_option;
+pub mod wire_type_mismatch;
 
 pub use self::anon_optional_nbt::Ty as AnonOptionalNbt;
+pub use self::anon_optional_nbt_array_inline_varint::Ty as AnonOptionalNbtArrayInlineVarint;
 pub use self::anonymous_nbt::Ty as AnonymousNbt;
+pub use self::anonymous_nbt_array_inline_varint::Ty as AnonymousNbtArrayInlineVarint;
+pub use self::anonymous_nbt_array_sized_4::Ty as AnonymousNbtArraySized4;
+pub use self::anonymous_nbt_option::Ty as AnonymousNbtOption;
 pub use self::bool::Ty as Bool;
+pub use self::bool_array_inline_varint::Ty as BoolArrayInlineVarint;
+pub use self::bool_option::Ty as BoolOption;
+pub use self::buffer_inline_i16::Ty as BufferInlineI16;
+pub use self::buffer_inline_i32::Ty as BufferInlineI32;
+pub use self::buffer_inline_u8::Ty as BufferInlineU8;
+pub use self::buffer_inline_varint::Ty as BufferInlineVarint;
+pub use self::buffer_inline_varint_option::Ty as BufferInlineVarintOption;
 pub use self::compressed_nbt::Ty as CompressedNbt;
+pub use self::constructed_in_der::Ty as ConstructedInDer;
+pub use self::default_encoded::Ty as DefaultEncoded;
+pub use self::element_top_bit_set::ElementTopBitSet;
+pub use self::empty_array::EmptyArray;
+pub use self::empty_integer::Ty as EmptyInteger;
+pub use self::empty_oid::Ty as EmptyOid;
+pub use self::empty_union::Ty as EmptyUnion;
 pub use self::entity_delta::Ty as EntityDelta;
+pub use self::error::Ty as Error;
+pub use self::exceeds_fixed_size::Ty as ExceedsFixedSize;
+pub use self::expected_constructed::Ty as ExpectedConstructed;
+pub use self::expected_primitive::Ty as ExpectedPrimitive;
 pub use self::f32::Ty as F32;
+pub use self::f32_array_inline_varint::Ty as F32ArrayInlineVarint;
+pub use self::f32_option::Ty as F32Option;
 pub use self::f64::Ty as F64;
 pub use self::i8::Ty as I8;
 pub use self::i16::Ty as I16;
+pub use self::i16be::Ty as I16be;
 pub use self::i32::Ty as I32;
+pub use self::i32_array_inline_i8::Ty as I32ArrayInlineI8;
+pub use self::i32_array_inline_varint::Ty as I32ArrayInlineVarint;
+pub use self::i32_array_sized_1024::Ty as I32ArraySized1024;
+pub use self::i32_option::Ty as I32Option;
+pub use self::i32be::Ty as I32be;
 pub use self::i64::Ty as I64;
+pub use self::i64_array_inline_varint::Ty as I64ArrayInlineVarint;
+pub use self::i64_option::Ty as I64Option;
+pub use self::indefinite_length::Ty as IndefiniteLength;
+pub use self::indefinite_primitive::Ty as IndefinitePrimitive;
+pub use self::integer_overflow::Ty as IntegerOverflow;
+pub use self::invalid_character::Ty as InvalidCharacter;
+pub use self::invalid_field_number::Ty as InvalidFieldNumber;
+pub use self::invalid_length::Ty as InvalidLength;
+pub use self::invalid_oid::Ty as InvalidOid;
+pub use self::invalid_oid_text::Ty as InvalidOidText;
+pub use self::invalid_time::Ty as InvalidTime;
+pub use self::invalid_unused_bits::Ty as InvalidUnusedBits;
+pub use self::invalid_utf8::Ty as InvalidUtf8;
+pub use self::invalid_wire_type::Ty as InvalidWireType;
 pub use self::legacy_slot::Ty as LegacySlot;
+pub use self::length_mismatch::LengthMismatch;
+pub use self::length_overflow::LengthOverflow;
 pub use self::lp_vec3::Ty as LpVec3;
+pub use self::malformed_end_of_contents::Ty as MalformedEndOfContents;
 pub use self::nbt::Ty as Nbt;
-pub use self::option_0::Ty as Option0;
-pub use self::option_1::Ty as Option1;
-pub use self::option_2::Ty as Option2;
-pub use self::option_3::Ty as Option3;
-pub use self::option_4::Ty as Option4;
-pub use self::option_5::Ty as Option5;
-pub use self::option_6::Ty as Option6;
-pub use self::option_7::Ty as Option7;
-pub use self::option_8::Ty as Option8;
-pub use self::option_20::Ty as Option20;
-pub use self::option_21::Ty as Option21;
-pub use self::option_32::Ty as Option32;
-pub use self::option_33::Ty as Option33;
-pub use self::option_122::Ty as Option122;
+pub use self::nbt_array_inline_varint::Ty as NbtArrayInlineVarint;
+pub use self::nbt_option::Ty as NbtOption;
+pub use self::no_arm_matched::Ty as NoArmMatched;
+pub use self::non_canonical_bool::Ty as NonCanonicalBool;
+pub use self::non_minimal_integer::Ty as NonMinimalInteger;
+pub use self::non_minimal_length::Ty as NonMinimalLength;
+pub use self::non_minimal_subidentifier::Ty as NonMinimalSubidentifier;
+pub use self::non_minimal_tag::Ty as NonMinimalTag;
+pub use self::non_scalar_tag::Ty as NonScalarTag;
+pub use self::non_zero_padding_bits::Ty as NonZeroPaddingBits;
+pub use self::not_enough_data::Ty as NotEnoughData;
 pub use self::optional_nbt::Ty as OptionalNbt;
-pub use self::pstring_131::Ty as Pstring131;
+pub use self::pstring_varint::Ty as PstringVarint;
+pub use self::reserved_length::Ty as ReservedLength;
 pub use self::rest_buffer::Ty as RestBuffer;
+pub use self::rest_buffer_option::Ty as RestBufferOption;
 pub use self::string16::Ty as String16;
+pub use self::tag_mismatch::Ty as TagMismatch;
+pub use self::too_deep::Ty as TooDeep;
+pub use self::trailing_data::Ty as TrailingData;
+pub use self::truncated_subidentifier::Ty as TruncatedSubidentifier;
 pub use self::u8::Ty as U8;
+pub use self::u8_array_inline_varint::Ty as U8ArrayInlineVarint;
+pub use self::u8_array_inline_varint_array_inline_varint::Ty as U8ArrayInlineVarintArrayInlineVarint;
+pub use self::u8_array_sized::Ty as U8ArraySized;
 pub use self::u16::Ty as U16;
 pub use self::u32::Ty as U32;
+pub use self::u32be::Ty as U32be;
 pub use self::u64::Ty as U64;
+pub use self::unexpected_tag::Ty as UnexpectedTag;
+pub use self::unknown_enum_value::Ty as UnknownEnumValue;
+pub use self::unsorted_set::Ty as UnsortedSet;
 pub use self::uuid::Ty as Uuid;
+pub use self::uuid_array_inline_varint::Ty as UuidArrayInlineVarint;
+pub use self::uuid_option::Ty as UuidOption;
 pub use self::varint::Ty as Varint;
+pub use self::varint_array_inline_varint::Ty as VarintArrayInlineVarint;
+pub use self::varint_array_sized_1::Ty as VarintArraySized1;
+pub use self::varint_array_sized_2::Ty as VarintArraySized2;
+pub use self::varint_option::Ty as VarintOption;
+pub use self::varint_too_long::Ty as VarintTooLong;
 pub use self::varlong::Ty as Varlong;
+pub use self::varlong_array_inline_varint::Ty as VarlongArrayInlineVarint;
 pub use self::vec_delta::Ty as VecDelta;
+pub use self::virtual_field_mismatch::Ty as VirtualFieldMismatch;
 pub use self::void::Ty as Void;
+pub use self::void_option::Ty as VoidOption;
+pub use self::wire_type_mismatch::Ty as WireTypeMismatch;
+
+impl self::EmptyArray {
+	pub const ERROR_ID: u32 = 0xc7835234;
+	pub const ERROR_NAME: &'static str = "EmptyArray";
+}
+
+impl self::ElementTopBitSet {
+	pub const ERROR_ID: u32 = 0xbaa6fd4a;
+	pub const ERROR_NAME: &'static str = "ElementTopBitSet";
+}
+
+impl self::LengthMismatch {
+	pub const ERROR_ID: u32 = 0x5f169017;
+	pub const ERROR_NAME: &'static str = "LengthMismatch";
+}
+
+impl self::LengthOverflow {
+	pub const ERROR_ID: u32 = 0x619ed816;
+	pub const ERROR_NAME: &'static str = "LengthOverflow";
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum BitsError {
+	#[error(transparent)]
+	Error(#[from] crate::pds::Error),
+}
+
+impl ::core::convert::From<crate::pds::stack::TooDeep> for BitsError {
+	fn from(_: crate::pds::stack::TooDeep) -> Self {
+		Self::Error(crate::pds::Error::from(crate::pds::TooDeep {}))
+	}
+}
+
+impl crate::pds::CodecError for BitsError {
+	fn is_not_enough_data(&self) -> bool {
+		matches!(self, Self::Error(e) if crate::pds::CodecError::is_not_enough_data(e))
+	}
+}
+
+pub type BitsResult<T, E = BitsError> = ::core::result::Result<T, E>;
+
+#[derive(Debug, thiserror::Error)]
+pub enum BytesError {
+	#[error(transparent)]
+	Error(#[from] crate::pds::Error),
+	#[error(transparent)]
+	ElementTopBitSet(#[from] self::ElementTopBitSet),
+	#[error(transparent)]
+	EmptyArray(#[from] self::EmptyArray),
+	#[error(transparent)]
+	LengthMismatch(#[from] self::LengthMismatch),
+	#[error(transparent)]
+	LengthOverflow(#[from] self::LengthOverflow),
+}
+
+impl ::core::convert::From<crate::pds::NotEnoughData> for BytesError {
+	fn from(e: crate::pds::NotEnoughData) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::TooDeep> for BytesError {
+	fn from(e: crate::pds::TooDeep) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::IntegerOverflow> for BytesError {
+	fn from(e: crate::pds::IntegerOverflow) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::VarintTooLong> for BytesError {
+	fn from(e: crate::pds::VarintTooLong) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidLength> for BytesError {
+	fn from(e: crate::pds::InvalidLength) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidUtf8> for BytesError {
+	fn from(e: crate::pds::InvalidUtf8) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NoArmMatched> for BytesError {
+	fn from(e: crate::pds::NoArmMatched) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::ExceedsFixedSize> for BytesError {
+	fn from(e: crate::pds::ExceedsFixedSize) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::WireTypeMismatch> for BytesError {
+	fn from(e: crate::pds::WireTypeMismatch) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidWireType> for BytesError {
+	fn from(e: crate::pds::InvalidWireType) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidFieldNumber> for BytesError {
+	fn from(e: crate::pds::InvalidFieldNumber) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::UnexpectedTag> for BytesError {
+	fn from(e: crate::pds::UnexpectedTag) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::TrailingData> for BytesError {
+	fn from(e: crate::pds::TrailingData) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::ExpectedConstructed> for BytesError {
+	fn from(e: crate::pds::ExpectedConstructed) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::ExpectedPrimitive> for BytesError {
+	fn from(e: crate::pds::ExpectedPrimitive) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonMinimalTag> for BytesError {
+	fn from(e: crate::pds::NonMinimalTag) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonMinimalLength> for BytesError {
+	fn from(e: crate::pds::NonMinimalLength) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::IndefiniteLength> for BytesError {
+	fn from(e: crate::pds::IndefiniteLength) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::ReservedLength> for BytesError {
+	fn from(e: crate::pds::ReservedLength) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::IndefinitePrimitive> for BytesError {
+	fn from(e: crate::pds::IndefinitePrimitive) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::MalformedEndOfContents> for BytesError {
+	fn from(e: crate::pds::MalformedEndOfContents) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::ConstructedInDer> for BytesError {
+	fn from(e: crate::pds::ConstructedInDer) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonCanonicalBool> for BytesError {
+	fn from(e: crate::pds::NonCanonicalBool) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::EmptyInteger> for BytesError {
+	fn from(e: crate::pds::EmptyInteger) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonMinimalInteger> for BytesError {
+	fn from(e: crate::pds::NonMinimalInteger) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidUnusedBits> for BytesError {
+	fn from(e: crate::pds::InvalidUnusedBits) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonZeroPaddingBits> for BytesError {
+	fn from(e: crate::pds::NonZeroPaddingBits) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::EmptyOid> for BytesError {
+	fn from(e: crate::pds::EmptyOid) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidOid> for BytesError {
+	fn from(e: crate::pds::InvalidOid) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidOidText> for BytesError {
+	fn from(e: crate::pds::InvalidOidText) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonMinimalSubidentifier> for BytesError {
+	fn from(e: crate::pds::NonMinimalSubidentifier) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::TruncatedSubidentifier> for BytesError {
+	fn from(e: crate::pds::TruncatedSubidentifier) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidTime> for BytesError {
+	fn from(e: crate::pds::InvalidTime) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::InvalidCharacter> for BytesError {
+	fn from(e: crate::pds::InvalidCharacter) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::UnsortedSet> for BytesError {
+	fn from(e: crate::pds::UnsortedSet) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::DefaultEncoded> for BytesError {
+	fn from(e: crate::pds::DefaultEncoded) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::UnknownEnumValue> for BytesError {
+	fn from(e: crate::pds::UnknownEnumValue) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::TagMismatch> for BytesError {
+	fn from(e: crate::pds::TagMismatch) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::VirtualFieldMismatch> for BytesError {
+	fn from(e: crate::pds::VirtualFieldMismatch) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::EmptyUnion> for BytesError {
+	fn from(e: crate::pds::EmptyUnion) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::NonScalarTag> for BytesError {
+	fn from(e: crate::pds::NonScalarTag) -> Self {
+		Self::Error(crate::pds::Error::from(e))
+	}
+}
+
+impl ::core::convert::From<crate::pds::stack::TooDeep> for BytesError {
+	fn from(_: crate::pds::stack::TooDeep) -> Self {
+		Self::Error(crate::pds::Error::from(crate::pds::TooDeep {}))
+	}
+}
+
+impl crate::pds::CodecError for BytesError {
+	fn is_not_enough_data(&self) -> bool {
+		matches!(self, Self::Error(e) if crate::pds::CodecError::is_not_enough_data(e))
+	}
+}
+
+pub type BytesResult<T, E = BytesError> = ::core::result::Result<T, E>;

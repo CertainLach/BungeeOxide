@@ -3,34 +3,39 @@
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
 import * as pds$i8 from "../../i8.ts";
-import * as pds$option_38 from "../../option_38.ts";
 import * as pds$varint from "../../varint.ts";
-import type * as pds$play$toClient$packet_map_18 from "./packet_map_18.ts";
-import * as pds$play$toClient$packet_map_20 from "./packet_map_20.ts";
+import * as pds$play$toClient$packet_map_columns from "./packet_map_columns.ts";
+import type * as pds$play$toClient$packet_map_icons_Value_Value from "./packet_map_icons_Value_Value.ts";
+import * as pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option from "./packet_map_icons_Value_Value_array_inline_varint_option.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	itemDamage: pds$varint.Ty;
 	scale: pds$i8.Ty;
 	locked: pds$bool.Ty;
-	icons: Array<pds$play$toClient$packet_map_18.Ty> | null;
-	columns: pds$play$toClient$packet_map_20.Ty;
+	icons: Array<pds$play$toClient$packet_map_icons_Value_Value.Ty> | null;
+	columns: pds$play$toClient$packet_map_columns.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.itemDamage, output);
-	pds$i8.serialize(_0.scale, output);
-	pds$bool.serialize(_0.locked, output);
-	pds$option_38.serialize(_0.icons, output);
-	pds$play$toClient$packet_map_20.serialize(_0.columns, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.itemDamage, output);
+	pds$i8.serialize_bytes(_0.scale, output);
+	pds$bool.serialize_bytes(_0.locked, output);
+	pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.serialize_bytes(
+		_0.icons,
+		output,
+	);
+	pds$play$toClient$packet_map_columns.serialize_bytes(_0.columns, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_itemDamage = pds$varint.deserialize(input);
-	const f_scale = pds$i8.deserialize(input);
-	const f_locked = pds$bool.deserialize(input);
-	const f_icons = pds$option_38.deserialize(input);
-	const f_columns = pds$play$toClient$packet_map_20.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_itemDamage = pds$varint.deserialize_bytes(input);
+	const f_scale = pds$i8.deserialize_bytes(input);
+	const f_locked = pds$bool.deserialize_bytes(input);
+	const f_icons = pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.deserialize_bytes(
+		input,
+	);
+	const f_columns = pds$play$toClient$packet_map_columns.deserialize_bytes(input);
 	return {
 		itemDamage: f_itemDamage,
 		scale: f_scale,
@@ -40,8 +45,17 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.itemDamage) + pds$i8.size_of(_0.scale) +
-		pds$bool.size_of(_0.locked) + pds$option_38.size_of(_0.icons) +
-		pds$play$toClient$packet_map_20.size_of(_0.columns);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.itemDamage) +
+		pds$i8.size_of_bytes(_0.scale) + pds$bool.size_of_bytes(_0.locked) +
+		pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.size_of_bytes(
+			_0.icons,
+		) +
+		pds$play$toClient$packet_map_columns.size_of_bytes(_0.columns);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

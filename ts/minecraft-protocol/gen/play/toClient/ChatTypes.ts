@@ -9,18 +9,24 @@ export type Ty = {
 	narration: pds$play$toClient$ChatType.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$play$toClient$ChatType.serialize(_0.chat, output);
-	pds$play$toClient$ChatType.serialize(_0.narration, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$play$toClient$ChatType.serialize_bytes(_0.chat, output);
+	pds$play$toClient$ChatType.serialize_bytes(_0.narration, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_chat = pds$play$toClient$ChatType.deserialize(input);
-	const f_narration = pds$play$toClient$ChatType.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_chat = pds$play$toClient$ChatType.deserialize_bytes(input);
+	const f_narration = pds$play$toClient$ChatType.deserialize_bytes(input);
 	return { chat: f_chat, narration: f_narration };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$play$toClient$ChatType.size_of(_0.chat) +
-		pds$play$toClient$ChatType.size_of(_0.narration);
+export function size_of_bytes(_0: Ty): number {
+	return pds$play$toClient$ChatType.size_of_bytes(_0.chat) +
+		pds$play$toClient$ChatType.size_of_bytes(_0.narration);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

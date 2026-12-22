@@ -10,17 +10,24 @@ export type Ty = {
 	message: pds$anonymousNbt.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.playerId, output);
-	pds$anonymousNbt.serialize(_0.message, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.playerId, output);
+	pds$anonymousNbt.serialize_bytes(_0.message, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_playerId = pds$varint.deserialize(input);
-	const f_message = pds$anonymousNbt.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_playerId = pds$varint.deserialize_bytes(input);
+	const f_message = pds$anonymousNbt.deserialize_bytes(input);
 	return { playerId: f_playerId, message: f_message };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.playerId) + pds$anonymousNbt.size_of(_0.message);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.playerId) +
+		pds$anonymousNbt.size_of_bytes(_0.message);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

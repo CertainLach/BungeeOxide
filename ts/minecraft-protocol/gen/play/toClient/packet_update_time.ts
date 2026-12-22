@@ -11,20 +11,26 @@ export type Ty = {
 	tickDayTime: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$i64.serialize(_0.age, output);
-	pds$i64.serialize(_0.time, output);
-	pds$bool.serialize(_0.tickDayTime, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$i64.serialize_bytes(_0.age, output);
+	pds$i64.serialize_bytes(_0.time, output);
+	pds$bool.serialize_bytes(_0.tickDayTime, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_age = pds$i64.deserialize(input);
-	const f_time = pds$i64.deserialize(input);
-	const f_tickDayTime = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_age = pds$i64.deserialize_bytes(input);
+	const f_time = pds$i64.deserialize_bytes(input);
+	const f_tickDayTime = pds$bool.deserialize_bytes(input);
 	return { age: f_age, time: f_time, tickDayTime: f_tickDayTime };
 }
 
-export function size_of(_0: Ty): number {
-	return pds$i64.size_of(_0.age) + pds$i64.size_of(_0.time) +
-		pds$bool.size_of(_0.tickDayTime);
+export function size_of_bytes(_0: Ty): number {
+	return pds$i64.size_of_bytes(_0.age) + pds$i64.size_of_bytes(_0.time) +
+		pds$bool.size_of_bytes(_0.tickDayTime);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

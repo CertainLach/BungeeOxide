@@ -17,24 +17,24 @@ export type Ty = {
 	onGround: pds$bool.Ty;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$varint.serialize(_0.entityId, output);
-	pds$i16.serialize(_0.dX, output);
-	pds$i16.serialize(_0.dY, output);
-	pds$i16.serialize(_0.dZ, output);
-	pds$i8.serialize(_0.yaw, output);
-	pds$i8.serialize(_0.pitch, output);
-	pds$bool.serialize(_0.onGround, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$varint.serialize_bytes(_0.entityId, output);
+	pds$i16.serialize_bytes(_0.dX, output);
+	pds$i16.serialize_bytes(_0.dY, output);
+	pds$i16.serialize_bytes(_0.dZ, output);
+	pds$i8.serialize_bytes(_0.yaw, output);
+	pds$i8.serialize_bytes(_0.pitch, output);
+	pds$bool.serialize_bytes(_0.onGround, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize(input);
-	const f_dX = pds$i16.deserialize(input);
-	const f_dY = pds$i16.deserialize(input);
-	const f_dZ = pds$i16.deserialize(input);
-	const f_yaw = pds$i8.deserialize(input);
-	const f_pitch = pds$i8.deserialize(input);
-	const f_onGround = pds$bool.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_entityId = pds$varint.deserialize_bytes(input);
+	const f_dX = pds$i16.deserialize_bytes(input);
+	const f_dY = pds$i16.deserialize_bytes(input);
+	const f_dZ = pds$i16.deserialize_bytes(input);
+	const f_yaw = pds$i8.deserialize_bytes(input);
+	const f_pitch = pds$i8.deserialize_bytes(input);
+	const f_onGround = pds$bool.deserialize_bytes(input);
 	return {
 		entityId: f_entityId,
 		dX: f_dX,
@@ -46,8 +46,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$varint.size_of(_0.entityId) + pds$i16.size_of(_0.dX) +
-		pds$i16.size_of(_0.dY) + pds$i16.size_of(_0.dZ) + pds$i8.size_of(_0.yaw) +
-		pds$i8.size_of(_0.pitch) + pds$bool.size_of(_0.onGround);
+export function size_of_bytes(_0: Ty): number {
+	return pds$varint.size_of_bytes(_0.entityId) + pds$i16.size_of_bytes(_0.dX) +
+		pds$i16.size_of_bytes(_0.dY) + pds$i16.size_of_bytes(_0.dZ) +
+		pds$i8.size_of_bytes(_0.yaw) + pds$i8.size_of_bytes(_0.pitch) +
+		pds$bool.size_of_bytes(_0.onGround);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

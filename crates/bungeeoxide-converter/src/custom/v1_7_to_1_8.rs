@@ -431,9 +431,9 @@ pub fn legacy_world_particles_1_8(
 			.unwrap_or(0)
 	};
 	let data = match base {
-		"iconcrack" => D::V36(vec![num(), num()]),
-		"blockcrack" => D::V37(vec![num() | num() << 12]),
-		"blockdust" => D::V38(vec![num() | num() << 12]),
+		"iconcrack" => D::V36([num(), num()]),
+		"blockcrack" => D::V37([num() | num() << 12]),
+		"blockdust" => D::V38([num() | num() << 12]),
 		name => match PARTICLES.iter().position(|n| *n == name) {
 			Some(id) => D::Default(id as i32),
 			None => return Ok(vec![]),

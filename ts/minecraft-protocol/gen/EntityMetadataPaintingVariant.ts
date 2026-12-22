@@ -2,9 +2,9 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$anonymousNbt from "./anonymousNbt.ts";
+import * as pds$anonymousNbt_option from "./anonymousNbt_option.ts";
 import * as pds$i32 from "./i32.ts";
-import * as pds$option_8 from "./option_8.ts";
-import * as pds$pstring_39 from "./pstring_39.ts";
+import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -15,20 +15,20 @@ export type Ty = {
 	author: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize(_0: Ty, output: Output): void {
-	pds$i32.serialize(_0.width, output);
-	pds$i32.serialize(_0.height, output);
-	pds$pstring_39.serialize(_0.assetId, output);
-	pds$option_8.serialize(_0.title, output);
-	pds$option_8.serialize(_0.author, output);
+export function serialize_bytes(_0: Ty, output: Output): void {
+	pds$i32.serialize_bytes(_0.width, output);
+	pds$i32.serialize_bytes(_0.height, output);
+	pds$pstring_varint.serialize_bytes(_0.assetId, output);
+	pds$anonymousNbt_option.serialize_bytes(_0.title, output);
+	pds$anonymousNbt_option.serialize_bytes(_0.author, output);
 }
 
-export function deserialize(input: Input): Ty {
-	const f_width = pds$i32.deserialize(input);
-	const f_height = pds$i32.deserialize(input);
-	const f_assetId = pds$pstring_39.deserialize(input);
-	const f_title = pds$option_8.deserialize(input);
-	const f_author = pds$option_8.deserialize(input);
+export function deserialize_bytes(input: Input): Ty {
+	const f_width = pds$i32.deserialize_bytes(input);
+	const f_height = pds$i32.deserialize_bytes(input);
+	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
+	const f_title = pds$anonymousNbt_option.deserialize_bytes(input);
+	const f_author = pds$anonymousNbt_option.deserialize_bytes(input);
 	return {
 		width: f_width,
 		height: f_height,
@@ -38,8 +38,15 @@ export function deserialize(input: Input): Ty {
 	};
 }
 
-export function size_of(_0: Ty): number {
-	return pds$i32.size_of(_0.width) + pds$i32.size_of(_0.height) +
-		pds$pstring_39.size_of(_0.assetId) + pds$option_8.size_of(_0.title) +
-		pds$option_8.size_of(_0.author);
+export function size_of_bytes(_0: Ty): number {
+	return pds$i32.size_of_bytes(_0.width) + pds$i32.size_of_bytes(_0.height) +
+		pds$pstring_varint.size_of_bytes(_0.assetId) +
+		pds$anonymousNbt_option.size_of_bytes(_0.title) +
+		pds$anonymousNbt_option.size_of_bytes(_0.author);
 }
+
+export {
+	deserialize_bytes as deserialize,
+	serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

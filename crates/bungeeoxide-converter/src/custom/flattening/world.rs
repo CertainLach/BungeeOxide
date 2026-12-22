@@ -133,6 +133,12 @@ pub(super) fn particle_data_down(data: Data13, id: i32) -> Option<(i32, Vec<i32>
 	})
 }
 
+fn particle_args<const N: usize>(args: Vec<i32>) -> Result<[i32; N]> {
+	args.try_into().map_err(|args: Vec<i32>| {
+		Error::Unconvertible(format!("{} particle arguments instead of {N}", args.len()))
+	})
+}
+
 fn dust_color(speed: f32, offset: f32, red: bool) -> f32 {
 	let color = speed * offset;
 	if red && color == 0.0 {
@@ -147,10 +153,10 @@ pub fn flattening_world_particles_1_13(
 ) -> Result<b::play_to_client_packet_world_particles::Ty> {
 	use a::play_to_client_packet_world_particles_data::Ty as Old;
 	let (id, args) = match &p.data {
-		Old::V36(v) => (36, v.clone()),
-		Old::V37(v) => (37, v.clone()),
-		Old::V38(v) => (38, v.clone()),
-		Old::V46(v) => (46, v.clone()),
+		Old::V36(v) => (36, v.to_vec()),
+		Old::V37(v) => (37, v.to_vec()),
+		Old::V38(v) => (38, v.to_vec()),
+		Old::V46(v) => (46, v.to_vec()),
 		Old::Default(t) => (*t, vec![]),
 	};
 	let (particle_id, mut data) = particle_up(id, &args).ok_or(Error::Dropped)?;
@@ -217,10 +223,10 @@ pub fn flattening_world_particles_1_12_2(
 		return Err(Error::Dropped);
 	}
 	out.data = match id {
-		36 => Old::V36(args),
-		37 => Old::V37(args),
-		38 => Old::V38(args),
-		46 => Old::V46(args),
+		36 => Old::V36(particle_args(args)?),
+		37 => Old::V37(particle_args(args)?),
+		38 => Old::V38(particle_args(args)?),
+		46 => Old::V46(particle_args(args)?),
 		_ => Old::Default(id),
 	};
 	Ok(out)
