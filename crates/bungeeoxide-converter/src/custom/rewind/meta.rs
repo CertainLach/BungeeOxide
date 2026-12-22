@@ -12,7 +12,7 @@ pub(super) type E12 = v1_12::entity_metadata_items::Ty;
 
 const AGEABLE: &[u8] = &[90, 91, 92, 93, 95, 96, 98, 100, 101, 102, 120];
 
-fn tag9(v: &M9) -> i8 {
+fn tag9(v: &M9) -> i32 {
 	match v {
 		M9::V0(_) => 0,
 		M9::V1(_) => 1,

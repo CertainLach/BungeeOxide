@@ -1809,7 +1809,7 @@ fn layout_1_8(packets: &[v1_8::play_to_client_packet::Ty]) -> Vec<(u8, u8)> {
 		.collect()
 }
 
-fn layout_1_12(packets: &[v1_12_2::play_to_client_packet::Ty]) -> Vec<(u8, i8)> {
+fn layout_1_12(packets: &[v1_12_2::play_to_client_packet::Ty]) -> Vec<(u8, i32)> {
 	packets
 		.iter()
 		.flat_map(|p| match p {

@@ -46,8 +46,8 @@ macro_rules! round_trips {
 round_trips!(
 	plain_tags_reach_extensions,
 	v1_12_2::entity_metadata,
-	100,
-	[9, 100, 255, 1, 0, 0, 42, 255]
+	256,
+	[9, 0x80, 2, 255, 1, 0, 0, 42, 255]
 );
 round_trips!(
 	union_tags_reach_extensions,

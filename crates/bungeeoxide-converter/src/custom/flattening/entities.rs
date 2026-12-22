@@ -108,7 +108,7 @@ fn type_13(v: &M13) -> i32 {
 	}
 }
 
-fn type_12(v: &M12) -> i8 {
+fn type_12(v: &M12) -> i32 {
 	match v {
 		M12::V0(_) => 0,
 		M12::V1(_) => 1,
@@ -164,7 +164,7 @@ fn value_up(v: M12) -> M13 {
 		M12::V11(u) => M13::V12(u),
 		M12::V12(s) => M13::V13(state_of_packed(s) as i32),
 		M12::V13(n) => M13::V14(n),
-		M12::Default(t, e) => M13::Default(if t > 4 { t as i32 + 1 } else { t as i32 }, e),
+		M12::Default(t, e) => M13::Default(if t > 4 { t + 1 } else { t }, e),
 	}
 }
 
@@ -194,7 +194,7 @@ fn value_down(v: M13) -> Option<M12> {
 			packed_of_state(s.max(0) as u32)
 		}),
 		M13::V14(n) => M12::V13(n),
-		M13::Default(t, e) => M12::Default(if t > 5 { t - 1 } else { t } as i8, e),
+		M13::Default(t, e) => M12::Default(if t > 5 { t - 1 } else { t }, e),
 	})
 }
 

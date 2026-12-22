@@ -1,0 +1,4 @@
+[
+	{ "op": "test", "path": "/types/entityMetadata/1/type/1/0/type/1/1", "value": { "name": "type", "type": "i8" } },
+	{ "op": "replace", "path": "/types/entityMetadata/1/type/1/0/type/1/1/type", "value": "varint" }
+]

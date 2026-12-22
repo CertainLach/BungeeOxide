@@ -5,13 +5,13 @@ use crate::pds::{Backing, Input, Output, plain};
 #[derive(Debug, Clone, PartialEq)]
 pub struct EntityMetadataValue {
 	pub key: ::bungeeoxide_minecraft_root::U8,
-	pub r#type: ::bungeeoxide_minecraft_root::I8,
+	pub r#type: ::bungeeoxide_minecraft_root::Varint,
 	pub value: super::EntityMetadataItem,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.r#type, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
 	super::entity_metadata_item::debug_assert_tag(&_0.value, &_0.r#type);
 	super::entity_metadata_item::serialize_bytes(&_0.value, output)?;
 	Ok(())
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(2)?;
 	let f_key = plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)?;
-	let f_type = plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?;
+	let f_type = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
 	let f_value = super::entity_metadata_item::deserialize_bytes(
 		input,
 		super::entity_metadata_item::Args {
@@ -36,7 +36,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.r#type)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
 		+ super::entity_metadata_item::size_of_bytes(&_0.value)
 }
 
