@@ -9,6 +9,7 @@ use pds2_core::specializer::Registry;
 use pds2_core::{ast, mir};
 
 const NATIVES: &str = r#"
+@encoding bytes::be @scalar bool def_native(bool);
 @encoding bytes::be @scalar u8 def_native(u8);
 @encoding bytes::be @scalar i32 def_native(i32);
 @encoding bytes::be @scalar f64 def_native(f64);
@@ -125,6 +126,73 @@ fn generates_steps_into_the_module_package() {
 		out[&PathBuf::from("mc-v3/src/lib.rs")],
 		out[&PathBuf::from("mc/src/lib.rs")],
 	));
+}
+
+#[test]
+fn rules_match_and_compare() {
+	let rules = |id: &str| {
+		format!(
+			"updated(entity) {{ converted(id, {id}); converted(x, up: f64(./x), down: i32(./x)); }};"
+		)
+	};
+	let out = compile(&schema(&rules(
+		"up: match(bool(./id >= 7)) { true => ./id + 1; _ => ./id; }, down: match(./id) { 7 => 6; 8 => 7; $v => ./$v; }",
+	)))
+	.unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	let body = |name: &str| {
+		let at = convert.find(name).unwrap();
+		let end = convert[at..].find("\n}\n").unwrap();
+		convert[at..at + end + 2].to_owned()
+	};
+	insta::assert_snapshot!(format!(
+		"{}\n\n{}",
+		body("pub fn up_v1_2_v2_entity"),
+		body("pub fn down_v1_2_v1_entity")
+	));
+	for (id, error) in [
+		("up: ./id >= 7", "gives a bool"),
+		(
+			"up: match(./id >= 7) { _ => ./id; }",
+			"match scrutinee has no type",
+		),
+		("up: match(./id) { 1 => 2; }", "needs a `_` arm"),
+		("up: match(./id) { $v => ./$w; }", "`$w` is not bound"),
+		("up: ./$v", "`$v` is not bound"),
+		("up: match(./id) { true => 2; _ => 1; }", "id"),
+	] {
+		let e = format!("{:#}", compile(&schema(&rules(id))).unwrap_err());
+		assert!(e.contains(error), "{id}: {e}");
+	}
+}
+
+#[test]
+fn arms_gain_and_lose_their_payload() {
+	let rules = |ping: &str| {
+		format!(
+			"{CONVERT_X} namespace(play) {{ namespace(toClient) {{ updated(packet) {{ converted(ping, {ping}); }}; }}; }};"
+		)
+	};
+	let schema = |ping: &str| {
+		schema(&rules(ping)).replacen(
+			"variant(ping, match: 1) => u8;",
+			"variant(ping, match: 1);",
+			1,
+		)
+	};
+	let out = compile(&schema("up: 7, down: ()")).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	assert!(
+		convert.contains("::mc::v2::play::to_client::Packet::Ping(7_u8)"),
+		"{convert}"
+	);
+	assert!(
+		convert.contains("::mc::v1::play::to_client::Packet::Ping]")
+			|| convert.contains("::mc::v1::play::to_client::Packet::Ping)"),
+		"{convert}"
+	);
+	let e = format!("{:#}", compile(&schema("up: 7, down: 7")).unwrap_err());
+	assert!(e.contains("carries no data, write it as `()`"), "{e}");
 }
 
 #[test]

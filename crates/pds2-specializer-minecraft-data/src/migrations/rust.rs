@@ -10,7 +10,7 @@ use pds2_core::generator::layout;
 use pds2_core::generator::naming::{Case, Scope};
 use pds2_core::generator::recursion::{Graph, feedback_vertices};
 use pds2_core::generator::rust::{DefinitionRustCtx, RustNames};
-use pds2_core::hir::TypeId;
+use pds2_core::hir::{TypeId, match_arms};
 use pds2_core::mir::{self, Expr, FieldItem, TypeKind, TypeMap};
 use pds2_core::specializer::expr::Elaborator;
 use pds2_core::specializer::{Scalar, VALUE, specialization_use};
@@ -455,15 +455,21 @@ impl<'a> Gen<'a> {
 		quote!(crate::custom::$name)
 	}
 
-	fn expr(&self, v: &Value, src: TypeId) -> Result<Expr> {
+	fn expr(&self, v: &Value, src: TypeId, locals: &BTreeMap<Ident, TypeId>) -> Result<Expr> {
 		Ok(match v {
 			Value::Int(n) => Expr::Const(mir::Value::Signed(*n)),
 			Value::Float(f) => Expr::Const(mir::Value::Float(f.0)),
 			Value::String { string, .. } => Expr::Const(mir::Value::String(string.clone())),
+			Value::Binary(op, a, b) if op.is_comparison() => Expr::Compare(
+				*op,
+				Box::new(self.expr(a, src, locals)?),
+				Box::new(self.expr(b, src, locals)?),
+				TypeId::default(),
+			),
 			Value::Binary(op, a, b) => Expr::Binary(
 				*op,
-				Box::new(self.expr(a, src)?),
-				Box::new(self.expr(b, src)?),
+				Box::new(self.expr(a, src, locals)?),
+				Box::new(self.expr(b, src, locals)?),
 			),
 			Value::FieldRef(r) => {
 				ensure!(
@@ -472,7 +478,21 @@ impl<'a> Gen<'a> {
 				);
 				let mut cur = self.resolve(src);
 				let mut items = Vec::new();
-				for seg in &r.path.0 {
+				let mut path = r.path.0.as_slice();
+				if let [seg @ FieldRefSegment::Arg(name), rest @ ..] = path {
+					let ty = *locals
+						.get(name)
+						.ok_or_else(|| anyhow!("`${name}` is not bound by a `match` arm"))?;
+					items.push(FieldItem {
+						from: Cell::new(cur),
+						segment: seg.clone(),
+						to: Cell::new(ty),
+						local: Cell::new(true),
+					});
+					cur = self.resolve(ty);
+					path = rest;
+				}
+				for seg in path {
 					let FieldRefSegment::Down { to, .. } = seg else {
 						bail!("rule expressions can only read stored fields");
 					};
@@ -498,20 +518,52 @@ impl<'a> Gen<'a> {
 			Value::List(items) => Expr::List(
 				items
 					.iter()
-					.map(|i| self.expr(i, src))
+					.map(|i| self.expr(i, src, locals))
 					.collect::<Result<_>>()?,
 			),
 			Value::Record(fields) => Expr::Record(
 				fields
 					.iter()
-					.map(|(n, v)| Ok((n.clone(), self.expr(v, src)?)))
+					.map(|(n, v)| Ok((n.clone(), self.expr(v, src, locals)?)))
 					.collect::<Result<_>>()?,
 			),
+			Value::Item(item) if !item.block.is_empty() && item.head_name() == Some("match") => {
+				let (scrutinee, arms) = match_arms(item.clone())?;
+				let scrutinee = self
+					.expr(&scrutinee, src, locals)
+					.and_then(|e| self.elab.elaborate(e))
+					.context("match scrutinee")?;
+				let ty = scrutinee
+					.ty()
+					.ok_or_else(|| anyhow!("match scrutinee has no type"))?;
+				let arms = arms
+					.iter()
+					.map(|(pat, rhs)| {
+						let pat = mir::Pattern::from_hir(pat);
+						let mut locals = locals.clone();
+						locals.extend(self.elab.elaborate_pattern(pat.clone(), ty)?.1);
+						Ok((pat, self.expr(rhs, src, &locals)?))
+					})
+					.collect::<Result<Vec<_>>>()?;
+				let has = |p: fn(&mir::Pattern) -> bool| arms.iter().any(|(pat, _)| p(pat));
+				ensure!(
+					self.elab.is_variant_type(ty)
+						|| has(|p| matches!(p, mir::Pattern::Wildcard | mir::Pattern::Bind(..)))
+						|| has(|p| matches!(p, mir::Pattern::Const(mir::Value::Bool(true))))
+							&& has(|p| matches!(p, mir::Pattern::Const(mir::Value::Bool(false)))),
+					"match needs a `_` arm for the values it doesn't list"
+				);
+				Expr::Match {
+					scrutinee: Box::new(scrutinee),
+					arms,
+					ty: TypeId::default(),
+				}
+			}
 			Value::Item(item) if item.args.positional().is_empty() && !item.args.is_empty() => {
 				Expr::Record(
 					item.args
 						.named_values()
-						.map(|(n, v)| Ok((n.clone(), self.expr(v, src)?)))
+						.map(|(n, v)| Ok((n.clone(), self.expr(v, src, locals)?)))
 						.collect::<Result<_>>()?,
 				)
 			}
@@ -523,7 +575,10 @@ impl<'a> Gen<'a> {
 					.iter()
 					.find(|(_, d)| d.name.readable_name() == name)
 					.ok_or_else(|| anyhow!("unknown type {name}"))?;
-				Expr::Cast(Box::new(self.expr(&item.args.positional()[0], src)?), *id)
+				Expr::Cast(
+					Box::new(self.expr(&item.args.positional()[0], src, locals)?),
+					*id,
+				)
 			}
 			Value::Item(item) if item.args.is_empty() => match item.name.item.as_str() {
 				"true" => Expr::Const(mir::Value::Bool(true)),
@@ -555,7 +610,7 @@ impl<'a> Gen<'a> {
 			}
 			Action::Expr(v) => {
 				let lowered = self
-					.expr(v, src)
+					.expr(v, src, &BTreeMap::new())
 					.and_then(|e| self.elab.coerce(e, to_field))
 					.and_then(|e| self.names.lower(&e));
 				match lowered {
@@ -1342,7 +1397,7 @@ impl<'a> Gen<'a> {
 							quote!($call?)
 						}
 					}
-					Action::Expr(_) => {
+					Action::Expr(v) => {
 						let bind = match (void(ty.target), self.names.boxed(from, name)) {
 							(true, _) => quote!(let _0 = &();),
 							(false, true) => quote!(let _0 = &*p;),
@@ -1365,9 +1420,12 @@ impl<'a> Gen<'a> {
 									vec![v],
 								)
 							}
+							Some((_, tname, _)) if matches!(v, Value::Record(f) if f.is_empty()) => {
+								quote!($(&to_ty)::$(self.names.variant(to, tname.as_str())))
+							}
 							Some(_) => {
 								self.error(format!(
-									"{arm_at}: the target arm carries no data, rename it instead"
+									"{arm_at}: the target arm carries no data, write it as `()`"
 								));
 								continue;
 							}

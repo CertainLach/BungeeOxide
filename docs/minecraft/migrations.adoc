@@ -141,8 +141,12 @@ so its rules go where it is used, under the field or arm holding it. Inside
 An action is one of:
 
 * an expression over the source value: `./field`, `self` for the whole
-  value, casts (`f64(./x)`), arithmetic, records (`(a: 1, b: ./c)`), lists and
-  union symbols. On a union arm, `self` and `./field` read the arm's payload;
+  value, casts (`f64(./x)`), arithmetic, records (`(a: 1, b: ./c)`), lists,
+  union symbols and `match`, whose arms read the source value and, as `./$v`,
+  the names their pattern binds: `match(./id) { 7 => 6; $v => ./$v; }`. The arms
+  have to cover every value, so matching numbers needs a `_` or `$v` arm. A comparison needs a `bool` cast to be
+  matched on: `match(bool(./id >= 7)) { true => ./id + 1; false => ./id; }`. On a union arm, `self` and `./field` read the arm's payload
+  and the value is the payload of the target arm, `()` if it has none;
 * `custom(fn)`, calling `crate::custom::fn`;
 * `drop`: inside a list the element is left out, inside an option it becomes
   empty, anywhere else the packet is not sent;
