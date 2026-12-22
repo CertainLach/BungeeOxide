@@ -609,3 +609,56 @@ fn registries_convert_ids_step_by_step() {
 	let e = format!("{:#}", registries(&rules, "[air, stone, 1, shovel]").unwrap_err());
 	assert!(e.contains("both have id 1"), "{e}");
 }
+
+fn block_registries(rules: &str) -> Result<BTreeMap<PathBuf, String>> {
+	let mut text = schema(&format!("{CONVERT_X} registry(block) {{ {rules} }};"));
+	for (package, entries) in [
+		("v1", "[air, wall(east: [true, false], up: [true, false], default: (east: false)), cauldron(level: [0, 1, 2]), fence(east: [true, false])]"),
+		("v2", "[air, stone, wall(east: [none, low, tall], up: [true, false]), cauldron, water_cauldron(level: [1, 2]), fence(east: [true, false])]"),
+		("v3", "[air, stone, wall(east: [none, low, tall], up: [true, false]), cauldron, water_cauldron(level: [1, 2]), fence(east: [true, false])]"),
+	] {
+		let at = text.find(&format!("package({package}) {{")).unwrap();
+		let at = at + text[at..].find(NATIVES).unwrap();
+		text.insert_str(at, &format!("registry(block) => {entries};\n"));
+	}
+	compile(&text)
+}
+
+#[test]
+fn states_follow_their_properties() {
+	let rules = "added(stone, down: air); added(water_cauldron, down: cauldron);
+		converted(east, up: (true: low, false: none), down: (none: false, low: true, tall: true));
+		converted(cauldron(level: 1), up: water_cauldron(level: 1));
+		converted(cauldron(level: 2), up: water_cauldron(level: 2));";
+	let out = block_registries(rules).unwrap();
+	let mut shown = String::new();
+	for path in ["mc-root/src/registry.rs", "mc-v2/src/registry.rs"] {
+		shown += &out[&PathBuf::from(path)];
+	}
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	shown += &code[code.find("pub enum RegistryKey").unwrap()..];
+	insta::assert_snapshot!(shown);
+
+	let error = |rules: &str| format!("{:#}", block_registries(rules).unwrap_err());
+	for (broken, problem) in [
+		(
+			rules.replace("(true: low, false: none)", "(true: low)"),
+			"wall: east has no false, add `converted(east, up: (false: ...));`",
+		),
+		(
+			rules.replace("water_cauldron(level: 2)", "water_cauldron(level: 3)"),
+			"water_cauldron has no level: 3",
+		),
+		(
+			rules.replace("cauldron(level: 2), up", "cauldron(level: 7), up"),
+			"converted(cauldron(level: 7), up) matches no state",
+		),
+		(
+			format!("{rules} converted(up, up: (true: false));"),
+			"converted(up, up) is not needed",
+		),
+	] {
+		let e = error(&broken);
+		assert!(e.contains(problem), "{e}");
+	}
+}

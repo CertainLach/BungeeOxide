@@ -13,13 +13,13 @@ mod rust;
 pub use rules::{Migration, RegistryRules};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-enum Dir {
+pub(crate) enum Dir {
 	Up,
 	Down,
 }
 
 impl Dir {
-	fn name(self) -> &'static str {
+	pub(crate) fn name(self) -> &'static str {
 		match self {
 			Dir::Up => "up",
 			Dir::Down => "down",

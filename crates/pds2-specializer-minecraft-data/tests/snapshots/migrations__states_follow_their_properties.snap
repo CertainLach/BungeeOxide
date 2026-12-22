@@ -1,0 +1,303 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: shown
+---
+static NAMES: &[&str] = &[
+	"air",
+	"cauldron",
+	"fence",
+	"stone",
+	"wall",
+	"water_cauldron",
+];
+
+static INDEX: ::phf::Map<&str, u16> = ::phf::Map {
+	key: 16287231350648472473,
+	disps: &[(0, 0), (1, 1)],
+	entries: &[
+		("fence", 2),
+		("air", 0),
+		("water_cauldron", 5),
+		("cauldron", 1),
+		("stone", 3),
+		("wall", 4),
+	],
+};
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Registry {
+	pub names: &'static [u16],
+	pub ids: &'static [u16],
+}
+
+impl Registry {
+	pub fn name(&self, id: u32) -> Option<&'static str> {
+		let name = *self.names.get(usize::try_from(id).ok()?)?;
+		NAMES.get(usize::from(name)).copied()
+	}
+
+	pub fn id(&self, name: &str) -> Option<u32> {
+		let name = *INDEX.get(name)?;
+		let at = self
+			.ids
+			.binary_search_by_key(&name, |id| self.names[usize::from(*id)])
+			.ok()?;
+		Some(self.ids[at].into())
+	}
+
+	pub fn len(&self) -> usize {
+		self.ids.len()
+	}
+
+	pub fn is_empty(&self) -> bool {
+		self.ids.is_empty()
+	}
+
+	pub fn iter(&self) -> impl Iterator<Item = (u32, &'static str)> {
+		(0..)
+			.zip(self.names)
+			.filter_map(|(id, name)| Some((id, *NAMES.get(usize::from(*name))?)))
+	}
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Property {
+	pub name: &'static str,
+	pub values: &'static [&'static str],
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct EntryStates {
+	pub first: u16,
+	pub default: u16,
+	pub properties: &'static [Property],
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct States {
+	pub entries: &'static [EntryStates],
+}
+
+impl EntryStates {
+	pub fn count(&self) -> u32 {
+		self.properties.iter().map(|p| p.values.len() as u32).product()
+	}
+
+	pub fn values(&self, state: u32) -> impl Iterator<Item = (&'static str, &'static str)> + use<> {
+		let mut size = self.count();
+		let state = state - u32::from(self.first);
+		self.properties
+			.iter()
+			.map(move |p| {
+				let len = p.values.len() as u32;
+				size /= len;
+				(p.name, p.values[(state / size % len) as usize])
+			})
+	}
+
+	pub fn state(&self, values: &[(&str, &str)]) -> u32 {
+		let index = self.values(self.default.into()).zip(self.properties).fold(
+			0,
+			|index, ((name, default), property)| {
+				let at = |value: &str| property.values.iter().position(|v| *v == value);
+				let value = values
+					.iter()
+					.find(|(k, _)| *k == name)
+					.and_then(|(_, v)| at(v))
+					.or_else(|| at(default))
+					.unwrap_or(0);
+				index * property.values.len() as u32 + value as u32
+			},
+		);
+		u32::from(self.first) + index
+	}
+}
+
+impl States {
+	pub fn len(&self) -> u32 {
+		self.entries.last().map_or(0, |e| u32::from(e.first) + e.count())
+	}
+
+	pub fn is_empty(&self) -> bool {
+		self.entries.is_empty()
+	}
+
+	pub fn entry(&self, id: u32) -> Option<&'static EntryStates> {
+		self.entries.get(usize::try_from(id).ok()?)
+	}
+
+	pub fn owner(&self, state: u32) -> Option<u32> {
+		if state >= self.len() {
+			return None;
+		}
+		let after = self.entries.partition_point(|e| u32::from(e.first) <= state);
+		Some(after as u32 - 1)
+	}
+}
+
+pub const PROPERTY_3: Property = Property {
+	name: "east",
+	values: &["none", "low", "tall"],
+};
+
+pub const PROPERTY_0: Property = Property {
+	name: "east",
+	values: &["true", "false"],
+};
+
+pub const PROPERTY_2: Property = Property {
+	name: "level",
+	values: &["0", "1", "2"],
+};
+
+pub const PROPERTY_4: Property = Property {
+	name: "level",
+	values: &["1", "2"],
+};
+
+pub const PROPERTY_1: Property = Property {
+	name: "up",
+	values: &["true", "false"],
+};
+pub static BLOCK_STATES: ::mc_root::registry::States = ::mc_root::registry::States {
+	entries: &[
+		::mc_root::registry::EntryStates {first: 0,
+		default: 0,
+		properties: &[],},
+		::mc_root::registry::EntryStates {first: 1,
+		default: 1,
+		properties: &[],},
+		::mc_root::registry::EntryStates {first: 2,
+		default: 2,
+		properties: &[
+			::mc_root::registry::PROPERTY_3,
+			::mc_root::registry::PROPERTY_1,
+		],},
+		::mc_root::registry::EntryStates {first: 8,
+		default: 8,
+		properties: &[],},
+		::mc_root::registry::EntryStates {first: 9,
+		default: 9,
+		properties: &[::mc_root::registry::PROPERTY_4],},
+		::mc_root::registry::EntryStates {first: 11,
+		default: 11,
+		properties: &[::mc_root::registry::PROPERTY_0],},
+	],
+};
+
+pub static BLOCK: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[0, 3, 4, 1, 5, 2],
+	ids: &[0, 3, 5, 1, 2, 4],
+};
+pub enum RegistryKey {
+	Block,
+}
+
+impl RegistryKey {
+	pub const ALL: &[RegistryKey] = &[RegistryKey::Block];
+
+	pub fn name(self) -> &'static str {
+		match self {
+			RegistryKey::Block => "block",
+		}
+	}
+
+	pub fn of(name: &str) -> Option<RegistryKey> {
+		Self::ALL.iter().copied().find(|k| k.name() == name)
+	}
+
+	pub fn list(self, version: Version) -> Option<&'static Registry> {
+		REGISTRIES[self as usize][version as usize]
+	}
+
+	pub fn remap(self, from: Version, to: Version, id: u32) -> Option<u32> {
+		self.list(from)?.name(id)?;
+		follow(&REGISTRY_STEPS, self, from, to, id)
+	}
+
+	pub fn states(self, version: Version) -> Option<&'static States> {
+		REGISTRY_STATES[self as usize][version as usize]
+	}
+
+	pub fn remap_state(self, from: Version, to: Version, state: u32) -> Option<u32> {
+		if state >= self.states(from)?.len() {
+			return None;
+		}
+		follow(&STATE_STEPS, self, from, to, state)
+	}
+}
+
+fn follow(
+	steps: &[&[&[Step]]; 2],
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+	id: u32,
+) -> Option<u32> {
+	let mut id = u16::try_from(id).ok()?;
+	let (from, to) = (from as usize, to as usize);
+	if from <= to {
+		for step in &steps[0][key as usize][from..to] {
+			id = step.next(id)?;
+		}
+	} else {
+		for step in steps[1][key as usize][to..from].iter().rev() {
+			id = step.next(id)?;
+		}
+	}
+	Some(id.into())
+}
+
+enum Step {
+	Same,
+	Runs(&'static [(u16, u16)]),
+	Missing,
+}
+
+impl Step {
+	fn next(&self, id: u16) -> Option<u16> {
+		match self {
+			Step::Same => Some(id),
+			Step::Runs(runs) => {
+				let after = runs.partition_point(|(start, _)| *start <= id);
+				let (start, target) = runs[after - 1];
+				(target != u16::MAX).then(|| target + (id - start))
+			}
+			Step::Missing => None,
+		}
+	}
+}
+
+static REGISTRIES: &[&[Option<&Registry>]] = &[
+	&[
+		Some(&::mc::v1::registry::BLOCK),
+		Some(&::mc::v2::registry::BLOCK),
+		Some(&::mc::v3::registry::BLOCK),
+	],
+];
+
+static REGISTRY_STEPS: [&[&[Step]]; 2] = [
+	&[&[Step::Runs(BLOCK_UP_0), Step::Same]],
+	&[&[Step::Runs(BLOCK_DOWN_0), Step::Same]],
+];
+
+static REGISTRY_STATES: &[&[Option<&States>]] = &[
+	&[
+		Some(&::mc::v1::registry::BLOCK_STATES),
+		Some(&::mc::v2::registry::BLOCK_STATES),
+		Some(&::mc::v3::registry::BLOCK_STATES),
+	],
+];
+
+static STATE_STEPS: [&[&[Step]]; 2] = [
+	&[&[Step::Runs(BLOCK_STATES_UP_0), Step::Same]],
+	&[&[Step::Runs(BLOCK_STATES_DOWN_0), Step::Same]],
+];
+
+static BLOCK_UP_0: &[(u16, u16)] = &[(0, 0), (1, 2), (3, 5)];
+
+static BLOCK_STATES_UP_0: &[(u16, u16)] = &[(0, 0), (1, 4), (3, 2), (5, 8)];
+
+static BLOCK_DOWN_0: &[(u16, u16)] = &[(0, 0), (1, 0), (4, 2)];
+
+static BLOCK_STATES_DOWN_0: &[(u16, u16)] = &[(0, 0), (1, 0), (2, 3), (4, 1), (6, 1), (8, 5)];

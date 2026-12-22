@@ -4,7 +4,7 @@ use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
-use crate::registries::entry_name;
+use crate::registries::{EntryState, entry_name, property_value};
 
 #[derive(Clone, Debug)]
 #[allow(clippy::large_enum_variant)]
@@ -211,9 +211,11 @@ pub(super) fn merge_rules(into: &mut Rules, from: Rules) -> Result<()> {
 
 #[derive(Clone, Default, Debug)]
 pub struct RegistryRules {
-	pub added: BTreeMap<String, Option<String>>,
-	pub removed: BTreeMap<String, Option<String>>,
+	pub added: BTreeMap<String, Option<EntryState>>,
+	pub removed: BTreeMap<String, Option<EntryState>>,
 	pub renamed: BTreeMap<String, String>,
+	pub states: Vec<(Dir, EntryState, EntryState)>,
+	pub values: BTreeMap<(Dir, String), Vec<(String, String)>>,
 }
 
 pub struct Migration {
@@ -222,16 +224,54 @@ pub struct Migration {
 	pub all: BTreeSet<String>,
 }
 
-fn substitute(op: &Item, key: &str, at: &str) -> Result<Option<String>> {
+fn named<'v>(op: &'v Item, key: &str, at: &str) -> Result<&'v Value> {
 	let mut named = op.args.named_values();
-	let value = match (named.next(), named.next()) {
-		(Some((n, v)), None) if n.as_str() == key => v,
-		_ => bail!("{at}: needs `{key}: <name>` or `{key}: drop`"),
-	};
+	match (named.next(), named.next()) {
+		(Some((n, v)), None) if n.as_str() == key => Ok(v),
+		_ => bail!("{at}: needs `{key}: ...` and nothing else"),
+	}
+}
+
+fn substitute(op: &Item, key: &str, at: &str) -> Result<Option<EntryState>> {
+	let value = named(op, key, at)?;
 	if matches!(value, Value::Item(i) if i.name.item.as_str() == "drop" && i.args.is_empty()) {
 		return Ok(None);
 	}
-	entry_name(value).map(Some).with_context(|| at.to_owned())
+	EntryState::parse(value)
+		.map(Some)
+		.with_context(|| at.to_owned())
+}
+
+fn converted(op: &Item, entry: &Value, at: &str, out: &mut RegistryRules) -> Result<()> {
+	let from = EntryState::parse(entry).with_context(|| at.to_owned())?;
+	let mut any = false;
+	for (key, value) in op.args.named_values() {
+		let dir = match key.as_str() {
+			"up" => Dir::Up,
+			"down" => Dir::Down,
+			k => bail!("{at}: unknown argument `{k}`, expected up or down"),
+		};
+		any = true;
+		if !from.values.is_empty() {
+			let to = EntryState::parse(value).with_context(|| at.to_owned())?;
+			out.states.push((dir, from.clone(), to));
+			continue;
+		}
+		let Value::Record(map) = value else {
+			bail!("{at}: expected `(value: other, ...)`");
+		};
+		let map = map
+			.iter()
+			.map(|(k, v)| Ok((k.as_str().to_owned(), property_value(v)?)))
+			.collect::<Result<_>>()
+			.with_context(|| at.to_owned())?;
+		ensure!(
+			out.values.insert((dir, from.name.clone()), map).is_none(),
+			"{at} is given twice"
+		);
+	}
+	ensure!(any, "{at}: needs `up` or `down`");
+	Ok(())
 }
 
 fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
@@ -243,8 +283,13 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 		let [entry] = op.args.positional() else {
 			bail!("registry({name}): `{:?}` needs one name", op.name);
 		};
-		let entry = entry_name(entry).with_context(|| format!("registry({name})"))?;
 		let kind = op.name.item.as_str();
+		if kind == "converted" {
+			let at = format!("registry({name})/converted({})", EntryState::parse(entry)?);
+			converted(op, entry, &at, &mut out)?;
+			continue;
+		}
+		let entry = entry_name(entry).with_context(|| format!("registry({name})"))?;
 		let at = format!("registry({name})/{kind}({entry})");
 		let fresh = match kind {
 			"added" => out
@@ -256,11 +301,10 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 				.insert(entry, substitute(op, "up", &at)?)
 				.is_none(),
 			"renamed" => {
-				let to = substitute(op, "to", &at)?
-					.ok_or_else(|| anyhow!("{at}: `drop` is not a name"))?;
+				let to = entry_name(named(op, "to", &at)?).with_context(|| at.clone())?;
 				out.renamed.insert(entry, to).is_none()
 			}
-			k => bail!("registry({name}): unknown rule `{k}`, expected added, removed or renamed"),
+			k => bail!("registry({name}): unknown rule `{k}`, expected added, removed, renamed or converted"),
 		};
 		ensure!(fresh, "{at} is given twice");
 	}

@@ -320,7 +320,35 @@ registry(item) {
 };
 ----
 
+Entries with properties, like blocks, get a state for each combination of values,
+numbered in order with the last property changing fastest. `default` names the
+values that aren't the first of their list:
+
+[source,pds]
+----
+registry(block) => [
+    air,
+    grass_block(snowy: [true, false], default: (snowy: false)),
+    cauldron(level: [0, 1, 2, 3]),
+];
+----
+
+States keep the values both blocks have. `converted` maps the values of a
+property wherever the other version lacks them, or a block with some values to
+another one, and a target may set values too. A value that is gone without a rule
+is an error, unless the block itself was replaced:
+
+[source,pds]
+----
+registry(block) {
+    converted(east, up: (true: low, false: none), down: (none: false, low: true, tall: true));
+    converted(cauldron(level: 1), up: water_cauldron(level: 1));
+    added(lava_cauldron, down: cauldron(level: 3));
+};
+----
+
 Every package gets a `registry` module with its lists, the root crate the names
 (looked up through a `phf` map, so the crates need `--crate-dependency phf`), and
 the migrations module `RegistryKey` with `list(version)` and
-`remap(from, to, id)`, which goes through the versions one by one.
+`remap(from, to, id)`, which goes through the versions one by one, and `states` and
+`remap_state` for entries with properties.

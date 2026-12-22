@@ -103,31 +103,50 @@ impl RegistryKey {
 	}
 
 	pub fn remap(self, from: Version, to: Version, id: u32) -> Option<u32> {
-		let mut id = u16::try_from(id).ok()?;
-		self.list(from)?.name(id.into())?;
-		let (from, to) = (from as usize, to as usize);
-		let next = |id: u16, step: &Step| match step {
-			Step::Same => Some(id),
-			Step::Table(t) => t.get(usize::from(id)).copied().filter(|id| *id != u16::MAX),
-			Step::Missing => None,
-		};
-		if from <= to {
-			for step in &REGISTRY_UP[self as usize][from..to] {
-				id = next(id, step)?;
-			}
-		} else {
-			for step in REGISTRY_DOWN[self as usize][to..from].iter().rev() {
-				id = next(id, step)?;
-			}
-		}
-		Some(id.into())
+		self.list(from)?.name(id)?;
+		follow(&REGISTRY_STEPS, self, from, to, id)
 	}
+}
+
+fn follow(
+	steps: &[&[&[Step]]; 2],
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+	id: u32,
+) -> Option<u32> {
+	let mut id = u16::try_from(id).ok()?;
+	let (from, to) = (from as usize, to as usize);
+	if from <= to {
+		for step in &steps[0][key as usize][from..to] {
+			id = step.next(id)?;
+		}
+	} else {
+		for step in steps[1][key as usize][to..from].iter().rev() {
+			id = step.next(id)?;
+		}
+	}
+	Some(id.into())
 }
 
 enum Step {
 	Same,
-	Table(&'static [u16]),
+	Runs(&'static [(u16, u16)]),
 	Missing,
+}
+
+impl Step {
+	fn next(&self, id: u16) -> Option<u16> {
+		match self {
+			Step::Same => Some(id),
+			Step::Runs(runs) => {
+				let after = runs.partition_point(|(start, _)| *start <= id);
+				let (start, target) = runs[after - 1];
+				(target != u16::MAX).then(|| target + (id - start))
+			}
+			Step::Missing => None,
+		}
+	}
 }
 
 static REGISTRIES: &[&[Option<&Registry>]] = &[
@@ -138,12 +157,13 @@ static REGISTRIES: &[&[Option<&Registry>]] = &[
 	],
 ];
 
-static REGISTRY_UP: &[&[Step]] = &[&[Step::Table(ITEM_UP_0), Step::Table(ITEM_UP_1)]];
+static REGISTRY_STEPS: [&[&[Step]]; 2] = [
+	&[&[Step::Runs(ITEM_UP_0), Step::Runs(ITEM_UP_1)]],
+	&[&[Step::Runs(ITEM_DOWN_0), Step::Same]],
+];
 
-static REGISTRY_DOWN: &[&[Step]] = &[&[Step::Table(ITEM_DOWN_0), Step::Same]];
+static ITEM_UP_0: &[(u16, u16)] = &[(0, 0), (2, 6), (3, 65535), (5, 5), (6, 7)];
 
-static ITEM_UP_0: &[u16] = &[0, 1, 6, 65535, 65535, 5, 7];
+static ITEM_DOWN_0: &[(u16, u16)] = &[(0, 0), (2, 1), (3, 65535), (5, 5), (6, 2), (7, 6)];
 
-static ITEM_DOWN_0: &[u16] = &[0, 1, 1, 65535, 65535, 5, 2, 6];
-
-static ITEM_UP_1: &[u16] = &[0, 1, 2, 65535, 65535, 5, 6, 65535];
+static ITEM_UP_1: &[(u16, u16)] = &[(0, 0), (3, 65535), (5, 5), (7, 65535)];
