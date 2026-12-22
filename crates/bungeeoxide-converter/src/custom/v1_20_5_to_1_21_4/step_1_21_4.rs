@@ -49,7 +49,7 @@ fn equipment_up(slots: Vec<b::slot::Ty>, cx: &mut Session) -> Result<Vec<c::slot
 		(FROM, TO),
 		&packet,
 		b::play_to_client_packet::serialize,
-		c::play_to_client_packet::deserialize,
+		|input| c::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientC::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -83,7 +83,7 @@ fn equipment_down(slots: Vec<c::slot::Ty>, cx: &mut Session) -> Result<Vec<b::sl
 		(TO, FROM),
 		&packet,
 		c::play_to_client_packet::serialize,
-		b::play_to_client_packet::deserialize,
+		|input| b::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientB::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,

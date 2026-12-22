@@ -218,9 +218,9 @@ fn encode<A, E: std::fmt::Debug>(
 	Ok(o.into_inner())
 }
 
-fn decode<B, E: std::fmt::Debug>(
-	bytes: &[u8],
-	de: fn(&mut Input) -> crate::pds::Result<B, E>,
+fn decode<'i, B, E: std::fmt::Debug>(
+	bytes: &'i [u8],
+	de: fn(&mut Input<'i>) -> crate::pds::Result<B, E>,
 ) -> Result<B> {
 	let mut input = Input::new(bytes);
 	let v = de(&mut input).map_err(encoding)?;

@@ -30,7 +30,7 @@ fn enc<T, E: std::fmt::Debug>(v: &T, f: fn(&T, &mut Output) -> Result<(), E>) ->
 	o.into_inner()
 }
 
-fn dec<T, E: std::fmt::Debug>(b: &[u8], f: fn(&mut Input) -> Result<T, E>) -> T {
+fn dec<'i, T, E: std::fmt::Debug>(b: &'i [u8], f: fn(&mut Input<'i>) -> Result<T, E>) -> T {
 	let mut i = Input::new(b);
 	let v = f(&mut i).unwrap();
 	assert_eq!(i.remaining(), 0, "leftover bytes");
@@ -266,12 +266,9 @@ fn login_15(dimension: i32) -> C15 {
 #[test]
 fn join_game_builds_codecs() {
 	let mut cx = Session::new();
-	let C16::Login(l) = one(up_15(
-		&login_15(-1),
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::Login(l) = one(up_15(&login_15(-1), Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -292,12 +289,9 @@ fn join_game_builds_codecs() {
 	);
 	assert_eq!(l.world_names.len(), 3);
 
-	let C162::Login(l) = one(up_15(
-		&login_15(-1),
-		Version::V1_16_2,
-		&mut cx,
-		v1_16_2::play_to_client_packet::deserialize,
-	)) else {
+	let C162::Login(l) = one(up_15(&login_15(-1), Version::V1_16_2, &mut cx, |input| {
+		v1_16_2::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert!(l.is_hardcore);
@@ -321,12 +315,9 @@ fn join_game_builds_codecs() {
 		"minecraft:the_nether"
 	);
 
-	let C17::Login(l) = one(up_15(
-		&login_15(0),
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::Login(l) = one(up_15(&login_15(0), Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let dim = compound(&l.dimension.value);
@@ -360,24 +351,18 @@ fn respawn_reaches_every_version() {
 		gamemode: 0,
 		level_type: "default".to_owned(),
 	});
-	let C16::Respawn(r) = one(up_15(
-		&p,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::Respawn(r) = one(up_15(&p, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
 		(r.dimension.as_str(), r.is_flat, r.copy_metadata),
 		("minecraft:the_end", false, true)
 	);
-	let C17::Respawn(r) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::Respawn(r) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let dim = compound(&r.dimension.value);
@@ -410,7 +395,7 @@ fn chat_and_login_success() {
 		}),
 		Version::V1_16,
 		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
+		|input| v1_16::play_to_client_packet::deserialize(input),
 	)) else {
 		panic!()
 	};
@@ -496,12 +481,9 @@ fn same_block(from: Version, a: u32, to: Version, b: u32) {
 fn chunks_keep_blocks_through_1_17() {
 	let mut cx = Session::new();
 	let (p, sections) = chunk_15(true);
-	let C16::MapChunk(c) = one(up_15(
-		&p,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::MapChunk(c) = one(up_15(&p, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert!(c.ignore_old_data);
@@ -513,12 +495,9 @@ fn chunks_keep_blocks_through_1_17() {
 		unpack(h, 9, 256),
 		(0..256).map(|i| (i * 3 % 257) as u32).collect::<Vec<_>>()
 	);
-	let C17::MapChunk(c) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::MapChunk(c) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -556,12 +535,9 @@ fn chunks_keep_blocks_through_1_17() {
 fn partial_chunk_becomes_block_changes_in_1_17() {
 	let mut cx = Session::new();
 	let (p, sections) = chunk_15(false);
-	let out = up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	);
+	let out = up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	});
 	assert_eq!(out.len(), 2);
 	for (packet, (y, src)) in out.iter().zip([(0u32, &sections[0]), (2, &sections[1])]) {
 		let C17::MultiBlockChange(m) = packet else {
@@ -605,21 +581,15 @@ fn light_reaches_1_17() {
 		empty_block_light_mask: 0,
 		data,
 	});
-	let C16::UpdateLight(l) = one(up_15(
-		&p,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::UpdateLight(l) = one(up_15(&p, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert!(l.trust_edges);
-	let C17::UpdateLight(l) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::UpdateLight(l) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -648,12 +618,9 @@ fn block_updates_follow_the_registries() {
 		location: v1_15_2::position::Ty { x: 1, y: 70, z: -3 },
 		r#type: BlockState(path),
 	});
-	let C17::BlockChange(b) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::BlockChange(b) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -678,12 +645,9 @@ fn block_updates_follow_the_registries() {
 			},
 		],
 	});
-	let out = up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	);
+	let out = up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	});
 	let changes: Vec<(u32, i64)> = out
 		.iter()
 		.map(|p| match p {
@@ -748,12 +712,9 @@ fn entities_and_metadata() {
 		object_data: 0,
 		velocity: v1_15_2::vec3i16::Ty { x: 0, y: 0, z: 0 },
 	});
-	let C17::SpawnEntity(s) = one(up_15(
-		&spawn,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::SpawnEntity(s) = one(up_15(&spawn, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(s.r#type, EntityType(entity(Version::V1_17, "arrow")));
@@ -768,22 +729,16 @@ fn entities_and_metadata() {
 			entry(9, 0, M::V0(3)),
 		],
 	});
-	let C16::EntityMetadata(m) = one(up_15(
-		&meta,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::EntityMetadata(m) = one(up_15(&meta, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let keys: Vec<(u8, i32)> = m.metadata.iter().map(|e| (e.key, e.r#type)).collect();
 	assert_eq!(keys, [(0, 0), (8, 0)]);
-	let C17::EntityMetadata(m) = one(up_15(
-		&meta,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::EntityMetadata(m) = one(up_15(&meta, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(m.metadata.iter().map(|e| e.key).collect::<Vec<_>>(), [0, 9]);
@@ -800,12 +755,9 @@ fn entities_and_metadata() {
 		head_pitch: 0,
 		velocity: v1_15_2::vec3i16::Ty { x: 0, y: 0, z: 0 },
 	});
-	let C171::SpawnEntityLiving(s) = one(up_15(
-		&pig,
-		Version::V1_17_1,
-		&mut cx,
-		v1_17_1::play_to_client_packet::deserialize,
-	)) else {
+	let C171::SpawnEntityLiving(s) = one(up_15(&pig, Version::V1_17_1, &mut cx, |input| {
+		v1_17_1::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -820,12 +772,9 @@ fn entities_and_metadata() {
 			entry(6, 18, M::V18(6)),
 		],
 	});
-	let C17::EntityMetadata(m) = one(up_15(
-		&item_entity,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::EntityMetadata(m) = one(up_15(&item_entity, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	use v1_17::entity_metadata_item::Ty as M17;
@@ -846,22 +795,16 @@ fn entities_and_metadata() {
 		head_pitch: 0,
 		velocity: v1_15_2::vec3i16::Ty { x: 0, y: 0, z: 0 },
 	});
-	up_15(
-		&wolf,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	);
+	up_15(&wolf, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	});
 	let angry = C15::EntityMetadata(v1_15_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 53,
 		metadata: vec![entry(16, 0, M::V0(2))],
 	});
-	let C16::EntityMetadata(m) = one(up_15(
-		&angry,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::EntityMetadata(m) = one(up_15(&angry, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert!(
@@ -965,12 +908,9 @@ fn lightning_becomes_an_entity() {
 		y: 2.0,
 		z: 3.0,
 	});
-	let C16::SpawnEntity(s) = one(up_15(
-		&p,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::SpawnEntity(s) = one(up_15(&p, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -987,12 +927,9 @@ fn items_particles_and_sounds() {
 		slot: 36,
 		item: slot(Version::V1_15_2, "grass_path", 5),
 	});
-	let C171::SetSlot(s) = one(up_15(
-		&p,
-		Version::V1_17_1,
-		&mut cx,
-		v1_17_1::play_to_client_packet::deserialize,
-	)) else {
+	let C171::SetSlot(s) = one(up_15(&p, Version::V1_17_1, &mut cx, |input| {
+		v1_17_1::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -1007,12 +944,9 @@ fn items_particles_and_sounds() {
 			slot(Version::V1_15_2, "shield", 1),
 		],
 	});
-	let C171::WindowItems(w) = one(up_15(
-		&p,
-		Version::V1_17_1,
-		&mut cx,
-		v1_17_1::play_to_client_packet::deserialize,
-	)) else {
+	let C171::WindowItems(w) = one(up_15(&p, Version::V1_17_1, &mut cx, |input| {
+		v1_17_1::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -1037,12 +971,9 @@ fn items_particles_and_sounds() {
 		particles: 1,
 		data: v1_15_2::particle_data::Ty::V32(slot(Version::V1_15_2, "apple", 1)),
 	});
-	let C17::WorldParticles(w) = one(up_15(
-		&particle,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::WorldParticles(w) = one(up_15(&particle, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(w.particle_id, 36);
@@ -1135,12 +1066,9 @@ fn shaped_recipes_keep_ingredient_order() {
 			.map(|s| slot_name(v, s))
 			.collect::<Vec<_>>()
 	};
-	let C162::DeclareRecipes(r) = one(up_15(
-		&p,
-		Version::V1_16_2,
-		&mut cx,
-		v1_16_2::play_to_client_packet::deserialize,
-	)) else {
+	let C162::DeclareRecipes(r) = one(up_15(&p, Version::V1_16_2, &mut cx, |input| {
+		v1_16_2::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let v1_16_2::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftCraftingShaped(s) =
@@ -1149,12 +1077,9 @@ fn shaped_recipes_keep_ingredient_order() {
 		panic!()
 	};
 	assert_eq!(flat(&s.ingredients, Version::V1_16_2), names);
-	let C17::DeclareRecipes(r) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::DeclareRecipes(r) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let v1_17::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftCraftingShaped(s) =
@@ -1188,12 +1113,9 @@ fn tags_gain_required_entries() {
 		fluid_tags: vec![tag("minecraft:water", vec![1, 2])],
 		entity_tags: vec![],
 	});
-	let C16::Tags(t) = one(up_15(
-		&p,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::Tags(t) = one(up_15(&p, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let climbable = t
@@ -1211,12 +1133,9 @@ fn tags_gain_required_entries() {
 		t.block_tags[0].entries,
 		[blocks.id("oak_log").unwrap() as i32]
 	);
-	let C17::Tags(groups) = one(up_15(
-		&p,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::Tags(groups) = one(up_15(&p, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let types: Vec<&str> = groups.iter().map(|g| g.tag_type.as_str()).collect();
@@ -1252,16 +1171,13 @@ fn split_packets_in_1_17() {
 		"bar".to_owned(),
 	));
 	assert!(
-		matches!(up_15(&title, Version::V1_17, &mut cx, v1_17::play_to_client_packet::deserialize).as_slice(), [C17::ActionBar(t)] if t == "bar")
+		matches!(up_15(&title, Version::V1_17, &mut cx, |input| v1_17::play_to_client_packet::deserialize(input)).as_slice(), [C17::ActionBar(t)] if t == "bar")
 	);
 	let reset = C15::Title(v1_15_2::play_to_client_packet_title::Ty::Default(5));
 	assert!(matches!(
-		up_15(
-			&reset,
-			Version::V1_17,
-			&mut cx,
-			v1_17::play_to_client_packet::deserialize
-		)
+		up_15(&reset, Version::V1_17, &mut cx, |input| {
+			v1_17::play_to_client_packet::deserialize(input)
+		})
 		.as_slice(),
 		[C17::ClearTitles(true)]
 	));
@@ -1269,33 +1185,27 @@ fn split_packets_in_1_17() {
 		v1_15_2::play_to_client_packet_world_border_v2::Ty { x: 1.0, z: 2.0 },
 	));
 	assert!(
-		matches!(up_15(&border, Version::V1_17, &mut cx, v1_17::play_to_client_packet::deserialize).as_slice(), [C17::WorldBorderCenter(c)] if (c.x, c.z) == (1.0, 2.0))
+		matches!(up_15(&border, Version::V1_17, &mut cx, |input| v1_17::play_to_client_packet::deserialize(input)).as_slice(), [C17::WorldBorderCenter(c)] if (c.x, c.z) == (1.0, 2.0))
 	);
 	let destroy = C15::EntityDestroy(vec![4, 5]);
 	assert!(matches!(
-		up_15(
-			&destroy,
-			Version::V1_17,
-			&mut cx,
-			v1_17::play_to_client_packet::deserialize
-		)
+		up_15(&destroy, Version::V1_17, &mut cx, |input| {
+			v1_17::play_to_client_packet::deserialize(input)
+		})
 		.as_slice(),
 		[C17::DestroyEntity(4), C17::DestroyEntity(5)]
 	));
 	assert!(
-		matches!(up_15(&destroy, Version::V1_17_1, &mut cx, v1_17_1::play_to_client_packet::deserialize).as_slice(), [C171::EntityDestroy(a), C171::EntityDestroy(b)] if a == &[4] && b == &[5])
+		matches!(up_15(&destroy, Version::V1_17_1, &mut cx, |input| v1_17_1::play_to_client_packet::deserialize(input)).as_slice(), [C171::EntityDestroy(a), C171::EntityDestroy(b)] if a == &[4] && b == &[5])
 	);
 	let rejected = C15::Transaction(v1_15_2::play_to_client_packet_transaction::Ty {
 		window_id: 3,
 		action: 17,
 		accepted: false,
 	});
-	let C17::Ping(id) = one(up_15(
-		&rejected,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::Ping(id) = one(up_15(&rejected, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let out = run(
@@ -1320,12 +1230,9 @@ fn split_packets_in_1_17() {
 		accepted: true,
 	});
 	assert!(
-		up_15(
-			&accepted,
-			Version::V1_17,
-			&mut cx,
-			v1_17::play_to_client_packet::deserialize
-		)
+		up_15(&accepted, Version::V1_17, &mut cx, |input| {
+			v1_17::play_to_client_packet::deserialize(input)
+		})
 		.is_empty()
 	);
 }
@@ -1338,12 +1245,9 @@ fn serverbound_reaches_1_15_2() {
 		flying_speed: 0.2,
 		walking_speed: 0.3,
 	});
-	up_15(
-		&abilities,
-		Version::V1_17_1,
-		&mut cx,
-		v1_17_1::play_to_client_packet::deserialize,
-	);
+	up_15(&abilities, Version::V1_17_1, &mut cx, |input| {
+		v1_17_1::play_to_client_packet::deserialize(input)
+	});
 	let server = |p: &v1_17_1::play_to_server_packet::Ty,
 	              cx: &mut Session|
 	 -> Vec<v1_15_2::play_to_server_packet::Ty> {
@@ -1426,12 +1330,9 @@ fn serverbound_reaches_1_15_2() {
 }
 
 fn login_17(min_y: i32, height: i32, cx: &mut Session) -> C17 {
-	let C17::Login(mut l) = one(up_15(
-		&login_15(0),
-		Version::V1_17,
-		cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::Login(mut l) = one(up_15(&login_15(0), Version::V1_17, cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	let P::Compound(dim) = &mut l.dimension.value else {
@@ -2224,12 +2125,9 @@ fn changed_block_properties() {
 	let wall = block_change_15(
 		"minecraft:cobblestone_wall[east=true,north=false,south=true,up=true,waterlogged=false,west=false]",
 	);
-	let C16::BlockChange(b) = one(up_15(
-		&wall,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::BlockChange(b) = one(up_15(&wall, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -2244,12 +2142,9 @@ fn changed_block_properties() {
 		"minecraft:cobblestone_wall[east=true,north=false,south=true,up=true,waterlogged=false,west=false]"
 	);
 	let jigsaw = block_change_15("minecraft:jigsaw[facing=up]");
-	let C16::BlockChange(b) = one(up_15(
-		&jigsaw,
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::BlockChange(b) = one(up_15(&jigsaw, Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -2257,12 +2152,9 @@ fn changed_block_properties() {
 		"minecraft:jigsaw[orientation=up_north]"
 	);
 	let cauldron = block_change_15("minecraft:cauldron[level=2]");
-	let C17::BlockChange(b) = one(up_15(
-		&cauldron,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	)) else {
+	let C17::BlockChange(b) = one(up_15(&cauldron, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	assert_eq!(
@@ -2401,12 +2293,9 @@ fn newer_entities_are_substituted() {
 		object_data: 3,
 		velocity: v1_15_2::vec3i16::Ty { x: 0, y: 0, z: 0 },
 	});
-	let out = up_15(
-		&frame,
-		Version::V1_17,
-		&mut cx,
-		v1_17::play_to_client_packet::deserialize,
-	);
+	let out = up_15(&frame, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	});
 	assert!(
 		matches!(out.as_slice(), [C17::SpawnEntity(_), C17::EntityLook(l)] if (l.entity_id, l.yaw, l.pitch) == (82, 20, 10))
 	);
@@ -2476,12 +2365,9 @@ fn texts_lose_newer_formatting_for_1_15_2() {
 #[test]
 fn respawns_and_container_data_for_1_15_2() {
 	let mut cx = Session::new();
-	let C16::Login(l) = one(up_15(
-		&login_15(0),
-		Version::V1_16,
-		&mut cx,
-		v1_16::play_to_client_packet::deserialize,
-	)) else {
+	let C16::Login(l) = one(up_15(&login_15(0), Version::V1_16, &mut cx, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	})) else {
 		panic!()
 	};
 	down_16(&C16::Login(l), &mut cx);
@@ -2523,7 +2409,7 @@ fn respawns_and_container_data_for_1_15_2() {
 		matches!(down_16(&hint(11), &mut cx).as_slice(), [C15::CraftProgressBar(p)] if p.value == -1)
 	);
 	assert!(
-		matches!(up_15(&C15::CraftProgressBar(v1_15_2::play_to_client_packet_craft_progress_bar::Ty { window_id: 1, property: 5, value: 11 }), Version::V1_16, &mut cx, v1_16::play_to_client_packet::deserialize).as_slice(), [C16::CraftProgressBar(p)] if p.value == 12)
+		matches!(up_15(&C15::CraftProgressBar(v1_15_2::play_to_client_packet_craft_progress_bar::Ty { window_id: 1, property: 5, value: 11 }), Version::V1_16, &mut cx, |input| v1_16::play_to_client_packet::deserialize(input)).as_slice(), [C16::CraftProgressBar(p)] if p.value == 12)
 	);
 	let stats = C16::Statistics(vec![v1_16::play_to_client_packet_statistics_items::Ty {
 		category_id: 8,

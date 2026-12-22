@@ -451,7 +451,7 @@ fn particle_vessel_up(p: &a::particle::Ty, cx: &mut Session) -> Result<b::partic
 		Root::PlayToClient,
 		&packet,
 		a::play_to_client_packet::serialize,
-		b::play_to_client_packet::deserialize,
+		|input| b::play_to_client_packet::deserialize(input),
 		cx,
 	)? {
 		b::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),
@@ -485,7 +485,7 @@ fn particle_vessel_down(p: &b::particle::Ty, cx: &mut Session) -> Result<a::part
 		Root::PlayToClient,
 		&packet,
 		b::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		cx,
 	)? {
 		a::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),

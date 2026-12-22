@@ -11,7 +11,10 @@
 	unreachable_patterns,
 	clippy::all
 )]
-use ::pds_bytes_runtime as pds;
+mod pds {
+	pub use ::bungeeoxide_pds_natives::ExtensionError;
+	pub use ::pds_bytes_runtime::*;
+}
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{
@@ -52,6 +55,7 @@ pub mod error;
 pub mod exceeds_fixed_size;
 pub mod expected_constructed;
 pub mod expected_primitive;
+pub mod extension_error;
 pub mod f32;
 pub mod f32_array_inline_varint;
 pub mod f32_option;
@@ -85,6 +89,7 @@ pub mod length_mismatch;
 pub mod length_overflow;
 pub mod lp_vec3;
 pub mod malformed_end_of_contents;
+pub mod metadata_extension;
 pub mod nbt;
 pub mod nbt_array_inline_varint;
 pub mod nbt_option;
@@ -163,6 +168,7 @@ pub use self::error::Ty as Error;
 pub use self::exceeds_fixed_size::Ty as ExceedsFixedSize;
 pub use self::expected_constructed::Ty as ExpectedConstructed;
 pub use self::expected_primitive::Ty as ExpectedPrimitive;
+pub use self::extension_error::Ty as ExtensionError;
 pub use self::f32::Ty as F32;
 pub use self::f32_array_inline_varint::Ty as F32ArrayInlineVarint;
 pub use self::f32_option::Ty as F32Option;
@@ -196,6 +202,7 @@ pub use self::length_mismatch::LengthMismatch;
 pub use self::length_overflow::LengthOverflow;
 pub use self::lp_vec3::Ty as LpVec3;
 pub use self::malformed_end_of_contents::Ty as MalformedEndOfContents;
+pub use self::metadata_extension::Ty as MetadataExtension;
 pub use self::nbt::Ty as Nbt;
 pub use self::nbt_array_inline_varint::Ty as NbtArrayInlineVarint;
 pub use self::nbt_option::Ty as NbtOption;
@@ -294,6 +301,8 @@ pub enum BytesError {
 	ElementTopBitSet(#[from] self::ElementTopBitSet),
 	#[error(transparent)]
 	EmptyArray(#[from] self::EmptyArray),
+	#[error(transparent)]
+	ExtensionError(#[from] self::ExtensionError),
 	#[error(transparent)]
 	LengthMismatch(#[from] self::LengthMismatch),
 	#[error(transparent)]

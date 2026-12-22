@@ -30,3 +30,6 @@ toml.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 x25519-dalek = { workspace = true, features = ["static_secrets"] }
+
+[lints]
+workspace = true

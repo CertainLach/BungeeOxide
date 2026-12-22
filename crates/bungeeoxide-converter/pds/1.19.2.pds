@@ -403,7 +403,7 @@ def(entityMetadataItem) {
 
 	variant(v9, match: 9) => position;
 
-	default;
+	default => metadataExtension(type: varint(../$tag));
 };
 
 @encoding bytes::be @scalar f32 def_native(f32);
@@ -2885,5 +2885,31 @@ namespace(status) {
 		def(packet_ping) => i64;
 
 		def(packet_ping_start) => container;
+	};
+};
+
+def_native(ExtensionError) {
+	error;
+};
+
+def_native(metadataExtension) {
+	argument(type) => varint;
+
+	throws(ExtensionError);
+
+	repr(rust::default) {
+		codec(bytes) {
+			input(
+				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
+			);
+		};
+	};
+
+	repr(rust::view) {
+		codec(bytes) {
+			input(
+				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
+			);
+		};
 	};
 };

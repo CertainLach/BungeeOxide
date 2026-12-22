@@ -23,9 +23,9 @@ fn encode<T, E: std::fmt::Debug>(
 	o.into_inner()
 }
 
-fn decode<T, E: std::fmt::Debug>(
-	bytes: &[u8],
-	f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn decode<'i, T, E: std::fmt::Debug>(
+	bytes: &'i [u8],
+	f: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> T {
 	let mut input = Input::new(bytes);
 	let v = f(&mut input).unwrap();

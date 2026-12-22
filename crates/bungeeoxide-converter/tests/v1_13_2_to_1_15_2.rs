@@ -45,11 +45,15 @@ fn up<T, E: std::fmt::Debug>(
 }
 
 fn to14(p: &C13, cx: &mut Session) -> Vec<C14> {
-	up(p, V1_14, cx, v1_14::play_to_client_packet::deserialize)
+	up(p, V1_14, cx, |input| {
+		v1_14::play_to_client_packet::deserialize(input)
+	})
 }
 
 fn to15(p: &C13, cx: &mut Session) -> Vec<C15> {
-	up(p, V1_15_2, cx, v1_15_2::play_to_client_packet::deserialize)
+	up(p, V1_15_2, cx, |input| {
+		v1_15_2::play_to_client_packet::deserialize(input)
+	})
 }
 
 fn login(cx: &mut Session) {

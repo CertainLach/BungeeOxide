@@ -1710,9 +1710,9 @@ fn ser<T, E: std::fmt::Debug>(
 	Ok(out.into_inner())
 }
 
-fn de<T, E: std::fmt::Debug>(
-	data: &[u8],
-	f: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn de<'i, T, E: std::fmt::Debug>(
+	data: &'i [u8],
+	f: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> Result<T> {
 	f(&mut Input::new(data)).map_err(|e| anyhow!("decoding: {e:?}"))
 }

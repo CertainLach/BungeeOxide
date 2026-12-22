@@ -1227,7 +1227,7 @@ fn value_up(v: a::entity_metadata_entry_value::Ty) -> Result<b::entity_metadata_
 		A::ArmadilloState(x) => B::ArmadilloState(x),
 		A::Vector3(x) => B::Vector3(x),
 		A::Quaternion(x) => B::Quaternion(x),
-		A::Default(_) => return Err(Error::Dropped),
+		A::Default(..) => return Err(Error::Dropped),
 	})
 }
 
@@ -1556,7 +1556,7 @@ fn value_down(
 		| B::WolfSoundVariant(_)
 		| B::PigVariant(_)
 		| B::ChickenVariant(_)
-		| B::Default(_) => {
+		| B::Default(..) => {
 			return Err(Error::Dropped);
 		}
 	})

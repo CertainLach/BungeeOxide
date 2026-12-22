@@ -16,9 +16,9 @@ pub fn encode<T, E: std::fmt::Debug>(
 	Ok(o.into_inner())
 }
 
-pub fn decode<T, E: std::fmt::Debug>(
-	b: &[u8],
-	de: impl Fn(&mut Input) -> crate::pds::Result<T, E>,
+pub fn decode<'i, T, E: std::fmt::Debug>(
+	b: &'i [u8],
+	de: impl Fn(&mut Input<'i>) -> crate::pds::Result<T, E>,
 ) -> Result<T> {
 	let mut input = Input::new(b);
 	let v = de(&mut input).map_err(encoding)?;

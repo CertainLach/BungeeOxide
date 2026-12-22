@@ -281,7 +281,7 @@ fn common(root: Root, packet: &[u8]) -> Result<Option<Common>> {
 			config_c::Ty::Transfer(t) => Some(Common::Transfer(t)),
 			_ => None,
 		},
-		Root::PlayToClient => match decode(packet, play_c::deserialize)? {
+		Root::PlayToClient => match decode(packet, |input| play_c::deserialize(input))? {
 			play_c::Ty::StoreCookie(c) => Some(Common::Store(c)),
 			play_c::Ty::CookieRequest(key) => Some(Common::Request(key)),
 			play_c::Ty::Transfer(t) => Some(Common::Transfer(t)),
@@ -754,7 +754,7 @@ impl Proxy {
 
 	fn join_at_pivot(&self, join: &[u8]) -> Result<play_to_client_packet_login::Ty> {
 		for p in self.at_pivot(Root::PlayToClient, self.sv, join) {
-			if let play_c::Ty::Login(login) = decode(&p, play_c::deserialize)? {
+			if let play_c::Ty::Login(login) = decode(&p, |input| play_c::deserialize(input))? {
 				return Ok(login);
 			}
 		}
@@ -1274,7 +1274,11 @@ mod tests {
 						}
 					}
 					Version::V1_12_2 => {
-						match decode(p, v1_12_2::play_to_client_packet::deserialize).unwrap() {
+						match decode(p, |input| {
+							v1_12_2::play_to_client_packet::deserialize(input)
+						})
+						.unwrap()
+						{
 							v1_12_2::play_to_client_packet::Ty::Respawn(r) => {
 								r.dimension.to_string()
 							}
@@ -1282,12 +1286,18 @@ mod tests {
 						}
 					}
 					Version::V1_16 => {
-						match decode(p, v1_16::play_to_client_packet::deserialize).unwrap() {
+						match decode(p, |input| v1_16::play_to_client_packet::deserialize(input))
+							.unwrap()
+						{
 							v1_16::play_to_client_packet::Ty::Respawn(r) => r.world_name,
 							other => panic!("{other:?}"),
 						}
 					}
-					_ => match decode(p, v1_20_3::play_to_client_packet::deserialize).unwrap() {
+					_ => match decode(p, |input| {
+						v1_20_3::play_to_client_packet::deserialize(input)
+					})
+					.unwrap()
+					{
 						v1_20_3::play_to_client_packet::Ty::Respawn(r) => {
 							format!("{} {}", r.dimension, r.world_name)
 						}

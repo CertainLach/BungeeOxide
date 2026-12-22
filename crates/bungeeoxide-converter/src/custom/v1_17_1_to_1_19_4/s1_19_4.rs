@@ -386,7 +386,7 @@ pub fn caves_metadata_up_1_19_4(
 			_ => minecart(m),
 		},
 	)?;
-	decode(&bytes, v1_19_4::entity_metadata::deserialize)
+	decode(&bytes, |input| v1_19_4::entity_metadata::deserialize(input))
 }
 
 pub fn caves_metadata_down_1_19_3(
@@ -416,7 +416,7 @@ pub fn caves_metadata_down_1_19_3(
 			_ => minecart(m),
 		},
 	)?;
-	decode(&bytes, v1_19_3::entity_metadata::deserialize)
+	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
 }
 
 pub fn caves_map_chunk_up_1_19_4(

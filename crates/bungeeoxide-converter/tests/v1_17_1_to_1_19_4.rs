@@ -117,7 +117,7 @@ mod s1_18 {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, c18::deserialize))
+		.map(|b| decode(b, |input| c18::deserialize(input)))
 		.collect()
 	}
 
@@ -246,7 +246,7 @@ mod s1_18 {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, c17::deserialize))
+		.map(|b| decode(b, |input| c17::deserialize(input)))
 		.collect();
 		let [c17::Ty::UpdateLight(l), c17::Ty::MapChunk(m)] = out.as_slice() else {
 			panic!("{out:?}")
@@ -291,7 +291,7 @@ mod chain {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, new::deserialize))
+		.map(|b| decode(b, |input| new::deserialize(input)))
 		.collect()
 	}
 
@@ -712,7 +712,7 @@ mod chain {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, new::deserialize))
+		.map(|b| decode(b, |input| new::deserialize(input)))
 		.collect();
 		assert_eq!(acks, vec![new::Ty::AcknowledgePlayerDigging(43)]);
 		down(
@@ -999,7 +999,11 @@ mod chain {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, v1_19_2::play_to_client_packet::deserialize))
+		.map(|b| {
+			decode(b, |input| {
+				v1_19_2::play_to_client_packet::deserialize(input)
+			})
+		})
 		.collect()
 	}
 
@@ -1143,7 +1147,11 @@ mod chain {
 				)
 				.unwrap()
 				.iter()
-				.map(|b| decode(b, v1_19_3::play_to_client_packet::deserialize))
+				.map(|b| {
+					decode(b, |input| {
+						v1_19_3::play_to_client_packet::deserialize(input)
+					})
+				})
 				.collect()
 			};
 		let block = vibration(
@@ -1220,7 +1228,7 @@ mod chain {
 			)
 			.unwrap()
 			.iter()
-			.map(|b| decode(b, v1_19::play_to_client_packet::deserialize))
+			.map(|b| decode(b, |input| v1_19::play_to_client_packet::deserialize(input)))
 			.collect()
 		};
 		to_1_19(&cat, &mut cx);
@@ -1257,7 +1265,7 @@ mod chain {
 		)
 		.unwrap()
 		.iter()
-		.map(|b| decode(b, old::deserialize))
+		.map(|b| decode(b, |input| old::deserialize(input)))
 		.collect()
 	}
 
@@ -1503,9 +1511,9 @@ mod padded_chunks {
 		let [bytes] = out.as_slice() else {
 			panic!("{} packets", out.len())
 		};
-		let v1_18_2::play_to_client_packet::Ty::MapChunk(c) =
-			decode(bytes, v1_18_2::play_to_client_packet::deserialize)
-		else {
+		let v1_18_2::play_to_client_packet::Ty::MapChunk(c) = decode(bytes, |input| {
+			v1_18_2::play_to_client_packet::deserialize(input)
+		}) else {
 			panic!()
 		};
 		assert_eq!((c.x, c.z), (-8, 1));
@@ -1520,7 +1528,9 @@ mod padded_chunks {
 			packets.iter().filter_map(|b| de(b)).collect::<Vec<_>>()
 		};
 		let at_1_12_2 = chunks(down(Version::V1_12_2), |b| {
-			match decode(b, v1_12_2::play_to_client_packet::deserialize) {
+			match decode(b, |input| {
+				v1_12_2::play_to_client_packet::deserialize(input)
+			}) {
 				v1_12_2::play_to_client_packet::Ty::MapChunk(c) if c.bit_map != 0 => {
 					Some((c.x, c.z))
 				}

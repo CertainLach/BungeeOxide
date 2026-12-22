@@ -43,7 +43,7 @@ fn up(p: &z::play_to_client_packet::Ty) -> w::play_to_client_packet::Ty {
 	let [bytes] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	decode(bytes, w::play_to_client_packet::deserialize)
+	decode(bytes, |input| w::play_to_client_packet::deserialize(input))
 }
 
 fn down(p: &w::play_to_client_packet::Ty) -> z::play_to_client_packet::Ty {
@@ -58,7 +58,7 @@ fn down(p: &w::play_to_client_packet::Ty) -> z::play_to_client_packet::Ty {
 	let [bytes] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	decode(bytes, z::play_to_client_packet::deserialize)
+	decode(bytes, |input| z::play_to_client_packet::deserialize(input))
 }
 
 const ROOT: u8 = 0;

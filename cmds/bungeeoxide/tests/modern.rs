@@ -409,7 +409,7 @@ impl Client {
 			let data = tokio::time::timeout(WAIT, next(&mut self.conn)).await??;
 			self.seen
 				.push(packet_name(Root::PlayToClient, modern(), &data).unwrap_or("?"));
-			let packet = decode(&data, play_c::deserialize)?;
+			let packet = decode(&data, |input| play_c::deserialize(input))?;
 			if let play_c::Ty::StartConfiguration(_) = packet {
 				let ack = play_s::Ty::ConfigurationAcknowledged(
 					play_to_server_packet_configuration_acknowledged::Ty {},

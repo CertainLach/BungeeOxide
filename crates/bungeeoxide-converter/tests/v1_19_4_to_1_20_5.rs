@@ -204,9 +204,9 @@ fn join_game_reaches_1_20_5_and_feeds_configuration() {
 		names(Root::PlayToClient, Version::V1_20_5, &out),
 		["login", "entity_update_attributes", "game_state_change"]
 	);
-	let v1_20_5::play_to_client_packet::Ty::Login(l) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::Login(l) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	assert_eq!(
@@ -237,9 +237,9 @@ fn chat_becomes_nbt_text() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::SystemChat(c) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::SystemChat(c) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let Payload::Compound(root) = &c.content.value else {
@@ -266,9 +266,9 @@ fn chat_becomes_nbt_text() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_19_4::play_to_client_packet::Ty::SystemChat(c) =
-		decode(&back[0], v1_19_4::play_to_client_packet::deserialize)
-	else {
+	let v1_19_4::play_to_client_packet::Ty::SystemChat(c) = decode(&back[0], |input| {
+		v1_19_4::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let json: Value = serde_json::from_str(&c.content).unwrap();
@@ -295,9 +295,9 @@ fn text_edge_cases() {
 			&mut cx,
 		)
 		.unwrap();
-		let v1_20_3::play_to_client_packet::Ty::SystemChat(c) =
-			decode(&out[0], v1_20_3::play_to_client_packet::deserialize)
-		else {
+		let v1_20_3::play_to_client_packet::Ty::SystemChat(c) = decode(&out[0], |input| {
+			v1_20_3::play_to_client_packet::deserialize(input)
+		}) else {
 			panic!()
 		};
 		c.content.value
@@ -388,9 +388,9 @@ fn items_become_components() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::SetSlot(s) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::SetSlot(s) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let v1_20_5::slot::Ty::Default(3, item) = s.item else {
@@ -566,9 +566,9 @@ fn chunk_states_follow_block_renames() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::MapChunk(c) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::MapChunk(c) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let n = registry::blocks(Version::V1_20_5).unwrap();
@@ -605,9 +605,9 @@ fn player_spawn_and_metadata() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::SpawnEntity(s) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::SpawnEntity(s) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	assert_eq!(
@@ -621,14 +621,12 @@ fn player_spawn_and_metadata() {
 		v1_20_3::play_to_client_packet_entity_metadata::Ty {
 			entity_id: 9,
 			metadata: vec![
-				decode(
-					&[10, 1, 0x80, 0x80, 0x04],
-					v1_20_3::entity_metadata_items::deserialize,
-				),
-				decode(
-					&[9, 3, 0x41, 0xa0, 0, 0],
-					v1_20_3::entity_metadata_items::deserialize,
-				),
+				decode(&[10, 1, 0x80, 0x80, 0x04], |input| {
+					v1_20_3::entity_metadata_items::deserialize(input)
+				}),
+				decode(&[9, 3, 0x41, 0xa0, 0, 0], |input| {
+					v1_20_3::entity_metadata_items::deserialize(input)
+				}),
 			],
 		},
 	);
@@ -640,9 +638,9 @@ fn player_spawn_and_metadata() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::EntityMetadata(m) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::EntityMetadata(m) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	assert!(
@@ -810,9 +808,9 @@ fn newer_server_configuration_feeds_old_clients() {
 		names(Root::PlayToClient, Version::V1_20, &out),
 		["login", "feature_flags", "tags"]
 	);
-	let v1_20::play_to_client_packet::Ty::Login(l) =
-		decode(&out[0], v1_20::play_to_client_packet::deserialize)
-	else {
+	let v1_20::play_to_client_packet::Ty::Login(l) = decode(&out[0], |input| {
+		v1_20::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	assert_eq!(
@@ -835,9 +833,9 @@ fn newer_server_configuration_feeds_old_clients() {
 			.iter()
 			.any(|e| e.name == "minecraft:wolf_variant")
 	);
-	let v1_20::play_to_client_packet::Ty::Tags(tags) =
-		decode(&out[2], v1_20::play_to_client_packet::deserialize)
-	else {
+	let v1_20::play_to_client_packet::Ty::Tags(tags) = decode(&out[2], |input| {
+		v1_20::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let blocks = tags
@@ -966,9 +964,9 @@ fn item_display_rotates_both_ways() {
 		encode(&p, v1_20::play_to_client_packet::serialize)
 	};
 	let rotations = |out: &[Vec<u8>]| -> Vec<(u8, [f32; 4])> {
-		let v1_19_4::play_to_client_packet::Ty::EntityMetadata(m) =
-			decode(&out[0], v1_19_4::play_to_client_packet::deserialize)
-		else {
+		let v1_19_4::play_to_client_packet::Ty::EntityMetadata(m) = decode(&out[0], |input| {
+			v1_19_4::play_to_client_packet::deserialize(input)
+		}) else {
 			panic!()
 		};
 		m.metadata
@@ -985,10 +983,9 @@ fn item_display_rotates_both_ways() {
 		Root::PlayToClient,
 		Version::V1_20,
 		Version::V1_19_4,
-		&meta(vec![decode(
-			&[0, 0, 0],
-			v1_20::entity_metadata_items::deserialize,
-		)]),
+		&meta(vec![decode(&[0, 0, 0], |input| {
+			v1_20::entity_metadata_items::deserialize(input)
+		})]),
 		&mut cx,
 	)
 	.unwrap();
@@ -1001,7 +998,9 @@ fn item_display_rotates_both_ways() {
 		Root::PlayToClient,
 		Version::V1_20,
 		Version::V1_19_4,
-		&meta(vec![decode(&q, v1_20::entity_metadata_items::deserialize)]),
+		&meta(vec![decode(&q, |input| {
+			v1_20::entity_metadata_items::deserialize(input)
+		})]),
 		&mut cx,
 	)
 	.unwrap();
@@ -1010,10 +1009,9 @@ fn item_display_rotates_both_ways() {
 		Root::PlayToClient,
 		Version::V1_20,
 		Version::V1_19_4,
-		&meta(vec![decode(
-			&[0, 0, 0],
-			v1_20::entity_metadata_items::deserialize,
-		)]),
+		&meta(vec![decode(&[0, 0, 0], |input| {
+			v1_20::entity_metadata_items::deserialize(input)
+		})]),
 		&mut cx,
 	)
 	.unwrap();
@@ -1042,9 +1040,9 @@ fn hover_items_switch_between_tag_and_components() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_5::play_to_client_packet::Ty::SystemChat(s) =
-		decode(&out[0], v1_20_5::play_to_client_packet::deserialize)
-	else {
+	let v1_20_5::play_to_client_packet::Ty::SystemChat(s) = decode(&out[0], |input| {
+		v1_20_5::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let text = format!("{:?}", s.content);
@@ -1065,9 +1063,9 @@ fn hover_items_switch_between_tag_and_components() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_2::play_to_client_packet::Ty::SystemChat(s) =
-		decode(&back[0], v1_20_2::play_to_client_packet::deserialize)
-	else {
+	let v1_20_2::play_to_client_packet::Ty::SystemChat(s) = decode(&back[0], |input| {
+		v1_20_2::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let value: Value = serde_json::from_str(&s.content).unwrap();
@@ -1142,9 +1140,9 @@ fn llama_carpet_becomes_swag() {
 		&mut cx,
 	)
 	.unwrap();
-	let v1_20_3::play_to_client_packet::Ty::EntityMetadata(m) =
-		decode(&out[0], v1_20_3::play_to_client_packet::deserialize)
-	else {
+	let v1_20_3::play_to_client_packet::Ty::EntityMetadata(m) = decode(&out[0], |input| {
+		v1_20_3::play_to_client_packet::deserialize(input)
+	}) else {
 		panic!()
 	};
 	let swag = registry::entity_metadata_keys(
@@ -1189,7 +1187,9 @@ fn new_mobs_become_old_ones_and_keep_only_shared_metadata() {
 			let [data] = out.as_slice() else {
 				panic!("{name}: {out:?}")
 			};
-			decode(data, v1_20_2::play_to_client_packet::deserialize)
+			decode(data, |input| {
+				v1_20_2::play_to_client_packet::deserialize(input)
+			})
 		};
 		let id = |v: Version, name: &str| {
 			registry::names(v, "entities").unwrap().id(name).unwrap() as i32

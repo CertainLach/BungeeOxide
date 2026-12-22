@@ -1,4 +1,5 @@
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
+use ::bungeeoxide_pds_natives::{EntityMetadata, Extension};
 
 use super::{item, remap, state};
 use crate::custom::ids::ItemId;
@@ -42,7 +43,7 @@ pub(super) enum Meta {
 	Villager(i32, i32, i32),
 	OptVarInt(i32),
 	Pose(i32),
-	Other(i32),
+	Other(i32, Extension<EntityMetadata>),
 }
 
 pub(super) fn item_name(version: Version, id: i32) -> &'static str {
@@ -331,7 +332,7 @@ macro_rules! meta_codec {
 						}
 						M::V17(x) => Meta::OptVarInt(x),
 						M::V18(x) => Meta::Pose(x),
-						M::Default(t) => Meta::Other(t),
+						M::Default(t, e) => Meta::Other(t, e),
 					};
 					(e.key, value)
 				})
@@ -382,7 +383,7 @@ macro_rules! meta_codec {
 						),
 						Meta::OptVarInt(x) => (17, M::V17(x)),
 						Meta::Pose(x) => (18, M::V18(x)),
-						Meta::Other(t) => (t, M::Default(t)),
+						Meta::Other(t, e) => (t, M::Default(t, e)),
 					};
 					Some($m::entity_metadata_items::Ty {
 						key,

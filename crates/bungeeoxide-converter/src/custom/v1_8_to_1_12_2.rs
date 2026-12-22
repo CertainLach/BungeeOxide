@@ -32,7 +32,7 @@ fn entry(key: u8, value: Meta9) -> Entry9 {
 		Meta9::V10(_) => 10,
 		Meta9::V11(_) => 11,
 		Meta9::V12(_) => 12,
-		Meta9::Default(t) => *t,
+		Meta9::Default(t, _) => *t,
 	};
 	Entry9 {
 		key,

@@ -1100,7 +1100,7 @@ fn type_14(v: &M14) -> i32 {
 		M14::V16(_) => 16,
 		M14::V17(_) => 17,
 		M14::V18(_) => 18,
-		M14::Default(t) => *t,
+		M14::Default(t, _) => *t,
 	}
 }
 
@@ -1130,7 +1130,7 @@ fn entry_13(key: u8, value: M13) -> E13 {
 		M13::V13(_) => 13,
 		M13::V14(_) => 14,
 		M13::V15(_) => 15,
-		M13::Default(t) => *t,
+		M13::Default(t, _) => *t,
 	};
 	E13 {
 		key,
@@ -1177,7 +1177,7 @@ fn value_1_14(v: M13) -> Result<M14> {
 		M13::V13(s) => M14::V13(state(OLD, NEW, s)),
 		M13::V14(n) => M14::V14(n),
 		M13::V15(p) => M14::V15(particle_1_14(p)?),
-		M13::Default(t) => M14::Default(t),
+		M13::Default(t, e) => M14::Default(t, e),
 	})
 }
 
@@ -1204,7 +1204,7 @@ fn value_1_13_2(v: M14) -> Option<M13> {
 		M14::V14(n) => M13::V14(n),
 		M14::V15(p) => M13::V15(particle_1_13_2(p).ok()?),
 		M14::V16(_) | M14::V17(_) | M14::V18(_) => return None,
-		M14::Default(t) => M13::Default(t),
+		M14::Default(t, e) => M13::Default(t, e),
 	})
 }
 

@@ -20,9 +20,9 @@ fn encode<T, E: std::fmt::Debug>(
 	o.into_inner()
 }
 
-fn decode<T, E: std::fmt::Debug>(
-	b: &[u8],
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn decode<'i, T, E: std::fmt::Debug>(
+	b: &'i [u8],
+	de: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> T {
 	let mut i = Input::new(b);
 	let v = de(&mut i).unwrap();
@@ -53,7 +53,7 @@ fn up(p: &y::play_to_client_packet::Ty, cx: &mut Session) -> Vec<z::play_to_clie
 		Version::V26_3,
 		p,
 		y::play_to_client_packet::serialize,
-		z::play_to_client_packet::deserialize,
+		|input| z::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -65,7 +65,7 @@ fn down(p: &z::play_to_client_packet::Ty, cx: &mut Session) -> Vec<y::play_to_cl
 		Version::V26_2,
 		p,
 		z::play_to_client_packet::serialize,
-		y::play_to_client_packet::deserialize,
+		|input| y::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -454,7 +454,7 @@ fn new_components_are_dropped_with_their_count() {
 		Version::V26_1,
 		&packet,
 		y::play_to_client_packet::serialize,
-		x::play_to_client_packet::deserialize,
+		|input| x::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [x::play_to_client_packet::Ty::SetCursorItem(x::slot::Ty::Default(_, d))] = out.as_slice()
@@ -492,7 +492,7 @@ fn team_colors_become_optional() {
 			Version::V26_2,
 			&reset(formatting),
 			x::play_to_client_packet::serialize,
-			y::play_to_client_packet::deserialize,
+			|input| y::play_to_client_packet::deserialize(input),
 			&mut cx,
 		);
 		let [y::play_to_client_packet::Ty::Teams(t)] = out.as_slice() else {
@@ -509,7 +509,7 @@ fn team_colors_become_optional() {
 			Version::V26_1,
 			&out[0],
 			y::play_to_client_packet::serialize,
-			x::play_to_client_packet::deserialize,
+			|input| x::play_to_client_packet::deserialize(input),
 			&mut cx,
 		);
 		let [x::play_to_client_packet::Ty::Teams(t)] = back.as_slice() else {
@@ -701,7 +701,7 @@ fn exact_matchers_carry_the_right_component_ids() {
 		Version::V26_3,
 		&v1_21_5::play_to_client_packet::Ty::SetCursorItem(slot),
 		v1_21_5::play_to_client_packet::serialize,
-		z::play_to_client_packet::deserialize,
+		|input| z::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(_, d))] = out.as_slice()
@@ -753,7 +753,7 @@ fn up_26_2(p: &x::play_to_client_packet::Ty, cx: &mut Session) -> y::play_to_cli
 		Version::V26_2,
 		p,
 		x::play_to_client_packet::serialize,
-		y::play_to_client_packet::deserialize,
+		|input| y::play_to_client_packet::deserialize(input),
 		cx,
 	);
 	let [p] = <[_; 1]>::try_from(out).unwrap_or_else(|out| panic!("{out:?}"));
@@ -1109,7 +1109,7 @@ fn fake_id_survives_the_26_3_step() {
 			Version::V26_3,
 			p,
 			x::play_to_client_packet::serialize,
-			z::play_to_client_packet::deserialize,
+			|input| z::play_to_client_packet::deserialize(input),
 			cx,
 		)
 	};

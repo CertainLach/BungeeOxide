@@ -40,7 +40,7 @@ fn up(p: &a::play_to_client_packet::Ty, cx: &mut Session) -> Vec<d::play_to_clie
 		(Version::V1_20_5, Version::V1_21_4),
 		p,
 		a::play_to_client_packet::serialize,
-		d::play_to_client_packet::deserialize,
+		|input| d::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -1503,7 +1503,7 @@ fn client_down(
 		(Version::V1_21_4, Version::V1_20_5),
 		p,
 		d::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }

@@ -11,7 +11,10 @@
 	unreachable_patterns,
 	clippy::all
 )]
-use ::pds_bytes_runtime as pds;
+mod pds {
+	pub use ::bungeeoxide_pds_natives::ExtensionError;
+	pub use ::pds_bytes_runtime::*;
+}
 mod pds_native {
 	pub use bungeeoxide_pds_natives::*;
 	pub use pds_bytes_runtime::natives::{

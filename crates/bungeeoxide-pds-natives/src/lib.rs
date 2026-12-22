@@ -7,7 +7,9 @@ use pds_bytes_runtime::{
 pub use bungeeoxide_nbt::natives::*;
 
 mod classic;
+mod extension;
 pub use classic::*;
+pub use extension::*;
 
 pub mod pds_varint {
 	use super::*;

@@ -51,9 +51,9 @@ fn encode<T, E: std::fmt::Debug>(
 	o.into_inner()
 }
 
-fn decode<T, E: std::fmt::Debug>(
-	b: &[u8],
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn decode<'i, T, E: std::fmt::Debug>(
+	b: &'i [u8],
+	de: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> T {
 	let mut i = Input::new(b);
 	let v = de(&mut i).unwrap();
@@ -175,11 +175,9 @@ fn nested_translations_reach_netty_clients() {
 	setup();
 	for (version, json) in [
 		(Version::V1_12_2, {
-			let out = down(
-				&system_chat(death()),
-				Version::V1_12_2,
-				v1_12_2::play_to_client_packet::deserialize,
-			);
+			let out = down(&system_chat(death()), Version::V1_12_2, |input| {
+				v1_12_2::play_to_client_packet::deserialize(input)
+			});
 			let [v1_12_2::play_to_client_packet::Ty::Chat(c)] = out.as_slice() else {
 				panic!("{out:?}")
 			};
@@ -213,20 +211,16 @@ fn nested_translations_reach_netty_clients() {
 #[test]
 fn known_translations_stay_for_new_clients() {
 	setup();
-	let out = down(
-		&system_chat(death()),
-		Version::V1_21_11,
-		v1_21_11::play_to_client_packet::deserialize,
-	);
+	let out = down(&system_chat(death()), Version::V1_21_11, |input| {
+		v1_21_11::play_to_client_packet::deserialize(input)
+	});
 	let [v1_21_11::play_to_client_packet::Ty::SystemChat(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
 	assert_eq!(c.content, text(death()));
-	let out = down(
-		&system_chat(death()),
-		Version::V1_16,
-		v1_16::play_to_client_packet::deserialize,
-	);
+	let out = down(&system_chat(death()), Version::V1_16, |input| {
+		v1_16::play_to_client_packet::deserialize(input)
+	});
 	let [v1_16::play_to_client_packet::Ty::Chat(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
@@ -296,15 +290,17 @@ fn kicks_and_titles_are_readable() {
 	));
 	for version in [Version::V1_12_2, Version::V1_8] {
 		let titles: Vec<String> = match version {
-			Version::V1_12_2 => down(&title, version, v1_12_2::play_to_client_packet::deserialize)
-				.into_iter()
-				.filter_map(|p| match p {
-					v1_12_2::play_to_client_packet::Ty::Title(
-						v1_12_2::play_to_client_packet_title::Ty::V0(t),
-					) => Some(t),
-					_ => None,
-				})
-				.collect(),
+			Version::V1_12_2 => down(&title, version, |input| {
+				v1_12_2::play_to_client_packet::deserialize(input)
+			})
+			.into_iter()
+			.filter_map(|p| match p {
+				v1_12_2::play_to_client_packet::Ty::Title(
+					v1_12_2::play_to_client_packet_title::Ty::V0(t),
+				) => Some(t),
+				_ => None,
+			})
+			.collect(),
 			_ => down(&title, version, v1_8::play_to_client_packet::deserialize)
 				.into_iter()
 				.filter_map(|p| match p {

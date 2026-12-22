@@ -77409,8 +77409,8 @@ pub fn up_v1_9_1_9_2_v1_9_entityMetadataItem_980(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -78184,8 +78184,8 @@ pub fn down_v1_9_1_9_2_v1_9_entityMetadataItem_1009(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -79396,8 +79396,8 @@ pub fn up_v1_9_2_1_9_4_v1_9_entityMetadataItem_1046(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -80164,8 +80164,8 @@ pub fn down_v1_9_2_1_9_4_v1_9_entityMetadataItem_1075(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -83123,8 +83123,8 @@ pub fn up_v1_10_1_11_v1_9_entityMetadataItem_1170(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -84908,8 +84908,8 @@ pub fn up_v1_11_1_12_v1_12_entityMetadataItem_1228(
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -85641,8 +85641,8 @@ pub fn down_v1_11_1_12_v1_9_entityMetadataItem_1255(
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -86833,8 +86833,8 @@ pub fn up_v1_12_1_12_1_v1_12_entityMetadataItem_1290(
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -87726,8 +87726,8 @@ pub fn down_v1_12_1_12_1_v1_12_entityMetadataItem_1324(
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -89082,8 +89082,8 @@ pub fn up_v1_12_1_1_12_2_v1_12_entityMetadataItem_1366(
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -89982,8 +89982,8 @@ pub fn down_v1_12_1_1_12_2_v1_12_entityMetadataItem_1400(
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -98188,8 +98188,8 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_entityMetadataItem_1687(
 		::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -99591,8 +99591,8 @@ pub fn down_v1_13_1_1_13_2_v1_13_entityMetadataItem_1743(
 		::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -104813,8 +104813,8 @@ pub fn up_v1_14_1_14_1_v1_14_entityMetadataItem_1940(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -106207,8 +106207,8 @@ pub fn down_v1_14_1_14_1_v1_14_entityMetadataItem_1992(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -108196,8 +108196,8 @@ pub fn up_v1_14_1_1_14_3_v1_14_entityMetadataItem_2054(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -109655,8 +109655,8 @@ pub fn down_v1_14_1_1_14_3_v1_14_entityMetadataItem_2108(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -111490,8 +111490,8 @@ pub fn up_v1_14_3_1_14_4_v1_14_entityMetadataItem_2163(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -112950,8 +112950,8 @@ pub fn down_v1_14_3_1_14_4_v1_14_entityMetadataItem_2217(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -118525,8 +118525,8 @@ pub fn up_v1_15_1_15_1_v1_14_entityMetadataItem_2414(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -120004,8 +120004,8 @@ pub fn down_v1_15_1_15_1_v1_14_entityMetadataItem_2469(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -122078,8 +122078,8 @@ pub fn up_v1_15_1_1_15_2_v1_14_entityMetadataItem_2534(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -123560,8 +123560,8 @@ pub fn down_v1_15_1_1_15_2_v1_14_entityMetadataItem_2589(
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -129277,8 +129277,8 @@ pub fn up_v1_16_1_16_1_v1_16_entityMetadataItem_2811(
 		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -130814,8 +130814,8 @@ pub fn down_v1_16_1_16_1_v1_16_entityMetadataItem_2869(
 		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -140182,8 +140182,8 @@ pub fn up_v1_17_1_17_1_v1_17_entityMetadataItem_3226(
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -141659,8 +141659,8 @@ pub fn down_v1_17_1_17_1_v1_17_entityMetadataItem_3279(
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -143915,8 +143915,8 @@ pub fn up_v1_17_1_1_18_v1_18_entityMetadataItem_3352(
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -145529,8 +145529,8 @@ pub fn down_v1_17_1_1_18_v1_17_entityMetadataItem_3412(
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -147841,8 +147841,8 @@ pub fn up_v1_18_1_18_2_v1_18_entityMetadataItem_3484(
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -149439,8 +149439,8 @@ pub fn down_v1_18_1_18_2_v1_18_entityMetadataItem_3540(
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -155732,8 +155732,8 @@ pub fn up_v1_19_1_19_2_v1_19_entityMetadataItem_3752(
 		::bungeeoxide_minecraft::v1_19::EntityMetadataItem::V9(p) => {
 			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::V9(p)
 		}
-		::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Default(t) => {
-			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Default(t)
+		::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Default(t, p)
 		}
 	})
 }
@@ -194607,8 +194607,8 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_entityMetadataEntry_value_5189(
 				up_v1_20_5_1_21_1_v1_21_1_entityMetadataEntry_value_rotations_5192(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -198403,8 +198403,8 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_entityMetadataEntry_value_5319(
 				down_v1_20_5_1_21_1_v1_20_5_entityMetadataEntry_value_rotations_5322(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -203989,8 +203989,8 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_entityMetadataEntry_value_5500(
 				up_v1_21_1_1_21_3_v1_21_3_entityMetadataEntry_value_rotations_5506(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -207880,8 +207880,8 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_entityMetadataEntry_value_5634(
 				down_v1_21_1_1_21_3_v1_21_1_entityMetadataEntry_value_rotations_5640(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -213423,8 +213423,8 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_entityMetadataEntry_value_5819(
 				up_v1_21_3_1_21_4_v1_21_4_entityMetadataEntry_value_rotations_5825(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -217521,8 +217521,8 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_entityMetadataEntry_value_5973(
 				down_v1_21_3_1_21_4_v1_21_3_entityMetadataEntry_value_rotations_5979(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -231877,8 +231877,8 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_entityMetadataEntry_value_6467(
 				up_v1_21_5_1_21_6_v1_21_6_entityMetadataEntry_value_rotations_6473(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -237361,8 +237361,8 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_entityMetadataEntry_value_6673(
 				down_v1_21_5_1_21_6_v1_21_5_entityMetadataEntry_value_rotations_6679(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -241949,8 +241949,8 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_entityMetadataEntry_value_6810(
 		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Rotations(p) => {
 			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Rotations(p)
 		}
-		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -244759,8 +244759,8 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_entityMetadataEntry_value_6892(
 		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Rotations(p) => {
 			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Rotations(p)
 		}
-		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -250921,8 +250921,8 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_entityMetadataEntry_value_7102(
 				up_v1_21_8_1_21_9_v1_21_9_entityMetadataEntry_value_rotations_7108(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -256055,8 +256055,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_entityMetadataEntry_value_7302(
 				down_v1_21_8_1_21_9_v1_21_6_entityMetadataEntry_value_rotations_7308(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -262223,8 +262223,8 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_entityMetadataEntry_value_7505(
 				up_v1_21_9_1_21_11_v1_21_11_entityMetadataEntry_value_rotations_7509(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -267093,8 +267093,8 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_entityMetadataEntry_value_7670(
 				down_v1_21_9_1_21_11_v1_21_9_entityMetadataEntry_value_rotations_7674(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -273762,8 +273762,8 @@ pub fn up_v1_21_11_26_1_v26_1_entityMetadataEntry_value_7890(
 				up_v1_21_11_26_1_v26_1_entityMetadataEntry_value_rotations_7895(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -279298,8 +279298,8 @@ pub fn down_v1_21_11_26_1_v1_21_11_entityMetadataEntry_value_8079(
 				down_v1_21_11_26_1_v1_21_11_entityMetadataEntry_value_rotations_8084(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -286348,8 +286348,8 @@ pub fn up_v26_1_26_2_v26_2_entityMetadataEntry_value_8317(
 				up_v26_1_26_2_v26_2_entityMetadataEntry_value_rotations_8322(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -292529,8 +292529,8 @@ pub fn down_v26_1_26_2_v26_1_entityMetadataEntry_value_8535(
 				down_v26_1_26_2_v26_1_entityMetadataEntry_value_rotations_8540(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -300899,8 +300899,8 @@ pub fn up_v26_2_26_3_v26_3_entityMetadataEntry_value_8825(
 				up_v26_2_26_3_v26_3_entityMetadataEntry_value_rotations_8830(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -307305,8 +307305,8 @@ pub fn down_v26_2_26_3_v26_2_entityMetadataEntry_value_9049(
 				down_v26_2_26_3_v26_2_entityMetadataEntry_value_rotations_9054(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -315647,8 +315647,8 @@ pub fn up_v26_3_26_4_v26_4_entityMetadataEntry_value_9334(
 				up_v26_3_26_4_v26_4_entityMetadataEntry_value_rotations_9339(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -322490,8 +322490,8 @@ pub fn down_v26_3_26_4_v26_3_entityMetadataEntry_value_9576(
 				down_v26_3_26_4_v26_3_entityMetadataEntry_value_rotations_9581(p, cx)?,
 			)
 		}
-		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -327144,8 +327144,8 @@ pub fn up_v26_4_26_4_1_v26_4_entityMetadataEntry_value_9714(
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Rotations(p) => {
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Rotations(p)
 		}
-		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }
@@ -330427,8 +330427,8 @@ pub fn down_v26_4_26_4_1_v26_4_entityMetadataEntry_value_9809(
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Rotations(p) => {
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Rotations(p)
 		}
-		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t)
+		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p) => {
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Default(t, p)
 		}
 	})
 }

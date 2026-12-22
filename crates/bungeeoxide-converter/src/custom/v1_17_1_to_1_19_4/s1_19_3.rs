@@ -707,7 +707,7 @@ pub fn caves_metadata_1_19_3(
 		&encode(&src.metadata, v1_19_2::entity_metadata::serialize)?,
 		|m| minecart(pose(true, m)),
 	)?;
-	decode(&bytes, v1_19_3::entity_metadata::deserialize)
+	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
 }
 
 pub fn caves_metadata_down_1_19_2(
@@ -727,7 +727,7 @@ pub fn caves_metadata_down_1_19_2(
 			_ => minecart(pose(false, m)),
 		},
 	)?;
-	decode(&bytes, v1_19_2::entity_metadata::deserialize)
+	decode(&bytes, |input| v1_19_2::entity_metadata::deserialize(input))
 }
 
 fn removed_event_sound(effect: i32) -> Option<&'static str> {

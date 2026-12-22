@@ -171,9 +171,9 @@ fn variant_name(debug: &str) -> String {
 	debug.split(['(', '{', ' ']).next().unwrap_or("").to_owned()
 }
 
-fn check<T: Debug, E: std::fmt::Debug, F: std::fmt::Debug>(
-	data: &[u8],
-	de: fn(&mut Input) -> pds::Result<T, E>,
+fn check<'i, T: Debug, E: std::fmt::Debug, F: std::fmt::Debug>(
+	data: &'i [u8],
+	de: fn(&mut Input<'i>) -> pds::Result<T, E>,
 	ser: fn(&T, &mut Output) -> pds::Result<(), F>,
 	size: fn(&T) -> usize,
 	opts: &Opts,

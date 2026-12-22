@@ -630,7 +630,7 @@ impl Tree {
 				.map_err(|e| anyhow!("{e}"))?
 		};
 		for packet in packets {
-			if let Ty::DeclareCommands(commands) = decode(&packet, deserialize)? {
+			if let Ty::DeclareCommands(commands) = decode(&packet, |input| deserialize(input))? {
 				return Self::new(commands);
 			}
 		}

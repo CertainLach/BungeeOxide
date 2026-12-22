@@ -16,6 +16,9 @@ default-members = ["cmds/bungeeoxide"]
 edition = "2024"
 license = "MIT"
 
+[workspace.lints.clippy]
+redundant_closure = "allow"
+
 [workspace.dependencies]
 bungeeoxide-minecraft = { version = "0.2.0", path = "minecraft/bungeeoxide-minecraft" }
 bungeeoxide-minecraft-root = { version = "0.2.0", path = "minecraft/bungeeoxide-minecraft-root" }

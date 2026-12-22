@@ -27,7 +27,7 @@ fn tag9(v: &M9) -> i8 {
 		M9::V10(_) => 10,
 		M9::V11(_) => 11,
 		M9::V12(_) => 12,
-		M9::Default(t) => *t,
+		M9::Default(t, _) => *t,
 	}
 }
 
@@ -308,7 +308,7 @@ fn meta_9(v: M12) -> Option<M9> {
 		M12::V10(n) => M9::V10(n),
 		M12::V11(u) => M9::V11(u),
 		M12::V12(n) => M9::V12(n),
-		M12::V13(_) | M12::Default(_) => return None,
+		M12::V13(_) | M12::Default(..) => return None,
 	})
 }
 

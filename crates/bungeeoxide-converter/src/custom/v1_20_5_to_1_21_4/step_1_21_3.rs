@@ -94,7 +94,7 @@ fn equipment_up(slots: Vec<a::slot::Ty>, cx: &mut Session) -> Result<Vec<b::slot
 		(FROM, TO),
 		&packet,
 		a::play_to_client_packet::serialize,
-		b::play_to_client_packet::deserialize,
+		|input| b::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientB::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -124,7 +124,7 @@ fn equipment_down(slots: Vec<b::slot::Ty>, cx: &mut Session) -> Result<Vec<a::sl
 		(TO, FROM),
 		&packet,
 		b::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientA::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -162,7 +162,7 @@ fn particle_up(particle: ParticleA, cx: &mut Session) -> Result<ParticleB> {
 		(FROM, TO),
 		&packet,
 		a::play_to_client_packet::serialize,
-		b::play_to_client_packet::deserialize,
+		|input| b::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientB::WorldParticles(w) => Some(w.particle),
 			_ => None,
@@ -189,7 +189,7 @@ fn particle_down(particle: ParticleB, cx: &mut Session) -> Result<ParticleA> {
 		(TO, FROM),
 		&packet,
 		b::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		|p| match p {
 			ClientA::WorldParticles(w) => Some(w.particle),
 			_ => None,

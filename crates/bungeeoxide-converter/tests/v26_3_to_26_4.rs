@@ -23,9 +23,9 @@ fn encode<T, E: std::fmt::Debug>(
 	o.into_inner()
 }
 
-fn decode<T, E: std::fmt::Debug>(
-	b: &[u8],
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn decode<'i, T, E: std::fmt::Debug>(
+	b: &'i [u8],
+	de: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> T {
 	let mut i = Input::new(b);
 	let v = de(&mut i).unwrap();
@@ -56,7 +56,7 @@ fn up(p: &a::play_to_client_packet::Ty, cx: &mut Session) -> Vec<b::play_to_clie
 		NEW,
 		p,
 		a::play_to_client_packet::serialize,
-		b::play_to_client_packet::deserialize,
+		|input| b::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -68,7 +68,7 @@ fn down(p: &b::play_to_client_packet::Ty, cx: &mut Session) -> Vec<a::play_to_cl
 		OLD,
 		p,
 		b::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -307,7 +307,7 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 		OLD,
 		&joined[0],
 		b::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [a::play_to_client_packet::Ty::Login(l)] = joined.as_slice() else {

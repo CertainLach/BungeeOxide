@@ -19,9 +19,9 @@ fn encode<T, E: std::fmt::Debug>(
 	o.into_inner()
 }
 
-fn decode<T, E: std::fmt::Debug>(
-	b: &[u8],
-	de: fn(&mut Input) -> bungeeoxide_converter::pds::Result<T, E>,
+fn decode<'i, T, E: std::fmt::Debug>(
+	b: &'i [u8],
+	de: fn(&mut Input<'i>) -> bungeeoxide_converter::pds::Result<T, E>,
 ) -> T {
 	let mut i = Input::new(b);
 	let v = de(&mut i).unwrap();
@@ -52,7 +52,7 @@ fn up(p: &a::play_to_client_packet::Ty, cx: &mut Session) -> Vec<z::play_to_clie
 		Version::V26_1,
 		p,
 		a::play_to_client_packet::serialize,
-		z::play_to_client_packet::deserialize,
+		|input| z::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -406,7 +406,7 @@ fn hidden_tooltips_become_tooltip_display() {
 		Version::V1_21_5,
 		&packet,
 		a::play_to_client_packet::serialize,
-		v1_21_5::play_to_client_packet::deserialize,
+		|input| v1_21_5::play_to_client_packet::deserialize(input),
 		&mut Session::new(),
 	);
 	let [v1_21_5::play_to_client_packet::Ty::SetSlot(s5)] = out.as_slice() else {
@@ -613,7 +613,7 @@ fn spawn_velocity_uses_lp_vec3() {
 		Version::V1_21_9,
 		&packet,
 		v1_21_8::play_to_client_packet::serialize,
-		v1_21_9::play_to_client_packet::deserialize,
+		|input| v1_21_9::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [v1_21_9::play_to_client_packet::Ty::SpawnEntity(s)] = out.as_slice() else {
@@ -630,7 +630,7 @@ fn spawn_velocity_uses_lp_vec3() {
 		Version::V1_21_8,
 		&out[0],
 		v1_21_9::play_to_client_packet::serialize,
-		v1_21_8::play_to_client_packet::deserialize,
+		|input| v1_21_8::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [v1_21_8::play_to_client_packet::Ty::SpawnEntity(b)] = back.as_slice() else {
@@ -659,7 +659,7 @@ fn spawn_velocity_uses_lp_vec3() {
 		Version::V1_21_9,
 		&still,
 		v1_21_8::play_to_client_packet::serialize,
-		v1_21_9::play_to_client_packet::deserialize,
+		|input| v1_21_9::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	assert!(
@@ -1368,7 +1368,7 @@ fn clicks_reuse_components_the_server_sent() {
 		Version::V1_21_4,
 		&p,
 		v1_21_5::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [a::play_to_client_packet::Ty::SetSlot(s)] = out.as_slice() else {
@@ -1443,7 +1443,7 @@ fn new_server_text_reaches_old_client() {
 		Version::V1_21_4,
 		&p,
 		z::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		&mut Session::new(),
 	);
 	let [a::play_to_client_packet::Ty::SystemChat(c)] = out.as_slice() else {
@@ -1495,7 +1495,7 @@ fn down5(
 		Version::V1_21_4,
 		p,
 		v1_21_5::play_to_client_packet::serialize,
-		a::play_to_client_packet::deserialize,
+		|input| a::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
@@ -1717,7 +1717,7 @@ fn relative_rotation_uses_last_look() {
 		Version::V1_21_8,
 		&rotate,
 		v1_21_9::play_to_client_packet::serialize,
-		v1_21_8::play_to_client_packet::deserialize,
+		|input| v1_21_8::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let [v1_21_8::play_to_client_packet::Ty::PlayerRotation(r)] = out.as_slice() else {
@@ -1885,7 +1885,7 @@ fn armor_stands_reach_1_8_and_1_12_2_with_their_layout() {
 		Version::V1_12_2,
 		&joined(3),
 		z::play_to_client_packet::serialize,
-		v1_12_2::play_to_client_packet::deserialize,
+		|input| v1_12_2::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let mut old = Vec::new();
@@ -1896,7 +1896,7 @@ fn armor_stands_reach_1_8_and_1_12_2_with_their_layout() {
 			Version::V1_12_2,
 			p,
 			z::play_to_client_packet::serialize,
-			v1_12_2::play_to_client_packet::deserialize,
+			|input| v1_12_2::play_to_client_packet::deserialize(input),
 			&mut cx,
 		));
 	}
@@ -1928,7 +1928,7 @@ fn own_player_metadata_keeps_the_player_layout_on_old_clients() {
 		Version::V1_12_2,
 		&joined(3),
 		z::play_to_client_packet::serialize,
-		v1_12_2::play_to_client_packet::deserialize,
+		|input| v1_12_2::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let old = run(
@@ -1937,7 +1937,7 @@ fn own_player_metadata_keeps_the_player_layout_on_old_clients() {
 		Version::V1_12_2,
 		&me,
 		z::play_to_client_packet::serialize,
-		v1_12_2::play_to_client_packet::deserialize,
+		|input| v1_12_2::play_to_client_packet::deserialize(input),
 		&mut cx,
 	);
 	let mut keys = layout_1_12(&old);
@@ -2013,7 +2013,7 @@ fn to_1_21_8(
 		Version::V1_21_8,
 		p,
 		v1_21_9::play_to_client_packet::serialize,
-		v1_21_8::play_to_client_packet::deserialize,
+		|input| v1_21_8::play_to_client_packet::deserialize(input),
 		cx,
 	)
 }
