@@ -1,0 +1,38 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: flat
+---
+def(ItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(slot) => union(Tag: i16) {
+	variant(_1, match: -1) => void;
+
+	default(value: i16(./itemId)) => container {
+		computed_field(itemId, value: ItemId(../$tag)) => ItemId;
+
+		field(count) => i8;
+
+		field(itemDamage) => i16;
+
+		field(nbt) => nbt;
+	};
+};
+
+namespace(play) {
+	def(packet_cooldown) => container {
+		field(itemID) => ItemId;
+
+		field(ticks) => varint;
+	};
+};
+
+namespace(play) {
+	def(packet_block_change) => container {
+		field(type) => varint;
+	};
+};

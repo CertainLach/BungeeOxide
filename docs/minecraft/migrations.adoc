@@ -37,6 +37,20 @@ join(LegacyItem, as: item, until: "1.8") => [
 ];
 ----
 
+A number that packs both members is split with `/` and `%`, and written back as
+`id * 16 + metadata`. `join` of a `type` gives one more place that type, where the
+wire has another encoding, so `$tag` names its own there:
+
+[source,pds]
+----
+join(LegacyBlock, as: block, from: "1.8", until: "1.12.2") => [
+    (in: "play::toClient::packet_block_change", id: type / 16, metadata: type % 16),
+];
+join(ItemId, as: itemId, from: "1.13", until: "1.13.1") => [
+    (in: "slot/default", value: i16($tag)),
+];
+----
+
 [source,pds]
 ----
 @!deduplicate true

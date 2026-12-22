@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, bail, ensure};
 use pds2_core::ast::{
-	self, BaseFieldRef, Block, FieldRef, FieldRefSegment, Ident, Item, ItemArgs, Statement, Value,
+	self, BaseFieldRef, BinOp, Block, FieldRef, FieldRefSegment, Ident, Item, ItemArgs, Statement, Value,
 };
 
 const NUMBERS: &[&str] = &["i8", "u8", "i16", "u16", "i32", "varint"];
@@ -74,8 +74,9 @@ struct Named {
 }
 
 enum Source {
-	Tag,
+	Tag(Option<String>),
 	Field(Ident),
+	Packed(Ident, BinOp, i128),
 	Fixed(i128),
 }
 
@@ -128,18 +129,37 @@ fn place(value: &Value) -> Result<(Pattern, Vec<(Ident, Source)>)> {
 			at = Some(Pattern::new(value.string().context("in: expected a path")?));
 			continue;
 		}
-		let source = match value {
-			Value::Bind(tag) if tag.as_str() == "tag" => Source::Tag,
-			Value::Int(n) => Source::Fixed(*n),
-			v => Source::Field(
-				plain(v)
-					.map(Ident::new)
-					.with_context(|| format!("{name:?}: expected a field, `$tag` or a number"))?,
-			),
-		};
+		let source = source(value).with_context(|| {
+			format!("{name:?}: expected a field, `field / n`, `field % n`, `$tag`, `type($tag)` or a number")
+		})?;
 		parts.push((name.clone(), source));
 	}
 	Ok((at.context("needs `in: \"path\"`")?, parts))
+}
+
+fn is_tag(value: &Value) -> bool {
+	matches!(value, Value::Bind(tag) if tag.as_str() == "tag")
+}
+
+fn source(value: &Value) -> Option<Source> {
+	Some(match value {
+		v if is_tag(v) => Source::Tag(None),
+		Value::Int(n) => Source::Fixed(*n),
+		Value::Binary(op @ (BinOp::Div | BinOp::Rem), field, by) => {
+			let Value::Int(by @ 1..) = **by else {
+				return None;
+			};
+			Source::Packed(Ident::new(plain(field)?), *op, by)
+		}
+		Value::Item(cast) if matches!(cast.args.positional(), [v] if is_tag(v)) => {
+			Source::Tag(Some(cast.head_name()?.to_owned()))
+		}
+		v => Source::Field(Ident::new(plain(v)?)),
+	})
+}
+
+fn binary(op: BinOp, a: Value, b: Value) -> Value {
+	Value::Binary(op, Box::new(a), Box::new(b))
 }
 
 fn down(up: usize, path: &[&Ident]) -> FieldRef {
@@ -225,17 +245,23 @@ impl NamedTypes {
 			}
 		}
 		for join in &out.joins {
-			out.members(&join.name)?;
+			out.members(join)?;
 		}
 		Ok(out)
 	}
 
-	fn members(&self, name: &Ident) -> Result<Vec<(String, String)>> {
+	fn members(&self, join: &Join) -> Result<Option<Vec<(String, String)>>> {
+		let name = &join.name;
+		if self.named.iter().any(|n| n.name == *name) {
+			return Ok(None);
+		}
 		let def = self
 			.structs
 			.iter()
 			.find(|s| defined(s) == Some(name.as_str()))
-			.with_context(|| format!("join of {name:?} needs its `def` in the same file"))?;
+			.with_context(|| {
+				format!("join of {name:?} needs its `def` or `type` in the same file")
+			})?;
 		let body = def
 			.items
 			.last()
@@ -254,7 +280,8 @@ impl NamedTypes {
 					.with_context(|| format!("{member} is not a plain number"))?;
 				Ok((member.to_owned(), encoding.to_owned()))
 			})
-			.collect()
+			.collect::<Result<_>>()
+			.map(Some)
 	}
 
 	pub fn unused(&self) -> impl Iterator<Item = String> {
@@ -296,6 +323,12 @@ impl NamedTypes {
 			&mut Vec::new(),
 			&mut encodings,
 		)?;
+		for name in &joined {
+			ensure!(
+				encodings.contains_key(name) || self.structs.iter().any(|s| defined(s) == Some(name.as_str())),
+				"{name:?} is joined, but no field of this version gives its encoding"
+			);
+		}
 		let at = schema
 			.statements
 			.iter()
@@ -339,7 +372,15 @@ impl NamedTypes {
 	}
 
 	fn join_at(&self, join: &Join, parts: &[(Ident, Source)], s: &mut Statement) -> Result<()> {
-		let members = self.members(&join.name)?;
+		let single = Ident::new("value");
+		let members = self.members(join)?;
+		let is_struct = members.is_some();
+		let members =
+			members.unwrap_or_else(|| vec![(single.to_string(), join.name.to_string())]);
+		let stored = |member: &Ident| {
+			let path = [&join.field, member];
+			Value::FieldRef(down(0, if is_struct { &path } else { &path[..1] }))
+		};
 		ensure!(
 			members.len() == parts.len()
 				&& members
@@ -379,7 +420,8 @@ impl NamedTypes {
 				.expect("checked above");
 			let value = match source {
 				Source::Fixed(n) => Value::Int(*n),
-				Source::Tag => {
+				Source::Tag(wire) => {
+					let wire = wire.as_deref().unwrap_or(encoding);
 					let Value::Item(head) = &mut *head else {
 						bail!("`$tag` needs the default of a union");
 					};
@@ -388,18 +430,23 @@ impl NamedTypes {
 						"`$tag` needs the default of a union"
 					);
 					head.args = ItemArgs::builder()
-						.named("value", Value::FieldRef(down(0, &[&join.field, &member])))
+						.named("value", cast(stored(&member), encoding, wire))
 						.build();
-					Value::FieldRef(FieldRef {
+					let tag = Value::FieldRef(FieldRef {
 						up: 1,
 						path: BaseFieldRef(vec![FieldRefSegment::Arg(Ident::new("tag"))]),
-					})
+					});
+					cast(tag, wire, encoding)
 				}
-				Source::Field(name) => {
+				Source::Field(name) | Source::Packed(name, ..) => {
 					let at = body
 						.statements
 						.iter()
-						.position(|s| field_named(s, "field") == Some(name.as_str()))
+						.position(|s| {
+							field_named(s, "field") == Some(name.as_str())
+								|| (matches!(source, Source::Packed(..))
+									&& field_named(s, "virtual_field") == Some(name.as_str()))
+						})
 						.with_context(|| format!("no field {name:?}"))?;
 					last = last.max(at + 1);
 					let field = &mut body.statements[at];
@@ -410,16 +457,38 @@ impl NamedTypes {
 						.filter(|e| NUMBERS.contains(e))
 						.with_context(|| format!("{name:?} is not a plain number"))?
 						.to_owned();
-					let from = Value::FieldRef(down(0, &[&join.field, &member]));
+					let wire_ref = Value::FieldRef(down(0, &[name]));
+					let (from, read) = match source {
+						Source::Packed(_, op, by) => {
+							let part = |wanted: BinOp| {
+								parts.iter().find_map(|(p, s)| match s {
+									Source::Packed(n, o, b) if n == name && *o == wanted && b == by => {
+										let encoding = &members.iter().find(|(m, _)| p.as_str() == m)?.1;
+										Some(cast(stored(p), encoding, &wire))
+									}
+									_ => None,
+								})
+							};
+							let (Some(high), Some(low)) = (part(BinOp::Div), part(BinOp::Rem)) else {
+								bail!("{name:?} needs both `{name} / {by}` and `{name} % {by}`");
+							};
+							let by = || Value::Int(*by);
+							(
+								binary(BinOp::Add, binary(BinOp::Mul, high, by()), low),
+								binary(*op, wire_ref, by()),
+							)
+						}
+						_ => (cast(stored(&member), encoding, &wire), wire_ref),
+					};
 					field.items[0] = Item::simple_builder("virtual_field")
 						.argsb(
 							ItemArgs::builder()
 								.arg(Value::new_simple_item(name.clone()))
-								.named("value", cast(from, encoding, &wire)),
+								.named("value", from),
 						)
 						.build()
 						.into();
-					cast(Value::FieldRef(down(0, &[name])), &wire, encoding)
+					cast(read, &wire, encoding)
 				}
 			};
 			record.push((member, value));
@@ -431,7 +500,16 @@ impl NamedTypes {
 					.argsb(
 						ItemArgs::builder()
 							.arg(Value::new_simple_item(join.field.clone()))
-							.named("value", Value::Record(record)),
+							.named(
+								"value",
+								match record.pop() {
+									Some((_, value)) if !is_struct => value,
+									last => {
+										record.extend(last);
+										Value::Record(record)
+									}
+								},
+							),
 					)
 					.then(vec![Value::new_simple_item(join.name.clone())]),
 			),
@@ -684,5 +762,39 @@ type(ItemId, from: "1.13") => ["play::packet_cooldown/itemID"];
 		let mut other = ast::parse(&LEGACY.replace("itemDamage", "meta")).unwrap();
 		let e = format!("{:#}", types.apply("1.9", &mut other).unwrap_err());
 		assert!(e.contains("no field"), "{e}");
+	}
+
+	#[test]
+	fn joins_packed_fields_and_plain_ids() {
+		let types = NamedTypes::parse(
+			r#"
+def(LegacyBlock) => container { field(id) => u16; field(metadata) => u8; };
+join(LegacyBlock, as: block, until: "1.12.2") => [
+	(in: "play::packet_block_change", id: type / 16, metadata: type % 16),
+];
+join(ItemId, as: itemId, from: "1.13", until: "1.13.1") => [(in: "slot/default", value: i16($tag))];
+type(ItemId, from: "1.13") => ["play::packet_cooldown/itemID"];
+"#,
+		)
+		.unwrap();
+		let text = format!(
+			"{LEGACY}namespace(play) {{ def(packet_block_change) => container {{ field(type) => varint; }}; }};"
+		);
+		let apply = |version: &str, text: &str| {
+			let mut schema = ast::parse(text).unwrap();
+			types.apply(version, &mut schema).map(|()| ast::format(&schema))
+		};
+		let packed = apply("1.12.2", &text).unwrap();
+		insta::assert_snapshot!(packed);
+		assert_eq!(apply("1.12.2", &packed).unwrap(), packed);
+		let flat = apply("1.13", &text).unwrap();
+		insta::assert_snapshot!(flat);
+		assert_eq!(apply("1.13", &flat).unwrap(), flat);
+		let e = apply("1.13", &text.replace("field(itemID)", "field(item)")).unwrap_err();
+		assert!(e.to_string().contains("gives its encoding"), "{e}");
+		let half = JOINS.replace("id: itemID, damage: 0", "id: itemID / 16, damage: 0");
+		let types = NamedTypes::parse(&half).unwrap();
+		let e = types.apply("1.9", &mut ast::parse(LEGACY).unwrap()).unwrap_err();
+		assert!(format!("{e:#}").contains("needs both"), "{e:#}");
 	}
 }
