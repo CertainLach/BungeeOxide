@@ -1,0 +1,110 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "&code[code.find(\"pub fn remap_metadata\").unwrap()..]"
+---
+pub fn remap_metadata(
+		self,
+		from: Version,
+		to: Version,
+		id: u32,
+		metadata: u16,
+	) -> Option<(u32, u16)> {
+		self.list(from)?.name(id)?;
+		let mut at = (u16::try_from(id).ok()?, metadata);
+		let (from, to) = (from as usize, to as usize);
+		let up = from <= to;
+		let (steps, formulas) = (
+			&REGISTRY_STEPS[usize::from(!up)][self as usize][from.min(to)..from.max(to)],
+			&METADATA_STEPS[usize::from(!up)][self as usize][from.min(to)..from.max(to)],
+		);
+		for i in 0..steps.len() {
+			let i = if up { i } else { steps.len() - 1 - i };
+			at = match formulas[i] {
+				Some(formula) => formula(at.0, at.1)?,
+				None => (steps[i].next(at.0)?, at.1),
+			};
+		}
+		Some((at.0.into(), at.1))
+	}
+}
+
+fn follow(
+	steps: &[&[&[Step]]; 2],
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+	id: u32,
+) -> Option<u32> {
+	let mut id = u16::try_from(id).ok()?;
+	let (from, to) = (from as usize, to as usize);
+	if from <= to {
+		for step in &steps[0][key as usize][from..to] {
+			id = step.next(id)?;
+		}
+	} else {
+		for step in steps[1][key as usize][to..from].iter().rev() {
+			id = step.next(id)?;
+		}
+	}
+	Some(id.into())
+}
+
+enum Step {
+	Same,
+	Runs(&'static [(u16, u16)]),
+	Missing,
+}
+
+impl Step {
+	fn next(&self, id: u16) -> Option<u16> {
+		match self {
+			Step::Same => Some(id),
+			Step::Runs(runs) => {
+				let after = runs.partition_point(|(start, _)| *start <= id);
+				let (start, target) = runs[after - 1];
+				(target != u16::MAX).then(|| target + (id - start))
+			}
+			Step::Missing => None,
+		}
+	}
+}
+
+static REGISTRIES: &[&[Option<&Registry>]] = &[
+	&[
+		Some(&::mc::v1::registry::BLOCK),
+		Some(&::mc::v2::registry::BLOCK),
+		Some(&::mc::v3::registry::BLOCK),
+	],
+];
+
+static REGISTRY_STEPS: [&[&[Step]]; 2] = [
+	&[&[Step::Same, Step::Missing]],
+	&[&[Step::Runs(BLOCK_DOWN_0), Step::Missing]],
+];
+
+type Formula = fn(u16, u16) -> Option<(u16, u16)>;
+
+static METADATA_STEPS: [&[&[Option<Formula>]]; 2] = [&[&[None, None]], &[&[Some(block_metadata_down_0), None]]];
+
+fn block_metadata_down_0(id: u16, metadata: u16) -> Option<(u16, u16)> {
+	match (id, metadata) {
+		(1, 1..=6 | 9) => Some((1, 0)),
+		(163, _) => None,
+		(162, _) => Some((17, (metadata / 4) * 4)),
+		(126, _) => Some((44, ((metadata / 8) * 8) + 2)),
+		_ => Step::Runs(BLOCK_DOWN_0).next(id).map(|id| (id, metadata)),
+	}
+}
+
+static BLOCK_DOWN_0: &[(u16, u16)] = &[
+	(0, 0),
+	(2, 65535),
+	(17, 17),
+	(18, 65535),
+	(44, 44),
+	(45, 65535),
+	(126, 44),
+	(127, 65535),
+	(162, 17),
+	(163, 65535),
+];

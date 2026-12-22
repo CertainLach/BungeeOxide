@@ -347,8 +347,24 @@ registry(block) {
 };
 ----
 
+Before 1.13 blocks and items are an id and a metadata value. `metadata: true` marks
+their lists, and rules can pick values of it and compute the new one. Without a
+`metadata` the substitute gets 0, and an entry both versions have keeps its own:
+
+[source,pds]
+----
+registry(block, metadata: true) => [air, stone, 17, log, 162, log2];
+
+registry(block) {
+    added(stone(metadata: [1..6]), down: stone);
+    added(log2, down: log(metadata: ./metadata / 4 * 4));
+};
+----
+
+Lists with and without metadata have no step between them.
+
 Every package gets a `registry` module with its lists, the root crate the names
 (looked up through a `phf` map, so the crates need `--crate-dependency phf`), and
 the migrations module `RegistryKey` with `list(version)` and
-`remap(from, to, id)`, which goes through the versions one by one, and `states` and
-`remap_state` for entries with properties.
+`remap(from, to, id)`, which goes through the versions one by one, `remap_metadata`
+for those with metadata, and `states` and `remap_state` for entries with properties.

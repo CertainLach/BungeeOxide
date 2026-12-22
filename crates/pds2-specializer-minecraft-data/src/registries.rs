@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, bail, ensure};
 use genco::prelude::*;
-use pds2_core::ast::{Attributes, Ident, Item, Value};
+use pds2_core::ast::{self, Attributes, FieldRefSegment, Ident, Item, Value};
 use pds2_core::definition::{
 	Definition, DefinitionUse, ExtraFile, ExtraModule, LowerCtx, Lowered,
 };
@@ -13,11 +13,13 @@ use crate::migrations::{Dir, MigrationsData, RegistryRules};
 
 const NONE: u16 = u16::MAX;
 const FILE: &str = "registry";
+const METADATA: &str = "metadata";
 
 pub struct RegistryData {
 	name: String,
 	entries: BTreeMap<u16, String>,
 	shapes: BTreeMap<u16, Shape>,
+	metadata: bool,
 }
 
 type Properties = Vec<(String, Vec<String>)>;
@@ -32,6 +34,7 @@ struct Shape {
 pub struct EntryState {
 	pub name: String,
 	pub values: Vec<(String, String)>,
+	pub metadata: Option<Value>,
 }
 
 impl EntryState {
@@ -40,6 +43,7 @@ impl EntryState {
 			return Ok(Self {
 				name: entry_name(value)?,
 				values: vec![],
+				metadata: None,
 			});
 		};
 		ensure!(
@@ -48,9 +52,15 @@ impl EntryState {
 		);
 		Ok(Self {
 			name: item.name.item.as_str().to_owned(),
+			metadata: item
+				.args
+				.named_values()
+				.find(|(k, _)| k.as_str() == METADATA)
+				.map(|(_, v)| v.clone()),
 			values: item
 				.args
 				.named_values()
+				.filter(|(k, _)| k.as_str() != METADATA)
 				.map(|(k, v)| Ok((k.as_str().to_owned(), property_value(v)?)))
 				.collect::<Result<_>>()?,
 		})
@@ -60,16 +70,69 @@ impl EntryState {
 impl std::fmt::Display for EntryState {
 	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		f.write_str(&shown(&self.name))?;
-		if self.values.is_empty() {
-			return Ok(());
-		}
+		let metadata = self.metadata.iter().map(|m| format!("{METADATA}: {}", ast::format_value(m)));
 		let values: Vec<String> = self
 			.values
 			.iter()
 			.map(|(k, v)| format!("{k}: {v}"))
+			.chain(metadata)
 			.collect();
+		if values.is_empty() {
+			return Ok(());
+		}
 		write!(f, "({})", values.join(", "))
 	}
+}
+
+pub(crate) fn metadata_ranges(value: &Value) -> Result<Vec<(u16, u16)>> {
+	let one = |v: &Value| match v {
+		Value::Int(n) => u16::try_from(*n).with_context(|| format!("metadata {n}")),
+		v => bail!("expected a number, a range or a list of them, got {v:?}"),
+	};
+	match value {
+		Value::List(items) => {
+			let ranges = items.iter().map(metadata_ranges).collect::<Result<Vec<_>>>()?;
+			Ok(ranges.concat())
+		}
+		Value::Concat(ends) => {
+			let [from, to] = ends.as_slice() else {
+				bail!("a range has two ends");
+			};
+			let (from, to) = (one(from)?, one(to)?);
+			ensure!(from <= to, "the range {from}..{to} is empty");
+			Ok(vec![(from, to)])
+		}
+		v => one(v).map(|n| vec![(n, n)]),
+	}
+}
+
+fn metadata_value(value: &Value) -> Result<rust::Tokens> {
+	Ok(match value {
+		Value::Int(n) => {
+			let n = u16::try_from(*n).with_context(|| format!("metadata {n}"))?;
+			quote!($n)
+		}
+		Value::FieldRef(r)
+			if r.up == 0
+				&& matches!(r.path.0.as_slice(), [FieldRefSegment::Down { to, .. }] if to.as_str() == METADATA) =>
+		{
+			quote!(metadata)
+		}
+		Value::Binary(op, a, b) if !op.is_comparison() && !op.is_logical() => {
+			let side = |v: &Value| -> Result<rust::Tokens> {
+				let tokens = metadata_value(v)?;
+				Ok(match v {
+					Value::Binary(..) => quote!(($tokens)),
+					_ => tokens,
+				})
+			};
+			quote!($(side(a)?) $(op.symbol()) $(side(b)?))
+		}
+		v => bail!(
+			"expected numbers and `./{METADATA}`, got {}",
+			ast::format_value(v)
+		),
+	})
 }
 
 pub(crate) fn property_value(value: &Value) -> Result<String> {
@@ -164,7 +227,7 @@ pub(crate) fn entry_name(value: &Value) -> Result<String> {
 }
 
 impl RegistryData {
-	fn parse(name: String, values: &[Value]) -> Result<Self> {
+	fn parse(name: String, metadata: bool, values: &[Value]) -> Result<Self> {
 		let mut entries = BTreeMap::new();
 		let mut shapes = BTreeMap::new();
 		let mut seen = BTreeSet::new();
@@ -201,7 +264,12 @@ impl RegistryData {
 			name,
 			entries,
 			shapes,
+			metadata,
 		};
+		ensure!(
+			!metadata || out.shapes.is_empty(),
+			"entries have metadata or properties, not both"
+		);
 		ensure!(out.states().last().is_none_or(|(_, first, shape)| first + shape.states() < NONE.into()), "too many states");
 		Ok(out)
 	}
@@ -241,14 +309,16 @@ impl Definition for Registries {
 			bail!("a registry needs a name");
 		};
 		let name = entry_name(name)?;
-		ensure!(
-			item.args.named_names().next().is_none() && item.block.is_empty(),
-			"registry {name} takes only a name"
-		);
+		let metadata = match item.args.named_values().collect::<Vec<_>>().as_slice() {
+			[] => false,
+			[(key, value)] if key.as_str() == METADATA => entry_name(value)? == "true",
+			_ => bail!("registry {name} takes a name and `{METADATA}: true`"),
+		};
+		ensure!(item.block.is_empty(), "registry {name} has no block");
 		let [Value::List(values)] = chain.as_slice() else {
 			bail!("registry {name} needs `=> [entry, ...]`");
 		};
-		let data = RegistryData::parse(name.clone(), values).with_context(|| name)?;
+		let data = RegistryData::parse(name.clone(), metadata, values).with_context(|| name)?;
 		Ok(Lowered {
 			statements: vec![],
 			data: Box::new(data),
@@ -609,6 +679,7 @@ fn numbers(items: impl Iterator<Item = u16>) -> rust::Tokens {
 struct Tables {
 	ids: Vec<u16>,
 	states: Vec<u16>,
+	metadata: Vec<rust::Tokens>,
 }
 
 struct Side<'a> {
@@ -672,6 +743,7 @@ impl Side<'_> {
 		let plain = |name: &str| EntryState {
 			name: name.to_owned(),
 			values: vec![],
+			metadata: None,
 		};
 		match (self.renamed.get(name), self.given.get(name)) {
 			(Some(_), Some(_)) => Err(format!("{name} is both renamed and {}", self.kind)),
@@ -704,10 +776,15 @@ impl Side<'_> {
 		let mut states = Vec::new();
 		let mut used_states = BTreeSet::new();
 		let mut used_values = BTreeSet::new();
-		let mut find = |to: &EntryState, report: &mut dyn FnMut(String)| {
+		let mut find = |name: &str, to: &EntryState, report: &mut dyn FnMut(String)| {
 			let id = known.get(to.name.as_str()).copied();
 			if id.is_none() {
-				report(format!("{}: there is no {} to use instead", dir.name(), to.name));
+				report(format!(
+					"{}, {}: there is no {} to use instead",
+					shown(name),
+					dir.name(),
+					shown(&to.name)
+				));
 			}
 			id
 		};
@@ -720,7 +797,7 @@ impl Side<'_> {
 					continue;
 				}
 			};
-			let target_id = target.as_ref().and_then(|t| find(t, &mut report));
+			let target_id = target.as_ref().and_then(|t| find(name, t, &mut report));
 			if let Some(to) = target_id {
 				ids[usize::from(id)] = to;
 			}
@@ -736,7 +813,7 @@ impl Side<'_> {
 					Some(i) => {
 						used_states.insert(i);
 						let to = &rules.states[i].2;
-						(Some(to), find(to, &mut report))
+						(Some(to), find(name, to, &mut report))
 					}
 					None => (target.as_ref(), target_id),
 				};
@@ -790,7 +867,77 @@ impl Side<'_> {
 				report(format!("converted({}, {}) is not needed", key.1, dir.name()));
 			}
 		}
-		Tables { ids, states }
+		let metadata = self.metadata(rules, &known, &mut report);
+		Tables {
+			ids,
+			states,
+			metadata,
+		}
+	}
+}
+
+impl Side<'_> {
+	fn metadata(
+		&self,
+		rules: &RegistryRules,
+		known: &BTreeMap<&str, u16>,
+		report: &mut dyn FnMut(String),
+	) -> Vec<rust::Tokens> {
+		let from = index(self.from);
+		let mut arms = Vec::new();
+		let variants = rules
+			.variants
+			.iter()
+			.filter(|v| v.dir == self.dir)
+			.map(|v| (&v.name, Some(&v.metadata), &v.to));
+		for (name, ranges, to) in variants.chain(self.given.iter().map(|(n, to)| (n, None, to))) {
+			let plain = ranges.is_none() && to.as_ref().is_none_or(|t| t.metadata.is_none());
+			if !self.from.metadata {
+				if !plain {
+					report(format!("{}: the entries have no metadata", shown(name)));
+				}
+				continue;
+			}
+			let Some(id) = from.get(name.as_str()) else {
+				if ranges.is_some() {
+					report(format!("{}({}): there is no such entry", self.kind, shown(name)));
+				}
+				continue;
+			};
+			let ranges = match ranges {
+				Some(ranges) => {
+					let ranges: Vec<rust::Tokens> = ranges
+						.iter()
+						.map(|(a, b)| if a == b { quote!($(*a)) } else { quote!($(*a)..=$(*b)) })
+						.collect();
+					quote!($(for r in ranges join ( | ) => $r))
+				}
+				None => quote!(_),
+			};
+			let value = match to {
+				None => quote!(None),
+				Some(to) => {
+					let Some(to_id) = known.get(to.name.as_str()) else {
+						report(format!(
+							"{}: there is no {} to use instead",
+							self.dir.name(),
+							to.name
+						));
+						continue;
+					};
+					let value = to.metadata.as_ref().map_or(Ok(quote!(0)), metadata_value);
+					match value {
+						Ok(value) => quote!(Some(($(*to_id), $value))),
+						Err(e) => {
+							report(format!("{}({}): {e:#}", self.kind, shown(name)));
+							continue;
+						}
+					}
+				}
+			};
+			arms.push(quote!(($(*id), $ranges) => $value,));
+		}
+		arms
 	}
 }
 
@@ -827,6 +974,8 @@ pub(crate) fn steps(
 	let mut tables: Vec<rust::Tokens> = Vec::new();
 	let mut ids: [BTreeMap<&str, Vec<rust::Tokens>>; 2] = Default::default();
 	let mut states: [BTreeMap<&str, Vec<rust::Tokens>>; 2] = Default::default();
+	let mut metadata: [BTreeMap<&str, Vec<rust::Tokens>>; 2] = Default::default();
+	let mut functions: Vec<rust::Tokens> = Vec::new();
 	for (i, step) in data.steps.iter().enumerate() {
 		let label = format!("{} -> {}", data.versions[i].name, data.versions[i + 1].name);
 		let rules = step.as_ref().map(|m| &m.registries);
@@ -841,10 +990,20 @@ pub(crate) fn steps(
 		}
 		for name in &known {
 			let mut pushed = [const { Vec::new() }; 2];
+			let mut formulas = [quote!(None), quote!(None)];
+			let flattened = matches!(
+				(by_version[i].get(name), by_version[i + 1].get(name)),
+				(Some(old), Some(new)) if old.metadata != new.metadata
+			);
+			if flattened && rules.is_some_and(|r| r.contains_key(*name)) {
+				problems.push(format!(
+					"{label}: registry({name}) has metadata in one version only, rules can't tell what becomes of it"
+				));
+			}
 			if let (Some(old), Some(new), true) = (
 				by_version[i].get(name),
 				by_version[i + 1].get(name),
-				step.is_some(),
+				step.is_some() && !flattened,
 			) {
 				let rules = rules.and_then(|r| r.get(*name)).unwrap_or(&none);
 				let mut found = Vec::new();
@@ -863,11 +1022,26 @@ pub(crate) fn steps(
 						quote!(Step::Runs($ident))
 					};
 					let ids = table("", &t.ids, &|id| from.entries.contains_key(&id));
+					if !t.metadata.is_empty() {
+						let ident = format!("{}_metadata_{}_{i}", constant(name), dir).to_lowercase();
+						let body = t.metadata.iter().cloned();
+						let others = quote!(_ => $(&ids).next(id).map(|id| (id, metadata)),);
+						let arms = layout::block(body.chain([others]).collect());
+						functions.push(quote! {
+							fn $(&ident)(id: u16, metadata: u16) -> Option<(u16, u16)> {
+								match (id, metadata) $arms
+							}
+						});
+						formulas[side] = quote!(Some($ident));
+					}
 					pushed[side].push(ids);
 					if !old.shapes.is_empty() && !new.shapes.is_empty() {
 						pushed[side].push(table("_STATES", &t.states, &|_| true));
 					}
 				}
+			}
+			for (side, formula) in formulas.into_iter().enumerate() {
+				metadata[side].entry(name).or_default().push(formula);
 			}
 			for (side, pushed) in pushed.into_iter().enumerate() {
 				let mut pushed = pushed.into_iter();
@@ -920,6 +1094,7 @@ pub(crate) fn steps(
 		.iter()
 		.flat_map(BTreeMap::values)
 		.any(|r| !r.shapes.is_empty());
+	let has_metadata = by_version.iter().flat_map(BTreeMap::values).any(|r| r.metadata);
 	let state_lists = known
 		.iter()
 		.map(|name| {
@@ -965,6 +1140,33 @@ pub(crate) fn steps(
 				self.list(from)?.name(id)?;
 				follow(&REGISTRY_STEPS, self, from, to, id)
 			}
+
+			$(if has_metadata {
+				pub fn remap_metadata(
+					self,
+					from: Version,
+					to: Version,
+					id: u32,
+					metadata: u16,
+				) -> Option<(u32, u16)> {
+					self.list(from)?.name(id)?;
+					let mut at = (u16::try_from(id).ok()?, metadata);
+					let (from, to) = (from as usize, to as usize);
+					let up = from <= to;
+					let (steps, formulas) = (
+						&REGISTRY_STEPS[usize::from(!up)][self as usize][from.min(to)..from.max(to)],
+						&METADATA_STEPS[usize::from(!up)][self as usize][from.min(to)..from.max(to)],
+					);
+					for i in 0..steps.len() {
+						let i = if up { i } else { steps.len() - 1 - i };
+						at = match formulas[i] {
+							Some(formula) => formula(at.0, at.1)?,
+							None => (steps[i].next(at.0)?, at.1),
+						};
+					}
+					Some((at.0.into(), at.1))
+				}
+			})
 
 			$(if has_states {
 				pub fn states(self, version: Version) -> Option<&'static States> {
@@ -1024,6 +1226,14 @@ pub(crate) fn steps(
 		static REGISTRIES: &[&[Option<&Registry>]] = $(layout::array_at("&[", lists, 1));
 
 		static REGISTRY_STEPS: [&[&[Step]]; 2] = $(step_lists(ids));
+
+		$(if has_metadata {
+			type Formula = fn(u16, u16) -> Option<(u16, u16)>;
+
+			static METADATA_STEPS: [&[&[Option<Formula>]]; 2] = $(step_lists(metadata));
+		})
+
+		$(for f in functions join($['\n']) => $f)
 
 		$(if has_states {
 			static REGISTRY_STATES: &[&[Option<&States>]] = $(layout::array_at("&[", state_lists, 1));

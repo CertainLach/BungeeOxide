@@ -4,7 +4,7 @@ use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
-use crate::registries::{EntryState, entry_name, property_value};
+use crate::registries::{EntryState, entry_name, metadata_ranges, property_value};
 
 #[derive(Clone, Debug)]
 #[allow(clippy::large_enum_variant)]
@@ -216,6 +216,15 @@ pub struct RegistryRules {
 	pub renamed: BTreeMap<String, String>,
 	pub states: Vec<(Dir, EntryState, EntryState)>,
 	pub values: BTreeMap<(Dir, String), Vec<(String, String)>>,
+	pub variants: Vec<Variants>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Variants {
+	pub(crate) dir: Dir,
+	pub name: String,
+	pub metadata: Vec<(u16, u16)>,
+	pub to: Option<EntryState>,
 }
 
 pub struct Migration {
@@ -289,7 +298,26 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 			converted(op, entry, &at, &mut out)?;
 			continue;
 		}
-		let entry = entry_name(entry).with_context(|| format!("registry({name})"))?;
+		let entry = EntryState::parse(entry).with_context(|| format!("registry({name})"))?;
+		let sides = [("added", Dir::Down), ("removed", Dir::Up)];
+		if let (Some(metadata), Some((_, dir))) = (
+			&entry.metadata,
+			sides.into_iter().find(|(k, _)| *k == kind),
+		) {
+			let at = format!("registry({name})/{kind}({entry})");
+			out.variants.push(Variants {
+				dir,
+				metadata: metadata_ranges(metadata).with_context(|| at.clone())?,
+				to: substitute(op, dir.name(), &at)?,
+				name: entry.name,
+			});
+			continue;
+		}
+		ensure!(
+			entry.values.is_empty() && entry.metadata.is_none(),
+			"registry({name})/{kind}({entry}): only a name fits here"
+		);
+		let entry = entry.name;
 		let at = format!("registry({name})/{kind}({entry})");
 		let fresh = match kind {
 			"added" => out

@@ -662,3 +662,42 @@ fn states_follow_their_properties() {
 		assert!(e.contains(problem), "{e}");
 	}
 }
+
+#[test]
+fn metadata_picks_variants_and_is_carried_over() {
+	let compile = |rules: &str| {
+		let mut text = schema(&format!("{CONVERT_X} registry(block) {{ {rules} }};"));
+		for (package, list) in [
+			("v1", "registry(block, metadata: true) => [air, stone, 17, log, 44, slab];"),
+			("v2", "registry(block, metadata: true) => [air, stone, 17, log, 44, slab, 126, wooden_slab, 162, log2, barrier];"),
+			("v3", "registry(block) => [air, stone, granite];"),
+		] {
+			let at = text.find(&format!("package({package}) {{")).unwrap();
+			let at = at + text[at..].find(NATIVES).unwrap();
+			text.insert_str(at, &format!("{list}\n"));
+		}
+		compile(&text)
+	};
+	let rules = "added(barrier, down: drop);
+		added(log2, down: log(metadata: ./metadata / 4 * 4));
+		added(wooden_slab, down: slab(metadata: ./metadata / 8 * 8 + 2));
+		added(stone(metadata: [1..6, 9]), down: stone);";
+	let out = compile(rules).unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	insta::assert_snapshot!(&code[code.find("pub fn remap_metadata").unwrap()..]);
+	let error = |rules: &str| format!("{:#}", compile(rules).unwrap_err());
+	for (broken, problem) in [
+		(
+			rules.replace("./metadata / 4", "./meta / 4"),
+			"expected numbers and `./metadata`",
+		),
+		(rules.replace("1..6", "6..1"), "the range 6..1 is empty"),
+		(
+			rules.replace("added(stone(", "added(dirt("),
+			"added(dirt): there is no such entry",
+		),
+	] {
+		let e = error(&broken);
+		assert!(e.contains(problem), "{e}");
+	}
+}
