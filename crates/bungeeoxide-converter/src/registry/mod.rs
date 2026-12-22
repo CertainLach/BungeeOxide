@@ -3,7 +3,7 @@ use std::sync::{LazyLock, OnceLock};
 
 mod files;
 pub mod renames;
-mod sounds;
+pub mod sounds;
 
 use crate::generated::convert::Version;
 
@@ -420,7 +420,7 @@ pub fn name_table(kind: &str, from: Version, to: Version) -> Option<&'static [u3
 							let r = renamed(renames::table(kind), to, name);
 							b.id(r).or_else(|| {
 								(kind == "sounds")
-									.then(|| b.id(renamed(sounds::SOUNDS, to, name)))
+									.then(|| b.id(sounds::substitute(to, name).unwrap_or(name)))
 									.flatten()
 							})
 						})
@@ -442,7 +442,7 @@ pub fn sound_fallback(name: &str, to: Version) -> Option<&'static str> {
 		}
 		let next = renamed(renames::table("sounds"), version, &current);
 		let next = if next == current {
-			renamed(sounds::SOUNDS, version, &current)
+			sounds::substitute(version, &current).unwrap_or(&current)
 		} else {
 			next
 		};

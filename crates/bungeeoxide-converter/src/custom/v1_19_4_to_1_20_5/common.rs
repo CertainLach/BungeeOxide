@@ -232,10 +232,13 @@ pub fn sound(from: Version, to: Version, id: i32) -> Result<Sound> {
 	let Some(name) = registry::names(from, "sounds").and_then(|n| n.name(id as u32)) else {
 		return Err(Error::Dropped);
 	};
-	Ok(sound_named(
-		to,
-		&format!("minecraft:{}", translate("sounds", from, to, name)),
-	))
+	Ok(match registry::remap_name("sounds", from, to, id as u32) {
+		Some(id) => Sound::Id(id as i32),
+		None => sound_named(
+			to,
+			&format!("minecraft:{}", translate("sounds", from, to, name)),
+		),
+	})
 }
 
 pub fn sound_named(to: Version, name: &str) -> Sound {

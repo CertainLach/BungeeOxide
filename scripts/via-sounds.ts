@@ -1,17 +1,18 @@
 import { mapping, read } from "./via-data.ts";
 import { Source } from "./mcdata.ts";
+import { readTable, Registry, writeTable } from "./sound-table.ts";
 
-const [refs, cache, patches, renames, data] = Deno.args;
-if (!refs || !cache || !patches || !renames || !data) {
-	throw new Error("usage: via-sounds.ts <dir with Via checkouts> <minecraft-data cache> <patches dir> <renames.rs> <registry data dir>");
+const [refs, cache, patches, data, table] = Deno.args;
+if (!refs || !cache || !patches || !data || !table) {
+	throw new Error("usage: via-sounds.ts <dir with Via checkouts> <minecraft-data cache> <patches dir> <registry data dir> <sound-substitutes.tsv>");
 }
 
 const viaData = `${refs}/ViaVersion/common/src/main/resources/assets/viaversion/data`;
-const table = read(`${viaData}/identifier-table.nbt`) as unknown as { sounds: string[] };
+const identifiers = read(`${viaData}/identifier-table.nbt`) as unknown as { sounds: string[] };
 const strip = (n: string) => n.replace(/^minecraft:/, "");
-const via = (v: string) => mapping(read(`${viaData}/identifiers-${v}.nbt`).sounds as never).map((g) => strip(table.sounds[g]));
+const via = (v: string) => mapping(read(`${viaData}/identifiers-${v}.nbt`).sounds as never).map((g) => strip(identifiers.sounds[g]));
 
-const commit = (await Deno.readTextFile("crates/bungeeoxide-converter/minecraft-data.commit")).trim();
+const commit = (await Deno.readTextFile(`${data}/../minecraft-data.commit`)).trim();
 const source = await Source.open(cache, commit);
 const vanilla = async (v: string) => ((await source.json(`pc/${v}/sounds.json`)) as { id: number; name: string }[]).map((s) => s.name);
 
@@ -60,15 +61,8 @@ for (const [, old, neu] of java.matchAll(/^\s+[A-Z0-9_]+\("([^"]*)", "([^"]*)"/g
 
 const backwards = `${refs}/ViaBackwards/common/src/main/resources/assets/viabackwards/data`;
 const ours: Record<string, string> = { "1.21": "1.21.1", "1.21.2": "1.21.3", "1.21.7": "1.21.8" };
-const rows = (await Deno.readTextFile(`${data}/versions.tsv`)).trim().split("\n").map((l) => l.split("\t"));
-const order = [...new Set(rows.map(([v]) => v))];
-const folder = new Map(rows.filter(([, k]) => k === "sounds").map(([v, , f]) => [v, f]));
-const local = async (v: string) => {
-	const f = folder.get(v);
-	if (!f) return undefined;
-	const lines = (await Deno.readTextFile(`${data}/${f}/sounds.txt`)).trim().split("\n").map((l) => l.split(" "));
-	return lines.sort((a, b) => Number(a[0]) - Number(b[0])).map(([, n]) => n);
-};
+const registry = new Registry(data);
+const { order } = registry;
 for await (const e of Deno.readDir(backwards)) {
 	const m = e.name.match(/^mappings-(.+)to(.+)\.nbt$/);
 	if (!m) continue;
@@ -78,7 +72,7 @@ for await (const e of Deno.readDir(backwards)) {
 	const at = order.indexOf(newer);
 	if (at < 1) continue;
 	const older = order[at - 1];
-	const [a, b] = [await local(newer), await local(older)];
+	const [a, b] = [registry.names(newer), registry.names(older)];
 	const map = mapping(sounds);
 	const size = (sounds as { size: number }).size, mapped = (sounds as { mappedSize: number }).mappedSize;
 	if (!a || !b || a.length !== size || b.length !== mapped) {
@@ -93,10 +87,10 @@ for await (const e of Deno.readDir(backwards)) {
 }
 
 const unique = [...new Map(entries.map((e) => [`${e[0]} ${e[1]}`, e])).values()];
-const rs = (await Deno.readTextFile(renames)).split("\n");
-const variant = (v: string) => `Version::V${v.replaceAll(".", "_")}`;
-const generated = new Set(unique.map(([v, a, b]) => `(${variant(v)}, "${a}", "${b}"),`));
-await Deno.writeTextFile(renames, rs.filter((l) => !generated.has(l.trim())).join("\n"));
-const out = `use crate::gen::convert::Version;\n\npub const SOUNDS: &[(Version, &str, &str)] = &[\n${unique.map(([v, a, b]) => `\t(${variant(v)}, "${a}", "${b}"),`).join("\n")}\n];\n`;
-await Deno.writeTextFile(renames.replace(/renames\.rs$/, "sounds.rs"), out);
-console.log(`sound lists ${lists.map(([v, n]) => `${v}:${n.length}`).join(" ")}, ${unique.length} sound renames`);
+const own = readTable(table).filter((r) => r.origin !== "via");
+const chosen = new Set(own.map((r) => `${r.into} ${r.sound}`));
+const imported = unique
+	.filter(([into, sound]) => !chosen.has(`${into} ${sound}`))
+	.map(([into, sound, substitute]) => ({ into, sound, substitute, origin: "via" }));
+writeTable(table, [...own, ...imported], order);
+console.log(`sound lists ${lists.map(([v, n]) => `${v}:${n.length}`).join(" ")}, ${imported.length} substitutes from Via, ${own.length} kept`);

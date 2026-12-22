@@ -345,7 +345,7 @@ fn sound_down(name: &str) -> String {
 	sound_renames()
 		.find(|(_, _, new)| *new == name)
 		.map(|(_, old, _)| *old)
-		.or_else(|| super::fallback::sound(name))
+		.or_else(|| registry::sounds::substitute(OLD, name))
 		.unwrap_or(name)
 		.to_owned()
 }

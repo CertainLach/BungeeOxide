@@ -74,32 +74,18 @@ fn sounds(entries: &[(String, Payload)]) -> Vec<Payload> {
 		.collect()
 }
 
-fn direct(name: &str) -> Payload {
-	Payload::Compound(vec![Entry::new("sound_id", name)])
-}
-
 #[test]
 fn songs_with_new_sounds_reach_older_clients() {
 	for (from, to, new, heard) in [
-		(
-			Version::V1_21_6,
-			Version::V1_21_5,
-			"tears",
-			Some("precipice"),
-		),
-		(
-			Version::V1_21_6,
-			Version::V1_21_4,
-			"tears",
-			Some("precipice"),
-		),
+		(Version::V1_21_6, Version::V1_21_5, "tears", "precipice"),
+		(Version::V1_21_6, Version::V1_21_4, "tears", "precipice"),
 		(
 			Version::V1_21_8,
 			Version::V1_21_6,
 			"lava_chicken",
-			Some("pigstep"),
+			"pigstep",
 		),
-		(Version::V26_2, Version::V26_1, "bounce", None),
+		(Version::V26_2, Version::V26_1, "bounce", "13"),
 	] {
 		let data = encode(
 			"minecraft:jukebox_song",
@@ -121,10 +107,7 @@ fn songs_with_new_sounds_reach_older_clients() {
 			sounds(&out),
 			[
 				Payload::from("minecraft:music_disc.13"),
-				match heard {
-					Some(name) => Payload::from(format!("minecraft:music_disc.{name}")),
-					None => direct(&format!("minecraft:music_disc.{new}")),
-				},
+				Payload::from(format!("minecraft:music_disc.{heard}")),
 				Payload::from("example:own"),
 			],
 			"{from} -> {to}"
@@ -190,6 +173,82 @@ fn vanilla_registries_name_only_known_sounds() {
 	assert!(checked > 1000);
 }
 
+fn sound_effect(id: i32) -> Vec<u8> {
+	let mut o = Output::new();
+	v26_4_1::play_to_client_packet::serialize(
+		&v26_4_1::play_to_client_packet::Ty::SoundEffect(
+			v26_4_1::play_to_client_packet_sound_effect::Ty {
+				sound: v26_4_1::item_sound_holder::Ty::Id(id),
+				sound_category: v26_4_1::sound_source::Ty::Master,
+				x: 0,
+				y: 512,
+				z: 0,
+				volume: 1.0,
+				pitch: 1.0,
+				seed: 0,
+			},
+		),
+		&mut o,
+	)
+	.unwrap();
+	o.into_inner()
+}
+
+fn sound_id(data: &[u8]) -> i32 {
+	data[1..]
+		.iter()
+		.take(2)
+		.enumerate()
+		.fold(0i32, |v, (i, b)| v | i32::from(b & 0x7f) << (7 * i))
+		- 1
+}
+
+#[test]
+fn new_sounds_reach_older_clients_as_their_substitute() {
+	let newest = Version::V26_4_1;
+	for (to, sound, heard) in [
+		(
+			Version::V26_3,
+			"entity.frostbite.hurt",
+			"entity.zombie.hurt",
+		),
+		(
+			Version::V1_21_1,
+			"entity.creaking.activate",
+			"block.nether_wood_door.open",
+		),
+		(
+			Version::V1_20_2,
+			"block.trial_spawner.eject_item",
+			"block.dispenser.dispense",
+		),
+		(Version::V1_19_4, "block.sponge.break", "block.grass.break"),
+	] {
+		let id = registry::names(newest, "sounds")
+			.unwrap()
+			.id(sound)
+			.unwrap() as i32;
+		let out = convert(
+			Root::PlayToClient,
+			newest,
+			to,
+			&sound_effect(id),
+			&mut Session::new(),
+		)
+		.unwrap();
+		let [data] = out.as_slice() else {
+			panic!("{to}: {out:?}")
+		};
+		assert_eq!(
+			registry::names(to, "sounds")
+				.unwrap()
+				.name(sound_id(data) as u32),
+			Some(heard),
+			"{newest} -> {to} {sound}"
+		);
+	}
+}
+
 #[test]
 fn sound_ids_keep_their_sound_between_every_version() {
 	let name = "entity.player.levelup";
@@ -201,46 +260,21 @@ fn sound_ids_keep_their_sound_between_every_version() {
 			"{v}"
 		);
 	}
-	let packet = |id: i32| {
-		let mut o = Output::new();
-		v26_4_1::play_to_client_packet::serialize(
-			&v26_4_1::play_to_client_packet::Ty::SoundEffect(
-				v26_4_1::play_to_client_packet_sound_effect::Ty {
-					sound: v26_4_1::item_sound_holder::Ty::Id(id),
-					sound_category: v26_4_1::sound_source::Ty::Master,
-					x: 0,
-					y: 512,
-					z: 0,
-					volume: 1.0,
-					pitch: 1.0,
-					seed: 0,
-				},
-			),
-			&mut o,
-		)
-		.unwrap();
-		o.into_inner()
-	};
 	let newest = Version::V26_4_1;
 	for &to in Version::span(Version::V1_19_4..newest) {
 		let out = convert(
 			Root::PlayToClient,
 			newest,
 			to,
-			&packet(id(newest)),
+			&sound_effect(id(newest)),
 			&mut Session::new(),
 		)
 		.unwrap();
 		let [data] = out.as_slice() else {
 			panic!("{to}: {out:?}")
 		};
-		let wire = data[1..]
-			.iter()
-			.take(2)
-			.enumerate()
-			.fold(0i32, |v, (i, b)| v | i32::from(b & 0x7f) << (7 * i));
-		assert_eq!(wire - 1, id(to), "{newest} -> {to}");
+		assert_eq!(sound_id(data), id(to), "{newest} -> {to}");
 		let back = convert(Root::PlayToClient, to, newest, data, &mut Session::new()).unwrap();
-		assert_eq!(back, vec![packet(id(newest))], "{to} -> {newest}");
+		assert_eq!(back, vec![sound_effect(id(newest))], "{to} -> {newest}");
 	}
 }

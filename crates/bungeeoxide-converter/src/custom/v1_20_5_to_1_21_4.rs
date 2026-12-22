@@ -70,7 +70,7 @@ fn sound(from: Version, to: Version, holder: SoundHolder) -> SoundHolder {
 		return holder;
 	};
 	match sound_name(from, id) {
-		Some(name) => match sound_id(to, name) {
+		Some(name) => match remap("sounds", from, to, id) {
 			Some(id) => SoundHolder::Id(id),
 			None => SoundHolder::Inline(v1_21_1::item_sound_event::Ty {
 				sound_name: format!("minecraft:{name}"),
