@@ -1,0 +1,23 @@
+[
+	{ "op": "add", "path": "/-", "value": { "id": 129, "name": "sunflower_plains" } },
+	{ "op": "add", "path": "/-", "value": { "id": 130, "name": "desert_lakes" } },
+	{ "op": "add", "path": "/-", "value": { "id": 131, "name": "gravelly_mountains" } },
+	{ "op": "add", "path": "/-", "value": { "id": 132, "name": "flower_forest" } },
+	{ "op": "add", "path": "/-", "value": { "id": 133, "name": "taiga_mountains" } },
+	{ "op": "add", "path": "/-", "value": { "id": 134, "name": "swamp_hills" } },
+	{ "op": "add", "path": "/-", "value": { "id": 140, "name": "ice_spikes" } },
+	{ "op": "add", "path": "/-", "value": { "id": 149, "name": "modified_jungle" } },
+	{ "op": "add", "path": "/-", "value": { "id": 151, "name": "modified_jungle_edge" } },
+	{ "op": "add", "path": "/-", "value": { "id": 155, "name": "tall_birch_forest" } },
+	{ "op": "add", "path": "/-", "value": { "id": 156, "name": "tall_birch_hills" } },
+	{ "op": "add", "path": "/-", "value": { "id": 157, "name": "dark_forest_hills" } },
+	{ "op": "add", "path": "/-", "value": { "id": 158, "name": "snowy_taiga_mountains" } },
+	{ "op": "add", "path": "/-", "value": { "id": 160, "name": "giant_spruce_taiga" } },
+	{ "op": "add", "path": "/-", "value": { "id": 161, "name": "giant_spruce_taiga_hills" } },
+	{ "op": "add", "path": "/-", "value": { "id": 162, "name": "modified_gravelly_mountains" } },
+	{ "op": "add", "path": "/-", "value": { "id": 163, "name": "shattered_savanna" } },
+	{ "op": "add", "path": "/-", "value": { "id": 164, "name": "shattered_savanna_plateau" } },
+	{ "op": "add", "path": "/-", "value": { "id": 165, "name": "eroded_badlands" } },
+	{ "op": "add", "path": "/-", "value": { "id": 166, "name": "modified_wooded_badlands_plateau" } },
+	{ "op": "add", "path": "/-", "value": { "id": 167, "name": "modified_badlands_plateau" } }
+]

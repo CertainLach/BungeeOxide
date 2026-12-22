@@ -1,13 +1,8 @@
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(late_slot_item_up_1_21_11), down: custom(late_slot_item_down_1_21_9));
 		converted(addedComponentCount, down: custom(late_added_count_down_1_21_9));
 		converted(removedComponentCount, down: custom(late_removed_count_down_1_21_9));
 	};
-};
-
-updated(HashedSlot) {
-	converted(itemId, up: custom(late_hashed_item_up_1_21_11), down: custom(late_hashed_item_down_1_21_9));
 };
 
 updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_11), down: custom(late_untrusted_down_1_21_9));
@@ -71,9 +66,6 @@ namespace(configuration) {
 
 namespace(play) {
 	namespace(toClient) {
-		updated(SlotDisplay) {
-			converted(item, up: custom(late_display_item_up_1_21_11), down: custom(late_display_item_down_1_21_9));
-		};
 
 		updated(packet) {
 			converted(statistics, up: custom(late_statistics_up_1_21_11), down: custom(late_statistics_down_1_21_9));
@@ -81,7 +73,7 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity) {
-			converted(type, up: custom(late_spawn_type_up_1_21_11), down: custom(late_spawn_type_down_1_21_9));
+			converted(objectData, up: custom(late_object_data_up_1_21_11), down: custom(late_object_data_down_1_21_9));
 		};
 
 		updated(packet_entity_metadata) {
@@ -93,19 +85,14 @@ namespace(play) {
 		};
 
 		updated(packet_initialize_world_border) {
-			converted(speed, up: custom(late_border_speed_up_1_21_11), down: custom(late_border_speed_down_1_21_9));
+			converted(speed, up: ./speed / 50, down: custom(late_border_speed_down_1_21_9));
 		};
 
 		updated(packet_world_border_lerp_size) {
-			converted(speed, up: custom(late_lerp_speed_up_1_21_11), down: custom(late_lerp_speed_down_1_21_9));
+			converted(speed, up: ./speed / 50, down: custom(late_lerp_speed_down_1_21_9));
 		};
 
 		updated(packet_declare_recipes) {
-			updated(recipes) {
-				updated(items) {
-					converted(items, up: custom(late_recipe_items_up_1_21_11), down: custom(late_recipe_items_down_1_21_9));
-				};
-			};
 			updated(stoneCutterRecipes) {
 				updated(items) {
 					converted(input, up: custom(late_stonecutter_up_1_21_11), down: custom(late_stonecutter_down_1_21_9));
@@ -123,20 +110,6 @@ namespace(play) {
 			};
 		};
 
-		updated(packet_trade_list) {
-			updated(trades) {
-				updated(items) {
-					updated(inputItem1) {
-						converted(itemId, up: custom(late_trade1_up_1_21_11), down: custom(late_trade1_down_1_21_9));
-					};
-					updated(inputItem2) {
-						updated(value) {
-							converted(itemId, up: custom(late_trade2_up_1_21_11), down: custom(late_trade2_down_1_21_9));
-						};
-					};
-				};
-			};
-		};
 	};
 };
 

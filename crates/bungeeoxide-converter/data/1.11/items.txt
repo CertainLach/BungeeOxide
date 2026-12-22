@@ -388,3 +388,4 @@
 2265 record_ward
 2266 record_11
 2267 record_wait
+452 iron_nugget

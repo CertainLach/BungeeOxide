@@ -1,0 +1,8 @@
+[
+	{ "op": "test", "path": "/38/name", "value": "Pig" },
+	{ "op": "replace", "path": "/38/name", "value": "ThrownEgg" },
+	{ "op": "test", "path": "/49/name", "value": "Fishing Float" },
+	{ "op": "replace", "path": "/49/name", "value": "FishingFloat" },
+	{ "op": "add", "path": "/-", "value": { "id": 76, "name": "FireworksRocketEntity", "displayName": "Firework Rocket", "type": "object" } },
+	{ "op": "add", "path": "/-", "value": { "id": 77, "name": "LeashKnot", "displayName": "Lead knot", "type": "object" } }
+]

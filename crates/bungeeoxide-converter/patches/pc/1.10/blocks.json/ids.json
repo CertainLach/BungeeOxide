@@ -1,0 +1,7 @@
+[
+	{ "op": "add", "path": "/-", "value": { "id": 213, "name": "magma", "displayName": "Magma Block" } },
+	{ "op": "add", "path": "/-", "value": { "id": 214, "name": "nether_wart_block", "displayName": "Nether Wart Block" } },
+	{ "op": "add", "path": "/-", "value": { "id": 215, "name": "red_nether_brick", "displayName": "Red Nether Brick" } },
+	{ "op": "add", "path": "/-", "value": { "id": 216, "name": "bone_block", "displayName": "Bone Block" } },
+	{ "op": "add", "path": "/-", "value": { "id": 217, "name": "structure_void", "displayName": "Structure Void" } }
+]

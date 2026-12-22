@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentBeesValue {
-	pub r#type: ::bungeeoxide_minecraft_root::Varint,
+	pub r#type: ::bungeeoxide_minecraft_v1_14::EntityType,
 	pub nbt_data: ::bungeeoxide_minecraft_root::AnonymousNbt,
 	pub ticks_in_hive: ::bungeeoxide_minecraft_root::Varint,
 	pub min_ticks_in_hive: ::bungeeoxide_minecraft_root::Varint,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.nbt_data, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks_in_hive, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.min_ticks_in_hive, output)?;
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	let f_ticksInHive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_minTicksInHive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
@@ -33,7 +33,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+	::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.nbt_data)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks_in_hive)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.min_ticks_in_hive)

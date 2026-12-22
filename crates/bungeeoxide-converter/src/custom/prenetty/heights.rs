@@ -3,6 +3,7 @@ use std::collections::{HashMap, VecDeque};
 use super::chunk::{self, Shape};
 use super::ids;
 use crate::custom::chunks::{Column, legacy_column, legacy_data};
+use crate::custom::ids::{LegacyBlock, older_block, packed_block, split_block};
 use crate::custom::window::{Dialect, Emit, Teleport, Window};
 use crate::generated::convert::{Root, Version, v1_1, v1_2_3};
 use crate::pds::Output;
@@ -256,9 +257,8 @@ pub(super) fn map_chunk(
 	client_packets(st, vec![Emit::Column(out)], EYES).map(Some)
 }
 
-fn block(state: u32) -> (u8, u8) {
-	let (id, meta) = ids::block((state >> 4) as u16, (state & 15) as u8, Version::V1_1);
-	(id as u8, meta)
+fn block(state: u32) -> LegacyBlock {
+	older_block(split_block(state), Version::V1_1)
 }
 
 pub(super) fn multi_block_change(
@@ -273,7 +273,7 @@ pub(super) fn multi_block_change(
 				p.chunk_x * 16 + (r.horizontal_pos >> 4) as i32,
 				r.y as i32,
 				p.chunk_z * 16 + (r.horizontal_pos & 15) as i32,
-				r.block_id as u32,
+				packed_block(r.block),
 			)
 		})
 		.collect();
@@ -287,7 +287,7 @@ pub(super) fn multi_block_change(
 		Vec::with_capacity(shown.len()),
 	);
 	for (x, y, z, state) in shown {
-		let (id, meta) = block(state);
+		let block = block(state);
 		coordinates.push(
 			v1_1::play_to_client_packet_multi_block_change_coordinates_items::Ty {
 				x: (x & 15) as u8,
@@ -295,8 +295,8 @@ pub(super) fn multi_block_change(
 				y: y as u8,
 			},
 		);
-		ids.push(id);
-		metadata.push(meta);
+		ids.push(block.id as u8);
+		metadata.push(block.metadata);
 	}
 	Ok(vec![Client11::MultiBlockChange(
 		v1_1::play_to_client_packet_multi_block_change::Ty {
@@ -313,16 +313,16 @@ pub(super) fn block_change(
 	mut p: v1_2_3::play_to_client_packet_block_change::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client11>> {
-	let state = (p.r#type as u32) << 4 | (p.metadata & 15) as u32;
-	let Some((y, state)) =
-		heights(cx)
-			.w
-			.block_changed(p.location.x, p.location.y as i32, p.location.z, state)
-	else {
+	let Some((y, state)) = heights(cx).w.block_changed(
+		p.location.x,
+		p.location.y as i32,
+		p.location.z,
+		packed_block(p.block),
+	) else {
 		return Ok(vec![]);
 	};
 	p.location.y = y as u8;
-	(p.r#type, p.metadata) = block(state);
+	p.block = block(state);
 	Ok(vec![Client11::BlockChange(p)])
 }
 

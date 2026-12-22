@@ -1,3 +1,4 @@
+use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
 use super::v1_13_2_to_1_14::{
@@ -56,7 +57,7 @@ fn trader_spawn(
 	cx: &mut Session,
 ) -> v1_14::play_to_client_packet_spawn_entity_living::Ty {
 	let traders = &mut cx.state::<Traders>().0;
-	match is_trader(p.r#type) {
+	match is_trader(p.r#type.0) {
 		true => {
 			traders.insert(p.entity_id);
 			v1_14::play_to_client_packet_spawn_entity_living::Ty {
@@ -271,7 +272,7 @@ pub fn village_spawn_entity_living_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	let Some(ty) = remap("entities", OLD, NEW, p.r#type) else {
+	let Some(ty) = remap("entities", OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, ty);
@@ -280,7 +281,7 @@ pub fn village_spawn_entity_living_1_15(
 		v1_15::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
 			entity_uuid: p.entity_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -324,10 +325,10 @@ pub fn village_spawn_entity_living_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type) else {
+	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
-	let name = entity_name(NEW, p.r#type);
+	let name = entity_name(NEW, p.r#type.0);
 	track(cx, p.entity_id, name);
 	let metadata = match name {
 		"bee" => vec![
@@ -341,7 +342,7 @@ pub fn village_spawn_entity_living_1_14_4(
 		v1_14_4::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
 			entity_uuid: p.entity_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -377,7 +378,7 @@ pub fn village_spawn_entity_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	let Some(ty) = remap("entities", OLD, NEW, p.r#type) else {
+	let Some(ty) = remap("entities", OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, ty);
@@ -388,7 +389,7 @@ pub fn village_spawn_entity_1_15(
 	};
 	Ok(vec![Client15::SpawnEntity(
 		v1_15::play_to_client_packet_spawn_entity::Ty {
-			r#type: ty,
+			r#type: EntityType(ty),
 			object_data,
 			..p
 		},
@@ -399,10 +400,10 @@ pub fn village_spawn_entity_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type) else {
+	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
-	let name = entity_name(NEW, p.r#type);
+	let name = entity_name(NEW, p.r#type.0);
 	track(cx, p.entity_id, name);
 	let object_data = match name {
 		"falling_block" => state(NEW, OLD, p.object_data),
@@ -410,7 +411,7 @@ pub fn village_spawn_entity_1_14_4(
 	};
 	Ok(vec![Client144::SpawnEntity(
 		v1_14_4::play_to_client_packet_spawn_entity::Ty {
-			r#type: ty,
+			r#type: EntityType(ty),
 			object_data,
 			..p
 		},
@@ -744,62 +745,6 @@ pub fn village_statistic_1_14_4(s: Statistic, _cx: &mut Session) -> Result<Stati
 	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
 }
 
-pub fn village_block_change_1_15(
-	p: &v1_14_4::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(OLD, NEW, p.r#type))
-}
-
-pub fn village_block_change_1_14_4(
-	p: &v1_15::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(NEW, OLD, p.r#type))
-}
-
-pub fn village_multi_block_change_1_15(
-	r: &v1_14_4::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(OLD, NEW, r.block_id))
-}
-
-pub fn village_multi_block_change_1_14_4(
-	r: &v1_15::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(NEW, OLD, r.block_id))
-}
-
-pub fn village_digging_ack_1_15(
-	p: &v1_14_4::play_to_client_packet_acknowledge_player_digging::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(OLD, NEW, p.block))
-}
-
-pub fn village_digging_ack_1_14_4(
-	p: &v1_15::play_to_client_packet_acknowledge_player_digging::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(NEW, OLD, p.block))
-}
-
-pub fn village_block_action_1_15(
-	p: &v1_14_4::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("blocks", OLD, NEW, p.block_id).ok_or(Error::Dropped)
-}
-
-pub fn village_block_action_1_14_4(
-	p: &v1_15::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("blocks", NEW, OLD, p.block_id).ok_or(Error::Dropped)
-}
-
 pub fn village_world_event_1_15(
 	p: &v1_14_4::play_to_client_packet_world_event::Ty,
 	_cx: &mut Session,
@@ -812,46 +757,4 @@ pub fn village_world_event_1_14_4(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	world_event(p.effect_id, p.data, NEW, OLD)
-}
-
-pub fn village_sound_effect_1_15(
-	p: &v1_14_4::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", OLD, NEW, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_sound_effect_1_14_4(
-	p: &v1_15::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", NEW, OLD, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_entity_sound_effect_1_15(
-	p: &v1_14_4::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", OLD, NEW, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_entity_sound_effect_1_14_4(
-	p: &v1_15::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", NEW, OLD, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_set_cooldown_1_15(
-	p: &v1_14_4::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("items", OLD, NEW, p.item_id).ok_or(Error::Dropped)
-}
-
-pub fn village_set_cooldown_1_14_4(
-	p: &v1_15::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("items", NEW, OLD, p.item_id).ok_or(Error::Dropped)
 }

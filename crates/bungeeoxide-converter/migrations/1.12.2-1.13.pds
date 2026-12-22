@@ -50,7 +50,7 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity) {
-			converted(type, down: custom(flattening_object_type_1_12_2));
+			converted(type, down: match(./type) { 94 => 60; $v => ./$v; });
 			converted(objectData, up: custom(flattening_object_data_1_13), down: custom(flattening_object_data_1_12_2));
 		};
 
@@ -79,10 +79,6 @@ namespace(play) {
 
 		updated(packet_named_sound_effect) {
 			converted(soundName, up: custom(flattening_sound_name_1_13), down: custom(flattening_sound_name_1_12_2));
-		};
-
-		updated(packet_sound_effect) {
-			converted(soundId, up: custom(flattening_sound_id_1_13), down: custom(flattening_sound_id_1_12_2));
 		};
 
 		updated(packet_entity_effect) {

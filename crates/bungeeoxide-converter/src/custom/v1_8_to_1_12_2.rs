@@ -188,28 +188,11 @@ pub fn teleport_id_1_9(
 	Ok(cx.next_teleport_id())
 }
 
-pub fn effect_flags_1_9(
-	src: &v1_8::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(if src.hide_particles { 0 } else { 2 })
-}
-
 pub fn effect_hide_particles_1_8(
 	src: &v1_9::play_to_client_packet_entity_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<bool> {
 	Ok(src.hide_particles & 2 == 0)
-}
-
-pub fn equipment_slot_1_9(
-	src: &v1_8::play_to_client_packet_entity_equipment::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(match src.slot {
-		0 => 0,
-		n => n as i32 + 1,
-	})
 }
 
 pub fn equipment_slot_1_8(

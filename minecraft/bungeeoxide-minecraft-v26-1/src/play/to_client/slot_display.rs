@@ -10,7 +10,7 @@ pub enum SlotDisplay {
 	Composite(Vec<super::SlotDisplay>),
 	WithAnyPotion(Box<super::SlotDisplay>),
 	OnlyWithComponent(Box<super::SlotDisplayOnlyWithComponent>),
-	Item(::bungeeoxide_minecraft_root::Varint),
+	Item(::bungeeoxide_minecraft_v1_13::ItemId),
 	ItemStack(super::super::super::ItemStackTemplate),
 	Tag(String),
 	DyedSlotDemo(Box<super::SlotDisplayDyedSlotDemo>),
@@ -63,7 +63,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::OnlyWithComponent(__v) => {
 			super::slot_display_only_with_component::serialize_bytes(__v, output)
 		}
-		Ty::Item(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(__v, output),
 		Ty::ItemStack(__v) => {
 			super::super::super::item_stack_template::serialize_bytes(__v, output)
 		}
@@ -87,7 +87,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		3_i32 => Ok(Ty::OnlyWithComponent(
 			Box::new(super::slot_display_only_with_component::deserialize_bytes(input)?),
 		)),
-		4_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
+		4_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::ItemStack(
 			super::super::super::item_stack_template::deserialize_bytes(input)?,
 		)),
@@ -117,7 +117,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::OnlyWithComponent(__v) => {
 				super::slot_display_only_with_component::size_of_bytes(__v)
 			}
-			Ty::Item(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(__v),
 			Ty::ItemStack(__v) => super::super::super::item_stack_template::size_of_bytes(__v),
 			Ty::Tag(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 			Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::size_of_bytes(__v),

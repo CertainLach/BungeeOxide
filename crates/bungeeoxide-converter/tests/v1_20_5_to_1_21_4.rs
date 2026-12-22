@@ -1,5 +1,10 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18_2::effect_id::EffectId;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_20_5 as a, v1_21_4 as d,
 };
@@ -81,7 +86,7 @@ fn item_a(name: &str, components: Vec<a::slot_component::Ty>) -> a::slot::Ty {
 	a::slot::Ty::Default(
 		1,
 		a::slot_default::Ty {
-			item_id: id(Version::V1_20_5, "items", name),
+			item_id: ItemId(id(Version::V1_20_5, "items", name)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -360,7 +365,10 @@ fn items_and_components() {
 	let d::slot::Ty::Default(1, s) = &w.items[0] else {
 		panic!("{:?}", w.items[0])
 	};
-	assert_eq!(s.item_id, id(Version::V1_21_4, "items", "diamond_sword"));
+	assert_eq!(
+		s.item_id,
+		ItemId(id(Version::V1_21_4, "items", "diamond_sword"))
+	);
 	let [d::slot_component::Ty::Enchantments(e)] = s.components.as_slice() else {
 		panic!("{s:?}")
 	};
@@ -404,7 +412,7 @@ fn items_and_components() {
 	let [Q::SetCursorItem(d::slot::Ty::Default(1, s))] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.item_id, id(Version::V1_21_4, "items", "apple"));
+	assert_eq!(s.item_id, ItemId(id(Version::V1_21_4, "items", "apple")));
 }
 
 #[test]
@@ -416,7 +424,7 @@ fn creative_items_go_down() {
 		d::slot::Ty::Default(
 			3,
 			d::slot_default::Ty {
-				item_id: id(Version::V1_21_4, "items", name),
+				item_id: ItemId(id(Version::V1_21_4, "items", name)),
 				added_component_count: 2,
 				removed_component_count: 0,
 				components: vec![
@@ -446,7 +454,11 @@ fn creative_items_go_down() {
 		let a::slot::Ty::Default(3, s) = &p.item else {
 			panic!("{p:?}")
 		};
-		assert_eq!(s.item_id, id(Version::V1_20_5, "items", old), "{new}");
+		assert_eq!(
+			s.item_id,
+			ItemId(id(Version::V1_20_5, "items", old)),
+			"{new}"
+		);
 		assert_eq!(s.added_component_count, 1);
 		assert!(matches!(
 			s.components.as_slice(),
@@ -576,7 +588,7 @@ fn spawns_and_metadata() {
 		P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: entity as u128,
-			r#type: id(Version::V1_20_5, "entities", ty),
+			r#type: EntityType(id(Version::V1_20_5, "entities", ty)),
 			x: 0.0,
 			y: 70.0,
 			z: 0.0,
@@ -591,7 +603,10 @@ fn spawns_and_metadata() {
 	let [Q::SpawnEntity(s)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.r#type, id(Version::V1_21_4, "entities", "oak_boat"));
+	assert_eq!(
+		s.r#type,
+		EntityType(id(Version::V1_21_4, "entities", "oak_boat"))
+	);
 	let sand = state(Version::V1_20_5, "minecraft:sand");
 	let out = up(&spawn(11, "falling_block", sand), &mut cx);
 	let [Q::SpawnEntity(s)] = out.as_slice() else {
@@ -626,7 +641,7 @@ fn spawns_and_metadata() {
 		&P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 12,
 			object_uuid: 12,
-			r#type: id(Version::V1_20_5, "entities", "painting"),
+			r#type: EntityType(id(Version::V1_20_5, "entities", "painting")),
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -700,10 +715,10 @@ fn particles_and_sounds() {
 		"{p:?}"
 	);
 	let out = up(
-		&particle(a::particle::Ty::Block(state(
+		&particle(a::particle::Ty::Block(BlockState(state(
 			Version::V1_20_5,
 			"minecraft:oak_log[axis=x]",
-		))),
+		)))),
 		&mut cx,
 	);
 	let [Q::WorldParticles(p)] = out.as_slice() else {
@@ -712,7 +727,7 @@ fn particles_and_sounds() {
 	let d::particle::Ty::Block(s) = p.particle else {
 		panic!()
 	};
-	assert_eq!(describe(Version::V1_21_4, s), "minecraft:oak_log[axis=x]");
+	assert_eq!(describe(Version::V1_21_4, s.0), "minecraft:oak_log[axis=x]");
 	let sound = "entity.player.levelup";
 	let out = up(
 		&P::SoundEffect(a::play_to_client_packet_sound_effect::Ty {
@@ -788,7 +803,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 		P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: entity as u128,
-			r#type: id(Version::V1_20_5, "entities", ty),
+			r#type: EntityType(id(Version::V1_20_5, "entities", ty)),
 			x: 0.5,
 			y: 70.0,
 			z: 0.5,
@@ -843,7 +858,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			sky_light: vec![],
 			block_light: vec![],
 		}),
-		P::BlockChange(a::play_to_client_packet_block_change::Ty { location: pos(1, 70, 1), r#type: state(Version::V1_20_5, "minecraft:oak_stairs[facing=east,half=top,shape=straight,waterlogged=true]") }),
+		P::BlockChange(a::play_to_client_packet_block_change::Ty { location: pos(1, 70, 1), r#type: BlockState(state(Version::V1_20_5, "minecraft:oak_stairs[facing=east,half=top,shape=straight,waterlogged=true]")) }),
 		P::MultiBlockChange(a::play_to_client_packet_multi_block_change::Ty {
 			chunk_coordinates: a::play_to_client_packet_multi_block_change_chunk_coordinates::Ty { x: 0, z: 0, y: 4 },
 			records: vec![(stone << 12) | 0x123],
@@ -871,7 +886,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 		}),
 		P::SetSlot(a::play_to_client_packet_set_slot::Ty { window_id: 255, state_id: 2, slot: -1, item: item_a("stone", vec![]) }),
 		particles(a::particle::Ty::Dust(a::particle_dust::Ty { red: 1.0, green: 0.0, blue: 0.0, scale: 1.0 })),
-		particles(a::particle::Ty::Block(stone)),
+		particles(a::particle::Ty::Block(BlockState(stone))),
 		particles(a::particle::Ty::Item(sword)),
 		P::SoundEffect(a::play_to_client_packet_sound_effect::Ty { sound: sound.clone(), sound_category: a::sound_source::Ty::Block, x: 0, y: 560, z: 0, volume: 1.0, pitch: 1.0, seed: 1 }),
 		P::Explosion(a::play_to_client_packet_explosion::Ty {
@@ -897,7 +912,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 				modifiers: vec![],
 			}],
 		}),
-		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty { item_id: id(Version::V1_20_5, "items", "ender_pearl"), cooldown_ticks: 20 }),
+		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty { item_id: ItemId(id(Version::V1_20_5, "items", "ender_pearl")), cooldown_ticks: 20 }),
 		P::EntityTeleport(a::play_to_client_packet_entity_teleport::Ty { entity_id: 12, x: 1.0, y: 70.0, z: 1.0, yaw: 32, pitch: 0, on_ground: true }),
 		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 2001, location: pos(0, 70, 0), data: stone, global: false }),
 		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 1010, location: pos(0, 70, 0), data: id(Version::V1_20_5, "items", "music_disc_cat"), global: false }),
@@ -1002,7 +1017,7 @@ fn write_dumps() {
 	let slot = d::slot::Ty::Default(
 		1,
 		d::slot_default::Ty {
-			item_id: id(Version::V1_21_4, "items", "pale_oak_log"),
+			item_id: ItemId(id(Version::V1_21_4, "items", "pale_oak_log")),
 			added_component_count: 1,
 			removed_component_count: 0,
 			components: vec![d::slot_component::Ty::ItemModel(
@@ -1303,7 +1318,7 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 		C::SpawnEntity(d::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 9,
 			object_uuid: 9,
-			r#type: id(Version::V1_21_4, "entities", "spruce_boat"),
+			r#type: EntityType(id(Version::V1_21_4, "entities", "spruce_boat")),
 			x: 0.0,
 			y: 64.0,
 			z: 0.0,
@@ -1314,7 +1329,7 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 			velocity: d::vec3i16::Ty { x: 0, y: 0, z: 0 },
 		}),
 		C::DeclareRecipes(d::play_to_client_packet_declare_recipes::Ty {
-			recipes: vec![d::play_to_client_packet_declare_recipes_recipes_items::Ty { name: "minecraft:furnace_input".to_owned(), items: vec![id(Version::V1_21_4, "items", "beef")] }],
+			recipes: vec![d::play_to_client_packet_declare_recipes_recipes_items::Ty { name: "minecraft:furnace_input".to_owned(), items: vec![ItemId(id(Version::V1_21_4, "items", "beef"))] }],
 			stone_cutter_recipes: vec![d::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
 				input: d::id_set::Ty::Ids(vec![id(Version::V1_21_4, "items", "stone")]),
 				slot_display: S::ItemStack(item_d("stone_slab", vec![])),
@@ -1335,9 +1350,9 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 				recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 					display_id: 7,
 					display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
-						ingredients: vec![S::Item(id(Version::V1_21_4, "items", "oak_log"))],
+						ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, "items", "oak_log")))],
 						result: S::ItemStack(item_d("oak_planks", vec![])),
-						crafting_station: S::Item(id(Version::V1_21_4, "items", "crafting_table")),
+						crafting_station: S::Item(ItemId(id(Version::V1_21_4, "items", "crafting_table"))),
 					}),
 					group: 0,
 					category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
@@ -1556,7 +1571,7 @@ fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 	d::slot::Ty::Default(
 		1,
 		d::slot_default::Ty {
-			item_id: id(Version::V1_21_4, "items", name),
+			item_id: ItemId(id(Version::V1_21_4, "items", name)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -1567,7 +1582,7 @@ fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 
 fn potion(effect: &str) -> d::item_potion_effect::Ty {
 	d::item_potion_effect::Ty {
-		id: id(Version::V1_21_4, "effects", effect),
+		id: EffectId(id(Version::V1_21_4, "effects", effect)),
 		details: d::item_effect_detail::Ty {
 			amplifier: 0,
 			duration: 600,
@@ -1998,9 +2013,9 @@ fn world_and_recipes_going_down() {
 			recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 				display_id: 7,
 				display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
-					ingredients: vec![S::Item(id(Version::V1_21_4, "items", "oak_log"))],
+					ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, "items", "oak_log")))],
 					result: S::ItemStack(item_d("oak_planks", vec![])),
-					crafting_station: S::Item(id(Version::V1_21_4, "items", "crafting_table")),
+					crafting_station: S::Item(ItemId(id(Version::V1_21_4, "items", "crafting_table"))),
 				}),
 				group: 0,
 				category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
@@ -2094,7 +2109,7 @@ fn food_and_sword_blocking() {
 			seconds_to_eat: 1.6,
 			effects: vec![a::slot_component_food_effects_items::Ty {
 				effect: a::item_potion_effect::Ty {
-					id: id(Version::V1_20_5, "effects", "Regeneration"),
+					id: EffectId(id(Version::V1_20_5, "effects", "Regeneration")),
 					details: a::item_effect_detail::Ty {
 						amplifier: 0,
 						duration: 160,
@@ -2196,7 +2211,7 @@ fn food_and_sword_blocking() {
 	};
 	assert_eq!(f.seconds_to_eat, 0.8);
 	assert!(
-		matches!(&f.effects[..], [e] if e.probability == 0.25 && e.effect.id == id(Version::V1_20_5, "effects", "Hunger"))
+		matches!(&f.effects[..], [e] if e.probability == 0.25 && e.effect.id == EffectId(id(Version::V1_20_5, "effects", "Hunger")))
 	);
 }
 
@@ -2208,7 +2223,7 @@ fn projectile_power_going_down() {
 	let spawn = C::SpawnEntity(d::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 3,
 		object_uuid: 3,
-		r#type: id(Version::V1_21_4, "entities", "fireball"),
+		r#type: EntityType(id(Version::V1_21_4, "entities", "fireball")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -2296,4 +2311,22 @@ fn old_client_movement_going_up() {
 		matches!(out.as_slice(), [Q::PlayerInput(_), Q::EntityAction(e)] if matches!(e.action_id, Action::StopSneaking)),
 		"{out:?}"
 	);
+}
+
+#[test]
+fn block_actions_follow_the_registry() {
+	let out = up(
+		&a::play_to_client_packet::Ty::BlockAction(a::play_to_client_packet_block_action::Ty {
+			location: a::position::Ty { x: 1, y: 2, z: 3 },
+			byte1: 1,
+			byte2: 1,
+			block_id: BlockId(id(Version::V1_20_5, "blocks", "chest")),
+		}),
+		&mut Session::new(),
+	);
+	assert!(matches!(
+		out.as_slice(),
+		[d::play_to_client_packet::Ty::BlockAction(p)]
+			if p.block_id == BlockId(id(Version::V1_21_4, "blocks", "chest"))
+	));
 }

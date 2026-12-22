@@ -212,3 +212,8 @@
 211 chain_command_block
 212 frosted_ice
 255 structure_block
+213 magma
+214 nether_wart_block
+215 red_nether_brick
+216 bone_block
+217 structure_void

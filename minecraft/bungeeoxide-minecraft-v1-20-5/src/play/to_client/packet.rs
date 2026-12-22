@@ -27,7 +27,7 @@ pub enum Packet {
 	CraftProgressBar(super::PacketCraftProgressBar),
 	SetSlot(super::PacketSetSlot),
 	CookieRequest(String),
-	SetCooldown(::bungeeoxide_minecraft_v1_9::play::to_client::PacketSetCooldown),
+	SetCooldown(::bungeeoxide_minecraft_v1_13::play::to_client::PacketSetCooldown),
 	ChatSuggestions(::bungeeoxide_minecraft_v1_19_2::play::to_client::PacketChatSuggestions),
 	CustomPayload(::bungeeoxide_minecraft_v1_8::play::to_client::PacketCustomPayload),
 	DamageEvent(::bungeeoxide_minecraft_v1_19_4::play::to_client::PacketDamageEvent),
@@ -444,7 +444,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
 		}
 		Ty::SetCooldown(__v) => {
-			::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_13::play::to_client::packet_set_cooldown::serialize_bytes(__v, output)
 		}
 		Ty::ChatSuggestions(__v) => {
 			::bungeeoxide_minecraft_v1_19_2::play::to_client::packet_chat_suggestions::serialize_bytes(__v, output)
@@ -777,7 +777,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
 		)),
 		23_i32 => Ok(Ty::SetCooldown(
-			::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_13::play::to_client::packet_set_cooldown::deserialize_bytes(input)?,
 		)),
 		24_i32 => Ok(Ty::ChatSuggestions(
 			::bungeeoxide_minecraft_v1_19_2::play::to_client::packet_chat_suggestions::deserialize_bytes(
@@ -1152,7 +1152,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
 			}
 			Ty::SetCooldown(__v) => {
-				::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_13::play::to_client::packet_set_cooldown::size_of_bytes(__v)
 			}
 			Ty::ChatSuggestions(__v) => {
 				::bungeeoxide_minecraft_v1_19_2::play::to_client::packet_chat_suggestions::size_of_bytes(__v)

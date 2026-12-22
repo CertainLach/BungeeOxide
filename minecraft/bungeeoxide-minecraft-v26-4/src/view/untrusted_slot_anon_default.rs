@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct UntrustedSlotAnonDefault<'i> {
-	pub item_id: ::bungeeoxide_minecraft_root::Varint,
+	pub item_id: ::bungeeoxide_minecraft_v1_13::ItemId,
 	pub added_component_count: ::bungeeoxide_minecraft_root::Varint,
 	pub removed_component_count: ::bungeeoxide_minecraft_root::Varint,
 	pub components: super::UntrustedSlotComponentArraySized<'i>,
@@ -32,7 +32,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::UntrustedSlotAnonDefault) -> Ty<'
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_id, output)?;
+	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.added_component_count, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.removed_component_count, output)?;
 	super::untrusted_slot_component_array_sized::check_count(
@@ -50,7 +50,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_itemId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
 	let f_addedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_removedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_components = super::untrusted_slot_component_array_sized::deserialize_bytes(
@@ -75,7 +75,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_id)
+	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.added_component_count)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.removed_component_count)
 		+ super::untrusted_slot_component_array_sized::size_of_bytes(&_0.components)

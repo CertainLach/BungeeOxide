@@ -94,7 +94,7 @@ fn legacy() -> &'static Legacy {
 			};
 			let target = match by_block.get(&block.id) {
 				Some(c) => Some(c),
-				None => super::fallback::substitute(&block.name)
+				None => registry::conversions::target("blocks", FLAT, OLD, &block.name)
 					.and_then(|n| b.block(n))
 					.and_then(|t| by_block.get(&t.id)),
 			};
@@ -134,6 +134,18 @@ fn legacy() -> &'static Legacy {
 		}
 		Legacy { up, down }
 	})
+}
+
+pub(super) fn flat_block(id: u32) -> Option<u32> {
+	let id = u16::try_from(id).ok()?;
+	let state = (0..16).find_map(|meta| registry::legacy_block(id, meta))?;
+	new_blocks().block(base(state)).map(|b| b.id)
+}
+
+pub(super) fn legacy_block(id: u32) -> Option<u32> {
+	let block = new_blocks().list.get(id as usize)?;
+	let old = raw_of_state(block.default) >> 4;
+	(old != 0 || block.name.ends_with("air") || block.name == "structure_void").then_some(old)
 }
 
 pub(super) fn state_of_raw(raw: u32) -> u32 {

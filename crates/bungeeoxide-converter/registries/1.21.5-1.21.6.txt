@@ -1,0 +1,59 @@
+block
+	+ dried_ghast -> chorus_plant
+
+item
+	+ black_harness -> wolf_armor
+	+ blue_harness -> wolf_armor
+	+ brown_harness -> wolf_armor
+	+ cyan_harness -> wolf_armor
+	+ dried_ghast -> skeleton_skull
+	+ gray_harness -> wolf_armor
+	+ green_harness -> wolf_armor
+	+ happy_ghast_spawn_egg -> ghast_spawn_egg
+	+ light_blue_harness -> wolf_armor
+	+ light_gray_harness -> wolf_armor
+	+ lime_harness -> wolf_armor
+	+ magenta_harness -> wolf_armor
+	+ music_disc_tears -> music_disc_precipice
+	+ orange_harness -> wolf_armor
+	+ pink_harness -> wolf_armor
+	+ purple_harness -> wolf_armor
+	+ red_harness -> wolf_armor
+	+ white_harness -> wolf_armor
+	+ yellow_harness -> wolf_armor
+
+entity_type
+	+ happy_ghast -> ghast
+
+sound_event
+	+ block.dried_ghast.ambient -> block.pale_hanging_moss.idle
+	+ block.dried_ghast.ambient_water -> block.bubble_column.bubble_pop
+	+ block.dried_ghast.break -> block.crop.break
+	+ block.dried_ghast.fall -> block.resin.step
+	+ block.dried_ghast.place -> block.crop.break
+	+ block.dried_ghast.place_in_water -> entity.axolotl.splash
+	+ block.dried_ghast.step -> block.resin.step
+	+ block.dried_ghast.transition -> block.grass.step
+	+ block.dry_grass.ambient -> block.sand.wind
+	- block.sand.wind -> block.sand.idle
+	+ entity.ghastling.ambient -> entity.ghast.ambient
+	+ entity.ghastling.death -> entity.ghast.death
+	+ entity.ghastling.hurt -> entity.ghast.ambient
+	+ entity.ghastling.spawn -> entity.ghast.ambient
+	+ entity.happy_ghast.ambient -> entity.ghast.ambient
+	+ entity.happy_ghast.death -> entity.ghast.death
+	+ entity.happy_ghast.equip -> entity.horse.saddle
+	+ entity.happy_ghast.harness_goggles_down -> block.crafter.craft
+	+ entity.happy_ghast.harness_goggles_up -> block.crafter.fail
+	+ entity.happy_ghast.hurt -> entity.ghast.ambient
+	+ entity.happy_ghast.riding -> item.elytra.flying
+	+ entity.happy_ghast.unequip -> entity.sheep.shear
+	= entity.leash_knot.break -> item.lead.untied
+	= entity.leash_knot.place -> item.lead.tied
+	- entity.puffer_fish.ambient -> entity.puffer_fish.flop
+	+ item.horse_armor.unequip -> entity.sheep.shear
+	+ item.lead.break -> entity.leash_knot.break
+	+ item.llama_carpet.unequip -> entity.sheep.shear
+	+ item.saddle.unequip -> entity.sheep.shear
+	+ item.shears.snip -> entity.sheep.shear
+	+ music_disc.tears -> music_disc.precipice

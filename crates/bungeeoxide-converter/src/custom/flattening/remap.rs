@@ -1,6 +1,4 @@
-use super::blocks::{
-	block_earlier, block_later, item_earlier, item_later, state_earlier, state_later,
-};
+use super::blocks::{block_earlier, block_later, item_earlier, item_later};
 use super::entities::forget_later;
 use super::items::slot_earlier;
 use super::text::legacy_title;
@@ -11,66 +9,6 @@ use crate::session::Session;
 #[derive(Default)]
 struct Later {
 	dimension: i32,
-}
-
-fn state(s: i32, f: fn(u32) -> u32) -> i32 {
-	f(s.max(0) as u32) as i32
-}
-
-pub fn flattening_block_change_state_1_13_1(
-	src: &b::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(src.r#type, state_later))
-}
-
-pub fn flattening_block_change_state_1_13(
-	src: &c::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(src.r#type, state_earlier))
-}
-
-pub fn flattening_record_state_1_13_1(
-	src: &b::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(src.block_id, state_later))
-}
-
-pub fn flattening_record_state_1_13(
-	src: &c::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(src.block_id, state_earlier))
-}
-
-pub fn flattening_block_action_id_1_13_1(
-	src: &b::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_later(src.block_id))
-}
-
-pub fn flattening_block_action_id_1_13(
-	src: &c::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_earlier(src.block_id))
-}
-
-pub fn flattening_cooldown_item_1_13_1(
-	src: &b::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_later(src.item_id).unwrap_or(0))
-}
-
-pub fn flattening_cooldown_item_1_13(
-	src: &c::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_earlier(src.item_id).unwrap_or(0))
 }
 
 fn retag(

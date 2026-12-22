@@ -4,7 +4,6 @@ use std::collections::HashMap;
 
 #[derive(Default)]
 pub struct World {
-	pub biomes: Option<u32>,
 	pub entities: HashMap<i32, Vec<(Version, String)>>,
 	pub player: Option<i32>,
 	pub dimension: String,
@@ -14,8 +13,10 @@ pub fn world(cx: &mut Session) -> &mut World {
 	cx.state::<World>()
 }
 
-pub fn biomes(cx: &mut Session) -> u32 {
-	world(cx).biomes.unwrap_or(65)
+pub fn biomes(cx: &Session, version: Version) -> u32 {
+	cx.registries
+		.len(version, "worldgen/biome")
+		.unwrap_or_default() as u32
 }
 
 pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) {

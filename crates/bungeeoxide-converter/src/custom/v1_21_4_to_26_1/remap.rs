@@ -1,4 +1,5 @@
 use super::util::remap;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::Version;
 use crate::generated::convert::v1_21_5::{id_set, item_sound_event, item_sound_holder};
 use crate::pds::convert::{Error, Result};
@@ -6,10 +7,6 @@ use crate::registry;
 
 pub fn item(from: Version, to: Version, v: i32) -> Result<i32> {
 	Ok(remap("items", from, to, v).unwrap_or(0))
-}
-
-pub fn block(from: Version, to: Version, v: i32) -> Result<i32> {
-	Ok(remap("blocks", from, to, v).unwrap_or(0))
 }
 
 pub fn state(from: Version, to: Version, v: i32) -> Result<i32> {
@@ -53,6 +50,13 @@ pub fn sound(
 fn list(kind: &str, from: Version, to: Version, v: Vec<i32>) -> Vec<i32> {
 	v.into_iter()
 		.filter_map(|id| remap(kind, from, to, id))
+		.collect()
+}
+
+pub fn item_ids(from: Version, to: Version, v: &[ItemId]) -> Vec<ItemId> {
+	v.iter()
+		.filter_map(|id| remap("items", from, to, id.0))
+		.map(ItemId)
 		.collect()
 }
 

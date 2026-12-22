@@ -1,6 +1,6 @@
 use super::c::meta_1_3_2;
 use super::d::kind;
-use super::{Kind, old_meta_item, state, text};
+use super::{Kind, OldMetaItem, older, state, text};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3, v1_3_2, v1_4_2, v1_5_2, v1_6_4, v1_7};
 use crate::pds::convert::Result;
@@ -62,7 +62,7 @@ macro_rules! effects {
 			p: $m::play_to_client_packet_entity_effect::Ty,
 			_cx: &mut Session,
 		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			if !effect_exists(p.effect_id, $to) {
+			if !effect_exists(p.effect_id.0, $to) {
 				return Ok(vec![]);
 			}
 			Ok(vec![$m::play_to_client_packet::Ty::EntityEffect(p)])
@@ -72,7 +72,7 @@ macro_rules! effects {
 			p: $m::play_to_client_packet_remove_entity_effect::Ty,
 			_cx: &mut Session,
 		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			if !effect_exists(p.effect_id, $to) {
+			if !effect_exists(p.effect_id.0, $to) {
 				return Ok(vec![]);
 			}
 			Ok(vec![$m::play_to_client_packet::Ty::RemoveEntityEffect(p)])
@@ -254,7 +254,9 @@ pub(super) fn meta_1_1(
 		.into_iter()
 		.filter(|e| keeps(cx, id, e.anon.key, e.anon.r#type, Version::V1_1))
 		.map(|mut e| {
-			e.value = old_meta_item(e.value, Version::V1_1);
+			if let OldMetaItem::V5(stack) = &mut e.value {
+				stack.item = older(stack.item, Version::V1_1);
+			}
 			e
 		})
 		.collect()

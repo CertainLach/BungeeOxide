@@ -1,5 +1,3 @@
-updated(slot, down: custom(prenetty_slot_down_1_5_2));
-
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
@@ -12,8 +10,6 @@ namespace(play) {
 			converted(login, up: custom(prenetty_login_1_6_1), down: custom(prenetty_login_1_5_2));
 			converted(attach_entity, up: custom(prenetty_attach_entity_1_6_1), down: custom(prenetty_attach_entity_1_5_2));
 			converted(custom_payload, up: custom(prenetty_custom_payload_1_6_1), down: custom(prenetty_custom_payload_1_5_2));
-			converted(block_change, down: custom(prenetty_block_change_1_5_2_down));
-			converted(multi_block_change, down: custom(prenetty_multi_block_change_1_5_2_down));
 			converted(map_chunk, down: custom(prenetty_map_chunk_1_5_2_down));
 			converted(map_chunk_bulk, down: custom(prenetty_map_chunk_bulk_1_5_2_down));
 			converted(world_event, down: custom(prenetty_world_event_1_5_2_down));

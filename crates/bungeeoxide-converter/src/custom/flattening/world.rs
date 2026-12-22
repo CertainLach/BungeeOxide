@@ -5,78 +5,13 @@ use super::blocks::{
 use super::items::{
 	item_down, item_up, legacy_item_name, legacy_of_item, slot_earlier, slot_later,
 };
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
-use crate::registry::{self, renames};
+use crate::registry;
 use crate::session::Session;
 
 type Data13 = b::particle_data::Ty;
-
-#[derive(Clone, Copy, PartialEq)]
-enum Arg {
-	None,
-	Dust,
-	Item,
-	Block,
-	Falling,
-}
-
-const PARTICLES: [(i32, Arg); 49] = [
-	(34, Arg::None),
-	(19, Arg::None),
-	(18, Arg::None),
-	(21, Arg::None),
-	(4, Arg::None),
-	(43, Arg::None),
-	(22, Arg::None),
-	(42, Arg::None),
-	(32, Arg::None),
-	(6, Arg::None),
-	(14, Arg::None),
-	(37, Arg::None),
-	(30, Arg::None),
-	(12, Arg::None),
-	(26, Arg::None),
-	(17, Arg::None),
-	(0, Arg::None),
-	(44, Arg::None),
-	(10, Arg::None),
-	(9, Arg::None),
-	(1, Arg::None),
-	(24, Arg::None),
-	(32, Arg::None),
-	(33, Arg::None),
-	(35, Arg::None),
-	(15, Arg::None),
-	(23, Arg::None),
-	(31, Arg::None),
-	(-1, Arg::None),
-	(5, Arg::None),
-	(11, Arg::Dust),
-	(29, Arg::None),
-	(34, Arg::None),
-	(28, Arg::None),
-	(25, Arg::None),
-	(2, Arg::None),
-	(27, Arg::Item),
-	(3, Arg::Block),
-	(3, Arg::Block),
-	(36, Arg::None),
-	(-1, Arg::None),
-	(13, Arg::None),
-	(8, Arg::None),
-	(16, Arg::None),
-	(7, Arg::None),
-	(40, Arg::None),
-	(20, Arg::Falling),
-	(41, Arg::None),
-	(38, Arg::None),
-];
-
-const LEGACY_PARTICLES: [i32; 50] = [
-	16, 20, 35, 37, 4, 29, 9, 44, 42, 19, 18, 30, 13, 41, 10, 25, 43, 15, 2, 1, 46, 3, 6, 26, 21,
-	34, 14, 36, 33, 31, 12, 27, 22, 23, 0, 24, 39, 11, 48, 12, 45, 47, 7, 5, 17, 4, 4, 4, 18, 18,
-];
 
 fn dust(red: f32, green: f32, blue: f32) -> Data13 {
 	Data13::V11(b::particle_data_v11::Ty {
@@ -88,27 +23,23 @@ fn dust(red: f32, green: f32, blue: f32) -> Data13 {
 }
 
 pub(super) fn particle_up(id: i32, args: &[i32]) -> Option<(i32, Data13)> {
-	let (new, arg) = *PARTICLES.get(usize::try_from(id).ok()?)?;
-	if new < 0 {
-		return None;
-	}
+	let new = registry::remap_name("particles", OLD, FLAT, u32::try_from(id).ok()?)?;
+	let name = registry::names(FLAT, "particles")?.name(new)?;
+	let new = new as i32;
 	let first = args.first().copied().unwrap_or(0);
-	let data = match arg {
-		Arg::None => Data13::Default(new),
-		Arg::Dust => dust(1.0, 0.0, 0.0),
-		Arg::Item => {
+	let data = match name {
+		"dust" => dust(1.0, 0.0, 0.0),
+		"item" => {
 			let (item, nbt_data) =
 				item_up(first as i16, args.get(1).copied().unwrap_or(0) as i16, None);
-			Data13::V27(b::slot::Ty::Default(
-				item,
-				b::slot_default::Ty {
-					item_count: 1,
-					nbt_data,
-				},
-			))
+			Data13::V27(b::slot::Ty::Default(b::slot_default::Ty {
+				item_id: ItemId(item.into()),
+				item_count: 1,
+				nbt_data,
+			}))
 		}
-		Arg::Block => Data13::V3(state_of_packed(first) as i32),
-		Arg::Falling => {
+		"block" => Data13::V3(state_of_packed(first) as i32),
+		"falling_dust" => {
 			let first = if first & 4095 == 160 {
 				first & !4095 | 95
 			} else {
@@ -116,16 +47,17 @@ pub(super) fn particle_up(id: i32, args: &[i32]) -> Option<(i32, Data13)> {
 			};
 			Data13::V20(state_of_packed(first) as i32)
 		}
+		_ => Data13::Default(new),
 	};
 	Some((new, data))
 }
 
 pub(super) fn particle_data_down(data: Data13, id: i32) -> Option<(i32, Vec<i32>)> {
-	let old = *LEGACY_PARTICLES.get(usize::try_from(id).ok()?)?;
+	let old = registry::remap_name("particles", FLAT, OLD, u32::try_from(id).ok()?)? as i32;
 	Some(match data {
 		Data13::V3(state) | Data13::V20(state) => (old, vec![packed_of_state(state.max(0) as u32)]),
-		Data13::V27(b::slot::Ty::Default(item, s)) => {
-			let (item, damage, _) = item_down(item, s.nbt_data);
+		Data13::V27(b::slot::Ty::Default(s)) => {
+			let (item, damage, _) = item_down(s.item_id.0 as i16, s.nbt_data);
 			(old, vec![item as i32, damage as i32])
 		}
 		Data13::V27(b::slot::Ty::_1) => (old, vec![0, 0]),
@@ -320,33 +252,20 @@ pub fn flattening_event_location_1_13(src: &Event, _cx: &mut Session) -> Result<
 	Ok(at)
 }
 
-fn sound_renames() -> impl Iterator<Item = &'static (Version, &'static str, &'static str)> {
-	renames::table("sounds")
-		.iter()
-		.filter(|(v, _, _)| *v == FLAT)
-}
-
-fn bare(name: &str) -> &str {
-	name.strip_prefix("minecraft:").unwrap_or(name)
-}
-
 fn sound_up(name: &str) -> String {
-	let name = bare(name);
-	sound_renames()
-		.find(|(_, old, _)| *old == name)
-		.map_or_else(
-			|| name.to_ascii_lowercase(),
-			|(_, _, new)| (*new).to_owned(),
-		)
+	registry::translate("sounds", OLD, FLAT, name).map_or_else(
+		|| {
+			name.strip_prefix("minecraft:")
+				.unwrap_or(name)
+				.to_ascii_lowercase()
+		},
+		str::to_owned,
+	)
 }
 
 fn sound_down(name: &str) -> String {
-	let name = bare(name);
-	sound_renames()
-		.find(|(_, _, new)| *new == name)
-		.map(|(_, old, _)| *old)
-		.or_else(|| registry::sounds::substitute(OLD, name))
-		.unwrap_or(name)
+	registry::translate("sounds", FLAT, OLD, name)
+		.unwrap_or(name.strip_prefix("minecraft:").unwrap_or(name))
 		.to_owned()
 }
 
@@ -366,33 +285,6 @@ pub fn flattening_sound_name_1_12_2(
 	_cx: &mut Session,
 ) -> Result<String> {
 	Ok(sound_down(&src.sound_name))
-}
-
-fn sound_id(
-	id: i32,
-	from: crate::generated::convert::Version,
-	to: crate::generated::convert::Version,
-	rename: fn(&str) -> String,
-) -> Result<i32> {
-	let from = registry::names(from, "sounds").and_then(|n| n.name(id.max(0) as u32));
-	let to = registry::names(to, "sounds");
-	from.and_then(|n| to?.id(&rename(n)))
-		.map(|i| i as i32)
-		.ok_or(Error::Dropped)
-}
-
-pub fn flattening_sound_id_1_13(
-	src: &a::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound_id(src.sound_id, OLD, FLAT, sound_up)
-}
-
-pub fn flattening_sound_id_1_12_2(
-	src: &b::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound_id(src.sound_id, FLAT, OLD, sound_down)
 }
 
 pub fn flattening_effect_flags_1_13(

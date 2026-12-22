@@ -1,4 +1,7 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
+use bungeeoxide_converter::generated::convert::v1_12_2::effect_id::EffectId;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert, v1_8, v1_12_2};
 use bungeeoxide_converter::pds::{Input, Output};
 
@@ -209,14 +212,11 @@ fn relative_moves_do_not_drift() {
 fn inventory_drops_the_offhand_and_maps_new_items() {
 	let mut cx = Session::new();
 	let stack = |id, damage| {
-		v1_12_2::slot::Ty::Default(
-			id,
-			v1_12_2::slot_default::Ty {
-				item_count: 1,
-				item_damage: damage,
-				nbt_data: None,
-			},
-		)
+		v1_12_2::slot::Ty::Default(v1_12_2::slot_default::Ty {
+			item_count: 1,
+			item: LegacyItem { id, damage },
+			nbt_data: None,
+		})
 	};
 	let mut items: Vec<_> = (0..46).map(|_| v1_12_2::slot::Ty::_1).collect();
 	items[36] = stack(251, 5);
@@ -230,10 +230,10 @@ fn inventory_drops_the_offhand_and_maps_new_items() {
 		panic!()
 	};
 	assert_eq!(w.items.len(), 45);
-	let v1_8::slot::Ty::Default(159, clay) = &w.items[36] else {
+	let v1_8::slot::Ty::Default(clay) = &w.items[36] else {
 		panic!("{:?}", w.items[36])
 	};
-	assert_eq!(clay.item_damage, 5);
+	assert_eq!((clay.item.id, clay.item.damage), (159, 5));
 	assert!(
 		down(
 			C12::SetSlot(v1_12_2::play_to_client_packet_set_slot::Ty {
@@ -405,12 +405,15 @@ fn world_updates_use_1_8_blocks_effects_and_particles() {
 	let mut cx = Session::new();
 	let change = C12::BlockChange(v1_12_2::play_to_client_packet_block_change::Ty {
 		location: v1_12_2::position::Ty { x: 1, y: 2, z: 3 },
-		r#type: 251 << 4 | 14,
+		block: LegacyBlock {
+			id: 251,
+			metadata: 14,
+		},
 	});
 	let C8::BlockChange(b) = one(down(change, &mut cx)) else {
 		panic!()
 	};
-	assert_eq!(b.r#type, 159 << 4 | 14);
+	assert_eq!((b.block.id, b.block.metadata), (159, 14));
 	let effect = |id| v1_12_2::play_to_client_packet_entity_effect::Ty {
 		entity_id: 1,
 		effect_id: id,
@@ -418,9 +421,9 @@ fn world_updates_use_1_8_blocks_effects_and_particles() {
 		duration: 20,
 		hide_particles: 0,
 	};
-	assert!(down(C12::EntityEffect(effect(25)), &mut cx).is_empty());
+	assert!(down(C12::EntityEffect(effect(EffectId(25))), &mut cx).is_empty());
 	assert!(
-		matches!(down(C12::EntityEffect(effect(1)), &mut cx).as_slice(), [C8::EntityEffect(e)] if e.hide_particles)
+		matches!(down(C12::EntityEffect(effect(EffectId(1))), &mut cx).as_slice(), [C8::EntityEffect(e)] if e.hide_particles)
 	);
 	use v1_12_2::play_to_client_packet_world_particles_data::Ty as D;
 	let particle = |data| {

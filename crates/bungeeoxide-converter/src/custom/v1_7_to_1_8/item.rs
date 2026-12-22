@@ -3,9 +3,10 @@ use std::sync::OnceLock;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
 use super::text;
+use crate::custom::ids::{LegacyItem, replaced_item};
 use crate::generated::convert::{Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
-use crate::registry;
+use crate::registry::{self, numeric};
 use crate::session::Session;
 
 type Slot7 = v1_7::slot::Ty;
@@ -14,31 +15,10 @@ type Slot8 = v1_8::slot::Ty;
 const MARK: &str = "pds2|1.8";
 
 pub(super) fn block_1_7(id: u16, meta: u8) -> (u16, u8) {
-	match (id, meta) {
-		(1, 1..=6) => (1, 0),
-		(77 | 143, 0) => (69, 0),
-		(77 | 143, 5) => (69, 6),
-		(77 | 143, 8) => (69, 8),
-		(77 | 143, 13) => (69, 14),
-		(165, _) => (95, 5),
-		(166, _) => (20, 0),
-		(167, m) => (96, m),
-		(168, 0) => (1, 0),
-		(168, 1) => (98, 0),
-		(168, _) => (98, 1),
-		(169, _) => (89, 0),
-		(176, m) => (63, m),
-		(177, m) => (68, m),
-		(178, m) => (151, m),
-		(179, m) => (24, m),
-		(180, m) => (128, m),
-		(181, _) => (43, 1),
-		(182, m) => (44, if m & 8 != 0 { 9 } else { 1 }),
-		(183..=187, m) => (107, m),
-		(188..=192, m) => (85, m),
-		(193..=197, m) => (64, m),
-		(id, m) if known_block_1_7(id) => (id, m),
-		_ => (0, 0),
+	match numeric::substitute("blocks", Version::V1_8, id, meta.into()) {
+		Some((id, meta)) => (id, meta as u8),
+		None if known_block_1_7(id) => (id, meta),
+		None => (0, 0),
 	}
 }
 
@@ -67,42 +47,15 @@ pub(super) fn state_1_7(state: u16) -> u16 {
 	table[state as usize]
 }
 
-pub(super) fn item_1_7(id: i16, damage: i16) -> Option<(i16, i16)> {
-	Some(match (id, damage) {
-		(1, 1..=6) => (1, 0),
-		(19, 1) => (19, 0),
-		(165, _) => (95, 5),
-		(166, _) => (20, 0),
-		(167, d) => (96, d),
-		(168, 0) => (1, 0),
-		(168, 1) => (98, 0),
-		(168, _) => (98, 1),
-		(169, _) => (89, 0),
-		(179, d) => (24, d),
-		(180, d) => (128, d),
-		(181 | 182, _) => (44, 1),
-		(183..=187, d) => (107, d),
-		(188..=192, d) => (85, d),
-		(409 | 410, _) => (406, 0),
-		(411, _) => (365, 0),
-		(412, _) => (366, 0),
-		(413, _) => (282, 0),
-		(414, _) => (375, 0),
-		(415, _) => (334, 0),
-		(416, _) => (280, 0),
-		(423, _) => (363, 0),
-		(424, _) => (364, 0),
-		(425, _) => (323, 0),
-		(427..=431, d) => (324, d),
-		(373, 8203 | 8235 | 8267 | 16395 | 16427 | 16459) => (373, 0),
-		(383, 30 | 67 | 68 | 101) => (383, 0),
-		_ if registry::names(Version::V1_7, "items")
-			.is_some_and(|n| n.name(id as u32).is_none()) =>
-		{
-			(1, 0)
-		}
-		_ => return None,
-	})
+pub(in crate::custom) fn item_1_7(id: i16, damage: i16) -> Option<(i16, i16)> {
+	if let Some((id, damage)) =
+		numeric::substitute("items", Version::V1_8, id as u16, damage as u16)
+	{
+		return Some((id as i16, damage as i16));
+	}
+	registry::names(Version::V1_7, "items")
+		.is_some_and(|n| n.name(id as u32).is_none())
+		.then_some((1, 0))
 }
 
 fn encoding(e: impl std::fmt::Debug) -> Error {
@@ -139,17 +92,17 @@ fn pretty(id: i16) -> String {
 }
 
 pub(super) fn down(v: Slot8) -> Result<Slot7> {
-	let (id, s) = match v {
+	let s = match v {
 		Slot8::_1 => return Ok(Slot7::_1),
-		Slot8::Default(id, s) => (id, s),
+		Slot8::Default(s) => s,
 	};
+	let LegacyItem { id, damage } = s.item;
 	let mut tag = s.nbt_data;
 	let mut mark = Vec::new();
-	let (mut new_id, mut damage) = (id, s.item_damage);
-	if let Some((i, d)) = item_1_7(id, s.item_damage) {
-		(new_id, damage) = (i, d);
+	let older = replaced_item(s.item, Version::V1_7);
+	if older.is_some() {
 		mark.push(Entry::new("id", Payload::Short(id)));
-		mark.push(Entry::new("Damage", Payload::Short(s.item_damage)));
+		mark.push(Entry::new("Damage", Payload::Short(damage)));
 		let c = Entry::root(&mut tag);
 		let mut display = match c.take("display") {
 			Some(Payload::Compound(d)) => d,
@@ -184,23 +137,20 @@ pub(super) fn down(v: Slot8) -> Result<Slot7> {
 	if !mark.is_empty() {
 		Entry::root(&mut tag).push(Entry::new(MARK, Payload::Compound(mark)));
 	}
-	Ok(Slot7::Default(
-		new_id,
-		v1_7::slot_default::Ty {
-			item_count: s.item_count,
-			item_damage: damage,
-			nbt_data: compress(&tag)?,
-		},
-	))
+	Ok(Slot7::Default(v1_7::slot_default::Ty {
+		item_count: s.item_count,
+		item: older.unwrap_or(s.item),
+		nbt_data: compress(&tag)?,
+	}))
 }
 
 pub(super) fn up(v: Slot7) -> Result<Slot8> {
-	let (mut id, s) = match v {
+	let s = match v {
 		Slot7::_1 => return Ok(Slot8::_1),
-		Slot7::Default(id, s) => (id, s),
+		Slot7::Default(s) => s,
 	};
 	let mut tag = decompress(&s.nbt_data)?;
-	let mut damage = s.item_damage;
+	let mut item = s.item;
 	if let Some(Entry {
 		value: Payload::Compound(c),
 		..
@@ -208,10 +158,10 @@ pub(super) fn up(v: Slot7) -> Result<Slot8> {
 	{
 		if let Some(Payload::Compound(mut mark)) = c.take(MARK) {
 			if let Some(Payload::Short(i)) = mark.field("id") {
-				id = *i;
+				item.id = *i;
 			}
 			if let Some(Payload::Short(d)) = mark.field("Damage") {
-				damage = *d;
+				item.damage = *d;
 			}
 			if mark.field("Named").is_some() {
 				if let Some(Payload::Compound(mut display)) = c.take("display") {
@@ -229,18 +179,15 @@ pub(super) fn up(v: Slot7) -> Result<Slot8> {
 			tag = None;
 		}
 	}
-	Ok(Slot8::Default(
-		id,
-		v1_8::slot_default::Ty {
-			item_count: s.item_count,
-			item_damage: damage,
-			nbt_data: tag,
-		},
-	))
+	Ok(Slot8::Default(v1_8::slot_default::Ty {
+		item_count: s.item_count,
+		item,
+		nbt_data: tag,
+	}))
 }
 
 pub(super) fn book_pages_1_8(slot: &mut Slot8) {
-	let Slot8::Default(_, s) = slot else { return };
+	let Slot8::Default(s) = slot else { return };
 	let Some(Entry {
 		value: Payload::Compound(c),
 		..
@@ -306,24 +253,21 @@ mod tests {
 	use super::*;
 
 	fn item(id: i16, damage: i16, tag: Option<Entry>) -> Slot8 {
-		Slot8::Default(
-			id,
-			v1_8::slot_default::Ty {
-				item_count: 3,
-				item_damage: damage,
-				nbt_data: tag,
-			},
-		)
+		Slot8::Default(v1_8::slot_default::Ty {
+			item_count: 3,
+			item: LegacyItem { id, damage },
+			nbt_data: tag,
+		})
 	}
 
 	#[test]
 	fn new_items_are_replaced_and_restored() {
 		let original = item(409, 0, None);
 		let old = down(original.clone()).unwrap();
-		let Slot7::Default(id, s) = &old else {
+		let Slot7::Default(s) = &old else {
 			panic!("{old:?}")
 		};
-		assert_eq!((*id, s.item_damage, s.item_count), (406, 0, 3));
+		assert_eq!((s.item.id, s.item.damage, s.item_count), (406, 0, 3));
 		let tag = decompress(&s.nbt_data).unwrap().unwrap();
 		let Payload::Compound(c) = &tag.value else {
 			panic!("{tag:?}")
@@ -353,7 +297,7 @@ mod tests {
 		let original = item(276, 5, Some(tag));
 		let old = down(original.clone()).unwrap();
 		assert!(
-			matches!(&old, Slot7::Default(276, s) if s.item_damage == 5 && s.nbt_data.as_ref().is_some_and(|g| g.starts_with(&[0x1f, 0x8b])))
+			matches!(&old, Slot7::Default(s) if (s.item.id, s.item.damage) == (276, 5) && s.nbt_data.as_ref().is_some_and(|g| g.starts_with(&[0x1f, 0x8b])))
 		);
 		assert_eq!(up(old).unwrap(), original);
 		assert_eq!(down(Slot8::_1).unwrap(), Slot7::_1);
@@ -365,5 +309,17 @@ mod tests {
 		assert_eq!(state_1_7(169 << 4), 89 << 4);
 		assert_eq!(state_1_7(193 << 4 | 9), 64 << 4 | 9);
 		assert_eq!(state_1_7(54 << 4 | 2), 54 << 4 | 2);
+		assert_eq!(state_1_7(182 << 4 | 8), 44 << 4 | 9);
+		assert_eq!(state_1_7(198 << 4 | 5), 0);
+	}
+
+	#[test]
+	fn items_without_1_7_ids_are_replaced() {
+		assert_eq!(item_1_7(165, 0), Some((95, 5)));
+		assert_eq!(item_1_7(168, 2), Some((98, 1)));
+		assert_eq!(item_1_7(182, 8), Some((44, 1)));
+		assert_eq!(item_1_7(383, 101), Some((383, 0)));
+		assert_eq!(item_1_7(383, 100), None);
+		assert_eq!(item_1_7(3000, 7), Some((1, 0)));
 	}
 }

@@ -1,5 +1,6 @@
 use super::common::{decode, effect_by_key, effect_name, item};
 use super::text;
+use crate::custom::ids::{EffectId, ItemId};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_20_2 as legacy, v1_20_5 as new};
 use crate::registry;
@@ -275,7 +276,7 @@ fn effect(c: &[Entry]) -> Option<new::item_potion_effect::Ty> {
 			.map_or(default, |v| v != 0.0)
 	};
 	Some(new::item_potion_effect::Ty {
-		id,
+		id: EffectId(id),
 		details: new::item_effect_detail::Ty {
 			amplifier: c
 				.field("amplifier")
@@ -670,7 +671,7 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 
 pub fn to_components(v: Old) -> New {
 	let Old::True(s) = v else { return New::V0 };
-	let Some(id) = item(OLD, NEW, s.item_id).filter(|_| s.item_count > 0) else {
+	let Some(id) = item(OLD, NEW, s.item_id.0).filter(|_| s.item_count > 0) else {
 		return New::V0;
 	};
 	let name = registry::names(NEW, "items")
@@ -685,7 +686,7 @@ pub fn to_components(v: Old) -> New {
 		if let Some(Payload::ByteArray(b)) = c.field(BACKUP) {
 			let bytes: Vec<u8> = b.iter().map(|x| *x as u8).collect();
 			if let Ok(mut d) = decode(&bytes, |i| new::slot_default::deserialize(i)) {
-				d.item_id = id;
+				d.item_id = ItemId(id);
 				return New::Default(s.item_count, d);
 			}
 		}
@@ -697,7 +698,7 @@ pub fn to_components(v: Old) -> New {
 	New::Default(
 		s.item_count,
 		new::slot_default::Ty {
-			item_id: id,
+			item_id: ItemId(id),
 			added_component_count: added.len() as i32,
 			removed_component_count: 0,
 			components: added,
@@ -711,7 +712,7 @@ pub fn non_empty(v: Old) -> New {
 		New::V0 => New::Default(
 			1,
 			new::slot_default::Ty {
-				item_id: 1,
+				item_id: ItemId(1),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: vec![],
@@ -836,7 +837,7 @@ fn legacy_tag(components: Vec<C>) -> Option<Tag> {
 					.iter()
 					.filter_map(|e| {
 						Some(Payload::Compound(vec![
-							Entry::new("id", Payload::String(effect_name(NEW, e.id)?)),
+							Entry::new("id", Payload::String(effect_name(NEW, e.id.0)?)),
 							Entry::new("amplifier", Payload::Byte(e.details.amplifier as i8)),
 							Entry::new("duration", Payload::Int(e.details.duration)),
 							Entry::new("ambient", Payload::Byte(e.details.ambient as i8)),
@@ -958,7 +959,7 @@ pub fn to_legacy(v: New) -> Old {
 	let New::Default(count, s) = v else {
 		return Old::False;
 	};
-	let Some(id) = item(NEW, OLD, s.item_id).filter(|_| count > 0) else {
+	let Some(id) = item(NEW, OLD, s.item_id.0).filter(|_| count > 0) else {
 		return Old::False;
 	};
 	let backup = (!restored(&s.components)
@@ -981,7 +982,7 @@ pub fn to_legacy(v: New) -> Old {
 		}
 	}
 	Old::True(legacy::slot_true::Ty {
-		item_id: id,
+		item_id: ItemId(id),
 		item_count: count,
 		nbt_data: nbt,
 	})

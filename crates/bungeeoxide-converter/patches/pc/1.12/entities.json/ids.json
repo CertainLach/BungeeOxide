@@ -1,0 +1,8 @@
+[
+	{ "op": "test", "path": "/101/name", "value": "egg" },
+	{ "op": "replace", "path": "/101/name", "value": "potion" },
+	{ "op": "test", "path": "/102/name", "value": "snowball" },
+	{ "op": "replace", "path": "/102/name", "value": "xp_bottle" },
+	{ "op": "test", "path": "/107/name", "value": "Fishing Hook" },
+	{ "op": "replace", "path": "/107/name", "value": "fishing_hook" }
+]

@@ -1,3 +1,4 @@
+use crate::custom::ids::BlockState;
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload as P};
 
 use super::chunk::{self, F1_16_2, F1_17};
@@ -460,7 +461,7 @@ pub fn nether_spawn_entity_1_17(p: SpawnObject, cx: &mut Session) -> Result<Vec<
 	let Ok(p) = spawn_object(p, FROM, TO, cx) else {
 		return Ok(vec![]);
 	};
-	let frame = entity_name(TO, p.r#type) == Some("item_frame");
+	let frame = entity_name(TO, p.r#type.0) == Some("item_frame");
 	let look = new::play_to_client_packet_entity_look::Ty {
 		entity_id: p.entity_id,
 		yaw: p.yaw,
@@ -654,24 +655,14 @@ pub fn nether_named_sound_effect_1_16_2(mut v: NamedSound, cx: &mut Session) -> 
 	Ok(v)
 }
 
-pub fn nether_sound_effect_1_17(v: Sound, cx: &mut Session) -> Result<Sound> {
-	let mut v = sound_effect(v, FROM, TO)?;
-	v.y += input_base(cx) * 8;
-	Ok(v)
+type Sound = old::play_to_client_packet_sound_effect::Ty;
+
+pub fn nether_sound_y_1_17(v: &Sound, cx: &mut Session) -> Result<i32> {
+	Ok(v.y + input_base(cx) * 8)
 }
 
-pub fn nether_sound_effect_1_16_2(v: Sound, cx: &mut Session) -> Result<Sound> {
-	let mut v = sound_effect(v, TO, FROM)?;
-	v.y -= view_base(cx) * 8;
-	Ok(v)
-}
-
-pub fn nether_entity_sound_effect_1_17(v: EntitySound, _cx: &mut Session) -> Result<EntitySound> {
-	entity_sound(v, FROM, TO)
-}
-
-pub fn nether_entity_sound_effect_1_16_2(v: EntitySound, _cx: &mut Session) -> Result<EntitySound> {
-	entity_sound(v, TO, FROM)
+pub fn nether_sound_y_1_16_2(v: &Sound, cx: &mut Session) -> Result<i32> {
+	Ok(v.y - view_base(cx) * 8)
 }
 
 pub fn nether_explosion_1_17(
@@ -753,20 +744,21 @@ pub fn nether_tile_entity_data_1_16_2(mut v: TileEntity, cx: &mut Session) -> Re
 	Ok(v)
 }
 
-pub fn nether_block_change_1_17(v: BlockChange, cx: &mut Session) -> Result<BlockChange> {
-	let mut v = block_change(v, FROM, TO);
-	v.location = shifted(v.location, input_base(cx));
-	Ok(v)
+type BlockChange = old::play_to_client_packet_block_change::Ty;
+
+pub fn nether_block_location_1_17(v: &BlockChange, cx: &mut Session) -> Result<Pos> {
+	Ok(shifted(v.location.clone(), input_base(cx)))
 }
 
 pub fn nether_block_change_1_16_2(mut v: BlockChange, cx: &mut Session) -> Result<BlockChange> {
 	let (x, y, z) = (v.location.x, v.location.y as i32, v.location.z);
-	let Some((y, shown)) = tall_state(cx).block_changed(x, y, z, state(TO, FROM, v.r#type) as u32)
+	let Some((y, shown)) =
+		tall_state(cx).block_changed(x, y, z, state(TO, FROM, v.r#type.0) as u32)
 	else {
 		return dropped();
 	};
 	v.location.y = y as i16;
-	v.r#type = shown as i32;
+	v.r#type = BlockState(shown as i32);
 	Ok(v)
 }
 
@@ -821,31 +813,31 @@ pub fn nether_multi_block_change_1_16_2(mut v: MultiBlock, cx: &mut Session) -> 
 	Ok(v)
 }
 
-pub fn nether_acknowledge_player_digging_1_17(v: Digging, cx: &mut Session) -> Result<Digging> {
-	let mut v = digging(v, FROM, TO);
-	v.location = shifted(v.location, input_base(cx));
-	Ok(v)
+pub fn nether_acknowledge_location_1_17(
+	v: &old::play_to_client_packet_acknowledge_player_digging::Ty,
+	cx: &mut Session,
+) -> Result<Pos> {
+	Ok(shifted(v.location.clone(), input_base(cx)))
 }
 
-pub fn nether_acknowledge_player_digging_1_16_2(v: Digging, cx: &mut Session) -> Result<Digging> {
-	let mut v = digging(v, TO, FROM);
-	v.location = shifted(v.location, -view_base(cx));
-	Ok(v)
+pub fn nether_acknowledge_location_1_16_2(
+	v: &new::play_to_client_packet_acknowledge_player_digging::Ty,
+	cx: &mut Session,
+) -> Result<Pos> {
+	Ok(shifted(v.location.clone(), -view_base(cx)))
 }
 
-pub fn nether_block_action_1_17(v: BlockAction, cx: &mut Session) -> Result<BlockAction> {
-	let mut v = block_action(v, FROM, TO)?;
-	v.location = shifted(v.location, input_base(cx));
-	Ok(v)
+type BlockAction = old::play_to_client_packet_block_action::Ty;
+
+pub fn nether_action_location_1_17(v: &BlockAction, cx: &mut Session) -> Result<Pos> {
+	Ok(shifted(v.location.clone(), input_base(cx)))
 }
 
-pub fn nether_block_action_1_16_2(v: BlockAction, cx: &mut Session) -> Result<BlockAction> {
+pub fn nether_action_location_1_16_2(v: &BlockAction, cx: &mut Session) -> Result<Pos> {
 	if !tall_state(cx).inside(v.location.y as i32) {
 		return dropped();
 	}
-	let mut v = block_action(v, TO, FROM)?;
-	v.location = shifted(v.location, -view_base(cx));
-	Ok(v)
+	Ok(shifted(v.location.clone(), -view_base(cx)))
 }
 
 pub fn nether_world_event_1_17(v: WorldEvent, cx: &mut Session) -> Result<WorldEvent> {

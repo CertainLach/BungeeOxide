@@ -44,7 +44,7 @@ namespace(play) {
 			added(system_chat, down: custom(caves_system_chat_down_1_18_2));
 			converted(spawn_entity, up: custom(caves_spawn_entity_1_19), down: custom(caves_spawn_entity_down_1_18_2));
 			converted(acknowledge_player_digging, up: custom(caves_digging_ack_1_19), down: drop);
-			converted(block_change, up: custom(caves_block_change_1_19), down: custom(caves_block_change_down_1_18_2));
+			converted(block_change, up: custom(caves_block_change_1_19));
 			converted(multi_block_change, up: custom(caves_multi_block_change_1_19), down: custom(caves_multi_block_change_down_1_18_2));
 			converted(update_time, up: custom(caves_update_time_1_19));
 			converted(keep_alive, up: custom(caves_keep_alive_1_19));
@@ -78,12 +78,10 @@ namespace(play) {
 
 		updated(packet_entity_sound_effect) {
 			added(seed, up: custom(caves_seed_1_19));
-			converted(soundId, up: custom(caves_entity_sound_1_19), down: custom(caves_entity_sound_down_1_18_2));
 		};
 
 		updated(packet_sound_effect) {
 			added(seed, up: custom(caves_seed_1_19));
-			converted(soundId, up: custom(caves_sound_1_19), down: custom(caves_sound_down_1_18_2));
 		};
 
 		updated(packet_named_sound_effect) {
@@ -106,13 +104,6 @@ namespace(play) {
 			converted(data, up: custom(caves_world_event_data_1_19), down: custom(caves_world_event_data_down_1_18_2));
 		};
 
-		updated(packet_block_action) {
-			converted(blockId, up: custom(caves_block_action_id_1_19), down: custom(caves_block_action_id_down_1_18_2));
-		};
-
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(caves_cooldown_item_1_19), down: custom(caves_cooldown_item_down_1_18_2));
-		};
 	};
 
 	namespace(toServer) {

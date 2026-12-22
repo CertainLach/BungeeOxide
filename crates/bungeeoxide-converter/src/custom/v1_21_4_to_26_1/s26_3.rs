@@ -8,6 +8,7 @@ use super::tags::Derived;
 use super::util::{decode, encode, read_varint, recode};
 use crate::Session;
 use crate::custom::chunks::bits::{bitset_bytes, bitset_longs};
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Version, v26_2 as a, v26_3 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
@@ -18,31 +19,27 @@ remaps!(Version::V26_2 => Version::V26_3 { late_sound_up_26_3: a::item_sound_hol
 remaps!(Version::V26_3 => Version::V26_2 { late_sound_down_26_2: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V26_2 => Version::V26_3 {
-	slot: late_slot_item_up_26_3, hashed: late_hashed_item_up_26_3, trade1: late_trade1_up_26_3, trade2: late_trade2_up_26_3,
-	display: late_display_item_up_26_3, recipes: late_recipe_items_up_26_3, stonecutter: late_stonecutter_up_26_3,
+	stonecutter: late_stonecutter_up_26_3,
 	requirements: late_requirements_up_26_3, repairable: late_repairable_up_26_3,
 });
 items!(b => a, Version::V26_3 => Version::V26_2 {
-	slot: late_slot_item_down_26_2, hashed: late_hashed_item_down_26_2, trade1: late_trade1_down_26_2, trade2: late_trade2_down_26_2,
-	display: late_display_item_down_26_2, recipes: late_recipe_items_down_26_2, stonecutter: late_stonecutter_down_26_2,
+	stonecutter: late_stonecutter_down_26_2,
 	requirements: late_requirements_down_26_2, repairable: late_repairable_down_26_2,
 });
 
 blocks!(a => b, Version::V26_2 => Version::V26_3 {
-	block_change: late_block_change_up_26_3, multi_block: late_multi_block_up_26_3, block_action: late_block_action_up_26_3,
+	multi_block: late_multi_block_up_26_3,
 	world_event: late_world_event_data_up_26_3, chunk: late_chunk_up_26_3, tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
-	particle: [late_particle_block_up_26_3, late_particle_marker_up_26_3, late_particle_dust_up_26_3, late_particle_pillar_up_26_3, late_particle_crumble_up_26_3],
 	meta: [late_meta_state_up_26_3, late_meta_optional_state_up_26_3],
 });
 blocks!(b => a, Version::V26_3 => Version::V26_2 {
-	block_change: late_block_change_down_26_2, multi_block: late_multi_block_down_26_2, block_action: late_block_action_down_26_2,
+	multi_block: late_multi_block_down_26_2,
 	world_event: late_world_event_data_down_26_2, chunk: late_chunk_down_26_2, tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
-	particle: [late_particle_block_down_26_2, late_particle_marker_down_26_2, late_particle_dust_down_26_2, late_particle_pillar_down_26_2, late_particle_crumble_down_26_2],
 	meta: [late_meta_state_down_26_2, late_meta_optional_state_down_26_2],
 });
 
-entities!(a => b, Version::V26_2 => Version::V26_3 { spawn: late_spawn_type_up_26_3, object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
-entities!(b => a, Version::V26_3 => Version::V26_2 { spawn: late_spawn_type_down_26_2, object: late_object_data_down_26_2, equippable: late_equip_entities_down_26_2, });
+entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
+entities!(b => a, Version::V26_3 => Version::V26_2 { object: late_object_data_down_26_2, equippable: late_equip_entities_down_26_2, });
 
 statistics!(a => b, Version::V26_2 => Version::V26_3 { late_statistics_up_26_3 });
 statistics!(b => a, Version::V26_3 => Version::V26_2 { late_statistics_down_26_2 });
@@ -166,20 +163,6 @@ pub fn late_hidden_down_26_2(
 		.collect())
 }
 
-pub fn late_template_item_up_26_3(
-	v: &a::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(Version::V26_2, Version::V26_3, v.item_id)
-}
-
-pub fn late_template_item_down_26_2(
-	v: &b::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(Version::V26_3, Version::V26_2, v.item_id)
-}
-
 pub fn late_swing_animation_up_26_3(
 	v: a::slot_component_swing_animation::Ty,
 	_cx: &mut Session,
@@ -202,24 +185,10 @@ pub fn late_attack_animation_down_26_2(
 	)?))
 }
 
-pub fn late_swing_animation_type_up_26_3(
-	_v: (),
-	_cx: &mut Session,
-) -> Result<b::slot_component_type::Ty> {
-	Ok(b::slot_component_type::Ty::AttackAnimation)
-}
-
-pub fn late_attack_animation_type_down_26_2(
-	_v: (),
-	_cx: &mut Session,
-) -> Result<a::slot_component_type::Ty> {
-	Ok(a::slot_component_type::Ty::SwingAnimation)
-}
-
 fn pot(id: i32) -> Option<b::item_stack_template::Ty> {
 	let item = remap::item(Version::V26_2, Version::V26_3, id).ok()?;
 	Some(b::item_stack_template::Ty {
-		item_id: item,
+		item_id: ItemId(item),
 		item_count: 1,
 		added_component_count: 0,
 		removed_component_count: 0,
@@ -249,7 +218,7 @@ pub fn late_pots_down_26_2(
 		.unwrap_or(0) as i32;
 	let side = |t: Option<b::item_stack_template::Ty>| -> Result<i32> {
 		t.map_or(Ok(brick), |t| {
-			remap::item(Version::V26_3, Version::V26_2, t.item_id)
+			remap::item(Version::V26_3, Version::V26_2, t.item_id.0)
 		})
 	};
 	Ok(a::slot_component::Ty::PotDecorations(vec![
@@ -297,25 +266,6 @@ pub fn late_trim_asset_down_26_2(
 	Ok(path.strip_prefix("trim/").unwrap_or(path).to_owned())
 }
 
-pub fn late_teleport_effect_up_26_3(
-	diameter: f32,
-	_cx: &mut Session,
-) -> Result<b::item_consume_effect::Ty> {
-	Ok(b::item_consume_effect::Ty::TeleportRandomly(
-		b::item_consume_effect_teleport_randomly::Ty {
-			diameter,
-			directional_particles: false,
-		},
-	))
-}
-
-pub fn late_teleport_effect_down_26_2(
-	v: b::item_consume_effect_teleport_randomly::Ty,
-	_cx: &mut Session,
-) -> Result<a::item_consume_effect::Ty> {
-	Ok(a::item_consume_effect::Ty::TeleportRandomly(v.diameter))
-}
-
 pub fn late_display_tag_up_26_3(
 	tag: String,
 	_cx: &mut Session,
@@ -334,7 +284,7 @@ pub fn late_display_tag_down_26_2(
 		b::id_set::Ty::Ids(ids) => a::play_to_client_slot_display::Ty::Composite(
 			remap::items(Version::V26_3, Version::V26_2, ids)?
 				.into_iter()
-				.map(a::play_to_client_slot_display::Ty::Item)
+				.map(|id| a::play_to_client_slot_display::Ty::Item(ItemId(id)))
 				.collect(),
 		),
 	})
@@ -465,7 +415,7 @@ pub fn late_recipe_sets_up_26_3(
 		.map(|r| {
 			Ok(b::play_to_client_packet_declare_recipes_recipes_items::Ty {
 				name: r.name.clone(),
-				items: remap::items(Version::V26_2, Version::V26_3, r.items.clone())?,
+				items: remap::item_ids(Version::V26_2, Version::V26_3, &r.items),
 			})
 		})
 		.collect::<Result<_>>()?;
@@ -478,7 +428,7 @@ pub fn late_recipe_sets_up_26_3(
 			name: (*name).to_owned(),
 			items: list
 				.iter()
-				.filter_map(|i| items?.id(i).map(|id| id as i32))
+				.filter_map(|i| items?.id(i).map(|id| ItemId(id as i32)))
 				.collect(),
 		});
 	}
@@ -495,7 +445,7 @@ pub fn late_recipe_sets_down_26_2(
 		.map(|r| {
 			Ok(a::play_to_client_packet_declare_recipes_recipes_items::Ty {
 				name: r.name.clone(),
-				items: remap::items(Version::V26_3, Version::V26_2, r.items.clone())?,
+				items: remap::item_ids(Version::V26_3, Version::V26_2, &r.items),
 			})
 		})
 		.collect()
@@ -1586,7 +1536,7 @@ pub fn late_config_tags_up_26_3(
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
 	let mut v = super::tags::config(Version::V26_2, Version::V26_3, TAG_RENAMES_UP, v);
-	super::tags::derive(Version::V26_3, &mut v, DERIVED);
+	super::tags::derive(&cx.registries, Version::V26_3, &mut v, DERIVED);
 	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
@@ -1594,7 +1544,7 @@ pub fn late_registry_data_up_26_3(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_2, &p, cx);
 	let id = short(&p.id).to_owned();
 	cx.state::<Config>().registries.insert(id.clone());
 	shared::registry_entries(&mut p, "trim_material", |_, tag| {
@@ -1634,7 +1584,7 @@ pub fn late_finish_configuration_up_26_3(
 	}
 	if !config.tags {
 		let mut tags = Vec::new();
-		super::tags::derive(Version::V26_3, &mut tags, DERIVED);
+		super::tags::derive(&cx.registries, Version::V26_3, &mut tags, DERIVED);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(
@@ -1647,19 +1597,25 @@ pub fn late_registry_data_down_26_2(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_3, &p, cx);
 	shared::registry_sounds(Version::V26_3, Version::V26_2, &mut p);
 	let id = short(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());
 	}
-	shared::registry_entries(&mut p, "trim_material", |_, tag| {
+	shared::registry_entries(&mut p, "trim_material", |key, tag| {
 		if let Some(Payload::String(palette)) = tag.take("palette_id") {
 			let path = palette.split_once(':').map_or(palette.as_str(), |(_, p)| p);
 			tag.put(
 				"asset_name",
 				Payload::String(path.strip_prefix("trim/").unwrap_or(path).to_owned()),
 			);
+		}
+		let overrides = shared::vanilla_entry(Version::V26_2, "trim_material", key)
+			.filter(|old| old.field("asset_name") == tag.field("asset_name"))
+			.and_then(|old| old.field("override_armor_assets"));
+		if let Some(overrides) = overrides {
+			tag.put("override_armor_assets", overrides.clone());
 		}
 	});
 	let mut entries: Vec<(String, Option<Tag>)> =

@@ -10,13 +10,11 @@ remaps!(Version::V1_21_6 => Version::V1_21_8 { late_sound_up_1_21_8: a::item_sou
 remaps!(Version::V1_21_8 => Version::V1_21_6 { late_sound_down_1_21_6: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V1_21_6 => Version::V1_21_8 {
-	slot: late_slot_item_up_1_21_8, hashed: late_hashed_item_up_1_21_8, trade1: late_trade1_up_1_21_8, trade2: late_trade2_up_1_21_8,
-	display: late_display_item_up_1_21_8, recipes: late_recipe_items_up_1_21_8, stonecutter: late_stonecutter_up_1_21_8,
+	stonecutter: late_stonecutter_up_1_21_8,
 	requirements: late_requirements_up_1_21_8, repairable: late_repairable_up_1_21_8, pots: late_pots_up_1_21_8,
 });
 items!(b => a, Version::V1_21_8 => Version::V1_21_6 {
-	slot: late_slot_item_down_1_21_6, hashed: late_hashed_item_down_1_21_6, trade1: late_trade1_down_1_21_6, trade2: late_trade2_down_1_21_6,
-	display: late_display_item_down_1_21_6, recipes: late_recipe_items_down_1_21_6, stonecutter: late_stonecutter_down_1_21_6,
+	stonecutter: late_stonecutter_down_1_21_6,
 	requirements: late_requirements_down_1_21_6, repairable: late_repairable_down_1_21_6, pots: late_pots_down_1_21_6,
 });
 
@@ -56,7 +54,7 @@ pub fn late_registry_data_down_1_21_6(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_8, &p, cx);
 	shared::registry_sounds(Version::V1_21_8, Version::V1_21_6, &mut p);
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(p)])
 }

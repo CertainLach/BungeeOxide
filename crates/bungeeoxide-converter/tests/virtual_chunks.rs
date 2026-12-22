@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
@@ -783,7 +784,7 @@ macro_rules! switches {
 			ser(m::play_to_client_packet::Ty::BlockChange(
 				m::play_to_client_packet_block_change::Ty {
 					location: m::position::Ty { x, z, y },
-					r#type: s as i32,
+					r#type: BlockState(s as i32),
 				},
 			))
 		};

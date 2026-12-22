@@ -1,4 +1,8 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert, v1_17_1, v1_18};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, Payload};
@@ -548,7 +552,7 @@ mod chain {
 			old::Ty::SpawnEntityLiving(v1_17_1::play_to_client_packet_spawn_entity_living::Ty {
 				entity_id: 10,
 				entity_uuid: 5,
-				r#type: entity_id(Version::V1_17_1, "zombie"),
+				r#type: EntityType(entity_id(Version::V1_17_1, "zombie")),
 				x: 1.0,
 				y: 2.0,
 				z: 3.0,
@@ -563,7 +567,13 @@ mod chain {
 		};
 		assert_eq!(
 			(s.r#type, s.yaw, s.pitch, s.head_pitch, s.object_data),
-			(entity_id(Version::V1_19_4, "zombie"), 10, 20, 30, 0)
+			(
+				EntityType(entity_id(Version::V1_19_4, "zombie")),
+				10,
+				20,
+				30,
+				0
+			)
 		);
 		let painting = old::Ty::SpawnEntityPainting(
 			v1_17_1::play_to_client_packet_spawn_entity_painting::Ty {
@@ -580,7 +590,13 @@ mod chain {
 		};
 		assert_eq!(
 			(s.r#type, s.object_data, s.x, s.y, s.z),
-			(entity_id(Version::V1_19_4, "painting"), 4, 4.5, 70.5, -2.5)
+			(
+				EntityType(entity_id(Version::V1_19_4, "painting")),
+				4,
+				4.5,
+				70.5,
+				-2.5
+			)
 		);
 		assert_eq!(m.entity_id, 11);
 		let [item] = m.metadata.as_slice() else {
@@ -595,7 +611,7 @@ mod chain {
 		let falling = old::Ty::SpawnEntity(v1_17_1::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 12,
 			object_uuid: 7,
-			r#type: entity_id(Version::V1_17_1, "falling_block"),
+			r#type: EntityType(entity_id(Version::V1_17_1, "falling_block")),
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -628,7 +644,7 @@ mod chain {
 					r#type: 6,
 					value: v1_17_1::entity_metadata_item::Ty::V6(v1_17_1::slot::Ty::True(
 						v1_17_1::slot_true::Ty {
-							item_id: diamond(Version::V1_17_1),
+							item_id: ItemId(diamond(Version::V1_17_1)),
 							item_count: 3,
 							nbt_data: None,
 						},
@@ -644,7 +660,7 @@ mod chain {
 		else {
 			panic!("{m:?}")
 		};
-		assert_eq!((s.item_id, s.item_count), (diamond(Version::V1_19_4), 3));
+		assert_eq!((s.item_id.0, s.item_count), (diamond(Version::V1_19_4), 3));
 		assert_ne!(diamond(Version::V1_17_1), diamond(Version::V1_19_4));
 	}
 
@@ -663,7 +679,7 @@ mod chain {
 		);
 		let change = old::Ty::BlockChange(v1_17_1::play_to_client_packet_block_change::Ty {
 			location: v1_17_1::position::Ty { x: 1, y: 64, z: 2 },
-			r#type: 0,
+			r#type: BlockState(0),
 		});
 		let out = up(&change, &mut cx);
 		assert!(
@@ -782,7 +798,7 @@ mod chain {
 			new_server::Ty::SetCreativeSlot(v1_19_4::play_to_server_packet_set_creative_slot::Ty {
 				slot: 36,
 				item: v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
-					item_id: diamond(Version::V1_19_4),
+					item_id: ItemId(diamond(Version::V1_19_4)),
 					item_count: 64,
 					nbt_data: None,
 				}),
@@ -792,7 +808,7 @@ mod chain {
 			panic!("{out:?}")
 		};
 		assert!(
-			matches!(&c.item, v1_17_1::slot::Ty::True(s) if s.item_id == diamond(Version::V1_17_1) && s.item_count == 64)
+			matches!(&c.item, v1_17_1::slot::Ty::True(s) if s.item_id == ItemId(diamond(Version::V1_17_1)) && s.item_count == 64)
 		);
 		let session = new_server::Ty::ChatSessionUpdate(
 			v1_19_4::play_to_server_packet_chat_session_update::Ty {
@@ -929,7 +945,7 @@ mod chain {
 			|v: Version, name: &str| registry::names(v, "sounds").unwrap().id(name).unwrap() as i32;
 		let ambient = id(Version::V1_17_1, "entity.zombie.ambient");
 		let sound = old::Ty::SoundEffect(v1_17_1::play_to_client_packet_sound_effect::Ty {
-			sound_id: ambient,
+			sound_id: SoundId(ambient),
 			sound_category: 5,
 			x: 8,
 			y: 16,
@@ -954,7 +970,10 @@ mod chain {
 		let [v1_19_2::play_to_client_packet::Ty::SoundEffect(old)] = back.as_slice() else {
 			panic!("{back:?}")
 		};
-		assert_eq!(old.sound_id, id(Version::V1_19_2, "entity.zombie.ambient"));
+		assert_eq!(
+			old.sound_id,
+			SoundId(id(Version::V1_19_2, "entity.zombie.ambient"))
+		);
 		let mut custom = s.clone();
 		custom.sound = v1_19_4::item_sound_holder::Ty::Inline(v1_19_4::item_sound_event::Ty {
 			sound_name: "custom:thing".into(),
@@ -1174,7 +1193,7 @@ mod chain {
 			old::Ty::SpawnEntityLiving(v1_17_1::play_to_client_packet_spawn_entity_living::Ty {
 				entity_id: 20,
 				entity_uuid: 1,
-				r#type: entity_id(Version::V1_17_1, "cat"),
+				r#type: EntityType(entity_id(Version::V1_17_1, "cat")),
 				x: 0.0,
 				y: 0.0,
 				z: 0.0,
@@ -1246,7 +1265,7 @@ mod chain {
 		new::Ty::SpawnEntity(v1_19_4::play_to_client_packet_spawn_entity::Ty {
 			entity_id: id,
 			object_uuid: id as u128,
-			r#type: entity_id(Version::V1_19_4, ty),
+			r#type: EntityType(entity_id(Version::V1_19_4, ty)),
 			x: 4.5,
 			y: 70.5,
 			z: -2.5,
@@ -1302,7 +1321,7 @@ mod chain {
 		let [old::Ty::SpawnEntityLiving(s)] = out.as_slice() else {
 			panic!("{out:?}")
 		};
-		assert_eq!(s.r#type, entity_id(Version::V1_17_1, "rabbit"));
+		assert_eq!(s.r#type, EntityType(entity_id(Version::V1_17_1, "rabbit")));
 		let out = down_client(
 			&metadata_new(31, 17, Type::FrogVariant, Item::FrogVariant(1)),
 			&mut cx,
@@ -1325,7 +1344,7 @@ mod chain {
 			window_id: 0,
 			state_id: 0,
 			items: vec![v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
-				item_id: mangrove,
+				item_id: ItemId(mangrove),
 				item_count: 2,
 				nbt_data: None,
 			})],
@@ -1341,13 +1360,13 @@ mod chain {
 		assert_eq!(
 			registry::names(Version::V1_17_1, "items")
 				.unwrap()
-				.name(s.item_id as u32),
+				.name(s.item_id.0 as u32),
 			Some("acacia_planks")
 		);
 		let cherry = state(Version::V1_19_4, "minecraft:cherry_planks");
 		let change = new::Ty::BlockChange(v1_19_4::play_to_client_packet_block_change::Ty {
 			location: v1_19_4::position::Ty { x: 0, y: 0, z: 0 },
-			r#type: cherry as i32,
+			r#type: BlockState(cherry as i32),
 		});
 		let out = down_client(&change, &mut cx);
 		let [old::Ty::BlockChange(b)] = out.as_slice() else {
@@ -1356,7 +1375,7 @@ mod chain {
 		assert_ne!(
 			registry::blocks(Version::V1_17_1)
 				.unwrap()
-				.describe(b.r#type as u32)
+				.describe(b.r#type.0 as u32)
 				.unwrap(),
 			"minecraft:air"
 		);

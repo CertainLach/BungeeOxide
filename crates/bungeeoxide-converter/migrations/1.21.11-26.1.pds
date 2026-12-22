@@ -1,13 +1,8 @@
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(late_slot_item_up_26_1), down: custom(late_slot_item_down_1_21_11));
 		converted(addedComponentCount, up: custom(late_added_count_up_26_1), down: custom(late_added_count_down_1_21_11));
 		converted(removedComponentCount, down: custom(late_removed_count_down_1_21_11));
 	};
-};
-
-updated(HashedSlot) {
-	converted(itemId, up: custom(late_hashed_item_up_26_1), down: custom(late_hashed_item_down_1_21_11));
 };
 
 updated(UntrustedSlot, up: custom(late_untrusted_up_26_1), down: custom(late_untrusted_down_1_21_11));
@@ -35,11 +30,6 @@ updated(Particle) {
 	added(pause_mob_growth, down: drop);
 	added(reset_mob_growth, down: drop);
 	converted(item, up: custom(late_particle_item_up_26_1), down: custom(late_particle_item_down_1_21_11));
-	converted(block, up: custom(late_particle_block_up_26_1), down: custom(late_particle_block_down_1_21_11));
-	converted(block_marker, up: custom(late_particle_marker_up_26_1), down: custom(late_particle_marker_down_1_21_11));
-	converted(falling_dust, up: custom(late_particle_dust_up_26_1), down: custom(late_particle_dust_down_1_21_11));
-	converted(dust_pillar, up: custom(late_particle_pillar_up_26_1), down: custom(late_particle_pillar_down_1_21_11));
-	converted(block_crumble, up: custom(late_particle_crumble_up_26_1), down: custom(late_particle_crumble_down_1_21_11));
 };
 
 updated(SlotComponent) {
@@ -56,13 +46,13 @@ updated(SlotComponent) {
 	converted(wolf_collar, up: custom(late_wolf_collar_up_26_1), down: custom(late_wolf_collar_down_1_21_11));
 	converted(tropical_fish_base_color, up: custom(late_fish_base_up_26_1), down: custom(late_fish_base_down_1_21_11));
 	converted(tropical_fish_pattern_color, up: custom(late_fish_pattern_up_26_1), down: custom(late_fish_pattern_down_1_21_11));
-	converted(chicken_variant, up: custom(late_chicken_variant_up_26_1), down: custom(late_chicken_variant_down_1_21_11));
-	converted(zombie_nautilus_variant, up: custom(late_nautilus_variant_up_26_1), down: custom(late_nautilus_variant_down_1_21_11));
+	converted(chicken_variant, up: custom(late_chicken_variant_up_26_1), down: (true: self));
+	converted(zombie_nautilus_variant, up: custom(late_nautilus_variant_up_26_1), down: (true: self));
 	converted(use_remainder, up: custom(late_use_remainder_up_26_1), down: custom(late_use_remainder_down_1_21_11));
 	converted(charged_projectiles, up: custom(late_charged_up_26_1), down: custom(late_charged_down_1_21_11));
 	converted(bundle_contents, up: custom(late_bundle_up_26_1), down: custom(late_bundle_down_1_21_11));
 	converted(container, up: custom(late_container_up_26_1), down: custom(late_container_down_1_21_11));
-	converted(damage_type, up: custom(late_damage_type_up_26_1), down: custom(late_damage_type_down_1_21_11));
+	converted(damage_type, up: custom(late_damage_type_up_26_1), down: (true: self));
 	converted(jukebox_playable, up: custom(late_jukebox_up_26_1), down: custom(late_jukebox_down_1_21_11));
 	converted(instrument, up: custom(late_instrument_up_26_1), down: custom(late_instrument_down_1_21_11));
 	converted(provides_trim_material, up: custom(late_trim_material_up_26_1), down: custom(late_trim_material_down_1_21_11));
@@ -122,7 +112,6 @@ namespace(play) {
 			added(dyed_slot_demo, down: drop);
 			added(only_with_component, down: drop);
 			added(with_any_potion, down: drop);
-			converted(item, up: custom(late_display_item_up_26_1), down: custom(late_display_item_down_1_21_11));
 			converted(item_stack, up: custom(late_display_stack_up_26_1), down: custom(late_display_stack_down_1_21_11));
 		};
 
@@ -162,16 +151,8 @@ namespace(play) {
 			converted(chunkData, up: custom(late_chunk_up_26_1), down: custom(late_chunk_down_1_21_11));
 		};
 
-		updated(packet_block_change) {
-			converted(type, up: custom(late_block_change_up_26_1), down: custom(late_block_change_down_1_21_11));
-		};
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_26_1), down: custom(late_multi_block_down_1_21_11));
-		};
-
-		updated(packet_block_action) {
-			converted(blockId, up: custom(late_block_action_up_26_1), down: custom(late_block_action_down_1_21_11));
 		};
 
 		updated(packet_world_event) {
@@ -179,11 +160,6 @@ namespace(play) {
 		};
 
 		updated(packet_declare_recipes) {
-			updated(recipes) {
-				updated(items) {
-					converted(items, up: custom(late_recipe_items_up_26_1), down: custom(late_recipe_items_down_1_21_11));
-				};
-			};
 			updated(stoneCutterRecipes) {
 				updated(items) {
 					converted(input, up: custom(late_stonecutter_up_26_1), down: custom(late_stonecutter_down_1_21_11));
@@ -201,20 +177,6 @@ namespace(play) {
 			};
 		};
 
-		updated(packet_trade_list) {
-			updated(trades) {
-				updated(items) {
-					updated(inputItem1) {
-						converted(itemId, up: custom(late_trade1_up_26_1), down: custom(late_trade1_down_1_21_11));
-					};
-					updated(inputItem2) {
-						updated(value) {
-							converted(itemId, up: custom(late_trade2_up_26_1), down: custom(late_trade2_down_1_21_11));
-						};
-					};
-				};
-			};
-		};
 	};
 };
 

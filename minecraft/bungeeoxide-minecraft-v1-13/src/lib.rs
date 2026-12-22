@@ -24,6 +24,8 @@ mod pds_native {
 	};
 }
 
+pub mod block_id;
+pub mod block_state;
 pub mod command_node;
 pub mod command_node_array_inline_varint;
 pub mod command_node_extra_node_data;
@@ -59,6 +61,8 @@ pub mod handshaking;
 pub mod ingredient_array_inline_varint;
 pub mod ingredient_array_sized;
 pub mod ingredient_array_sized_array_sized;
+pub mod item_id;
+pub mod item_id_array_inline_varint;
 pub mod login;
 pub mod particle;
 pub mod particle_data;
@@ -71,6 +75,8 @@ pub mod slot_default;
 pub mod status;
 pub mod view;
 
+pub use self::block_id::BlockId;
+pub use self::block_state::BlockState;
 pub use self::byte_array::Ty as ByteArray;
 pub use self::command_node::CommandNode;
 pub use self::command_node_array_inline_varint::Ty as CommandNodeArrayInlineVarint;
@@ -99,6 +105,7 @@ pub use self::command_node_extra_node_data_v2_properties_minecraft_score_holder:
 pub use self::command_node_extra_node_data_v2_suggestion_type::CommandNodeExtraNodeDataV2SuggestionType;
 pub use self::command_node_flags::CommandNodeFlags;
 pub use self::command_node_redirect_node::CommandNodeRedirectNode;
+pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::EntityMetadataItem;
 pub use self::entity_metadata_item_v8::EntityMetadataItemV8;
@@ -106,6 +113,8 @@ pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::ingredient_array_inline_varint::Ty as IngredientArrayInlineVarint;
 pub use self::ingredient_array_sized::Ty as IngredientArraySized;
 pub use self::ingredient_array_sized_array_sized::Ty as IngredientArraySizedArraySized;
+pub use self::item_id::ItemId;
+pub use self::item_id_array_inline_varint::Ty as ItemIdArrayInlineVarint;
 pub use self::particle::Particle;
 pub use self::particle_data::ParticleData;
 pub use self::particle_data_v11::ParticleDataV11;
@@ -114,9 +123,12 @@ pub use self::slot::Slot;
 pub use self::slot_array_inline_i16::Ty as SlotArrayInlineI16;
 pub use self::slot_array_inline_varint::Ty as SlotArrayInlineVarint;
 pub use self::slot_default::SlotDefault;
+pub use self::sound_id::Ty as SoundId;
 pub use self::string::Ty as String;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use ::bungeeoxide_minecraft_root::buffer_inline_varint as byte_array;
 pub use ::bungeeoxide_minecraft_root::pstring_varint as string;
+pub use ::bungeeoxide_minecraft_v1_0_1::effect_id;
 pub use ::bungeeoxide_minecraft_v1_0_1::vec3i16;
 pub use ::bungeeoxide_minecraft_v1_8::position;
+pub use ::bungeeoxide_minecraft_v1_9::sound_id;

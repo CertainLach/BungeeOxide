@@ -35,7 +35,7 @@
 120 Villager mob
 1 Boat object
 2 Item object
-3 XPOrb object
+3 AreaEffectCloud object
 10 MinecartRideable object
 11 MinecartRideable object
 12 MinecartRideable object
@@ -48,7 +48,7 @@
 64 SmallFireball object
 65 ThrownEnderpearl object
 66 WitherSkull object
-67 Shulker object
+67 ShulkerBullet object
 70 FallingSand object
 71 ItemFrame object
 72 EyeOfEnderSignal object
@@ -58,7 +58,8 @@
 76 FireworksRocketEntity object
 77 LeashKnot object
 78 ArmorStand object
-90 Fishing Float object
-91 Arrow object
-92 Arrow object
-93 Dragon Fireball object
+90 FishingFloat object
+91 SpectralArrow object
+92 TippedArrow object
+93 DragonFireball object
+102 PolarBear mob

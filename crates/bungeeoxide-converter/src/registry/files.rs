@@ -1,5 +1,14 @@
 pub const FILES: &[(&str, &str)] = &[
 	(
+		"1.0.1/blocks.txt",
+		include_str!("../../data/1.0.1/blocks.txt"),
+	),
+	(
+		"1.0.1/items.txt",
+		include_str!("../../data/1.0.1/items.txt"),
+	),
+	("1.1/items.txt", include_str!("../../data/1.1/items.txt")),
+	(
 		"1.10/biomes.txt",
 		include_str!("../../data/1.10/biomes.txt"),
 	),
@@ -476,6 +485,14 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.19/sounds.txt"),
 	),
 	(
+		"1.2.3/blocks.txt",
+		include_str!("../../data/1.2.3/blocks.txt"),
+	),
+	(
+		"1.2.3/items.txt",
+		include_str!("../../data/1.2.3/items.txt"),
+	),
+	(
 		"1.20.1/sounds.txt",
 		include_str!("../../data/1.20.1/sounds.txt"),
 	),
@@ -705,6 +722,10 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.21.4/items.txt"),
 	),
 	(
+		"1.21.4/loginPacket.json",
+		include_str!("../../data/1.21.4/loginPacket.json"),
+	),
+	(
 		"1.21.4/particles.txt",
 		include_str!("../../data/1.21.4/particles.txt"),
 	),
@@ -735,6 +756,10 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.5/items.txt",
 		include_str!("../../data/1.21.5/items.txt"),
+	),
+	(
+		"1.21.5/loginPacket.json",
+		include_str!("../../data/1.21.5/loginPacket.json"),
 	),
 	(
 		"1.21.5/particles.txt",
@@ -769,6 +794,10 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.21.6/items.txt"),
 	),
 	(
+		"1.21.6/loginPacket.json",
+		include_str!("../../data/1.21.6/loginPacket.json"),
+	),
+	(
 		"1.21.6/particles.txt",
 		include_str!("../../data/1.21.6/particles.txt"),
 	),
@@ -799,6 +828,10 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.8/items.txt",
 		include_str!("../../data/1.21.8/items.txt"),
+	),
+	(
+		"1.21.8/loginPacket.json",
+		include_str!("../../data/1.21.8/loginPacket.json"),
 	),
 	(
 		"1.21.8/particles.txt",
@@ -843,6 +876,46 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.9/sounds.txt",
 		include_str!("../../data/1.21.9/sounds.txt"),
+	),
+	(
+		"1.3.2/blocks.txt",
+		include_str!("../../data/1.3.2/blocks.txt"),
+	),
+	(
+		"1.3.2/items.txt",
+		include_str!("../../data/1.3.2/items.txt"),
+	),
+	(
+		"1.4.2/blocks.txt",
+		include_str!("../../data/1.4.2/blocks.txt"),
+	),
+	(
+		"1.4.2/items.txt",
+		include_str!("../../data/1.4.2/items.txt"),
+	),
+	(
+		"1.4.5/items.txt",
+		include_str!("../../data/1.4.5/items.txt"),
+	),
+	(
+		"1.4.7/items.txt",
+		include_str!("../../data/1.4.7/items.txt"),
+	),
+	(
+		"1.5.1/blocks.txt",
+		include_str!("../../data/1.5.1/blocks.txt"),
+	),
+	(
+		"1.5.1/items.txt",
+		include_str!("../../data/1.5.1/items.txt"),
+	),
+	(
+		"1.6.1/blocks.txt",
+		include_str!("../../data/1.6.1/blocks.txt"),
+	),
+	(
+		"1.6.1/items.txt",
+		include_str!("../../data/1.6.1/items.txt"),
 	),
 	("1.7/biomes.txt", include_str!("../../data/1.7/biomes.txt")),
 	("1.7/blocks.txt", include_str!("../../data/1.7/blocks.txt")),

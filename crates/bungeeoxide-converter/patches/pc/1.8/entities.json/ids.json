@@ -1,0 +1,4 @@
+[
+	{ "op": "test", "path": "/57/name", "value": "Fishing Float" },
+	{ "op": "replace", "path": "/57/name", "value": "FishingFloat" }
+]

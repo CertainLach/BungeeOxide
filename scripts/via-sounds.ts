@@ -1,10 +1,9 @@
 import { mapping, read } from "./via-data.ts";
 import { Source } from "./mcdata.ts";
-import { readTable, Registry, writeTable } from "./sound-table.ts";
 
-const [refs, cache, patches, data, table] = Deno.args;
-if (!refs || !cache || !patches || !data || !table) {
-	throw new Error("usage: via-sounds.ts <dir with Via checkouts> <minecraft-data cache> <patches dir> <registry data dir> <sound-substitutes.tsv>");
+const [refs, cache, patches, commitFile] = Deno.args;
+if (!refs || !cache || !patches || !commitFile) {
+	throw new Error("usage: via-sounds.ts <dir with Via checkouts> <minecraft-data cache> <patches dir> <minecraft-data.commit>");
 }
 
 const viaData = `${refs}/ViaVersion/common/src/main/resources/assets/viaversion/data`;
@@ -12,7 +11,7 @@ const identifiers = read(`${viaData}/identifier-table.nbt`) as unknown as { soun
 const strip = (n: string) => n.replace(/^minecraft:/, "");
 const via = (v: string) => mapping(read(`${viaData}/identifiers-${v}.nbt`).sounds as never).map((g) => strip(identifiers.sounds[g]));
 
-const commit = (await Deno.readTextFile(`${data}/../minecraft-data.commit`)).trim();
+const commit = (await Deno.readTextFile(commitFile)).trim();
 const source = await Source.open(cache, commit);
 const vanilla = async (v: string) => ((await source.json(`pc/${v}/sounds.json`)) as { id: number; name: string }[]).map((s) => s.name);
 
@@ -43,54 +42,4 @@ const paths: [string, string][] = [
 	["1.11", "pc/1.11.2"], ["1.12", "pc/1.12.2"], ["1.12.1", "pc/1.12.2"],
 ];
 await write(`${patches}/dataPaths.json/rewind.json`, paths.map(([v, p]) => ({ op: "add", path: `/pc/${v}/sounds`, value: p })));
-
-const down = read(`${refs}/ViaRewind/common/src/main/resources/assets/viarewind/data/mappings-1.9to1.8.nbt`).sounds as never;
-const [names19, names18] = [via("1.9"), via("1.8")];
-const entries: [string, string, string][] = [];
-mapping(down).forEach((to, from) => {
-	const [a, b] = [names19[from], names18[to]];
-	if (a && b && to >= 0 && a !== b) entries.push(["1.8", a, b]);
-});
-const java = await Deno.readTextFile(`${refs}/ViaVersion/common/src/main/java/com/viaversion/viaversion/protocols/v1_8to1_9/data/SoundEffectMappings1_9.java`);
-const seen = new Set<string>();
-for (const [, old, neu] of java.matchAll(/^\s+[A-Z0-9_]+\("([^"]*)", "([^"]*)"/gm)) {
-	if (!old || !neu || old === neu || seen.has(old)) continue;
-	seen.add(old);
-	entries.push(["1.9", old, neu]);
-}
-
-const backwards = `${refs}/ViaBackwards/common/src/main/resources/assets/viabackwards/data`;
-const ours: Record<string, string> = { "1.21": "1.21.1", "1.21.2": "1.21.3", "1.21.7": "1.21.8" };
-const registry = new Registry(data);
-const { order } = registry;
-for await (const e of Deno.readDir(backwards)) {
-	const m = e.name.match(/^mappings-(.+)to(.+)\.nbt$/);
-	if (!m) continue;
-	const sounds = read(`${backwards}/${e.name}`).sounds as never;
-	if (!sounds) continue;
-	const newer = ours[m[1]] ?? m[1];
-	const at = order.indexOf(newer);
-	if (at < 1) continue;
-	const older = order[at - 1];
-	const [a, b] = [registry.names(newer), registry.names(older)];
-	const map = mapping(sounds);
-	const size = (sounds as { size: number }).size, mapped = (sounds as { mappedSize: number }).mappedSize;
-	if (!a || !b || a.length !== size || b.length !== mapped) {
-		console.error(`skipping ${e.name}: ours ${newer} ${a?.length} / ${older} ${b?.length}, Via ${size} / ${mapped}`);
-		continue;
-	}
-	const known = new Set(b);
-	map.forEach((to, from) => {
-		if (to < 0 || known.has(a[from]) || a[from] === b[to]) return;
-		entries.push([older, a[from], b[to]]);
-	});
-}
-
-const unique = [...new Map(entries.map((e) => [`${e[0]} ${e[1]}`, e])).values()];
-const own = readTable(table).filter((r) => r.origin !== "via");
-const chosen = new Set(own.map((r) => `${r.into} ${r.sound}`));
-const imported = unique
-	.filter(([into, sound]) => !chosen.has(`${into} ${sound}`))
-	.map(([into, sound, substitute]) => ({ into, sound, substitute, origin: "via" }));
-writeTable(table, [...own, ...imported], order);
-console.log(`sound lists ${lists.map(([v, n]) => `${v}:${n.length}`).join(" ")}, ${imported.length} substitutes from Via, ${own.length} kept`);
+console.log(`sound lists ${lists.map(([v, n]) => `${v}:${n.length}`).join(" ")}`);

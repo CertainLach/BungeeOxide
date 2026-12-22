@@ -26,8 +26,11 @@ mod pds_native {
 
 pub mod play;
 
+pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::Ty as EntityMetadataItem;
+pub use self::legacy_block::Ty as LegacyBlock;
+pub use self::legacy_item::Ty as LegacyItem;
 pub use self::position_ibi::Ty as PositionIbi;
 pub use self::position_iii::Ty as PositionIii;
 pub use self::position_isi::Ty as PositionIsi;
@@ -36,8 +39,11 @@ pub use self::string::Ty as String;
 pub use self::vec3i16::Ty as Vec3i16;
 pub use ::bungeeoxide_minecraft_root::legacy_slot as slot;
 pub use ::bungeeoxide_minecraft_root::string16 as string;
+pub use ::bungeeoxide_minecraft_v1_0_1::effect_id;
 pub use ::bungeeoxide_minecraft_v1_0_1::entity_metadata;
 pub use ::bungeeoxide_minecraft_v1_0_1::entity_metadata_item;
+pub use ::bungeeoxide_minecraft_v1_0_1::legacy_block;
+pub use ::bungeeoxide_minecraft_v1_0_1::legacy_item;
 pub use ::bungeeoxide_minecraft_v1_0_1::position_ibi;
 pub use ::bungeeoxide_minecraft_v1_0_1::position_iii;
 pub use ::bungeeoxide_minecraft_v1_0_1::position_isi;

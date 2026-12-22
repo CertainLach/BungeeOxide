@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
+use crate::custom::ids::{EntityType, ItemId, SoundId};
 use crate::generated::convert::{Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -57,7 +58,7 @@ pub(super) fn item_id(version: Version, name: &str) -> Option<i32> {
 pub(super) fn item_name(version: Version, slot: &Slot) -> &'static str {
 	match slot {
 		Slot::True(s) => registry::names(version, "items")
-			.and_then(|n| n.name(s.item_id as u32))
+			.and_then(|n| n.name(s.item_id.0 as u32))
 			.unwrap_or(""),
 		_ => "",
 	}
@@ -65,9 +66,9 @@ pub(super) fn item_name(version: Version, slot: &Slot) -> &'static str {
 
 pub(super) fn item(from: Version, to: Version, slot: Slot) -> Slot {
 	match slot {
-		Slot::True(mut s) => match remap("items", from, to, s.item_id) {
+		Slot::True(mut s) => match remap("items", from, to, s.item_id.0) {
 			Some(id) => {
-				s.item_id = id;
+				s.item_id = ItemId(id);
 				Slot::True(s)
 			}
 			None => Slot::False,
@@ -1066,7 +1067,7 @@ fn horse_armor_1_14(id: i32, value: &M14) -> Client14 {
 	};
 	let item = item_id(NEW, name).map_or(Slot::False, |item_id| {
 		Slot::True(v1_14::slot_true::Ty {
-			item_id,
+			item_id: ItemId(item_id),
 			item_count: 1,
 			nbt_data: None,
 		})
@@ -1761,7 +1762,7 @@ pub fn village_spawn_entity_1_14(
 		v1_14::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.object_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -1779,7 +1780,7 @@ pub fn village_spawn_entity_1_13_2(
 	p: v1_14::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let name = entity_name(NEW, p.r#type);
+	let name = entity_name(NEW, p.r#type.0);
 	let Some((ty, fixed)) = object_1_13_2(name) else {
 		return Ok(vec![]);
 	};
@@ -1831,7 +1832,7 @@ pub fn village_spawn_entity_living_1_14(
 		v1_14::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
 			entity_uuid: p.entity_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -1850,10 +1851,10 @@ pub fn village_spawn_entity_living_1_13_2(
 	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type) else {
+	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
-	let name = entity_name(NEW, p.r#type);
+	let name = entity_name(NEW, p.r#type.0);
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
 	st.down_types.insert(p.entity_id, name);
@@ -2076,7 +2077,7 @@ pub fn village_entity_sound_effect_1_13_2(
 	p: v1_14::play_to_client_packet_entity_sound_effect::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let Some(sound_id) = remap("sounds", NEW, OLD, p.sound_id) else {
+	let Some(sound_id) = remap("sounds", NEW, OLD, p.sound_id.0) else {
 		return Ok(vec![]);
 	};
 	let Some((x, y, z)) = cx.state::<State14>().positions.get(&p.entity_id).copied() else {
@@ -2084,7 +2085,7 @@ pub fn village_entity_sound_effect_1_13_2(
 	};
 	Ok(vec![Client13::SoundEffect(
 		v1_13_2::play_to_client_packet_sound_effect::Ty {
-			sound_id,
+			sound_id: SoundId(sound_id),
 			sound_category: p.sound_category,
 			x: (x * 8.0) as i32,
 			y: (y * 8.0) as i32,
@@ -2425,7 +2426,7 @@ pub fn village_select_trade_1_13_2(slot: i32, cx: &mut Session) -> Result<Vec<Se
 			action: i16::MIN.wrapping_add(st.actions),
 			mode: 5,
 			item: Slot::True(v1_13_2::slot_true::Ty {
-				item_id: stone,
+				item_id: ItemId(stone),
 				item_count: 1,
 				nbt_data: Some(resync),
 			}),
@@ -2618,48 +2619,6 @@ pub fn village_statistic_1_13_2(s: Statistic, _cx: &mut Session) -> Result<Stati
 	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
 }
 
-pub fn village_block_change_1_14(
-	p: &v1_13_2::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(OLD, NEW, p.r#type))
-}
-
-pub fn village_block_change_1_13_2(
-	p: &v1_14::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(NEW, OLD, p.r#type))
-}
-
-pub fn village_multi_block_change_1_14(
-	r: &v1_13_2::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(OLD, NEW, r.block_id))
-}
-
-pub fn village_multi_block_change_1_13_2(
-	r: &v1_14::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state(NEW, OLD, r.block_id))
-}
-
-pub fn village_block_action_1_14(
-	p: &v1_13_2::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("blocks", OLD, NEW, p.block_id).ok_or(Error::Dropped)
-}
-
-pub fn village_block_action_1_13_2(
-	p: &v1_14::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("blocks", NEW, OLD, p.block_id).ok_or(Error::Dropped)
-}
-
 pub(super) fn world_event(effect: i32, data: i32, from: Version, to: Version) -> Result<i32> {
 	Ok(match effect {
 		1010 if data != 0 => remap("items", from, to, data).ok_or(Error::Dropped)?,
@@ -2680,32 +2639,4 @@ pub fn village_world_event_1_13_2(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	world_event(p.effect_id, p.data, NEW, OLD)
-}
-
-pub fn village_sound_effect_1_14(
-	p: &v1_13_2::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", OLD, NEW, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_sound_effect_1_13_2(
-	p: &v1_14::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("sounds", NEW, OLD, p.sound_id).ok_or(Error::Dropped)
-}
-
-pub fn village_set_cooldown_1_14(
-	p: &v1_13_2::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("items", OLD, NEW, p.item_id).ok_or(Error::Dropped)
-}
-
-pub fn village_set_cooldown_1_13_2(
-	p: &v1_14::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap("items", NEW, OLD, p.item_id).ok_or(Error::Dropped)
 }

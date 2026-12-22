@@ -1,0 +1,128 @@
+block
+	+ heavy_core -> wither_skeleton_skull
+	+ vault -> spawner
+
+item
+	+ armadillo_scute -> scute
+	+ armadillo_spawn_egg -> pig_spawn_egg
+	+ bogged_spawn_egg -> stray_spawn_egg
+	+ bolt_armor_trim_smithing_template -> vex_armor_trim_smithing_template
+	+ breeze_rod -> blaze_rod
+	+ flow_armor_trim_smithing_template -> vex_armor_trim_smithing_template
+	+ flow_banner_pattern -> flower_banner_pattern
+	+ flow_pottery_sherd -> friend_pottery_sherd
+	+ guster_banner_pattern -> flower_banner_pattern
+	+ guster_pottery_sherd -> friend_pottery_sherd
+	+ heavy_core -> wither_skeleton_skull
+	+ mace -> netherite_axe
+	+ ominous_bottle -> honey_bottle
+	+ ominous_trial_key -> trial_key
+	+ scrape_pottery_sherd -> blade_pottery_sherd
+	= scute -> turtle_scute
+	+ vault -> spawner
+	+ wind_charge -> snowball
+	+ wolf_armor -> leather_horse_armor
+
+entity_type
+	+ armadillo -> pig
+	+ bogged -> stray
+	+ breeze_wind_charge -> wind_charge
+	+ ominous_item_spawner -> text_display
+
+particle_type
+	- ambient_entity_effect -> entity_effect
+	+ dust_pillar -> falling_dust
+	= gust_dust -> small_gust
+	= gust_emitter -> gust_emitter_large
+	+ gust_emitter_small -> gust
+	+ infested -> mycelium
+	+ item_cobweb -> item_snowball
+	+ ominous_spawning -> wax_off
+	+ raid_omen -> soul
+	+ trial_omen -> soul_fire_flame
+	+ trial_spawner_detection_ominous -> soul_fire_flame
+	+ vault_connection -> enchant
+
+mob_effect
+	+ infested -> none
+	+ oozing -> none
+	+ raid_omen -> bad_omen
+	+ trial_omen -> bad_omen
+	+ weaving -> none
+	+ wind_charged -> none
+
+enchantment
+	+ breach -> none
+	+ density -> none
+	+ wind_burst -> none
+
+sound_event
+	+ block.cobweb.break -> block.azalea_leaves.break
+	+ block.cobweb.fall -> block.azalea_leaves.fall
+	+ block.cobweb.hit -> block.azalea_leaves.hit
+	+ block.cobweb.place -> block.azalea_leaves.place
+	+ block.cobweb.step -> block.azalea_leaves.step
+	+ block.heavy_core.break -> block.copper.break
+	+ block.heavy_core.fall -> block.copper.fall
+	+ block.heavy_core.hit -> block.copper.hit
+	+ block.heavy_core.place -> block.copper.place
+	+ block.heavy_core.step -> block.copper.step
+	+ block.trial_spawner.about_to_spawn_item -> block.trial_spawner.detect_player
+	+ block.trial_spawner.ambient_charged -> block.trial_spawner.ambient
+	+ block.trial_spawner.charge_activate -> block.trial_spawner.detect_player
+	+ block.trial_spawner.spawn_item -> block.trial_spawner.eject_item
+	+ block.trial_spawner.spawn_item_begin -> block.trial_spawner.spawn_mob
+	+ block.vault.activate -> entity.allay.item_given
+	+ block.vault.ambient -> block.fire.ambient
+	+ block.vault.break -> block.netherite_block.break
+	+ block.vault.close_shutter -> entity.iron_golem.attack
+	+ block.vault.deactivate -> entity.allay.item_taken
+	+ block.vault.eject_item -> block.trial_spawner.eject_item
+	+ block.vault.fall -> block.netherite_block.fall
+	+ block.vault.hit -> block.netherite_block.hit
+	+ block.vault.insert_item -> block.copper_door.open
+	+ block.vault.insert_item_fail -> item.armor.equip_turtle
+	+ block.vault.open_shutter -> block.trial_spawner.open_shutter
+	+ block.vault.place -> block.netherite_block.place
+	+ block.vault.step -> block.netherite_block.step
+	+ block.wet_sponge.dries -> block.fire.extinguish
+	+ entity.armadillo.ambient -> entity.sniffer.idle
+	+ entity.armadillo.brush -> entity.chicken.egg
+	+ entity.armadillo.death -> entity.strider.death
+	+ entity.armadillo.eat -> entity.sniffer.eat
+	+ entity.armadillo.hurt -> entity.llama.hurt
+	+ entity.armadillo.hurt_reduced -> entity.axolotl.idle_air
+	+ entity.armadillo.land -> entity.player.small_fall
+	+ entity.armadillo.peek -> entity.sniffer.step
+	+ entity.armadillo.roll -> entity.player.attack.nodamage
+	+ entity.armadillo.scute_drop -> entity.chicken.egg
+	+ entity.armadillo.step -> entity.horse.step
+	+ entity.armadillo.unroll_finish -> entity.sniffer.step
+	+ entity.armadillo.unroll_start -> entity.sniffer.step
+	+ entity.bogged.ambient -> entity.skeleton.ambient
+	+ entity.bogged.death -> entity.skeleton.death
+	+ entity.bogged.hurt -> entity.skeleton.hurt
+	+ entity.bogged.shear -> entity.sheep.shear
+	+ entity.bogged.step -> entity.skeleton.step
+	+ entity.breeze.charge -> entity.breeze.idle_air
+	+ entity.breeze.deflect -> item.shield.block
+	+ entity.breeze.whirl -> entity.breeze.idle_ground
+	+ entity.donkey.jump -> entity.horse.jump
+	= entity.generic.wind_burst -> entity.breeze.wind_burst
+	+ entity.mule.jump -> entity.horse.jump
+	+ entity.parrot.imitate.bogged -> entity.skeleton.ambient
+	+ entity.wind_charge.throw -> entity.arrow.shoot
+	+ entity.wind_charge.wind_burst -> entity.generic.wind_burst
+	+ event.mob_effect.bad_omen -> entity.shulker.teleport
+	+ event.mob_effect.raid_omen -> entity.warden.roar
+	+ event.mob_effect.trial_omen -> entity.shulker.teleport
+	+ item.armor.equip_wolf -> item.armor.equip_leather
+	+ item.armor.unequip_wolf -> entity.sheep.shear
+	+ item.mace.smash_air -> entity.player.attack.knockback
+	+ item.mace.smash_ground -> entity.player.attack.strong
+	+ item.mace.smash_ground_heavy -> entity.player.attack.crit
+	+ item.ominous_bottle.dispose -> entity.splash_potion.break
+	+ item.wolf_armor.break -> entity.item.break
+	+ item.wolf_armor.crack -> entity.iron_golem.damage
+	+ item.wolf_armor.damage -> item.shield.block
+	+ item.wolf_armor.repair -> item.armor.equip_netherite

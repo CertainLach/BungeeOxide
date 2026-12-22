@@ -1,13 +1,13 @@
 use super::common::{
-	self, ParticleMap, Sound, block, block_state, decode, encode, item, name_id, particle_id,
-	sound_named, varint,
+	self, ParticleMap, Sound, block_state, decode, encode, item, particle_id, sound_named, varint,
 };
 use super::step_1_20::{
-	entity_sound, optional_state, record, remap_tags, sound_holder, spawn_object_data, tag_entries,
+	entity_sound, object_data, optional_state, record, remap_tags, sound_holder, tag_entries,
 	world_event_data,
 };
 use super::text;
 use crate::Session;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_20_2 as old, v1_20_3 as new};
 use crate::pds::convert::{Error, Result};
@@ -37,7 +37,7 @@ fn normalize_book(s: &mut old::slot_true::Ty) {
 	else {
 		return;
 	};
-	if crate::registry::names(NEW, "items").and_then(|n| n.name(s.item_id as u32))
+	if crate::registry::names(NEW, "items").and_then(|n| n.name(s.item_id.0 as u32))
 		!= Some("written_book")
 	{
 		return;
@@ -53,9 +53,9 @@ fn normalize_book(s: &mut old::slot_true::Ty) {
 
 fn remap_slot(v: old::slot::Ty, from: Version, to: Version) -> old::slot::Ty {
 	match v {
-		old::slot::Ty::True(mut s) => match item(from, to, s.item_id) {
+		old::slot::Ty::True(mut s) => match item(from, to, s.item_id.0) {
 			Some(id) => {
-				s.item_id = id;
+				s.item_id = ItemId(id);
 				if common::later(from, to) {
 					normalize_book(&mut s);
 				}
@@ -637,50 +637,6 @@ arm!(
 );
 
 arm!(
-	trails_block_change_1_20_2_to_1_20_3,
-	Client,
-	BlockChange,
-	old::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(OLD, NEW, p.r#type);
-		p
-	}
-);
-
-arm!(
-	trails_block_change_1_20_3_to_1_20_2,
-	ClientOld,
-	BlockChange,
-	new::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(NEW, OLD, p.r#type);
-		p
-	}
-);
-
-arm!(
-	trails_block_action_1_20_2_to_1_20_3,
-	Client,
-	BlockAction,
-	old::play_to_client_packet_block_action::Ty,
-	|mut p, _cx| {
-		p.block_id = block(OLD, NEW, p.block_id).ok_or(Error::Dropped)?;
-		p
-	}
-);
-
-arm!(
-	trails_block_action_1_20_3_to_1_20_2,
-	ClientOld,
-	BlockAction,
-	new::play_to_client_packet_block_action::Ty,
-	|mut p, _cx| {
-		p.block_id = block(NEW, OLD, p.block_id).ok_or(Error::Dropped)?;
-		p
-	}
-);
-
-arm!(
 	trails_world_event_1_20_2_to_1_20_3,
 	Client,
 	WorldEvent,
@@ -702,34 +658,8 @@ arm!(
 	}
 );
 
-macro_rules! spawn_entity {
-	($name:ident, $root:ty, $src:ident, $from:expr_2021, $to:expr_2021) => {
-		arm!(
-			$name,
-			$root,
-			SpawnEntity,
-			$src::play_to_client_packet_spawn_entity::Ty,
-			|mut p, cx| {
-				common::spawned(cx, $from, p.entity_id, p.r#type);
-				let kind = crate::registry::names($from, "entities")
-					.and_then(|n| n.name(p.r#type as u32))
-					.unwrap_or_default();
-				p.object_data = spawn_object_data($from, $to, kind, p.object_data);
-				p.r#type = name_id("entities", $from, $to, p.r#type).ok_or(Error::Dropped)?;
-				p
-			}
-		);
-	};
-}
-
-spawn_entity!(trails_spawn_entity_1_20_2_to_1_20_3, Client, old, OLD, NEW);
-spawn_entity!(
-	trails_spawn_entity_1_20_3_to_1_20_2,
-	ClientOld,
-	new,
-	NEW,
-	OLD
-);
+object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
+object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);
 
 arm!(
 	trails_set_cooldown_1_20_2_to_1_20_3,
@@ -737,7 +667,7 @@ arm!(
 	SetCooldown,
 	old::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = item(OLD, NEW, p.item_id).ok_or(Error::Dropped)?;
+		p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
 		p
 	}
 );
@@ -748,7 +678,7 @@ arm!(
 	SetCooldown,
 	new::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = item(NEW, OLD, p.item_id).ok_or(Error::Dropped)?;
+		p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
 		p
 	}
 );

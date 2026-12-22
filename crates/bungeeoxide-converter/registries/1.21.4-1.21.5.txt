@@ -1,0 +1,86 @@
+block
+	+ bush -> short_grass
+	+ cactus_flower -> brain_coral_fan
+	+ firefly_bush -> short_grass
+	+ leaf_litter -> pink_petals
+	+ short_dry_grass -> short_grass
+	+ tall_dry_grass -> short_grass
+	+ test_block -> structure_block
+	+ test_instance_block -> structure_block
+	+ wildflowers -> pink_petals
+
+item
+	+ blue_egg -> egg
+	+ brown_egg -> egg
+	+ bush -> short_grass
+	+ cactus_flower -> brain_coral_fan
+	+ firefly_bush -> short_grass
+	+ leaf_litter -> pink_petals
+	+ short_dry_grass -> short_grass
+	+ tall_dry_grass -> tall_grass
+	+ test_block -> structure_block
+	+ test_instance_block -> structure_block
+	+ wildflowers -> pink_petals
+
+entity_type
+	+ lingering_potion -> potion
+	= potion -> splash_potion
+
+particle_type
+	+ firefly -> none
+	+ tinted_leaves -> none
+
+sound_event
+	+ block.cactus_flower.break -> block.small_dripleaf.break
+	+ block.cactus_flower.place -> block.nether_sprouts.place
+	+ block.deadbush.idle -> block.pale_hanging_moss.idle
+	+ block.firefly_bush.idle -> block.eyeblossom.idle
+	+ block.iron.break -> block.metal.break
+	+ block.iron.fall -> block.metal.fall
+	+ block.iron.hit -> block.metal.hit
+	+ block.iron.place -> block.metal.place
+	+ block.iron.step -> block.metal.step
+	+ block.leaf_litter.break -> block.azalea_leaves.break
+	+ block.leaf_litter.fall -> block.azalea_leaves.fall
+	+ block.leaf_litter.hit -> block.azalea_leaves.hit
+	+ block.leaf_litter.place -> block.azalea_leaves.place
+	+ block.leaf_litter.step -> block.azalea_leaves.step
+	+ block.sand.idle -> block.pale_hanging_moss.idle
+	+ block.sand.wind -> block.pale_hanging_moss.idle
+	- entity.wolf.howl -> entity.wolf.growl
+	+ entity.wolf_angry.ambient -> entity.wolf.ambient
+	+ entity.wolf_angry.death -> entity.wolf.death
+	+ entity.wolf_angry.growl -> entity.wolf.growl
+	+ entity.wolf_angry.hurt -> entity.wolf.hurt
+	+ entity.wolf_angry.pant -> entity.wolf.pant
+	+ entity.wolf_angry.whine -> entity.wolf.whine
+	+ entity.wolf_big.ambient -> entity.wolf.ambient
+	+ entity.wolf_big.death -> entity.wolf.death
+	+ entity.wolf_big.growl -> entity.wolf.growl
+	+ entity.wolf_big.hurt -> entity.wolf.hurt
+	+ entity.wolf_big.pant -> entity.wolf.pant
+	+ entity.wolf_big.whine -> entity.wolf.whine
+	+ entity.wolf_cute.ambient -> entity.wolf.ambient
+	+ entity.wolf_cute.death -> entity.wolf.death
+	+ entity.wolf_cute.growl -> entity.wolf.growl
+	+ entity.wolf_cute.hurt -> entity.wolf.hurt
+	+ entity.wolf_cute.pant -> entity.wolf.pant
+	+ entity.wolf_cute.whine -> entity.wolf.whine
+	+ entity.wolf_grumpy.ambient -> entity.wolf.ambient
+	+ entity.wolf_grumpy.death -> entity.wolf.death
+	+ entity.wolf_grumpy.growl -> entity.wolf.growl
+	+ entity.wolf_grumpy.hurt -> entity.wolf.hurt
+	+ entity.wolf_grumpy.pant -> entity.wolf.pant
+	+ entity.wolf_grumpy.whine -> entity.wolf.whine
+	+ entity.wolf_puglin.ambient -> entity.wolf.ambient
+	+ entity.wolf_puglin.death -> entity.wolf.death
+	+ entity.wolf_puglin.growl -> entity.wolf.growl
+	+ entity.wolf_puglin.hurt -> entity.wolf.hurt
+	+ entity.wolf_puglin.pant -> entity.wolf.pant
+	+ entity.wolf_puglin.whine -> entity.wolf.whine
+	+ entity.wolf_sad.ambient -> entity.wolf.ambient
+	+ entity.wolf_sad.death -> entity.wolf.death
+	+ entity.wolf_sad.growl -> entity.wolf.growl
+	+ entity.wolf_sad.hurt -> entity.wolf.hurt
+	+ entity.wolf_sad.pant -> entity.wolf.pant
+	+ entity.wolf_sad.whine -> entity.wolf.whine

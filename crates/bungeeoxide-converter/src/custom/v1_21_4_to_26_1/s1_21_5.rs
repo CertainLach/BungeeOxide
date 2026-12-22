@@ -5,6 +5,7 @@ use super::shared;
 use super::util::{encode, recode};
 use super::{chunk, hash, text, world};
 use crate::Session;
+use crate::custom::ids::{BlockState, EffectId, EntityType, ItemId};
 use crate::generated::convert::{Version, v1_21_4 as a, v1_21_5 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
@@ -17,15 +18,13 @@ remaps!(Version::V1_21_4 => Version::V1_21_5 { late_sound_up_1_21_5: a::item_sou
 remaps!(Version::V1_21_5 => Version::V1_21_4 { late_sound_down_1_21_4: a::item_sound_holder::Ty = remap::sound; });
 
 blocks!(a => b, Version::V1_21_4 => Version::V1_21_5 {
-	block_change: late_block_change_up_1_21_5, multi_block: late_multi_block_up_1_21_5, block_action: late_block_action_up_1_21_5,
+	multi_block: late_multi_block_up_1_21_5,
 	world_event: late_world_event_up_1_21_5, chunk: late_chunk_data_up_1_21_5, tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
-	particle: [late_particle_block_up_1_21_5, late_particle_marker_up_1_21_5, late_particle_dust_up_1_21_5, late_particle_pillar_up_1_21_5, late_particle_crumble_up_1_21_5],
 	meta: [late_meta_state_up_1_21_5, late_meta_optional_state_up_1_21_5],
 });
 blocks!(b => a, Version::V1_21_5 => Version::V1_21_4 {
-	block_change: late_block_change_down_1_21_4, multi_block: late_multi_block_down_1_21_4, block_action: late_block_action_down_1_21_4,
+	multi_block: late_multi_block_down_1_21_4,
 	world_event: late_world_event_down_1_21_4, chunk: late_chunk_data_down_1_21_4, tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
-	particle: [late_particle_block_down_1_21_4, late_particle_marker_down_1_21_4, late_particle_dust_down_1_21_4, late_particle_pillar_down_1_21_4, late_particle_crumble_down_1_21_4],
 	meta: [late_meta_state_down_1_21_4, late_meta_optional_state_down_1_21_4],
 });
 
@@ -69,36 +68,11 @@ pub fn late_slot_down_1_21_4(v: b::slot::Ty, cx: &mut Session) -> Result<a::slot
 	Ok(down)
 }
 
-pub fn late_display_item_up_1_21_5(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_slot_display::Ty> {
-	Ok(b::play_to_client_slot_display::Ty::Item(remap::item(
-		OLD, NEW, v,
-	)?))
-}
-
-pub fn late_display_item_down_1_21_4(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<a::play_to_client_slot_display::Ty> {
-	Ok(a::play_to_client_slot_display::Ty::Item(remap::item(
-		NEW, OLD, v,
-	)?))
-}
-
 pub fn late_trim_pattern_up_1_21_5(
 	_v: &a::play_to_client_slot_display_smithing_trim::Ty,
 	_cx: &mut Session,
 ) -> Result<b::play_to_client_slot_display_smithing_trim_pattern::Ty> {
 	Ok(b::play_to_client_slot_display_smithing_trim_pattern::Ty::Id(0))
-}
-
-pub fn late_trim_pattern_down_1_21_4(
-	_v: &b::play_to_client_slot_display_smithing_trim::Ty,
-	_cx: &mut Session,
-) -> Result<a::play_to_client_slot_display::Ty> {
-	Ok(a::play_to_client_slot_display::Ty::Empty)
 }
 
 pub fn late_trade_input1_up_1_21_5(
@@ -108,7 +82,7 @@ pub fn late_trade_input1_up_1_21_5(
 	let i = &v.input_item1;
 	Ok(
 		b::play_to_client_packet_trade_list_trades_items_input_item1::Ty {
-			item_id: remap::item(OLD, NEW, i.item_id)?,
+			item_id: ItemId(remap::item(OLD, NEW, i.item_id.0)?),
 			item_count: i.item_count,
 			components: components_up(i.components.clone())?,
 		},
@@ -124,7 +98,7 @@ pub fn late_trade_input2_up_1_21_5(
 		.map(|i| {
 			Ok(
 				b::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty {
-					item_id: remap::item(OLD, NEW, i.item_id)?,
+					item_id: ItemId(remap::item(OLD, NEW, i.item_id.0)?),
 					item_count: i.item_count,
 					components: components_up(i.components.clone())?,
 				},
@@ -141,7 +115,7 @@ pub fn late_trade_input1_down_1_21_4(
 	let components = components_down(i.components.clone())?;
 	Ok(
 		a::play_to_client_packet_trade_list_trades_items_input_item1::Ty {
-			item_id: remap::item(NEW, OLD, i.item_id)?,
+			item_id: ItemId(remap::item(NEW, OLD, i.item_id.0)?),
 			item_count: i.item_count,
 			added_component_count: components.len() as i32,
 			components,
@@ -159,7 +133,7 @@ pub fn late_trade_input2_down_1_21_4(
 			let components = components_down(i.components.clone())?;
 			Ok(
 				a::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty {
-					item_id: remap::item(NEW, OLD, i.item_id)?,
+					item_id: ItemId(remap::item(NEW, OLD, i.item_id.0)?),
 					item_count: i.item_count,
 					added_component_count: components.len() as i32,
 					components,
@@ -167,20 +141,6 @@ pub fn late_trade_input2_down_1_21_4(
 			)
 		})
 		.transpose()
-}
-
-pub fn late_recipe_items_up_1_21_5(
-	v: &a::play_to_client_packet_declare_recipes_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	remap::items(OLD, NEW, v.items.clone())
-}
-
-pub fn late_recipe_items_down_1_21_4(
-	v: &b::play_to_client_packet_declare_recipes_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	remap::items(NEW, OLD, v.items.clone())
 }
 
 pub fn late_stonecutter_up_1_21_5(
@@ -225,22 +185,11 @@ pub fn late_requirements_down_1_21_4(
 		.transpose()
 }
 
-pub fn late_spawn_type_up_1_21_5(
+pub fn late_object_data_up_1_21_5(
 	v: &a::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<i32> {
-	shared::spawned(cx, v.entity_id, OLD, v.r#type);
-	remap::entity(OLD, NEW, v.r#type)
-}
-
-pub fn late_object_data_up_1_21_5(
-	v: &a::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	match crate::registry::names(OLD, "entities").and_then(|n| n.name(v.r#type.max(0) as u32)) {
-		Some("falling_block") => remap::state(OLD, NEW, v.object_data),
-		_ => Ok(v.object_data),
-	}
+	shared::object_data(OLD, NEW, v.entity_id, v.r#type, v.object_data, cx)
 }
 
 pub fn late_experience_orb_up_1_21_5(
@@ -258,7 +207,7 @@ pub fn late_experience_orb_up_1_21_5(
 		b::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: uuid,
-			r#type,
+			r#type: EntityType(r#type),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -380,7 +329,7 @@ pub fn late_chunk_biomes_up_1_21_5(
 	v: Vec<a::play_to_client_packet_chunk_biomes_items::Ty>,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let biomes = world::biomes(cx);
+	let biomes = world::biomes(cx, OLD);
 	let items = v
 		.into_iter()
 		.map(|c| {
@@ -555,7 +504,7 @@ pub fn late_effect_flags_up_1_21_5(
 	p: &a::play_to_client_packet_entity_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<u8> {
-	Ok(if p.effect_id == 8 {
+	Ok(if p.effect_id == EffectId(8) {
 		p.flags | 0x08
 	} else {
 		p.flags
@@ -978,7 +927,7 @@ pub fn late_cursor_up_1_21_5(
 
 fn item_of(s: &a::slot::Ty) -> Option<i32> {
 	match s {
-		a::slot::Ty::Default(_, d) => Some(d.item_id),
+		a::slot::Ty::Default(_, d) => Some(d.item_id.0),
 		a::slot::Ty::V0 => None,
 	}
 }
@@ -1002,7 +951,7 @@ fn component_types(s: &a::slot::Ty) -> Vec<i32> {
 
 fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::Ty>) -> a::slot::Ty {
 	let Some(h) = h else { return a::slot::Ty::V0 };
-	let id = remap::item(NEW, OLD, h.item_id).unwrap_or(0);
+	let id = remap::item(NEW, OLD, h.item_id.0).unwrap_or(0);
 	let mut wanted: Vec<i32> = h
 		.components
 		.iter()
@@ -1039,7 +988,7 @@ fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::T
 		_ => a::slot::Ty::Default(
 			h.item_count,
 			a::slot_default::Ty {
-				item_id: id,
+				item_id: ItemId(id),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: Vec::new(),
@@ -1099,34 +1048,30 @@ pub fn late_creative_slot_up_1_21_5(
 	super::slots::late_to_untrusted_1_21_5(slot_up(p.item.clone())?)
 }
 
-fn variant(
-	entries: &[&str],
-	asset: impl Fn(&str) -> String,
-) -> Vec<(String, Option<bungeeoxide_nbt::Tag>)> {
-	entries
-		.iter()
-		.map(|k| {
-			(
-				format!("minecraft:{k}"),
-				Some(Tag::new(Payload::Compound(vec![Entry::new(
-					"asset_id",
-					Payload::String(asset(k)),
-				)]))),
-			)
-		})
-		.collect()
-}
+const ADDED: &[(&str, &[&str])] = &[
+	("frog_variant", FROGS),
+	("cat_variant", CATS),
+	("pig_variant", &[]),
+	("cow_variant", &[]),
+	("chicken_variant", &[]),
+	("wolf_sound_variant", &[]),
+];
 
 #[derive(Default)]
 struct Registries {
 	seen: Vec<String>,
 }
 
+const REMOVED_TRIM_FIELDS: &[(&str, &str)] = &[
+	("trim_material", "ingredient"),
+	("trim_pattern", "template_item"),
+];
+
 pub fn late_registry_data_up_1_21_5(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_4, &p, cx);
 	cx.state::<Registries>()
 		.seen
 		.push(p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned());
@@ -1144,6 +1089,11 @@ pub fn late_registry_data_up_1_21_5(
 		e.take("biomes");
 		e.put("assets", assets);
 	});
+	for (registry, field) in REMOVED_TRIM_FIELDS {
+		shared::registry_entries(&mut p, registry, |_, e| {
+			e.take(field);
+		});
+	}
 	for (registry, field) in [
 		("trim_material", "description"),
 		("trim_pattern", "description"),
@@ -1165,66 +1115,20 @@ pub fn late_finish_configuration_up_1_21_5(
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	let seen = std::mem::take(&mut cx.state::<Registries>().seen);
-	let classic = Payload::Compound(vec![
-		Entry::new("ambient_sound", Payload::from("entity.wolf.ambient")),
-		Entry::new("death_sound", Payload::from("entity.wolf.death")),
-		Entry::new("growl_sound", Payload::from("entity.wolf.growl")),
-		Entry::new("hurt_sound", Payload::from("entity.wolf.hurt")),
-		Entry::new("pant_sound", Payload::from("entity.wolf.pant")),
-		Entry::new("whine_sound", Payload::from("entity.wolf.whine")),
-	]);
-	let added: Vec<(&str, Vec<(String, Option<bungeeoxide_nbt::Tag>)>)> = vec![
-		(
-			"frog_variant",
-			variant(&["temperate", "warm", "cold"], |k| {
-				format!("minecraft:entity/frog/{k}_frog")
-			}),
-		),
-		(
-			"cat_variant",
-			variant(
-				&[
-					"tabby",
-					"black",
-					"red",
-					"siamese",
-					"british_shorthair",
-					"calico",
-					"persian",
-					"ragdoll",
-					"white",
-					"jellie",
-					"all_black",
-				],
-				|k| format!("minecraft:entity/cat/{k}"),
-			),
-		),
-		(
-			"pig_variant",
-			variant(&["temperate"], |k| format!("minecraft:entity/pig/{k}_pig")),
-		),
-		(
-			"cow_variant",
-			variant(&["temperate"], |k| format!("minecraft:entity/cow/{k}_cow")),
-		),
-		(
-			"chicken_variant",
-			variant(&["temperate"], |k| {
-				format!("minecraft:entity/chicken/{k}_chicken")
-			}),
-		),
-		(
-			"wolf_sound_variant",
-			vec![("minecraft:classic".to_owned(), Some(Tag::new(classic)))],
-		),
-	];
-	let mut out: Vec<b::configuration_to_client_packet::Ty> = added
-		.into_iter()
-		.filter(|(id, _)| !seen.iter().any(|s| s == id))
-		.map(|(id, entries)| {
-			b::configuration_to_client_packet::Ty::RegistryData(shared::registry(id, entries))
-		})
-		.collect();
+	let mut out = Vec::new();
+	for (id, order) in ADDED {
+		if seen.iter().any(|s| s == id) {
+			continue;
+		}
+		let mut entries = super::registries::vanilla(NEW, &format!("minecraft:{id}"))?;
+		entries.sort_by_key(|(key, _)| {
+			let name = key.strip_prefix("minecraft:").unwrap_or(key);
+			order.iter().position(|n| *n == name)
+		});
+		let p = shared::registry(id, entries);
+		shared::learn(NEW, &p, cx);
+		out.push(b::configuration_to_client_packet::Ty::RegistryData(p));
+	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(
 		p,
 	));
@@ -1254,7 +1158,7 @@ const MINECARTS: &[&str] = &[
 fn particle_up(p: a::particle::Ty) -> Result<b::particle::Ty> {
 	use a::particle::Ty as A;
 	use b::particle::Ty as B;
-	let state = |s: i32| remap::state(OLD, NEW, s);
+	let state = |s: BlockState| remap::state(OLD, NEW, s.0).map(BlockState);
 	Ok(match p {
 		A::Block(s) => B::Block(state(s)?),
 		A::BlockMarker(s) => B::BlockMarker(state(s)?),
@@ -1332,7 +1236,7 @@ fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
 		Some(id) if on => b::slot::Ty::Default(
 			1,
 			b::slot_default::Ty {
-				item_id: id as i32,
+				item_id: ItemId(id as i32),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: Vec::new(),
@@ -1438,7 +1342,7 @@ fn hashed(s: &a::slot::Ty, cx: &mut Session) -> Result<Option<b::hashed_slot::Ty
 		Some(original) => b::slot::Ty::Default(*count, original.clone()),
 		None => slot_up(s.clone())?,
 	};
-	Ok(hash::slot(&slot, cx.state::<hash::Keys>()))
+	Ok(hash::slot(&slot, &cx.registries))
 }
 
 pub fn late_window_click_up_1_21_5(
@@ -1490,13 +1394,9 @@ pub fn late_registry_data_down_1_21_4(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_5, &p, cx);
 	shared::registry_sounds(Version::V1_21_5, Version::V1_21_4, &mut p);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
-	cx.state::<hash::Keys>().0.insert(
-		id.clone(),
-		p.entries.iter().map(|e| e.key.clone()).collect(),
-	);
 	if NEW_REGISTRIES.contains(&id.as_str()) {
 		return Ok(Vec::new());
 	}
@@ -1515,16 +1415,21 @@ pub fn late_registry_data_down_1_21_4(
 		e.take("spawn_conditions");
 		e.put("biomes", List::new(ListItems::String(Vec::new())));
 	});
-	for (registry, field) in [
-		("trim_material", "ingredient"),
-		("trim_pattern", "template_item"),
-	] {
-		shared::registry_entries(&mut p, registry, |_, e| {
+	for (registry, field) in REMOVED_TRIM_FIELDS {
+		shared::registry_entries(&mut p, registry, |key, e| {
 			if e.field(field).is_none() {
-				e.put(field, Payload::from("minecraft:stone"));
+				let item = shared::vanilla_entry(Version::V1_21_4, registry, key)
+					.and_then(|v| v.field(field).cloned())
+					.unwrap_or_else(|| Payload::from("minecraft:stone"));
+				e.put(field, item);
 			}
 		});
 	}
+	shared::registry_entries(&mut p, "worldgen/biome", |_, e| {
+		if let Some(effects) = e.field_mut("effects") {
+			effects.take("dry_foliage_color");
+		}
+	});
 	shared::registry_entries(&mut p, "enchantment", |_, e| {
 		if let Some(Payload::List(bungeeoxide_nbt::List {
 			items: ListItems::String(slots),
@@ -1565,20 +1470,16 @@ const CATS: &[&str] = &[
 const FROGS: &[&str] = &["temperate", "warm", "cold"];
 
 fn static_variant(cx: &mut Session, registry: &str, names: &[&str], id: i32, fallback: i32) -> i32 {
-	cx.state::<hash::Keys>()
-		.get(registry, id)
-		.and_then(|k| {
-			names
-				.iter()
-				.position(|n| *n == k.strip_prefix("minecraft:").unwrap_or(&k))
-		})
+	cx.registries
+		.name(NEW, registry, id)
+		.and_then(|k| names.iter().position(|n| *n == k))
 		.map_or(fallback, |i| i as i32)
 }
 
 fn particle_down(p: b::particle::Ty) -> Result<a::particle::Ty> {
 	use a::particle::Ty as A;
 	use b::particle::Ty as B;
-	let state = |s: i32| remap::state(NEW, OLD, s);
+	let state = |s: BlockState| remap::state(NEW, OLD, s.0).map(BlockState);
 	Ok(match p {
 		B::Block(s) => A::Block(state(s)?),
 		B::BlockMarker(s) => A::BlockMarker(state(s)?),
@@ -1785,7 +1686,7 @@ pub fn late_spawn_entity_down_1_21_4(
 	p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let name = shared::spawned(cx, p.entity_id, NEW, p.r#type);
+	let name = shared::spawned(cx, p.entity_id, NEW, p.r#type.0);
 	if name == Some("experience_orb") {
 		let mut out = vec![a::play_to_client_packet::Ty::SpawnEntityExperienceOrb(
 			a::play_to_client_packet_spawn_entity_experience_orb::Ty {
@@ -1814,7 +1715,7 @@ pub fn late_spawn_entity_down_1_21_4(
 	};
 	Ok(vec![a::play_to_client_packet::Ty::SpawnEntity(
 		a::play_to_client_packet_spawn_entity::Ty {
-			r#type: remap::entity(NEW, OLD, p.r#type)?,
+			r#type: EntityType(remap::entity(NEW, OLD, p.r#type.0)?),
 			object_data,
 			..p
 		},
@@ -1825,7 +1726,7 @@ pub fn late_chunk_biomes_down_1_21_4(
 	v: Vec<b::play_to_client_packet_chunk_biomes_items::Ty>,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let biomes = world::biomes(cx);
+	let biomes = world::biomes(cx, NEW);
 	let items = v
 		.into_iter()
 		.map(|c| {

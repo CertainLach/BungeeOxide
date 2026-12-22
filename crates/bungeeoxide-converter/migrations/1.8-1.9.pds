@@ -23,8 +23,6 @@ namespace(play) {
 			converted(entity_look, down: custom(legacy_down_entity_look_1_8));
 			converted(entity_teleport, down: custom(legacy_down_entity_teleport_1_8));
 			converted(entity_destroy, down: custom(legacy_down_entity_destroy_1_8));
-			converted(entity_effect, down: custom(legacy_down_entity_effect_1_8));
-			converted(remove_entity_effect, down: custom(legacy_down_remove_entity_effect_1_8));
 			converted(position, down: custom(legacy_down_position_1_8));
 			converted(open_window, down: custom(legacy_down_open_window_1_8));
 			converted(close_window, down: custom(legacy_down_close_window_1_8));
@@ -33,8 +31,6 @@ namespace(play) {
 			converted(craft_progress_bar, down: custom(legacy_down_craft_progress_bar_1_8));
 			converted(world_particles, down: custom(legacy_down_world_particles_1_8));
 			converted(world_event, down: custom(legacy_down_world_event_1_8));
-			converted(block_change, down: custom(legacy_down_block_change_1_8));
-			converted(multi_block_change, down: custom(legacy_down_multi_block_change_1_8));
 
 			updated(teams) {
 				updated(mode) {
@@ -50,11 +46,11 @@ namespace(play) {
 		};
 
 		updated(packet_entity_effect) {
-			converted(hideParticles, up: custom(effect_flags_1_9), down: custom(effect_hide_particles_1_8));
+			converted(hideParticles, up: match(./hideParticles) { true => 0; false => 2; }, down: custom(effect_hide_particles_1_8));
 		};
 
 		updated(packet_entity_equipment) {
-			converted(slot, up: custom(equipment_slot_1_9), down: custom(equipment_slot_1_8));
+			converted(slot, up: match(./slot) { 0 => 0; $v => varint(./$v) + 1; }, down: custom(equipment_slot_1_8));
 		};
 
 		updated(packet_entity_teleport) {
@@ -87,7 +83,7 @@ namespace(play) {
 			converted(x, up: f64(./x) / 32.0);
 			converted(y, up: f64(./y) / 32.0);
 			converted(z, up: f64(./z) / 32.0);
-			removed(currentItem, down: 0);
+			removed(item, down: (id: 0, damage: 0));
 			converted(metadata, up: custom(player_metadata_1_9));
 		};
 

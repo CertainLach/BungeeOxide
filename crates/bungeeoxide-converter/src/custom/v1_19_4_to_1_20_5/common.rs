@@ -2,13 +2,12 @@ use crate::Session;
 use crate::generated::convert::{Root, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
-use crate::registry::{self, renames};
+use crate::registry;
 use std::collections::{HashMap, HashSet};
-use std::sync::{Mutex, OnceLock};
 
 #[derive(Default)]
 pub struct State {
-	pub entities: HashMap<i32, String>,
+	pub entities: HashMap<i32, Vec<(Version, String)>>,
 	pub player: Option<i32>,
 	pub codec: Option<bungeeoxide_nbt::Tag>,
 	pub dimensions: Vec<String>,
@@ -110,50 +109,47 @@ pub fn later(from: Version, to: Version) -> bool {
 
 pub fn spawned(cx: &mut Session, version: Version, entity: i32, kind: i32) {
 	if let Some(name) = registry::names(version, "entities").and_then(|n| n.name(kind as u32)) {
-		let s = state(cx);
-		s.entities.insert(entity, name.to_owned());
-		s.displays.remove(&entity);
+		named(cx, version, entity, name);
+		state(cx).displays.remove(&entity);
 	}
 }
 
-pub fn entity_kind(cx: &mut Session, entity: i32) -> Option<String> {
+pub fn named(cx: &mut Session, version: Version, entity: i32, name: &str) {
+	let names = state(cx).entities.entry(entity).or_default();
+	names.retain(|(v, _)| *v != version);
+	names.push((version, name.to_owned()));
+}
+
+pub fn entity_kind(cx: &mut Session, version: Version, entity: i32) -> Option<String> {
 	let s = state(cx);
-	match s.entities.get(&entity) {
-		Some(k) => Some(k.clone()),
+	let nearest = s.entities.get(&entity).and_then(|names| {
+		names
+			.iter()
+			.min_by_key(|(v, _)| v.index().abs_diff(version.index()))
+	});
+	match nearest {
+		Some((_, k)) => Some(k.clone()),
 		None if s.player == Some(entity) => Some("player".to_owned()),
 		None => None,
 	}
 }
 
-fn renamed<'a>(kind: &str, to: Version, name: &'a str) -> &'a str {
-	renames::table(kind)
-		.iter()
-		.find(|(v, old, _)| *v == to && *old == name)
-		.map_or(name, |(_, _, new)| new)
-}
-
-fn unrenamed<'a>(kind: &str, from: Version, name: &'a str) -> &'a str {
-	renames::table(kind)
-		.iter()
-		.find(|(v, _, new)| *v == from && *new == name)
-		.map_or(name, |(_, old, _)| old)
-}
-
 pub fn translate<'a>(kind: &str, from: Version, to: Version, name: &'a str) -> &'a str {
-	if later(from, to) {
-		renamed(kind, to, name)
-	} else {
-		unrenamed(kind, from, name)
-	}
+	registry::translate(kind, from, to, name).unwrap_or(name)
 }
 
 pub fn name_id(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
 	if from == to || registry::folder(from, kind) == registry::folder(to, kind) {
 		return Some(id);
 	}
-	let name = registry::names(from, kind)?.name(u32::try_from(id).ok()?)?;
-	let name = translate(kind, from, to, name);
-	registry::names(to, kind)?.id(name).map(|i| i as i32)
+	registry::remap_name(kind, from, to, u32::try_from(id).ok()?).map(|i| i as i32)
+}
+
+pub fn exact(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
+	if registry::folder(from, kind) == registry::folder(to, kind) {
+		return Some(id);
+	}
+	registry::remap_exact(kind, from, to, u32::try_from(id).ok()?).map(|i| i as i32)
 }
 
 pub fn item(from: Version, to: Version, id: i32) -> Option<i32> {
@@ -164,31 +160,7 @@ pub fn state_map(from: Version, to: Version) -> Option<&'static [u32]> {
 	if registry::folder(from, "blocks") == registry::folder(to, "blocks") {
 		return None;
 	}
-	if later(from, to) {
-		return registry::state_table(from, to);
-	}
-	static DOWN: OnceLock<Mutex<HashMap<(Version, Version), &'static [u32]>>> = OnceLock::new();
-	let mut map = DOWN
-		.get_or_init(Default::default)
-		.lock()
-		.expect("state cache poisoned");
-	if let Some(t) = map.get(&(from, to)) {
-		return Some(t);
-	}
-	let (a, b) = (registry::blocks(from)?, registry::blocks(to)?);
-	let air = b.block("air").map_or(0, |x| x.default);
-	let table: &'static [u32] = Box::leak(
-		(0..a.states())
-			.map(|s| {
-				let Some(block) = a.owner(s) else { return air };
-				b.block(unrenamed("blocks", from, &block.name))
-					.map_or(air, |target| target.state(&block.values(s)))
-			})
-			.collect::<Vec<_>>()
-			.into_boxed_slice(),
-	);
-	map.insert((from, to), table);
-	Some(table)
+	registry::state_table(from, to)
 }
 
 pub fn mapped(table: Option<&[u32]>, s: i32) -> i32 {
@@ -200,13 +172,6 @@ pub fn mapped(table: Option<&[u32]>, s: i32) -> i32 {
 
 pub fn block_state(from: Version, to: Version, s: i32) -> i32 {
 	mapped(state_map(from, to), s)
-}
-
-pub fn block(from: Version, to: Version, id: i32) -> Option<i32> {
-	let (a, b) = (registry::blocks(from)?, registry::blocks(to)?);
-	let name = &a.list.iter().find(|x| x.id == id as u32)?.name;
-	b.block(translate("blocks", from, to, name))
-		.map(|x| x.id as i32)
 }
 
 pub fn states(version: Version) -> u32 {
@@ -338,8 +303,7 @@ pub fn particle(m: &ParticleMap, id: i32, payload: &[u8]) -> Result<(i32, Vec<u8
 	let Some(name) = particle_name(m.from, id) else {
 		return Err(Error::Dropped);
 	};
-	let target = translate("particles", m.from, m.to, name);
-	let Some(new) = particle_id(m.to, target) else {
+	let Some(new) = name_id("particles", m.from, m.to, id) else {
 		return Err(Error::Dropped);
 	};
 	let payload = if BLOCK_PARTICLES.contains(&name) {
@@ -366,11 +330,12 @@ pub fn meta_key(
 	key: u8,
 	renames: &[(&str, &str)],
 ) -> Option<u8> {
-	let Some(kind) = entity_kind(cx, entity) else {
+	let Some(kind) = entity_kind(cx, from, entity) else {
 		return Some(key);
 	};
 	let keys = |version: Version| {
-		let id = registry::names(version, "entities")?.id(&kind)?;
+		let kind = translate("entities", from, version, &kind);
+		let id = registry::names(version, "entities")?.id(kind)?;
 		registry::entity_metadata_keys(version, id)
 	};
 	let (Some(a), Some(b)) = (keys(from), keys(to)) else {

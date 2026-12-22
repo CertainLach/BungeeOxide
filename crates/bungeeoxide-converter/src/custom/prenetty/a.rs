@@ -1,56 +1,12 @@
 use super::chunk::{self, Old, Shape};
 use super::heights;
 use super::ids;
-use super::{Kind, OldMetaItem, entities, item_id, legacy_slot, old_meta_item};
+use super::{Kind, entities, legacy_slot, older};
+use crate::custom::ids::{LegacyBlock, older_block, undamaged_item};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3};
 use crate::pds::convert::Result;
 use crate::session::Session;
-
-macro_rules! legacy_items {
-	($to:expr_2021, $m:ident, $meta:ident, $equip:ident, $named:ident, $item:ident) => {
-		pub fn $meta(v: OldMetaItem, _cx: &mut Session) -> Result<OldMetaItem> {
-			Ok(old_meta_item(v, $to))
-		}
-
-		pub fn $equip(
-			mut p: $m::play_to_client_packet_entity_equipment::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			if p.item_id >= 0 {
-				(p.item_id, p.item_damage) = ids::item(p.item_id, p.item_damage, $to);
-			}
-			Ok(vec![$m::play_to_client_packet::Ty::EntityEquipment(p)])
-		}
-
-		pub fn $named(
-			mut p: $m::play_to_client_packet_named_entity_spawn::Ty,
-			cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			p.current_item = item_id(p.current_item, $to);
-			if $to == Version::V1_1 {
-				heights::spawned(
-					cx,
-					p.entity_id,
-					(p.x, &mut p.y, p.z),
-					Some((p.yaw, p.pitch)),
-				);
-			}
-			Ok(vec![$m::play_to_client_packet::Ty::NamedEntitySpawn(p)])
-		}
-
-		pub fn $item(
-			mut p: $m::play_to_client_packet_spawn_entity_item::Ty,
-			cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			(p.item.id, p.item.item_damage) = ids::item(p.item.id, p.item.item_damage, $to);
-			if $to == Version::V1_1 {
-				heights::spawned(cx, p.entity_id, (p.x, &mut p.y, p.z), None);
-			}
-			Ok(vec![$m::play_to_client_packet::Ty::SpawnEntityItem(p)])
-		}
-	};
-}
 
 macro_rules! legacy_windows {
 	($to:expr_2021, $m:ident, $set_slot:ident, $items:ident, $creative:ident, $creative_server:ident, $click:ident, $place:ident) => {
@@ -137,32 +93,28 @@ legacy_windows!(
 	prenetty_block_place_1_2_3
 );
 
-legacy_items!(
-	Version::V1_0_1,
-	v1_0_1,
-	prenetty_metadata_item_1_0_1,
-	prenetty_entity_equipment_1_0_1,
-	prenetty_named_entity_spawn_1_0_1,
-	prenetty_spawn_entity_item_1_0_1
-);
+pub fn prenetty_named_entity_spawn_1_1(
+	mut p: v1_1::play_to_client_packet_named_entity_spawn::Ty,
+	cx: &mut Session,
+) -> Result<Vec<v1_1::play_to_client_packet::Ty>> {
+	p.item = undamaged_item(p.item, Version::V1_2_3, Version::V1_1, cx)?;
+	heights::spawned(
+		cx,
+		p.entity_id,
+		(p.x, &mut p.y, p.z),
+		Some((p.yaw, p.pitch)),
+	);
+	Ok(vec![v1_1::play_to_client_packet::Ty::NamedEntitySpawn(p)])
+}
 
-legacy_items!(
-	Version::V1_1,
-	v1_1,
-	prenetty_metadata_item_1_1,
-	prenetty_entity_equipment_1_1,
-	prenetty_named_entity_spawn_1_1,
-	prenetty_spawn_entity_item_1_1
-);
-
-legacy_items!(
-	Version::V1_2_3,
-	v1_2_3,
-	prenetty_metadata_item_1_2_3,
-	prenetty_entity_equipment_1_2_3,
-	prenetty_named_entity_spawn_1_2_3,
-	prenetty_spawn_entity_item_1_2_3
-);
+pub fn prenetty_spawn_entity_item_1_1(
+	mut p: v1_1::play_to_client_packet_spawn_entity_item::Ty,
+	cx: &mut Session,
+) -> Result<Vec<v1_1::play_to_client_packet::Ty>> {
+	p.item.item = older(p.item.item, Version::V1_1);
+	heights::spawned(cx, p.entity_id, (p.x, &mut p.y, p.z), None);
+	Ok(vec![v1_1::play_to_client_packet::Ty::SpawnEntityItem(p)])
+}
 
 type Client11 = v1_1::play_to_client_packet::Ty;
 type Client12 = v1_2_3::play_to_client_packet::Ty;
@@ -188,7 +140,10 @@ fn record(x: i32, y: i32, z: i32, id: u8, meta: u8) -> Records {
 	Records {
 		horizontal_pos: ((x & 15) << 4 | z & 15) as u8,
 		y: y as u8,
-		block_id: (id as u16) << 4 | (meta & 15) as u16,
+		block: LegacyBlock {
+			id: id.into(),
+			metadata: meta & 15,
+		},
 	}
 }
 
@@ -299,7 +254,7 @@ pub fn prenetty_multi_block_change_1_1(
 	let mut block_ids = Vec::new();
 	let mut metadata = Vec::new();
 	for r in p.records.iter().filter(|r| r.y < 128) {
-		let (id, meta) = ids::block(r.block_id >> 4, (r.block_id & 15) as u8, Version::V1_1);
+		let block = older_block(r.block, Version::V1_1);
 		coordinates.push(
 			v1_1::play_to_client_packet_multi_block_change_coordinates_items::Ty {
 				x: r.horizontal_pos >> 4,
@@ -307,8 +262,8 @@ pub fn prenetty_multi_block_change_1_1(
 				y: r.y,
 			},
 		);
-		block_ids.push(id as u8);
-		metadata.push(meta);
+		block_ids.push(block.id as u8);
+		metadata.push(block.metadata);
 	}
 	if coordinates.is_empty() {
 		return Ok(vec![]);
@@ -334,9 +289,7 @@ pub fn prenetty_block_change_1_1(
 	if p.location.y >= 128 {
 		return Ok(vec![]);
 	}
-	let (id, meta) = ids::block(p.r#type as u16, p.metadata, Version::V1_1);
-	p.r#type = id as u8;
-	p.metadata = meta;
+	p.block = older_block(p.block, Version::V1_1);
 	Ok(vec![Client11::BlockChange(p)])
 }
 
@@ -428,8 +381,8 @@ mod tests {
 		};
 		let r = &back.records[0];
 		assert_eq!(
-			(r.horizontal_pos, r.y, r.block_id, back.data_length),
-			(0x5a, 70, 1 << 4, 4)
+			(r.horizontal_pos, r.y, r.block.id, back.data_length),
+			(0x5a, 70, 1, 4)
 		);
 	}
 }

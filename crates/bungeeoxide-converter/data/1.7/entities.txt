@@ -36,7 +36,7 @@
 51 EnderCrystal object
 60 Arrow object
 61 Snowball object
-62 Pig object
+62 ThrownEgg object
 63 Fireball object
 64 SmallFireball object
 65 ThrownEnderpearl object
@@ -47,4 +47,6 @@
 73 ThrownPotion object
 74 FallingSand object
 75 ThrownExpBottle object
-90 Fishing Float object
+90 FishingFloat object
+76 FireworksRocketEntity object
+77 LeashKnot object

@@ -5,6 +5,7 @@ use bungeeoxide_converter::Version;
 use bungeeoxide_converter::custom::chunks::{
 	Biomes, Column, Light, Nibbles, Section, encode_chunk,
 };
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
 use bungeeoxide_converter::generated::convert::{Root, convert, v1_0_1, v1_8};
 use bungeeoxide_converter::pds::{Input, Output};
 use flate2::read::ZlibDecoder;
@@ -118,7 +119,10 @@ fn teleport(y: f64) -> C8 {
 fn block(x: i32, y: i32, z: i32, id: u32) -> C8 {
 	C8::BlockChange(v1_8::play_to_client_packet_block_change::Ty {
 		location: v1_8::position::Ty { x, y: y as i16, z },
-		r#type: (id << 4) as i32,
+		block: LegacyBlock {
+			id: id as u16,
+			metadata: 0,
+		},
 	})
 }
 
@@ -215,15 +219,15 @@ fn old_clients_see_128_high_windows_of_256_high_worlds() {
 	let C0::BlockChange(b) = one(down(block(3, 210, 4, 41), &mut cx)) else {
 		panic!()
 	};
-	assert_eq!((b.location.y, b.r#type), (82, 41));
+	assert_eq!((b.location.y, b.block.id), (82, 41));
 	let C0::BlockChange(b) = one(down(block(3, 100, 4, 0), &mut cx)) else {
 		panic!()
 	};
-	assert_eq!((b.location.y, b.r#type), (0, IDS[8] as u8));
+	assert_eq!((b.location.y, b.block.id), (0, IDS[8] as u16));
 	let C0::BlockChange(b) = one(down(block(3, 128, 4, 0), &mut cx)) else {
 		panic!()
 	};
-	assert_eq!((b.location.y, b.r#type), (0, IDS[7] as u8));
+	assert_eq!((b.location.y, b.block.id), (0, IDS[7] as u16));
 
 	for (client, server) in [(60.0, 188.0), (40.0, 168.0), (29.0, 157.0)] {
 		let (sent, back) = up(walk(client), &mut cx);

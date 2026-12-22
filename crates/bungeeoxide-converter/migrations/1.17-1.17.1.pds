@@ -6,7 +6,7 @@ namespace(play) {
 			converted(window_items, up: custom(nether_window_items_1_17_1), down: custom(nether_window_items_1_17));
 		};
 
-		updated(packet_set_slot, up: custom(nether_set_slot_1_17_1), down: custom(nether_set_slot_1_17));
+		updated(packet_set_slot, up: (windowId: ./windowId, stateId: 0, slot: ./slot, item: ./item), down: custom(nether_set_slot_1_17));
 	};
 
 	namespace(toServer) {

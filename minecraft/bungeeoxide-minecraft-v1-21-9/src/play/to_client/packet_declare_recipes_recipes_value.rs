@@ -5,12 +5,12 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketDeclareRecipesRecipesValue {
 	pub name: String,
-	pub items: Vec<::bungeeoxide_minecraft_root::Varint>,
+	pub items: Vec<::bungeeoxide_minecraft_v1_13::ItemId>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.items, output)?;
+	::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(&_0.items, output)?;
 	Ok(())
 }
 
@@ -18,7 +18,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(2)?;
 	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_items =
-		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		name: f_name,
 		items: f_items,
@@ -27,7 +27,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.items)
+		+ ::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(&_0.items)
 }
 
 pub use self::{

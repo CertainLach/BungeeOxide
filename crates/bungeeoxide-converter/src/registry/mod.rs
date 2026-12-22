@@ -1,9 +1,13 @@
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::{LazyLock, OnceLock};
 
+mod conversion_files;
+pub mod conversions;
 mod files;
-pub mod renames;
-pub mod sounds;
+pub(crate) mod numeric;
+pub mod session;
+mod states;
 
 use crate::generated::convert::Version;
 
@@ -102,7 +106,7 @@ static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
 	Registry {
 		slots,
 		at,
-		tables: (0..=KINDS.len()).map(|_| OnceLock::new()).collect(),
+		tables: (0..KINDS.len() + 2).map(|_| OnceLock::new()).collect(),
 	}
 });
 
@@ -125,6 +129,52 @@ fn data(version: Version, kind: &str, ext: &str) -> Option<&'static str> {
 
 fn strip(name: &str) -> &str {
 	name.strip_prefix("minecraft:").unwrap_or(name)
+}
+
+static FIXED_UNTIL: LazyLock<HashMap<&str, Version>> = LazyLock::new(|| {
+	include_str!("../../data/fixed-until.tsv")
+		.lines()
+		.filter_map(|l| {
+			let (kind, version) = l.split_once('\t')?;
+			Some((kind, Version::of(version)?))
+		})
+		.collect()
+});
+
+pub fn fixed(kind: &str, version: Version) -> bool {
+	FIXED_UNTIL.get(kind).is_none_or(|last| version <= *last)
+}
+
+static ALIASES: LazyLock<HashMap<(&str, &str), &str>> = LazyLock::new(|| {
+	include_str!("../../data/aliases.tsv")
+		.lines()
+		.filter_map(|l| {
+			let mut parts = l.split('\t');
+			Some(((parts.next()?, parts.next()?), parts.next()?))
+		})
+		.collect()
+});
+
+pub fn canonical<'a>(kind: &str, name: &'a str) -> Cow<'a, str> {
+	let name = strip(name);
+	let kind = if kind == "objects" { "entities" } else { kind };
+	if kind == "sounds" {
+		return name.into();
+	}
+	if let Some(alias) = ALIASES.get(&(kind, name)) {
+		return (*alias).into();
+	}
+	if !name.contains(|c: char| c.is_ascii_uppercase()) {
+		return name.into();
+	}
+	let mut out = String::with_capacity(name.len() + 2);
+	for c in name.chars() {
+		if c.is_ascii_uppercase() && !out.is_empty() {
+			out.push('_');
+		}
+		out.push(c.to_ascii_lowercase());
+	}
+	out.into()
 }
 
 #[derive(Debug)]
@@ -298,15 +348,19 @@ pub struct Names {
 	pub names: HashMap<u32, String>,
 	pub extra: HashMap<u32, Vec<String>>,
 	by_name: HashMap<String, u32>,
+	by_canonical: HashMap<String, u32>,
 }
 
 impl Names {
-	fn parse(text: &str, keep: impl Fn(Option<&str>) -> bool) -> Self {
+	fn parse(kind: &str, text: &str, keep: impl Fn(Option<&str>) -> bool) -> Self {
 		let mut names = HashMap::new();
 		let mut extra = HashMap::new();
 		let mut by_name = HashMap::new();
-		for line in text
-			.lines()
+		let mut by_canonical = HashMap::new();
+		let air = (kind == "items" && !text.starts_with("0 ")).then_some("0 air");
+		for line in air
+			.into_iter()
+			.chain(text.lines())
 			.filter(|l| !l.is_empty() && keep(l.split(' ').nth(2)))
 		{
 			let mut parts = line.split(' ');
@@ -315,6 +369,9 @@ impl Names {
 				.and_then(|s| s.parse().ok())
 				.expect("registry id");
 			let name = strip(parts.next().expect("registry name")).to_owned();
+			by_canonical
+				.entry(canonical(kind, &name).into_owned())
+				.or_insert(id);
 			by_name.entry(name.clone()).or_insert(id);
 			names.insert(id, name);
 			let rest: Vec<String> = parts.map(str::to_owned).collect();
@@ -326,6 +383,7 @@ impl Names {
 			names,
 			extra,
 			by_name,
+			by_canonical,
 		}
 	}
 
@@ -342,11 +400,16 @@ impl Names {
 			.map(|(k, v)| (k - first, v))
 			.collect();
 		self.by_name.values_mut().for_each(|v| *v -= first);
+		self.by_canonical.values_mut().for_each(|v| *v -= first);
 		self
 	}
 
 	pub fn name(&self, id: u32) -> Option<&str> {
 		self.names.get(&id).map(String::as_str)
+	}
+
+	pub fn canonical_id(&self, canonical: &str) -> Option<u32> {
+		self.by_canonical.get(canonical).copied()
 	}
 
 	pub fn id(&self, name: &str) -> Option<u32> {
@@ -361,10 +424,10 @@ pub fn names(version: Version, kind: &str) -> Option<&'static Names> {
 		.get_or_init(|| {
 			let text = file(&format!("{}/{source}.txt", slot.folder))?;
 			Some(match kind {
-				"entities" => Names::parse(text, |t| t != Some("object")),
-				"objects" => Names::parse(text, |t| t == Some("object")),
-				"sounds" => Names::parse(text, |_| true).zero_based(),
-				_ => Names::parse(text, |_| true),
+				"entities" => Names::parse(kind, text, |t| t != Some("object")),
+				"objects" => Names::parse(kind, text, |t| t == Some("object")),
+				"sounds" => Names::parse(kind, text, |_| true).zero_based(),
+				_ => Names::parse(kind, text, |_| true),
 			})
 		})
 		.as_ref()
@@ -387,13 +450,6 @@ pub fn login_packet(version: Version) -> Option<&'static str> {
 	data(version, "loginPacket", "json")
 }
 
-fn renamed<'a>(table: &[(Version, &str, &'a str)], to: Version, name: &'a str) -> &'a str {
-	table
-		.iter()
-		.find(|(v, old, _)| *v == to && *old == name)
-		.map_or(name, |(_, _, new)| new)
-}
-
 fn table(
 	slot: usize,
 	from: Version,
@@ -412,17 +468,27 @@ pub fn name_table(kind: &str, from: Version, to: Version) -> Option<&'static [u3
 	table(kind_index(kind)?, from, to, || {
 		let (a, b) = (names(from, kind)?, names(to, kind)?);
 		let len = a.names.keys().max().map_or(0, |m| m + 1);
+		let flattening = matches!(kind, "blocks" | "items")
+			&& matches!(
+				(from, to),
+				(Version::V1_12_2, Version::V1_13) | (Version::V1_13, Version::V1_12_2)
+			);
 		Some(
 			(0..len)
 				.map(|id| {
-					a.name(id)
-						.and_then(|name| {
-							let r = renamed(renames::table(kind), to, name);
-							b.id(r).or_else(|| {
-								(kind == "sounds")
-									.then(|| b.id(sounds::substitute(to, name).unwrap_or(name)))
-									.flatten()
-							})
+					let Some(name) = a.name(id) else {
+						return u32::MAX;
+					};
+					if flattening {
+						return crate::custom::flattened(kind, to, id).unwrap_or(u32::MAX);
+					}
+					target(kind, from, to, name)
+						.map(|t| {
+							let same = |n| {
+								b.name(t)
+									.is_some_and(|t| canonical(kind, t) == canonical(kind, n))
+							};
+							if b.name(id).is_some_and(same) { id } else { t }
 						})
 						.unwrap_or(u32::MAX)
 				})
@@ -431,25 +497,21 @@ pub fn name_table(kind: &str, from: Version, to: Version) -> Option<&'static [u3
 	})
 }
 
-pub fn sound_fallback(name: &str, to: Version) -> Option<&'static str> {
-	let mut current = name.to_owned();
-	for &version in Version::span(to..).iter().rev() {
-		let Some(list) = names(version, "sounds") else {
-			continue;
-		};
-		if list.id(&current).is_some() {
-			continue;
+fn target(kind: &str, from: Version, to: Version, name: &str) -> Option<u32> {
+	let mut name = canonical(kind, name);
+	let mut at = from;
+	while at != to {
+		let next = if at < to { at.next()? } else { at.prev()? };
+		if let Some(t) = conversions::target(kind, at, next, &name) {
+			name = t.into();
 		}
-		let next = renamed(renames::table("sounds"), version, &current);
-		let next = if next == current {
-			sounds::substitute(version, &current).unwrap_or(&current)
-		} else {
-			next
-		};
-		current = next.to_owned();
+		at = next;
 	}
-	let list = names(to, "sounds")?;
-	list.name(list.id(&current)?)
+	names(to, kind)?.canonical_id(&name)
+}
+
+pub fn translate(kind: &str, from: Version, to: Version, name: &str) -> Option<&'static str> {
+	names(to, kind)?.name(target(kind, from, to, name)?)
 }
 
 pub fn remap_name(kind: &str, from: Version, to: Version, id: u32) -> Option<u32> {
@@ -459,19 +521,52 @@ pub fn remap_name(kind: &str, from: Version, to: Version, id: u32) -> Option<u32
 		.filter(|v| *v != u32::MAX)
 }
 
+pub fn remap_exact(kind: &str, from: Version, to: Version, id: u32) -> Option<u32> {
+	let found = remap_name(kind, from, to, id)?;
+	let name = canonical(kind, names(from, kind)?.name(id)?);
+	let same = canonical(kind, names(to, kind)?.name(found)?) == name;
+	(same || conversions::renamed(kind, from, to, &name)).then_some(found)
+}
+
 pub fn state_table(from: Version, to: Version) -> Option<&'static [u32]> {
 	table(KINDS.len(), from, to, || {
 		let (a, b) = (blocks(from)?, blocks(to)?);
+		if !(a.flattened && b.flattened) {
+			let domain = if a.flattened { a.states() } else { 1 << 16 };
+			return (0..domain)
+				.map(|s| crate::custom::legacy_state(from, to, s))
+				.collect();
+		}
 		let air = b.block("air").map_or(0, |x| x.default);
+		if folder(from, "blocks") == folder(to, "blocks") {
+			return Some((0..a.states()).collect());
+		}
+		let targets: Vec<Option<&Block>> = a
+			.list
+			.iter()
+			.map(|x| b.block(translate("blocks", from, to, &x.name)?))
+			.collect();
 		Some(
 			(0..a.states())
 				.map(|s| {
-					let Some(block) = a.owner(s) else { return air };
-					let name = renamed(renames::table("blocks"), to, &block.name);
-					match b.block(name) {
-						Some(target) => target.state(&block.values(s)),
-						None => air,
-					}
+					let Some(i) = a.by_state.get(s as usize).map(|i| *i as usize) else {
+						return air;
+					};
+					let Some(block) = a.list.get(i) else {
+						return air;
+					};
+					let values = block.values(s);
+					let Some((name, values)) = states::adjusted(from, to, &block.name, &values)
+					else {
+						return targets[i].map_or(air, |t| t.state(&values));
+					};
+					let values: Vec<(&str, &str)> = values
+						.iter()
+						.map(|(k, v)| (k.as_str(), v.as_str()))
+						.collect();
+					translate("blocks", from, to, &name)
+						.and_then(|n| b.block(n))
+						.map_or(air, |t| t.state(&values))
 				})
 				.collect(),
 		)

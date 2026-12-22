@@ -23,12 +23,8 @@ namespace(play) {
 
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_up_1_16_2), down: custom(nether_entity_metadata_1_16_1));
 		updated(packet_spawn_entity_living, up: custom(nether_spawn_entity_living_up_1_16_2), down: custom(nether_spawn_entity_living_1_16_1));
-		updated(packet_block_change, up: custom(nether_block_change_up_1_16_2), down: custom(nether_block_change_1_16_1));
-		updated(packet_acknowledge_player_digging, up: custom(nether_acknowledge_player_digging_up_1_16_2), down: custom(nether_acknowledge_player_digging_1_16_1));
 		updated(packet_world_particles, up: custom(nether_world_particles_up_1_16_2), down: custom(nether_world_particles_1_16_1));
 		updated(packet_world_event, up: custom(nether_world_event_up_1_16_2), down: custom(nether_world_event_1_16_1));
-		updated(packet_sound_effect, up: custom(nether_sound_effect_up_1_16_2), down: custom(nether_sound_effect_1_16_1));
-		updated(packet_entity_sound_effect, up: custom(nether_entity_sound_effect_up_1_16_2), down: custom(nether_entity_sound_effect_1_16_1));
 		updated(packet_set_cooldown, up: custom(nether_set_cooldown_up_1_16_2), down: custom(nether_set_cooldown_1_16_1));
 		updated(packet_tags, up: custom(nether_tags_up_1_16_2), down: custom(nether_tags_1_16_1));
 	};

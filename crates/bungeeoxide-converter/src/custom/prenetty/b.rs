@@ -1,12 +1,10 @@
+use crate::custom::ids::{LegacyBlock, LegacyItem};
 use crate::generated::convert::Version;
 use bungeeoxide_nbt::{Entry, Payload};
 
 use super::chunk::{self, Shape};
 use super::ids;
-use super::{
-	LegacySlot, OldMetaItem, Slot, falling_block, item_id, legacy_slot, old_meta_item, state,
-	world_event_data,
-};
+use super::{LegacySlot, OldMetaItem, Slot, falling_block, legacy_slot, state, world_event_data};
 use crate::generated::convert::{v1_2_5, v1_3_2};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::pds_legacySlot::{self, Item};
@@ -68,25 +66,25 @@ const ENTITY_NAMES: [(&str, i32); 41] = [
 fn slot_up(v: LegacySlot) -> Slot {
 	match v {
 		None => Slot::_1,
-		Some(item) => Slot::Default(
-			item.id,
-			v1_3_2::slot_default::Ty {
-				item_count: item.itemCount,
-				item_damage: item.itemDamage,
-				nbt_data: item.nbtData,
+		Some(item) => Slot::Default(v1_3_2::slot_default::Ty {
+			item_count: item.itemCount,
+			item: LegacyItem {
+				id: item.id,
+				damage: item.itemDamage,
 			},
-		),
+			nbt_data: item.nbtData,
+		}),
 	}
 }
 
 fn slot_down(v: Slot) -> LegacySlot {
 	match v {
-		Slot::Default(id, item) if id >= 0 => {
+		Slot::Default(item) if item.item.id >= 0 => {
 			let mut out = legacy_slot(
 				Some(Item {
-					id,
+					id: item.item.id,
 					itemCount: item.item_count,
-					itemDamage: item.item_damage,
+					itemDamage: item.item.damage,
 					nbtData: item.nbt_data,
 				}),
 				TO,
@@ -244,21 +242,17 @@ mod down {
 pub use down::*;
 pub use up::*;
 
-pub fn prenetty_metadata_item_1_2_5(v: OldMetaItem, _cx: &mut Session) -> Result<OldMetaItem> {
-	Ok(old_meta_item(v, TO))
-}
-
 pub fn prenetty_entity_equipment_1_3_2(
 	p: v1_2_5::play_to_client_packet_entity_equipment::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client132>> {
-	let item = if p.item_id < 0 {
+	let item = if p.item.id < 0 {
 		None
 	} else {
 		Some(Item {
-			id: p.item_id,
+			id: p.item.id,
 			itemCount: 1,
-			itemDamage: p.item_damage,
+			itemDamage: p.item.damage,
 			nbtData: None,
 		})
 	};
@@ -275,46 +269,20 @@ pub fn prenetty_entity_equipment_1_2_5(
 	p: v1_3_2::play_to_client_packet_entity_equipment::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client125>> {
-	let (item_id, item_damage) = match slot_down(p.item) {
-		Some(item) => (item.id, item.itemDamage),
-		None => (-1, 0),
+	let item = match slot_down(p.item) {
+		Some(item) => LegacyItem {
+			id: item.id,
+			damage: item.itemDamage,
+		},
+		None => LegacyItem { id: -1, damage: 0 },
 	};
 	Ok(vec![Client125::EntityEquipment(
 		v1_2_5::play_to_client_packet_entity_equipment::Ty {
 			entity_id: p.entity_id,
 			slot: p.slot,
-			item_id: item_id,
-			item_damage: item_damage,
+			item,
 		},
 	)])
-}
-
-pub fn prenetty_named_entity_spawn_1_2_5(
-	p: v1_3_2::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	Ok(vec![Client125::NamedEntitySpawn(
-		v1_2_5::play_to_client_packet_named_entity_spawn::Ty {
-			entity_id: p.entity_id,
-			player_name: p.player_name,
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			yaw: p.yaw,
-			pitch: p.pitch,
-			current_item: item_id(p.current_item, TO),
-		},
-	)])
-}
-
-pub fn prenetty_spawn_entity_item_1_2_5(
-	mut p: v1_3_2::play_to_client_packet_spawn_entity_item::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	if p.item.id >= 0 {
-		(p.item.id, p.item.item_damage) = ids::item(p.item.id, p.item.item_damage, TO);
-	}
-	Ok(vec![Client125::SpawnEntityItem(p)])
 }
 
 pub fn prenetty_entity_destroy_1_3_2(id: i32, _cx: &mut Session) -> Result<Vec<Client132>> {
@@ -536,27 +504,12 @@ pub fn prenetty_block_change_1_3_2(
 	track_block(
 		cx,
 		(p.location.x, p.location.y as i32, p.location.z),
-		p.r#type as u16,
+		p.block.id,
 	);
 	Ok(vec![Client132::BlockChange(
 		v1_3_2::play_to_client_packet_block_change::Ty {
 			location: p.location,
-			r#type: p.r#type as i16,
-			metadata: p.metadata,
-		},
-	)])
-}
-
-pub fn prenetty_block_change_1_2_5(
-	p: v1_3_2::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	let (id, meta) = ids::block(p.r#type as u16, p.metadata, TO);
-	Ok(vec![Client125::BlockChange(
-		v1_2_5::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: id as u8,
-			metadata: meta,
+			block: p.block,
 		},
 	)])
 }
@@ -571,19 +524,9 @@ pub fn prenetty_multi_block_change_1_3_2(
 			r.y as i32,
 			p.chunk_z * 16 + (r.horizontal_pos & 15) as i32,
 		);
-		track_block(cx, pos, r.block_id >> 4);
+		track_block(cx, pos, r.block.id);
 	}
 	Ok(vec![Client132::MultiBlockChange(p)])
-}
-
-pub fn prenetty_multi_block_change_1_2_5(
-	mut p: v1_3_2::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	for r in &mut p.records {
-		r.block_id = super::remap_record(r.block_id, TO);
-	}
-	Ok(vec![Client125::MultiBlockChange(p)])
 }
 
 pub fn prenetty_block_action_1_3_2(
@@ -601,7 +544,10 @@ pub fn prenetty_block_action_1_3_2(
 			location: p.location,
 			byte1: p.byte1,
 			byte2: p.byte2,
-			block_id: block as i16,
+			block: LegacyBlock {
+				id: block,
+				metadata: 0,
+			},
 		},
 	)])
 }

@@ -1,5 +1,9 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::Version::{self, *};
+use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{Root, convert, v1_13_2, v1_14, v1_15_2};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::registry;
@@ -553,7 +557,7 @@ fn signs_are_renamed_in_block_changes() {
 			y: 70,
 			z: 12,
 		},
-		r#type: sign as i32,
+		r#type: BlockState(sign as i32),
 	});
 	let out = to15(&packet, &mut Session::new());
 	let [C15::BlockChange(b)] = out.as_slice() else {
@@ -561,7 +565,7 @@ fn signs_are_renamed_in_block_changes() {
 	};
 	assert_eq!((b.location.x, b.location.y, b.location.z), (-5, 70, 12));
 	assert_eq!(
-		describe(V1_15_2, b.r#type as u32),
+		describe(V1_15_2, b.r#type.0 as u32),
 		"minecraft:oak_sign[rotation=9,waterlogged=true]"
 	);
 }
@@ -620,7 +624,7 @@ fn zombie_metadata_moves_hands_into_mob_flags() {
 	let [C14::SpawnEntityLiving(s)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.r#type, entity(V1_14, "zombie"));
+	assert_eq!(s.r#type, EntityType(entity(V1_14, "zombie")));
 	assert_eq!(
 		keys(&s.metadata),
 		vec![
@@ -636,7 +640,10 @@ fn zombie_metadata_moves_hands_into_mob_flags() {
 	let [C15::SpawnEntityLiving(s), C15::EntityMetadata(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!((s.r#type, m.entity_id), (entity(V1_15_2, "zombie"), 10));
+	assert_eq!(
+		(s.r#type, m.entity_id),
+		(EntityType(entity(V1_15_2, "zombie")), 10)
+	);
 	assert_eq!(
 		keys(&m.metadata),
 		vec![
@@ -722,7 +729,7 @@ fn players_get_a_pose_and_horses_armor_equipment() {
 	assert_eq!(keys(&s.metadata), vec![(17, M14::V1(3))]);
 	let Slot::True(armor) = &e.item else { panic!() };
 	assert_eq!(
-		(e.entity_id, e.slot, armor.item_id),
+		(e.entity_id, e.slot, armor.item_id.0),
 		(13, 4, item(V1_14, "diamond_horse_armor"))
 	);
 }
@@ -737,7 +744,7 @@ fn every_mob_and_object_keeps_its_type() {
 		let [C15::SpawnEntityLiving(s)] = out.as_slice() else {
 			panic!("{name}: {out:?}")
 		};
-		assert_eq!(names15.name(s.r#type as u32), Some(name.as_str()));
+		assert_eq!(names15.name(s.r#type.0 as u32), Some(name.as_str()));
 	}
 	for (id, name) in &registry::names(V1_13_2, "objects").unwrap().names {
 		let object = C13::SpawnEntity(v1_13_2::play_to_client_packet_spawn_entity::Ty {
@@ -761,7 +768,7 @@ fn every_mob_and_object_keeps_its_type() {
 		} else {
 			name.as_str()
 		};
-		assert_eq!(names15.name(s.r#type as u32), Some(expected));
+		assert_eq!(names15.name(s.r#type.0 as u32), Some(expected));
 	}
 }
 
@@ -788,7 +795,7 @@ fn objects_become_entity_types() {
 	let [C15::SpawnEntity(s)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.r#type, entity(V1_15_2, "falling_block"));
+	assert_eq!(s.r#type, EntityType(entity(V1_15_2, "falling_block")));
 	assert_eq!(describe(V1_15_2, s.object_data as u32), "minecraft:sand");
 	let out = to14(&object(21, 60, 6), &mut cx);
 	let [C14::SpawnEntity(s), C14::EntityVelocity(v)] = out.as_slice() else {
@@ -796,13 +803,13 @@ fn objects_become_entity_types() {
 	};
 	assert_eq!(
 		(s.r#type, s.object_data, v.entity_id, v.velocity.z),
-		(entity(V1_14, "arrow"), 5, 21, 3)
+		(EntityType(entity(V1_14, "arrow")), 5, 21, 3)
 	);
 	let out = to14(&object(22, 10, 1), &mut cx);
 	let [C14::SpawnEntity(s)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.r#type, entity(V1_14, "chest_minecart"));
+	assert_eq!(s.r#type, EntityType(entity(V1_14, "chest_minecart")));
 }
 
 fn lore_slot(id: i32, lines: &[&str]) -> Slot {
@@ -814,7 +821,7 @@ fn lore_slot(id: i32, lines: &[&str]) -> Slot {
 	);
 	let display = Nbt::new("display", Tag::Compound(vec![lore]));
 	Slot::True(v1_13_2::slot_true::Ty {
-		item_id: id,
+		item_id: ItemId(id),
 		item_count: 3,
 		nbt_data: Some(Nbt::new("", Tag::Compound(vec![display]))),
 	})
@@ -876,12 +883,12 @@ fn trader_list_becomes_trade_list() {
 	data.push(1);
 	let mut o = Output::new();
 	let emerald = Slot::True(v1_13_2::slot_true::Ty {
-		item_id: item(V1_13_2, "emerald"),
+		item_id: ItemId(item(V1_13_2, "emerald")),
 		item_count: 2,
 		nbt_data: None,
 	});
 	let dye = Slot::True(v1_13_2::slot_true::Ty {
-		item_id: item(V1_13_2, "rose_red"),
+		item_id: ItemId(item(V1_13_2, "rose_red")),
 		item_count: 1,
 		nbt_data: None,
 	});
@@ -913,7 +920,7 @@ fn trader_list_becomes_trade_list() {
 	let Slot::True(out_item) = &trade.output_item else {
 		panic!()
 	};
-	assert_eq!(out_item.item_id, item(V1_15_2, "red_dye"));
+	assert_eq!(out_item.item_id, ItemId(item(V1_15_2, "red_dye")));
 	assert_eq!(
 		(
 			trade.input_item2.is_none(),
@@ -1068,12 +1075,12 @@ fn particles_are_renumbered() {
 #[test]
 fn recipes_and_tags_use_new_ids() {
 	let stick = Slot::True(v1_13_2::slot_true::Ty {
-		item_id: item(V1_13_2, "stick"),
+		item_id: ItemId(item(V1_13_2, "stick")),
 		item_count: 1,
 		nbt_data: None,
 	});
 	let sign = Slot::True(v1_13_2::slot_true::Ty {
-		item_id: item(V1_13_2, "sign"),
+		item_id: ItemId(item(V1_13_2, "sign")),
 		item_count: 3,
 		nbt_data: None,
 	});
@@ -1108,9 +1115,9 @@ fn recipes_and_tags_use_new_ids() {
 	else {
 		panic!()
 	};
-	assert!(matches!(&s.result, Slot::True(i) if i.item_id == item(V1_15_2, "oak_sign")));
+	assert!(matches!(&s.result, Slot::True(i) if i.item_id == ItemId(item(V1_15_2, "oak_sign"))));
 	assert!(
-		matches!(&s.ingredients[0][0][0], Slot::True(i) if i.item_id == item(V1_15_2, "stick"))
+		matches!(&s.ingredients[0][0][0], Slot::True(i) if i.item_id == ItemId(item(V1_15_2, "stick")))
 	);
 	let sign_block = registry::blocks(V1_13_2).unwrap().block("sign").unwrap().id as i32;
 	let tags = C13::Tags(v1_13_2::play_to_client_packet_tags::Ty {
@@ -1280,7 +1287,7 @@ fn mob15(id: i32, name: &str) -> C15 {
 	C15::SpawnEntityLiving(v1_15_2::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: id,
 		entity_uuid: id as u128,
-		r#type: entity(V1_15_2, name),
+		r#type: EntityType(entity(V1_15_2, name)),
 		x: 10.0,
 		y: 64.0,
 		z: 20.0,
@@ -1385,7 +1392,7 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	login15(&mut cx, true);
 	down(&mob15(40, "horse"), &mut cx);
 	let armor = Slot::True(v1_13_2::slot_true::Ty {
-		item_id: item(V1_15_2, "diamond_horse_armor"),
+		item_id: ItemId(item(V1_15_2, "diamond_horse_armor")),
 		item_count: 1,
 		nbt_data: None,
 	});
@@ -1445,7 +1452,7 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	};
 	let out = down(
 		&C15::EntitySoundEffect(v1_15_2::play_to_client_packet_entity_sound_effect::Ty {
-			sound_id: sound(V1_15_2),
+			sound_id: SoundId(sound(V1_15_2)),
 			sound_category: 5,
 			entity_id: 42,
 			volume: 1.0,
@@ -1458,7 +1465,7 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	};
 	assert_eq!(
 		(s.sound_id, s.sound_category, s.x, s.y, s.z),
-		(sound(V1_13_2), 5, 88, 512, 156)
+		(SoundId(sound(V1_13_2)), 5, 88, 512, 156)
 	);
 }
 
@@ -1494,7 +1501,7 @@ fn newer_blocks_windows_and_commands_degrade() {
 	let out = down(
 		&C15::BlockChange(v1_15_2::play_to_client_packet_block_change::Ty {
 			location: v1_15_2::position::Ty { x: 1, y: 2, z: 3 },
-			r#type: wall as i32,
+			r#type: BlockState(wall as i32),
 		}),
 		&mut cx,
 	);
@@ -1502,7 +1509,7 @@ fn newer_blocks_windows_and_commands_degrade() {
 		panic!("{out:?}")
 	};
 	assert_eq!(
-		describe(V1_13_2, b.r#type as u32),
+		describe(V1_13_2, b.r#type.0 as u32),
 		"minecraft:cobblestone_wall[east=true,north=false,south=false,up=true,waterlogged=false,west=true]"
 	);
 	let window = |ty: i32| {
@@ -1601,7 +1608,7 @@ fn statistics_and_digging_follow_old_registries() {
 		C15::AcknowledgePlayerDigging(
 			v1_15_2::play_to_client_packet_acknowledge_player_digging::Ty {
 				location: v1_15_2::position::Ty { x: 5, y: 6, z: 7 },
-				block: stone,
+				block: BlockState(stone),
 				status: 0,
 				successful,
 			},
@@ -1612,7 +1619,7 @@ fn statistics_and_digging_follow_old_registries() {
 	let [C13::BlockChange(b)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(describe(V1_13_2, b.r#type as u32), "minecraft:stone");
+	assert_eq!(describe(V1_13_2, b.r#type.0 as u32), "minecraft:stone");
 }
 
 #[test]

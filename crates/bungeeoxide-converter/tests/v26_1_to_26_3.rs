@@ -1,5 +1,8 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_21_5, v26_1 as x, v26_2 as y, v26_3 as z,
 };
@@ -301,7 +304,7 @@ fn item_ids_follow_names_across_inserted_items() {
 		let slot = y::slot::Ty::Default(
 			1,
 			y::slot_default::Ty {
-				item_id: id(Version::V26_2, "items", item),
+				item_id: ItemId(id(Version::V26_2, "items", item)),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: vec![],
@@ -314,7 +317,7 @@ fn item_ids_follow_names_across_inserted_items() {
 		else {
 			panic!("{out:?}")
 		};
-		assert_eq!(name(Version::V26_3, "items", d.item_id), item);
+		assert_eq!(name(Version::V26_3, "items", d.item_id.0), item);
 	}
 	assert_ne!(
 		id(Version::V26_2, "items", "diamond_sword"),
@@ -333,16 +336,16 @@ fn block_states_follow_names() {
 	let out = up(
 		&y::play_to_client_packet::Ty::BlockChange(y::play_to_client_packet_block_change::Ty {
 			location: y::position::Ty { x: 1, z: 2, y: 3 },
-			r#type: state as i32,
+			r#type: BlockState(state as i32),
 		}),
 		&mut cx,
 	);
 	let [z::play_to_client_packet::Ty::BlockChange(b)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_ne!(b.r#type, state as i32);
+	assert_ne!(b.r#type.0, state as i32);
 	assert_eq!(
-		to.describe(b.r#type as u32).unwrap(),
+		to.describe(b.r#type.0 as u32).unwrap(),
 		from.describe(state).unwrap()
 	);
 }
@@ -351,7 +354,7 @@ fn cursor_26_2(components: Vec<y::slot_component::Ty>) -> y::play_to_client_pack
 	y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 		1,
 		y::slot_default::Ty {
-			item_id: id(Version::V26_2, "items", "diamond_sword"),
+			item_id: ItemId(id(Version::V26_2, "items", "diamond_sword")),
 			added_component_count: components.len() as i32,
 			removed_component_count: 1,
 			components,
@@ -409,7 +412,7 @@ fn pot_decorations_become_templates() {
 		panic!("{d:?}")
 	};
 	let item = |t: &Option<z::item_stack_template::Ty>| {
-		name(Version::V26_3, "items", t.as_ref().unwrap().item_id)
+		name(Version::V26_3, "items", (t.as_ref().unwrap().item_id).0)
 	};
 	assert_eq!(
 		[item(&p.back), item(&p.left), item(&p.right), item(&p.front)],
@@ -437,7 +440,7 @@ fn pot_decorations_become_templates() {
 fn new_components_are_dropped_with_their_count() {
 	let mut cx = Session::new();
 	let content = y::slot_component::Ty::SulfurCubeContent(y::item_stack_template::Ty {
-		item_id: id(Version::V26_2, "items", "tnt"),
+		item_id: ItemId(id(Version::V26_2, "items", "tnt")),
 		item_count: 1,
 		added_component_count: 0,
 		removed_component_count: 0,
@@ -685,7 +688,7 @@ fn exact_matchers_carry_the_right_component_ids() {
 	let slot = v1_21_5::slot::Ty::Default(
 		1,
 		v1_21_5::slot_default::Ty {
-			item_id: id(Version::V1_21_5, "items", "stone"),
+			item_id: ItemId(id(Version::V1_21_5, "items", "stone")),
 			added_component_count: 1,
 			removed_component_count: 0,
 			components: vec![v1_21_5::slot_component::Ty::CanPlaceOn(vec![predicate])],
@@ -786,7 +789,7 @@ fn spawn_26_1(entity: i32, kind: &str, data: i32) -> x::play_to_client_packet::T
 	x::play_to_client_packet::Ty::SpawnEntity(x::play_to_client_packet_spawn_entity::Ty {
 		entity_id: entity,
 		object_uuid: 0x1234,
-		r#type: id(Version::V26_1, "entities", kind),
+		r#type: EntityType(id(Version::V26_1, "entities", kind)),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -1252,7 +1255,7 @@ fn new_map_decorations_become_target_x() {
 		&z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(
 			1,
 			z::slot_default::Ty {
-				item_id: id(Version::V26_3, "items", "filled_map"),
+				item_id: ItemId(id(Version::V26_3, "items", "filled_map")),
 				added_component_count: 1,
 				removed_component_count: 0,
 				components: vec![z::slot_component::Ty::MapDecorations(decorations)],
@@ -1581,7 +1584,7 @@ fn pot_sherds_become_sides_and_back() {
 		y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 			1,
 			y::slot_default::Ty {
-				item_id: id(Version::V26_2, "items", "decorated_pot"),
+				item_id: ItemId(id(Version::V26_2, "items", "decorated_pot")),
 				added_component_count: 1,
 				removed_component_count: 0,
 				components: vec![y::slot_component::Ty::BlockEntityData(

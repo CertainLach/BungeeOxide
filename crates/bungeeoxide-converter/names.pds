@@ -1,0 +1,109 @@
+def(LegacyItem) {
+	derive(Copy, Eq, Hash);
+} => container {
+	field(id) => i16;
+	field(damage) => i16;
+};
+
+join(LegacyItem, as: item, until: "1.2.5") => [
+	(in: "play::toClient::packet_entity_equipment", id: itemId, damage: itemDamage),
+];
+
+join(LegacyItem, as: item, until: "1.3.2") => [
+	(in: "entityMetadataItem/v5", id: id, damage: itemDamage),
+	(in: "play::toClient::packet_spawn_entity_item/item", id: id, damage: itemDamage),
+];
+
+join(LegacyItem, as: item, from: "1.4.2", until: "1.4.2") => [
+	(in: "entityMetadataItem/v5/default", id: $tag, damage: itemDamage),
+];
+
+join(LegacyItem, as: item, until: "1.8") => [
+	(in: "play::toClient::packet_named_entity_spawn", id: currentItem, damage: 0),
+];
+
+join(LegacyItem, as: item, until: "1.12.2") => [
+	(in: "slot/default", id: $tag, damage: itemDamage),
+];
+
+join(LegacyItem, as: item, from: "1.9", until: "1.12.2") => [
+	(in: "play::toClient::packet_set_cooldown", id: itemID, damage: 0),
+];
+
+def(LegacyBlock) {
+	derive(Copy, Eq, Hash);
+} => container {
+	field(id) => u16;
+	field(metadata) => u8;
+};
+
+join(LegacyBlock, as: block, until: "1.7") => [
+	(in: "play::toClient::packet_block_change", id: type, metadata: metadata),
+];
+
+join(LegacyBlock, as: block, from: "1.8", until: "1.12.2") => [
+	(in: "play::toClient::packet_block_change", id: type / 16, metadata: type % 16),
+];
+
+join(LegacyBlock, as: block, from: "1.2.3", until: "1.12.2") => [
+	(in: "play::toClient::packet_multi_block_change/records/items", id: blockId / 16, metadata: blockId % 16),
+];
+
+join(LegacyBlock, as: block, from: "1.3.2", until: "1.12.2") => [
+	(in: "play::toClient::packet_block_action", id: blockId, metadata: 0),
+];
+
+join(ItemId, as: itemId, from: "1.13", until: "1.13.1") => [
+	(in: "slot/default", value: i16($tag)),
+];
+
+type(ItemId, from: "1.13") => [
+	"slot/true/itemId",
+	"Slot/*/itemId",
+	"UntrustedSlot/*/*/itemId",
+	"HashedSlot/itemId",
+	"ItemStackTemplate/itemId",
+	"play::toClient::SlotDisplay/item",
+	"play::toClient::packet_set_cooldown/itemID",
+	"play::toClient::packet_declare_recipes/recipes/items/items/items",
+	"play::toClient::packet_trade_list/trades/items/inputItem1/itemId",
+	"play::toClient::packet_trade_list/trades/items/inputItem2/value/itemId",
+];
+
+type(BlockState, from: "1.13") => [
+	"Particle/block",
+	"Particle/block_marker",
+	"Particle/falling_dust",
+	"Particle/dust_pillar",
+	"Particle/block_crumble",
+	"play::toClient::packet_block_change/type",
+	"play::toClient::packet_multi_block_change/records/items/blockId",
+	"play::toClient::packet_acknowledge_player_digging/block",
+	"play::toClient::packet_add_transient_block/type",
+];
+
+type(BlockId, from: "1.13") => [
+	"play::toClient::packet_block_action/blockId",
+	"DebugSubscriptionEvent/BeeHives/type",
+	"DebugSubscriptionUpdate/BeeHives/value/type",
+];
+
+type(EntityType, from: "1.14") => [
+	"play::toClient::packet_spawn_entity/type",
+	"play::toClient::packet_spawn_entity_living/type",
+	"SlotComponent/entity_data/type",
+	"SlotComponent/bees/items/type",
+];
+
+type(SoundId) => [
+	"play::toClient::packet_sound_effect/soundId",
+	"play::toClient::packet_entity_sound_effect/soundId",
+];
+
+type(EffectId) => [
+	"play::toClient::packet_entity_effect/effectId",
+	"play::toClient::packet_remove_entity_effect/effectId",
+	"play::toServer::packet_set_beacon_effect/*/value",
+	"ItemPotionEffect/id",
+	"SlotComponent/suspicious_stew_effects/items/effect",
+];

@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct DebugSubscriptionUpdateBeeHivesValue {
-	pub r#type: ::bungeeoxide_minecraft_root::Varint,
+	pub r#type: ::bungeeoxide_minecraft_v1_13::BlockId,
 	pub occupant_count: ::bungeeoxide_minecraft_root::Varint,
 	pub honey_level: ::bungeeoxide_minecraft_root::Varint,
 	pub sedated: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+	::bungeeoxide_minecraft_v1_13::block_id::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.occupant_count, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.honey_level, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sedated, output)?;
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_type = ::bungeeoxide_minecraft_v1_13::block_id::deserialize_bytes(input)?;
 	let f_occupantCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_honeyLevel = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_sedated = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -33,7 +33,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+	::bungeeoxide_minecraft_v1_13::block_id::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.occupant_count)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.honey_level)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sedated)

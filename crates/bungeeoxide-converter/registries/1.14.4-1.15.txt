@@ -1,0 +1,50 @@
+block
+	+ bee_nest -> yellow_shulker_box
+	+ beehive -> barrel
+	+ honey_block -> slime_block
+	+ honeycomb_block -> horn_coral_block
+
+item
+	+ bee_nest -> yellow_shulker_box
+	+ bee_spawn_egg -> ocelot_spawn_egg
+	+ beehive -> barrel
+	+ honey_block -> slime_block
+	+ honey_bottle -> dragon_breath
+	+ honeycomb -> sunflower
+	+ honeycomb_block -> horn_coral_block
+
+entity_type
+	+ bee -> pufferfish
+
+particle_type
+	+ dripping_honey -> dripping_lava
+	+ falling_honey -> falling_lava
+	+ falling_nectar -> falling_water
+	+ landing_honey -> landing_lava
+
+sound_event
+	+ block.beehive.drip -> entity.slime.squish
+	+ block.beehive.enter -> entity.slime.death
+	+ block.beehive.exit -> entity.slime.death_small
+	+ block.beehive.shear -> block.wool.hit
+	+ block.beehive.work -> entity.parrot.fly
+	+ block.honey_block.break -> block.slime_block.break
+	+ block.honey_block.fall -> block.slime_block.fall
+	+ block.honey_block.hit -> block.slime_block.hit
+	+ block.honey_block.place -> block.slime_block.place
+	+ block.honey_block.slide -> block.slime_block.fall
+	+ block.honey_block.step -> block.slime_block.step
+	+ entity.bee.death -> entity.creeper.death
+	+ entity.bee.hurt -> entity.bat.hurt
+	+ entity.bee.loop -> entity.parrot.fly
+	+ entity.bee.loop_aggressive -> entity.enderman.scream
+	+ entity.bee.pollinate -> entity.parrot.fly
+	+ entity.bee.sting -> entity.phantom.bite
+	+ entity.iron_golem.damage -> entity.item.break
+	+ entity.iron_golem.repair -> entity.iron_golem.step
+	- entity.parrot.imitate.enderman -> entity.enderman.ambient
+	- entity.parrot.imitate.panda -> entity.panda.ambient
+	- entity.parrot.imitate.polar_bear -> entity.polar_bear.ambient
+	- entity.parrot.imitate.wolf -> entity.wolf.ambient
+	- entity.parrot.imitate.zombie_pigman -> entity.zombie_pigman.ambient
+	+ item.honey_bottle.drink -> entity.generic.drink

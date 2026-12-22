@@ -1,53 +1,8 @@
 macro_rules! items {
 	($a:ident => $b:ident, $from:path => $to:path {
-		slot: $slot:ident, hashed: $hashed:ident, trade1: $trade1:ident, trade2: $trade2:ident,
-		display: $display:ident, recipes: $recipes:ident, stonecutter: $stonecutter:ident,
+		stonecutter: $stonecutter:ident,
 		requirements: $requirements:ident, repairable: $repairable:ident, $(pots: $pots:ident,)?
 	}) => {
-		pub fn $slot(
-			v: &$a::slot_default::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::item($from, $to, v.item_id)
-		}
-
-		pub fn $hashed(
-			v: &$a::hashed_slot::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::item($from, $to, v.item_id)
-		}
-
-		pub fn $trade1(
-			v: &$a::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::item($from, $to, v.item_id)
-		}
-
-		pub fn $trade2(
-			v: &$a::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::item($from, $to, v.item_id)
-		}
-
-		pub fn $display(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::play_to_client_slot_display::Ty> {
-			Ok($b::play_to_client_slot_display::Ty::Item(
-				super::remap::item($from, $to, v)?,
-			))
-		}
-
-		pub fn $recipes(
-			v: &$a::play_to_client_packet_declare_recipes_recipes_items::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<i32>> {
-			super::remap::items($from, $to, v.items.clone())
-		}
-
 		pub fn $stonecutter(
 			v: &$a::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
 			_cx: &mut crate::Session,
@@ -93,18 +48,10 @@ macro_rules! items {
 
 macro_rules! blocks {
 	($a:ident => $b:ident, $from:path => $to:path {
-		block_change: $block_change:ident, multi_block: $multi_block:ident, block_action: $block_action:ident,
+		multi_block: $multi_block:ident,
 		world_event: $world_event:ident, chunk: $chunk:ident, tool: $tool:ident, predicate: $predicate:ident,
-		particle: [$p_block:ident, $p_marker:ident, $p_dust:ident, $p_pillar:ident, $p_crumble:ident],
 		meta: [$m_state:ident, $m_optional:ident],
 	}) => {
-		pub fn $block_change(
-			v: &$a::play_to_client_packet_block_change::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::state($from, $to, v.r#type)
-		}
-
 		pub fn $multi_block(
 			v: &$a::play_to_client_packet_multi_block_change::Ty,
 			_cx: &mut crate::Session,
@@ -116,13 +63,6 @@ macro_rules! blocks {
 						| (r & 0xfff)
 				})
 				.collect())
-		}
-
-		pub fn $block_action(
-			v: &$a::play_to_client_packet_block_action::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			super::remap::block($from, $to, v.block_id)
 		}
 
 		pub fn $world_event(
@@ -139,7 +79,7 @@ macro_rules! blocks {
 			v: &$a::play_to_client_packet_map_chunk::Ty,
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<Vec<u8>> {
-			super::chunk::step($from, $to, &v.chunk_data, super::world::biomes(cx))
+			super::chunk::step($from, $to, &v.chunk_data, super::world::biomes(cx, $from))
 		}
 
 		pub fn $tool(
@@ -167,49 +107,6 @@ macro_rules! blocks {
 			}))
 		}
 
-		pub fn $p_block(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::particle::Ty> {
-			Ok($b::particle::Ty::Block(super::remap::state($from, $to, v)?))
-		}
-
-		pub fn $p_marker(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::particle::Ty> {
-			Ok($b::particle::Ty::BlockMarker(super::remap::state(
-				$from, $to, v,
-			)?))
-		}
-
-		pub fn $p_dust(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::particle::Ty> {
-			Ok($b::particle::Ty::FallingDust(super::remap::state(
-				$from, $to, v,
-			)?))
-		}
-
-		pub fn $p_pillar(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::particle::Ty> {
-			Ok($b::particle::Ty::DustPillar(super::remap::state(
-				$from, $to, v,
-			)?))
-		}
-
-		pub fn $p_crumble(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::particle::Ty> {
-			Ok($b::particle::Ty::BlockCrumble(super::remap::state(
-				$from, $to, v,
-			)?))
-		}
-
 		pub fn $m_state(
 			v: i32,
 			_cx: &mut crate::Session,
@@ -232,26 +129,13 @@ macro_rules! blocks {
 
 macro_rules! entities {
 	($a:ident => $b:ident, $from:path => $to:path {
-		spawn: $spawn:ident, object: $object:ident, equippable: $equippable:ident,
+		object: $object:ident, equippable: $equippable:ident,
 	}) => {
-		pub fn $spawn(
+		pub fn $object(
 			v: &$a::play_to_client_packet_spawn_entity::Ty,
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<i32> {
-			super::shared::spawned(cx, v.entity_id, $from, v.r#type);
-			super::remap::entity($from, $to, v.r#type)
-		}
-
-		pub fn $object(
-			v: &$a::play_to_client_packet_spawn_entity::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			match crate::registry::names($from, "entities")
-				.and_then(|n| n.name(v.r#type.max(0) as u32))
-			{
-				Some("falling_block") => super::remap::state($from, $to, v.object_data),
-				_ => Ok(v.object_data),
-			}
+			super::shared::object_data($from, $to, v.entity_id, v.r#type, v.object_data, cx)
 		}
 
 		pub fn $equippable(

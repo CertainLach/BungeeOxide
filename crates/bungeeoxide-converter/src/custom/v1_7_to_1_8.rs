@@ -5,10 +5,18 @@ pub(super) mod text;
 
 use std::collections::{HashMap, HashSet};
 
-use crate::generated::convert::{v1_7, v1_8};
+use crate::custom::ids::{LegacyItem, undamaged_item};
+use crate::generated::convert::{Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
+use crate::registry;
 use crate::session::{Kind, Session};
+
+pub(super) use item::item_1_7 as older_item;
+
+pub(super) fn older_block(id: u16, metadata: u8, _to: Version) -> (u16, u8) {
+	item::block_1_7(id, metadata)
+}
 
 pub use item::{legacy_slot_1_8, slot_1_7};
 
@@ -54,6 +62,10 @@ struct Legacy {
 
 fn state(cx: &mut Session) -> &mut Legacy {
 	cx.state::<Legacy>()
+}
+
+pub(crate) fn raw_state_1_7(state: u32) -> u32 {
+	item::state_1_7(state as u16).into()
 }
 
 fn uuid_string(u: u128) -> String {
@@ -258,44 +270,11 @@ pub fn legacy_map_chunk_bulk_1_8(
 	Ok(vec![Client8::MapChunkBulk(chunk::bulk_1_8(p)?)])
 }
 
-pub fn record_state_1_7(
-	src: &v1_8::play_to_client_packet_multi_block_change_records_items::Ty,
-	_cx: &mut Session,
-) -> Result<u16> {
-	Ok(item::state_1_7(src.block_id as u16))
-}
-
 pub fn records_length_1_7(
 	src: &v1_8::play_to_client_packet_multi_block_change::Ty,
 	_cx: &mut Session,
 ) -> Result<i32> {
 	Ok(src.records.len() as i32 * 4)
-}
-
-pub fn block_change_1_7(
-	p: v1_8::play_to_client_packet_block_change::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client7>> {
-	let s = item::state_1_7(p.r#type as u16);
-	Ok(vec![Client7::BlockChange(
-		v1_7::play_to_client_packet_block_change::Ty {
-			location: position_ibi_1_7(p.location, cx)?,
-			r#type: (s >> 4) as i32,
-			metadata: (s & 15) as u8,
-		},
-	)])
-}
-
-pub fn legacy_block_change_1_8(
-	p: v1_7::play_to_client_packet_block_change::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	Ok(vec![Client8::BlockChange(
-		v1_8::play_to_client_packet_block_change::Ty {
-			location: legacy_position_from_ibi_1_8(p.location, cx)?,
-			r#type: p.r#type << 4 | (p.metadata & 15) as i32,
-		},
-	)])
 }
 
 pub fn world_event_1_7(
@@ -333,51 +312,6 @@ pub fn legacy_world_event_1_8(
 	)])
 }
 
-const PARTICLES: [&str; 42] = [
-	"explode",
-	"largeexplode",
-	"hugeexplosion",
-	"fireworksSpark",
-	"bubble",
-	"splash",
-	"wake",
-	"suspended",
-	"depthsuspend",
-	"crit",
-	"magicCrit",
-	"smoke",
-	"largesmoke",
-	"spell",
-	"instantSpell",
-	"mobSpell",
-	"mobSpellAmbient",
-	"witchMagic",
-	"dripWater",
-	"dripLava",
-	"angryVillager",
-	"happyVillager",
-	"townaura",
-	"note",
-	"portal",
-	"enchantmenttable",
-	"flame",
-	"lava",
-	"footstep",
-	"cloud",
-	"reddust",
-	"snowballpoof",
-	"snowshovel",
-	"slime",
-	"heart",
-	"barrier",
-	"iconcrack",
-	"blockcrack",
-	"blockdust",
-	"droplet",
-	"take",
-	"mobappearance",
-];
-
 pub fn world_particles_1_7(
 	p: v1_8::play_to_client_packet_world_particles::Ty,
 	_cx: &mut Session,
@@ -399,7 +333,13 @@ pub fn world_particles_1_7(
 		}
 		D::V37(d) => block("blockcrack", d),
 		D::V38(d) => block("blockdust", d),
-		D::Default(id @ 0..=34) => PARTICLES[*id as usize].to_owned(),
+		D::Default(id @ 0..=34) => {
+			let names = registry::names(Version::V1_7, "particles");
+			match names.and_then(|n| n.name(*id as u32)) {
+				Some(name) => name.to_owned(),
+				None => return Ok(vec![]),
+			}
+		}
 		D::Default(_) => return Ok(vec![]),
 	};
 	Ok(vec![Client7::WorldParticles(
@@ -434,7 +374,7 @@ pub fn legacy_world_particles_1_8(
 		"iconcrack" => D::V36([num(), num()]),
 		"blockcrack" => D::V37([num() | num() << 12]),
 		"blockdust" => D::V38([num() | num() << 12]),
-		name => match PARTICLES.iter().position(|n| *n == name) {
+		name => match registry::names(Version::V1_7, "particles").and_then(|n| n.id(name)) {
 			Some(id) => D::Default(id as i32),
 			None => return Ok(vec![]),
 		},
@@ -678,7 +618,7 @@ pub fn named_entity_spawn_1_7(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: item::item_1_7(p.current_item, 0).map_or(p.current_item, |(id, _)| id),
+			item: undamaged_item(p.item, Version::V1_8, Version::V1_7, cx)?,
 			metadata: meta::down(Kind::Player, p.metadata)?,
 		},
 	)])
@@ -717,7 +657,7 @@ pub fn legacy_named_entity_spawn_1_8(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: p.current_item,
+			item: p.item,
 			metadata: meta::up(Kind::Player, p.metadata)?,
 		},
 	));
@@ -871,12 +811,8 @@ pub fn spawn_entity_living_1_7(
 		return Ok(vec![]);
 	}
 	cx.spawned(p.entity_id, Kind::Mob(p.r#type));
-	let r#type = match p.r#type {
-		67 => 60,
-		68 => 94,
-		101 => 93,
-		t => t,
-	};
+	let r#type = registry::remap_name("entities", Version::V1_8, Version::V1_7, p.r#type.into())
+		.map_or(p.r#type, |t| t as u8);
 	Ok(vec![Client7::SpawnEntityLiving(
 		v1_7::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -1321,10 +1257,10 @@ pub fn legacy_window_items_1_8(
 	if window(cx, p.window_id as i8) == Some(ENCHANTING) && !items.is_empty() {
 		let lapis = v1_8::slot_default::Ty {
 			item_count: 3,
-			item_damage: 4,
+			item: LegacyItem { id: 351, damage: 4 },
 			nbt_data: None,
 		};
-		items.insert(1, v1_8::slot::Ty::Default(351, lapis));
+		items.insert(1, v1_8::slot::Ty::Default(lapis));
 	}
 	Ok(vec![Client8::WindowItems(
 		v1_8::play_to_client_packet_window_items::Ty {
@@ -1726,20 +1662,6 @@ pub fn custom_payload_server_1_7(
 	)])
 }
 
-pub fn legacy_tab_complete_1_8(
-	text: String,
-	_cx: &mut Session,
-) -> Result<v1_8::play_to_server_packet_tab_complete::Ty> {
-	Ok(v1_8::play_to_server_packet_tab_complete::Ty { text, block: None })
-}
-
-pub fn tab_complete_1_7(
-	p: v1_8::play_to_server_packet_tab_complete::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(p.text)
-}
-
 pub fn legacy_arm_animation_1_8(
 	p: v1_7::play_to_server_packet_arm_animation::Ty,
 	_cx: &mut Session,
@@ -1817,13 +1739,6 @@ pub fn legacy_dig_face_1_8(
 	} else {
 		0
 	})
-}
-
-pub fn legacy_skin_parts_1_8(
-	src: &v1_7::play_to_server_packet_settings::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(if src.show_cape { 0x7f } else { 0x7e })
 }
 
 pub fn show_cape_1_7(

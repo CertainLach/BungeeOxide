@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
 use super::chat_types;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Version as V, v1_13_2, v1_17_1};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -273,9 +274,9 @@ fn item(from: V, to: V, id: i32) -> Option<i32> {
 
 fn slot(from: V, to: V, v: Slot) -> Slot {
 	match v {
-		Slot::True(mut s) => match item(from, to, s.item_id) {
+		Slot::True(mut s) => match item(from, to, s.item_id.0) {
 			Some(id) => {
-				s.item_id = id;
+				s.item_id = ItemId(id);
 				Slot::True(s)
 			}
 			None => Slot::False,
@@ -293,17 +294,7 @@ fn state(from: V, to: V, id: i32) -> i32 {
 }
 
 fn block(from: V, to: V, id: i32) -> Option<i32> {
-	let (a, b) = (registry::blocks(from)?, registry::blocks(to)?);
-	let old = a
-		.list
-		.get(id as usize)
-		.filter(|x| x.id == id as u32)
-		.or_else(|| a.list.iter().find(|x| x.id == id as u32))?;
-	let renamed = registry::renames::BLOCKS
-		.iter()
-		.find(|(v, o, _)| *v == to && *o == old.name);
-	b.block(renamed.map_or(old.name.as_str(), |r| r.2))
-		.map(|x| x.id as i32)
+	named("blocks", from, to, id)
 }
 
 fn named(kind: &str, from: V, to: V, id: i32) -> Option<i32> {

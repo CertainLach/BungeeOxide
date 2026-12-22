@@ -1,0 +1,72 @@
+block
+	+ calibrated_sculk_sensor -> sculk_sensor
+	+ pitcher_crop -> wheat
+	+ pitcher_plant -> lilac
+	+ sniffer_egg -> red_glazed_terracotta
+	+ suspicious_gravel -> gravel
+
+item
+	+ angler_pottery_sherd -> pottery_shard_archer
+	+ blade_pottery_sherd -> pottery_shard_archer
+	+ brewer_pottery_sherd -> pottery_shard_archer
+	+ burn_pottery_sherd -> pottery_shard_archer
+	+ calibrated_sculk_sensor -> sculk_sensor
+	+ danger_pottery_sherd -> pottery_shard_archer
+	+ explorer_pottery_sherd -> pottery_shard_archer
+	+ friend_pottery_sherd -> pottery_shard_archer
+	+ heart_pottery_sherd -> pottery_shard_archer
+	+ heartbreak_pottery_sherd -> pottery_shard_archer
+	+ host_armor_trim_smithing_template -> sentry_armor_trim_smithing_template
+	+ howl_pottery_sherd -> pottery_shard_archer
+	+ miner_pottery_sherd -> pottery_shard_archer
+	+ mourner_pottery_sherd -> pottery_shard_archer
+	+ music_disc_relic -> music_disc_pigstep
+	+ pitcher_plant -> lilac
+	+ pitcher_pod -> beetroot_seeds
+	+ plenty_pottery_sherd -> pottery_shard_archer
+	= pottery_shard_archer -> archer_pottery_sherd
+	= pottery_shard_arms_up -> arms_up_pottery_sherd
+	= pottery_shard_prize -> prize_pottery_sherd
+	= pottery_shard_skull -> skull_pottery_sherd
+	+ raiser_armor_trim_smithing_template -> sentry_armor_trim_smithing_template
+	+ shaper_armor_trim_smithing_template -> sentry_armor_trim_smithing_template
+	+ sheaf_pottery_sherd -> pottery_shard_archer
+	+ shelter_pottery_sherd -> pottery_shard_archer
+	+ silence_armor_trim_smithing_template -> sentry_armor_trim_smithing_template
+	+ sniffer_egg -> red_glazed_terracotta
+	+ snort_pottery_sherd -> pottery_shard_archer
+	+ suspicious_gravel -> gravel
+	+ wayfinder_armor_trim_smithing_template -> sentry_armor_trim_smithing_template
+
+particle_type
+	= dripping_cherry_leaves -> cherry_leaves
+	+ egg_crack -> happy_villager
+	- falling_cherry_leaves -> cherry_leaves
+	- landing_cherry_leaves -> cherry_leaves
+
+sound_event
+	+ block.amethyst_block.resonate -> block.amethyst_block.step
+	+ block.sign.waxed_interact_fail -> block.wood.place
+	+ block.sniffer_egg.crack -> entity.turtle.egg_crack
+	+ block.sniffer_egg.hatch -> entity.turtle.egg_break
+	+ block.sniffer_egg.plop -> entity.chicken.egg
+	+ block.suspicious_gravel.break -> block.suspicious_sand.break
+	+ block.suspicious_gravel.fall -> block.gravel.fall
+	+ block.suspicious_gravel.hit -> block.gravel.hit
+	+ block.suspicious_gravel.place -> block.gravel.place
+	+ block.suspicious_gravel.step -> block.gravel.step
+	- item.brush.brush_sand_completed -> item.brush.brushing.sand.complete
+	- item.brush.brushing -> item.brush.brushing.generic
+	+ item.brush.brushing.generic -> block.sand.break
+	+ item.brush.brushing.gravel -> block.sand.break
+	+ item.brush.brushing.gravel.complete -> block.gravel.break
+	+ item.brush.brushing.sand -> block.sand.break
+	+ item.brush.brushing.sand.complete -> block.sand.break
+	+ music.overworld.badlands -> music.overworld.jungle_and_forest
+	+ music.overworld.bamboo_jungle -> music.overworld.jungle_and_forest
+	+ music.overworld.desert -> music.overworld.jungle_and_forest
+	+ music.overworld.flower_forest -> music.overworld.jungle_and_forest
+	+ music.overworld.forest -> music.overworld.jungle_and_forest
+	= music.overworld.jungle_and_forest -> music.overworld.jungle
+	+ music.overworld.sparse_jungle -> music.overworld.jungle_and_forest
+	+ music_disc.relic -> music_disc.ward

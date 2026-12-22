@@ -48,7 +48,6 @@ namespace(play) {
 			converted(player_info, up: custom(caves_player_info_1_19_3), down: custom(caves_player_info_down_1_19_2));
 			converted(player_chat, up: custom(caves_player_chat_1_19_3), down: custom(caves_player_chat_down_1_19_2));
 			converted(login, up: custom(caves_login_1_19_3), down: custom(caves_login_down_1_19_2));
-			converted(block_change, up: custom(caves_block_change_1_19_3), down: custom(caves_block_change_down_1_19_2));
 			converted(world_event, up: custom(caves_world_event_1_19_3));
 			converted(sound_effect, down: custom(caves_sound_effect_down_1_19_2));
 			converted(tags, up: custom(caves_tags_1_19_3), down: custom(caves_tags_down_1_19_2));
@@ -129,13 +128,6 @@ namespace(play) {
 			converted(data, down: custom(caves_world_event_data_down_1_19_2));
 		};
 
-		updated(packet_block_action) {
-			converted(blockId, up: custom(caves_block_action_id_1_19_3), down: custom(caves_block_action_id_down_1_19_2));
-		};
-
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(caves_cooldown_item_1_19_3), down: custom(caves_cooldown_item_down_1_19_2));
-		};
 	};
 
 	namespace(toServer) {

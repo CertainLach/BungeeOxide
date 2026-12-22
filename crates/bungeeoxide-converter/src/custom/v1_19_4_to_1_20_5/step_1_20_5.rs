@@ -1,10 +1,11 @@
 use super::common::{
-	self, BLOCK_PARTICLES, block, block_state, decode, encode, item, meta_key, name_id,
-	particle_id, particle_name, read_varint, varint,
+	self, BLOCK_PARTICLES, block_state, decode, encode, item, meta_key, particle_id, particle_name,
+	read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::{optional_state, record, spawn_object_data, tag_entries, world_event_data};
+use super::step_1_20::{object_data, optional_state, record, tag_entries, world_event_data};
 use crate::Session;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -270,7 +271,7 @@ fn carpet(entity: i32, color: i32) -> Client {
 			Slot::Default(
 				1,
 				new::slot_default::Ty {
-					item_id: id as i32,
+					item_id: ItemId(id as i32),
 					added_component_count: 0,
 					removed_component_count: 0,
 					components: vec![],
@@ -303,8 +304,8 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 	cx: &mut Session,
 ) -> Result<Vec<Client>> {
 	use old::entity_metadata_item::Ty as V;
-	let kind = common::entity_kind(cx, p.entity_id).unwrap_or_default();
-	let target_keys = keys(NEW, &kind).unwrap_or_default();
+	let kind = common::entity_kind(cx, OLD, p.entity_id).unwrap_or_default();
+	let target_keys = keys(NEW, common::translate("entities", OLD, NEW, &kind)).unwrap_or_default();
 	let source_keys = keys(OLD, &kind).unwrap_or_default();
 	let name_of = |key: u8| source_keys.get(key as usize).map(String::as_str);
 	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
@@ -416,9 +417,9 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
 	use new::entity_metadata_entry_value::Ty as V;
-	let kind = common::entity_kind(cx, p.entity_id).unwrap_or_default();
+	let kind = common::entity_kind(cx, NEW, p.entity_id).unwrap_or_default();
 	let source_keys = keys(NEW, &kind).unwrap_or_default();
-	let target_keys = keys(OLD, &kind).unwrap_or_default();
+	let target_keys = keys(OLD, common::translate("entities", NEW, OLD, &kind)).unwrap_or_default();
 	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
 	let mut out = Vec::with_capacity(p.metadata.len());
 	for e in p.metadata {
@@ -1144,7 +1145,7 @@ fn from_cost(item_id: i32, count: i32, components: Vec<new::slot_component::Ty>)
 	to_legacy(Slot::Default(
 		count as i8,
 		new::slot_default::Ty {
-			item_id,
+			item_id: ItemId(item_id),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -1157,7 +1158,7 @@ pub fn trails_trade_input_1_20_5_to_1_20_3(
 	v: new::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
 	_cx: &mut Session,
 ) -> Result<old::slot::Ty> {
-	Ok(from_cost(v.item_id, v.item_count, v.components))
+	Ok(from_cost(v.item_id.0, v.item_count, v.components))
 }
 
 pub fn trails_trade_input_2_1_20_5_to_1_20_3(
@@ -1165,7 +1166,7 @@ pub fn trails_trade_input_2_1_20_5_to_1_20_3(
 	_cx: &mut Session,
 ) -> Result<old::slot::Ty> {
 	Ok(v.map_or(old::slot::Ty::False, |v| {
-		from_cost(v.item_id, v.item_count, v.components)
+		from_cost(v.item_id.0, v.item_count, v.components)
 	}))
 }
 
@@ -1379,50 +1380,6 @@ arm!(
 );
 
 arm!(
-	trails_block_change_1_20_3_to_1_20_5,
-	Client,
-	BlockChange,
-	old::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(OLD, NEW, p.r#type);
-		p
-	}
-);
-
-arm!(
-	trails_block_change_1_20_5_to_1_20_3,
-	ClientOld,
-	BlockChange,
-	new::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(NEW, OLD, p.r#type);
-		p
-	}
-);
-
-arm!(
-	trails_block_action_1_20_3_to_1_20_5,
-	Client,
-	BlockAction,
-	old::play_to_client_packet_block_action::Ty,
-	|mut p, _cx| {
-		p.block_id = block(OLD, NEW, p.block_id).ok_or(Error::Dropped)?;
-		p
-	}
-);
-
-arm!(
-	trails_block_action_1_20_5_to_1_20_3,
-	ClientOld,
-	BlockAction,
-	new::play_to_client_packet_block_action::Ty,
-	|mut p, _cx| {
-		p.block_id = block(NEW, OLD, p.block_id).ok_or(Error::Dropped)?;
-		p
-	}
-);
-
-arm!(
 	trails_world_event_1_20_3_to_1_20_5,
 	Client,
 	WorldEvent,
@@ -1444,34 +1401,8 @@ arm!(
 	}
 );
 
-macro_rules! spawn_entity {
-	($name:ident, $root:ty, $src:ident, $from:expr_2021, $to:expr_2021) => {
-		arm!(
-			$name,
-			$root,
-			SpawnEntity,
-			$src::play_to_client_packet_spawn_entity::Ty,
-			|mut p, cx| {
-				common::spawned(cx, $from, p.entity_id, p.r#type);
-				let kind = crate::registry::names($from, "entities")
-					.and_then(|n| n.name(p.r#type as u32))
-					.unwrap_or_default();
-				p.object_data = spawn_object_data($from, $to, kind, p.object_data);
-				p.r#type = name_id("entities", $from, $to, p.r#type).ok_or(Error::Dropped)?;
-				p
-			}
-		);
-	};
-}
-
-spawn_entity!(trails_spawn_entity_1_20_3_to_1_20_5, Client, old, OLD, NEW);
-spawn_entity!(
-	trails_spawn_entity_1_20_5_to_1_20_3,
-	ClientOld,
-	new,
-	NEW,
-	OLD
-);
+object_data!(trails_object_data_1_20_3_to_1_20_5, old, OLD, NEW);
+object_data!(trails_object_data_1_20_5_to_1_20_3, new, NEW, OLD);
 
 arm!(
 	trails_set_cooldown_1_20_3_to_1_20_5,
@@ -1479,7 +1410,7 @@ arm!(
 	SetCooldown,
 	old::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = item(OLD, NEW, p.item_id).ok_or(Error::Dropped)?;
+		p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
 		p
 	}
 );
@@ -1490,7 +1421,7 @@ arm!(
 	SetCooldown,
 	new::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = item(NEW, OLD, p.item_id).ok_or(Error::Dropped)?;
+		p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
 		p
 	}
 );
@@ -1717,7 +1648,7 @@ arm!(
 	old::play_to_client_packet_entity_equipment::Ty,
 	|p, cx| {
 		let horse =
-			common::entity_kind(cx, p.entity_id).is_some_and(|k| HORSES.contains(&k.as_str()));
+			common::entity_kind(cx, OLD, p.entity_id).is_some_and(|k| HORSES.contains(&k.as_str()));
 		new::play_to_client_packet_entity_equipment::Ty {
 			entity_id: p.entity_id,
 			equipments: p
@@ -1808,7 +1739,7 @@ const LLAMAS: &[&str] = &["llama", "trader_llama"];
 fn swag(entity: i32, item: &Slot) -> Result<ClientOld> {
 	let color = match item {
 		Slot::Default(_, d) => registry::names(NEW, "items")
-			.and_then(|n| n.name(d.item_id as u32))
+			.and_then(|n| n.name(d.item_id.0 as u32))
 			.and_then(|n| n.strip_suffix("_carpet"))
 			.and_then(|c| items::DYES.iter().position(|d| *d == c))
 			.map_or(-1, |i| i as i32),
@@ -1829,7 +1760,7 @@ pub fn trails_entity_equipment_1_20_5_to_1_20_3(
 	p: new::play_to_client_packet_entity_equipment::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	let kind = common::entity_kind(cx, p.entity_id).unwrap_or_default();
+	let kind = common::entity_kind(cx, NEW, p.entity_id).unwrap_or_default();
 	let mut out = Vec::new();
 	let mut equipments = Vec::new();
 	for e in p.equipments {

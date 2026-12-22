@@ -1,5 +1,9 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{Root, convert};
 use bungeeoxide_converter::generated::convert::{v1_15_2, v1_16, v1_16_2, v1_17, v1_17_1};
 use bungeeoxide_converter::pds::{Input, Output, Result};
@@ -642,7 +646,7 @@ fn block_updates_follow_the_registries() {
 	let path = state(Version::V1_15_2, "minecraft:grass_path") as i32;
 	let p = C15::BlockChange(v1_15_2::play_to_client_packet_block_change::Ty {
 		location: v1_15_2::position::Ty { x: 1, y: 70, z: -3 },
-		r#type: path,
+		r#type: BlockState(path),
 	});
 	let C17::BlockChange(b) = one(up_15(
 		&p,
@@ -653,7 +657,7 @@ fn block_updates_follow_the_registries() {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_17, b.r#type as u32),
+		describe(Version::V1_17, b.r#type.0 as u32),
 		"minecraft:dirt_path"
 	);
 	assert_eq!(b.location.y, 70);
@@ -665,12 +669,12 @@ fn block_updates_follow_the_registries() {
 			v1_15_2::play_to_client_packet_multi_block_change_records_items::Ty {
 				horizontal_pos: 0x5a,
 				y: 3,
-				block_id: stone,
+				block_id: BlockState(stone),
 			},
 			v1_15_2::play_to_client_packet_multi_block_change_records_items::Ty {
 				horizontal_pos: 0x12,
 				y: 40,
-				block_id: path,
+				block_id: BlockState(path),
 			},
 		],
 	});
@@ -712,7 +716,7 @@ fn block_updates_follow_the_registries() {
 
 fn slot(version: Version, name: &str, count: i8) -> v1_15_2::slot::Ty {
 	v1_15_2::slot::Ty::True(v1_15_2::slot_true::Ty {
-		item_id: item(version, name),
+		item_id: ItemId(item(version, name)),
 		item_count: count,
 		nbt_data: None,
 	})
@@ -722,7 +726,7 @@ fn slot_name(version: Version, s: &v1_15_2::slot::Ty) -> String {
 	match s {
 		v1_15_2::slot::Ty::True(s) => registry::names(version, "items")
 			.unwrap()
-			.name(s.item_id as u32)
+			.name(s.item_id.0 as u32)
 			.unwrap()
 			.to_owned(),
 		v1_15_2::slot::Ty::False => "empty".to_owned(),
@@ -735,7 +739,7 @@ fn entities_and_metadata() {
 	let spawn = C15::SpawnEntity(v1_15_2::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 50,
 		object_uuid: 1,
-		r#type: entity(Version::V1_15_2, "arrow"),
+		r#type: EntityType(entity(Version::V1_15_2, "arrow")),
 		x: 0.5,
 		y: 65.0,
 		z: 0.5,
@@ -752,7 +756,7 @@ fn entities_and_metadata() {
 	)) else {
 		panic!()
 	};
-	assert_eq!(s.r#type, entity(Version::V1_17, "arrow"));
+	assert_eq!(s.r#type, EntityType(entity(Version::V1_17, "arrow")));
 	use v1_15_2::entity_metadata_item::Ty as M;
 	let entry =
 		|key: u8, r#type: i32, value: M| v1_15_2::entity_metadata_items::Ty { key, r#type, value };
@@ -787,7 +791,7 @@ fn entities_and_metadata() {
 	let pig = C15::SpawnEntityLiving(v1_15_2::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: 51,
 		entity_uuid: 2,
-		r#type: entity(Version::V1_15_2, "zombie_pigman"),
+		r#type: EntityType(entity(Version::V1_15_2, "zombie_pigman")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -804,7 +808,10 @@ fn entities_and_metadata() {
 	)) else {
 		panic!()
 	};
-	assert_eq!(s.r#type, entity(Version::V1_17, "zombified_piglin"));
+	assert_eq!(
+		s.r#type,
+		EntityType(entity(Version::V1_17, "zombified_piglin"))
+	);
 
 	let item_entity = C15::EntityMetadata(v1_15_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 52,
@@ -830,7 +837,7 @@ fn entities_and_metadata() {
 	let wolf = C15::SpawnEntityLiving(v1_15_2::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: 53,
 		entity_uuid: 3,
-		r#type: entity(Version::V1_15_2, "wolf"),
+		r#type: EntityType(entity(Version::V1_15_2, "wolf")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -968,7 +975,7 @@ fn lightning_becomes_an_entity() {
 	};
 	assert_eq!(
 		(s.r#type, s.y),
-		(entity(Version::V1_16, "lightning_bolt"), 2.0)
+		(EntityType(entity(Version::V1_16, "lightning_bolt")), 2.0)
 	);
 }
 
@@ -1048,7 +1055,7 @@ fn items_particles_and_sounds() {
 	assert!(id > 631);
 	let p = v1_16::play_to_client_packet::Ty::SoundEffect(
 		v1_16::play_to_client_packet_sound_effect::Ty {
-			sound_id: id,
+			sound_id: SoundId(id),
 			sound_category: 0,
 			x: 8,
 			y: 512,
@@ -1067,7 +1074,7 @@ fn items_particles_and_sounds() {
 	let C162::SoundEffect(s) = dec(&out[0], v1_16_2::play_to_client_packet::deserialize) else {
 		panic!()
 	};
-	assert_eq!(s.sound_id, id + 7);
+	assert_eq!(s.sound_id, SoundId(id + 7));
 	let out = run(
 		Root::PlayToClient,
 		Version::V1_16_1,
@@ -1081,7 +1088,7 @@ fn items_particles_and_sounds() {
 	assert_eq!(
 		registry::names(Version::V1_17, "sounds")
 			.unwrap()
-			.name(s.sound_id as u32),
+			.name(s.sound_id.0 as u32),
 		Some("entity.player.levelup")
 	);
 }
@@ -1647,7 +1654,7 @@ fn sections(c: &v1_16_2::play_to_client_packet_map_chunk::Ty) -> Vec<Vec<u32>> {
 fn block_change_17(x: i32, y: i32, z: i32, text: &str) -> C17 {
 	C17::BlockChange(v1_17::play_to_client_packet_block_change::Ty {
 		location: v1_17::position::Ty { x, y: y as i16, z },
-		r#type: state(Version::V1_17, text) as i32,
+		r#type: BlockState(state(Version::V1_17, text) as i32),
 	})
 }
 
@@ -1655,7 +1662,7 @@ fn mob_17(id: i32, y: f64) -> C17 {
 	C17::SpawnEntityLiving(v1_17::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: id,
 		entity_uuid: id as u128,
-		r#type: entity(Version::V1_17, "cow"),
+		r#type: EntityType(entity(Version::V1_17, "cow")),
 		x: 1.0,
 		y,
 		z: 1.0,
@@ -1716,7 +1723,7 @@ fn tall_worlds_switch_windows_on_server_teleports() {
 		panic!()
 	};
 	assert_eq!(
-		(b.location.y, describe(Version::V1_16_2, b.r#type as u32)),
+		(b.location.y, describe(Version::V1_16_2, b.r#type.0 as u32)),
 		(0, expected_block(8))
 	);
 	let C162::BlockChange(b) = one(down_17(
@@ -1726,7 +1733,7 @@ fn tall_worlds_switch_windows_on_server_teleports() {
 		panic!()
 	};
 	assert_eq!(
-		(b.location.y, b.r#type as u32),
+		(b.location.y, b.r#type.0 as u32),
 		(36, state(Version::V1_16_2, "minecraft:stone"))
 	);
 
@@ -2010,7 +2017,7 @@ fn window_floors_show_the_ground_below() {
 	)) else {
 		panic!()
 	};
-	assert_eq!((b.location.y, b.r#type as u32), (0, floor));
+	assert_eq!((b.location.y, b.r#type.0 as u32), (0, floor));
 	let C162::BlockChange(b) = one(down_17(
 		&block_change_17(3, 0, 4, "minecraft:stone"),
 		&mut cx,
@@ -2018,14 +2025,14 @@ fn window_floors_show_the_ground_below() {
 		panic!()
 	};
 	assert_eq!(
-		(b.location.y, b.r#type as u32),
+		(b.location.y, b.r#type.0 as u32),
 		(0, state(Version::V1_16_2, "minecraft:stone"))
 	);
 	let C162::BlockChange(b) = one(down_17(&block_change_17(3, 0, 4, "minecraft:air"), &mut cx))
 	else {
 		panic!()
 	};
-	assert_eq!((b.location.y, b.r#type as u32), (0, floor));
+	assert_eq!((b.location.y, b.r#type.0 as u32), (0, floor));
 	let C162::BlockChange(b) = one(down_17(
 		&block_change_17(3, 5, 4, "minecraft:stone"),
 		&mut cx,
@@ -2183,7 +2190,7 @@ fn short_worlds_are_not_shifted() {
 	assert_eq!(p.y, 200.0);
 	let change = C17::BlockChange(v1_17::play_to_client_packet_block_change::Ty {
 		location: v1_17::position::Ty { x: 3, y: 5, z: 4 },
-		r#type: state(Version::V1_17, "minecraft:stone") as i32,
+		r#type: BlockState(state(Version::V1_17, "minecraft:stone") as i32),
 	});
 	let C162::BlockChange(b) = one(down_17(&change, &mut cx)) else {
 		panic!()
@@ -2207,7 +2214,7 @@ fn down_16(p: &C16, cx: &mut Session) -> Vec<C15> {
 fn block_change_15(text: &str) -> C15 {
 	C15::BlockChange(v1_15_2::play_to_client_packet_block_change::Ty {
 		location: v1_15_2::position::Ty { x: 0, y: 64, z: 0 },
-		r#type: state(Version::V1_15_2, text) as i32,
+		r#type: BlockState(state(Version::V1_15_2, text) as i32),
 	})
 }
 
@@ -2226,14 +2233,14 @@ fn changed_block_properties() {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_16, b.r#type as u32),
+		describe(Version::V1_16, b.r#type.0 as u32),
 		"minecraft:cobblestone_wall[east=low,north=none,south=low,up=true,waterlogged=false,west=none]"
 	);
 	let C15::BlockChange(b) = one(down_16(&C16::BlockChange(b), &mut cx)) else {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_15_2, b.r#type as u32),
+		describe(Version::V1_15_2, b.r#type.0 as u32),
 		"minecraft:cobblestone_wall[east=true,north=false,south=true,up=true,waterlogged=false,west=false]"
 	);
 	let jigsaw = block_change_15("minecraft:jigsaw[facing=up]");
@@ -2246,7 +2253,7 @@ fn changed_block_properties() {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_16, b.r#type as u32),
+		describe(Version::V1_16, b.r#type.0 as u32),
 		"minecraft:jigsaw[orientation=up_north]"
 	);
 	let cauldron = block_change_15("minecraft:cauldron[level=2]");
@@ -2259,29 +2266,29 @@ fn changed_block_properties() {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_17, b.r#type as u32),
+		describe(Version::V1_17, b.r#type.0 as u32),
 		"minecraft:water_cauldron[level=2]"
 	);
 	let lava = C17::BlockChange(v1_17::play_to_client_packet_block_change::Ty {
 		location: v1_17::position::Ty { x: 0, y: 64, z: 0 },
-		r#type: state(Version::V1_17, "minecraft:lava_cauldron") as i32,
+		r#type: BlockState(state(Version::V1_17, "minecraft:lava_cauldron") as i32),
 	});
 	let C162::BlockChange(b) = one(down_17(&lava, &mut cx)) else {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_16_2, b.r#type as u32),
+		describe(Version::V1_16_2, b.r#type.0 as u32),
 		"minecraft:cauldron[level=3]"
 	);
 	let deepslate = C17::BlockChange(v1_17::play_to_client_packet_block_change::Ty {
 		location: v1_17::position::Ty { x: 0, y: 64, z: 0 },
-		r#type: state(Version::V1_17, "minecraft:deepslate[axis=y]") as i32,
+		r#type: BlockState(state(Version::V1_17, "minecraft:deepslate[axis=y]") as i32),
 	});
 	let C162::BlockChange(b) = one(down_17(&deepslate, &mut cx)) else {
 		panic!()
 	};
 	assert_eq!(
-		describe(Version::V1_16_2, b.r#type as u32),
+		describe(Version::V1_16_2, b.r#type.0 as u32),
 		"minecraft:blackstone"
 	);
 }
@@ -2335,7 +2342,7 @@ fn newer_entities_are_substituted() {
 	let goat = C17::SpawnEntityLiving(v1_17::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: 80,
 		entity_uuid: 3,
-		r#type: entity(Version::V1_17, "goat"),
+		r#type: EntityType(entity(Version::V1_17, "goat")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -2347,7 +2354,7 @@ fn newer_entities_are_substituted() {
 	let C162::SpawnEntityLiving(g) = one(down_17(&goat, &mut cx)) else {
 		panic!()
 	};
-	assert_eq!(g.r#type, entity(Version::V1_16_2, "sheep"));
+	assert_eq!(g.r#type, EntityType(entity(Version::V1_16_2, "sheep")));
 	use v1_17::entity_metadata_item::Ty as M;
 	let entry =
 		|key: u8, r#type: i32, value: M| v1_17::entity_metadata_items::Ty { key, r#type, value };
@@ -2366,7 +2373,7 @@ fn newer_entities_are_substituted() {
 	let marker = C17::SpawnEntity(v1_17::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 81,
 		object_uuid: 4,
-		r#type: entity(Version::V1_17, "glow_item_frame"),
+		r#type: EntityType(entity(Version::V1_17, "glow_item_frame")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -2380,12 +2387,12 @@ fn newer_entities_are_substituted() {
 	};
 	assert_eq!(
 		(f.r#type, f.object_data),
-		(entity(Version::V1_16_2, "item_frame"), 2)
+		(EntityType(entity(Version::V1_16_2, "item_frame")), 2)
 	);
 	let frame = C15::SpawnEntity(v1_15_2::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 82,
 		object_uuid: 5,
-		r#type: entity(Version::V1_15_2, "item_frame"),
+		r#type: EntityType(entity(Version::V1_15_2, "item_frame")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,

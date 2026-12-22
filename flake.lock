@@ -104,10 +104,10 @@
         "shelly": "shelly"
       },
       "locked": {
-        "lastModified": 1797951790,
+        "lastModified": 1797956762,
         "owner": "deltarocks",
         "repo": "pds2",
-        "rev": "86a79f3c81a66af92eccce4850acfad3f35b1933",
+        "rev": "a619066f65e556621cbfb2d3e0e67ec26de61a28",
         "type": "github"
       },
       "original": {

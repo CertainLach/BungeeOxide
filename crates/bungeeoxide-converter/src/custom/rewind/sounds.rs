@@ -1,4 +1,4 @@
-use crate::generated::convert::{Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12};
+use crate::generated::convert::{Version, v1_8, v1_9};
 use crate::pds::convert::{Error, Result};
 use crate::registry;
 use crate::session::Session;
@@ -35,14 +35,6 @@ const HOSTILE: &[&str] = &[
 fn rename(name: &str, from: Version, to: Version) -> Option<&'static str> {
 	let id = registry::names(from, "sounds")?.id(name)?;
 	registry::names(to, "sounds")?.name(registry::remap_name("sounds", from, to, id)?)
-}
-
-fn remap(id: i32, from: Version, to: Version) -> Result<i32> {
-	u32::try_from(id)
-		.ok()
-		.and_then(|id| registry::remap_name("sounds", from, to, id))
-		.map(|id| id as i32)
-		.ok_or(Error::Dropped)
 }
 
 fn category(name: &str) -> i32 {
@@ -90,7 +82,7 @@ pub fn legacy_sound_name_1_8(
 	let vanilla = Version::ALL
 		.iter()
 		.any(|v| registry::names(*v, "sounds").is_some_and(|n| n.id(&src.sound_name).is_some()));
-	match registry::sound_fallback(&src.sound_name, Version::V1_8) {
+	match registry::translate("sounds", Version::LATEST, Version::V1_8, &src.sound_name) {
 		Some(name) => Ok(name.to_owned()),
 		None if vanilla => Err(Error::Dropped),
 		None => Ok(src.sound_name.clone()),
@@ -101,7 +93,7 @@ pub fn legacy_down_sound_effect_1_8(
 	p: v1_9::play_to_client_packet_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	let name = u32::try_from(p.sound_id)
+	let name = u32::try_from(p.sound_id.0)
 		.ok()
 		.and_then(|id| registry::remap_name("sounds", Version::V1_9, Version::V1_8, id))
 		.and_then(|id| registry::names(Version::V1_8, "sounds")?.name(id));
@@ -116,23 +108,4 @@ pub fn legacy_down_sound_effect_1_8(
 			pitch: p.pitch,
 		},
 	)])
-}
-
-macro_rules! sound_ids {
-	($($old:ident $a:ident => $new:ident $b:ident: $up:ident, $down:ident;)*) => {$(
-		pub fn $up(src: &$old::play_to_client_packet_sound_effect::Ty, _cx: &mut Session) -> Result<i32> {
-			remap(src.sound_id, Version::$a, Version::$b)
-		}
-
-		pub fn $down(src: &$new::play_to_client_packet_sound_effect::Ty, _cx: &mut Session) -> Result<i32> {
-			remap(src.sound_id, Version::$b, Version::$a)
-		}
-	)*};
-}
-
-sound_ids! {
-	v1_9_2 V1_9_2 => v1_9_4 V1_9_4: legacy_sound_id_1_9_4, legacy_sound_id_down_1_9_2;
-	v1_9_4 V1_9_4 => v1_10 V1_10: legacy_sound_id_1_10, legacy_sound_id_down_1_9_4;
-	v1_10 V1_10 => v1_11 V1_11: legacy_sound_id_1_11, legacy_sound_id_down_1_10;
-	v1_11 V1_11 => v1_12 V1_12: legacy_sound_id_1_12, legacy_sound_id_down_1_11;
 }

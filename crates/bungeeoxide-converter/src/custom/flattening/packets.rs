@@ -11,6 +11,7 @@ use super::text::{
 };
 use super::wire::{Reader, put as put_value, put_string, put_varint};
 use super::world::{item_of_legacy, sound_name_down};
+use crate::custom::ids::{ItemId, LegacyItem};
 use crate::generated::convert::{Root, v1_12_2 as a, v1_13 as b};
 use crate::pds::Output;
 use crate::pds::convert::{Error, Result};
@@ -1573,11 +1574,11 @@ pub fn flattening_set_cooldown_1_13(
 	p: a::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	Ok(item_of_legacy(p.item_id)
+	Ok(item_of_legacy(p.item.id as i32)
 		.into_iter()
 		.map(|item_id| {
 			Client13::SetCooldown(b::play_to_client_packet_set_cooldown::Ty {
-				item_id,
+				item_id: ItemId(item_id),
 				cooldown_ticks: p.cooldown_ticks,
 			})
 		})
@@ -1588,12 +1589,15 @@ pub fn flattening_set_cooldown_1_12_2(
 	p: b::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client12>> {
-	let Some((id, _)) = legacy_of_item(p.item_id.max(0) as u32) else {
+	let Some((id, _)) = legacy_of_item(p.item_id.0.max(0) as u32) else {
 		return Ok(vec![]);
 	};
 	Ok(vec![Client12::SetCooldown(
 		a::play_to_client_packet_set_cooldown::Ty {
-			item_id: id as i32,
+			item: LegacyItem {
+				id: id as i16,
+				damage: 0,
+			},
 			cooldown_ticks: p.cooldown_ticks,
 		},
 	)])

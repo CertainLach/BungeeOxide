@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemPotionEffect {
-	pub id: ::bungeeoxide_minecraft_root::Varint,
+	pub id: ::bungeeoxide_minecraft_v1_18_2::EffectId,
 	pub details: super::ItemEffectDetail,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
+	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.id, output)?;
 	super::item_effect_detail::serialize_guarded_bytes(&_0.details, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_id = ::bungeeoxide_minecraft_v1_18_2::effect_id::deserialize_bytes(input)?;
 	let f_details = super::item_effect_detail::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
 		id: f_id,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.id)
+	::bungeeoxide_minecraft_v1_18_2::effect_id::size_of_bytes(&_0.id)
 		+ super::item_effect_detail::size_of_bytes(&_0.details)
 }
 

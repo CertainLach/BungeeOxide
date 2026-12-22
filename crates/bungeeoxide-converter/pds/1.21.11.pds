@@ -39,6 +39,41 @@ import(
 	union,
 );
 
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(EntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockState) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(ItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ArmorTrimMaterial) => container {
 	field(assetBase) => string;
 
@@ -221,7 +256,7 @@ def(DebugSubscriptionEvent) => union(Tag: varint) {
 	variant(EntityBlockIntersections, match: 6) => varint;
 
 	variant(BeeHives, match: 7) => container {
-		field(type) => varint;
+		field(type) => BlockId;
 
 		field(occupantCount) => varint;
 
@@ -325,7 +360,7 @@ def(DebugSubscriptionUpdate) => union(Tag: varint) {
 	variant(EntityBlockIntersections, match: 6) => option => varint;
 
 	variant(BeeHives, match: 7) => option => container {
-		field(type) => varint;
+		field(type) => BlockId;
 
 		field(occupantCount) => varint;
 
@@ -384,7 +419,7 @@ def(GlobalPos) => container {
 };
 
 def(HashedSlot) => container {
-	field(itemId) => varint;
+	field(itemId) => ItemId;
 
 	field(itemCount) => varint;
 
@@ -504,7 +539,7 @@ def(ItemFireworkExplosion) => container {
 };
 
 def(ItemPotionEffect) => container {
-	field(id) => varint;
+	field(id) => EffectId;
 
 	field(details) => ItemEffectDetail;
 };
@@ -622,7 +657,7 @@ def(PartialResolvableProfile) => container {
 def(Particle) => union(Tag: varint) {
 	variant(angry_villager, match: 0);
 
-	variant(block, match: 1) => varint;
+	variant(block, match: 1) => BlockState;
 
 	variant(falling_lava, match: 10);
 
@@ -644,7 +679,7 @@ def(Particle) => union(Tag: varint) {
 
 	variant(vault_connection, match: 108);
 
-	variant(dust_pillar, match: 109) => varint;
+	variant(dust_pillar, match: 109) => BlockState;
 
 	variant(landing_lava, match: 11);
 
@@ -654,7 +689,7 @@ def(Particle) => union(Tag: varint) {
 
 	variant(trial_omen, match: 112);
 
-	variant(block_crumble, match: 113) => varint;
+	variant(block_crumble, match: 113) => BlockState;
 
 	variant(firefly, match: 114) => void;
 
@@ -688,7 +723,7 @@ def(Particle) => union(Tag: varint) {
 
 	variant(enchant, match: 19);
 
-	variant(block_marker, match: 2) => varint;
+	variant(block_marker, match: 2) => BlockState;
 
 	variant(end_rod, match: 20);
 
@@ -708,7 +743,7 @@ def(Particle) => union(Tag: varint) {
 
 	variant(sonic_boom, match: 28);
 
-	variant(falling_dust, match: 29) => varint;
+	variant(falling_dust, match: 29) => BlockState;
 
 	variant(bubble, match: 3);
 
@@ -975,7 +1010,7 @@ def(Slot) => union(Tag: varint) {
 	variant(v0, match: 0) => void;
 
 	default => container {
-		field(itemId) => varint;
+		field(itemId) => ItemId;
 
 		field(addedComponentCount) => varint;
 
@@ -1367,7 +1402,7 @@ def(SlotComponent) => union(Tag: varint) {
 	variant(potion_duration_scale, match: 50) => f32;
 
 	variant(suspicious_stew_effects, match: 51) => array(Count: varint) => container {
-		field(effect) => varint;
+		field(effect) => EffectId;
 
 		field(duration) => varint;
 	};
@@ -1401,7 +1436,7 @@ def(SlotComponent) => union(Tag: varint) {
 	variant(debug_stick_state, match: 55) => anonymousNbt;
 
 	variant(entity_data, match: 56) => container {
-		field(type) => varint;
+		field(type) => EntityType;
 
 		field(data) => anonymousNbt;
 	};
@@ -1481,7 +1516,7 @@ def(SlotComponent) => union(Tag: varint) {
 	};
 
 	variant(bees, match: 75) => array(Count: varint) => container {
-		field(type) => varint;
+		field(type) => EntityType;
 
 		field(nbtData) => anonymousNbt;
 
@@ -1780,7 +1815,7 @@ def(UntrustedSlot) => container {
 		variant(v0, match: 0) => void;
 
 		default => container {
-			field(itemId) => varint;
+			field(itemId) => ItemId;
 
 			field(addedComponentCount) => varint;
 
@@ -2810,7 +2845,7 @@ namespace(play) {
 
 			variant(any_fuel, match: 1) => void;
 
-			variant(item, match: 2) => varint;
+			variant(item, match: 2) => ItemId;
 
 			variant(item_stack, match: 3) => Slot;
 
@@ -3242,7 +3277,7 @@ namespace(play) {
 
 			field(byte2) => u8;
 
-			field(blockId) => varint;
+			field(blockId) => BlockId;
 		};
 
 		def(packet_block_break_animation) => container {
@@ -3256,7 +3291,7 @@ namespace(play) {
 		def(packet_block_change) => container {
 			field(location) => position;
 
-			field(type) => varint;
+			field(type) => BlockState;
 		};
 
 		def(packet_boss_bar) => container {
@@ -3395,7 +3430,7 @@ namespace(play) {
 			field(recipes) => array(Count: varint) => container {
 				field(name) => string;
 
-				field(items) => array(Count: varint) => varint;
+				field(items) => array(Count: varint) => ItemId;
 			};
 
 			field(stoneCutterRecipes) => array(Count: varint) => container {
@@ -3430,7 +3465,7 @@ namespace(play) {
 		def(packet_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => varint;
+			field(effectId) => EffectId;
 
 			field(amplifier) => varint;
 
@@ -4148,7 +4183,7 @@ namespace(play) {
 		def(packet_remove_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => varint;
+			field(effectId) => EffectId;
 		};
 
 		def(packet_reset_score) => container {
@@ -4320,7 +4355,7 @@ namespace(play) {
 
 			field(objectUUID) => UUID;
 
-			field(type) => varint;
+			field(type) => EntityType;
 
 			field(x) => f64;
 
@@ -4582,7 +4617,7 @@ namespace(play) {
 
 			field(trades) => array(Count: varint) => container {
 				field(inputItem1) => container {
-					field(itemId) => varint;
+					field(itemId) => ItemId;
 
 					field(itemCount) => varint;
 
@@ -4592,7 +4627,7 @@ namespace(play) {
 				field(outputItem) => Slot;
 
 				field(inputItem2) => option => container {
-					field(itemId) => varint;
+					field(itemId) => ItemId;
 
 					field(itemCount) => varint;
 
@@ -5188,9 +5223,9 @@ namespace(play) {
 		def(packet_select_trade) => varint;
 
 		def(packet_set_beacon_effect) => container {
-			field(primary_effect) => option => varint;
+			field(primary_effect) => option => EffectId;
 
-			field(secondary_effect) => option => varint;
+			field(secondary_effect) => option => EffectId;
 		};
 
 		def(packet_set_creative_slot) => container {

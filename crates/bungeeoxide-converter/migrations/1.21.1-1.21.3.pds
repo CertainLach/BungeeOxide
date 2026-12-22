@@ -8,15 +8,10 @@ updated(Particle) {
 	added(trail, down: custom(tricky_trail_down_1_21_1));
 	converted(dust, up: custom(tricky_dust_1_21_3), down: custom(tricky_dust_down_1_21_1));
 	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: custom(tricky_dust_transition_down_1_21_1));
-	converted(block, up: custom(tricky_particle_block_1_21_3), down: custom(tricky_particle_block_down_1_21_1));
-	converted(block_marker, up: custom(tricky_particle_block_marker_1_21_3), down: custom(tricky_particle_block_marker_down_1_21_1));
-	converted(falling_dust, up: custom(tricky_particle_falling_dust_1_21_3), down: custom(tricky_particle_falling_dust_down_1_21_1));
-	converted(dust_pillar, up: custom(tricky_particle_dust_pillar_1_21_3), down: custom(tricky_particle_dust_pillar_down_1_21_1));
 };
 
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(tricky_item_id_1_21_3), down: custom(tricky_item_id_down_1_21_1));
 		converted(addedComponentCount, down: custom(tricky_added_components_down_1_21_1));
 		converted(removedComponentCount, down: custom(tricky_removed_components_down_1_21_1));
 	};
@@ -216,12 +211,10 @@ namespace(play) {
 			updated(trades) {
 				updated(items) {
 					updated(inputItem1) {
-						converted(itemId, up: custom(tricky_trade_item_1_21_3), down: custom(tricky_trade_item_down_1_21_1));
 						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_21_1));
 					};
 					updated(inputItem2) {
 						updated(value) {
-							converted(itemId, up: custom(tricky_trade_item2_1_21_3), down: custom(tricky_trade_item2_down_1_21_1));
 							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_21_1));
 						};
 					};
@@ -239,12 +232,7 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity) {
-			converted(type, up: custom(tricky_entity_type_1_21_3));
 			converted(objectData, up: custom(tricky_object_data_1_21_3));
-		};
-
-		updated(packet_block_change) {
-			converted(type, up: custom(tricky_block_change_1_21_3), down: custom(tricky_block_change_down_1_21_1));
 		};
 
 		updated(packet_multi_block_change) {

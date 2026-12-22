@@ -9,6 +9,7 @@ use super::blocks::{
 use super::nbtx::{self, children, root};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::wire::{Reader, put as put_value};
+use crate::custom::ids::{ItemId, LegacyItem};
 use crate::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_1 as c, v1_13_2 as d};
 use crate::pds::convert::Result;
 use crate::registry;
@@ -30,52 +31,6 @@ const LEGACY_ENCHANTMENT: &str = "pds2:legacy_";
 fn damageable(id: i16) -> bool {
 	matches!(id, 256..=259 | 261 | 267..=279 | 283..=286 | 290..=294 | 298..=317 | 346 | 359 | 398 | 442 | 443)
 }
-
-pub(super) const SPAWN_EGGS: &[(&str, &str)] = &[
-	("bat", "bat"),
-	("blaze", "blaze"),
-	("cave_spider", "cave_spider"),
-	("chicken", "chicken"),
-	("cow", "cow"),
-	("creeper", "creeper"),
-	("donkey", "donkey"),
-	("elder_guardian", "elder_guardian"),
-	("enderman", "enderman"),
-	("endermite", "endermite"),
-	("evocation_illager", "evoker"),
-	("ghast", "ghast"),
-	("guardian", "guardian"),
-	("horse", "horse"),
-	("husk", "husk"),
-	("llama", "llama"),
-	("magma_cube", "magma_cube"),
-	("mooshroom", "mooshroom"),
-	("mule", "mule"),
-	("ocelot", "ocelot"),
-	("parrot", "parrot"),
-	("pig", "pig"),
-	("polar_bear", "polar_bear"),
-	("rabbit", "rabbit"),
-	("sheep", "sheep"),
-	("shulker", "shulker"),
-	("silverfish", "silverfish"),
-	("skeleton", "skeleton"),
-	("skeleton_horse", "skeleton_horse"),
-	("slime", "slime"),
-	("spider", "spider"),
-	("squid", "squid"),
-	("stray", "stray"),
-	("vex", "vex"),
-	("villager", "villager"),
-	("vindication_illager", "vindicator"),
-	("witch", "witch"),
-	("wither_skeleton", "wither_skeleton"),
-	("wolf", "wolf"),
-	("zombie", "zombie"),
-	("zombie_horse", "zombie_horse"),
-	("zombie_pigman", "zombie_pigman"),
-	("zombie_villager", "zombie_villager"),
-];
 
 fn strip(s: &str) -> &str {
 	s.strip_prefix("minecraft:").unwrap_or(s)
@@ -111,9 +66,20 @@ pub(super) fn legacy_of_item(id: u32) -> Option<(i16, i16)> {
 		.copied()
 }
 
+pub(super) fn flat_item(id: u32) -> Option<u32> {
+	let id = i16::try_from(id).ok()?;
+	(0..16).find_map(|meta| legacy_item(id, meta))
+}
+
+pub(super) fn legacy_id(id: u32) -> Option<u32> {
+	let (old, _) = legacy_of_item(id).or_else(|| substitute_of_item(id))?;
+	u32::try_from(old).ok()
+}
+
 fn substitute_of_item(id: u32) -> Option<(i16, i16)> {
 	let name = new_items().name(id)?;
-	legacy_of_item(new_items().id(super::fallback::item(name)?)?)
+	let substitute = registry::conversions::target("items", super::blocks::FLAT, OLD, name)?;
+	legacy_of_item(new_items().id(substitute)?)
 }
 
 fn pretty(name: &str) -> String {
@@ -136,12 +102,14 @@ fn spawn_egg(tag: &mut Vec<Entry>, damage: i16) -> u32 {
 			.and_then(Payload::as_str)
 			.map(|s| strip(s).to_owned())
 	});
-	let entity = from_tag
-		.clone()
-		.or_else(|| super::entities::legacy_mob_name(damage as i32).map(str::to_owned));
+	let entity = from_tag.clone().or_else(|| {
+		registry::names(OLD, "entities")?
+			.name(damage as u32)
+			.map(str::to_owned)
+	});
 	let Some(egg) = entity
-		.and_then(|e| SPAWN_EGGS.iter().find(|(old, _)| *old == e))
-		.and_then(|(_, egg)| item_named(&format!("{egg}_spawn_egg")))
+		.and_then(|e| registry::translate("entities", OLD, super::blocks::FLAT, &e))
+		.and_then(|egg| item_named(&format!("{egg}_spawn_egg")))
 	else {
 		return bat();
 	};
@@ -443,10 +411,8 @@ pub(super) fn item_down(id: i16, nbt: Option<Entry>) -> (i16, i16, Option<Entry>
 			let name = new_items().name(id.max(0) as u32).unwrap_or("stone");
 			match name.strip_suffix("_spawn_egg") {
 				Some(egg) => {
-					let entity = SPAWN_EGGS
-						.iter()
-						.find(|(_, e)| *e == egg)
-						.map_or(egg, |(old, _)| *old);
+					let entity = registry::translate("entities", super::blocks::FLAT, OLD, egg)
+						.unwrap_or(egg);
 					let mut entity_tag = match tag.take("EntityTag") {
 						Some(Payload::Compound(c)) => c,
 						_ => Vec::new(),
@@ -540,15 +506,13 @@ pub(super) fn item_down(id: i16, nbt: Option<Entry>) -> (i16, i16, Option<Entry>
 
 pub(super) fn slot_up(v: a::slot::Ty) -> b::slot::Ty {
 	match v {
-		a::slot::Ty::Default(id, s) => {
-			let (id, nbt_data) = item_up(id, s.item_damage, s.nbt_data);
-			b::slot::Ty::Default(
-				id,
-				b::slot_default::Ty {
-					item_count: s.item_count,
-					nbt_data,
-				},
-			)
+		a::slot::Ty::Default(s) => {
+			let (id, nbt_data) = item_up(s.item.id, s.item.damage, s.nbt_data);
+			b::slot::Ty::Default(b::slot_default::Ty {
+				item_id: ItemId(id.into()),
+				item_count: s.item_count,
+				nbt_data,
+			})
 		}
 		_ => b::slot::Ty::_1,
 	}
@@ -556,16 +520,13 @@ pub(super) fn slot_up(v: a::slot::Ty) -> b::slot::Ty {
 
 pub(super) fn slot_down(v: b::slot::Ty) -> a::slot::Ty {
 	match v {
-		b::slot::Ty::Default(id, s) => {
-			let (id, item_damage, nbt_data) = item_down(id, s.nbt_data);
-			a::slot::Ty::Default(
-				id,
-				a::slot_default::Ty {
-					item_count: s.item_count,
-					item_damage,
-					nbt_data,
-				},
-			)
+		b::slot::Ty::Default(s) => {
+			let (id, damage, nbt_data) = item_down(s.item_id.0 as i16, s.nbt_data);
+			a::slot::Ty::Default(a::slot_default::Ty {
+				item_count: s.item_count,
+				item: LegacyItem { id, damage },
+				nbt_data,
+			})
 		}
 		_ => a::slot::Ty::_1,
 	}
@@ -584,7 +545,7 @@ fn later_items() -> &'static registry::Names {
 }
 
 pub(super) fn slot_later(v: b::slot::Ty) -> c::slot::Ty {
-	let b::slot::Ty::Default(id, s) = v else {
+	let b::slot::Ty::Default(s) = v else {
 		return c::slot::Ty::_1;
 	};
 	let mut tag = children(s.nbt_data);
@@ -593,39 +554,41 @@ pub(super) fn slot_later(v: b::slot::Ty) -> c::slot::Ty {
 		.as_ref()
 		.and_then(Payload::as_str)
 		.and_then(|n| later_items().id(n));
-	match restored.map(|i| i as i32).or_else(|| item_later(id as i32)) {
-		Some(id) => c::slot::Ty::Default(
-			id as i16,
-			c::slot_default::Ty {
-				item_count: s.item_count,
-				nbt_data: root(tag),
-			},
-		),
+	match restored
+		.map(|i| i as i32)
+		.or_else(|| item_later(s.item_id.0))
+	{
+		Some(id) => c::slot::Ty::Default(c::slot_default::Ty {
+			item_id: ItemId(id),
+			item_count: s.item_count,
+			nbt_data: root(tag),
+		}),
 		None => c::slot::Ty::_1,
 	}
 }
 
 pub(super) fn slot_earlier(v: c::slot::Ty) -> b::slot::Ty {
-	let c::slot::Ty::Default(id, s) = v else {
+	let c::slot::Ty::Default(mut s) = v else {
 		return b::slot::Ty::_1;
 	};
-	let name = later_items().name(id.max(0) as u32).unwrap_or("stone");
+	let name = later_items()
+		.name(s.item_id.0.max(0) as u32)
+		.unwrap_or("stone");
 	if let Some(same) = item_named(name) {
-		return b::slot::Ty::Default(same as i16, s);
+		s.item_id = ItemId(same as i32);
+		return b::slot::Ty::Default(s);
 	}
-	let substitute = item_earlier(id as i32)
+	let substitute = item_earlier(s.item_id.0)
 		.map(|i| i as u32)
 		.or_else(|| item_named("stone"))
 		.unwrap_or(1);
 	let mut tag = children(s.nbt_data);
 	tag.put(LATER_FLAT, Payload::String(format!("minecraft:{name}")));
-	b::slot::Ty::Default(
-		substitute as i16,
-		b::slot_default::Ty {
-			item_count: s.item_count,
-			nbt_data: root(tag),
-		},
-	)
+	b::slot::Ty::Default(b::slot_default::Ty {
+		item_id: ItemId(substitute as i32),
+		item_count: s.item_count,
+		nbt_data: root(tag),
+	})
 }
 
 pub fn flattening_item_ids_1_13_1(v: b::slot::Ty, _cx: &mut Session) -> Result<c::slot::Ty> {
@@ -638,8 +601,8 @@ pub fn flattening_item_ids_1_13(v: c::slot::Ty, _cx: &mut Session) -> Result<b::
 
 fn present(v: c::slot::Ty) -> d::slot::Ty {
 	match v {
-		c::slot::Ty::Default(id, s) if id >= 0 => d::slot::Ty::True(d::slot_true::Ty {
-			item_id: id as i32,
+		c::slot::Ty::Default(s) if s.item_id.0 >= 0 => d::slot::Ty::True(d::slot_true::Ty {
+			item_id: s.item_id,
 			item_count: s.item_count,
 			nbt_data: s.nbt_data,
 		}),
@@ -649,13 +612,11 @@ fn present(v: c::slot::Ty) -> d::slot::Ty {
 
 fn absent(v: d::slot::Ty) -> c::slot::Ty {
 	match v {
-		d::slot::Ty::True(s) => c::slot::Ty::Default(
-			s.item_id as i16,
-			c::slot_default::Ty {
-				item_count: s.item_count,
-				nbt_data: s.nbt_data,
-			},
-		),
+		d::slot::Ty::True(s) => c::slot::Ty::Default(c::slot_default::Ty {
+			item_id: s.item_id,
+			item_count: s.item_count,
+			nbt_data: s.nbt_data,
+		}),
 		d::slot::Ty::False => c::slot::Ty::_1,
 	}
 }

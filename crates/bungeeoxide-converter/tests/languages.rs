@@ -1,3 +1,4 @@
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_0_1, v1_5_2, v1_8, v1_12_2, v1_16, v1_21_11, v26_1 as z,
 };
@@ -333,7 +334,7 @@ fn sword(name: Value) -> z::play_to_client_packet::Ty {
 	let item = z::slot::Ty::Default(
 		1,
 		z::slot_default::Ty {
-			item_id: id,
+			item_id: ItemId(id),
 			added_component_count: 1,
 			removed_component_count: 0,
 			components: vec![z::slot_component::Ty::CustomName(text(name))],

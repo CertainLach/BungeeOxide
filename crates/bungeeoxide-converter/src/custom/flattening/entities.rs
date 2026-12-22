@@ -1,11 +1,12 @@
 use std::collections::HashMap;
 
-use super::blocks::{packed_of_state, state_earlier, state_later, state_of_packed};
+use super::blocks::{FLAT, OLD, packed_of_state, state_earlier, state_later, state_of_packed};
 use super::items::{slot_down, slot_earlier, slot_later, slot_up};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::world::{particle_data_down, particle_data_earlier, particle_data_later, particle_up};
-use crate::generated::convert::{v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
+use crate::registry;
 use crate::session::Session;
 
 type M12 = a::entity_metadata_item::Ty;
@@ -13,156 +14,31 @@ type M13 = b::entity_metadata_item::Ty;
 type Meta12 = a::entity_metadata::Ty;
 type Meta13 = b::entity_metadata::Ty;
 
-pub(super) const MOBS: &[(i32, &str, i32)] = &[
-	(1, "item", 32),
-	(2, "xp_orb", 22),
-	(3, "area_effect_cloud", 0),
-	(4, "elder_guardian", 15),
-	(5, "wither_skeleton", 84),
-	(6, "stray", 71),
-	(7, "egg", 74),
-	(8, "leash_knot", 35),
-	(9, "painting", 49),
-	(10, "arrow", 2),
-	(11, "snowball", 67),
-	(12, "fireball", 34),
-	(13, "small_fireball", 65),
-	(14, "ender_pearl", 75),
-	(15, "eye_of_ender_signal", 23),
-	(16, "potion", 77),
-	(17, "xp_bottle", 76),
-	(18, "item_frame", 33),
-	(19, "wither_skull", 85),
-	(20, "tnt", 55),
-	(21, "falling_block", 24),
-	(22, "fireworks_rocket", 25),
-	(23, "husk", 30),
-	(24, "spectral_arrow", 68),
-	(25, "shulker_bullet", 60),
-	(26, "dragon_fireball", 13),
-	(27, "zombie_villager", 89),
-	(28, "skeleton_horse", 63),
-	(29, "zombie_horse", 88),
-	(30, "armor_stand", 1),
-	(31, "donkey", 11),
-	(32, "mule", 46),
-	(33, "evocation_fangs", 20),
-	(34, "evocation_illager", 21),
-	(35, "vex", 78),
-	(36, "vindication_illager", 81),
-	(37, "illusion_illager", 31),
-	(40, "commandblock_minecart", 41),
-	(41, "boat", 5),
-	(42, "minecart", 39),
-	(43, "chest_minecart", 40),
-	(44, "furnace_minecart", 42),
-	(45, "tnt_minecart", 45),
-	(46, "hopper_minecart", 43),
-	(47, "spawner_minecart", 44),
-	(50, "creeper", 10),
-	(51, "skeleton", 62),
-	(52, "spider", 69),
-	(53, "giant", 27),
-	(54, "zombie", 87),
-	(55, "slime", 64),
-	(56, "ghast", 26),
-	(57, "zombie_pigman", 53),
-	(58, "enderman", 18),
-	(59, "cave_spider", 6),
-	(60, "silverfish", 61),
-	(61, "blaze", 4),
-	(62, "magma_cube", 38),
-	(63, "ender_dragon", 17),
-	(64, "wither", 83),
-	(65, "bat", 3),
-	(66, "witch", 82),
-	(67, "endermite", 19),
-	(68, "guardian", 28),
-	(69, "shulker", 59),
-	(90, "pig", 51),
-	(91, "sheep", 58),
-	(92, "cow", 9),
-	(93, "chicken", 7),
-	(94, "squid", 70),
-	(95, "wolf", 86),
-	(96, "mooshroom", 47),
-	(97, "snowman", 66),
-	(98, "ocelot", 48),
-	(99, "villager_golem", 80),
-	(100, "horse", 29),
-	(101, "rabbit", 56),
-	(102, "polar_bear", 54),
-	(103, "llama", 36),
-	(104, "llama_spit", 37),
-	(105, "parrot", 50),
-	(120, "villager", 79),
-	(200, "ender_crystal", 16),
-];
-
-const NEW_MOBS: &[(i32, i32)] = &[
-	(14, 27),
-	(8, 94),
-	(57, 94),
-	(52, 94),
-	(72, 94),
-	(12, 94),
-	(90, 105),
-	(73, 98),
-];
-
-const ENTITY_NAMES: [(&str, &str); 12] = [
-	("commandblock_minecart", "command_block_minecart"),
-	("ender_crystal", "end_crystal"),
-	("evocation_fangs", "evoker_fangs"),
-	("evocation_illager", "evoker"),
-	("eye_of_ender_signal", "eye_of_ender"),
-	("fireworks_rocket", "firework_rocket"),
-	("illusion_illager", "illusioner"),
-	("snowman", "snow_golem"),
-	("villager_golem", "iron_golem"),
-	("vindication_illager", "vindicator"),
-	("xp_bottle", "experience_bottle"),
-	("xp_orb", "experience_orb"),
-];
-
-fn entity_name(name: &str, up: bool) -> String {
+fn entity_name(name: &str, from: Version, to: Version) -> String {
 	let bare = name
 		.strip_prefix("minecraft:")
 		.unwrap_or(name)
 		.to_ascii_lowercase();
-	let found = ENTITY_NAMES
-		.iter()
-		.find(|(old, new)| if up { *old == bare } else { *new == bare });
 	format!(
 		"minecraft:{}",
-		found.map_or(bare.as_str(), |(old, new)| if up { new } else { old })
+		registry::translate("entities", from, to, &bare).unwrap_or(&bare)
 	)
 }
 
 pub(super) fn flat_entity_name(name: &str) -> String {
-	entity_name(name, true)
+	entity_name(name, OLD, FLAT)
 }
 
 pub(super) fn legacy_entity_name(name: &str) -> String {
-	entity_name(name, false)
+	entity_name(name, FLAT, OLD)
 }
 
-pub(super) fn legacy_mob_name(id: i32) -> Option<&'static str> {
-	MOBS.iter()
-		.find(|(old, _, _)| *old == id)
-		.map(|(_, n, _)| *n)
-}
-
-fn mob_down(id: i32) -> Option<i32> {
-	MOBS.iter()
-		.find(|(_, _, new)| *new == id)
-		.map(|(old, _, _)| *old)
-		.or_else(|| {
-			NEW_MOBS
-				.iter()
-				.find(|(new, _)| *new == id)
-				.map(|(_, old)| *old)
-		})
+fn mob(from: Version, to: Version, id: i32) -> Result<i32> {
+	u32::try_from(id)
+		.ok()
+		.and_then(|id| registry::remap_name("entities", from, to, id))
+		.map(|id| id as i32)
+		.ok_or(Error::Dropped)
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -448,22 +324,12 @@ pub fn flattening_object_data_1_12_2(
 	})
 }
 
-pub fn flattening_object_type_1_12_2(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(if src.r#type == 94 { 60 } else { src.r#type })
-}
-
 pub fn flattening_mob_type_1_13(
 	src: &a::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<i32> {
 	remember(cx, src.entity_id, Kind::Mob(src.r#type));
-	MOBS.iter()
-		.find(|(old, _, _)| *old == src.r#type)
-		.map(|(_, _, new)| *new)
-		.ok_or(Error::Dropped)
+	mob(OLD, FLAT, src.r#type)
 }
 
 pub fn flattening_mob_type_1_12_2(
@@ -471,7 +337,7 @@ pub fn flattening_mob_type_1_12_2(
 	cx: &mut Session,
 ) -> Result<i32> {
 	remember_flat(cx, src.entity_id, Kind::Mob(src.r#type));
-	mob_down(src.r#type).ok_or(Error::Dropped)
+	mob(FLAT, OLD, src.r#type)
 }
 
 pub fn flattening_mob_metadata_1_13(

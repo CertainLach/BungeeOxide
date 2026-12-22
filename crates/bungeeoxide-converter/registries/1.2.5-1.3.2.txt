@@ -1,0 +1,25 @@
+block
+	+ birch_stairs -> oak_stairs:*
+	+ cocoa -> air
+	+ double_wooden_slab -> double_stone_slab:2
+	+ emerald_block -> diamond_block
+	+ emerald_ore -> stone
+	+ ender_chest -> obsidian
+	+ jungle_stairs -> oak_stairs:*
+	+ sandstone_stairs -> stone_stairs:*
+	+ spruce_stairs -> oak_stairs:*
+	+ tripwire -> air
+	+ tripwire_hook -> air
+	+ wooden_slab -> stone_slab:*&8|2
+
+item
+	+ birch_stairs -> oak_stairs
+	+ emerald -> diamond
+	+ golden_apple:1 -> golden_apple
+	+ jungle_stairs -> oak_stairs
+	+ sandstone_stairs -> stone_stairs
+	+ spruce_stairs -> oak_stairs
+	+ tripwire_hook -> lever
+	+ wooden_slab -> stone_slab:2
+	+ writable_book -> book
+	+ written_book -> book

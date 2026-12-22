@@ -1,5 +1,3 @@
-updated(slot, down: custom(prenetty_slot_down_1_6_4));
-
 updated(entityMetadata, up: custom(prenetty_metadata_1_7), down: custom(prenetty_metadata_1_6_4));
 
 namespace(play) {
@@ -23,8 +21,6 @@ namespace(play) {
 			converted(bed, up: custom(prenetty_bed_1_7), down: custom(prenetty_bed_1_6_4));
 			converted(collect, down: custom(prenetty_collect_1_6_4));
 			converted(named_entity_spawn, up: custom(prenetty_named_entity_spawn_1_7), down: custom(prenetty_named_entity_spawn_1_6_4));
-			converted(multi_block_change, down: custom(prenetty_multi_block_change_1_6_4));
-			converted(block_change, up: custom(prenetty_block_change_1_7), down: custom(prenetty_block_change_1_6_4));
 			converted(map_chunk, down: custom(prenetty_map_chunk_1_6_4_down));
 			converted(map_chunk_bulk, down: custom(prenetty_map_chunk_bulk_1_6_4_down));
 			converted(world_event, down: custom(prenetty_world_event_1_6_4_down));
@@ -41,10 +37,6 @@ namespace(play) {
 			converted(update_sign, up: custom(prenetty_update_sign_1_7), down: custom(prenetty_update_sign_1_6_4));
 			converted(custom_payload, up: custom(prenetty_custom_payload_1_7), down: custom(prenetty_custom_payload_1_6_4));
 			converted(update_attributes, up: custom(prenetty_update_attributes_1_7), down: custom(prenetty_update_attributes_1_6_4));
-		};
-
-		updated(packet_block_action) {
-			converted(blockId);
 		};
 
 		updated(packet_block_break_animation) {
@@ -69,17 +61,6 @@ namespace(play) {
 			converted(itemDamage);
 			removed(itemType, down: 358);
 		};
-
-
-
-
-
-
-
-
-
-
-
 
 		updated(packet_spawn_entity) {
 			converted(entityId);
@@ -122,7 +103,6 @@ namespace(play) {
 			converted(update_sign, up: custom(prenetty_update_sign_server_1_7), down: custom(prenetty_update_sign_server_1_6_4));
 			converted(custom_payload, up: custom(prenetty_custom_payload_server_1_7), down: custom(prenetty_custom_payload_server_1_6_4));
 		};
-
 
 	};
 };

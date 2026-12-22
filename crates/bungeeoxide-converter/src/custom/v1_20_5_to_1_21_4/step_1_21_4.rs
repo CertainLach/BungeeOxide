@@ -1,5 +1,6 @@
 use super::step_1_21_3::{block_set, chunk, records};
 use super::*;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{v1_21_3 as b, v1_21_4 as c};
 
 const FROM: Version = Version::V1_21_3;
@@ -12,15 +13,12 @@ type ClientC = c::play_to_client_packet::Ty;
 type ServerC = c::play_to_server_packet::Ty;
 type ComponentB = b::slot_component::Ty;
 type ComponentC = c::slot_component::Ty;
-type ParticleB = b::particle::Ty;
-type ParticleC = c::particle::Ty;
 type MetaB = b::entity_metadata_entry_value::Ty;
 type MetaC = c::entity_metadata_entry_value::Ty;
 type DisplayB = b::play_to_client_slot_display::Ty;
 type DisplayC = c::play_to_client_slot_display::Ty;
 type BlockSet = b::item_block_predicate_block_set_items::Ty;
 
-const TRAIL_TICKS: i32 = 30;
 const SWORDS: &[&str] = &[
 	"wooden_sword",
 	"stone_sword",
@@ -107,7 +105,7 @@ fn blocking(slot: &mut c::slot::Ty) {
 		return;
 	};
 	let sword = registry::names(TO, "items")
-		.and_then(|n| n.name(u32::try_from(s.item_id).ok()?))
+		.and_then(|n| n.name(u32::try_from(s.item_id.0).ok()?))
 		.is_some_and(|n| SWORDS.contains(&n));
 	if !sword
 		|| s.components
@@ -169,14 +167,44 @@ fn trim_model_index(key: &str) -> f32 {
 	}
 }
 
+fn registry_fix_up(registry: &str, tag: &mut Tag) {
+	wrap_music(registry, tag);
+	if strip(registry) != "trim_material" {
+		return;
+	}
+	tag.value.take("item_model_index");
+	if let Some(overrides) = tag.value.take("override_armor_materials") {
+		tag.value.put("override_armor_assets", overrides);
+	}
+}
+
+fn overridden_materials() -> impl Iterator<Item = &'static str> {
+	vanilla(FROM)
+		.iter()
+		.filter(|r| strip(&r.id) == "trim_material")
+		.flat_map(|r| &r.entries)
+		.filter_map(|(_, tag)| tag.value.field("override_armor_materials")?.as_compound())
+		.flatten()
+		.map(|e| strip(&e.name))
+}
+
 fn registry_fix_down(registry: &str, tag: &mut Tag) {
 	unwrap_music(registry, tag);
+	if let Some(effects) = effects(registry, tag) {
+		effects.retain(|e| e.name != "music_volume");
+	}
 	if strip(registry) != "trim_material" {
 		return;
 	}
 	let Some(fields) = tag.value.as_compound_mut() else {
 		return;
 	};
+	if let Some(Payload::Compound(mut overrides)) = fields.take("override_armor_assets") {
+		overrides.retain(|e| overridden_materials().any(|m| m == strip(&e.name)));
+		if !overrides.is_empty() {
+			fields.put("override_armor_materials", Payload::Compound(overrides));
+		}
+	}
 	let asset = fields
 		.field("asset_name")
 		.and_then(Payload::as_str)
@@ -204,7 +232,7 @@ pub fn tricky_registry_data_up_1_21_4(p: RegistryData, cx: &mut Session) -> Resu
 		cx,
 		(FROM, TO),
 		p,
-		wrap_music,
+		registry_fix_up,
 	))])
 }
 
@@ -221,7 +249,7 @@ pub fn tricky_finish_configuration_up_1_21_4(
 	p: b::configuration_to_client_packet_finish_configuration::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ConfigC>> {
-	let mut out: Vec<ConfigC> = missing_registries(cx, TO, wrap_music)
+	let mut out: Vec<ConfigC> = missing_registries(cx, TO, registry_fix_up)
 		.into_iter()
 		.map(ConfigC::RegistryData)
 		.collect();
@@ -296,14 +324,6 @@ pub fn tricky_play_tags_down_1_21_3(
 	Ok(vec![ClientB::Tags(p)])
 }
 
-pub fn tricky_item_id_up_1_21_4(src: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	Ok(item_up(src.item_id))
-}
-
-pub fn tricky_item_id_down_1_21_3(src: &c::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	Ok(item_down(src.item_id))
-}
-
 fn kept_down(c: &ComponentC) -> bool {
 	!matches!(c, ComponentC::CustomModelData(d) if d.floats.is_empty())
 }
@@ -348,34 +368,6 @@ pub fn tricky_custom_model_data_down_1_21_3(
 		.first()
 		.map(|f| ComponentB::CustomModelData(*f as i32))
 		.ok_or(Error::Dropped)
-}
-
-pub fn tricky_trade_item_up_1_21_4(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_up(src.item_id))
-}
-
-pub fn tricky_trade_item_down_1_21_3(
-	src: &c::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_down(src.item_id))
-}
-
-pub fn tricky_trade_item2_up_1_21_4(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_up(src.item_id))
-}
-
-pub fn tricky_trade_item2_down_1_21_3(
-	src: &c::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item_down(src.item_id))
 }
 
 pub fn tricky_pot_decorations_up_1_21_4(p: Vec<i32>, _cx: &mut Session) -> Result<ComponentC> {
@@ -446,38 +438,11 @@ pub fn tricky_predicate_blocks_down_1_21_3(
 	Ok(block_set(src.block_set.clone(), |id| block(TO, FROM, id)))
 }
 
-macro_rules! block_particles {
-	($($arm:ident: $up:ident, $down:ident;)*) => {$(
-		pub fn $up(state: i32, _cx: &mut Session) -> Result<ParticleC> {
-			Ok(ParticleC::$arm(state_up(state)))
-		}
-
-		pub fn $down(state: i32, _cx: &mut Session) -> Result<ParticleB> {
-			Ok(ParticleB::$arm(state_down(state)))
-		}
-	)*};
-}
-
-block_particles! {
-	Block: tricky_particle_block_up_1_21_4, tricky_particle_block_down_1_21_3;
-	BlockMarker: tricky_particle_block_marker_up_1_21_4, tricky_particle_block_marker_down_1_21_3;
-	FallingDust: tricky_particle_falling_dust_up_1_21_4, tricky_particle_falling_dust_down_1_21_3;
-	DustPillar: tricky_particle_dust_pillar_up_1_21_4, tricky_particle_dust_pillar_down_1_21_3;
-	BlockCrumble: tricky_particle_block_crumble_up_1_21_4, tricky_particle_block_crumble_down_1_21_3;
-}
-
-pub fn tricky_trail_duration_up_1_21_4(
-	_src: &b::particle_trail::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(TRAIL_TICKS)
-}
-
 fn slot_display_up(d: DisplayB, cx: &mut Session) -> Result<DisplayC> {
 	Ok(match d {
 		DisplayB::Empty => DisplayC::Empty,
 		DisplayB::AnyFuel => DisplayC::AnyFuel,
-		DisplayB::Item(id) => DisplayC::Item(item_up(id)),
+		DisplayB::Item(id) => DisplayC::Item(ItemId(item_up(id.0))),
 		DisplayB::ItemStack(s) => DisplayC::ItemStack(slot_up(s, cx)?),
 		DisplayB::Tag(t) => DisplayC::Tag(t),
 		DisplayB::SmithingTrim(t) => {
@@ -506,7 +471,7 @@ fn slot_display_down(d: DisplayC, cx: &mut Session) -> Result<DisplayB> {
 	Ok(match d {
 		DisplayC::Empty => DisplayB::Empty,
 		DisplayC::AnyFuel => DisplayB::AnyFuel,
-		DisplayC::Item(id) => DisplayB::Item(item_down(id)),
+		DisplayC::Item(id) => DisplayB::Item(ItemId(item_down(id.0))),
 		DisplayC::ItemStack(s) => DisplayB::ItemStack(slot_down(s, cx)?),
 		DisplayC::Tag(t) => DisplayB::Tag(t),
 		DisplayC::SmithingTrim(t) => {
@@ -537,28 +502,6 @@ pub fn tricky_slot_display_up_1_21_4(d: DisplayB, cx: &mut Session) -> Result<Di
 
 pub fn tricky_slot_display_down_1_21_3(d: DisplayC, cx: &mut Session) -> Result<DisplayB> {
 	slot_display_down(d, cx)
-}
-
-pub fn tricky_property_set_up_1_21_4(
-	src: &b::play_to_client_packet_declare_recipes_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(src
-		.items
-		.iter()
-		.filter_map(|i| remap("items", FROM, TO, *i))
-		.collect())
-}
-
-pub fn tricky_property_set_down_1_21_3(
-	src: &c::play_to_client_packet_declare_recipes_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(src
-		.items
-		.iter()
-		.filter_map(|i| remap("items", TO, FROM, *i))
-		.collect())
 }
 
 pub fn tricky_stonecutter_input_up_1_21_4(
@@ -680,58 +623,18 @@ pub fn tricky_meta_optional_block_down_1_21_3(state: i32, _cx: &mut Session) -> 
 	Ok(MetaB::OptionalBlockState(state_down(state)))
 }
 
-pub fn tricky_entity_type_up_1_21_4(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	let id = remap("entities", FROM, TO, src.r#type).ok_or(Error::Dropped)?;
-	spawned(cx, FROM, src.entity_id, entity_name(FROM, src.r#type));
-	spawned(cx, TO, src.entity_id, entity_name(TO, id));
-	Ok(id)
-}
-
-pub fn tricky_entity_type_down_1_21_3(
-	src: &c::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	let id = remap("entities", TO, FROM, src.r#type).ok_or(Error::Dropped)?;
-	spawned(cx, TO, src.entity_id, entity_name(TO, src.r#type));
-	spawned(cx, FROM, src.entity_id, entity_name(FROM, id));
-	Ok(id)
-}
-
 pub fn tricky_object_data_up_1_21_4(
 	src: &b::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<i32> {
-	Ok(match entity_name(FROM, src.r#type) {
-		Some("falling_block") => state_up(src.object_data),
-		_ => src.object_data,
-	})
+	spawn_data(FROM, TO, src.entity_id, src.r#type, src.object_data, cx)
 }
 
 pub fn tricky_object_data_down_1_21_3(
 	src: &c::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<i32> {
-	Ok(match entity_name(TO, src.r#type) {
-		Some("falling_block") => state_down(src.object_data),
-		_ => src.object_data,
-	})
-}
-
-pub fn tricky_block_change_up_1_21_4(
-	src: &b::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state_up(src.r#type))
-}
-
-pub fn tricky_block_change_down_1_21_3(
-	src: &c::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(state_down(src.r#type))
+	spawn_data(TO, FROM, src.entity_id, src.r#type, src.object_data, cx)
 }
 
 pub fn tricky_multi_block_up_1_21_4(

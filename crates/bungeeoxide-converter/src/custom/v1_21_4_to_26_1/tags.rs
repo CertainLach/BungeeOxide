@@ -5,6 +5,7 @@ use crate::generated::convert::v1_21_5::{
 	configuration_to_client_packet_tags_items as config_tags,
 	play_to_client_packet_tags_items as play_tags,
 };
+use crate::registry::session::Registries;
 
 fn kind(registry: &str) -> Option<&'static str> {
 	match registry.strip_prefix("minecraft:").unwrap_or(registry) {
@@ -70,7 +71,12 @@ fn convert(
 
 pub type Derived = (&'static str, &'static str, &'static [&'static str]);
 
-pub fn derive(to: Version, v: &mut Vec<config_tags::Ty>, derived: &[Derived]) {
+pub fn derive(
+	registries: &Registries,
+	to: Version,
+	v: &mut Vec<config_tags::Ty>,
+	derived: &[Derived],
+) {
 	for (registry, name, values) in derived {
 		let full = format!("minecraft:{registry}");
 		let at = match v
@@ -94,7 +100,6 @@ pub fn derive(to: Version, v: &mut Vec<config_tags::Ty>, derived: &[Derived]) {
 		{
 			continue;
 		}
-		let names = kind(registry).and_then(|k| crate::registry::names(to, k));
 		let mut entries = Vec::new();
 		for value in *values {
 			match value.strip_prefix('#') {
@@ -108,7 +113,7 @@ pub fn derive(to: Version, v: &mut Vec<config_tags::Ty>, derived: &[Derived]) {
 						})
 						.flat_map(|t| t.entries.iter().copied()),
 				),
-				None => entries.extend(names.and_then(|n| n.id(value)).map(|id| id as i32)),
+				None => entries.extend(registries.id(to, registry, value)),
 			}
 		}
 		v[at].tags.push(tag::Ty { tag_name, entries });

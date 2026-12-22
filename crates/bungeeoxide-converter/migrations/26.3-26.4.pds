@@ -1,19 +1,13 @@
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(late_slot_item_up_26_4), down: custom(late_slot_item_down_26_3));
 		converted(addedComponentCount, down: custom(late_added_count_down_26_3));
 		converted(removedComponentCount, down: custom(late_removed_count_down_26_3));
 	};
 };
 
 updated(ItemStackTemplate) {
-	converted(itemId, up: custom(late_template_item_up_26_4), down: custom(late_template_item_down_26_3));
 	converted(addedComponentCount, down: custom(late_template_added_down_26_3));
 	converted(removedComponentCount, down: custom(late_template_removed_down_26_3));
-};
-
-updated(HashedSlot) {
-	converted(itemId, up: custom(late_hashed_item_up_26_4), down: custom(late_hashed_item_down_26_3));
 };
 
 updated(UntrustedSlot, up: custom(late_untrusted_up_26_4), down: custom(late_untrusted_down_26_3));
@@ -26,15 +20,10 @@ updated(ItemBlockPredicate) {
 };
 
 updated(Particle) {
-	added(freezing, down: custom(late_particle_freezing_down_26_3));
+	added(freezing, down: snowflake);
 	removed(item_snowball, up: custom(late_particle_snowball_up_26_4));
-	converted(bubble_column_up, up: custom(late_particle_bubble_column_up_26_4), down: custom(late_particle_bubble_column_down_26_3));
-	converted(current_down, up: custom(late_particle_current_down_up_26_4), down: custom(late_particle_current_down_down_26_3));
-	converted(block, up: custom(late_particle_block_up_26_4), down: custom(late_particle_block_down_26_3));
-	converted(block_marker, up: custom(late_particle_marker_up_26_4), down: custom(late_particle_marker_down_26_3));
-	converted(falling_dust, up: custom(late_particle_dust_up_26_4), down: custom(late_particle_dust_down_26_3));
-	converted(dust_pillar, up: custom(late_particle_pillar_up_26_4), down: custom(late_particle_pillar_down_26_3));
-	converted(block_crumble, up: custom(late_particle_crumble_up_26_4), down: custom(late_particle_crumble_down_26_3));
+	converted(bubble_column_up, up: 0.5, down: ());
+	converted(current_down, up: 0.5, down: ());
 };
 
 updated(SlotComponent) {
@@ -62,15 +51,6 @@ updated(SlotComponent) {
 	updated(potion_contents) {
 		converted(potionId, down: custom(late_potion_down_26_3));
 	};
-	updated(suspicious_stew_effects) {
-		updated(items) {
-			converted(effect, down: custom(late_stew_effect_down_26_3));
-		};
-	};
-};
-
-updated(ItemPotionEffect) {
-	converted(id, down: custom(late_effect_down_26_3));
 };
 
 updated(ItemConsumeEffect) {
@@ -123,8 +103,8 @@ updated(command_node) {
 				converted(minecraft_slot_source, up: custom(late_parser_slot_source_up_26_4), down: custom(late_parser_slot_source_down_26_3));
 				converted(minecraft_score_holder, up: custom(late_parser_score_holder_up_26_4), down: custom(late_parser_score_holder_down_26_3));
 				converted(minecraft_time, up: custom(late_parser_time_up_26_4), down: custom(late_parser_time_down_26_3));
-				converted(minecraft_vec2, up: custom(late_parser_vec2_up_26_4), down: custom(late_parser_vec2_down_26_3));
-				converted(minecraft_vec3, up: custom(late_parser_vec3_up_26_4), down: custom(late_parser_vec3_down_26_3));
+				converted(minecraft_vec2, up: true, down: ());
+				converted(minecraft_vec3, up: true, down: ());
 			};
 			updated(suggestionType) {
 				updated(v1, up: custom(late_suggestion_up_26_4), down: custom(late_suggestion_down_26_3));
@@ -194,14 +174,11 @@ namespace(play) {
 		};
 
 		updated(packet_block_dig) {
-			converted(status, up: match(./status) { 7 => 8; 8 => 9; _ => ./status; }, down: match(./status) { 7 => 6; 8 => 7; 9 => 8; _ => ./status; });
+			converted(status, up: match(./status) { 7 => 8; 8 => 9; $v => ./$v; }, down: match(./status) { 7 => 6; 8 => 7; 9 => 8; $v => ./$v; });
 		};
 	};
 
 	namespace(toClient) {
-		updated(SlotDisplay) {
-			converted(item, up: custom(late_display_item_up_26_4), down: custom(late_display_item_down_26_3));
-		};
 
 		updated(SpawnInfo) {
 			removed(hashedSeed, down: 0);
@@ -228,17 +205,8 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity) {
-			converted(type, up: custom(late_spawn_type_up_26_4), down: custom(late_spawn_type_down_26_3));
 			converted(objectData, up: custom(late_object_data_up_26_4), down: custom(late_object_data_down_26_3));
 			converted(headPitch, up: custom(late_spawn_head_up_26_4));
-		};
-
-		updated(packet_entity_effect) {
-			converted(effectId, down: custom(late_entity_effect_down_26_3));
-		};
-
-		updated(packet_remove_entity_effect) {
-			converted(effectId, down: custom(late_remove_effect_down_26_3));
 		};
 
 		updated(packet_entity_head_rotation) {
@@ -257,29 +225,16 @@ namespace(play) {
 			converted(chunkData, up: custom(late_chunk_up_26_4), down: custom(late_chunk_down_26_3));
 		};
 
-		updated(packet_block_change) {
-			converted(type, up: custom(late_block_change_up_26_4), down: custom(late_block_change_down_26_3));
-		};
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_26_4), down: custom(late_multi_block_down_26_3));
 		};
 
-		updated(packet_block_action) {
-			converted(blockId, up: custom(late_block_action_up_26_4), down: custom(late_block_action_down_26_3));
-		};
-
 		updated(packet_world_event) {
-			converted(effectId, down: match(./effectId) { 1055 => 1045; 1056 => 1040; 1057 => 1041; 1058 => 1041; _ => ./effectId; });
+			converted(effectId, down: match(./effectId) { 1055 => 1045; 1056 => 1040; 1057 => 1041; 1058 => 1041; $v => ./$v; });
 			converted(data, up: custom(late_world_event_up_26_4), down: custom(late_world_event_down_26_3));
 		};
 
 		updated(packet_declare_recipes) {
-			updated(recipes) {
-				updated(items) {
-					converted(items, up: custom(late_recipe_items_up_26_4), down: custom(late_recipe_items_down_26_3));
-				};
-			};
 			updated(stoneCutterRecipes) {
 				updated(items) {
 					converted(input, up: custom(late_stonecutter_up_26_4), down: custom(late_stonecutter_down_26_3));
@@ -297,19 +252,5 @@ namespace(play) {
 			};
 		};
 
-		updated(packet_trade_list) {
-			updated(trades) {
-				updated(items) {
-					updated(inputItem1) {
-						converted(itemId, up: custom(late_trade1_up_26_4), down: custom(late_trade1_down_26_3));
-					};
-					updated(inputItem2) {
-						updated(value) {
-							converted(itemId, up: custom(late_trade2_up_26_4), down: custom(late_trade2_down_26_3));
-						};
-					};
-				};
-			};
-		};
 	};
 };

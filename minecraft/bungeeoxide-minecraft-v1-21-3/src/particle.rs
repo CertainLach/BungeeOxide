@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Particle {
 	AngryVillager,
-	Block(::bungeeoxide_minecraft_root::Varint),
+	Block(::bungeeoxide_minecraft_v1_13::BlockState),
 	LandingLava,
 	Shriek(::bungeeoxide_minecraft_root::Varint),
 	EggCrack,
@@ -13,12 +13,12 @@ pub enum Particle {
 	TrialSpawnerDetectedPlayer,
 	TrialSpawnerDetectedPlayerOminous,
 	VaultConnection,
-	DustPillar(::bungeeoxide_minecraft_root::Varint),
+	DustPillar(::bungeeoxide_minecraft_v1_13::BlockState),
 	OminousSpawning,
 	RaidOmen,
 	TrialOmen,
 	DrippingWater,
-	BlockCrumble(::bungeeoxide_minecraft_root::Varint),
+	BlockCrumble(::bungeeoxide_minecraft_v1_13::BlockState),
 	FallingWater,
 	Dust(super::ParticleDust),
 	DustColorTransition(super::ParticleDustColorTransition),
@@ -27,7 +27,7 @@ pub enum Particle {
 	EnchantedHit,
 	Enchant,
 	EndRod,
-	BlockMarker(::bungeeoxide_minecraft_root::Varint),
+	BlockMarker(::bungeeoxide_minecraft_v1_13::BlockState),
 	EntityEffect(::bungeeoxide_minecraft_root::I32),
 	ExplosionEmitter,
 	Explosion,
@@ -36,7 +36,7 @@ pub enum Particle {
 	GustEmitterLarge,
 	GustEmitterSmall,
 	SonicBoom,
-	FallingDust(::bungeeoxide_minecraft_root::Varint),
+	FallingDust(::bungeeoxide_minecraft_v1_13::BlockState),
 	Firework,
 	Bubble,
 	Fishing,
@@ -356,7 +356,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::AngryVillager => Ok(()),
-		Ty::Block(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output),
 		Ty::LandingLava => Ok(()),
 		Ty::Shriek(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::EggCrack => Ok(()),
@@ -364,12 +364,16 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::TrialSpawnerDetectedPlayer => Ok(()),
 		Ty::TrialSpawnerDetectedPlayerOminous => Ok(()),
 		Ty::VaultConnection => Ok(()),
-		Ty::DustPillar(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::DustPillar(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::OminousSpawning => Ok(()),
 		Ty::RaidOmen => Ok(()),
 		Ty::TrialOmen => Ok(()),
 		Ty::DrippingWater => Ok(()),
-		Ty::BlockCrumble(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::BlockCrumble(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::FallingWater => Ok(()),
 		Ty::Dust(__v) => super::particle_dust::serialize_bytes(__v, output),
 		Ty::DustColorTransition(__v) => {
@@ -380,7 +384,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::EnchantedHit => Ok(()),
 		Ty::Enchant => Ok(()),
 		Ty::EndRod => Ok(()),
-		Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::BlockMarker(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
 		Ty::ExplosionEmitter => Ok(()),
 		Ty::Explosion => Ok(()),
@@ -389,7 +395,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::GustEmitterLarge => Ok(()),
 		Ty::GustEmitterSmall => Ok(()),
 		Ty::SonicBoom => Ok(()),
-		Ty::FallingDust(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::FallingDust(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::Firework => Ok(()),
 		Ty::Bubble => Ok(()),
 		Ty::Fishing => Ok(()),
@@ -476,7 +484,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::AngryVillager),
-		1_i32 => Ok(Ty::Block(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
+		1_i32 => {
+			Ok(Ty::Block(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?))
+		}
 		10_i32 => Ok(Ty::LandingLava),
 		100_i32 => Ok(Ty::Shriek(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		101_i32 => Ok(Ty::EggCrack),
@@ -484,15 +494,15 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		103_i32 => Ok(Ty::TrialSpawnerDetectedPlayer),
 		104_i32 => Ok(Ty::TrialSpawnerDetectedPlayerOminous),
 		105_i32 => Ok(Ty::VaultConnection),
-		106_i32 => {
-			Ok(Ty::DustPillar(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
+		106_i32 => Ok(Ty::DustPillar(
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
+		)),
 		107_i32 => Ok(Ty::OminousSpawning),
 		108_i32 => Ok(Ty::RaidOmen),
 		109_i32 => Ok(Ty::TrialOmen),
 		11_i32 => Ok(Ty::DrippingWater),
 		110_i32 => Ok(Ty::BlockCrumble(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
 		)),
 		12_i32 => Ok(Ty::FallingWater),
 		13_i32 => Ok(Ty::Dust(super::particle_dust::deserialize_bytes(input)?)),
@@ -504,9 +514,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		17_i32 => Ok(Ty::EnchantedHit),
 		18_i32 => Ok(Ty::Enchant),
 		19_i32 => Ok(Ty::EndRod),
-		2_i32 => {
-			Ok(Ty::BlockMarker(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
+		2_i32 => Ok(Ty::BlockMarker(
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
+		)),
 		20_i32 => {
 			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
 		}
@@ -517,9 +527,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		25_i32 => Ok(Ty::GustEmitterLarge),
 		26_i32 => Ok(Ty::GustEmitterSmall),
 		27_i32 => Ok(Ty::SonicBoom),
-		28_i32 => {
-			Ok(Ty::FallingDust(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
+		28_i32 => Ok(Ty::FallingDust(
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
+		)),
 		29_i32 => Ok(Ty::Firework),
 		3_i32 => Ok(Ty::Bubble),
 		30_i32 => Ok(Ty::Fishing),
@@ -606,7 +616,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::AngryVillager => 0,
-			Ty::Block(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::LandingLava => 0,
 			Ty::Shriek(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::EggCrack => 0,
@@ -614,12 +624,12 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::TrialSpawnerDetectedPlayer => 0,
 			Ty::TrialSpawnerDetectedPlayerOminous => 0,
 			Ty::VaultConnection => 0,
-			Ty::DustPillar(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::DustPillar(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::OminousSpawning => 0,
 			Ty::RaidOmen => 0,
 			Ty::TrialOmen => 0,
 			Ty::DrippingWater => 0,
-			Ty::BlockCrumble(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::BlockCrumble(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::FallingWater => 0,
 			Ty::Dust(__v) => super::particle_dust::size_of_bytes(__v),
 			Ty::DustColorTransition(__v) => {
@@ -630,7 +640,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::EnchantedHit => 0,
 			Ty::Enchant => 0,
 			Ty::EndRod => 0,
-			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
 			Ty::ExplosionEmitter => 0,
 			Ty::Explosion => 0,
@@ -639,7 +649,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::GustEmitterLarge => 0,
 			Ty::GustEmitterSmall => 0,
 			Ty::SonicBoom => 0,
-			Ty::FallingDust(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::FallingDust(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::Firework => 0,
 			Ty::Bubble => 0,
 			Ty::Fishing => 0,

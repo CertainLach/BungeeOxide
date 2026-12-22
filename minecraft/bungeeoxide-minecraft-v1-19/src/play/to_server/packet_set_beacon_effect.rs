@@ -4,20 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSetBeaconEffect {
-	pub primary_effect: Option<::bungeeoxide_minecraft_root::Varint>,
-	pub secondary_effect: Option<::bungeeoxide_minecraft_root::Varint>,
+	pub primary_effect: Option<::bungeeoxide_minecraft_v1_18_2::EffectId>,
+	pub secondary_effect: Option<::bungeeoxide_minecraft_v1_18_2::EffectId>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.primary_effect, output)?;
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.secondary_effect, output)?;
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(&_0.primary_effect, output)?;
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(&_0.secondary_effect, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_primary_effect = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
-	let f_secondary_effect = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let f_primary_effect =
+		::bungeeoxide_minecraft_v1_18_2::effect_id_option::deserialize_bytes(input)?;
+	let f_secondary_effect =
+		::bungeeoxide_minecraft_v1_18_2::effect_id_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		primary_effect: f_primary_effect,
 		secondary_effect: f_secondary_effect,
@@ -25,8 +27,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.primary_effect)
-		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.secondary_effect)
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&_0.primary_effect)
+		+ ::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&_0.secondary_effect)
 }
 
 pub use self::{

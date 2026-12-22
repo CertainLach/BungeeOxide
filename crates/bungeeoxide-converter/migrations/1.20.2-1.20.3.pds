@@ -47,10 +47,7 @@ namespace(play) {
 			converted(world_particles, up: custom(trails_world_particles_1_20_2_to_1_20_3), down: custom(trails_world_particles_1_20_3_to_1_20_2));
 			converted(map_chunk, up: custom(trails_map_chunk_1_20_2_to_1_20_3), down: custom(trails_map_chunk_1_20_3_to_1_20_2));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_2_to_1_20_3), down: custom(trails_multi_block_change_1_20_3_to_1_20_2));
-			converted(block_change, up: custom(trails_block_change_1_20_2_to_1_20_3), down: custom(trails_block_change_1_20_3_to_1_20_2));
-			converted(block_action, up: custom(trails_block_action_1_20_2_to_1_20_3), down: custom(trails_block_action_1_20_3_to_1_20_2));
 			converted(world_event, up: custom(trails_world_event_1_20_2_to_1_20_3), down: custom(trails_world_event_1_20_3_to_1_20_2));
-			converted(spawn_entity, up: custom(trails_spawn_entity_1_20_2_to_1_20_3), down: custom(trails_spawn_entity_1_20_3_to_1_20_2));
 			converted(set_cooldown, up: custom(trails_set_cooldown_1_20_2_to_1_20_3), down: custom(trails_set_cooldown_1_20_3_to_1_20_2));
 			converted(sound_effect, up: custom(trails_sound_effect_1_20_2_to_1_20_3), down: custom(trails_sound_effect_1_20_3_to_1_20_2));
 			converted(entity_sound_effect, up: custom(trails_entity_sound_effect_1_20_2_to_1_20_3), down: custom(trails_entity_sound_effect_1_20_3_to_1_20_2));
@@ -59,6 +56,10 @@ namespace(play) {
 			updated(kick_disconnect, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(set_title_subtitle, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(set_title_text, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
+		};
+
+		updated(packet_spawn_entity) {
+			converted(objectData, up: custom(trails_object_data_1_20_2_to_1_20_3), down: custom(trails_object_data_1_20_3_to_1_20_2));
 		};
 
 		updated(packet_advancements) {

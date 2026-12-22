@@ -1,6 +1,8 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::custom::{configuration_1_20_2, configuration_capture_1_20_2};
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_19_4, v1_20, v1_20_2, v1_20_3, v1_20_5,
 };
@@ -332,7 +334,7 @@ fn slot_1_19_4(name: &str, nbt: Vec<Entry>) -> v1_19_4::slot::Ty {
 		.id(name)
 		.unwrap() as i32;
 	v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
-		item_id: id,
+		item_id: ItemId(id),
 		item_count: 3,
 		nbt_data: Some(entry("", Payload::Compound(nbt))),
 	})
@@ -397,7 +399,7 @@ fn items_become_components() {
 	assert_eq!(
 		registry::names(Version::V1_20_5, "items")
 			.unwrap()
-			.name(item.item_id as u32),
+			.name(item.item_id.0 as u32),
 		Some("diamond_sword")
 	);
 	assert_eq!(item.added_component_count as usize, item.components.len());
@@ -456,7 +458,7 @@ fn items_become_components() {
 		assert_eq!(
 			registry::names(Version::V1_19_4, "items")
 				.unwrap()
-				.name(s.item_id as u32),
+				.name(s.item_id.0 as u32),
 			Some("diamond_sword")
 		);
 		format!("{:?}", s.nbt_data.unwrap())
@@ -611,7 +613,7 @@ fn player_spawn_and_metadata() {
 	assert_eq!(
 		registry::names(Version::V1_20_5, "entities")
 			.unwrap()
-			.name(s.r#type as u32),
+			.name(s.r#type.0 as u32),
 		Some("player")
 	);
 	assert_eq!((s.yaw, s.pitch, s.head_pitch), (10, 20, 10));
@@ -684,7 +686,7 @@ fn commands_and_clicks_reach_1_19_4() {
 			cursor_item: v1_20_5::slot::Ty::Default(
 				64,
 				v1_20_5::slot_default::Ty {
-					item_id: stone,
+					item_id: ItemId(stone),
 					added_component_count: 0,
 					removed_component_count: 0,
 					components: vec![],
@@ -713,7 +715,7 @@ fn commands_and_clicks_reach_1_19_4() {
 		(
 			registry::names(Version::V1_19_4, "items")
 				.unwrap()
-				.name(s.item_id as u32),
+				.name(s.item_id.0 as u32),
 			s.item_count,
 			s.nbt_data
 		),
@@ -935,7 +937,7 @@ fn item_display_rotates_both_ways() {
 		v1_20::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 5,
 			object_uuid: 2,
-			r#type: display,
+			r#type: EntityType(display),
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -1088,7 +1090,7 @@ fn llama_carpet_becomes_swag() {
 		v1_20_5::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 7,
 			object_uuid: 3,
-			r#type: llama,
+			r#type: EntityType(llama),
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -1114,7 +1116,7 @@ fn llama_carpet_becomes_swag() {
 	let item = v1_20_5::slot::Ty::Default(
 		1,
 		v1_20_5::slot_default::Ty {
-			item_id: carpet,
+			item_id: ItemId(carpet),
 			added_component_count: 0,
 			removed_component_count: 0,
 			components: vec![],
@@ -1162,4 +1164,74 @@ fn llama_carpet_becomes_swag() {
 		m.metadata[0].value,
 		v1_20_3::entity_metadata_item::Ty::Int(14)
 	));
+}
+
+#[test]
+fn new_mobs_become_old_ones_and_keep_only_shared_metadata() {
+	use v1_20_2::play_to_client_packet::Ty as Old;
+	use v1_20_5::entity_metadata_entry_value::Ty as Value;
+	use v1_20_5::play_to_client_packet::Ty as New;
+	for (name, heard_as, keys) in [
+		("bogged", "stray", vec![0]),
+		("armadillo", "pig", vec![0, 16]),
+		("breeze", "blaze", vec![0]),
+	] {
+		let mut cx = Session::new();
+		let mut down = |p: New| {
+			let out = convert(
+				Root::PlayToClient,
+				Version::V1_20_5,
+				Version::V1_20_2,
+				&encode(&p, v1_20_5::play_to_client_packet::serialize),
+				&mut cx,
+			)
+			.unwrap();
+			let [data] = out.as_slice() else {
+				panic!("{name}: {out:?}")
+			};
+			decode(data, v1_20_2::play_to_client_packet::deserialize)
+		};
+		let id = |v: Version, name: &str| {
+			registry::names(v, "entities").unwrap().id(name).unwrap() as i32
+		};
+		let spawned = down(New::SpawnEntity(
+			v1_20_5::play_to_client_packet_spawn_entity::Ty {
+				entity_id: 7,
+				object_uuid: 7,
+				r#type: EntityType(id(Version::V1_20_5, name)),
+				x: 0.0,
+				y: 0.0,
+				z: 0.0,
+				pitch: 0,
+				yaw: 0,
+				head_pitch: 0,
+				object_data: 0,
+				velocity: v1_20_5::vec3i16::Ty { x: 0, y: 0, z: 0 },
+			},
+		));
+		let Old::SpawnEntity(spawned) = spawned else {
+			panic!("{spawned:?}")
+		};
+		assert_eq!(
+			spawned.r#type,
+			EntityType(id(Version::V1_20_2, heard_as)),
+			"{name}"
+		);
+		let entry = |key, value| v1_20_5::entity_metadata_entry::Ty { key, value };
+		let mut metadata = vec![entry(0, Value::Byte(0x20))];
+		if name != "breeze" {
+			metadata.push(entry(16, Value::Boolean(true)));
+		}
+		let metadata = down(New::EntityMetadata(
+			v1_20_5::play_to_client_packet_entity_metadata::Ty {
+				entity_id: 7,
+				metadata,
+			},
+		));
+		let Old::EntityMetadata(metadata) = metadata else {
+			panic!("{metadata:?}")
+		};
+		let kept: Vec<u8> = metadata.metadata.iter().map(|e| e.key).collect();
+		assert_eq!(kept, keys, "{name}");
+	}
 }

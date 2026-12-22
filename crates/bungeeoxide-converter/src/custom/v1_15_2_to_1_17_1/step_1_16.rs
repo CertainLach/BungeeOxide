@@ -1,3 +1,4 @@
+use crate::custom::ids::EntityType;
 use ::bungeeoxide_nbt::json::{format_uuid, parse_uuid};
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 
@@ -325,7 +326,7 @@ pub fn nether_spawn_entity_weather_1_16(
 		new::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: 0x7064_7332_0000_4000_8000_0001_0000_0000 | p.entity_id as u32 as u128,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -386,7 +387,7 @@ pub fn nether_spawn_entity_1_15_2(
 	p: SpawnObject,
 	cx: &mut Session,
 ) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	if entity_name(TO, p.r#type) == Some("lightning_bolt") {
+	if entity_name(TO, p.r#type.0) == Some("lightning_bolt") {
 		track(cx, TO, p.entity_id, None);
 		return Ok(vec![old::play_to_client_packet::Ty::SpawnEntityWeather(
 			old::play_to_client_packet_spawn_entity_weather::Ty {
@@ -755,69 +756,12 @@ pub fn nether_entity_metadata_1_15_2(
 	})
 }
 
-pub fn nether_block_change_1_16(v: BlockChange, _cx: &mut Session) -> Result<BlockChange> {
-	Ok(block_change(v, FROM, TO))
-}
-
-pub fn nether_block_change_1_15_2(v: BlockChange, _cx: &mut Session) -> Result<BlockChange> {
-	Ok(block_change(v, TO, FROM))
-}
-
-type MultiBlock = new::play_to_client_packet_multi_block_change::Ty;
-
-fn multi_block(mut v: MultiBlock, from: Version, to: Version) -> MultiBlock {
-	for r in &mut v.records {
-		r.block_id = state(from, to, r.block_id);
-	}
-	v
-}
-
-pub fn nether_multi_block_change_1_16(v: MultiBlock, _cx: &mut Session) -> Result<MultiBlock> {
-	Ok(multi_block(v, FROM, TO))
-}
-
-pub fn nether_multi_block_change_1_15_2(v: MultiBlock, _cx: &mut Session) -> Result<MultiBlock> {
-	Ok(multi_block(v, TO, FROM))
-}
-
-pub fn nether_acknowledge_player_digging_1_16(v: Digging, _cx: &mut Session) -> Result<Digging> {
-	Ok(digging(v, FROM, TO))
-}
-
-pub fn nether_acknowledge_player_digging_1_15_2(v: Digging, _cx: &mut Session) -> Result<Digging> {
-	Ok(digging(v, TO, FROM))
-}
-
-pub fn nether_block_action_1_16(v: BlockAction, _cx: &mut Session) -> Result<BlockAction> {
-	block_action(v, FROM, TO)
-}
-
-pub fn nether_block_action_1_15_2(v: BlockAction, _cx: &mut Session) -> Result<BlockAction> {
-	block_action(v, TO, FROM)
-}
-
 pub fn nether_world_event_1_16(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
 	world_event(v, FROM, TO)
 }
 
 pub fn nether_world_event_1_15_2(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
 	world_event(v, TO, FROM)
-}
-
-pub fn nether_sound_effect_1_16(v: Sound, _cx: &mut Session) -> Result<Sound> {
-	sound_effect(v, FROM, TO)
-}
-
-pub fn nether_sound_effect_1_15_2(v: Sound, _cx: &mut Session) -> Result<Sound> {
-	sound_effect(v, TO, FROM)
-}
-
-pub fn nether_entity_sound_effect_1_16(v: EntitySound, _cx: &mut Session) -> Result<EntitySound> {
-	entity_sound(v, FROM, TO)
-}
-
-pub fn nether_entity_sound_effect_1_15_2(v: EntitySound, _cx: &mut Session) -> Result<EntitySound> {
-	entity_sound(v, TO, FROM)
 }
 
 pub fn nether_set_cooldown_1_16(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {
@@ -947,13 +891,6 @@ pub fn nether_abilities_1_16(v: ClientAbilities, cx: &mut Session) -> Result<Cli
 		walking: v.walking_speed,
 	};
 	Ok(v)
-}
-
-pub fn nether_abilities_flags_1_16(
-	v: old::play_to_server_packet_abilities::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(v.flags)
 }
 
 pub fn nether_abilities_1_15_2(

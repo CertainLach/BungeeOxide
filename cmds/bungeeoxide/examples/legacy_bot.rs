@@ -398,7 +398,7 @@ fn on_packet(link: &Link, st: &mut State, data: &[u8]) {
 					"block_change above client y 127",
 					format!("{x},{y},{z}"),
 				);
-			} else if !st.set_block(x, y, z, b.r#type) {
+			} else if !st.set_block(x, y, z, b.block.id as u8) {
 				*st.packets
 					.entry("block_change outside loaded chunks")
 					.or_default() += 1;

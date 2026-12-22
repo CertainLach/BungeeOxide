@@ -1,5 +1,7 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
 use bungeeoxide_converter::generated::convert::{Root, step, v1_7, v1_8};
 use bungeeoxide_converter::pds::{Input, Output};
 
@@ -195,7 +197,10 @@ fn block_changes_use_1_7_ids_and_record_layout() {
 			y: 70,
 			z: 12,
 		},
-		r#type: 169 << 4,
+		block: LegacyBlock {
+			id: 169,
+			metadata: 0,
+		},
 	});
 	let C7::BlockChange(b) = one(down(change, &mut cx)) else {
 		panic!()
@@ -205,8 +210,8 @@ fn block_changes_use_1_7_ids_and_record_layout() {
 			b.location.x,
 			b.location.y,
 			b.location.z,
-			b.r#type,
-			b.metadata
+			b.block.id,
+			b.block.metadata
 		),
 		(-5, 70, 12, 89, 0)
 	);
@@ -217,7 +222,10 @@ fn block_changes_use_1_7_ids_and_record_layout() {
 			v1_8::play_to_client_packet_multi_block_change_records_items::Ty {
 				horizontal_pos: 0x3a,
 				y: 64,
-				block_id: 35 << 4 | 14,
+				block: LegacyBlock {
+					id: 35,
+					metadata: 14,
+				},
 			},
 		],
 	});
@@ -398,7 +406,7 @@ fn players_get_names_and_skins_from_the_tab_list() {
 		z: 3,
 		yaw: 0,
 		pitch: 0,
-		current_item: 0,
+		item: LegacyItem { id: 0, damage: 0 },
 		metadata: vec![],
 	});
 	let C7::NamedEntitySpawn(s) = one(down(spawn, &mut cx)) else {
@@ -491,14 +499,11 @@ fn windows_items_and_enchanting() {
 		("container.enchant", false)
 	);
 	let stack = |id, damage| {
-		v1_8::slot::Ty::Default(
-			id,
-			v1_8::slot_default::Ty {
-				item_count: 1,
-				item_damage: damage,
-				nbt_data: None,
-			},
-		)
+		v1_8::slot::Ty::Default(v1_8::slot_default::Ty {
+			item_count: 1,
+			item: LegacyItem { id, damage },
+			nbt_data: None,
+		})
 	};
 	let items = C8::WindowItems(v1_8::play_to_client_packet_window_items::Ty {
 		window_id: 3,
@@ -509,7 +514,7 @@ fn windows_items_and_enchanting() {
 	};
 	assert_eq!(i.items.len(), 2);
 	assert!(
-		matches!(&i.items[1], v1_7::slot::Ty::Default(1, s) if s.item_damage == 0 && s.nbt_data.is_some())
+		matches!(&i.items[1], v1_7::slot::Ty::Default(s) if (s.item.id, s.item.damage) == (1, 0) && s.nbt_data.is_some())
 	);
 	let set = |slot| {
 		C8::SetSlot(v1_8::play_to_client_packet_set_slot::Ty {

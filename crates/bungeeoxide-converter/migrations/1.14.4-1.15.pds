@@ -21,40 +21,9 @@ namespace(play) {
 		updated(packet_world_particles, up: custom(village_world_particles_1_15), down: custom(village_world_particles_1_14_4));
 		updated(packet_tags, up: custom(village_tags_1_15), down: custom(village_tags_1_14_4));
 
-		updated(packet_block_change) {
-			converted(type, up: custom(village_block_change_1_15), down: custom(village_block_change_1_14_4));
-		};
-
-		updated(packet_multi_block_change) {
-			updated(records) {
-				updated(items) {
-					converted(blockId, up: custom(village_multi_block_change_1_15), down: custom(village_multi_block_change_1_14_4));
-				};
-			};
-		};
-
-		updated(packet_acknowledge_player_digging) {
-			converted(block, up: custom(village_digging_ack_1_15), down: custom(village_digging_ack_1_14_4));
-		};
-
-		updated(packet_block_action) {
-			converted(blockId, up: custom(village_block_action_1_15), down: custom(village_block_action_1_14_4));
-		};
-
 		updated(packet_world_event) {
 			converted(data, up: custom(village_world_event_1_15), down: custom(village_world_event_1_14_4));
 		};
 
-		updated(packet_sound_effect) {
-			converted(soundId, up: custom(village_sound_effect_1_15), down: custom(village_sound_effect_1_14_4));
-		};
-
-		updated(packet_entity_sound_effect) {
-			converted(soundId, up: custom(village_entity_sound_effect_1_15), down: custom(village_entity_sound_effect_1_14_4));
-		};
-
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(village_set_cooldown_1_15), down: custom(village_set_cooldown_1_14_4));
-		};
 	};
 };

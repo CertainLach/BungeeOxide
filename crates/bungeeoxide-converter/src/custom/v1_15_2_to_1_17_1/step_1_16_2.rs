@@ -1,3 +1,4 @@
+use crate::custom::ids::BlockState;
 use std::collections::BTreeMap;
 
 use ::bungeeoxide_nbt::{CompoundExt, Entry, Payload};
@@ -244,25 +245,6 @@ pub fn nether_map_chunk_1_16_1(
 	})
 }
 
-pub fn nether_block_change_up_1_16_2(v: BlockChange, _cx: &mut Session) -> Result<BlockChange> {
-	Ok(block_change(v, FROM, TO))
-}
-
-pub fn nether_block_change_1_16_1(v: BlockChange, _cx: &mut Session) -> Result<BlockChange> {
-	Ok(block_change(v, TO, FROM))
-}
-
-pub fn nether_acknowledge_player_digging_up_1_16_2(
-	v: Digging,
-	_cx: &mut Session,
-) -> Result<Digging> {
-	Ok(digging(v, FROM, TO))
-}
-
-pub fn nether_acknowledge_player_digging_1_16_1(v: Digging, _cx: &mut Session) -> Result<Digging> {
-	Ok(digging(v, TO, FROM))
-}
-
 type Particles = t16::play_to_client_packet_world_particles::Ty;
 
 fn particles(
@@ -305,7 +287,7 @@ pub fn nether_multi_block_change_up_1_16_2(
 			(r.horizontal_pos & 15) as i32,
 		);
 		sections.entry(r.y >> 4).or_default().push(record(
-			state(FROM, TO, r.block_id),
+			state(FROM, TO, r.block_id.0),
 			x,
 			r.y as i32,
 			z,
@@ -348,7 +330,7 @@ pub fn nether_multi_block_change_1_16_1(
 				old::play_to_client_packet_multi_block_change_records_items::Ty {
 					horizontal_pos: ((((r >> 8) & 15) << 4) | ((r >> 4) & 15)) as u8,
 					y: y as u8,
-					block_id: state(TO, FROM, (r >> 12) as i32),
+					block_id: BlockState(state(TO, FROM, (r >> 12) as i32)),
 				}
 			})
 		})
@@ -455,25 +437,6 @@ pub fn nether_world_event_up_1_16_2(v: WorldEvent, _cx: &mut Session) -> Result<
 
 pub fn nether_world_event_1_16_1(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
 	world_event(v, TO, FROM)
-}
-
-pub fn nether_sound_effect_up_1_16_2(v: Sound, _cx: &mut Session) -> Result<Sound> {
-	sound_effect(v, FROM, TO)
-}
-
-pub fn nether_sound_effect_1_16_1(v: Sound, _cx: &mut Session) -> Result<Sound> {
-	sound_effect(v, TO, FROM)
-}
-
-pub fn nether_entity_sound_effect_up_1_16_2(
-	v: EntitySound,
-	_cx: &mut Session,
-) -> Result<EntitySound> {
-	entity_sound(v, FROM, TO)
-}
-
-pub fn nether_entity_sound_effect_1_16_1(v: EntitySound, _cx: &mut Session) -> Result<EntitySound> {
-	entity_sound(v, TO, FROM)
 }
 
 pub fn nether_set_cooldown_up_1_16_2(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {

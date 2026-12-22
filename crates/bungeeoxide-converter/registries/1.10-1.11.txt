@@ -1,0 +1,138 @@
+block
+	+ black_shulker_box -> dropper:*&7
+	+ blue_shulker_box -> dropper:*&7
+	+ brown_shulker_box -> dropper:*&7
+	+ cyan_shulker_box -> dropper:*&7
+	+ gray_shulker_box -> dropper:*&7
+	+ green_shulker_box -> dropper:*&7
+	+ light_blue_shulker_box -> dropper:*&7
+	+ light_gray_shulker_box -> dropper:*&7
+	+ lime_shulker_box -> dropper:*&7
+	+ magenta_shulker_box -> dropper:*&7
+	+ observer -> dispenser:*
+	+ orange_shulker_box -> dropper:*&7
+	+ pink_shulker_box -> dropper:*&7
+	+ purple_shulker_box -> dropper:*&7
+	+ red_shulker_box -> dropper:*&7
+	+ white_shulker_box -> dropper:*&7
+	+ yellow_shulker_box -> dropper:*&7
+
+item
+	+ black_shulker_box -> dropper
+	+ blue_shulker_box -> dropper
+	+ brown_shulker_box -> dropper
+	+ cyan_shulker_box -> dropper
+	+ gray_shulker_box -> dropper
+	+ green_shulker_box -> dropper
+	+ iron_nugget -> iron_ingot
+	+ light_blue_shulker_box -> dropper
+	+ lime_shulker_box -> dropper
+	+ magenta_shulker_box -> dropper
+	+ observer -> dispenser
+	+ orange_shulker_box -> dropper
+	+ pink_shulker_box -> dropper
+	+ purple_shulker_box -> dropper
+	+ red_shulker_box -> dropper
+	+ shulker_shell -> chorus_fruit_popped
+	+ silver_shulker_box -> dropper
+	+ totem_of_undying -> golden_horse_armor
+	+ white_shulker_box -> dropper
+	+ yellow_shulker_box -> dropper
+
+entity_type
+	+ area_effect_cloud -> none
+	+ armor_stand -> none
+	+ arrow -> none
+	+ boat -> none
+	+ chest_minecart -> none
+	+ command_block_minecart -> none
+	+ donkey -> horse
+	+ dragon_fireball -> none
+	+ egg -> none
+	+ elder_guardian -> guardian
+	+ end_crystal -> none
+	+ ender_pearl -> none
+	+ evoker -> villager
+	+ evoker_fangs -> none
+	+ experience_bottle -> none
+	+ experience_orb -> none
+	+ eye_of_ender -> none
+	+ falling_block -> none
+	+ fireball -> none
+	+ firework_rocket -> none
+	+ furnace_minecart -> none
+	+ hopper_minecart -> none
+	+ husk -> zombie
+	+ item -> none
+	+ item_frame -> none
+	+ leash_knot -> none
+	+ llama -> horse
+	+ llama_spit -> none
+	+ minecart -> none
+	- mob -> none
+	- monster -> none
+	+ mule -> horse
+	+ painting -> none
+	+ potion -> none
+	+ shulker_bullet -> none
+	+ skeleton_horse -> horse
+	+ small_fireball -> none
+	+ snowball -> none
+	+ spawner_minecart -> none
+	+ spectral_arrow -> none
+	+ stray -> skeleton
+	+ tnt -> none
+	+ tnt_minecart -> none
+	+ vex -> bat
+	+ vindicator -> villager
+	+ wither_skeleton -> skeleton
+	+ wither_skull -> none
+	+ zombie_horse -> horse
+	+ zombie_villager -> zombie
+
+object
+	+ evoker_fangs -> none
+	+ llama_spit -> snowball
+
+particle_type
+	+ spit -> none
+	+ totem_of_undying -> none
+
+enchantment
+	+ binding_curse -> none
+	+ sweeping_edge -> none
+	+ vanishing_curse -> none
+
+sound_event
+	+ block.shulker_box.close -> block.wooden_trapdoor.close
+	+ block.shulker_box.open -> block.wooden_trapdoor.open
+	+ entity.elder_guardian.flop -> entity.guardian.flop
+	+ entity.evocation_fangs.attack -> entity.zombie.attack_iron_door
+	+ entity.evocation_illager.ambient -> entity.villager.ambient
+	+ entity.evocation_illager.cast_spell -> entity.irongolem.hurt
+	+ entity.evocation_illager.death -> entity.zombie_villager.death
+	+ entity.evocation_illager.hurt -> entity.villager.hurt
+	+ entity.evocation_illager.prepare_attack -> entity.elder_guardian.curse
+	+ entity.evocation_illager.prepare_summon -> block.portal.trigger
+	+ entity.evocation_illager.prepare_wololo -> entity.witch.ambient
+	- entity.experience_orb.touch -> entity.experience_orb.pickup
+	+ entity.llama.ambient -> entity.horse.ambient
+	+ entity.llama.angry -> entity.horse.angry
+	+ entity.llama.chest -> entity.donkey.chest
+	+ entity.llama.death -> entity.donkey.death
+	+ entity.llama.eat -> entity.horse.eat
+	+ entity.llama.hurt -> entity.donkey.hurt
+	+ entity.llama.spit -> entity.shulker.shoot
+	+ entity.llama.step -> entity.horse.step
+	+ entity.llama.swag -> item.armor.equip_generic
+	+ entity.mule.chest -> entity.donkey.chest
+	+ entity.vex.ambient -> entity.horse.breathe
+	+ entity.vex.charge -> entity.elder_guardian.ambient
+	+ entity.vex.death -> entity.cat.death
+	+ entity.vex.hurt -> entity.cat.hurt
+	+ entity.vindication_illager.ambient -> entity.villager.ambient
+	+ entity.vindication_illager.death -> entity.villager.death
+	+ entity.vindication_illager.hurt -> entity.villager.hurt
+	+ item.armor.equip_elytra -> item.armor.equip_generic
+	+ item.bottle.empty -> item.bottle.fill
+	+ item.totem.use -> block.anvil.destroy

@@ -6,6 +6,7 @@ use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::util::{encode, read_lp_vec3, read_varint, recode};
 use crate::Session;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Root, Version, v1_21_11 as a, v26_1 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
@@ -15,26 +16,22 @@ remaps!(Version::V1_21_11 => Version::V26_1 { late_sound_up_26_1: a::item_sound_
 remaps!(Version::V26_1 => Version::V1_21_11 { late_sound_down_1_21_11: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V1_21_11 => Version::V26_1 {
-	slot: late_slot_item_up_26_1, hashed: late_hashed_item_up_26_1, trade1: late_trade1_up_26_1, trade2: late_trade2_up_26_1,
-	display: late_display_item_up_26_1, recipes: late_recipe_items_up_26_1, stonecutter: late_stonecutter_up_26_1,
+	stonecutter: late_stonecutter_up_26_1,
 	requirements: late_requirements_up_26_1, repairable: late_repairable_up_26_1, pots: late_pots_up_26_1,
 });
 items!(b => a, Version::V26_1 => Version::V1_21_11 {
-	slot: late_slot_item_down_1_21_11, hashed: late_hashed_item_down_1_21_11, trade1: late_trade1_down_1_21_11, trade2: late_trade2_down_1_21_11,
-	display: late_display_item_down_1_21_11, recipes: late_recipe_items_down_1_21_11, stonecutter: late_stonecutter_down_1_21_11,
+	stonecutter: late_stonecutter_down_1_21_11,
 	requirements: late_requirements_down_1_21_11, repairable: late_repairable_down_1_21_11, pots: late_pots_down_1_21_11,
 });
 
 blocks!(a => b, Version::V1_21_11 => Version::V26_1 {
-	block_change: late_block_change_up_26_1, multi_block: late_multi_block_up_26_1, block_action: late_block_action_up_26_1,
+	multi_block: late_multi_block_up_26_1,
 	world_event: late_world_event_up_26_1, chunk: late_chunk_up_26_1, tool: late_tool_up_26_1, predicate: late_predicate_up_26_1,
-	particle: [late_particle_block_up_26_1, late_particle_marker_up_26_1, late_particle_dust_up_26_1, late_particle_pillar_up_26_1, late_particle_crumble_up_26_1],
 	meta: [late_meta_state_up_26_1, late_meta_optional_state_up_26_1],
 });
 blocks!(b => a, Version::V26_1 => Version::V1_21_11 {
-	block_change: late_block_change_down_1_21_11, multi_block: late_multi_block_down_1_21_11, block_action: late_block_action_down_1_21_11,
+	multi_block: late_multi_block_down_1_21_11,
 	world_event: late_world_event_down_1_21_11, chunk: late_chunk_down_1_21_11, tool: late_tool_down_1_21_11, predicate: late_predicate_down_1_21_11,
-	particle: [late_particle_block_down_1_21_11, late_particle_marker_down_1_21_11, late_particle_dust_down_1_21_11, late_particle_pillar_down_1_21_11, late_particle_crumble_down_1_21_11],
 	meta: [late_meta_state_down_1_21_11, late_meta_optional_state_down_1_21_11],
 });
 
@@ -365,9 +362,11 @@ pub fn late_icon_up_26_1(
 	match template_up(v.icon.clone(), cx)? {
 		Some(t) => Ok(t),
 		None => Ok(b::item_stack_template::Ty {
-			item_id: crate::registry::names(Version::V26_1, "items")
-				.and_then(|n| n.id("stone"))
-				.unwrap_or(1) as i32,
+			item_id: ItemId(
+				crate::registry::names(Version::V26_1, "items")
+					.and_then(|n| n.id("stone"))
+					.unwrap_or(1) as i32,
+			),
 			item_count: 1,
 			added_component_count: 0,
 			removed_component_count: 0,
@@ -428,15 +427,6 @@ pub fn late_chicken_variant_up_26_1(
 	}))
 }
 
-pub fn late_chicken_variant_down_1_21_11(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<a::slot_component::Ty> {
-	Ok(a::slot_component::Ty::ChickenVariant(
-		a::slot_component_chicken_variant::Ty::True(v),
-	))
-}
-
 pub fn late_nautilus_variant_up_26_1(
 	v: a::slot_component_zombie_nautilus_variant::Ty,
 	cx: &mut Session,
@@ -449,15 +439,6 @@ pub fn late_nautilus_variant_up_26_1(
 	}))
 }
 
-pub fn late_nautilus_variant_down_1_21_11(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<a::slot_component::Ty> {
-	Ok(a::slot_component::Ty::ZombieNautilusVariant(
-		a::slot_component_zombie_nautilus_variant::Ty::True(v),
-	))
-}
-
 pub fn late_damage_type_up_26_1(
 	v: a::slot_component_damage_type::Ty,
 	cx: &mut Session,
@@ -466,12 +447,6 @@ pub fn late_damage_type_up_26_1(
 		a::slot_component_damage_type::Ty::True(id) => id,
 		a::slot_component_damage_type::Ty::False(key) => keyed(cx, "damage_type", &key)?,
 	}))
-}
-
-pub fn late_damage_type_down_1_21_11(v: i32, _cx: &mut Session) -> Result<a::slot_component::Ty> {
-	Ok(a::slot_component::Ty::DamageType(
-		a::slot_component_damage_type::Ty::True(v),
-	))
 }
 
 macro_rules! either_holders {
@@ -1037,7 +1012,7 @@ pub fn late_registry_data_up_26_1(
 	p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_11, &p, cx);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	let mut entries: Vec<(String, Option<bungeeoxide_nbt::Tag>)> = p
 		.entries
@@ -1334,11 +1309,12 @@ fn convert_entry_down(registry: &str, _key: &str, tag: &mut Payload) {
 		"timeline" => {
 			strip_attributes(tag, "tracks");
 			tag.take("clock");
+			tag.take("time_markers");
 		}
 		"wolf_sound_variant" => {
 			tag.take("baby_sounds");
 			if let Some(Payload::Compound(sounds)) = tag.take("adult_sounds") {
-				for e in sounds {
+				for e in sounds.into_iter().filter(|e| e.name != "step_sound") {
 					tag.put(&e.name, e.value);
 				}
 			}
@@ -1369,7 +1345,7 @@ pub fn late_registry_data_down_1_21_11(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_1, &p, cx);
 	shared::registry_sounds(Version::V26_1, Version::V1_21_11, &mut p);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	if REMOVED.contains(&id.as_str()) {

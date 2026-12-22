@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketTradeListTradesValueInputItem2Value {
-	pub item_id: ::bungeeoxide_minecraft_root::Varint,
+	pub item_id: ::bungeeoxide_minecraft_v1_13::ItemId,
 	pub item_count: ::bungeeoxide_minecraft_root::Varint,
 	pub added_component_count: ::bungeeoxide_minecraft_root::Varint,
 	pub components: Vec<super::super::super::SlotComponent>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_id, output)?;
+	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.added_component_count, output)?;
 	super::super::super::slot_component_array_sized::check_count(
@@ -24,7 +24,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_itemId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
 	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_addedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_components = super::super::super::slot_component_array_sized::deserialize_bytes(
@@ -42,7 +42,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_id)
+	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.added_component_count)
 		+ super::super::super::slot_component_array_sized::size_of_bytes(&_0.components)

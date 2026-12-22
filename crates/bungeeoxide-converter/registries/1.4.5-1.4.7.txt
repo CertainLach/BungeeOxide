@@ -1,0 +1,6 @@
+item
+	+ double_stone_slab:6 -> double_stone_slab
+	+ enchanted_book -> book
+	+ firework_charge -> gunpowder
+	+ fireworks -> gunpowder
+	+ stone_slab:6 -> stone_slab

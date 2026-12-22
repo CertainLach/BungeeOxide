@@ -116,22 +116,6 @@ pub fn late_parser_time_down_26_3(
 	}))
 }
 
-pub fn late_parser_vec2_up_26_4(_v: (), _cx: &mut Session) -> Result<New> {
-	Ok(New::MinecraftVec2(true))
-}
-
-pub fn late_parser_vec2_down_26_3(_center: bool, _cx: &mut Session) -> Result<Old> {
-	Ok(Old::MinecraftVec2)
-}
-
-pub fn late_parser_vec3_up_26_4(_v: (), _cx: &mut Session) -> Result<New> {
-	Ok(New::MinecraftVec3(true))
-}
-
-pub fn late_parser_vec3_down_26_3(_center: bool, _cx: &mut Session) -> Result<Old> {
-	Ok(Old::MinecraftVec3)
-}
-
 const ASK_SERVER: &str = "minecraft:ask_server";
 
 pub fn late_suggestion_up_26_4(id: String, _cx: &mut Session) -> Result<Suggestion> {

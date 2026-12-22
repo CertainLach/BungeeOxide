@@ -2,7 +2,8 @@ use super::c::{remap_bulk, remap_single};
 use super::ids;
 use super::tables::{SOUNDS_1_4_2, SOUNDS_1_6_1, SOUNDS_1_7, STATS_1_7};
 use super::text;
-use super::{falling_block, item_id, state, world_event_data};
+use super::{falling_block, state, world_event_data};
+use crate::custom::ids::undamaged_item;
 use crate::generated::convert::{Root, Version, v1_6_4, v1_7};
 use crate::pds::Output;
 use crate::pds::convert::Result;
@@ -547,7 +548,7 @@ pub fn prenetty_named_entity_spawn_1_7(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: p.current_item,
+			item: p.item,
 			metadata: metadata_up(p.metadata),
 		},
 	)])
@@ -567,7 +568,7 @@ pub fn prenetty_named_entity_spawn_1_6_4(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: item_id(p.current_item, TO),
+			item: undamaged_item(p.item, Version::V1_7, TO, cx)?,
 			metadata: metadata_down(p.metadata),
 		},
 	)])
@@ -612,7 +613,12 @@ fn metadata_down(m: Meta17) -> Meta164 {
 				Item17::V2(x) => Item164::V2(x),
 				Item17::V3(x) => Item164::V3(x),
 				Item17::V4(x) => Item164::V4(text::truncate(&x, i16::MAX as usize)),
-				Item17::V5(x) => Item164::V5(super::slot(x, TO)),
+				Item17::V5(mut x) => {
+					if let super::Slot::Default(s) = &mut x {
+						s.item = super::older(s.item, TO);
+					}
+					Item164::V5(x)
+				}
 				Item17::V6(p) => Item164::V6(v1_6_4::entity_metadata_item_v6::Ty {
 					x: p.x,
 					y: p.y,
@@ -638,43 +644,6 @@ pub fn prenetty_metadata_1_7(m: Meta164, _cx: &mut Session) -> Result<Meta17> {
 
 pub fn prenetty_metadata_1_6_4(m: Meta17, _cx: &mut Session) -> Result<Meta164> {
 	Ok(metadata_down(m))
-}
-
-pub fn prenetty_multi_block_change_1_6_4(
-	mut p: v1_7::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client164>> {
-	for r in &mut p.records {
-		r.block_id = super::remap_record(r.block_id, TO);
-	}
-	Ok(vec![Client164::MultiBlockChange(p)])
-}
-
-pub fn prenetty_block_change_1_7(
-	p: v1_6_4::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client17>> {
-	Ok(vec![Client17::BlockChange(
-		v1_7::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: p.r#type as u16 as i32,
-			metadata: p.metadata,
-		},
-	)])
-}
-
-pub fn prenetty_block_change_1_6_4(
-	p: v1_7::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client164>> {
-	let (id, meta) = ids::block(p.r#type as u16, p.metadata, TO);
-	Ok(vec![Client164::BlockChange(
-		v1_6_4::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: id as i16,
-			metadata: meta,
-		},
-	)])
 }
 
 pub fn prenetty_map_chunk_bulk_1_6_4_down(
@@ -932,39 +901,6 @@ pub fn prenetty_use_entity_1_6_4(
 #[cfg(test)]
 mod tests {
 	use super::*;
-
-	#[test]
-	fn records_drop_blocks_1_6_4_lacks() {
-		let mut cx = Session::new();
-		let p = v1_7::play_to_client_packet_multi_block_change::Ty {
-			chunk_x: 0,
-			chunk_z: 0,
-			data_length: 8,
-			records: vec![
-				v1_7::play_to_client_packet_multi_block_change_records_items::Ty {
-					horizontal_pos: 0x5a,
-					y: 70,
-					block_id: 95 << 4 | 3,
-				},
-				v1_7::play_to_client_packet_multi_block_change_records_items::Ty {
-					horizontal_pos: 0,
-					y: 1,
-					block_id: 0x234,
-				},
-			],
-		};
-		let Client164::MultiBlockChange(old) =
-			super::super::one(prenetty_multi_block_change_1_6_4(p, &mut cx).unwrap())
-		else {
-			panic!()
-		};
-		let r = &old.records;
-		assert_eq!(
-			(r[0].horizontal_pos, r[0].y, r[0].block_id),
-			(0x5a, 70, 20 << 4)
-		);
-		assert_eq!(r[1].block_id, 0x234);
-	}
 
 	#[test]
 	fn statistics_turn_increments_into_totals_and_back() {

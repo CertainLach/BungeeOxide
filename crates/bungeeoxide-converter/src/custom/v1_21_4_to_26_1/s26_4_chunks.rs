@@ -12,20 +12,20 @@ pub fn late_chunk_biomes_up_26_4(
 	v: &a::play_to_client_packet_chunk_biomes_items::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<u8>> {
-	chunk::biomes_step(OLD, NEW, &v.data, world::biomes(cx))
+	chunk::biomes_step(OLD, NEW, &v.data, world::biomes(cx, OLD))
 }
 
 pub fn late_chunk_biomes_down_26_3(
 	v: &b::play_to_client_packet_chunk_biomes_items::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<u8>> {
-	chunk::biomes_step(NEW, OLD, &v.data, world::biomes(cx))
+	chunk::biomes_step(NEW, OLD, &v.data, world::biomes(cx, NEW))
 }
 
 pub fn session_biome_bits(cx: &mut Session) -> Option<u32> {
-	world::world(cx)
-		.biomes
-		.map(|n| super::util::bits_for(n) as u32)
+	cx.registries
+		.learned(NEW, "worldgen/biome")
+		.then(|| super::util::bits_for(world::biomes(cx, NEW)) as u32)
 }
 
 #[cfg(test)]
@@ -166,10 +166,10 @@ mod tests {
 		];
 		let old = a::play_to_client_packet_chunk_biomes_items::Ty {
 			position: position(),
-			data: write_biomes(&cells, format(OLD, world::biomes(&mut cx))),
+			data: write_biomes(&cells, format(OLD, world::biomes(&cx, OLD))),
 		};
 		let up = late_chunk_biomes_up_26_4(&old, &mut cx).unwrap();
-		let fine = read_biomes(&up, format(NEW, world::biomes(&mut cx))).unwrap();
+		let fine = read_biomes(&up, format(NEW, world::biomes(&cx, NEW))).unwrap();
 		assert_eq!(
 			fine,
 			cells.iter().map(|c| expand_cells(c)).collect::<Vec<_>>()
@@ -198,10 +198,10 @@ mod tests {
 		}
 		let new = b::play_to_client_packet_chunk_biomes_items::Ty {
 			position: position(),
-			data: write_biomes(&[values], format(NEW, world::biomes(&mut cx))),
+			data: write_biomes(&[values], format(NEW, world::biomes(&cx, NEW))),
 		};
 		let down = late_chunk_biomes_down_26_3(&new, &mut cx).unwrap();
-		let cells = read_biomes(&down, format(OLD, world::biomes(&mut cx))).unwrap();
+		let cells = read_biomes(&down, format(OLD, world::biomes(&cx, OLD))).unwrap();
 		assert_eq!(cells.len(), 1);
 		assert_eq!(cells[0][cell(1, 2, 3)], 5);
 		assert_eq!(cells[0][cell(0, 0, 0)], 8);
@@ -250,7 +250,11 @@ mod tests {
 		use crate::custom::chunks::{self, Biomes, Column};
 		use crate::generated::convert::{Root, convert};
 		let mut cx = Session::new();
-		world::world(&mut cx).biomes = Some(200);
+		cx.registries.learn(
+			NEW,
+			"worldgen/biome",
+			(0..200).map(|i| (format!("example:{i}"), None)),
+		);
 		let stone = crate::registry::blocks(NEW)
 			.unwrap()
 			.parse_state("minecraft:stone")

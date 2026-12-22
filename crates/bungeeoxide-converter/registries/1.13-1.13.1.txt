@@ -1,0 +1,13 @@
+block
+	+ dead_brain_coral -> brain_coral
+	+ dead_bubble_coral -> bubble_coral
+	+ dead_fire_coral -> fire_coral
+	+ dead_horn_coral -> horn_coral
+	+ dead_tube_coral -> tube_coral
+
+item
+	+ dead_brain_coral -> dead_brain_coral_block
+	+ dead_bubble_coral -> dead_bubble_coral_block
+	+ dead_fire_coral -> dead_fire_coral_block
+	+ dead_horn_coral -> dead_horn_coral_block
+	+ dead_tube_coral -> dead_tube_coral_block

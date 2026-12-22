@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketRemoveEntityEffect {
 	pub entity_id: ::bungeeoxide_minecraft_root::I32,
-	pub effect_id: ::bungeeoxide_minecraft_root::I8,
+	pub effect_id: super::super::super::EffectId,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.effect_id, output)?;
+	super::super::super::effect_id::serialize_bytes(&_0.effect_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_effectId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let f_effectId = super::super::super::effect_id::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
 		effect_id: f_effectId,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.effect_id)
+		+ super::super::super::effect_id::size_of_bytes(&_0.effect_id)
 }
 
 pub use self::{

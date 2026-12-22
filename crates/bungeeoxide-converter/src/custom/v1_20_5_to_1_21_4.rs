@@ -1,8 +1,7 @@
+use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
-use std::sync::{LazyLock, OnceLock};
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag};
-use serde_json::Value;
 
 use super::chat_types::{ChatType, Decoration, Parameter};
 use super::localize::localize;
@@ -11,6 +10,7 @@ use crate::generated::convert::{Root, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
 use crate::registry;
+use crate::registry::session::vanilla;
 
 mod chunk;
 mod step_1_21_1;
@@ -177,43 +177,6 @@ fn read_varint(data: &[u8], at: &mut usize) -> Option<i32> {
 	None
 }
 
-struct Vanilla {
-	id: String,
-	entries: Vec<(String, Tag)>,
-}
-
-static VANILLA: LazyLock<Vec<OnceLock<Vec<Vanilla>>>> =
-	LazyLock::new(|| Version::ALL.iter().map(|_| OnceLock::new()).collect());
-
-fn vanilla(version: Version) -> &'static [Vanilla] {
-	VANILLA[version.index()].get_or_init(|| {
-		let parsed =
-			registry::login_packet(version).and_then(|t| serde_json::from_str::<Value>(t).ok());
-		let codec = parsed
-			.as_ref()
-			.and_then(|j| j.get("dimensionCodec")?.as_object().cloned())
-			.unwrap_or_default();
-		codec
-			.iter()
-			.filter_map(|(id, reg)| {
-				let entries = reg
-					.get("entries")?
-					.as_array()?
-					.iter()
-					.filter_map(|e| {
-						let value = bungeeoxide_nbt::json::typed::read(e.get("value")?)?;
-						Some((e.get("key")?.as_str()?.to_owned(), Tag::new(value)))
-					})
-					.collect();
-				Some(Vanilla {
-					id: id.clone(),
-					entries,
-				})
-			})
-			.collect()
-	})
-}
-
 fn strip(name: &str) -> &str {
 	name.strip_prefix("minecraft:").unwrap_or(name)
 }
@@ -226,72 +189,26 @@ const VANILLA_ONLY: &[&str] = &[
 ];
 
 #[derive(Default)]
-struct Registries {
-	seen: HashMap<Version, HashSet<String>>,
-	keys: HashMap<(Version, String), Vec<(String, Option<Tag>)>>,
-}
+struct Sent(HashMap<Version, HashSet<String>>);
 
 fn remember(cx: &mut Session, version: Version, p: &RegistryData) {
-	let entries = p
-		.entries
-		.iter()
-		.map(|e| (strip(&e.key).to_owned(), e.value.clone()))
-		.collect();
-	cx.state::<Registries>()
-		.keys
-		.insert((version, strip(&p.id).to_owned()), entries);
+	cx.registries.learn(
+		version,
+		&p.id,
+		p.entries.iter().map(|e| (e.key.clone(), e.value.clone())),
+	);
 }
 
 fn registry_key(cx: &mut Session, version: Version, registry: &str, id: i32) -> Option<String> {
-	let index = usize::try_from(id).ok()?;
-	if let Some(keys) = cx
-		.state::<Registries>()
-		.keys
-		.get(&(version, registry.to_owned()))
-	{
-		return keys.get(index).map(|(k, _)| k.clone());
-	}
-	let reg = vanilla(version).iter().find(|r| strip(&r.id) == registry)?;
-	reg.entries.get(index).map(|(k, _)| strip(k).to_owned())
+	cx.registries.name(version, registry, id).map(str::to_owned)
 }
 
 fn registry_entry(cx: &mut Session, version: Version, registry: &str, id: i32) -> Option<Tag> {
-	let index = usize::try_from(id).ok()?;
-	let key = match cx
-		.state::<Registries>()
-		.keys
-		.get(&(version, registry.to_owned()))
-	{
-		Some(keys) => match keys.get(index)? {
-			(_, Some(value)) => return Some(value.clone()),
-			(key, None) => Some(key.clone()),
-		},
-		None => None,
-	};
-	let reg = vanilla(version).iter().find(|r| strip(&r.id) == registry)?;
-	match key {
-		Some(key) => reg.entries.iter().find(|(k, _)| strip(k) == key),
-		None => reg.entries.get(index),
-	}
-	.map(|(_, v)| v.clone())
+	cx.registries.value(version, registry, id).cloned()
 }
 
 fn registry_index(cx: &mut Session, version: Version, registry: &str, key: &str) -> Option<i32> {
-	if let Some(keys) = cx
-		.state::<Registries>()
-		.keys
-		.get(&(version, registry.to_owned()))
-	{
-		return keys
-			.iter()
-			.position(|(k, _)| k == strip(key))
-			.map(|i| i as i32);
-	}
-	let reg = vanilla(version).iter().find(|r| strip(&r.id) == registry)?;
-	reg.entries
-		.iter()
-		.position(|(k, _)| strip(k) == strip(key))
-		.map(|i| i as i32)
+	cx.registries.id(version, registry, key)
 }
 
 fn registry_remap(
@@ -300,8 +217,7 @@ fn registry_remap(
 	registry: &str,
 	id: i32,
 ) -> Option<i32> {
-	let key = registry_key(cx, from, registry, id)?;
-	registry_index(cx, to, registry, &key)
+	cx.registries.remap(registry, from, to, id)
 }
 
 fn registry_up(
@@ -311,8 +227,8 @@ fn registry_up(
 	fix: Fix,
 ) -> RegistryData {
 	remember(cx, from, &p);
-	cx.state::<Registries>()
-		.seen
+	cx.state::<Sent>()
+		.0
 		.entry(to)
 		.or_default()
 		.insert(strip(&p.id).to_owned());
@@ -344,11 +260,7 @@ fn registry_up(
 }
 
 fn missing_registries(cx: &mut Session, version: Version, fix: Fix) -> Vec<RegistryData> {
-	let seen = cx
-		.state::<Registries>()
-		.seen
-		.remove(&version)
-		.unwrap_or_default();
+	let seen = cx.state::<Sent>().0.remove(&version).unwrap_or_default();
 	let out: Vec<RegistryData> = vanilla(version)
 		.iter()
 		.filter(|r| !seen.contains(strip(&r.id)))
@@ -526,6 +438,24 @@ fn spawned(cx: &mut Session, version: Version, entity: i32, ty: Option<&'static 
 		Some(ty) => t.types.insert((version, entity), ty),
 		None => t.types.remove(&(version, entity)),
 	};
+}
+
+fn spawn_data(
+	from: Version,
+	to: Version,
+	entity: i32,
+	ty: EntityType,
+	data: i32,
+	cx: &mut Session,
+) -> Result<i32> {
+	let name = entity_name(from, ty.0);
+	let id = remap("entities", from, to, ty.0).ok_or(Error::Dropped)?;
+	spawned(cx, from, entity, name);
+	spawned(cx, to, entity, entity_name(to, id));
+	Ok(match name {
+		Some("falling_block") => state(from, to, data),
+		_ => data,
+	})
 }
 
 fn tracked(cx: &mut Session, version: Version, entity: i32) -> Option<&'static str> {

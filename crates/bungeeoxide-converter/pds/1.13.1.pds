@@ -17,6 +17,41 @@ import(
 	union,
 );
 
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> i8;
+
+def(SoundId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockState) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(ItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ByteArray) => buffer(Count: varint);
 
 def_native(UUID);
@@ -370,7 +405,9 @@ def(position) => bitfield {
 def(slot) => union(Tag: i16) {
 	variant(_1, match: -1) => void;
 
-	default => container {
+	default(value: i16(./itemId)) => container {
+		computed_field(itemId, value: ItemId(../$tag)) => ItemId;
+
 		field(itemCount) => i8;
 
 		field(nbtData) => optionalNbt;
@@ -766,7 +803,7 @@ namespace(play) {
 
 			field(byte2) => u8;
 
-			field(blockId) => varint;
+			field(blockId) => BlockId;
 		};
 
 		def(packet_block_break_animation) => container {
@@ -780,7 +817,7 @@ namespace(play) {
 		def(packet_block_change) => container {
 			field(location) => position;
 
-			field(type) => varint;
+			field(type) => BlockState;
 		};
 
 		def(packet_boss_bar) => container {
@@ -980,7 +1017,7 @@ namespace(play) {
 		def(packet_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 
 			field(amplifier) => i8;
 
@@ -1243,7 +1280,7 @@ namespace(play) {
 
 				field(y) => u8;
 
-				field(blockId) => varint;
+				field(blockId) => BlockState;
 			};
 		};
 
@@ -1392,7 +1429,7 @@ namespace(play) {
 		def(packet_remove_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 		};
 
 		def(packet_resource_pack_send) => container {
@@ -1454,7 +1491,7 @@ namespace(play) {
 		def(packet_select_advancement_tab) => option => string;
 
 		def(packet_set_cooldown) => container {
-			field(itemID) => varint;
+			field(itemID) => ItemId;
 
 			field(cooldownTicks) => varint;
 		};
@@ -1474,7 +1511,7 @@ namespace(play) {
 		};
 
 		def(packet_sound_effect) => container {
-			field(soundId) => varint;
+			field(soundId) => SoundId;
 
 			field(soundCategory) => varint;
 

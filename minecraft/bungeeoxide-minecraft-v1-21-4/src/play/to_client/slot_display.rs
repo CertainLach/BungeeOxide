@@ -7,7 +7,7 @@ use crate::pds::{Input, Output};
 pub enum SlotDisplay {
 	Empty,
 	AnyFuel,
-	Item(::bungeeoxide_minecraft_root::Varint),
+	Item(::bungeeoxide_minecraft_v1_13::ItemId),
 	ItemStack(super::super::super::Slot),
 	Tag(String),
 	SmithingTrim(Box<super::SlotDisplaySmithingTrim>),
@@ -49,7 +49,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	match _0 {
 		Ty::Empty => Ok(()),
 		Ty::AnyFuel => Ok(()),
-		Ty::Item(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(__v, output),
 		Ty::ItemStack(__v) => super::super::super::slot::serialize_guarded_bytes(__v, output),
 		Ty::Tag(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
 		Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::serialize_bytes(__v, output),
@@ -64,7 +64,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::Empty),
 		1_i32 => Ok(Ty::AnyFuel),
-		2_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
+		2_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?)),
 		3_i32 => Ok(Ty::ItemStack(super::super::super::slot::deserialize_guarded_bytes(input)?)),
 		4_i32 => {
 			Ok(Ty::Tag(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?))
@@ -87,7 +87,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ match _0 {
 			Ty::Empty => 0,
 			Ty::AnyFuel => 0,
-			Ty::Item(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(__v),
 			Ty::ItemStack(__v) => super::super::super::slot::size_of_bytes(__v),
 			Ty::Tag(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 			Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::size_of_bytes(__v),

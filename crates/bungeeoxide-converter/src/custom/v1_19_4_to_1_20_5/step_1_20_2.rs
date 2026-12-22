@@ -1,8 +1,9 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
 use super::step_1_20::{
-	entity_sound, optional_state, record, sound_holder, spawn_object_data, world_event_data,
+	entity_sound, object_data, optional_state, record, sound_holder, spawn_data, world_event_data,
 };
 use crate::Session;
+use crate::custom::ids::EntityType;
 use crate::generated::convert::{Root, Version};
 use crate::generated::convert::{v1_20 as old, v1_20_2 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -422,14 +423,12 @@ pub fn trails_named_entity_spawn_1_20_to_1_20_2(
 	p: old::play_to_client_packet_named_entity_spawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client>> {
-	common::state(cx)
-		.entities
-		.insert(p.entity_id, "player".to_owned());
+	common::named(cx, OLD, p.entity_id, "player");
 	Ok(vec![Client::SpawnEntity(
 		new::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.player_uuid,
-			r#type: player_id(NEW)?,
+			r#type: EntityType(player_id(NEW)?),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -442,24 +441,14 @@ pub fn trails_named_entity_spawn_1_20_to_1_20_2(
 	)])
 }
 
-pub fn trails_spawn_entity_1_20_to_1_20_2(
-	mut p: old::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client>> {
-	common::spawned(cx, OLD, p.entity_id, p.r#type);
-	let kind = crate::registry::names(OLD, "entities")
-		.and_then(|n| n.name(p.r#type as u32))
-		.unwrap_or_default();
-	p.object_data = spawn_object_data(OLD, NEW, kind, p.object_data);
-	Ok(vec![Client::SpawnEntity(p)])
-}
+object_data!(trails_object_data_1_20_to_1_20_2, old, OLD, NEW);
 
 pub fn trails_spawn_entity_1_20_2_to_1_20(
 	mut p: new::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	common::spawned(cx, NEW, p.entity_id, p.r#type);
-	if p.r#type == player_id(NEW)? {
+	if p.r#type.0 == player_id(NEW)? {
+		common::spawned(cx, NEW, p.entity_id, p.r#type.0);
 		return Ok(vec![ClientOld::NamedEntitySpawn(
 			old::play_to_client_packet_named_entity_spawn::Ty {
 				entity_id: p.entity_id,
@@ -472,10 +461,7 @@ pub fn trails_spawn_entity_1_20_2_to_1_20(
 			},
 		)]);
 	}
-	let kind = crate::registry::names(NEW, "entities")
-		.and_then(|n| n.name(p.r#type as u32))
-		.unwrap_or_default();
-	p.object_data = spawn_object_data(NEW, OLD, kind, p.object_data);
+	p.object_data = spawn_data(NEW, OLD, p.entity_id, p.r#type, p.object_data, cx);
 	Ok(vec![ClientOld::SpawnEntity(p)])
 }
 
@@ -589,28 +575,6 @@ arm!(
 			.into_iter()
 			.map(|r| record(NEW, OLD, r as i64) as i32)
 			.collect();
-		p
-	}
-);
-
-arm!(
-	trails_block_change_1_20_to_1_20_2,
-	Client,
-	BlockChange,
-	old::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(OLD, NEW, p.r#type);
-		p
-	}
-);
-
-arm!(
-	trails_block_change_1_20_2_to_1_20,
-	ClientOld,
-	BlockChange,
-	new::play_to_client_packet_block_change::Ty,
-	|mut p, _cx| {
-		p.r#type = block_state(NEW, OLD, p.r#type);
 		p
 	}
 );
@@ -740,70 +704,6 @@ arm!(
 		p
 	}
 );
-
-pub(super) fn effect_1_20_to_1_20_2(id: i32) -> Result<i32> {
-	common::name_id("effects", OLD, NEW, id).ok_or(Error::Dropped)
-}
-
-pub(super) fn effect_1_20_2_to_1_20(id: i32) -> Result<i32> {
-	common::name_id("effects", NEW, OLD, id).ok_or(Error::Dropped)
-}
-
-pub fn trails_entity_effect_id_1_20_to_1_20_2(
-	src: &old::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_1_20_to_1_20_2(src.effect_id)
-}
-
-pub fn trails_entity_effect_id_1_20_2_to_1_20(
-	src: &new::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_1_20_2_to_1_20(src.effect_id)
-}
-
-pub fn trails_remove_effect_id_1_20_to_1_20_2(
-	src: &old::play_to_client_packet_remove_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_1_20_to_1_20_2(src.effect_id)
-}
-
-pub fn trails_remove_effect_id_1_20_2_to_1_20(
-	src: &new::play_to_client_packet_remove_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_1_20_2_to_1_20(src.effect_id)
-}
-
-pub fn trails_beacon_primary_1_20_to_1_20_2(
-	src: &old::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	src.primary_effect.map(effect_1_20_to_1_20_2).transpose()
-}
-
-pub fn trails_beacon_primary_1_20_2_to_1_20(
-	src: &new::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	src.primary_effect.map(effect_1_20_2_to_1_20).transpose()
-}
-
-pub fn trails_beacon_secondary_1_20_to_1_20_2(
-	src: &old::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	src.secondary_effect.map(effect_1_20_to_1_20_2).transpose()
-}
-
-pub fn trails_beacon_secondary_1_20_2_to_1_20(
-	src: &new::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	src.secondary_effect.map(effect_1_20_2_to_1_20).transpose()
-}
 
 pub fn trails_criteria_1_20_2_to_1_20(
 	src: &new::play_to_client_packet_advancements_advancement_mapping_items_value::Ty,

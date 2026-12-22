@@ -14,12 +14,12 @@ pub enum Packet {
 	Statistics(Vec<super::PacketStatisticsValue>),
 	BlockBreakAnimation(::bungeeoxide_minecraft_v1_8::play::to_client::PacketBlockBreakAnimation),
 	TileEntityData(::bungeeoxide_minecraft_v1_8::play::to_client::PacketTileEntityData),
-	BlockAction(::bungeeoxide_minecraft_v1_8::play::to_client::PacketBlockAction),
-	BlockChange(::bungeeoxide_minecraft_v1_8::play::to_client::PacketBlockChange),
+	BlockAction(super::PacketBlockAction),
+	BlockChange(super::PacketBlockChange),
 	BossBar(::bungeeoxide_minecraft_v1_9::play::to_client::PacketBossBar),
 	Difficulty(::bungeeoxide_minecraft_v1_8::play::to_client::PacketDifficulty),
 	Chat(::bungeeoxide_minecraft_v1_8::play::to_client::PacketChat),
-	MultiBlockChange(::bungeeoxide_minecraft_v1_8::play::to_client::PacketMultiBlockChange),
+	MultiBlockChange(super::PacketMultiBlockChange),
 	TabComplete(super::PacketTabComplete),
 	DeclareCommands(super::PacketDeclareCommands),
 	Transaction(::bungeeoxide_minecraft_v1_8::play::to_client::PacketTransaction),
@@ -28,7 +28,7 @@ pub enum Packet {
 	WindowItems(super::PacketWindowItems),
 	CraftProgressBar(::bungeeoxide_minecraft_v1_0_1::play::to_client::PacketCraftProgressBar),
 	SetSlot(super::PacketSetSlot),
-	SetCooldown(::bungeeoxide_minecraft_v1_9::play::to_client::PacketSetCooldown),
+	SetCooldown(super::PacketSetCooldown),
 	CustomPayload(::bungeeoxide_minecraft_v1_8::play::to_client::PacketCustomPayload),
 	NamedSoundEffect(::bungeeoxide_minecraft_v1_10::play::to_client::PacketNamedSoundEffect),
 	KickDisconnect(String),
@@ -308,12 +308,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::TileEntityData(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_tile_entity_data::serialize_bytes(__v, output)
 		}
-		Ty::BlockAction(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_action::serialize_bytes(__v, output)
-		}
-		Ty::BlockChange(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_change::serialize_bytes(__v, output)
-		}
+		Ty::BlockAction(__v) => super::packet_block_action::serialize_bytes(__v, output),
+		Ty::BlockChange(__v) => super::packet_block_change::serialize_bytes(__v, output),
 		Ty::BossBar(__v) => {
 			::bungeeoxide_minecraft_v1_9::play::to_client::packet_boss_bar::serialize_bytes(__v, output)
 		}
@@ -323,9 +319,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Chat(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_chat::serialize_bytes(__v, output)
 		}
-		Ty::MultiBlockChange(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_multi_block_change::serialize_bytes(__v, output)
-		}
+		Ty::MultiBlockChange(__v) => super::packet_multi_block_change::serialize_bytes(__v, output),
 		Ty::TabComplete(__v) => super::packet_tab_complete::serialize_bytes(__v, output),
 		Ty::DeclareCommands(__v) => super::packet_declare_commands::serialize_bytes(__v, output),
 		Ty::Transaction(__v) => {
@@ -340,9 +334,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_v1_0_1::play::to_client::packet_craft_progress_bar::serialize_bytes(__v, output)
 		}
 		Ty::SetSlot(__v) => super::packet_set_slot::serialize_bytes(__v, output),
-		Ty::SetCooldown(__v) => {
-			::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::serialize_bytes(__v, output)
-		}
+		Ty::SetCooldown(__v) => super::packet_set_cooldown::serialize_bytes(__v, output),
 		Ty::CustomPayload(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_custom_payload::serialize_bytes(__v, output)
 		}
@@ -537,12 +529,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		9_i32 => Ok(Ty::TileEntityData(
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_tile_entity_data::deserialize_bytes(input)?,
 		)),
-		10_i32 => Ok(Ty::BlockAction(
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_action::deserialize_bytes(input)?,
-		)),
-		11_i32 => Ok(Ty::BlockChange(
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_change::deserialize_bytes(input)?,
-		)),
+		10_i32 => Ok(Ty::BlockAction(super::packet_block_action::deserialize_bytes(input)?)),
+		11_i32 => Ok(Ty::BlockChange(super::packet_block_change::deserialize_bytes(input)?)),
 		12_i32 => Ok(Ty::BossBar(
 			::bungeeoxide_minecraft_v1_9::play::to_client::packet_boss_bar::deserialize_bytes(input)?,
 		)),
@@ -555,9 +543,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?))
 		}
 		15_i32 => Ok(Ty::MultiBlockChange(
-			::bungeeoxide_minecraft_v1_8::play::to_client::packet_multi_block_change::deserialize_bytes(
-				input,
-			)?,
+			super::packet_multi_block_change::deserialize_bytes(input)?,
 		)),
 		16_i32 => Ok(Ty::TabComplete(super::packet_tab_complete::deserialize_bytes(input)?)),
 		17_i32 => {
@@ -577,9 +563,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?,
 		)),
 		23_i32 => Ok(Ty::SetSlot(super::packet_set_slot::deserialize_bytes(input)?)),
-		24_i32 => Ok(Ty::SetCooldown(
-			::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::deserialize_bytes(input)?,
-		)),
+		24_i32 => Ok(Ty::SetCooldown(super::packet_set_cooldown::deserialize_bytes(input)?)),
 		25_i32 => Ok(Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_custom_payload::deserialize_bytes(input)?,
 		)),
@@ -788,12 +772,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::TileEntityData(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_client::packet_tile_entity_data::size_of_bytes(__v)
 			}
-			Ty::BlockAction(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_action::size_of_bytes(__v)
-			}
-			Ty::BlockChange(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_client::packet_block_change::size_of_bytes(__v)
-			}
+			Ty::BlockAction(__v) => super::packet_block_action::size_of_bytes(__v),
+			Ty::BlockChange(__v) => super::packet_block_change::size_of_bytes(__v),
 			Ty::BossBar(__v) => {
 				::bungeeoxide_minecraft_v1_9::play::to_client::packet_boss_bar::size_of_bytes(__v)
 			}
@@ -803,9 +783,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Chat(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_client::packet_chat::size_of_bytes(__v)
 			}
-			Ty::MultiBlockChange(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_client::packet_multi_block_change::size_of_bytes(__v)
-			}
+			Ty::MultiBlockChange(__v) => super::packet_multi_block_change::size_of_bytes(__v),
 			Ty::TabComplete(__v) => super::packet_tab_complete::size_of_bytes(__v),
 			Ty::DeclareCommands(__v) => super::packet_declare_commands::size_of_bytes(__v),
 			Ty::Transaction(__v) => {
@@ -820,9 +798,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				::bungeeoxide_minecraft_v1_0_1::play::to_client::packet_craft_progress_bar::size_of_bytes(__v)
 			}
 			Ty::SetSlot(__v) => super::packet_set_slot::size_of_bytes(__v),
-			Ty::SetCooldown(__v) => {
-				::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_cooldown::size_of_bytes(__v)
-			}
+			Ty::SetCooldown(__v) => super::packet_set_cooldown::size_of_bytes(__v),
 			Ty::CustomPayload(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_client::packet_custom_payload::size_of_bytes(__v)
 			}

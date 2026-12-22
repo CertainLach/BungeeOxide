@@ -2,6 +2,7 @@ use std::any::{Any, TypeId};
 use std::collections::HashMap;
 
 use crate::generated::convert::Version;
+use crate::registry::session::Registries;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -37,6 +38,7 @@ pub struct Session {
 	vehicles: HashMap<i32, i32>,
 	passengers: HashMap<i32, Vec<i32>>,
 	states: HashMap<TypeId, Box<dyn Any + Send>>,
+	pub registries: Registries,
 }
 
 impl Session {

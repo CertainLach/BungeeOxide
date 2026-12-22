@@ -14,6 +14,7 @@ mod text;
 use crate::generated::convert::Version;
 use std::collections::{HashMap, HashSet};
 
+use crate::custom::ids::older_item as older;
 use crate::generated::convert::{v1_0_1, v1_4_2, v1_6_4};
 use crate::pds_native::pds_legacySlot;
 use crate::session::Session;
@@ -26,6 +27,7 @@ pub use e::*;
 pub use entities::*;
 pub use f::*;
 pub use heights::*;
+pub(super) use ids::{block as older_block, item as older_item};
 
 type LegacySlot = pds_legacySlot::Ty;
 type Slot = v1_6_4::slot::Ty;
@@ -82,46 +84,15 @@ fn legacy_slot(v: LegacySlot, to: Version) -> LegacySlot {
 	})
 }
 
-fn slot(v: Slot, to: Version) -> Slot {
-	match v {
-		Slot::Default(id, mut item) => {
-			let (id, damage) = ids::item(id, item.item_damage, to);
-			item.item_damage = damage;
-			Slot::Default(id, item)
-		}
-		other => other,
-	}
-}
-
-fn old_meta_item(v: OldMetaItem, to: Version) -> OldMetaItem {
-	match v {
-		OldMetaItem::V5(mut item) => {
-			if item.id >= 0 {
-				(item.id, item.item_damage) = ids::item(item.id, item.item_damage, to);
-			}
-			OldMetaItem::V5(item)
-		}
-		other => other,
-	}
-}
-
 fn mid_meta_item(v: MidMetaItem, to: Version) -> MidMetaItem {
 	use crate::generated::convert::v1_4_2::entity_metadata_item_v5 as Item;
 	match v {
-		MidMetaItem::V5(Item::Ty::Default(id, mut item)) => {
-			let (id, damage) = ids::item(id, item.item_damage, to);
-			item.item_damage = damage;
-			MidMetaItem::V5(Item::Ty::Default(id, item))
+		MidMetaItem::V5(Item::Ty::Default(mut stack)) => {
+			stack.item = older(stack.item, to);
+			MidMetaItem::V5(Item::Ty::Default(stack))
 		}
 		other => other,
 	}
-}
-
-fn item_id(id: i16, to: Version) -> i16 {
-	if id <= 0 {
-		return id;
-	}
-	ids::item(id, 0, to).0
 }
 
 fn falling_block(data: i32, to: Version, packed: bool) -> i32 {
@@ -136,11 +107,6 @@ fn falling_block(data: i32, to: Version, packed: bool) -> i32 {
 	} else {
 		id as i32
 	}
-}
-
-fn remap_record(block: u16, to: Version) -> u16 {
-	let (id, meta) = ids::block(block >> 4, (block & 15) as u8, to);
-	id << 4 | meta as u16
 }
 
 fn world_event_data(effect: i32, data: i32, to: Version) -> i32 {

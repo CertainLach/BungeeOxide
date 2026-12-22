@@ -6,18 +6,12 @@ updated(EntityMetadataPaintingVariant) {
 updated(Particle) {
 	added(pale_oak_leaves, down: cherry_leaves);
 	updated(trail) {
-		added(duration, up: custom(tricky_trail_duration_up_1_21_4));
+		added(duration, up: 30);
 	};
-	converted(block, up: custom(tricky_particle_block_up_1_21_4), down: custom(tricky_particle_block_down_1_21_3));
-	converted(block_marker, up: custom(tricky_particle_block_marker_up_1_21_4), down: custom(tricky_particle_block_marker_down_1_21_3));
-	converted(falling_dust, up: custom(tricky_particle_falling_dust_up_1_21_4), down: custom(tricky_particle_falling_dust_down_1_21_3));
-	converted(dust_pillar, up: custom(tricky_particle_dust_pillar_up_1_21_4), down: custom(tricky_particle_dust_pillar_down_1_21_3));
-	converted(block_crumble, up: custom(tricky_particle_block_crumble_up_1_21_4), down: custom(tricky_particle_block_crumble_down_1_21_3));
 };
 
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(tricky_item_id_up_1_21_4), down: custom(tricky_item_id_down_1_21_3));
 		converted(addedComponentCount, down: custom(tricky_added_components_down_1_21_3));
 	};
 };
@@ -104,12 +98,10 @@ namespace(play) {
 			updated(trades) {
 				updated(items) {
 					updated(inputItem1) {
-						converted(itemId, up: custom(tricky_trade_item_up_1_21_4), down: custom(tricky_trade_item_down_1_21_3));
 						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_21_3));
 					};
 					updated(inputItem2) {
 						updated(value) {
-							converted(itemId, up: custom(tricky_trade_item2_up_1_21_4), down: custom(tricky_trade_item2_down_1_21_3));
 							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_21_3));
 						};
 					};
@@ -118,11 +110,6 @@ namespace(play) {
 		};
 
 		updated(packet_declare_recipes) {
-			updated(recipes) {
-				updated(items) {
-					converted(items, up: custom(tricky_property_set_up_1_21_4), down: custom(tricky_property_set_down_1_21_3));
-				};
-			};
 			updated(stoneCutterRecipes) {
 				updated(items) {
 					converted(input, up: custom(tricky_stonecutter_input_up_1_21_4), down: custom(tricky_stonecutter_input_down_1_21_3));
@@ -145,12 +132,7 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity) {
-			converted(type, up: custom(tricky_entity_type_up_1_21_4), down: custom(tricky_entity_type_down_1_21_3));
 			converted(objectData, up: custom(tricky_object_data_up_1_21_4), down: custom(tricky_object_data_down_1_21_3));
-		};
-
-		updated(packet_block_change) {
-			converted(type, up: custom(tricky_block_change_up_1_21_4), down: custom(tricky_block_change_down_1_21_3));
 		};
 
 		updated(packet_multi_block_change) {

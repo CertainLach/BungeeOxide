@@ -6,10 +6,6 @@ updated(slot, up: custom(legacy_up_slot_1_12), down: custom(legacy_down_slot_1_1
 
 namespace(play) {
 	namespace(toClient) {
-		updated(packet_sound_effect) {
-			converted(soundId, up: custom(legacy_sound_id_1_12), down: custom(legacy_sound_id_down_1_11));
-		};
-
 		updated(packet) {
 			added(advancements, down: drop);
 			added(select_advancement_tab, down: drop);
@@ -18,8 +14,6 @@ namespace(play) {
 			converted(entity_metadata, down: custom(legacy_down_entity_metadata_1_11));
 			converted(chat, down: custom(legacy_down_chat_1_11));
 			converted(title, down: custom(legacy_down_title_1_11));
-			converted(block_change, down: custom(legacy_down_block_change_1_11));
-			converted(multi_block_change, down: custom(legacy_down_multi_block_change_1_11));
 		};
 	};
 

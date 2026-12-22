@@ -2,8 +2,13 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 use crate::pds::{Input, Output};
 
+pub struct Args<'a> {
+	pub tag_0: &'a ::bungeeoxide_minecraft_root::I16,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotDefault {
+	pub item_id: super::ItemId,
 	pub item_count: ::bungeeoxide_minecraft_root::I8,
 	pub nbt_data: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
@@ -14,11 +19,13 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	Ok(())
 }
 
-pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
+pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
+	let f_itemId = super::item_id::ItemId(*args.tag_0 as ::bungeeoxide_minecraft_root::Varint);
 	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
+		item_id: f_itemId,
 		item_count: f_itemCount,
 		nbt_data: f_nbtData,
 	})

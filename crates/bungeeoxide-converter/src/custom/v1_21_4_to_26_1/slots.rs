@@ -112,7 +112,7 @@ macro_rules! exact_matchers {
 			let slot = $a::slot::Ty::Default(
 				1,
 				$a::slot_default::Ty {
-					item_id,
+					item_id: crate::custom::ids::ItemId(item_id),
 					added_component_count: v.len() as i32,
 					removed_component_count: 0,
 					components: v.to_vec(),

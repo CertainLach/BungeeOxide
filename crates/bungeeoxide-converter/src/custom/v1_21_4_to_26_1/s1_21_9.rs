@@ -6,6 +6,7 @@ use super::text;
 use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
+use crate::custom::ids::EntityType;
 use crate::generated::convert::{Version, v1_21_8 as a, v1_21_9 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
@@ -15,31 +16,27 @@ remaps!(Version::V1_21_8 => Version::V1_21_9 { late_sound_up_1_21_9: a::item_sou
 remaps!(Version::V1_21_9 => Version::V1_21_8 { late_sound_down_1_21_8: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V1_21_8 => Version::V1_21_9 {
-	slot: late_slot_item_up_1_21_9, hashed: late_hashed_item_up_1_21_9, trade1: late_trade1_up_1_21_9, trade2: late_trade2_up_1_21_9,
-	display: late_display_item_up_1_21_9, recipes: late_recipe_items_up_1_21_9, stonecutter: late_stonecutter_up_1_21_9,
+	stonecutter: late_stonecutter_up_1_21_9,
 	requirements: late_requirements_up_1_21_9, repairable: late_repairable_up_1_21_9, pots: late_pots_up_1_21_9,
 });
 items!(b => a, Version::V1_21_9 => Version::V1_21_8 {
-	slot: late_slot_item_down_1_21_8, hashed: late_hashed_item_down_1_21_8, trade1: late_trade1_down_1_21_8, trade2: late_trade2_down_1_21_8,
-	display: late_display_item_down_1_21_8, recipes: late_recipe_items_down_1_21_8, stonecutter: late_stonecutter_down_1_21_8,
+	stonecutter: late_stonecutter_down_1_21_8,
 	requirements: late_requirements_down_1_21_8, repairable: late_repairable_down_1_21_8, pots: late_pots_down_1_21_8,
 });
 
 blocks!(a => b, Version::V1_21_8 => Version::V1_21_9 {
-	block_change: late_block_change_up_1_21_9, multi_block: late_multi_block_up_1_21_9, block_action: late_block_action_up_1_21_9,
+	multi_block: late_multi_block_up_1_21_9,
 	world_event: late_world_event_up_1_21_9, chunk: late_chunk_up_1_21_9, tool: late_tool_up_1_21_9, predicate: late_predicate_up_1_21_9,
-	particle: [late_particle_block_up_1_21_9, late_particle_marker_up_1_21_9, late_particle_dust_up_1_21_9, late_particle_pillar_up_1_21_9, late_particle_crumble_up_1_21_9],
 	meta: [late_meta_state_up_1_21_9, late_meta_optional_state_up_1_21_9],
 });
 blocks!(b => a, Version::V1_21_9 => Version::V1_21_8 {
-	block_change: late_block_change_down_1_21_8, multi_block: late_multi_block_down_1_21_8, block_action: late_block_action_down_1_21_8,
+	multi_block: late_multi_block_down_1_21_8,
 	world_event: late_world_event_down_1_21_8, chunk: late_chunk_down_1_21_8, tool: late_tool_down_1_21_8, predicate: late_predicate_down_1_21_8,
-	particle: [late_particle_block_down_1_21_8, late_particle_marker_down_1_21_8, late_particle_dust_down_1_21_8, late_particle_pillar_down_1_21_8, late_particle_crumble_down_1_21_8],
 	meta: [late_meta_state_down_1_21_8, late_meta_optional_state_down_1_21_8],
 });
 
-entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { spawn: late_spawn_type_up_1_21_9, object: late_object_data_up_1_21_9, equippable: late_equip_entities_up_1_21_9, });
-entities!(b => a, Version::V1_21_9 => Version::V1_21_8 { spawn: late_spawn_type_down_1_21_8, object: late_object_data_down_1_21_8, equippable: late_equip_entities_down_1_21_8, });
+entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { object: late_object_data_up_1_21_9, equippable: late_equip_entities_up_1_21_9, });
+entities!(b => a, Version::V1_21_9 => Version::V1_21_8 { object: late_object_data_down_1_21_8, equippable: late_equip_entities_down_1_21_8, });
 
 statistics!(a => b, Version::V1_21_8 => Version::V1_21_9 { late_statistics_up_1_21_9 });
 statistics!(b => a, Version::V1_21_9 => Version::V1_21_8 { late_statistics_down_1_21_8 });
@@ -204,7 +201,10 @@ pub fn late_entity_data_up_1_21_9(
 		.and_then(|n| n.id(name))
 		.unwrap_or(0) as i32;
 	Ok(b::slot_component::Ty::EntityData(
-		b::slot_component_entity_data::Ty { r#type, data: v },
+		b::slot_component_entity_data::Ty {
+			r#type: EntityType(r#type),
+			data: v,
+		},
 	))
 }
 
@@ -213,7 +213,7 @@ pub fn late_entity_data_down_1_21_8(
 	_cx: &mut Session,
 ) -> Result<a::slot_component::Ty> {
 	let name = crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.name(v.r#type.max(0) as u32));
+		.and_then(|n| n.name(v.r#type.0.max(0) as u32));
 	Ok(a::slot_component::Ty::EntityData(match name {
 		Some(name) => with_id(v.data, name),
 		None => v.data,
@@ -297,58 +297,6 @@ pub fn late_profile_down_1_21_8(
 	))
 }
 
-pub fn late_particle_effect_up_1_21_9(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::Effect(b::particle_effect::Ty {
-		color: -1,
-		power: 1.0,
-	}))
-}
-
-pub fn late_particle_instant_effect_up_1_21_9(
-	_v: (),
-	_cx: &mut Session,
-) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::InstantEffect(
-		b::particle_instant_effect::Ty {
-			color: -1,
-			power: 1.0,
-		},
-	))
-}
-
-pub fn late_particle_flash_up_1_21_9(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::Flash(-1))
-}
-
-pub fn late_particle_dragon_breath_up_1_21_9(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::DragonBreath(1.0))
-}
-
-pub fn late_particle_effect_down_1_21_8(
-	_v: b::particle_effect::Ty,
-	_cx: &mut Session,
-) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::Effect)
-}
-
-pub fn late_particle_instant_effect_down_1_21_8(
-	_v: b::particle_instant_effect::Ty,
-	_cx: &mut Session,
-) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::InstantEffect)
-}
-
-pub fn late_particle_flash_down_1_21_8(_v: i32, _cx: &mut Session) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::Flash)
-}
-
-pub fn late_particle_dragon_breath_down_1_21_8(
-	_v: f32,
-	_cx: &mut Session,
-) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::DragonBreath)
-}
-
 fn velocity_up(v: &a::vec3i16::Ty) -> Vec<u8> {
 	lp_vec3(
 		v.x as f64 / 8000.0,
@@ -405,7 +353,7 @@ pub fn late_registry_data_up_1_21_9(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_8, &p, cx);
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "dimension_type" {
 		cx.state::<Dimensions>().scales = scales(&p);
 	}
@@ -610,10 +558,12 @@ pub fn late_meta_unsigned_down_1_21_8(
 pub fn late_bee_type_up_1_21_9(
 	_v: &a::slot_component_bees_items::Ty,
 	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.id("bee"))
-		.unwrap_or(0) as i32)
+) -> Result<EntityType> {
+	Ok(EntityType(
+		crate::registry::names(Version::V1_21_9, "entities")
+			.and_then(|n| n.id("bee"))
+			.unwrap_or(0) as i32,
+	))
 }
 
 fn scales(p: &a::configuration_to_client_packet_registry_data::Ty) -> Vec<f64> {
@@ -638,7 +588,7 @@ pub fn late_registry_data_down_1_21_8(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_9, &p, cx);
 	shared::registry_sounds(Version::V1_21_9, Version::V1_21_8, &mut p);
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "dimension_type" {
 		cx.state::<Dimensions>().scales = scales(&p);
@@ -697,25 +647,6 @@ pub fn late_position_look_yaw_up_1_21_9(
 		pitch: v.pitch,
 	};
 	Ok(v.yaw)
-}
-
-pub fn late_rotation_up_1_21_9(
-	p: a::play_to_client_packet_player_rotation::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_player_rotation::Ty> {
-	Ok(b::play_to_client_packet_player_rotation::Ty {
-		yaw: p.yaw,
-		relative_yaw: false,
-		pitch: p.pitch,
-		relative_pitch: false,
-	})
-}
-
-pub fn late_text_keep_up_1_21_9(
-	v: bungeeoxide_nbt::Tag,
-	_cx: &mut Session,
-) -> Result<bungeeoxide_nbt::Tag> {
-	Ok(v)
 }
 
 pub fn late_rotation_down_1_21_8(
@@ -915,7 +846,7 @@ fn player_spawn(id: i32, m: &Mannequin) -> Result<a::play_to_client_packet::Ty> 
 		a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: id,
 			object_uuid: m.uuid,
-			r#type: player as i32,
+			r#type: EntityType(player as i32),
 			x: m.x,
 			y: m.y,
 			z: m.z,
@@ -1078,7 +1009,11 @@ pub fn late_spawn_entity_down_1_21_8(
 	let spawn = a::play_to_client_packet_spawn_entity::Ty {
 		entity_id: p.entity_id,
 		object_uuid: p.object_uuid,
-		r#type: late_spawn_type_down_1_21_8(&p, cx)?,
+		r#type: EntityType(remap::entity(
+			Version::V1_21_9,
+			Version::V1_21_8,
+			p.r#type.0,
+		)?),
 		x: p.x,
 		y: p.y,
 		z: p.z,
@@ -1093,7 +1028,7 @@ pub fn late_spawn_entity_down_1_21_8(
 		out.extend(forget(&stale));
 	}
 	let kind = crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.name(p.r#type.max(0) as u32));
+		.and_then(|n| n.name(p.r#type.0.max(0) as u32));
 	if kind == Some("mannequin") {
 		let m = Mannequin {
 			uuid: p.object_uuid,

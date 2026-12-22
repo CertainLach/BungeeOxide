@@ -131,15 +131,15 @@ macro_rules! slots_with_nbt {
 			);
 			assert_eq!(items.window_id, 0);
 			assert_eq!(debug(&items.items[0]), "_1");
-			let minecraft::v1_3_2::Slot::Default(id, sword) = &items.items[1] else {
+			let minecraft::v1_3_2::Slot::Default(sword) = &items.items[1] else {
 				panic!()
 			};
-			assert_eq!((*id, sword.item_count, sword.item_damage), (276, 1, 5));
+			assert_eq!((sword.item.id, sword.item_count, sword.item.damage), (276, 1, 5));
 			assert_eq!(sword.nbt_data.as_deref(), Some(GZIP));
-			let minecraft::v1_3_2::Slot::Default(id, stone) = &items.items[2] else {
+			let minecraft::v1_3_2::Slot::Default(stone) = &items.items[2] else {
 				panic!()
 			};
-			assert_eq!((*id, stone.item_count, &stone.nbt_data), (1, 64, &None));
+			assert_eq!((stone.item.id, stone.item_count, &stone.nbt_data), (1, 64, &None));
 
 			let set = expect!($($client)::+::SetSlot, w(0x67).i8(-1).i16(-1).i16(-1));
 			assert_eq!(
@@ -437,8 +437,8 @@ macro_rules! chunks_1_3 {
 					.u8(0x10)
 			);
 			let r = &blocks.records[0];
-			assert_eq!((r.horizontal_pos, r.y, r.block_id), (0x5a, 70, 0x2345));
-			assert_eq!((blocks.records[1].block_id, blocks.data_length), (0x10, 8));
+			assert_eq!((r.horizontal_pos, r.y, r.block.id, r.block.metadata), (0x5a, 70, 0x234, 5));
+			assert_eq!((blocks.records[1].block.id, blocks.data_length), (1, 8));
 		}
 	};
 }
@@ -494,7 +494,10 @@ fn metadata_with_nbt_slots_1_4_5_to_1_6_4() {
 	assert_eq!(m.len(), 6);
 	assert_eq!((m[1].anon.r#type, m[1].anon.key), (4, 10));
 	assert_eq!(debug(&m[1].value), "V4(\"Dinnerbone\")");
-	assert!(debug(&m[2].value).starts_with("V5(Default(261,"));
+	assert!(
+		debug(&m[2].value)
+			.starts_with("V5(Default(SlotDefault { item_count: 1, item: LegacyItem { id: 261,")
+	);
 	assert_eq!(debug(&m[3].value), "V5(_1)");
 	assert_eq!(
 		debug(&m[4].value),
@@ -547,7 +550,7 @@ fn metadata_with_nbt_slots_1_4_5_to_1_6_4() {
 	assert_eq!(
 		(
 			player.player_name.as_str(),
-			player.current_item,
+			player.item.id,
 			player.metadata.len()
 		),
 		("Notch", 276, 1)
@@ -570,7 +573,7 @@ fn metadata_without_nbt_1_4_2() {
 	)
 	.metadata;
 	assert!(debug(&m[0].value).starts_with(
-		"V5(Default(264, EntityMetadataItemV5Default { item_count: 1, item_damage: 0 })"
+		"V5(Default(EntityMetadataItemV5Default { item_count: 1, item: LegacyItem { id: 264, damage: 0 } })"
 	));
 	assert_eq!(debug(&m[1].value), "V5(_1)");
 	let map = expect!(
@@ -615,7 +618,7 @@ macro_rules! metadata_b1_5 {
 			.metadata;
 			assert_eq!(
 				debug(&m[0].value),
-				"V5(EntityMetadataItemV5 { id: -1, item_count: 0, item_damage: 0 })"
+				"V5(EntityMetadataItemV5 { item_count: 0, item: LegacyItem { id: -1, damage: 0 } })"
 			);
 			assert_eq!(debug(&m[1].value), "V4(\"x\")");
 			let item = expect!(
@@ -632,7 +635,7 @@ macro_rules! metadata_b1_5 {
 					.i8(2)
 					.i8(3)
 			);
-			assert_eq!((item.item.id, item.item.item_count, item.x), (264, 3, 1));
+			assert_eq!((item.item.item.id, item.item.item_count, item.x), (264, 3, 1));
 		}
 	};
 }
@@ -1016,7 +1019,7 @@ macro_rules! play_1_2 {
 			let destroy = expect!($($client)::+::EntityDestroy, w(0x1d).i32(5));
 			assert_eq!(destroy, 5);
 			let equipment = expect!($($client)::+::EntityEquipment, w(0x05).i32(1).i16(0).i16(267).i16(3));
-			assert_eq!((equipment.item_id, equipment.item_damage), (267, 3));
+			assert_eq!((equipment.item.id, equipment.item.damage), (267, 3));
 			let player = expect!(
 				$($client)::+::NamedEntitySpawn,
 				w(0x14).i32(1).str("Notch").i32(0).i32(0).i32(0).i8(0).i8(0).i16(0)
@@ -1033,7 +1036,7 @@ macro_rules! play_1_2 {
 			);
 			assert_eq!(explosion.affected_block_offsets[0].z, -1);
 			let block = expect!($($client)::+::BlockChange, w(0x35).i32(1).u8(64).i32(2).u8(46).u8(0));
-			assert_eq!(block.r#type, 46);
+			assert_eq!(block.block.id, 46);
 			let respawn = expect!($($server)::+::Respawn, w(0x09).i32(0).u8(1).u8(0).i16(256).str("default"));
 			assert_eq!(respawn.world_height, 256);
 			play_1_2!(@abilities $abilities, $($client)::+, $($server)::+);

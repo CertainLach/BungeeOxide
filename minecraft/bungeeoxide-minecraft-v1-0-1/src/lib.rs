@@ -24,12 +24,15 @@ mod pds_native {
 	};
 }
 
+pub mod effect_id;
 pub mod entity_metadata;
 pub mod entity_metadata_item;
 pub mod entity_metadata_item_v5;
 pub mod entity_metadata_item_v6;
 pub mod entity_metadata_value;
 pub mod entity_metadata_value_anon;
+pub mod legacy_block;
+pub mod legacy_item;
 pub mod play;
 pub mod position_ibi;
 pub mod position_iii;
@@ -38,12 +41,15 @@ pub mod slot_array_inline_i16;
 pub mod string_array_inline_i16;
 pub mod vec3i16;
 
+pub use self::effect_id::EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::EntityMetadataItem;
 pub use self::entity_metadata_item_v5::EntityMetadataItemV5;
 pub use self::entity_metadata_item_v6::EntityMetadataItemV6;
 pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::entity_metadata_value_anon::EntityMetadataValueAnon;
+pub use self::legacy_block::LegacyBlock;
+pub use self::legacy_item::LegacyItem;
 pub use self::position_ibi::PositionIbi;
 pub use self::position_iii::PositionIii;
 pub use self::position_isi::PositionIsi;

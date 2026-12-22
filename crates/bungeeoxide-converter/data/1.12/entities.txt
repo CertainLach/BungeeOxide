@@ -99,12 +99,12 @@
 70 falling_block object
 71 item_frame object
 72 eye_of_ender_signal object
-73 egg object
-75 snowball object
+73 potion object
+75 xp_bottle object
 76 fireworks_rocket object
 77 leash_knot object
 78 armor_stand object
 79 evocation_fangs object
-90 Fishing Hook object
+90 fishing_hook object
 91 spectral_arrow object
 93 dragon_fireball object

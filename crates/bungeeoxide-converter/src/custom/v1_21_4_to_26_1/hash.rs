@@ -2,6 +2,7 @@ use super::components;
 use super::remap;
 use super::util::{decode, write_varint};
 use crate::generated::convert::{Version, v1_21_5 as b};
+use crate::registry::session::Registries;
 use bungeeoxide_nbt::Payload;
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -121,15 +122,11 @@ fn write(h: &H, out: &mut Vec<u8>) {
 	}
 }
 
-#[derive(Default)]
-pub struct Keys(pub HashMap<String, Vec<String>>);
+struct Keys<'a>(&'a Registries);
 
-impl Keys {
-	pub fn get(&self, registry: &str, id: i32) -> Option<String> {
-		self.0
-			.get(registry)?
-			.get(usize::try_from(id).ok()?)
-			.cloned()
+impl Keys<'_> {
+	fn get(&self, registry: &str, id: i32) -> Option<String> {
+		self.0.name(V, registry, id).map(key_str)
 	}
 }
 
@@ -450,7 +447,7 @@ fn effect(e: &b::item_potion_effect::Ty) -> Option<H> {
 	let H::Map(mut entries) = effect_detail(&e.details)? else {
 		return None;
 	};
-	entries.push(("id".to_owned(), name("effects", e.id)?));
+	entries.push(("id".to_owned(), name("effects", e.id.0)?));
 	Some(H::Map(entries))
 }
 
@@ -525,7 +522,7 @@ fn stack(s: &b::slot::Ty, keys: &Keys) -> Option<Option<H>> {
 		));
 	}
 	Some(Some(map(vec![
-		("id", Some(name("items", d.item_id)?)),
+		("id", Some(name("items", d.item_id.0)?)),
 		("count", Some(H::Int(*count))),
 		("components", (!patch.is_empty()).then_some(H::Map(patch))),
 	])))
@@ -539,7 +536,7 @@ fn stacks(v: &[b::slot::Ty], keys: &Keys) -> Option<H> {
 	Some(H::List(out))
 }
 
-pub fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
+fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 	use b::slot_component::Ty as C;
 	let unit = || H::Map(Vec::new());
 	Some(match c {
@@ -769,7 +766,7 @@ pub fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 		]),
 		C::SuspiciousStewEffects(v) => list(v, |e| {
 			Some(map(vec![
-				("id", Some(name("effects", e.effect)?)),
+				("id", Some(name("effects", e.effect.0)?)),
 				("duration", unless(e.duration, 160, H::Int)),
 			]))
 		})?,
@@ -967,7 +964,8 @@ fn component_type(id: i32) -> Option<b::slot_component_type::Ty> {
 	decode(&bytes, b::slot_component_type::deserialize).ok()
 }
 
-pub fn slot(s: &b::slot::Ty, keys: &Keys) -> Option<b::hashed_slot::Ty> {
+pub fn slot(s: &b::slot::Ty, registries: &Registries) -> Option<b::hashed_slot::Ty> {
+	let keys = &Keys(registries);
 	let b::slot::Ty::Default(count, d) = s else {
 		return None;
 	};

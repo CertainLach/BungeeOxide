@@ -1,9 +1,11 @@
 use super::util::{decode, encode};
 use super::world;
 use crate::Session;
+use crate::custom::ids::EntityType;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
 use crate::generated::convert::{Root, Version, step};
 use crate::pds::convert::{Error, Result, unconvertible};
+use crate::registry::session::vanilla;
 use bungeeoxide_nbt::Payload;
 
 #[derive(Default)]
@@ -48,6 +50,20 @@ pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) -> Option<&
 	crate::registry::names(version, "entities")?.name(ty.max(0) as u32)
 }
 
+pub fn object_data(
+	from: Version,
+	to: Version,
+	entity: i32,
+	ty: EntityType,
+	data: i32,
+	cx: &mut Session,
+) -> Result<i32> {
+	match spawned(cx, entity, from, ty.0) {
+		Some("falling_block") => super::remap::state(from, to, data),
+		_ => Ok(data),
+	}
+}
+
 pub fn via_step<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	from: Version,
 	to: Version,
@@ -80,6 +96,15 @@ pub fn registry_entries(
 	}
 }
 
+pub fn vanilla_entry(version: Version, registry: &str, key: &str) -> Option<&'static Payload> {
+	let short = |s: &str| s.strip_prefix("minecraft:").unwrap_or(s).to_owned();
+	let list = vanilla(version)
+		.iter()
+		.find(|r| short(&r.id) == short(registry))?;
+	let (_, value) = list.entries.iter().find(|(k, _)| short(k) == short(key))?;
+	Some(&value.value)
+}
+
 pub fn registry_sounds(from: Version, to: Version, p: &mut registry_data::Ty) {
 	for e in &mut p.entries {
 		if let Some(tag) = &mut e.value {
@@ -88,10 +113,12 @@ pub fn registry_sounds(from: Version, to: Version, p: &mut registry_data::Ty) {
 	}
 }
 
-pub fn count_biomes(p: &registry_data::Ty, cx: &mut Session) {
-	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "worldgen/biome" {
-		world::world(cx).biomes = Some(p.entries.len() as u32);
-	}
+pub fn learn(version: Version, p: &registry_data::Ty, cx: &mut Session) {
+	cx.registries.learn(
+		version,
+		&p.id,
+		p.entries.iter().map(|e| (e.key.clone(), None)),
+	);
 }
 
 pub fn registry(

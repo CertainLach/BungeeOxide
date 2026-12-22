@@ -6,6 +6,31 @@ import("specializer:minecraft_data", entityMetadataLoop);
 
 import("specializer:protodef", array, bitfield, buffer, container, union);
 
+def(LegacyBlock) {
+	derive(Copy, Eq, Hash);
+}
+=> container {
+	field(id) => u16;
+
+	field(metadata) => u8;
+};
+
+def(LegacyItem) {
+	derive(Copy, Eq, Hash);
+}
+=> container {
+	field(id) => i16;
+
+	field(damage) => i16;
+};
+
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> i8;
+
 def(entityMetadata) => entityMetadataLoop(end: u8(127)) => container {
 	field(ANON) => bitfield {
 		field(type, signed: false, size: 3);
@@ -31,11 +56,13 @@ def(entityMetadataItem) {
 	variant(v4, match: 4) => string;
 
 	variant(v5, match: 5) => container {
-		field(id) => i16;
+		virtual_field(id, value: ./item/id) => i16;
 
 		field(itemCount) => i8;
 
-		field(itemDamage) => i16;
+		virtual_field(itemDamage, value: ./item/damage) => i16;
+
+		computed_field(item, value: (id: ./id, damage: ./itemDamage)) => LegacyItem;
 	};
 
 	variant(v6, match: 6) => container {
@@ -250,9 +277,11 @@ namespace(play) {
 		def(packet_block_change) => container {
 			field(location) => position_ibi;
 
-			field(type) => u8;
+			virtual_field(type, value: u8(./block/id)) => u8;
 
-			field(metadata) => u8;
+			virtual_field(metadata, value: ./block/metadata) => u8;
+
+			computed_field(block, value: (id: u16(./type), metadata: ./metadata)) => LegacyBlock;
 		};
 
 		def(packet_chat) => string;
@@ -280,7 +309,7 @@ namespace(play) {
 		def(packet_entity_effect) => container {
 			field(entityId) => i32;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 
 			field(amplifier) => i8;
 
@@ -292,9 +321,11 @@ namespace(play) {
 
 			field(slot) => i16;
 
-			field(itemId) => i16;
+			virtual_field(itemId, value: ./item/id) => i16;
 
-			field(itemDamage) => i16;
+			virtual_field(itemDamage, value: ./item/damage) => i16;
+
+			computed_field(item, value: (id: ./itemId, damage: ./itemDamage)) => LegacyItem;
 		};
 
 		def(packet_entity_look) => container {
@@ -494,7 +525,9 @@ namespace(play) {
 
 			field(pitch) => i8;
 
-			field(currentItem) => i16;
+			virtual_field(currentItem, value: ./item/id) => i16;
+
+			computed_field(item, value: (id: ./currentItem, damage: 0)) => LegacyItem;
 		};
 
 		def(packet_open_window) => container {
@@ -564,7 +597,7 @@ namespace(play) {
 		def(packet_remove_entity_effect) => container {
 			field(entityId) => i32;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 		};
 
 		def(packet_respawn) => container {
@@ -633,11 +666,13 @@ namespace(play) {
 			field(entityId) => i32;
 
 			field(item) => container {
-				field(id) => i16;
+				virtual_field(id, value: ./item/id) => i16;
 
 				field(itemCount) => i8;
 
-				field(itemDamage) => i16;
+				virtual_field(itemDamage, value: ./item/damage) => i16;
+
+				computed_field(item, value: (id: ./id, damage: ./itemDamage)) => LegacyItem;
 			};
 
 			field(x) => i32;

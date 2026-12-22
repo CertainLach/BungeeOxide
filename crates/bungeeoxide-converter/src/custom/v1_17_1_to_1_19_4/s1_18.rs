@@ -398,48 +398,6 @@ pub fn caves_tile_entity_action_down_1_17_1(
 		.ok_or(Error::Dropped)
 }
 
-pub fn caves_sound_1_18(
-	src: &v1_17_1::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(OLD, NEW, src.sound_id)
-}
-
-pub fn caves_sound_down_1_17_1(
-	src: &v1_18::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(NEW, OLD, src.sound_id)
-}
-
-pub fn caves_entity_sound_1_18(
-	src: &v1_17_1::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(OLD, NEW, src.sound_id)
-}
-
-pub fn caves_entity_sound_down_1_17_1(
-	src: &v1_18::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(NEW, OLD, src.sound_id)
-}
-
-pub fn caves_cooldown_item_1_18(
-	src: &v1_17_1::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(OLD, NEW, src.item_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_down_1_17_1(
-	src: &v1_18::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(NEW, OLD, src.item_id).ok_or(Error::Dropped)
-}
-
 const LAVA_POOL: (&str, &str) = (
 	"minecraft:lava_pool_stone_replaceables",
 	"minecraft:lava_pool_stone_cannot_replace",

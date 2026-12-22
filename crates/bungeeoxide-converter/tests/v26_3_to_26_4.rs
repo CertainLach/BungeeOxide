@@ -1,5 +1,10 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
+use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18_2::effect_id::EffectId;
 use bungeeoxide_converter::generated::convert::{Root, convert, v26_3 as a, v26_4 as b};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::pds_native::pds_entityDelta::{self, Step};
@@ -391,7 +396,7 @@ fn particles_follow_the_registry() {
 	let b::particle::Ty::Item(t) = new(up(&old(a::particle::Ty::ItemSnowball), &mut cx)) else {
 		panic!("snowball")
 	};
-	assert_eq!(name(NEW, "items", t.item_id), "snowball");
+	assert_eq!(name(NEW, "items", t.item_id.0), "snowball");
 	assert!(matches!(
 		new(up(&old(a::particle::Ty::BubbleColumnUp), &mut cx)),
 		b::particle::Ty::BubbleColumnUp(c) if c == 0.5
@@ -406,7 +411,7 @@ fn cursor(item: &str, components: Vec<b::slot_component::Ty>) -> b::play_to_clie
 	b::play_to_client_packet::Ty::SetCursorItem(b::slot::Ty::Default(
 		1,
 		b::slot_default::Ty {
-			item_id: id(NEW, "items", item),
+			item_id: ItemId(id(NEW, "items", item)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -430,7 +435,7 @@ fn new_items_fall_back_and_old_ones_follow_names() {
 		else {
 			panic!("{out:?}")
 		};
-		assert_eq!(name(OLD, "items", d.item_id), old);
+		assert_eq!(name(OLD, "items", d.item_id.0), old);
 	}
 	assert_ne!(
 		id(OLD, "items", "diamond_sword"),
@@ -488,7 +493,7 @@ fn spawn(entity: i32, kind: &str) -> a::play_to_client_packet::Ty {
 	a::play_to_client_packet::Ty::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 		entity_id: entity,
 		object_uuid: entity as u128,
-		r#type: id(OLD, "entities", kind),
+		r#type: EntityType(id(OLD, "entities", kind)),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -506,7 +511,7 @@ fn zombie_villager_metadata_skips_the_frostbite_conversion() {
 	let out = up(&spawn(3, "zombie_villager"), &mut cx);
 	assert!(matches!(
 		out.as_slice(),
-		[b::play_to_client_packet::Ty::SpawnEntity(s)] if name(NEW, "entities", s.r#type) == "zombie_villager"
+		[b::play_to_client_packet::Ty::SpawnEntity(s)] if name(NEW, "entities", s.r#type.0) == "zombie_villager"
 	));
 	use a::entity_metadata_entry_value::Ty as V;
 	let meta = a::play_to_client_packet::Ty::EntityMetadata(
@@ -861,7 +866,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	let effect = |effect_id: i32| {
 		b::play_to_client_packet::Ty::EntityEffect(b::play_to_client_packet_entity_effect::Ty {
 			entity_id: 1,
-			effect_id,
+			effect_id: EffectId(effect_id),
 			amplifier: 0,
 			duration: 100,
 			flags: 0,
@@ -870,7 +875,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	assert!(down(&effect(freezing), &mut cx).is_empty());
 	assert!(matches!(
 		down(&effect(speed), &mut cx).as_slice(),
-		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == id(OLD, "effects", "Speed")
+		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == EffectId(id(OLD, "effects", "Speed"))
 	));
 	let detail = b::item_effect_detail::Ty {
 		amplifier: 0,
@@ -888,11 +893,11 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 				custom_color: None,
 				custom_effects: vec![
 					b::item_potion_effect::Ty {
-						id: freezing,
+						id: EffectId(freezing),
 						details: detail.clone(),
 					},
 					b::item_potion_effect::Ty {
-						id: speed,
+						id: EffectId(speed),
 						details: detail,
 					},
 				],
@@ -911,7 +916,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	assert_eq!(p.potion_id, None);
 	assert_eq!(
 		p.custom_effects.iter().map(|e| e.id).collect::<Vec<_>>(),
-		[id(OLD, "effects", "Speed")]
+		[EffectId(id(OLD, "effects", "Speed"))]
 	);
 }
 
@@ -1192,5 +1197,90 @@ fn explosions_without_a_particle_show_none() {
 	let [a::play_to_client_packet::Ty::Explosion(e)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert!(matches!(e.explosion_particle, a::particle::Ty::Block(0)));
+	assert!(matches!(
+		e.explosion_particle,
+		a::particle::Ty::Block(BlockState(0))
+	));
+}
+
+#[test]
+fn block_states_follow_the_registry() {
+	let mut cx = Session::new();
+	let state = |v: Version| {
+		let blocks = registry::blocks(v).unwrap();
+		BlockState(blocks.block("copper_block").unwrap().default as i32)
+	};
+	assert_ne!(state(OLD), state(NEW));
+	let location = || a::position::Ty { x: 1, y: 2, z: 3 };
+	let out = up(
+		&a::play_to_client_packet::Ty::AddTransientBlock(
+			a::play_to_client_packet_add_transient_block::Ty {
+				location: location(),
+				r#type: state(OLD),
+			},
+		),
+		&mut cx,
+	);
+	assert!(matches!(
+		out.as_slice(),
+		[b::play_to_client_packet::Ty::AddTransientBlock(p)] if p.r#type == state(NEW)
+	));
+	let out = down(
+		&b::play_to_client_packet::Ty::AddTransientBlock(
+			b::play_to_client_packet_add_transient_block::Ty {
+				location: location(),
+				r#type: state(NEW),
+			},
+		),
+		&mut cx,
+	);
+	assert!(matches!(
+		out.as_slice(),
+		[a::play_to_client_packet::Ty::AddTransientBlock(p)] if p.r#type == state(OLD)
+	));
+}
+
+#[test]
+fn debugged_bee_hives_follow_the_registry() {
+	let hive = |v: Version| a::debug_subscription_event_bee_hives::Ty {
+		r#type: BlockId(id(v, "blocks", "beehive")),
+		occupant_count: 1,
+		honey_level: 2,
+		sedated: false,
+	};
+	let out = up(
+		&a::play_to_client_packet::Ty::DebugEvent(a::debug_subscription_event::Ty::BeeHives(hive(
+			OLD,
+		))),
+		&mut Session::new(),
+	);
+	assert!(matches!(
+		out.as_slice(),
+		[b::play_to_client_packet::Ty::DebugEvent(b::debug_subscription_event::Ty::BeeHives(h))]
+			if h.r#type == hive(NEW).r#type
+	));
+}
+
+#[test]
+fn entity_data_follows_the_registry() {
+	let zombie = |v: Version| EntityType(id(v, "entities", "zombie"));
+	assert_ne!(zombie(OLD), zombie(NEW));
+	let packet = cursor(
+		"zombie_spawn_egg",
+		vec![b::slot_component::Ty::EntityData(
+			b::slot_component_entity_data::Ty {
+				r#type: zombie(NEW),
+				data: bungeeoxide_nbt::Tag::new(bungeeoxide_nbt::Payload::Compound(vec![])),
+			},
+		)],
+	);
+	let out = down(&packet, &mut Session::new());
+	let [a::play_to_client_packet::Ty::SetCursorItem(a::slot::Ty::Default(_, d))] = out.as_slice()
+	else {
+		panic!("{out:?}")
+	};
+	assert!(matches!(
+		d.components.as_slice(),
+		[a::slot_component::Ty::EntityData(e)] if e.r#type == zombie(OLD)
+	));
 }

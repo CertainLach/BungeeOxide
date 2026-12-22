@@ -1,3 +1,4 @@
+use crate::custom::ids::{EntityType, ItemId};
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
@@ -12,7 +13,6 @@ mod step_1_16;
 mod step_1_16_2;
 mod step_1_17;
 mod step_1_17_1;
-mod substitutes;
 mod tag_data;
 mod tall;
 mod text;
@@ -78,20 +78,6 @@ fn same_registry(kind: &str, from: Version, to: Version) -> bool {
 	matches!((registry::folder(from, kind), registry::folder(to, kind)), (Some(a), Some(b)) if a == b)
 }
 
-fn renamed<'a>(kind: &str, to: Version, name: &'a str) -> &'a str {
-	registry::renames::table(kind)
-		.iter()
-		.find(|(v, old, _)| *v == to && *old == name)
-		.map_or(name, |(_, _, new)| new)
-}
-
-fn substitute(kind: &str, to: Version, name: &str) -> Option<&'static str> {
-	substitutes::SUBSTITUTES
-		.iter()
-		.find(|(v, k, n, _)| *v == to && *k == kind && *n == name)
-		.map(|e| e.3)
-}
-
 fn direct(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
 	if id < 0 {
 		return None;
@@ -99,16 +85,17 @@ fn direct(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
 	if same_registry(kind, from, to) {
 		return Some(id);
 	}
-	registry::remap_name(kind, from, to, id as u32).map(|v| v as i32)
+	registry::remap_exact(kind, from, to, id as u32).map(|v| v as i32)
 }
 
 fn remap(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	direct(kind, from, to, id).or_else(|| {
-		let name = registry::names(from, kind)?.name(id as u32)?;
-		registry::names(to, kind)?
-			.id(substitute(kind, to, name)?)
-			.map(|v| v as i32)
-	})
+	if id < 0 {
+		return None;
+	}
+	if same_registry(kind, from, to) {
+		return Some(id);
+	}
+	registry::remap_name(kind, from, to, id as u32).map(|v| v as i32)
 }
 
 fn item(from: Version, to: Version, id: i32) -> Option<i32> {
@@ -128,124 +115,11 @@ fn entity_id(version: Version, name: &str) -> Option<i32> {
 		.map(|v| v as i32)
 }
 
-fn wall_side(value: &str, up: bool) -> &str {
-	match (up, value) {
-		(true, "true") => "low",
-		(true, _) => "none",
-		(false, "none") => "false",
-		(false, _) => "true",
-	}
-}
-
-fn adjusted(
-	from: Version,
-	to: Version,
-	name: &str,
-	values: Vec<(&str, &str)>,
-) -> (String, Vec<(String, String)>) {
-	let own = |v: Vec<(&str, &str)>| {
-		v.into_iter()
-			.map(|(k, v)| (k.to_owned(), v.to_owned()))
-			.collect::<Vec<_>>()
-	};
-	let level = values
-		.iter()
-		.find(|(k, _)| *k == "level")
-		.map_or("0", |(_, v)| *v)
-		.to_owned();
-	match (from, to) {
-		(Version::V1_15_2, Version::V1_16) | (Version::V1_16, Version::V1_15_2)
-			if name.ends_with("_wall") =>
-		{
-			let up = from == Version::V1_15_2;
-			let values = values
-				.into_iter()
-				.map(|(k, v)| match k {
-					"east" | "west" | "north" | "south" => {
-						(k.to_owned(), wall_side(v, up).to_owned())
-					}
-					_ => (k.to_owned(), v.to_owned()),
-				})
-				.collect();
-			(name.to_owned(), values)
-		}
-		(Version::V1_15_2, Version::V1_16) if name == "jigsaw" => {
-			let facing = values
-				.iter()
-				.find(|(k, _)| *k == "facing")
-				.map_or("north", |(_, v)| *v);
-			let orientation = match facing {
-				"up" | "down" => format!("{facing}_north"),
-				f => format!("{f}_up"),
-			};
-			(
-				name.to_owned(),
-				vec![("orientation".to_owned(), orientation)],
-			)
-		}
-		(Version::V1_16, Version::V1_15_2) if name == "jigsaw" => {
-			let orientation = values
-				.iter()
-				.find(|(k, _)| *k == "orientation")
-				.map_or("north_up", |(_, v)| *v);
-			let facing = orientation.split('_').next().unwrap_or("north").to_owned();
-			(name.to_owned(), vec![("facing".to_owned(), facing)])
-		}
-		(Version::V1_16_2, Version::V1_17) if name == "cauldron" && level != "0" => (
-			"water_cauldron".to_owned(),
-			vec![("level".to_owned(), level)],
-		),
-		(Version::V1_16_2, Version::V1_17) if name == "cauldron" => (name.to_owned(), vec![]),
-		(Version::V1_17, Version::V1_16_2) if name == "lava_cauldron" => (
-			"cauldron".to_owned(),
-			vec![("level".to_owned(), "3".to_owned())],
-		),
-		(Version::V1_17, Version::V1_16_2) if name.ends_with("_cauldron") => {
-			("cauldron".to_owned(), vec![("level".to_owned(), level)])
-		}
-		_ => (name.to_owned(), own(values)),
-	}
-}
-
-fn build_states(from: Version, to: Version) -> Option<Vec<u32>> {
-	let (a, b) = (registry::blocks(from)?, registry::blocks(to)?);
-	let air = b.block("air").map_or(0, |x| x.default);
-	Some(
-		(0..a.states())
-			.map(|s| {
-				let Some(block) = a.owner(s) else { return air };
-				let (name, values) = adjusted(from, to, &block.name, block.values(s));
-				let name = renamed("blocks", to, &name);
-				let target = b.block(name).or_else(|| {
-					(from > to)
-						.then(|| substitute("blocks", to, name).and_then(|n| b.block(n)))
-						.flatten()
-				});
-				let values: Vec<(&str, &str)> = values
-					.iter()
-					.map(|(k, v)| (k.as_str(), v.as_str()))
-					.collect();
-				target.map_or(air, |t| t.state(&values))
-			})
-			.collect(),
-	)
-}
-
 fn states(from: Version, to: Version) -> Option<&'static [u32]> {
 	if same_registry("blocks", from, to) {
 		return None;
 	}
-	static TABLES: OnceLock<Mutex<HashMap<(Version, Version), &'static [u32]>>> = OnceLock::new();
-	let mut tables = TABLES
-		.get_or_init(Default::default)
-		.lock()
-		.expect("state tables poisoned");
-	if let Some(t) = tables.get(&(from, to)) {
-		return Some(t);
-	}
-	let table: &'static [u32] = Box::leak(build_states(from, to)?.into_boxed_slice());
-	tables.insert((from, to), table);
-	Some(table)
+	registry::state_table(from, to)
 }
 
 fn state(from: Version, to: Version, id: i32) -> i32 {
@@ -340,25 +214,15 @@ fn tags(
 
 fn spawned(from: Version, to: Version, id: i32) -> Option<(i32, Kind)> {
 	let original = entity_name(from, id)?;
-	let name = renamed("entities", to, original);
-	if let Some(ty) = entity_id(to, name) {
-		let name = entity_name(to, ty)?;
-		return Some((
-			ty,
-			Kind {
-				name,
-				original: name,
-				substitute: false,
-			},
-		));
-	}
-	let name = substitute("entities", to, name).filter(|_| from > to)?;
+	let ty = remap("entities", from, to, id)?;
+	let name = entity_name(to, ty)?;
+	let substitute = direct("entities", from, to, id).is_none();
 	Some((
-		entity_id(to, name)?,
+		ty,
 		Kind {
 			name,
-			original,
-			substitute: true,
+			original: if substitute { original } else { name },
+			substitute,
 		},
 	))
 }
@@ -370,25 +234,25 @@ fn spawn_object(
 	cx: &mut Session,
 ) -> Result<SpawnObject> {
 	let at = from.max(to);
-	let Some((ty, kind)) = spawned(from, to, p.r#type) else {
+	let Some((ty, kind)) = spawned(from, to, p.r#type.0) else {
 		track(cx, at, p.entity_id, None);
 		return dropped();
 	};
 	if kind.name == "falling_block" {
 		p.object_data = state(from, to, p.object_data);
 	}
-	p.r#type = ty;
+	p.r#type = EntityType(ty);
 	track(cx, at, p.entity_id, Some(kind));
 	Ok(p)
 }
 
 fn spawn_mob(mut p: SpawnMob, from: Version, to: Version, cx: &mut Session) -> Result<SpawnMob> {
 	let at = from.max(to);
-	let Some((ty, kind)) = spawned(from, to, p.r#type) else {
+	let Some((ty, kind)) = spawned(from, to, p.r#type.0) else {
 		track(cx, at, p.entity_id, None);
 		return dropped();
 	};
-	p.r#type = ty;
+	p.r#type = EntityType(ty);
 	track(cx, at, p.entity_id, Some(kind));
 	Ok(p)
 }
@@ -407,30 +271,9 @@ fn statistics(list: Vec<Stat>, from: Version, to: Version) -> Vec<Stat> {
 		.collect()
 }
 
-type BlockChange = crate::generated::convert::v1_16::play_to_client_packet_block_change::Ty;
-type Digging =
-	crate::generated::convert::v1_16::play_to_client_packet_acknowledge_player_digging::Ty;
-type BlockAction = crate::generated::convert::v1_16::play_to_client_packet_block_action::Ty;
 type WorldEvent = crate::generated::convert::v1_16::play_to_client_packet_world_event::Ty;
-type Sound = crate::generated::convert::v1_16::play_to_client_packet_sound_effect::Ty;
-type EntitySound = crate::generated::convert::v1_16::play_to_client_packet_entity_sound_effect::Ty;
 type Cooldown = crate::generated::convert::v1_16::play_to_client_packet_set_cooldown::Ty;
 type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;
-
-fn block_change(mut v: BlockChange, from: Version, to: Version) -> BlockChange {
-	v.r#type = state(from, to, v.r#type);
-	v
-}
-
-fn digging(mut v: Digging, from: Version, to: Version) -> Digging {
-	v.block = state(from, to, v.block);
-	v
-}
-
-fn block_action(mut v: BlockAction, from: Version, to: Version) -> Result<BlockAction> {
-	v.block_id = kept(remap("blocks", from, to, v.block_id))?;
-	Ok(v)
-}
 
 fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEvent> {
 	match v.effect_id {
@@ -441,18 +284,8 @@ fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEve
 	Ok(v)
 }
 
-fn sound_effect(mut v: Sound, from: Version, to: Version) -> Result<Sound> {
-	v.sound_id = kept(remap("sounds", from, to, v.sound_id))?;
-	Ok(v)
-}
-
-fn entity_sound(mut v: EntitySound, from: Version, to: Version) -> Result<EntitySound> {
-	v.sound_id = kept(remap("sounds", from, to, v.sound_id))?;
-	Ok(v)
-}
-
 fn cooldown(mut v: Cooldown, from: Version, to: Version) -> Result<Cooldown> {
-	v.item_id = kept(item(from, to, v.item_id))?;
+	v.item_id = ItemId(kept(item(from, to, v.item_id.0))?);
 	Ok(v)
 }
 

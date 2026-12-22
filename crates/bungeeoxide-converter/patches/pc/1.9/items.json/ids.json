@@ -1,0 +1,3 @@
+[
+	{ "op": "add", "path": "/-", "value": { "id": 255, "name": "structure_block", "displayName": "Structure Block", "stackSize": 64 } }
+]

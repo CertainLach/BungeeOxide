@@ -1,6 +1,7 @@
 use super::chunk;
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::*;
+use crate::custom::ids::{BlockState, EffectId, EntityType};
 use crate::generated::convert::{v1_18_2, v1_19, v1_19_2};
 
 type Client18 = v1_18_2::play_to_client_packet::Ty;
@@ -267,13 +268,13 @@ pub fn caves_spawn_entity_living_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
-	world(cx).spawned(p.entity_id, OLD, p.r#type);
-	let ty = entity_type(OLD, NEW, p.r#type).ok_or(Error::Dropped)?;
+	world(cx).spawned(p.entity_id, OLD, p.r#type.0);
+	let ty = entity_type(OLD, NEW, p.r#type.0).ok_or(Error::Dropped)?;
 	Ok(vec![Client19::SpawnEntity(
 		v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.entity_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -332,7 +333,7 @@ pub fn caves_spawn_entity_painting_1_19(
 		Client19::SpawnEntity(v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.entity_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: l.x as f64 + 0.5,
 			y: l.y as f64 + 0.5,
 			z: l.z as f64 + 0.5,
@@ -354,14 +355,14 @@ pub fn caves_spawn_entity_1_19(
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
 	let w = world(cx);
-	w.spawned(p.entity_id, OLD, p.r#type);
+	w.spawned(p.entity_id, OLD, p.r#type.0);
 	let falling = w.is(p.entity_id, &["falling_block"]);
-	let ty = entity_type(OLD, NEW, p.r#type).ok_or(Error::Dropped)?;
+	let ty = entity_type(OLD, NEW, p.r#type.0).ok_or(Error::Dropped)?;
 	Ok(vec![Client19::SpawnEntity(
 		v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.object_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -382,15 +383,15 @@ pub fn caves_spawn_entity_down_1_18_2(
 	p: v1_19::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client18>> {
-	world(cx).spawned(p.entity_id, NEW, p.r#type);
+	world(cx).spawned(p.entity_id, NEW, p.r#type.0);
 	let names = registry::names(NEW, "entities").ok_or(Error::Dropped)?;
-	let name = names.name(p.r#type as u32).ok_or(Error::Dropped)?;
+	let name = names.name(p.r#type.0 as u32).ok_or(Error::Dropped)?;
 	let category = names
 		.extra
-		.get(&(p.r#type as u32))
+		.get(&(p.r#type.0 as u32))
 		.and_then(|e| e.first())
 		.map_or("other", String::as_str);
-	let ty = entity_type(NEW, OLD, p.r#type).ok_or(Error::Dropped)?;
+	let ty = entity_type(NEW, OLD, p.r#type.0).ok_or(Error::Dropped)?;
 	if name == "painting" {
 		world(cx).paintings.insert(
 			p.entity_id,
@@ -407,7 +408,7 @@ pub fn caves_spawn_entity_down_1_18_2(
 			v1_18_2::play_to_client_packet_spawn_entity_living::Ty {
 				entity_id: p.entity_id,
 				entity_uuid: p.object_uuid,
-				r#type: ty,
+				r#type: EntityType(ty),
 				x: p.x,
 				y: p.y,
 				z: p.z,
@@ -422,7 +423,7 @@ pub fn caves_spawn_entity_down_1_18_2(
 		v1_18_2::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
 			object_uuid: p.object_uuid,
-			r#type: ty,
+			r#type: EntityType(ty),
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -482,21 +483,9 @@ pub fn caves_block_change_1_19(
 ) -> Result<Vec<Client19>> {
 	let packet = Client19::BlockChange(v1_19::play_to_client_packet_block_change::Ty {
 		location: p.location,
-		r#type: state(OLD, NEW, p.r#type),
+		r#type: BlockState(state(OLD, NEW, p.r#type.0)),
 	});
 	Ok(acknowledge(cx, vec![packet], true))
-}
-
-pub fn caves_block_change_down_1_18_2(
-	p: v1_19::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client18>> {
-	Ok(vec![Client18::BlockChange(
-		v1_18_2::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: state(NEW, OLD, p.r#type),
-		},
-	)])
 }
 
 pub(super) fn section_records(from: V, to: V, records: &[i64]) -> Vec<i64> {
@@ -832,34 +821,6 @@ pub fn caves_entity_metadata_down_1_18_2(
 	Ok(out)
 }
 
-pub fn caves_sound_1_19(
-	src: &v1_18_2::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(OLD, NEW, src.sound_id)
-}
-
-pub fn caves_sound_down_1_18_2(
-	src: &v1_19::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(NEW, OLD, src.sound_id)
-}
-
-pub fn caves_entity_sound_1_19(
-	src: &v1_18_2::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(OLD, NEW, src.sound_id)
-}
-
-pub fn caves_entity_sound_down_1_18_2(
-	src: &v1_19::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	sound(NEW, OLD, src.sound_id)
-}
-
 macro_rules! player_info {
 	($name:ident, $from:ident, $to:ident $(, $field:ident: $value:expr_2021)*) => {
 		pub fn $name(
@@ -997,34 +958,6 @@ pub fn caves_world_event_data_down_1_18_2(
 	Ok(world_event(NEW, OLD, src.effect_id, src.data))
 }
 
-pub fn caves_block_action_id_1_19(
-	src: &v1_18_2::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(OLD, NEW, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_block_action_id_down_1_18_2(
-	src: &v1_19::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(NEW, OLD, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_1_19(
-	src: &v1_18_2::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(OLD, NEW, src.item_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_down_1_18_2(
-	src: &v1_19::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(NEW, OLD, src.item_id).ok_or(Error::Dropped)
-}
-
 pub(super) fn now_millis() -> i64 {
 	std::time::SystemTime::now()
 		.duration_since(std::time::UNIX_EPOCH)
@@ -1125,8 +1058,8 @@ pub fn caves_beacon_1_19(
 	_cx: &mut Session,
 ) -> Result<v1_19::play_to_server_packet_set_beacon_effect::Ty> {
 	Ok(v1_19::play_to_server_packet_set_beacon_effect::Ty {
-		primary_effect: (v.primary_effect >= 0).then_some(v.primary_effect),
-		secondary_effect: (v.secondary_effect >= 0).then_some(v.secondary_effect),
+		primary_effect: (v.primary_effect >= 0).then_some(EffectId(v.primary_effect)),
+		secondary_effect: (v.secondary_effect >= 0).then_some(EffectId(v.secondary_effect)),
 	})
 }
 
@@ -1135,8 +1068,8 @@ pub fn caves_beacon_down_1_18_2(
 	_cx: &mut Session,
 ) -> Result<v1_18_2::play_to_server_packet_set_beacon_effect::Ty> {
 	Ok(v1_18_2::play_to_server_packet_set_beacon_effect::Ty {
-		primary_effect: v.primary_effect.unwrap_or(-1),
-		secondary_effect: v.secondary_effect.unwrap_or(-1),
+		primary_effect: v.primary_effect.unwrap_or(EffectId(-1)).0,
+		secondary_effect: v.secondary_effect.unwrap_or(EffectId(-1)).0,
 	})
 }
 
@@ -1193,13 +1126,6 @@ pub fn caves_action_bar_1_19_2(
 	cx: &mut Session,
 ) -> Result<bool> {
 	Ok(overlay_1_19(cx, src.r#type))
-}
-
-pub fn caves_system_chat_type_down_1_19(
-	src: &v1_19_2::play_to_client_packet_system_chat::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if src.is_action_bar { 2 } else { 1 })
 }
 
 pub fn caves_codec_1_19_2(

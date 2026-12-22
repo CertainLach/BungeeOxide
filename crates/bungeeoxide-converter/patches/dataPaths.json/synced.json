@@ -1,0 +1,12 @@
+[
+	{ "op": "test", "path": "/pc/1.21.4/loginPacket", "value": "pc/1.21.3" },
+	{ "op": "remove", "path": "/pc/1.21.4/loginPacket" },
+	{ "op": "test", "path": "/pc/1.21.5/loginPacket", "value": "pc/1.21.3" },
+	{ "op": "remove", "path": "/pc/1.21.5/loginPacket" },
+	{ "op": "test", "path": "/pc/1.21.6/loginPacket", "value": "pc/1.21.3" },
+	{ "op": "remove", "path": "/pc/1.21.6/loginPacket" },
+	{ "op": "test", "path": "/pc/1.21.8/loginPacket", "value": "pc/1.21.3" },
+	{ "op": "remove", "path": "/pc/1.21.8/loginPacket" },
+	{ "op": "test", "path": "/pc/1.21.9/loginPacket", "value": "pc/1.21.9" },
+	{ "op": "remove", "path": "/pc/1.21.9/loginPacket" }
+]

@@ -47,33 +47,10 @@ namespace(play) {
 			added(locked, up: false);
 		};
 
-		updated(packet_block_change) {
-			converted(type, up: custom(village_block_change_1_14), down: custom(village_block_change_1_13_2));
-		};
-
-		updated(packet_multi_block_change) {
-			updated(records) {
-				updated(items) {
-					converted(blockId, up: custom(village_multi_block_change_1_14), down: custom(village_multi_block_change_1_13_2));
-				};
-			};
-		};
-
-		updated(packet_block_action) {
-			converted(blockId, up: custom(village_block_action_1_14), down: custom(village_block_action_1_13_2));
-		};
-
 		updated(packet_world_event) {
 			converted(data, up: custom(village_world_event_1_14), down: custom(village_world_event_1_13_2));
 		};
 
-		updated(packet_sound_effect) {
-			converted(soundId, up: custom(village_sound_effect_1_14), down: custom(village_sound_effect_1_13_2));
-		};
-
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(village_set_cooldown_1_14), down: custom(village_set_cooldown_1_13_2));
-		};
 	};
 
 	namespace(toServer) {

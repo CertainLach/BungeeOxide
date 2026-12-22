@@ -8,10 +8,12 @@ pub use sounds::*;
 
 use std::collections::{HashMap, VecDeque};
 
+use crate::custom::ids::LegacyItem;
 use crate::generated::convert::{
 	Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
 use crate::pds::convert::Result;
+use crate::registry;
 use crate::session::{Kind, Session};
 
 type C8 = v1_8::play_to_client_packet::Ty;
@@ -120,6 +122,12 @@ fn boat(cx: &mut Session, id: i32) -> bool {
 	kind(cx, Version::V1_9, id) == Kind::Object(1)
 }
 
+pub(super) use items::item_back as older_item;
+
+pub(super) fn older_block(id: u16, metadata: u8, to: Version) -> (u16, u8) {
+	items::block_back(to, id, metadata)
+}
+
 pub fn legacy_down_slot_1_8(v: Slot, _cx: &mut Session) -> Result<Slot> {
 	Ok(items::down(Version::V1_8, Version::V1_9, v, meta::mob_1_8))
 }
@@ -170,16 +178,27 @@ fn slots_down(target: Version, newer: Version, metadata: &mut [meta::E9]) {
 	}
 }
 
+pub(crate) fn raw_state_back(to: Version, state: u32) -> u32 {
+	items::packed_back(to, state as i32) as u32
+}
+
+fn object_back(from: Version, to: Version, ty: i8) -> Option<i8> {
+	registry::remap_name("objects", from, to, u32::from(ty as u8)).map(|t| t as i8)
+}
+
+fn particle_back(from: Version, to: Version, id: i32) -> Option<i32> {
+	registry::remap_name("particles", from, to, u32::try_from(id).ok()?).map(|p| p as i32)
+}
+
 pub fn legacy_down_spawn_entity_1_8(
 	p: v1_9::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<C8>> {
 	use v1_8::play_to_client_packet_spawn_entity_velocity::Ty as V8;
-	let ty = match p.r#type as u8 {
-		3 | 91 | 93 => return Ok(vec![]),
-		67 => 66,
-		t => t,
+	let Some(ty) = object_back(Version::V1_9, Version::V1_8, p.r#type) else {
+		return Ok(vec![]);
 	};
+	let ty = ty as u8;
 	state(cx)
 		.kinds
 		.insert((Version::V1_9, p.entity_id), Kind::Object(ty));
@@ -268,7 +287,7 @@ pub fn legacy_down_named_entity_spawn_1_8(
 			z: fixed(p.z),
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: 0,
+			item: LegacyItem { id: 0, damage: 0 },
 			metadata,
 		},
 	)])
@@ -414,34 +433,6 @@ pub fn legacy_down_set_passengers_1_8(
 		holder = *passenger;
 	}
 	Ok(out)
-}
-
-pub fn legacy_down_entity_effect_1_8(
-	p: v1_9::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C8>> {
-	if p.effect_id > 23 || p.effect_id < 1 {
-		return Ok(vec![]);
-	}
-	Ok(vec![C8::EntityEffect(
-		v1_8::play_to_client_packet_entity_effect::Ty {
-			entity_id: p.entity_id,
-			effect_id: p.effect_id,
-			amplifier: p.amplifier,
-			duration: p.duration,
-			hide_particles: p.hide_particles & 2 == 0,
-		},
-	)])
-}
-
-pub fn legacy_down_remove_entity_effect_1_8(
-	p: v1_9::play_to_client_packet_remove_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C8>> {
-	if p.effect_id > 23 || p.effect_id < 1 {
-		return Ok(vec![]);
-	}
-	Ok(vec![C8::RemoveEntityEffect(p)])
 }
 
 pub fn legacy_down_position_1_8(
@@ -697,28 +688,16 @@ pub fn legacy_down_craft_progress_bar_1_8(
 }
 
 fn particles_down(
+	from: Version,
 	target: Version,
 	mut p: v1_8::play_to_client_packet_world_particles::Ty,
 ) -> Option<v1_8::play_to_client_packet_world_particles::Ty> {
 	use v1_8::play_to_client_packet_world_particles_data::Ty as D;
-	let limit = match target {
-		Version::V1_8 => 41,
-		Version::V1_9 | Version::V1_9_2 | Version::V1_9_4 => 45,
-		Version::V1_10 => 46,
-		_ => 48,
-	};
 	p.data = match p.data {
 		D::V36(d) => D::V36(items::item_pair_back(target, d)),
 		D::V37(d) => D::V37(d.map(|s| items::state_back(target, s))),
 		D::V38(d) => D::V38(d.map(|s| items::state_back(target, s))),
-		D::Default(id) if id > limit => match (target, id) {
-			(Version::V1_8, 42) => D::Default(24),
-			(Version::V1_8, 43) => D::Default(3),
-			(Version::V1_8, 44) => D::Default(34),
-			(Version::V1_8, 45) => D::Default(1),
-			_ => return None,
-		},
-		d => d,
+		D::Default(id) => D::Default(particle_back(from, target, id)?),
 	};
 	Some(p)
 }
@@ -727,7 +706,7 @@ pub fn legacy_down_world_particles_1_8(
 	p: v1_9::play_to_client_packet_world_particles::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	Ok(particles_down(Version::V1_8, p)
+	Ok(particles_down(Version::V1_9, Version::V1_8, p)
 		.map(C8::WorldParticles)
 		.into_iter()
 		.collect())
@@ -764,7 +743,7 @@ pub fn legacy_down_world_particles_1_9_4(
 	_cx: &mut Session,
 ) -> Result<Vec<C94>> {
 	Ok(particles_before_1_10(p)
-		.and_then(|p| particles_down(Version::V1_9_4, p))
+		.and_then(|p| particles_down(Version::V1_10, Version::V1_9_4, p))
 		.map(C94::WorldParticles)
 		.into_iter()
 		.collect())
@@ -780,8 +759,10 @@ pub fn legacy_down_world_particles_1_10(
 		D::V37(d) => D::V37(d.map(|s| items::state_back(Version::V1_10, s))),
 		D::V38(d) => D::V38(d.map(|s| items::state_back(Version::V1_10, s))),
 		D::V46(d) => D::V46(d.map(|s| items::state_back(Version::V1_10, s))),
-		D::Default(id) if id > 46 => return Ok(vec![]),
-		d => d,
+		D::Default(id) => match particle_back(Version::V1_11, Version::V1_10, id) {
+			Some(id) => D::Default(id),
+			None => return Ok(vec![]),
+		},
 	};
 	Ok(vec![C10::WorldParticles(p)])
 }
@@ -842,98 +823,12 @@ pub fn legacy_down_world_event_1_8(
 	Ok(vec![C8::WorldEvent(p)])
 }
 
-fn block_change(
-	target: Version,
-	mut p: v1_8::play_to_client_packet_block_change::Ty,
-) -> v1_8::play_to_client_packet_block_change::Ty {
-	p.r#type = items::packed_back(target, p.r#type);
-	p
-}
-
-fn multi_block_change(
-	target: Version,
-	mut p: v1_8::play_to_client_packet_multi_block_change::Ty,
-) -> v1_8::play_to_client_packet_multi_block_change::Ty {
-	for r in &mut p.records {
-		r.block_id = items::packed_back(target, r.block_id);
-	}
-	p
-}
-
-pub fn legacy_down_block_change_1_8(
-	p: v1_9::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C8>> {
-	Ok(vec![C8::BlockChange(block_change(Version::V1_8, p))])
-}
-
-pub fn legacy_down_multi_block_change_1_8(
-	p: v1_9::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C8>> {
-	Ok(vec![C8::MultiBlockChange(multi_block_change(
-		Version::V1_8,
-		p,
-	))])
-}
-
-pub fn legacy_down_block_change_1_9_4(
-	p: v1_10::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C94>> {
-	Ok(vec![C94::BlockChange(block_change(Version::V1_9_4, p))])
-}
-
-pub fn legacy_down_multi_block_change_1_9_4(
-	p: v1_10::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C94>> {
-	Ok(vec![C94::MultiBlockChange(multi_block_change(
-		Version::V1_9_4,
-		p,
-	))])
-}
-
-pub fn legacy_down_block_change_1_10(
-	p: v1_11::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C10>> {
-	Ok(vec![C10::BlockChange(block_change(Version::V1_10, p))])
-}
-
-pub fn legacy_down_multi_block_change_1_10(
-	p: v1_11::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C10>> {
-	Ok(vec![C10::MultiBlockChange(multi_block_change(
-		Version::V1_10,
-		p,
-	))])
-}
-
-pub fn legacy_down_block_change_1_11(
-	p: v1_12::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C11>> {
-	Ok(vec![C11::BlockChange(block_change(Version::V1_11, p))])
-}
-
-pub fn legacy_down_multi_block_change_1_11(
-	p: v1_12::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C11>> {
-	Ok(vec![C11::MultiBlockChange(multi_block_change(
-		Version::V1_11,
-		p,
-	))])
-}
-
 pub fn legacy_down_block_action_1_10(
 	mut p: v1_11::play_to_client_packet_block_action::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C10>> {
-	if (219..=234).contains(&p.block_id) {
-		p.block_id = 130;
+	if (219..=234).contains(&p.block.id) {
+		p.block.id = 130;
 	}
 	Ok(vec![C10::BlockAction(p)])
 }
@@ -989,9 +884,7 @@ pub fn legacy_down_spawn_entity_living_1_9_4(
 	meta::fix_1_10(kind, &mut p.metadata);
 	slots_down(Version::V1_9_4, Version::V1_10, &mut p.metadata);
 	p.metadata = crate::custom::metadata_1_9_4(p.metadata, cx)?;
-	if p.r#type == 102 {
-		p.r#type = 91;
-	}
+	p.r#type = meta::mob_back(Version::V1_10, Version::V1_9_4, p.r#type.into()) as u8;
 	Ok(vec![C94::SpawnEntityLiving(p)])
 }
 
@@ -1016,11 +909,10 @@ pub fn legacy_down_spawn_entity_1_10(
 	mut p: v1_11::play_to_client_packet_spawn_entity::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C10>> {
-	match p.r#type {
-		79 => return Ok(vec![]),
-		68 => p.r#type = 61,
-		_ => {}
-	}
+	let Some(ty) = object_back(Version::V1_11, Version::V1_10, p.r#type) else {
+		return Ok(vec![]);
+	};
+	p.r#type = ty;
 	Ok(vec![C10::SpawnEntity(p)])
 }
 

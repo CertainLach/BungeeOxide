@@ -473,14 +473,6 @@ pub fn tricky_play_tags_down_1_20_5(mut p: PlayTags, _cx: &mut Session) -> Resul
 	Ok(vec![ClientA::Tags(p)])
 }
 
-pub fn tricky_item_id_1_21_1(src: &a::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	Ok(item(FROM, TO, src.item_id))
-}
-
-pub fn tricky_item_id_down_1_20_5(src: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	Ok(item(TO, FROM, src.item_id))
-}
-
 fn kept(c: &b::slot_component::Ty) -> bool {
 	!matches!(c, b::slot_component::Ty::JukeboxPlayable(_))
 }
@@ -515,34 +507,6 @@ pub fn tricky_trade_components2_down_1_20_5(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	Ok(src.components.iter().filter(|c| kept(c)).count() as i32)
-}
-
-pub fn tricky_trade_item_1_21_1(
-	src: &a::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(FROM, TO, src.item_id))
-}
-
-pub fn tricky_trade_item_down_1_20_5(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(TO, FROM, src.item_id))
-}
-
-pub fn tricky_trade_item2_1_21_1(
-	src: &a::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(FROM, TO, src.item_id))
-}
-
-pub fn tricky_trade_item2_down_1_20_5(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(TO, FROM, src.item_id))
 }
 
 pub fn tricky_enchantment_1_21_1(
@@ -839,7 +803,7 @@ pub fn tricky_spawn_entity_down_1_20_5(
 	p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<a::play_to_client_packet_spawn_entity::Ty> {
-	if entity_name(TO, p.r#type).is_some_and(|n| POWERED.contains(&n)) {
+	if entity_name(TO, p.r#type.0).is_some_and(|n| POWERED.contains(&n)) {
 		cx.state::<Projectiles>()
 			.0
 			.insert(p.entity_id, motion(&p.velocity));
@@ -922,20 +886,6 @@ pub fn tricky_sound_1_21_1(holder: SoundHolder, _cx: &mut Session) -> Result<Sou
 
 pub fn tricky_sound_down_1_20_5(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
 	Ok(sound(TO, FROM, holder))
-}
-
-pub fn tricky_cooldown_item_1_21_1(
-	src: &a::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(FROM, TO, src.item_id))
-}
-
-pub fn tricky_cooldown_item_down_1_20_5(
-	src: &b::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(item(TO, FROM, src.item_id))
 }
 
 pub fn tricky_game_state_value_down_1_20_5(

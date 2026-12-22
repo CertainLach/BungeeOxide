@@ -26,7 +26,6 @@ namespace(play) {
 			updated(open_sign_entity, up: custom(legacy_position_from_iii_1_8), down: custom(position_iii_1_7));
 			converted(map_chunk, up: custom(legacy_map_chunk_1_8), down: custom(map_chunk_1_7));
 			converted(map_chunk_bulk, up: custom(legacy_map_chunk_bulk_1_8), down: custom(map_chunk_bulk_1_7));
-			converted(block_change, up: custom(legacy_block_change_1_8), down: custom(block_change_1_7));
 			converted(world_event, up: custom(legacy_world_event_1_8), down: custom(world_event_1_7));
 			converted(world_particles, up: custom(legacy_world_particles_1_8), down: custom(world_particles_1_7));
 			converted(map, up: custom(legacy_map_1_8), down: custom(map_1_7));
@@ -57,15 +56,14 @@ namespace(play) {
 
 		updated(packet_multi_block_change) {
 			removed(dataLength, down: custom(records_length_1_7));
-			updated(records) {
-				updated(items) {
-					converted(blockId, down: custom(record_state_1_7));
-				};
-			};
 		};
 
 		updated(packet_bed) {
 			converted(entityId);
+			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
+		};
+
+		updated(packet_block_change) {
 			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
 		};
 
@@ -161,7 +159,7 @@ namespace(play) {
 			converted(keep_alive);
 			added(resource_pack_receive, down: drop);
 			added(spectate, down: drop);
-			updated(tab_complete, up: custom(legacy_tab_complete_1_8), down: custom(tab_complete_1_7));
+			updated(tab_complete, up: (text: self, block: none), down: ./text);
 			converted(arm_animation, up: custom(legacy_arm_animation_1_8), down: custom(arm_animation_1_7));
 			converted(flying, up: custom(legacy_flying_1_8));
 			converted(look, up: custom(legacy_look_1_8));
@@ -199,7 +197,7 @@ namespace(play) {
 		updated(packet_settings) {
 			removed(difficulty, down: 2);
 			removed(showCape, down: custom(show_cape_1_7));
-			added(skinParts, up: custom(legacy_skin_parts_1_8));
+			added(skinParts, up: match(./showCape) { true => 127; false => 126; });
 		};
 
 		updated(packet_steer_vehicle) {

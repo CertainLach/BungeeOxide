@@ -61,10 +61,6 @@ pub fn caves_heightmap_parser_down_1_19_3(_p: (), _cx: &mut Session) -> Result<P
 	))
 }
 
-pub fn caves_time_parser_down_1_19_3(_min: i32, _cx: &mut Session) -> Result<Properties193> {
-	Ok(Properties193::MinecraftTime)
-}
-
 fn registry_id(version: V, registry: &str, name: &str) -> Option<i32> {
 	let Payload::Compound(reg) = vanilla_registry(version, registry)? else {
 		return None;
@@ -440,30 +436,6 @@ pub fn caves_map_chunk_down_1_19_3(
 	Ok(p)
 }
 
-pub fn caves_block_change_up_1_19_4(
-	p: v1_19_3::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client194>> {
-	Ok(vec![Client194::BlockChange(
-		v1_19_4::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: state(OLD, NEW, p.r#type),
-		},
-	)])
-}
-
-pub fn caves_block_change_down_1_19_3(
-	p: v1_19_4::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::BlockChange(
-		v1_19_3::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: state(NEW, OLD, p.r#type),
-		},
-	)])
-}
-
 pub fn caves_section_records_up_1_19_4(
 	src: &v1_19_3::play_to_client_packet_multi_block_change::Ty,
 	_cx: &mut Session,
@@ -508,34 +480,6 @@ pub fn caves_world_event_data_down_1_19_3(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	Ok(world_event(NEW, OLD, src.effect_id, src.data))
-}
-
-pub fn caves_block_action_id_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(OLD, NEW, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_block_action_id_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(NEW, OLD, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(OLD, NEW, src.item_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(NEW, OLD, src.item_id).ok_or(Error::Dropped)
 }
 
 fn sound_holder(

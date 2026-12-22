@@ -1,0 +1,12 @@
+sound_event
+	+ block.sponge.absorb -> item.bucket.fill
+	+ block.sponge.break -> block.grass.break
+	+ block.sponge.fall -> block.grass.fall
+	+ block.sponge.hit -> block.grass.hit
+	+ block.sponge.place -> block.grass.place
+	+ block.sponge.step -> block.grass.step
+	+ block.wet_sponge.break -> block.grass.break
+	+ block.wet_sponge.fall -> block.grass.fall
+	+ block.wet_sponge.hit -> block.grass.hit
+	+ block.wet_sponge.place -> block.grass.place
+	+ block.wet_sponge.step -> block.grass.step

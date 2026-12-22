@@ -1,7 +1,8 @@
 use super::c::{blocks, remap_bulk};
 use super::ids;
 use super::text;
-use super::{Kind, falling_block, item_id, state};
+use super::{Kind, falling_block, state};
+use crate::custom::ids::undamaged_item;
 use crate::generated::convert::{Root, Version, v1_5_2, v1_6_1, v1_6_2};
 use crate::pds::Output;
 use crate::pds::convert::Result;
@@ -18,8 +19,6 @@ const TO: Version = Version::V1_5_2;
 blocks!(
 	Version::V1_5_2,
 	v1_5_2,
-	prenetty_block_change_1_5_2_down,
-	prenetty_multi_block_change_1_5_2_down,
 	prenetty_map_chunk_1_5_2_down,
 	prenetty_world_event_1_5_2_down
 );
@@ -228,7 +227,7 @@ pub fn prenetty_named_entity_spawn_1_5_2(
 ) -> Result<Vec<Client152>> {
 	super::entities::track(cx, p.entity_id, Kind::Player);
 	p.metadata = remap_metadata(Some(Kind::Player), p.metadata, false);
-	p.current_item = item_id(p.current_item, TO);
+	p.item = undamaged_item(p.item, Version::V1_6_1, TO, cx)?;
 	Ok(vec![Client152::NamedEntitySpawn(p)])
 }
 
@@ -389,7 +388,7 @@ pub fn prenetty_block_place_1_6_1(
 	p: v1_6_2::play_to_server_packet_block_place::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<v1_6_1::play_to_server_packet::Ty>> {
-	let is_sign = matches!(&p.held_item, v1_6_2::slot::Ty::Default(323, _));
+	let is_sign = matches!(&p.held_item, v1_6_2::slot::Ty::Default(s) if s.item.id == 323);
 	if is_sign && p.direction != -1 && p.direction != 0 {
 		let (dx, dy, dz) = match p.direction {
 			1 => (0, 1, 0),

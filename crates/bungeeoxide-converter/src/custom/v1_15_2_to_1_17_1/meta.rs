@@ -1,6 +1,7 @@
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 
-use super::{item, remap, state, substitute};
+use super::{item, remap, state};
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Version, v1_15_2, v1_16, v1_17};
 use crate::registry;
 
@@ -126,16 +127,13 @@ pub(super) fn slot(
 	}
 	let id = match original.as_deref().and_then(|name| item_id(to, name)) {
 		Some(id) => id,
-		None => match item(from, to, s.item_id)
-			.filter(|_| s.item_id == 0 || super::direct("items", from, to, s.item_id).is_some())
-		{
+		None => match item(from, to, s.item_id.0).filter(|_| {
+			s.item_id == ItemId(0) || super::direct("items", from, to, s.item_id.0).is_some()
+		}) {
 			Some(id) => id,
 			None => {
-				let name = item_name(from, s.item_id);
-				let Some(id) = substitute("items", to, name)
-					.filter(|_| from > to)
-					.and_then(|sub| item_id(to, sub))
-				else {
+				let name = item_name(from, s.item_id.0);
+				let Some(id) = item(from, to, s.item_id.0) else {
 					return Slot::False;
 				};
 				tagged(&mut s, from, name);
@@ -143,7 +141,7 @@ pub(super) fn slot(
 			}
 		},
 	};
-	s.item_id = id;
+	s.item_id = ItemId(id);
 	if let Some(Entry {
 		value: P::Compound(c),
 		..

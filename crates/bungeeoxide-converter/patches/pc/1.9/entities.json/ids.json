@@ -1,0 +1,14 @@
+[
+	{ "op": "test", "path": "/37/name", "value": "XPOrb" },
+	{ "op": "replace", "path": "/37/name", "value": "AreaEffectCloud" },
+	{ "op": "test", "path": "/50/name", "value": "Shulker" },
+	{ "op": "replace", "path": "/50/name", "value": "ShulkerBullet" },
+	{ "op": "test", "path": "/60/name", "value": "Fishing Float" },
+	{ "op": "replace", "path": "/60/name", "value": "FishingFloat" },
+	{ "op": "test", "path": "/61/name", "value": "Arrow" },
+	{ "op": "replace", "path": "/61/name", "value": "SpectralArrow" },
+	{ "op": "test", "path": "/62/name", "value": "Arrow" },
+	{ "op": "replace", "path": "/62/name", "value": "TippedArrow" },
+	{ "op": "test", "path": "/63/name", "value": "Dragon Fireball" },
+	{ "op": "replace", "path": "/63/name", "value": "DragonFireball" }
+]

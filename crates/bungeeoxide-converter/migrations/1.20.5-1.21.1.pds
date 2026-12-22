@@ -1,6 +1,5 @@
 updated(Slot) {
 	updated(default) {
-		converted(itemId, up: custom(tricky_item_id_1_21_1), down: custom(tricky_item_id_down_1_20_5));
 		converted(addedComponentCount, down: custom(tricky_added_components_down_1_20_5));
 		converted(removedComponentCount, down: custom(tricky_removed_components_down_1_20_5));
 	};
@@ -140,20 +139,14 @@ namespace(play) {
 			converted(value, up: custom(tricky_window_property_1_21_1), down: custom(tricky_window_property_down_1_20_5));
 		};
 
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(tricky_cooldown_item_1_21_1), down: custom(tricky_cooldown_item_down_1_20_5));
-		};
-
 		updated(packet_trade_list) {
 			updated(trades) {
 				updated(items) {
 					updated(inputItem1) {
-						converted(itemId, up: custom(tricky_trade_item_1_21_1), down: custom(tricky_trade_item_down_1_20_5));
 						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_20_5));
 					};
 					updated(inputItem2) {
 						updated(value) {
-							converted(itemId, up: custom(tricky_trade_item2_1_21_1), down: custom(tricky_trade_item2_down_1_20_5));
 							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_20_5));
 						};
 					};

@@ -7,14 +7,14 @@ pub struct PacketBlockAction {
 	pub location: super::super::super::Position,
 	pub byte1: ::bungeeoxide_minecraft_root::U8,
 	pub byte2: ::bungeeoxide_minecraft_root::U8,
-	pub block_id: ::bungeeoxide_minecraft_root::Varint,
+	pub block_id: ::bungeeoxide_minecraft_v1_13::BlockId,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::super::super::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte1, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte2, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.block_id, output)?;
+	::bungeeoxide_minecraft_v1_13::block_id::serialize_bytes(&_0.block_id, output)?;
 	Ok(())
 }
 
@@ -23,7 +23,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_location = super::super::super::position::deserialize_bytes(input)?;
 	let f_byte1 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_byte2 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_blockId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_blockId = ::bungeeoxide_minecraft_v1_13::block_id::deserialize_bytes(input)?;
 	Ok(Ty {
 		location: f_location,
 		byte1: f_byte1,
@@ -36,7 +36,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::super::super::position::size_of_bytes(&_0.location)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte1)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte2)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.block_id)
+		+ ::bungeeoxide_minecraft_v1_13::block_id::size_of_bytes(&_0.block_id)
 }
 
 pub use self::{

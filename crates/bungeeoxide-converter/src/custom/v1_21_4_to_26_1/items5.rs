@@ -2,6 +2,7 @@ use super::components;
 use super::remap;
 use super::text;
 use super::util::recode;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{Version, v1_21_4 as a, v1_21_5 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Payload, Tag};
@@ -282,7 +283,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 		a::slot::Ty::V0 => return Ok(b::slot::Ty::V0),
 		a::slot::Ty::Default(count, d) => (count, d),
 	};
-	let item_id = remap::item(OLD, NEW, d.item_id)?;
+	let item_id = remap::item(OLD, NEW, d.item_id.0)?;
 	let item = item_name(NEW, item_id);
 	let sword = item.ends_with("_sword");
 	let mut out = Vec::with_capacity(d.components.len());
@@ -511,7 +512,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 	Ok(b::slot::Ty::Default(
 		count,
 		b::slot_default::Ty {
-			item_id,
+			item_id: ItemId(item_id),
 			added_component_count: out.len() as i32,
 			removed_component_count: removes.len() as i32,
 			components: out,
@@ -529,7 +530,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 		b::slot::Ty::V0 => return Ok(a::slot::Ty::V0),
 		b::slot::Ty::Default(count, d) => (count, d),
 	};
-	let item_id = remap::item(NEW, OLD, d.item_id)?;
+	let item_id = remap::item(NEW, OLD, d.item_id.0)?;
 	let display = d.components.iter().find_map(|c| match c {
 		b::slot_component::Ty::TooltipDisplay(t) => Some(t.clone()),
 		_ => None,
@@ -763,7 +764,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 	Ok(a::slot::Ty::Default(
 		count,
 		a::slot_default::Ty {
-			item_id,
+			item_id: ItemId(item_id),
 			added_component_count: out.len() as i32,
 			removed_component_count: removes.len() as i32,
 			components: out,
@@ -776,7 +777,7 @@ pub fn components_up(v: Vec<a::slot_component::Ty>) -> Result<Vec<b::slot_compon
 	match slot_up(a::slot::Ty::Default(
 		1,
 		a::slot_default::Ty {
-			item_id: 0,
+			item_id: ItemId(0),
 			added_component_count: v.len() as i32,
 			removed_component_count: 0,
 			components: v,
@@ -792,7 +793,7 @@ pub fn components_down(v: Vec<b::slot_component::Ty>) -> Result<Vec<a::slot_comp
 	match slot_down(b::slot::Ty::Default(
 		1,
 		b::slot_default::Ty {
-			item_id: 0,
+			item_id: ItemId(0),
 			added_component_count: v.len() as i32,
 			removed_component_count: 0,
 			components: v,

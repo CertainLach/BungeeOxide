@@ -55,4 +55,4 @@
 76 FireworksRocketEntity object
 77 LeashKnot object
 78 ArmorStand object
-90 Fishing Float object
+90 FishingFloat object

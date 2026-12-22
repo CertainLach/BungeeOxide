@@ -2,6 +2,7 @@ use super::chunk;
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::s1_19::{dropped_keys, minecart_block, section_records, world_event, world_particles};
 use super::*;
+use crate::custom::ids::{EntityType, SoundId};
 use crate::generated::convert::{v1_19_2, v1_19_3};
 
 type Client192 = v1_19_2::play_to_client_packet::Ty;
@@ -194,7 +195,7 @@ pub fn caves_sound_holder_1_19_3(
 	src: &v1_19_2::play_to_client_packet_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<v1_19_3::item_sound_holder::Ty> {
-	Ok(holder(sound_up(src.sound_id)?))
+	Ok(holder(sound_up(src.sound_id.0)?))
 }
 
 pub fn caves_sound_effect_down_1_19_2(
@@ -209,7 +210,7 @@ pub fn caves_sound_effect_down_1_19_2(
 	Ok(vec![match sound {
 		Sound::Id(sound_id) => {
 			Client192::SoundEffect(v1_19_2::play_to_client_packet_sound_effect::Ty {
-				sound_id,
+				sound_id: SoundId(sound_id),
 				sound_category,
 				x: p.x,
 				y: p.y,
@@ -246,7 +247,7 @@ pub fn caves_entity_sound_event_1_19_3(
 	_cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
 	use v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty as Event;
-	Ok(match sound_up(src.sound_id)? {
+	Ok(match sound_up(src.sound_id.0)? {
 		Sound::Id(id) => Event::Default(id + 1),
 		Sound::Named(resource) => Event::V0(
 			v1_19_3::play_to_client_packet_entity_sound_effect_sound_event_v0::Ty {
@@ -260,14 +261,14 @@ pub fn caves_entity_sound_event_1_19_3(
 pub fn caves_entity_sound_id_down_1_19_2(
 	src: &v1_19_3::play_to_client_packet_entity_sound_effect::Ty,
 	_cx: &mut Session,
-) -> Result<i32> {
+) -> Result<SoundId> {
 	use v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty as Event;
 	let sound = match &src.sound_event {
 		Event::V0(e) => sound_down(None, Some(&e.resource))?,
 		Event::Default(t) => sound_down(Some(t - 1), None)?,
 	};
 	match sound {
-		Sound::Id(id) => Ok(id),
+		Sound::Id(id) => Ok(SoundId(id)),
 		Sound::Named(_) => Err(Error::Dropped),
 	}
 }
@@ -580,30 +581,6 @@ pub fn caves_player_remove_down_1_19_2(
 	})])
 }
 
-pub fn caves_block_change_1_19_3(
-	p: v1_19_2::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::BlockChange(
-		v1_19_3::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: state(OLD, NEW, p.r#type),
-		},
-	)])
-}
-
-pub fn caves_block_change_down_1_19_2(
-	p: v1_19_3::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client192>> {
-	Ok(vec![Client192::BlockChange(
-		v1_19_2::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: state(NEW, OLD, p.r#type),
-		},
-	)])
-}
-
 pub fn caves_section_records_1_19_3(
 	src: &v1_19_2::play_to_client_packet_multi_block_change::Ty,
 	_cx: &mut Session,
@@ -680,11 +657,11 @@ pub(super) fn spawn(
 	cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
 	let w = world(cx);
-	w.spawned(p.entity_id, from, p.r#type);
+	w.spawned(p.entity_id, from, p.r#type.0);
 	if w.is(p.entity_id, &["falling_block"]) {
 		p.object_data = state(from, to, p.object_data);
 	}
-	p.r#type = entity_type(from, to, p.r#type).ok_or(Error::Dropped)?;
+	p.r#type = EntityType(entity_type(from, to, p.r#type.0).ok_or(Error::Dropped)?);
 	Ok(p)
 }
 
@@ -804,34 +781,6 @@ pub fn caves_world_event_data_down_1_19_2(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	Ok(world_event(NEW, OLD, src.effect_id, src.data))
-}
-
-pub fn caves_block_action_id_1_19_3(
-	src: &v1_19_2::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(OLD, NEW, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_block_action_id_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block(NEW, OLD, src.block_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_1_19_3(
-	src: &v1_19_2::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(OLD, NEW, src.item_id).ok_or(Error::Dropped)
-}
-
-pub fn caves_cooldown_item_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	item(NEW, OLD, src.item_id).ok_or(Error::Dropped)
 }
 
 pub fn caves_tags_1_19_3(p: Tags, _cx: &mut Session) -> Result<Vec<Client193>> {

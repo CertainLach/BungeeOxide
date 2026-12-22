@@ -1,3 +1,4 @@
+use crate::custom::ids::{BlockId, BlockState, LegacyBlock, packed_block, split_block};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -562,7 +563,7 @@ fn changes(updates: Vec<((i32, i32, i32), u32)>) -> Vec<Client13> {
 		let record = b::play_to_client_packet_multi_block_change_records_items::Ty {
 			horizontal_pos: ((x & 15) << 4 | (z & 15)) as u8,
 			y: y as u8,
-			block_id: state as i32,
+			block_id: BlockState(state as i32),
 		};
 		match chunks
 			.iter_mut()
@@ -751,12 +752,12 @@ pub fn flattening_block_change_1_13(
 ) -> Result<Vec<Client13>> {
 	let world = cx.state::<World>();
 	let pos = position(&p.location);
-	let state = world.check(pos, state_of_raw(p.r#type.max(0) as u32));
+	let state = world.check(pos, state_of_raw(packed_block(p.block)));
 	let state = world.place(pos, state);
 	let mut out = vec![Client13::BlockChange(
 		b::play_to_client_packet_block_change::Ty {
 			location: p.location,
-			r#type: state as i32,
+			r#type: BlockState(state as i32),
 		},
 	)];
 	out.extend(world.around(&[pos]));
@@ -840,24 +841,24 @@ fn legacy_block_packets(
 ) -> Vec<Client12> {
 	let pos = position(location);
 	backwards.store(pos, state);
-	let raw = raw_of_state(state) as i32;
-	let change = |r#type: i32| {
+	let block = split_block(raw_of_state(state));
+	let change = |block: LegacyBlock| {
 		Client12::BlockChange(a::play_to_client_packet_block_change::Ty {
 			location: location.clone(),
-			r#type,
+			block,
 		})
 	};
 	match pot_te(pos, state) {
 		Some(te) => vec![
-			change(0),
-			change(raw),
+			change(split_block(0)),
+			change(block),
 			Client12::TileEntityData(a::play_to_client_packet_tile_entity_data::Ty {
 				location: location.clone(),
 				action: 5,
 				nbt_data: Some(te),
 			}),
 		],
-		None => vec![change(raw)],
+		None => vec![change(block)],
 	}
 }
 
@@ -867,7 +868,7 @@ pub fn flattening_block_change_1_12_2(
 ) -> Result<Vec<Client12>> {
 	Ok(legacy_block_packets(
 		&p.location,
-		p.r#type.max(0) as u32,
+		p.r#type.0.max(0) as u32,
 		cx.state::<Backwards>(),
 	))
 }
@@ -1009,50 +1010,79 @@ fn piston_state(state: &[bungeeoxide_nbt::Entry]) -> Option<u32> {
 }
 
 pub fn flattening_multi_block_change_1_13(
-	mut p: a::play_to_client_packet_multi_block_change::Ty,
+	p: a::play_to_client_packet_multi_block_change::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
 	let world = cx.state::<World>();
 	let mut positions = Vec::with_capacity(p.records.len());
-	for r in &mut p.records {
+	let mut states = Vec::with_capacity(p.records.len());
+	for r in &p.records {
 		let pos = (
 			p.chunk_x * 16 + (r.horizontal_pos >> 4) as i32,
 			r.y as i32,
 			p.chunk_z * 16 + (r.horizontal_pos & 15) as i32,
 		);
-		let state = world.check(pos, state_of_raw(r.block_id.max(0) as u32));
+		let state = world.check(pos, state_of_raw(packed_block(r.block)));
 		world.columns.set(pos.0, pos.1, pos.2, state);
-		r.block_id = state as i32;
+		states.push(state);
 		positions.push(pos);
 	}
-	for (r, pos) in p.records.iter_mut().zip(&positions) {
-		r.block_id = world.place(*pos, r.block_id as u32) as i32;
-	}
-	let mut out = vec![Client13::MultiBlockChange(p)];
+	let records = p
+		.records
+		.iter()
+		.zip(positions.iter().zip(states))
+		.map(
+			|(r, (pos, state))| b::play_to_client_packet_multi_block_change_records_items::Ty {
+				horizontal_pos: r.horizontal_pos,
+				y: r.y,
+				block_id: BlockState(world.place(*pos, state) as i32),
+			},
+		)
+		.collect();
+	let mut out = vec![Client13::MultiBlockChange(
+		b::play_to_client_packet_multi_block_change::Ty {
+			chunk_x: p.chunk_x,
+			chunk_z: p.chunk_z,
+			records,
+		},
+	)];
 	out.extend(world.around(&positions));
 	Ok(out)
 }
 
 pub fn flattening_multi_block_change_1_12_2(
-	mut p: b::play_to_client_packet_multi_block_change::Ty,
+	p: b::play_to_client_packet_multi_block_change::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client12>> {
 	let backwards = cx.state::<Backwards>();
 	let mut extra = Vec::new();
-	for r in &mut p.records {
+	let mut records = Vec::with_capacity(p.records.len());
+	for r in p.records {
 		let location = Position {
 			x: p.chunk_x * 16 + (r.horizontal_pos >> 4) as i32,
 			y: r.y as i16,
 			z: p.chunk_z * 16 + (r.horizontal_pos & 15) as i32,
 		};
-		let state = r.block_id.max(0) as u32;
-		r.block_id = raw_of_state(state) as i32;
+		let state = r.block_id.0.max(0) as u32;
+		records.push(
+			a::play_to_client_packet_multi_block_change_records_items::Ty {
+				horizontal_pos: r.horizontal_pos,
+				y: r.y,
+				block: split_block(raw_of_state(state)),
+			},
+		);
 		let mut packets = legacy_block_packets(&location, state, backwards);
 		if packets.len() > 1 {
 			extra.append(&mut packets);
 		}
 	}
-	let mut out = vec![Client12::MultiBlockChange(p)];
+	let mut out = vec![Client12::MultiBlockChange(
+		a::play_to_client_packet_multi_block_change::Ty {
+			chunk_x: p.chunk_x,
+			chunk_z: p.chunk_z,
+			records,
+		},
+	)];
 	out.extend(extra);
 	Ok(out)
 }
@@ -1074,9 +1104,9 @@ pub fn flattening_block_action_1_13(
 	p: a::play_to_client_packet_block_action::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let block = block_of_legacy(p.block_id);
+	let block = block_of_legacy(p.block.id.into());
 	let mut out = Vec::new();
-	if p.block_id == 25 {
+	if p.block.id == 25 {
 		let note = new_blocks().block("note_block").map(|n| {
 			n.state(&[
 				(
@@ -1091,15 +1121,17 @@ pub fn flattening_block_action_1_13(
 			out.push(Client13::BlockChange(
 				b::play_to_client_packet_block_change::Ty {
 					location: p.location.clone(),
-					r#type: state as i32,
+					r#type: BlockState(state as i32),
 				},
 			));
 		}
 	}
 	out.push(Client13::BlockAction(
 		b::play_to_client_packet_block_action::Ty {
-			block_id: block,
-			..p
+			location: p.location,
+			byte1: p.byte1,
+			byte2: p.byte2,
+			block_id: BlockId(block),
 		},
 	));
 	Ok(out)
@@ -1109,7 +1141,10 @@ pub fn flattening_block_action_1_12_2(
 	p: b::play_to_client_packet_block_action::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client12>> {
-	let block_id = legacy_of_block(p.block_id);
+	let block = LegacyBlock {
+		id: legacy_of_block(p.block_id.0) as u16,
+		metadata: 0,
+	};
 	let state = cx
 		.state::<Backwards>()
 		.blocks
@@ -1128,10 +1163,10 @@ pub fn flattening_block_action_1_12_2(
 	};
 	Ok(vec![Client12::BlockAction(
 		a::play_to_client_packet_block_action::Ty {
-			block_id,
+			location: p.location,
 			byte1,
 			byte2,
-			..p
+			block,
 		},
 	)])
 }
@@ -1154,7 +1189,7 @@ pub fn flattening_tile_entity_data_1_13(
 			out.push(Client13::BlockChange(
 				b::play_to_client_packet_block_change::Ty {
 					location: p.location.clone(),
-					r#type: new as i32,
+					r#type: BlockState(new as i32),
 				},
 			));
 		}

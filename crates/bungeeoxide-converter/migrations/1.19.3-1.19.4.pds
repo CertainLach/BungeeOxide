@@ -7,7 +7,7 @@ updated(command_node) {
 		updated(v2) {
 			updated(properties) {
 				added(minecraft_heightmap, down: custom(caves_heightmap_parser_down_1_19_3));
-				converted(minecraft_time, up: 0, down: custom(caves_time_parser_down_1_19_3));
+				converted(minecraft_time, up: 0, down: ());
 			};
 		};
 	};
@@ -23,7 +23,6 @@ namespace(play) {
 			converted(entity_status, up: custom(caves_entity_status_up_1_19_4));
 			converted(animation, up: custom(caves_animation_up_1_19_4));
 			converted(position, up: custom(caves_position_up_1_19_4), down: custom(caves_position_down_1_19_3));
-			converted(block_change, up: custom(caves_block_change_up_1_19_4), down: custom(caves_block_change_down_1_19_3));
 			converted(tags, up: custom(caves_tags_up_1_19_4), down: custom(caves_tags_down_1_19_3));
 			converted(statistics, up: custom(caves_statistics_up_1_19_4), down: custom(caves_statistics_down_1_19_3));
 			updated(declare_recipes) {
@@ -74,14 +73,6 @@ namespace(play) {
 
 		updated(packet_world_event) {
 			converted(data, up: custom(caves_world_event_data_up_1_19_4), down: custom(caves_world_event_data_down_1_19_3));
-		};
-
-		updated(packet_block_action) {
-			converted(blockId, up: custom(caves_block_action_id_up_1_19_4), down: custom(caves_block_action_id_down_1_19_3));
-		};
-
-		updated(packet_set_cooldown) {
-			converted(itemID, up: custom(caves_cooldown_item_up_1_19_4), down: custom(caves_cooldown_item_down_1_19_3));
 		};
 
 		updated(packet_sound_effect) {

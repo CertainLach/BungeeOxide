@@ -1,5 +1,6 @@
 use super::items;
 use crate::generated::convert::{Version, v1_8, v1_9, v1_12};
+use crate::registry;
 use crate::session::Kind;
 
 pub(super) type M9 = v1_9::entity_metadata_item::Ty;
@@ -56,11 +57,12 @@ fn e8(key: u8, value: M8) -> E8 {
 	}
 }
 
+pub(super) fn mob_back(from: Version, to: Version, ty: u32) -> u32 {
+	registry::remap_name("entities", from, to, ty).unwrap_or(ty)
+}
+
 pub(super) fn mob_1_8(ty: u32) -> u32 {
-	match ty {
-		69 => 62,
-		t => t,
-	}
+	mob_back(Version::V1_9, Version::V1_8, ty)
 }
 
 fn byte(b: bool) -> M8 {
@@ -222,23 +224,20 @@ pub(super) fn fix_1_10(kind: Kind, items: &mut Vec<E9>) {
 }
 
 pub(super) fn mob_1_10(ty: u32) -> (u32, Option<(u8, i32)>) {
-	match ty {
-		4 => (68, None),
-		5 => (51, Some((12, 1))),
-		6 => (51, Some((12, 2))),
-		23 => (54, Some((13, 6))),
-		27 => (54, Some((13, 1))),
-		100 => (100, Some((14, 0))),
-		31 => (100, Some((14, 1))),
-		32 => (100, Some((14, 2))),
-		29 => (100, Some((14, 3))),
-		28 => (100, Some((14, 4))),
-		34 => (120, None),
-		35 => (65, None),
-		36 => (120, Some((13, 4))),
-		103 => (100, Some((14, 1))),
-		t => (t, None),
-	}
+	let extra = match ty {
+		5 => Some((12, 1)),
+		6 => Some((12, 2)),
+		23 => Some((13, 6)),
+		27 => Some((13, 1)),
+		100 => Some((14, 0)),
+		31 | 103 => Some((14, 1)),
+		32 => Some((14, 2)),
+		29 => Some((14, 3)),
+		28 => Some((14, 4)),
+		36 => Some((13, 4)),
+		_ => None,
+	};
+	(mob_back(Version::V1_11, Version::V1_10, ty), extra)
 }
 
 #[derive(Default, Clone, Copy)]
@@ -286,11 +285,8 @@ pub(super) fn fix_1_11(ty: u32, items: Vec<E9>, horse: &mut Horse) -> Vec<E9> {
 }
 
 pub(super) fn mob_1_11(ty: u32) -> (u32, Option<(u8, i32)>) {
-	match ty {
-		105 => (65, Some((12, 0))),
-		37 => (34, None),
-		t => (t, None),
-	}
+	let extra = (ty == 105).then_some((12, 0));
+	(mob_back(Version::V1_12, Version::V1_11, ty), extra)
 }
 
 fn meta_9(v: M12) -> Option<M9> {

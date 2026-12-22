@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentEntityData<'i> {
-	pub r#type: ::bungeeoxide_minecraft_root::Varint,
+	pub r#type: ::bungeeoxide_minecraft_v1_14::EntityType,
 	pub data: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
@@ -23,14 +23,14 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentEntityData) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
 	let f_data = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
 		r#type: f_type,
@@ -39,7 +39,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+	::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.data)
 }
 

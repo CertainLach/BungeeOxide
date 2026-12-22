@@ -4,6 +4,7 @@ use super::shared::{self, same_bytes, text_down};
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::text;
 use crate::Session;
+use crate::custom::ids::EntityType;
 use crate::generated::convert::{Version, v1_21_5 as a, v1_21_6 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::Payload;
@@ -12,31 +13,27 @@ remaps!(Version::V1_21_5 => Version::V1_21_6 { late_sound_up_1_21_6: a::item_sou
 remaps!(Version::V1_21_6 => Version::V1_21_5 { late_sound_down_1_21_5: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V1_21_5 => Version::V1_21_6 {
-	slot: late_slot_item_up_1_21_6, hashed: late_hashed_item_up_1_21_6, trade1: late_trade1_up_1_21_6, trade2: late_trade2_up_1_21_6,
-	display: late_display_item_up_1_21_6, recipes: late_recipe_items_up_1_21_6, stonecutter: late_stonecutter_up_1_21_6,
+	stonecutter: late_stonecutter_up_1_21_6,
 	requirements: late_requirements_up_1_21_6, repairable: late_repairable_up_1_21_6, pots: late_pots_up_1_21_6,
 });
 items!(b => a, Version::V1_21_6 => Version::V1_21_5 {
-	slot: late_slot_item_down_1_21_5, hashed: late_hashed_item_down_1_21_5, trade1: late_trade1_down_1_21_5, trade2: late_trade2_down_1_21_5,
-	display: late_display_item_down_1_21_5, recipes: late_recipe_items_down_1_21_5, stonecutter: late_stonecutter_down_1_21_5,
+	stonecutter: late_stonecutter_down_1_21_5,
 	requirements: late_requirements_down_1_21_5, repairable: late_repairable_down_1_21_5, pots: late_pots_down_1_21_5,
 });
 
 blocks!(a => b, Version::V1_21_5 => Version::V1_21_6 {
-	block_change: late_block_change_up_1_21_6, multi_block: late_multi_block_up_1_21_6, block_action: late_block_action_up_1_21_6,
+	multi_block: late_multi_block_up_1_21_6,
 	world_event: late_world_event_up_1_21_6, chunk: late_chunk_up_1_21_6, tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
-	particle: [late_particle_block_up_1_21_6, late_particle_marker_up_1_21_6, late_particle_dust_up_1_21_6, late_particle_pillar_up_1_21_6, late_particle_crumble_up_1_21_6],
 	meta: [late_meta_state_up_1_21_6, late_meta_optional_state_up_1_21_6],
 });
 blocks!(b => a, Version::V1_21_6 => Version::V1_21_5 {
-	block_change: late_block_change_down_1_21_5, multi_block: late_multi_block_down_1_21_5, block_action: late_block_action_down_1_21_5,
+	multi_block: late_multi_block_down_1_21_5,
 	world_event: late_world_event_down_1_21_5, chunk: late_chunk_down_1_21_5, tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
-	particle: [late_particle_block_down_1_21_5, late_particle_marker_down_1_21_5, late_particle_dust_down_1_21_5, late_particle_pillar_down_1_21_5, late_particle_crumble_down_1_21_5],
 	meta: [late_meta_state_down_1_21_5, late_meta_optional_state_down_1_21_5],
 });
 
-entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { spawn: late_spawn_type_up_1_21_6, object: late_object_data_up_1_21_6, equippable: late_equip_entities_up_1_21_6, });
-entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { spawn: late_spawn_type_down_1_21_5, object: late_object_data_down_1_21_5, equippable: late_equip_entities_down_1_21_5, });
+entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, equippable: late_equip_entities_up_1_21_6, });
+entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, equippable: late_equip_entities_down_1_21_5, });
 
 statistics!(a => b, Version::V1_21_5 => Version::V1_21_6 { late_statistics_up_1_21_6 });
 statistics!(b => a, Version::V1_21_6 => Version::V1_21_5 { late_statistics_down_1_21_5 });
@@ -59,7 +56,7 @@ pub fn late_registry_data_up_1_21_6(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_5, &p, cx);
 	shared::registry_entries(&mut p, "dimension_type", |_, e| {
 		let effects = e
 			.field("effects")
@@ -279,19 +276,15 @@ pub fn late_registry_data_down_1_21_5(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_6, &p, cx);
 	shared::registry_sounds(Version::V1_21_6, Version::V1_21_5, &mut p);
 	if p.id.strip_prefix("minecraft:").unwrap_or(&p.id) == "dialog" {
 		return Ok(Vec::new());
 	}
+	shared::registry_entries(&mut p, "dimension_type", |_, e| {
+		e.take("cloud_height");
+	});
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(p)])
-}
-
-pub fn late_text_keep_up_1_21_6(
-	v: bungeeoxide_nbt::Tag,
-	_cx: &mut Session,
-) -> Result<bungeeoxide_nbt::Tag> {
-	Ok(v)
 }
 
 text_down!(b => a, text::undialog, {
@@ -332,10 +325,14 @@ pub fn late_spawn_entity_down_1_21_5(
 	p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let r#type = late_spawn_type_down_1_21_5(&p, cx)?;
+	let r#type = EntityType(remap::entity(
+		Version::V1_21_6,
+		Version::V1_21_5,
+		p.r#type.0,
+	)?);
 	let object_data = late_object_data_down_1_21_5(&p, cx)?;
 	let name = crate::registry::names(Version::V1_21_6, "entities")
-		.and_then(|n| n.name(p.r#type.max(0) as u32))
+		.and_then(|n| n.name(p.r#type.0.max(0) as u32))
 		.unwrap_or_default();
 	let v = p.velocity.clone();
 	let moving = v.x != 0 || v.y != 0 || v.z != 0;

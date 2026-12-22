@@ -17,6 +17,48 @@ import(
 	union,
 );
 
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> i8;
+
+def(SoundId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(EntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(BlockState) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(ItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ByteArray) => buffer(Count: varint);
 
 def_native(UUID);
@@ -397,7 +439,7 @@ def(slot) => union(Tag: bool) {
 	variant(false, match: false) => void;
 
 	variant(true, match: true) => container {
-		field(itemId) => varint;
+		field(itemId) => ItemId;
 
 		field(itemCount) => i8;
 
@@ -730,7 +772,7 @@ namespace(play) {
 		def(packet_acknowledge_player_digging) => container {
 			field(location) => position;
 
-			field(block) => varint;
+			field(block) => BlockState;
 
 			field(status) => varint;
 
@@ -818,7 +860,7 @@ namespace(play) {
 
 			field(byte2) => u8;
 
-			field(blockId) => varint;
+			field(blockId) => BlockId;
 		};
 
 		def(packet_block_break_animation) => container {
@@ -832,7 +874,7 @@ namespace(play) {
 		def(packet_block_change) => container {
 			field(location) => position;
 
-			field(type) => varint;
+			field(type) => BlockState;
 		};
 
 		def(packet_boss_bar) => container {
@@ -1087,7 +1129,7 @@ namespace(play) {
 		def(packet_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 
 			field(amplifier) => i8;
 
@@ -1143,7 +1185,7 @@ namespace(play) {
 		};
 
 		def(packet_entity_sound_effect) => container {
-			field(soundId) => varint;
+			field(soundId) => SoundId;
 
 			field(soundCategory) => varint;
 
@@ -1366,7 +1408,7 @@ namespace(play) {
 
 				field(y) => u8;
 
-				field(blockId) => varint;
+				field(blockId) => BlockState;
 			};
 		};
 
@@ -1517,7 +1559,7 @@ namespace(play) {
 		def(packet_remove_entity_effect) => container {
 			field(entityId) => varint;
 
-			field(effectId) => i8;
+			field(effectId) => EffectId;
 		};
 
 		def(packet_resource_pack_send) => container {
@@ -1577,7 +1619,7 @@ namespace(play) {
 		def(packet_select_advancement_tab) => option => string;
 
 		def(packet_set_cooldown) => container {
-			field(itemID) => varint;
+			field(itemID) => ItemId;
 
 			field(cooldownTicks) => varint;
 		};
@@ -1597,7 +1639,7 @@ namespace(play) {
 		};
 
 		def(packet_sound_effect) => container {
-			field(soundId) => varint;
+			field(soundId) => SoundId;
 
 			field(soundCategory) => varint;
 
@@ -1617,7 +1659,7 @@ namespace(play) {
 
 			field(objectUUID) => UUID;
 
-			field(type) => varint;
+			field(type) => EntityType;
 
 			field(x) => f64;
 
@@ -1651,7 +1693,7 @@ namespace(play) {
 
 			field(entityUUID) => UUID;
 
-			field(type) => varint;
+			field(type) => EntityType;
 
 			field(x) => f64;
 

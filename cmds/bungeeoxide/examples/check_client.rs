@@ -1244,8 +1244,8 @@ macro_rules! old_client {
 						$w.living_target("collect", c.collector_entity_id, false);
 					}
 				}
-				P::EntityEffect(e) => old_effect($w, e.effect_id),
-				P::BlockChange(b) => old_block($w, "block_change", b.r#type as u16),
+				P::EntityEffect(e) => old_effect($w, e.effect_id.0),
+				P::BlockChange(b) => old_block($w, "block_change", b.block.id),
 				P::WorldEvent(e) => {
 					if e.effect_id == 2001 {
 						old_block($w, "world_event 2001", (e.data & 0xfff) as u16);
@@ -1274,7 +1274,7 @@ old_client!(handle_1_0_1, walk_1_0_1, v1_0_1, w, meta, strings, {
 	}
 	P::NamedEntitySpawn(s) => {
 		string_limit(w, "player name", &s.player_name, 16);
-		old_item(w, "held", s.current_item);
+		old_item(w, "held", s.item.id);
 		w.spawn(s.entity_id, "Player");
 	}
 	P::OpenWindow(s) => old_window(w, s.inventory_type, &s.window_title),
@@ -1285,9 +1285,9 @@ old_client!(handle_1_0_1, walk_1_0_1, v1_0_1, w, meta, strings, {
 			old_item(w, "window", legacy_item(i));
 		}
 	}
-	P::EntityEquipment(e) => old_equipment(w, e.slot, e.item_id),
+	P::EntityEquipment(e) => old_equipment(w, e.slot, e.item.id),
 	P::SpawnEntityItem(s) => {
-		old_item(w, "dropped", s.item.id);
+		old_item(w, "dropped", s.item.item.id);
 		w.spawn(s.entity_id, "Item");
 	}
 	P::MultiBlockChange(b) => {
@@ -1316,7 +1316,7 @@ old_client!(handle_1_2_5, walk_1_2_5, v1_2_5, w, meta, strings, {
 	}
 	P::NamedEntitySpawn(s) => {
 		string_limit(w, "player name", &s.player_name, 16);
-		old_item(w, "held", s.current_item);
+		old_item(w, "held", s.item.id);
 		w.spawn(s.entity_id, "Player");
 	}
 	P::OpenWindow(s) => old_window(w, s.inventory_type, &s.window_title),
@@ -1327,15 +1327,15 @@ old_client!(handle_1_2_5, walk_1_2_5, v1_2_5, w, meta, strings, {
 			old_item(w, "window", legacy_item(i));
 		}
 	}
-	P::EntityEquipment(e) => old_equipment(w, e.slot, e.item_id),
+	P::EntityEquipment(e) => old_equipment(w, e.slot, e.item.id),
 	P::SpawnEntityItem(s) => {
-		old_item(w, "dropped", s.item.id);
+		old_item(w, "dropped", s.item.item.id);
 		w.spawn(s.entity_id, "Item");
 	}
 	P::CustomPayload(c) => string_limit(w, "channel", &c.channel, rules(w).channel),
 	P::MultiBlockChange(b) => {
 		for r in &b.records {
-			old_block(w, "multi_block_change", r.block_id >> 4);
+			old_block(w, "multi_block_change", r.block.id);
 		}
 	}
 	P::MapChunk(c) => {
@@ -1349,7 +1349,7 @@ macro_rules! slots_1_3 {
 	($m:ident, $item:ident) => {
 		fn $item(s: &$m::slot::Ty) -> i16 {
 			match s {
-				$m::slot::Ty::Default(id, _) => *id,
+				$m::slot::Ty::Default(s) => s.item.id,
 				_ => -1,
 			}
 		}
@@ -1371,7 +1371,7 @@ macro_rules! after_1_3 {
 			}
 			P::NamedEntitySpawn(s) => {
 				string_limit($w, "player name", &s.player_name, 16);
-				old_item($w, "held", s.current_item);
+				old_item($w, "held", s.item.id);
 				$w.spawn(s.entity_id, "Player");
 				$w.metadata("named_entity_spawn", s.entity_id, Some("Player"), &$meta(&s.metadata));
 			}
@@ -1387,7 +1387,7 @@ macro_rules! after_1_3 {
 			P::NamedSoundEffect(s) => string_limit($w, "sound", &s.sound_name, rules($w).sound),
 			P::MultiBlockChange(b) => {
 				for r in &b.records {
-					old_block($w, "multi_block_change", r.block_id >> 4);
+					old_block($w, "multi_block_change", r.block.id);
 				}
 			}
 			P::MapChunk(c) => {
@@ -1403,7 +1403,7 @@ macro_rules! after_1_3 {
 after_1_3!(handle_1_3_2, walk_1_3_2, v1_3_2, item_1_3_2, w, meta, strings, {
 	P::OpenWindow(s) => old_window(w, s.inventory_type, &s.window_title),
 	P::SpawnEntityItem(s) => {
-		old_item(w, "dropped", s.item.id);
+		old_item(w, "dropped", s.item.item.id);
 		w.spawn(s.entity_id, "Item");
 	}
 	P::MapChunkBulk(b) => {
@@ -1561,9 +1561,9 @@ fn check_1_8(w: &mut World, p: &v1_8::play_to_client_packet::Ty) {
 					.fail("equipment slot outside 0..=4", format!("{e:?}"));
 			}
 		}
-		P::EntityEffect(e) if !(1..=23).contains(&e.effect_id) => {
+		P::EntityEffect(e) if !(1..=23).contains(&e.effect_id.0) => {
 			w.report.fail(
-				format!("effect {} unknown to 1.8", e.effect_id),
+				format!("effect {} unknown to 1.8", e.effect_id.0),
 				format!("{e:?}"),
 			);
 		}
@@ -1666,9 +1666,9 @@ fn check_1_12(w: &mut World, p: &v1_12_2::play_to_client_packet::Ty) {
 					.fail("equipment slot outside 0..=5", format!("{e:?}"));
 			}
 		}
-		P::EntityEffect(e) if !(1..=27).contains(&e.effect_id) => {
+		P::EntityEffect(e) if !(1..=27).contains(&e.effect_id.0) => {
 			w.report.fail(
-				format!("effect {} unknown to 1.12.2", e.effect_id),
+				format!("effect {} unknown to 1.12.2", e.effect_id.0),
 				format!("{e:?}"),
 			);
 		}

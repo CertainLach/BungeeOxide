@@ -16,31 +16,27 @@ remaps!(Version::V26_1 => Version::V26_2 { late_sound_up_26_2: a::item_sound_hol
 remaps!(Version::V26_2 => Version::V26_1 { late_sound_down_26_1: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V26_1 => Version::V26_2 {
-	slot: late_slot_item_up_26_2, hashed: late_hashed_item_up_26_2, trade1: late_trade1_up_26_2, trade2: late_trade2_up_26_2,
-	display: late_display_item_up_26_2, recipes: late_recipe_items_up_26_2, stonecutter: late_stonecutter_up_26_2,
+	stonecutter: late_stonecutter_up_26_2,
 	requirements: late_requirements_up_26_2, repairable: late_repairable_up_26_2, pots: late_pots_up_26_2,
 });
 items!(b => a, Version::V26_2 => Version::V26_1 {
-	slot: late_slot_item_down_26_1, hashed: late_hashed_item_down_26_1, trade1: late_trade1_down_26_1, trade2: late_trade2_down_26_1,
-	display: late_display_item_down_26_1, recipes: late_recipe_items_down_26_1, stonecutter: late_stonecutter_down_26_1,
+	stonecutter: late_stonecutter_down_26_1,
 	requirements: late_requirements_down_26_1, repairable: late_repairable_down_26_1, pots: late_pots_down_26_1,
 });
 
 blocks!(a => b, Version::V26_1 => Version::V26_2 {
-	block_change: late_block_change_up_26_2, multi_block: late_multi_block_up_26_2, block_action: late_block_action_up_26_2,
+	multi_block: late_multi_block_up_26_2,
 	world_event: late_world_event_up_26_2, chunk: late_chunk_up_26_2, tool: late_tool_up_26_2, predicate: late_predicate_up_26_2,
-	particle: [late_particle_block_up_26_2, late_particle_marker_up_26_2, late_particle_dust_up_26_2, late_particle_pillar_up_26_2, late_particle_crumble_up_26_2],
 	meta: [late_meta_state_up_26_2, late_meta_optional_state_up_26_2],
 });
 blocks!(b => a, Version::V26_2 => Version::V26_1 {
-	block_change: late_block_change_down_26_1, multi_block: late_multi_block_down_26_1, block_action: late_block_action_down_26_1,
+	multi_block: late_multi_block_down_26_1,
 	world_event: late_world_event_down_26_1, chunk: late_chunk_down_26_1, tool: late_tool_down_26_1, predicate: late_predicate_down_26_1,
-	particle: [late_particle_block_down_26_1, late_particle_marker_down_26_1, late_particle_dust_down_26_1, late_particle_pillar_down_26_1, late_particle_crumble_down_26_1],
 	meta: [late_meta_state_down_26_1, late_meta_optional_state_down_26_1],
 });
 
-entities!(a => b, Version::V26_1 => Version::V26_2 { spawn: late_spawn_type_up_26_2, object: object_data_up_26_2, equippable: late_equip_entities_up_26_2, });
-entities!(b => a, Version::V26_2 => Version::V26_1 { spawn: late_spawn_type_down_26_1, object: late_object_data_down_26_1, equippable: late_equip_entities_down_26_1, });
+entities!(a => b, Version::V26_1 => Version::V26_2 { object: object_data_up_26_2, equippable: late_equip_entities_up_26_2, });
+entities!(b => a, Version::V26_2 => Version::V26_1 { object: late_object_data_down_26_1, equippable: late_equip_entities_down_26_1, });
 
 statistics!(a => b, Version::V26_1 => Version::V26_2 { late_statistics_up_26_2 });
 statistics!(b => a, Version::V26_2 => Version::V26_1 { late_statistics_down_26_1 });
@@ -93,20 +89,6 @@ pub fn late_matchers_down_26_1(
 			})
 			.collect(),
 	})
-}
-
-pub fn late_template_item_up_26_2(
-	v: &a::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(Version::V26_1, Version::V26_2, v.item_id)
-}
-
-pub fn late_template_item_down_26_1(
-	v: &b::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(Version::V26_2, Version::V26_1, v.item_id)
 }
 
 fn surviving<T, E: std::fmt::Debug>(
@@ -354,7 +336,7 @@ pub fn late_object_data_up_26_2(
 	cx: &mut Session,
 ) -> Result<i32> {
 	let data = object_data_up_26_2(v, cx)?;
-	let projectile = crate::registry::entity_category(Version::V26_1, v.r#type.max(0) as u32)
+	let projectile = crate::registry::entity_category(Version::V26_1, v.r#type.0.max(0) as u32)
 		== Some("projectile");
 	Ok(if projectile { fake(cx, data) } else { data })
 }
@@ -442,7 +424,7 @@ pub fn late_config_tags_up_26_2(
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
 	let mut v = super::tags::config(Version::V26_1, Version::V26_2, &[], v);
-	super::tags::derive(Version::V26_2, &mut v, DERIVED);
+	super::tags::derive(&cx.registries, Version::V26_2, &mut v, DERIVED);
 	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
@@ -561,7 +543,7 @@ pub fn late_registry_data_up_26_2(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_1, &p, cx);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	cx.state::<Config>().registries.insert(id.clone());
 	shared::registry_entries(&mut p, "enchantment", |_, tag| {
@@ -592,7 +574,7 @@ pub fn late_finish_configuration_up_26_2(
 	}
 	if !config.tags {
 		let mut tags = Vec::new();
-		super::tags::derive(Version::V26_2, &mut tags, DERIVED);
+		super::tags::derive(&cx.registries, Version::V26_2, &mut tags, DERIVED);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(
@@ -605,7 +587,7 @@ pub fn late_registry_data_down_26_1(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_2, &p, cx);
 	shared::registry_sounds(Version::V26_2, Version::V26_1, &mut p);
 	let id = p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {

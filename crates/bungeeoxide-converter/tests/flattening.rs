@@ -1,4 +1,9 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
+use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
+use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
+use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert};
 use bungeeoxide_converter::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_2 as d};
 use bungeeoxide_converter::pds::{Input, Output};
@@ -283,14 +288,17 @@ fn chunks_and_block_changes_reach_1_13_2() {
 	);
 	let change = Client12::BlockChange(a::play_to_client_packet_block_change::Ty {
 		location: a::position::Ty { x: 1, y: 64, z: -1 },
-		r#type: 64 << 4 | 2,
+		block: LegacyBlock {
+			id: 64,
+			metadata: 2,
+		},
 	});
 	let out = to_1_13_2(change, &mut cx);
 	let [Client132::BlockChange(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
 	assert!(
-		describe(Version::V1_13_2, c.r#type as u32)
+		describe(Version::V1_13_2, c.r#type.0 as u32)
 			.starts_with("minecraft:oak_door[facing=west,half=lower")
 	);
 }
@@ -364,23 +372,26 @@ fn connections_are_computed_for_flattened_blocks() {
 	};
 	assert_eq!((m.chunk_x, m.chunk_z, m.records.len()), (0, 0, 1));
 	assert_eq!(
-		describe(Version::V1_13, m.records[0].block_id as u32),
+		describe(Version::V1_13, m.records[0].block_id.0 as u32),
 		"minecraft:oak_fence[east=true,north=false,south=false,waterlogged=false,west=false]"
 	);
 	let change = Client12::BlockChange(a::play_to_client_packet_block_change::Ty {
 		location: a::position::Ty { x: 5, y: 4, z: 6 },
-		r#type: fence as i32,
+		block: LegacyBlock {
+			id: (fence >> 4) as u16,
+			metadata: (fence & 15) as u8,
+		},
 	});
 	let out = to_1_13(change, &mut cx);
 	let [Client13::BlockChange(placed), Client13::MultiBlockChange(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
 	assert_eq!(
-		describe(Version::V1_13, placed.r#type as u32),
+		describe(Version::V1_13, placed.r#type.0 as u32),
 		"minecraft:oak_fence[east=false,north=true,south=false,waterlogged=false,west=false]"
 	);
 	assert_eq!(
-		describe(Version::V1_13, m.records[0].block_id as u32),
+		describe(Version::V1_13, m.records[0].block_id.0 as u32),
 		"minecraft:oak_fence[east=true,north=true,south=true,waterlogged=false,west=false]"
 	);
 }
@@ -425,7 +436,7 @@ fn skulls_take_their_type_and_rotation_from_block_entities() {
 		panic!("{out:?}")
 	};
 	assert_eq!(
-		describe(Version::V1_13, c.r#type as u32),
+		describe(Version::V1_13, c.r#type.0 as u32),
 		"minecraft:player_head[rotation=4]"
 	);
 	assert_eq!(t.action, 4);
@@ -440,17 +451,17 @@ fn sword() -> a::slot::Ty {
 		"Name",
 		Payload::String("\u{a7}cBlade".to_owned()),
 	)]);
-	a::slot::Ty::Default(
-		276,
-		a::slot_default::Ty {
-			item_count: 1,
-			item_damage: 17,
-			nbt_data: Some(named(
-				"",
-				compound(vec![named("display", display), named("ench", ench)]),
-			)),
+	a::slot::Ty::Default(a::slot_default::Ty {
+		item_count: 1,
+		item: LegacyItem {
+			id: 276,
+			damage: 17,
 		},
-	)
+		nbt_data: Some(named(
+			"",
+			compound(vec![named("display", display), named("ench", ench)]),
+		)),
+	})
 }
 
 #[test]
@@ -461,14 +472,11 @@ fn items_flatten_and_come_back() {
 		items: vec![
 			sword(),
 			a::slot::Ty::_1,
-			a::slot::Ty::Default(
-				35,
-				a::slot_default::Ty {
-					item_count: 5,
-					item_damage: 14,
-					nbt_data: None,
-				},
-			),
+			a::slot::Ty::Default(a::slot_default::Ty {
+				item_count: 5,
+				item: LegacyItem { id: 35, damage: 14 },
+				nbt_data: None,
+			}),
 		],
 	});
 	let out = to_1_13_2(items, &mut cx);
@@ -484,9 +492,9 @@ fn items_flatten_and_come_back() {
 	else {
 		panic!("{w:?}")
 	};
-	assert_eq!(names.name(blade.item_id as u32), Some("diamond_sword"));
+	assert_eq!(names.name(blade.item_id.0 as u32), Some("diamond_sword"));
 	assert_eq!(
-		(names.name(wool.item_id as u32), wool.item_count),
+		(names.name(wool.item_id.0 as u32), wool.item_count),
 		(Some("red_wool"), 5)
 	);
 	let tag = &blade.nbt_data.as_ref().unwrap().value;
@@ -911,7 +919,7 @@ fn place(text: &str, cx: &mut Session) -> Vec<Client12> {
 	to_1_12_2(
 		Client132::BlockChange(d::play_to_client_packet_block_change::Ty {
 			location: spot(),
-			r#type: state(text),
+			r#type: BlockState(state(text)),
 		}),
 		cx,
 	)
@@ -937,7 +945,7 @@ fn flower_pots_get_block_entities_on_1_12_2() {
 	else {
 		panic!("{out:?}")
 	};
-	assert_eq!((clear.r#type, pot.r#type >> 4, te.action), (0, 140, 5));
+	assert_eq!((clear.block.id, pot.block.id, te.action), (0, 140, 5));
 	let tag = &te.nbt_data.as_ref().unwrap().value;
 	assert_eq!(
 		get(tag, "Item"),
@@ -963,13 +971,13 @@ fn note_blocks_and_block_entities_use_stored_states() {
 		location: spot(),
 		byte1: 0,
 		byte2: 0,
-		block_id: note,
+		block_id: BlockId(note),
 	});
 	let out = to_1_12_2(action, &mut cx);
 	let [Client12::BlockAction(b)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!((b.byte1, b.byte2, b.block_id), (6, 7, 25));
+	assert_eq!((b.byte1, b.byte2, b.block.id), (6, 7, 25));
 
 	place(
 		"minecraft:red_bed[facing=north,occupied=false,part=head]",
@@ -1099,7 +1107,7 @@ fn items_reach_1_12_2_clients() {
 	]);
 	let item = |name: &str, count: i8, tag: Option<Entry>| {
 		d::slot::Ty::True(d::slot_true::Ty {
-			item_id: names.id(name).unwrap() as i32,
+			item_id: ItemId(names.id(name).unwrap() as i32),
 			item_count: count,
 			nbt_data: tag,
 		})
@@ -1117,16 +1125,17 @@ fn items_reach_1_12_2_clients() {
 		panic!("{out:?}")
 	};
 	let [
-		a::slot::Ty::Default(276, sword),
-		a::slot::Ty::Default(35, wool),
+		a::slot::Ty::Default(sword),
+		a::slot::Ty::Default(wool),
 		a::slot::Ty::_1,
 	] = w.items.as_slice()
 	else {
 		panic!("{w:?}")
 	};
+	let pair = |s: &a::slot_default::Ty| (s.item.id, s.item.damage);
 	assert_eq!(
-		(sword.item_damage, wool.item_damage, wool.item_count),
-		(17, 14, 5)
+		(pair(sword), pair(wool), wool.item_count),
+		((276, 17), (35, 14), 5)
 	);
 	let tag = &sword.nbt_data.as_ref().unwrap().value;
 	assert_eq!(
@@ -1201,7 +1210,7 @@ fn particles_reach_1_12_2_clients() {
 		.id("diamond_sword")
 		.unwrap() as i32;
 	let item = d::slot::Ty::True(d::slot_true::Ty {
-		item_id: sword,
+		item_id: ItemId(sword),
 		item_count: 1,
 		nbt_data: None,
 	});

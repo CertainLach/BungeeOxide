@@ -1,51 +1,17 @@
 use super::chunk::{self, Shape};
 use super::ids;
 use super::{
-	Kind, MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, item_id, mid_meta_item,
-	old_meta_item, slot, state, world_event_data,
+	Kind, MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, mid_meta_item, older,
+	state, world_event_data,
 };
+use crate::custom::ids::{LegacyItem, undamaged_item};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
-macro_rules! slot_down {
-	($name:ident, $to:expr_2021) => {
-		pub fn $name(v: Slot, _cx: &mut Session) -> Result<Slot> {
-			Ok(slot(v, $to))
-		}
-	};
-}
-
-slot_down!(prenetty_slot_down_1_3_2, Version::V1_3_2);
-slot_down!(prenetty_slot_down_1_4_2, Version::V1_4_2);
-slot_down!(prenetty_slot_down_1_4_5, Version::V1_4_5);
-slot_down!(prenetty_slot_down_1_4_7, Version::V1_4_7);
-slot_down!(prenetty_slot_down_1_5_2, Version::V1_5_2);
-slot_down!(prenetty_slot_down_1_6_4, Version::V1_6_4);
-
 macro_rules! blocks {
-	($to:expr_2021, $m:ident, $block_change:ident, $multi:ident, $map_chunk:ident, $world_event:ident) => {
-		pub fn $block_change(
-			mut p: $m::play_to_client_packet_block_change::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			let (id, meta) = ids::block(p.r#type as u16, p.metadata, $to);
-			p.r#type = id as _;
-			p.metadata = meta;
-			Ok(vec![$m::play_to_client_packet::Ty::BlockChange(p)])
-		}
-
-		pub fn $multi(
-			mut p: $m::play_to_client_packet_multi_block_change::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			for r in &mut p.records {
-				r.block_id = super::remap_record(r.block_id, $to);
-			}
-			Ok(vec![$m::play_to_client_packet::Ty::MultiBlockChange(p)])
-		}
-
+	($to:expr_2021, $m:ident, $map_chunk:ident, $world_event:ident) => {
 		pub fn $map_chunk(
 			mut p: $m::play_to_client_packet_map_chunk::Ty,
 			_cx: &mut Session,
@@ -71,18 +37,6 @@ macro_rules! blocks {
 }
 
 pub(super) use blocks;
-
-macro_rules! named {
-	($named:ident, $m:ident, $to:expr_2021) => {
-		pub fn $named(
-			mut p: $m::play_to_client_packet_named_entity_spawn::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			p.current_item = item_id(p.current_item, $to);
-			Ok(vec![$m::play_to_client_packet::Ty::NamedEntitySpawn(p)])
-		}
-	};
-}
 
 pub(super) fn remap_single(
 	data: &[u8],
@@ -138,8 +92,6 @@ pub(super) fn remap_bulk(
 blocks!(
 	Version::V1_3_2,
 	v1_3_2,
-	prenetty_block_change_1_3_2_down,
-	prenetty_multi_block_change_1_3_2_down,
 	prenetty_map_chunk_1_3_2_down,
 	prenetty_world_event_1_3_2_down
 );
@@ -152,18 +104,6 @@ pub(super) fn meta_1_3_2(m: v1_4_2::entity_metadata::Ty) -> v1_3_2::entity_metad
 				key: e.anon.key,
 			},
 			value: meta_item_1_3_2(e.value),
-		})
-		.collect()
-}
-
-fn meta_1_4_2(m: v1_4_5::entity_metadata::Ty) -> v1_4_2::entity_metadata::Ty {
-	m.into_iter()
-		.map(|e| v1_4_2::entity_metadata_items::Ty {
-			anon: v1_4_2::entity_metadata_items_anon::Ty {
-				r#type: e.anon.r#type,
-				key: e.anon.key,
-			},
-			value: meta_item_1_4_2(e.value),
 		})
 		.collect()
 }
@@ -182,7 +122,7 @@ pub fn prenetty_named_entity_spawn_1_3_2_down(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			current_item: item_id(p.current_item, Version::V1_3_2),
+			item: undamaged_item(p.item, Version::V1_4_2, Version::V1_3_2, cx)?,
 			metadata: meta_1_3_2(p.metadata),
 		},
 	)])
@@ -222,47 +162,12 @@ pub fn prenetty_spawn_entity_living_1_3_2_down(
 		},
 	)])
 }
-named!(
-	prenetty_named_entity_spawn_1_4_7_down,
-	v1_4_7,
-	Version::V1_4_7
-);
-
 blocks!(
 	Version::V1_4_7,
 	v1_4_7,
-	prenetty_block_change_1_4_7_down,
-	prenetty_multi_block_change_1_4_7_down,
 	prenetty_map_chunk_1_4_7_down,
 	prenetty_world_event_1_4_7_down
 );
-
-pub fn prenetty_named_entity_spawn_1_4_2_down(
-	p: v1_4_5::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<v1_4_2::play_to_client_packet::Ty>> {
-	Ok(vec![v1_4_2::play_to_client_packet::Ty::NamedEntitySpawn(
-		v1_4_2::play_to_client_packet_named_entity_spawn::Ty {
-			entity_id: p.entity_id,
-			player_name: p.player_name,
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			yaw: p.yaw,
-			pitch: p.pitch,
-			current_item: item_id(p.current_item, Version::V1_4_2),
-			metadata: meta_1_4_2(p.metadata),
-		},
-	)])
-}
-
-pub fn prenetty_named_entity_spawn_1_4_5_down(
-	mut p: v1_4_7::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<v1_4_5::play_to_client_packet::Ty>> {
-	p.current_item = item_id(p.current_item, Version::V1_4_5);
-	Ok(vec![v1_4_5::play_to_client_packet::Ty::NamedEntitySpawn(p)])
-}
 
 pub fn prenetty_map_chunk_bulk_1_3_2_down(
 	mut p: v1_4_2::play_to_client_packet_map_chunk_bulk::Ty,
@@ -335,12 +240,11 @@ pub fn prenetty_metadata_item_1_4_2(v: OldMetaItem, _cx: &mut Session) -> Result
 		OldMetaItem::V2(x) => MidMetaItem::V2(x),
 		OldMetaItem::V3(x) => MidMetaItem::V3(x),
 		OldMetaItem::V4(x) => MidMetaItem::V4(x),
-		OldMetaItem::V5(item) if item.id < 0 => MidMetaItem::V5(Item::Ty::_1),
+		OldMetaItem::V5(item) if item.item.id < 0 => MidMetaItem::V5(Item::Ty::_1),
 		OldMetaItem::V5(item) => MidMetaItem::V5(Item::Ty::Default(
-			item.id,
 			v1_4_2::entity_metadata_item_v5_default::Ty {
 				item_count: item.item_count,
-				item_damage: item.item_damage,
+				item: item.item,
 			},
 		)),
 		OldMetaItem::V6(p) => MidMetaItem::V6(v1_4_2::entity_metadata_item_v6::Ty {
@@ -365,17 +269,15 @@ fn meta_item_1_3_2(v: MidMetaItem) -> OldMetaItem {
 		MidMetaItem::V2(x) => OldMetaItem::V2(x),
 		MidMetaItem::V3(x) => OldMetaItem::V3(x),
 		MidMetaItem::V4(x) => OldMetaItem::V4(x),
-		MidMetaItem::V5(Item::Ty::Default(id, item)) => {
+		MidMetaItem::V5(Item::Ty::Default(item)) => {
 			OldMetaItem::V5(v1_3_2::entity_metadata_item_v5::Ty {
-				id,
 				item_count: item.item_count,
-				item_damage: item.item_damage,
+				item: item.item,
 			})
 		}
 		MidMetaItem::V5(_) => OldMetaItem::V5(v1_3_2::entity_metadata_item_v5::Ty {
-			id: -1,
 			item_count: 0,
-			item_damage: 0,
+			item: LegacyItem { id: -1, damage: 0 },
 		}),
 		MidMetaItem::V6(p) => OldMetaItem::V6(v1_3_2::entity_metadata_item_v6::Ty {
 			x: p.x,
@@ -386,84 +288,27 @@ fn meta_item_1_3_2(v: MidMetaItem) -> OldMetaItem {
 	}
 }
 
+pub fn prenetty_no_nbt<T>(
+	_: &v1_4_2::entity_metadata_item_v5_default::Ty,
+	_cx: &mut Session,
+) -> Result<Option<T>> {
+	Ok(None)
+}
+
 type NewMetaItem = v1_4_5::entity_metadata_item::Ty;
-
-pub fn prenetty_metadata_item_1_4_5(v: MidMetaItem, _cx: &mut Session) -> Result<NewMetaItem> {
-	use v1_4_2::entity_metadata_item_v5 as Item;
-	Ok(match v {
-		MidMetaItem::V0(x) => NewMetaItem::V0(x),
-		MidMetaItem::V1(x) => NewMetaItem::V1(x),
-		MidMetaItem::V2(x) => NewMetaItem::V2(x),
-		MidMetaItem::V3(x) => NewMetaItem::V3(x),
-		MidMetaItem::V4(x) => NewMetaItem::V4(x),
-		MidMetaItem::V5(Item::Ty::Default(id, item)) => NewMetaItem::V5(Slot::Default(
-			id,
-			v1_4_5::slot_default::Ty {
-				item_count: item.item_count,
-				item_damage: item.item_damage,
-				nbt_data: None,
-			},
-		)),
-		MidMetaItem::V5(_) => NewMetaItem::V5(Slot::_1),
-		MidMetaItem::V6(p) => NewMetaItem::V6(v1_4_5::entity_metadata_item_v6::Ty {
-			x: p.x,
-			y: p.y,
-			z: p.z,
-		}),
-		MidMetaItem::Default(t) => NewMetaItem::Default(t),
-	})
-}
-
-pub fn prenetty_metadata_item_1_4_2_down(v: NewMetaItem, _cx: &mut Session) -> Result<MidMetaItem> {
-	Ok(meta_item_1_4_2(v))
-}
-
-fn meta_item_1_4_2(v: NewMetaItem) -> MidMetaItem {
-	use v1_4_2::entity_metadata_item_v5 as Item;
-	match v {
-		NewMetaItem::V0(x) => MidMetaItem::V0(x),
-		NewMetaItem::V1(x) => MidMetaItem::V1(x),
-		NewMetaItem::V2(x) => MidMetaItem::V2(x),
-		NewMetaItem::V3(x) => MidMetaItem::V3(x),
-		NewMetaItem::V4(x) => MidMetaItem::V4(x),
-		NewMetaItem::V5(s) => match slot(s, Version::V1_4_2) {
-			Slot::Default(id, item) => MidMetaItem::V5(Item::Ty::Default(
-				id,
-				v1_4_2::entity_metadata_item_v5_default::Ty {
-					item_count: item.item_count,
-					item_damage: item.item_damage,
-				},
-			)),
-			_ => MidMetaItem::V5(Item::Ty::_1),
-		},
-		NewMetaItem::V6(p) => MidMetaItem::V6(v1_4_2::entity_metadata_item_v6::Ty {
-			x: p.x,
-			y: p.y,
-			z: p.z,
-		}),
-		NewMetaItem::Default(t) => MidMetaItem::Default(t),
-	}
-}
-
-pub fn prenetty_old_metadata_item_1_3_2(v: OldMetaItem, _cx: &mut Session) -> Result<OldMetaItem> {
-	Ok(old_meta_item(v, Version::V1_3_2))
-}
 
 pub fn prenetty_spawn_entity_item_1_4_2(
 	p: v1_3_2::play_to_client_packet_spawn_entity_item::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<v1_4_2::play_to_client_packet::Ty>> {
-	let item = if p.item.id < 0 {
+	let item = if p.item.item.id < 0 {
 		Slot::_1
 	} else {
-		Slot::Default(
-			p.item.id,
-			v1_4_2::slot_default::Ty {
-				item_count: p.item.item_count,
-				item_damage: p.item.item_damage,
-				nbt_data: None,
-			},
-		)
+		Slot::Default(v1_4_2::slot_default::Ty {
+			item_count: p.item.item_count,
+			item: p.item.item,
+			nbt_data: None,
+		})
 	};
 	Ok(vec![v1_4_2::play_to_client_packet::Ty::SpawnEntityItem(
 		v1_4_2::play_to_client_packet_spawn_entity_item::Ty {
@@ -483,18 +328,14 @@ pub fn prenetty_spawn_entity_item_1_3_2(
 	p: v1_4_2::play_to_client_packet_spawn_entity_item::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<v1_3_2::play_to_client_packet::Ty>> {
-	let (id, count, damage) = match slot(p.item, Version::V1_3_2) {
-		Slot::Default(id, item) => (id, item.item_count, item.item_damage),
-		_ => (-1, 0, 0),
+	let (item, item_count) = match p.item {
+		Slot::Default(s) => (older(s.item, Version::V1_3_2), s.item_count),
+		_ => (LegacyItem { id: -1, damage: 0 }, 0),
 	};
 	Ok(vec![v1_3_2::play_to_client_packet::Ty::SpawnEntityItem(
 		v1_3_2::play_to_client_packet_spawn_entity_item::Ty {
 			entity_id: p.entity_id,
-			item: v1_3_2::play_to_client_packet_spawn_entity_item_item::Ty {
-				id,
-				item_count: count,
-				item_damage: damage,
-			},
+			item: v1_3_2::play_to_client_packet_spawn_entity_item_item::Ty { item_count, item },
 			x: p.x,
 			y: p.y,
 			z: p.z,
@@ -738,14 +579,15 @@ pub fn prenetty_entity_metadata_1_4_5(
 		});
 		if let Some(at) = at {
 			let pending = state(cx).pending.remove(&p.entity_id).unwrap_or_default();
-			let NewMetaItem::V5(item) = p.metadata.remove(at).value else {
+			let NewMetaItem::V5(Slot::Default(mut stack)) = p.metadata.remove(at).value else {
 				unreachable!()
 			};
+			stack.item = older(stack.item, Version::V1_4_5);
 			let velocity = |v: i16| (v as f32 / 8000.0 * 128.0).clamp(-128.0, 127.0) as i8;
 			out.push(v1_4_5::play_to_client_packet::Ty::SpawnEntityItem(
 				v1_4_5::play_to_client_packet_spawn_entity_item::Ty {
 					entity_id: p.entity_id,
-					item: slot(item, Version::V1_4_5),
+					item: Slot::Default(stack),
 					x: pending.x,
 					y: pending.y,
 					z: pending.z,
@@ -900,14 +742,11 @@ pub fn prenetty_window_click_1_4_7(
 		}
 		p.mouse_button = if left { 0 } else { 1 };
 		p.mode = 0;
-		p.item = Slot::Default(
-			34,
-			v1_4_7::slot_default::Ty {
-				item_count: 0,
-				item_damage: 0,
-				nbt_data: None,
-			},
-		);
+		p.item = Slot::Default(v1_4_7::slot_default::Ty {
+			item_count: 0,
+			item: LegacyItem { id: 34, damage: 0 },
+			nbt_data: None,
+		});
 	}
 	Ok(vec![v1_4_7::play_to_server_packet::Ty::WindowClick(p)])
 }

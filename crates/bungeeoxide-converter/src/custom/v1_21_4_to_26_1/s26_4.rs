@@ -7,10 +7,12 @@ use super::tags::Derived;
 use super::util::{encode, lp_vec3, read_lp_vec3, read_varint};
 use super::world;
 use crate::Session;
+use crate::custom::ids::{BlockState, ItemId};
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
 use crate::generated::convert::{Root, Version, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::{pds_entityDelta, pds_vecDelta};
+use crate::registry::session::Registries;
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
@@ -21,31 +23,27 @@ remaps!(Version::V26_3 => Version::V26_4 { late_sound_up_26_4: a::item_sound_hol
 remaps!(Version::V26_4 => Version::V26_3 { late_sound_down_26_3: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V26_3 => Version::V26_4 {
-	slot: late_slot_item_up_26_4, hashed: late_hashed_item_up_26_4, trade1: late_trade1_up_26_4, trade2: late_trade2_up_26_4,
-	display: late_display_item_up_26_4, recipes: late_recipe_items_up_26_4, stonecutter: late_stonecutter_up_26_4,
+	stonecutter: late_stonecutter_up_26_4,
 	requirements: late_requirements_up_26_4, repairable: late_repairable_up_26_4,
 });
 items!(b => a, Version::V26_4 => Version::V26_3 {
-	slot: late_slot_item_down_26_3, hashed: late_hashed_item_down_26_3, trade1: late_trade1_down_26_3, trade2: late_trade2_down_26_3,
-	display: late_display_item_down_26_3, recipes: late_recipe_items_down_26_3, stonecutter: late_stonecutter_down_26_3,
+	stonecutter: late_stonecutter_down_26_3,
 	requirements: late_requirements_down_26_3, repairable: late_repairable_down_26_3,
 });
 
 blocks!(a => b, Version::V26_3 => Version::V26_4 {
-	block_change: late_block_change_up_26_4, multi_block: late_multi_block_up_26_4, block_action: late_block_action_up_26_4,
+	multi_block: late_multi_block_up_26_4,
 	world_event: late_world_event_up_26_4, chunk: late_chunk_up_26_4, tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
-	particle: [late_particle_block_up_26_4, late_particle_marker_up_26_4, late_particle_dust_up_26_4, late_particle_pillar_up_26_4, late_particle_crumble_up_26_4],
 	meta: [late_meta_state_up_26_4, late_meta_optional_state_up_26_4],
 });
 blocks!(b => a, Version::V26_4 => Version::V26_3 {
-	block_change: late_block_change_down_26_3, multi_block: late_multi_block_down_26_3, block_action: late_block_action_down_26_3,
+	multi_block: late_multi_block_down_26_3,
 	world_event: late_world_event_down_26_3, chunk: late_chunk_down_26_3, tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
-	particle: [late_particle_block_down_26_3, late_particle_marker_down_26_3, late_particle_dust_down_26_3, late_particle_pillar_down_26_3, late_particle_crumble_down_26_3],
 	meta: [late_meta_state_down_26_3, late_meta_optional_state_down_26_3],
 });
 
-entities!(a => b, Version::V26_3 => Version::V26_4 { spawn: late_spawn_type_up_26_4, object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
-entities!(b => a, Version::V26_4 => Version::V26_3 { spawn: late_spawn_type_down_26_3, object: late_object_data_down_26_3, equippable: late_equip_entities_down_26_3, });
+entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
+entities!(b => a, Version::V26_4 => Version::V26_3 { object: late_object_data_down_26_3, equippable: late_equip_entities_down_26_3, });
 
 statistics!(a => b, Version::V26_3 => Version::V26_4 { late_statistics_up_26_4 });
 statistics!(b => a, Version::V26_4 => Version::V26_3 { late_statistics_down_26_3 });
@@ -97,20 +95,6 @@ pub fn late_matchers_down_26_3(
 	})
 }
 
-pub fn late_template_item_up_26_4(
-	v: &a::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(OLD, NEW, v.item_id)
-}
-
-pub fn late_template_item_down_26_3(
-	v: &b::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	remap::item(NEW, OLD, v.item_id)
-}
-
 fn surviving<T, E: std::fmt::Debug>(
 	items: &[T],
 	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
@@ -141,44 +125,18 @@ counts! {
 	late_template_removed_down_26_3: b::item_stack_template::Ty, remove_components, b::slot_component_type::serialize;
 }
 
-const POP_CHANCE: f32 = 0.5;
-const CURRENT_RADIUS: f32 = 0.5;
-
-pub fn late_particle_freezing_down_26_3(_v: (), _cx: &mut Session) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::Snowflake)
-}
-
 pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
 	let snowball = crate::registry::names(NEW, "items")
 		.and_then(|n| n.id("snowball"))
 		.ok_or(Error::Dropped)?;
 	Ok(b::particle::Ty::Item(b::item_stack_template::Ty {
-		item_id: snowball as i32,
+		item_id: ItemId(snowball as i32),
 		item_count: 1,
 		added_component_count: 0,
 		removed_component_count: 0,
 		components: Vec::new(),
 		remove_components: Vec::new(),
 	}))
-}
-
-pub fn late_particle_bubble_column_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::BubbleColumnUp(POP_CHANCE))
-}
-
-pub fn late_particle_current_down_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	Ok(b::particle::Ty::CurrentDown(CURRENT_RADIUS))
-}
-
-pub fn late_particle_bubble_column_down_26_3(
-	_v: f32,
-	_cx: &mut Session,
-) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::BubbleColumnUp)
-}
-
-pub fn late_particle_current_down_down_26_3(_v: f32, _cx: &mut Session) -> Result<a::particle::Ty> {
-	Ok(a::particle::Ty::CurrentDown)
 }
 
 const SILENT: &str = "intentionally_empty";
@@ -201,31 +159,6 @@ fn effect_down(id: i32) -> Result<i32> {
 }
 
 const OLD_POTIONS: i32 = 46;
-
-pub fn late_effect_down_26_3(v: &b::item_potion_effect::Ty, _cx: &mut Session) -> Result<i32> {
-	effect_down(v.id)
-}
-
-pub fn late_stew_effect_down_26_3(
-	v: &b::slot_component_suspicious_stew_effects_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_down(v.effect)
-}
-
-pub fn late_entity_effect_down_26_3(
-	v: &b::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_down(v.effect_id)
-}
-
-pub fn late_remove_effect_down_26_3(
-	v: &b::play_to_client_packet_remove_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	effect_down(v.effect_id)
-}
 
 pub fn late_potion_down_26_3(
 	v: &b::slot_component_potion_contents::Ty,
@@ -611,7 +544,7 @@ pub fn late_explosion_down_26_3(
 	let knockback = cx.state::<Knockback>().pending.take();
 	let explosion_particle = match &v.explosion_particle {
 		Some(p) => particle_vessel_down(p, cx).unwrap_or(a::particle::Ty::Explosion),
-		None => a::particle::Ty::Block(AIR),
+		None => a::particle::Ty::Block(BlockState(AIR)),
 	};
 	let mut block_particles = Vec::new();
 	for e in &v.block_particles {
@@ -975,6 +908,7 @@ const DERIVED_DOWN: &[Derived] = &[(
 )];
 
 fn derive_play(
+	registries: &Registries,
 	to: Version,
 	v: Vec<a::play_to_client_packet_tags_items::Ty>,
 	derived: &[Derived],
@@ -986,7 +920,7 @@ fn derive_play(
 			tags: r.tags,
 		})
 		.collect();
-	super::tags::derive(to, &mut config, derived);
+	super::tags::derive(registries, to, &mut config, derived);
 	config
 		.into_iter()
 		.map(|r| a::play_to_client_packet_tags_items::Ty {
@@ -998,7 +932,7 @@ fn derive_play(
 
 pub fn late_play_tags_up_26_4(
 	v: Vec<a::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
 	let v = super::tags::play(OLD, NEW, TAG_RENAMES_UP, v)
 		.into_iter()
@@ -1010,13 +944,16 @@ pub fn late_play_tags_up_26_4(
 		})
 		.collect();
 	Ok(vec![b::play_to_client_packet::Ty::Tags(derive_play(
-		NEW, v, DERIVED_UP,
+		&cx.registries,
+		NEW,
+		v,
+		DERIVED_UP,
 	))])
 }
 
 pub fn late_play_tags_down_26_3(
 	v: Vec<b::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
 	let v = super::tags::play(NEW, OLD, TAG_RENAMES_DOWN, v)
 		.into_iter()
@@ -1028,6 +965,7 @@ pub fn late_play_tags_down_26_3(
 		})
 		.collect();
 	Ok(vec![a::play_to_client_packet::Ty::Tags(derive_play(
+		&cx.registries,
 		OLD,
 		v,
 		DERIVED_DOWN,
@@ -1098,7 +1036,7 @@ pub fn late_registry_data_up_26_4(
 	p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_3, &p, cx);
 	let id = short(&p.id).to_owned();
 	cx.state::<Config>().registries.insert(id.clone());
 	let mut entries: Vec<(String, Option<Tag>)> =
@@ -1154,8 +1092,11 @@ pub fn late_registry_data_down_26_3(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V26_4, &p, cx);
 	shared::registry_sounds(Version::V26_4, Version::V26_3, &mut p);
+	shared::registry_entries(&mut p, "sulfur_cube_archetype", |_, tag| {
+		tag.take("location_based_effects");
+	});
 	let id = short(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());
@@ -1188,13 +1129,13 @@ pub fn late_config_tags_up_26_4(
 			r
 		})
 		.collect();
-	super::tags::derive(NEW, &mut v, DERIVED_UP);
+	super::tags::derive(&cx.registries, NEW, &mut v, DERIVED_UP);
 	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
 pub fn late_config_tags_down_26_3(
 	v: Vec<b::configuration_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
 	let mut v: Vec<_> = super::tags::config(NEW, OLD, TAG_RENAMES_DOWN, v)
 		.into_iter()
@@ -1205,7 +1146,7 @@ pub fn late_config_tags_down_26_3(
 			r
 		})
 		.collect();
-	super::tags::derive(OLD, &mut v, DERIVED_DOWN);
+	super::tags::derive(&cx.registries, OLD, &mut v, DERIVED_DOWN);
 	Ok(vec![a::configuration_to_client_packet::Ty::Tags(v)])
 }
 
@@ -1226,7 +1167,7 @@ pub fn late_finish_configuration_up_26_4(
 	}
 	if !config.tags {
 		let mut tags = Vec::new();
-		super::tags::derive(NEW, &mut tags, DERIVED_UP);
+		super::tags::derive(&cx.registries, NEW, &mut tags, DERIVED_UP);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

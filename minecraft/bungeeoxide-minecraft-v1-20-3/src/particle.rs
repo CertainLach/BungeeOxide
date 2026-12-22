@@ -17,7 +17,7 @@ pub enum Particle {
 	ElderGuardian,
 	EnchantedHit,
 	Enchant,
-	Block(::bungeeoxide_minecraft_root::Varint),
+	Block(::bungeeoxide_minecraft_v1_13::BlockState),
 	EndRod,
 	EntityEffect,
 	ExplosionEmitter,
@@ -25,10 +25,10 @@ pub enum Particle {
 	Gust,
 	GustEmitter,
 	SonicBoom,
-	FallingDust(::bungeeoxide_minecraft_root::Varint),
+	FallingDust(::bungeeoxide_minecraft_v1_13::BlockState),
 	Firework,
 	Fishing,
-	BlockMarker(::bungeeoxide_minecraft_root::Varint),
+	BlockMarker(::bungeeoxide_minecraft_v1_13::BlockState),
 	Flame,
 	CherryLeaves,
 	SculkSoul,
@@ -340,7 +340,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::ElderGuardian => Ok(()),
 		Ty::EnchantedHit => Ok(()),
 		Ty::Enchant => Ok(()),
-		Ty::Block(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output),
 		Ty::EndRod => Ok(()),
 		Ty::EntityEffect => Ok(()),
 		Ty::ExplosionEmitter => Ok(()),
@@ -348,10 +348,14 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Gust => Ok(()),
 		Ty::GustEmitter => Ok(()),
 		Ty::SonicBoom => Ok(()),
-		Ty::FallingDust(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::FallingDust(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::Firework => Ok(()),
 		Ty::Fishing => Ok(()),
-		Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::BlockMarker(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::Flame => Ok(()),
 		Ty::CherryLeaves => Ok(()),
 		Ty::SculkSoul => Ok(()),
@@ -450,7 +454,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		17_i32 => Ok(Ty::ElderGuardian),
 		18_i32 => Ok(Ty::EnchantedHit),
 		19_i32 => Ok(Ty::Enchant),
-		2_i32 => Ok(Ty::Block(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
+		2_i32 => {
+			Ok(Ty::Block(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?))
+		}
 		20_i32 => Ok(Ty::EndRod),
 		21_i32 => Ok(Ty::EntityEffect),
 		22_i32 => Ok(Ty::ExplosionEmitter),
@@ -458,14 +464,14 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		24_i32 => Ok(Ty::Gust),
 		25_i32 => Ok(Ty::GustEmitter),
 		26_i32 => Ok(Ty::SonicBoom),
-		27_i32 => {
-			Ok(Ty::FallingDust(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
+		27_i32 => Ok(Ty::FallingDust(
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
+		)),
 		28_i32 => Ok(Ty::Firework),
 		29_i32 => Ok(Ty::Fishing),
-		3_i32 => {
-			Ok(Ty::BlockMarker(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
+		3_i32 => Ok(Ty::BlockMarker(
+			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
+		)),
 		30_i32 => Ok(Ty::Flame),
 		31_i32 => Ok(Ty::CherryLeaves),
 		32_i32 => Ok(Ty::SculkSoul),
@@ -564,7 +570,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::ElderGuardian => 0,
 			Ty::EnchantedHit => 0,
 			Ty::Enchant => 0,
-			Ty::Block(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::EndRod => 0,
 			Ty::EntityEffect => 0,
 			Ty::ExplosionEmitter => 0,
@@ -572,10 +578,10 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Gust => 0,
 			Ty::GustEmitter => 0,
 			Ty::SonicBoom => 0,
-			Ty::FallingDust(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::FallingDust(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::Firework => 0,
 			Ty::Fishing => 0,
-			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 			Ty::Flame => 0,
 			Ty::CherryLeaves => 0,
 			Ty::SculkSoul => 0,

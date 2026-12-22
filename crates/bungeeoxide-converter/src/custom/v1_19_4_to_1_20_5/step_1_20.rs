@@ -1,5 +1,6 @@
-use super::common::{self, ParticleMap, Sound, block, block_state, encode, item, name_id, sound};
+use super::common::{self, ParticleMap, Sound, block_state, encode, item, sound};
 use crate::Session;
+use crate::custom::ids::{EntityType, ItemId};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_19_4 as old, v1_20 as new};
 use crate::pds::convert::{Error, Result};
@@ -40,9 +41,9 @@ fn stash_trim(nbt: &mut Option<Entry>, down: bool) {
 
 pub(super) fn remap_slot(v: Slot, from: Version, to: Version) -> Slot {
 	match v {
-		Slot::True(mut s) => match item(from, to, s.item_id) {
+		Slot::True(mut s) => match item(from, to, s.item_id.0) {
 			Some(id) => {
-				s.item_id = id;
+				s.item_id = ItemId(id);
 				stash_trim(&mut s.nbt_data, !common::later(from, to));
 				Slot::True(s)
 			}
@@ -136,7 +137,7 @@ fn rotate_y180(q: old::vec4f::Ty) -> old::vec4f::Ty {
 }
 
 fn display_rotation(cx: &mut Session, version: Version, entity: i32) -> Option<(u8, bool)> {
-	let kind = common::entity_kind(cx, entity)?;
+	let kind = common::entity_kind(cx, version, entity)?;
 	if kind != "item_display" {
 		return None;
 	}
@@ -596,38 +597,6 @@ pub fn trails_multi_block_change_1_20_to_1_19_4(
 	)])
 }
 
-pub fn trails_block_change_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.r#type = block_state(OLD, NEW, p.r#type);
-	Ok(vec![Client::BlockChange(p)])
-}
-
-pub fn trails_block_change_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.r#type = block_state(NEW, OLD, p.r#type);
-	Ok(vec![ClientOld::BlockChange(p)])
-}
-
-pub fn trails_block_action_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.block_id = block(OLD, NEW, p.block_id).ok_or(Error::Dropped)?;
-	Ok(vec![Client::BlockAction(p)])
-}
-
-pub fn trails_block_action_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.block_id = block(NEW, OLD, p.block_id).ok_or(Error::Dropped)?;
-	Ok(vec![ClientOld::BlockAction(p)])
-}
-
 pub fn trails_tile_entity_data_1_19_4_to_1_20(
 	mut p: old::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
@@ -739,47 +708,49 @@ pub fn trails_world_particles_1_20_to_1_19_4(
 	)])
 }
 
-pub(super) fn spawn_object_data(from: Version, to: Version, kind: &str, data: i32) -> i32 {
-	match kind {
-		"falling_block" => block_state(from, to, data),
+pub(super) fn spawn_data(
+	from: Version,
+	to: Version,
+	entity: i32,
+	ty: EntityType,
+	data: i32,
+	cx: &mut Session,
+) -> i32 {
+	common::spawned(cx, from, entity, ty.0);
+	match crate::registry::names(from, "entities").and_then(|n| n.name(ty.0 as u32)) {
+		Some("falling_block") => block_state(from, to, data),
 		_ => data,
 	}
 }
 
-fn spawn_entity(
-	from: Version,
-	to: Version,
-	mut p: old::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<old::play_to_client_packet_spawn_entity::Ty> {
-	common::spawned(cx, from, p.entity_id, p.r#type);
-	let kind = crate::registry::names(from, "entities")
-		.and_then(|n| n.name(p.r#type as u32))
-		.unwrap_or_default();
-	p.object_data = spawn_object_data(from, to, kind, p.object_data);
-	p.r#type = name_id("entities", from, to, p.r#type).ok_or(Error::Dropped)?;
-	Ok(p)
+macro_rules! object_data {
+	($name:ident, $src:ident, $from:expr_2021, $to:expr_2021) => {
+		pub fn $name(
+			p: &$src::play_to_client_packet_spawn_entity::Ty,
+			cx: &mut Session,
+		) -> Result<i32> {
+			Ok(super::step_1_20::spawn_data(
+				$from,
+				$to,
+				p.entity_id,
+				p.r#type,
+				p.object_data,
+				cx,
+			))
+		}
+	};
 }
 
-pub fn trails_spawn_entity_1_19_4_to_1_20(
-	p: old::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client>> {
-	Ok(vec![Client::SpawnEntity(spawn_entity(OLD, NEW, p, cx)?)])
-}
+pub(super) use object_data;
 
-pub fn trails_spawn_entity_1_20_to_1_19_4(
-	p: new::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	Ok(vec![ClientOld::SpawnEntity(spawn_entity(NEW, OLD, p, cx)?)])
-}
+object_data!(trails_object_data_1_19_4_to_1_20, old, OLD, NEW);
+object_data!(trails_object_data_1_20_to_1_19_4, new, NEW, OLD);
 
 pub fn trails_set_cooldown_1_19_4_to_1_20(
 	mut p: old::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client>> {
-	p.item_id = item(OLD, NEW, p.item_id).ok_or(Error::Dropped)?;
+	p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
 	Ok(vec![Client::SetCooldown(p)])
 }
 
@@ -787,7 +758,7 @@ pub fn trails_set_cooldown_1_20_to_1_19_4(
 	mut p: new::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	p.item_id = item(NEW, OLD, p.item_id).ok_or(Error::Dropped)?;
+	p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
 	Ok(vec![ClientOld::SetCooldown(p)])
 }
 
@@ -869,9 +840,9 @@ pub(super) fn tag_entries(
 ) -> Vec<i32> {
 	let map: &dyn Fn(i32) -> Option<i32> =
 		match registry.strip_prefix("minecraft:").unwrap_or(registry) {
-			"block" => &|id| block(from, to, id),
-			"item" => &|id| item(from, to, id),
-			"entity_type" => &|id| name_id("entities", from, to, id),
+			"block" => &|id| common::exact("blocks", from, to, id),
+			"item" => &|id| common::exact("items", from, to, id),
+			"entity_type" => &|id| common::exact("entities", from, to, id),
 			_ => &|id| Some(id),
 		};
 	entries.into_iter().filter_map(map).collect()

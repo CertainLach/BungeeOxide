@@ -1,4 +1,5 @@
 import { readPins, Source } from "./mcdata.ts";
+import { writeIndex } from "./registry-index.ts";
 
 const [mcdata, out, patches, pinFile] = Deno.args;
 if (!mcdata || !out) throw new Error("usage: minecraft-registries.ts <minecraft-data cache> <out dir> [patches dir] [pins file]");
@@ -35,13 +36,18 @@ const named = (list: Named[]) => list.map((x) => `${x.id} ${x.name}`).join("\n")
 const entities = (list: Named[]) =>
 	list.map((x) => [x.id, x.name, x.type ?? "-", ...(x.metadataKeys ?? [])].join(" ")).join("\n");
 
-const versions: string[] = [];
+const own = new Map(
+	(await Deno.readTextFile(`${out}/versions.tsv`)).trim().split("\n").map((l) => l.split("\t")).map(([v, kind, folder]) => [`${v} ${kind}`, folder]),
+);
+const versions: string[][] = [];
 const written = new Set<string>();
 for (const version of releases) {
 	for (const kind of kinds) {
 		const folder = dataPaths[version]?.[kind];
+		const kept = own.get(`${version} ${kind}`);
+		if (!folder && kept) versions.push([version, kind, kept]);
 		if (!folder) continue;
-		versions.push(`${version}\t${kind}\t${folder.replace(/^pc\//, "")}`);
+		versions.push([version, kind, folder.replace(/^pc\//, "")]);
 		const target = `${out}/${folder.replace(/^pc\//, "")}/${kind}.${json.has(kind) ? "json" : "txt"}`;
 		if (written.has(target)) continue;
 		written.add(target);
@@ -58,15 +64,13 @@ for (const version of releases) {
 		await Deno.writeTextFile(target, text + "\n");
 	}
 }
-await Deno.writeTextFile(`${out}/versions.tsv`, versions.join("\n") + "\n");
 
 type Protocol = { minecraftVersion: string; dataVersion?: number };
 const protocols = (await fetchJson("pc/common/protocolVersions.json")) as Protocol[];
 const dataVersions = releases.flatMap((version) => {
 	const found = protocols.find((p) => p.minecraftVersion === version && p.dataVersion !== undefined);
-	return found ? [`${version}\t${found.dataVersion}`] : [];
+	return found ? [[version, String(found.dataVersion)]] : [];
 });
-await Deno.writeTextFile(`${out}/data-versions.tsv`, dataVersions.join("\n") + "\n");
 
 const legacy = (await fetchJson("pc/common/legacy.json")) as { blocks: Record<string, string>; items: Record<string, string> };
 const legacyLines = [
@@ -75,11 +79,4 @@ const legacyLines = [
 ];
 await Deno.writeTextFile(`${out}/legacy.txt`, legacyLines.join("\n") + "\n");
 
-const files = [...written].map((f) => f.slice(out.length + 1)).concat(["data-versions.tsv", "legacy.txt", "versions.tsv"]).sort();
-const rust = [
-	"pub const FILES: &[(&str, &str)] = &[",
-	...files.map((f) => `\t(${JSON.stringify(f)}, include_str!(${JSON.stringify(`../../data/${f}`)})),`),
-	"];",
-	"",
-].join("\n");
-await Deno.writeTextFile(`${out}/../src/registry/files.rs`, rust);
+writeIndex(out, versions, dataVersions);

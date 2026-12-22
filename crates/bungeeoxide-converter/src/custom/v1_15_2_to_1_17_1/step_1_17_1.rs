@@ -2,6 +2,7 @@ use ::bungeeoxide_nbt::{CompoundExt, Entry, List, ListItems as Items, Payload, P
 
 use super::meta::Slot;
 use super::*;
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{v1_17 as old, v1_17_1 as new};
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -18,18 +19,6 @@ pub fn nether_destroy_entity_1_17_1(
 
 #[derive(Default)]
 struct StateIds(std::collections::HashMap<i32, i32>);
-
-pub fn nether_set_slot_1_17_1(
-	v: old::play_to_client_packet_set_slot::Ty,
-	_cx: &mut Session,
-) -> Result<new::play_to_client_packet_set_slot::Ty> {
-	Ok(new::play_to_client_packet_set_slot::Ty {
-		window_id: v.window_id,
-		state_id: 0,
-		slot: v.slot,
-		item: v.item,
-	})
-}
 
 pub fn nether_set_slot_1_17(
 	v: new::play_to_client_packet_set_slot::Ty,
@@ -143,7 +132,7 @@ pub fn nether_edit_book_1_17(
 	}
 	Ok(old::play_to_server_packet_edit_book::Ty {
 		new_book: Slot::True(crate::generated::convert::v1_17::slot_true::Ty {
-			item_id: id as i32,
+			item_id: ItemId(id as i32),
 			item_count: 1,
 			nbt_data: Some(Entry::new("", tag)),
 		}),

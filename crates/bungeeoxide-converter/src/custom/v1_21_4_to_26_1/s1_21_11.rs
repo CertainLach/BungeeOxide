@@ -4,33 +4,33 @@ use super::remap::{self, remaps};
 use super::rules::{entities, hidden, items, statistics, tags};
 use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
+use super::tags::Derived;
 use super::util::{encode, read_varint};
 use crate::Session;
 use crate::generated::convert::{Version, v1_21_5, v1_21_9 as a, v1_21_11 as b};
 use crate::pds::convert::{Error, Result};
-use bungeeoxide_nbt::{CompoundExt, Entry, List, ListItems, Payload};
+use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
+use std::collections::HashSet;
 
 remaps!(Version::V1_21_9 => Version::V1_21_11 { late_sound_up_1_21_11: a::item_sound_holder::Ty = remap::sound; });
 remaps!(Version::V1_21_11 => Version::V1_21_9 { late_sound_down_1_21_9: a::item_sound_holder::Ty = remap::sound; });
 
 items!(a => b, Version::V1_21_9 => Version::V1_21_11 {
-	slot: late_slot_item_up_1_21_11, hashed: late_hashed_item_up_1_21_11, trade1: late_trade1_up_1_21_11, trade2: late_trade2_up_1_21_11,
-	display: late_display_item_up_1_21_11, recipes: late_recipe_items_up_1_21_11, stonecutter: late_stonecutter_up_1_21_11,
+	stonecutter: late_stonecutter_up_1_21_11,
 	requirements: late_requirements_up_1_21_11, repairable: late_repairable_up_1_21_11, pots: late_pots_up_1_21_11,
 });
 items!(b => a, Version::V1_21_11 => Version::V1_21_9 {
-	slot: late_slot_item_down_1_21_9, hashed: late_hashed_item_down_1_21_9, trade1: late_trade1_down_1_21_9, trade2: late_trade2_down_1_21_9,
-	display: late_display_item_down_1_21_9, recipes: late_recipe_items_down_1_21_9, stonecutter: late_stonecutter_down_1_21_9,
+	stonecutter: late_stonecutter_down_1_21_9,
 	requirements: late_requirements_down_1_21_9, repairable: late_repairable_down_1_21_9, pots: late_pots_down_1_21_9,
 });
 
-entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { spawn: late_spawn_type_up_1_21_11, object: late_object_data_up_1_21_11, equippable: late_equip_entities_up_1_21_11, });
-entities!(b => a, Version::V1_21_11 => Version::V1_21_9 { spawn: late_spawn_type_down_1_21_9, object: late_object_data_down_1_21_9, equippable: late_equip_entities_down_1_21_9, });
+entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { object: late_object_data_up_1_21_11, equippable: late_equip_entities_up_1_21_11, });
+entities!(b => a, Version::V1_21_11 => Version::V1_21_9 { object: late_object_data_down_1_21_9, equippable: late_equip_entities_down_1_21_9, });
 
 statistics!(a => b, Version::V1_21_9 => Version::V1_21_11 { late_statistics_up_1_21_11 });
 statistics!(b => a, Version::V1_21_11 => Version::V1_21_9 { late_statistics_down_1_21_9 });
 
-tags!(a => b, Version::V1_21_9 => Version::V1_21_11, &[], { config: late_config_tags_up_1_21_11, play: late_play_tags_up_1_21_11 });
+tags!(a => b, Version::V1_21_9 => Version::V1_21_11, &[], { config: config_tags_up_1_21_11, play: late_play_tags_up_1_21_11 });
 tags!(b => a, Version::V1_21_11 => Version::V1_21_9, &[], { config: late_config_tags_down_1_21_9, play: late_play_tags_down_1_21_9 });
 
 untrusted_step!(late_untrusted_up_1_21_11: a => b, Version::V1_21_9 => Version::V1_21_11, slots::late_to_slot_1_21_9, slots::late_to_untrusted_1_21_11);
@@ -114,25 +114,11 @@ pub fn late_removed_count_down_1_21_9(v: &b::slot_default::Ty, _cx: &mut Session
 	Ok(n)
 }
 
-pub fn late_border_speed_up_1_21_11(
-	v: &a::play_to_client_packet_initialize_world_border::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(v.speed / 50)
-}
-
 pub fn late_border_speed_down_1_21_9(
 	v: &b::play_to_client_packet_initialize_world_border::Ty,
 	_cx: &mut Session,
 ) -> Result<i64> {
 	Ok(v.speed.saturating_mul(50))
-}
-
-pub fn late_lerp_speed_up_1_21_11(
-	v: &a::play_to_client_packet_world_border_lerp_size::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(v.speed / 50)
 }
 
 pub fn late_lerp_speed_down_1_21_9(
@@ -280,10 +266,6 @@ fn copy(
 	}
 }
 
-fn strings(values: &[&str]) -> Payload {
-	ListItems::String(values.iter().map(|s| (*s).to_owned()).collect()).into()
-}
-
 fn mood() -> Payload {
 	Payload::Compound(vec![Entry::new(
 		"mood",
@@ -318,7 +300,7 @@ fn dimension_type(key: &str, tag: &mut Payload) {
 	let mut attributes = Payload::Compound(vec![]);
 	match key.strip_prefix("minecraft:").unwrap_or(key) {
 		"the_nether" => {
-			tag.put("timelines", strings(&["villager_schedule"]));
+			tag.put("timelines", Payload::from("#minecraft:in_nether"));
 			tag.put("skybox", Payload::from("none"));
 			tag.put("cardinal_light", Payload::from("nether"));
 			attribute(
@@ -343,7 +325,7 @@ fn dimension_type(key: &str, tag: &mut Payload) {
 			);
 		}
 		"the_end" => {
-			tag.put("timelines", strings(&["villager_schedule"]));
+			tag.put("timelines", Payload::from("#minecraft:in_end"));
 			tag.put("skybox", Payload::from("end"));
 			attribute(
 				&mut attributes,
@@ -368,7 +350,7 @@ fn dimension_type(key: &str, tag: &mut Payload) {
 			);
 		}
 		_ => {
-			tag.put("timelines", strings(&["day", "moon", "early_game"]));
+			tag.put("timelines", Payload::from("#minecraft:in_overworld"));
 			attribute(
 				&mut attributes,
 				"visual/fog_color",
@@ -456,6 +438,18 @@ fn dimension_type(key: &str, tag: &mut Payload) {
 		"gameplay/water_evaporates",
 		Payload::Byte(ultrawarm as i8),
 	);
+	for field in [
+		"bed_works",
+		"cloud_height",
+		"effects",
+		"has_raids",
+		"natural",
+		"piglin_safe",
+		"respawn_anchor_works",
+		"ultrawarm",
+	] {
+		tag.take(field);
+	}
 	tag.put("attributes", attributes);
 }
 
@@ -469,9 +463,8 @@ const NO_SKY_COLOR: &[&str] = &[
 
 fn biome(key: &str, tag: &mut Payload) {
 	let key = key.strip_prefix("minecraft:").unwrap_or(key);
-	let effects = tag
-		.field("effects")
-		.cloned()
+	let mut effects = tag
+		.take("effects")
 		.unwrap_or_else(|| Payload::Compound(vec![]));
 	let mut attributes = Payload::Compound(vec![]);
 	if !NO_SKY_COLOR.contains(&key) {
@@ -516,6 +509,13 @@ fn biome(key: &str, tag: &mut Payload) {
 			);
 		}
 	}
+	copy(
+		&effects,
+		"music_volume",
+		&mut attributes,
+		"audio/music_volume",
+		None,
+	);
 	let mut ambient = Payload::Compound(vec![]);
 	copy(&effects, "mood_sound", &mut ambient, "mood", None);
 	copy(&effects, "additions_sound", &mut ambient, "additions", None);
@@ -536,14 +536,77 @@ fn biome(key: &str, tag: &mut Payload) {
 			Payload::List(List::new(bungeeoxide_nbt::ListItems::Compound(vec![entry]))),
 		);
 	}
+	for field in [
+		"sky_color",
+		"water_fog_color",
+		"fog_color",
+		"music",
+		"music_volume",
+		"mood_sound",
+		"additions_sound",
+		"ambient_sound",
+		"particle",
+	] {
+		effects.take(field);
+	}
+	tag.put("effects", effects);
 	tag.put("attributes", attributes);
+}
+
+const ADDED: &[&str] = &["zombie_nautilus_variant", "timeline"];
+
+const DERIVED: &[Derived] = &[
+	("timeline", "universal", &["villager_schedule"]),
+	(
+		"timeline",
+		"in_overworld",
+		&["#minecraft:universal", "day", "moon", "early_game"],
+	),
+	("timeline", "in_nether", &["#minecraft:universal"]),
+	("timeline", "in_end", &["#minecraft:universal"]),
+];
+
+#[derive(Default)]
+struct Config {
+	registries: HashSet<String>,
+	tags: bool,
+}
+
+fn added_registries(cx: &mut Session) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
+	let mut out = Vec::new();
+	for id in ADDED {
+		if !cx.state::<Config>().registries.insert((*id).to_owned()) {
+			continue;
+		}
+		let entries = registries::vanilla(Version::V1_21_11, &format!("minecraft:{id}"))?;
+		let p = shared::registry(id, entries);
+		shared::learn(Version::V1_21_11, &p, cx);
+		out.push(b::configuration_to_client_packet::Ty::RegistryData(p));
+	}
+	Ok(out)
+}
+
+pub fn late_config_tags_up_1_21_11(
+	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
+	cx: &mut Session,
+) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
+	cx.state::<Config>().tags = true;
+	let mut out = added_registries(cx)?;
+	let mut v = super::tags::config(Version::V1_21_9, Version::V1_21_11, &[], v);
+	super::tags::derive(&cx.registries, Version::V1_21_11, &mut v, DERIVED);
+	out.push(b::configuration_to_client_packet::Ty::Tags(v));
+	Ok(out)
 }
 
 pub fn late_registry_data_up_1_21_11(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_9, &p, cx);
+	shared::learn(Version::V1_21_11, &p, cx);
+	cx.state::<Config>()
+		.registries
+		.insert(p.id.strip_prefix("minecraft:").unwrap_or(&p.id).to_owned());
 	shared::registry_entries(&mut p, "dimension_type", dimension_type);
 	shared::registry_entries(&mut p, "worldgen/biome", biome);
 	Ok(vec![b::configuration_to_client_packet::Ty::RegistryData(p)])
@@ -551,14 +614,14 @@ pub fn late_registry_data_up_1_21_11(
 
 pub fn late_finish_configuration_up_1_21_11(
 	p: a::configuration_to_client_packet_finish_configuration::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	let mut out = Vec::new();
-	for id in ["zombie_nautilus_variant", "timeline"] {
-		let entries = registries::vanilla(Version::V1_21_11, &format!("minecraft:{id}"))?;
-		out.push(b::configuration_to_client_packet::Ty::RegistryData(
-			shared::registry(id, entries),
-		));
+	let mut out = added_registries(cx)?;
+	let config = std::mem::take(cx.state::<Config>());
+	if !config.tags {
+		let mut tags = Vec::new();
+		super::tags::derive(&cx.registries, Version::V1_21_11, &mut tags, DERIVED);
+		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(
 		p,
@@ -620,17 +683,13 @@ fn move_attribute(
 }
 
 fn dimension_type_down(key: &str, tag: &mut Payload) {
-	let key = key.strip_prefix("minecraft:").unwrap_or(key);
-	let (effects, natural) = match key {
-		"the_nether" => ("minecraft:the_nether", false),
-		"the_end" => ("minecraft:the_end", false),
-		_ => ("minecraft:overworld", true),
-	};
-	if tag.field("effects").is_none() {
-		tag.put("effects", Payload::from(effects));
-	}
-	if tag.field("natural").is_none() {
-		tag.put("natural", Payload::Byte(natural as i8));
+	let vanilla = |key| shared::vanilla_entry(Version::V1_21_9, "dimension_type", key);
+	let vanilla = vanilla(key).or_else(|| vanilla("overworld"));
+	let vanilla = |field| vanilla.and_then(|v| v.field(field).cloned());
+	for field in ["effects", "natural"] {
+		if let (None, Some(v)) = (tag.field(field), vanilla(field)) {
+			tag.put(field, v);
+		}
 	}
 	let attributes = tag.take("attributes");
 	let attributes = attributes.as_ref();
@@ -655,7 +714,7 @@ fn dimension_type_down(key: &str, tag: &mut Payload) {
 		"gameplay/can_start_raid",
 		"has_raids",
 		same,
-		Some(Payload::Byte(1)),
+		vanilla("has_raids"),
 	);
 	move_attribute(
 		tag,
@@ -671,7 +730,7 @@ fn dimension_type_down(key: &str, tag: &mut Payload) {
 		"gameplay/respawn_anchor_works",
 		"respawn_anchor_works",
 		same,
-		Some(Payload::Byte(0)),
+		vanilla("respawn_anchor_works"),
 	);
 	move_attribute(
 		tag,
@@ -681,11 +740,22 @@ fn dimension_type_down(key: &str, tag: &mut Payload) {
 		same,
 		Some(Payload::Byte(0)),
 	);
-	if tag.field("bed_works").is_none() {
-		let works = attribute_of(attributes, "gameplay/bed_rule")
-			.is_none_or(|r| truthy(r, "can_sleep") || truthy(r, "can_set_spawn"));
-		tag.put("bed_works", Payload::Byte(works as i8));
-	}
+	let works = |rule: &Payload| {
+		let works = ["can_sleep", "can_set_spawn"].iter().any(|f| {
+			rule.field(f)
+				.and_then(Payload::as_str)
+				.is_some_and(|v| v != "never")
+		});
+		Payload::Byte(works as i8)
+	};
+	move_attribute(
+		tag,
+		attributes,
+		"gameplay/bed_rule",
+		"bed_works",
+		works,
+		vanilla("bed_works"),
+	);
 	if tag
 		.take("has_fixed_time")
 		.is_some_and(|v| !matches!(v, Payload::Byte(0)))
@@ -693,7 +763,7 @@ fn dimension_type_down(key: &str, tag: &mut Payload) {
 	{
 		tag.put(
 			"fixed_time",
-			Payload::Long(if key == "the_nether" { 18000 } else { 6000 }),
+			vanilla("fixed_time").unwrap_or(Payload::Long(6000)),
 		);
 	}
 	for field in ["timelines", "skybox", "cardinal_light"] {
@@ -765,15 +835,22 @@ fn biome_down(key: &str, tag: &mut Payload) {
 			List::new(bungeeoxide_nbt::ListItems::Compound(vec![entry])),
 		);
 	}
-	if let Some(ambient) = attribute_of(attributes, "audio/ambient_sounds") {
-		for (from, to) in [
-			("loop", "ambient_sound"),
-			("mood", "mood_sound"),
-			("additions", "additions_sound"),
-		] {
-			if let Some(v) = ambient.field(from) {
-				effects.put(to, v.clone());
-			}
+	move_attribute(
+		&mut effects,
+		attributes,
+		"audio/music_volume",
+		"music_volume",
+		|v| v.clone(),
+		None,
+	);
+	let ambient = attribute_of(attributes, "audio/ambient_sounds");
+	for (from, to, default) in [
+		("loop", "ambient_sound", None),
+		("mood", "mood_sound", mood().take("mood")),
+		("additions", "additions_sound", None),
+	] {
+		if let Some(v) = ambient.and_then(|a| a.field(from)).cloned().or(default) {
+			effects.put(to, v);
 		}
 	}
 	if let Some(Payload::List(l)) = attribute_of(attributes, "visual/ambient_particles") {
@@ -839,7 +916,7 @@ pub fn late_registry_data_down_1_21_9(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	shared::count_biomes(&p, cx);
+	shared::learn(Version::V1_21_11, &p, cx);
 	shared::registry_sounds(Version::V1_21_11, Version::V1_21_9, &mut p);
 	if matches!(
 		p.id.strip_prefix("minecraft:").unwrap_or(&p.id),

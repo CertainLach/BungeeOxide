@@ -37,7 +37,7 @@ namespace(play) {
 
 		updated(packet_system_chat) {
 			added(isActionBar, up: custom(caves_action_bar_1_19_2));
-			removed(type, down: custom(caves_system_chat_type_down_1_19));
+			removed(type, down: match(./isActionBar) { true => 2; false => 1; });
 		};
 	};
 

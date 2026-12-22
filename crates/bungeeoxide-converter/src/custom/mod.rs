@@ -2,6 +2,7 @@ mod carried;
 mod chat_types;
 pub mod chunks;
 mod flattening;
+pub mod ids;
 pub mod localize;
 mod prenetty;
 mod rewind;
@@ -17,8 +18,26 @@ mod v1_7_to_1_8;
 mod v1_8_to_1_12_2;
 mod window;
 
+use crate::generated::convert::Version;
+
+pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32> {
+	match to {
+		_ if from != to.next()? && to != from.next()? => None,
+		_ if from >= Version::V1_13 || to >= Version::V1_13 => {
+			Some(flattening::flattened_state(to, state))
+		}
+		_ if from < to => Some(state),
+		Version::V1_7 => Some(v1_7_to_1_8::raw_state_1_7(state)),
+		_ => Some(rewind::raw_state_back(to, state)),
+	}
+}
+
 pub use carried::*;
 pub use flattening::*;
+pub use ids::{
+	block_id, block_state, effect_id, entity_type, item_id, legacy_block, legacy_item, plain_block,
+	sound_id, undamaged_item,
+};
 pub use localize::{localize, localize_nbt, localize_status};
 pub use prenetty::*;
 pub use rewind::*;
