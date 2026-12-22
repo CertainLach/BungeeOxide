@@ -7,7 +7,7 @@ use bungeeoxide::codec::Codec;
 use bungeeoxide::users::User;
 use bungeeoxide::{Config, Conn, decode, encode, next, protocol_of, serve};
 use bungeeoxide_converter::generated::convert::packet_name;
-use bungeeoxide_converter::generated::convert::v26_4_snapshot_10::{
+use bungeeoxide_converter::generated::convert::v26_4::{
 	configuration_to_client_packet as config_c,
 	configuration_to_client_packet_finish_configuration,
 	configuration_to_server_packet as config_s,
@@ -24,7 +24,7 @@ use tokio::sync::mpsc;
 use tokio_util::codec::Framed;
 
 const WAIT: Duration = Duration::from_secs(10);
-const SNAPSHOT: Version = Version::V26_4_snapshot_10;
+const RELEASE: Version = Version::V26_4;
 const BACKEND_THRESHOLD: i32 = 48;
 const PROXY_THRESHOLD: usize = 64;
 
@@ -56,7 +56,7 @@ async fn serve_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> 
 	else {
 		bail!("handshake");
 	};
-	ensure!(hs.protocol_version == protocol_of(SNAPSHOT).unwrap());
+	ensure!(hs.protocol_version == protocol_of(RELEASE).unwrap());
 	let login_s::Ty::LoginStart(start) = decode(&read(&mut conn).await?, login_s::deserialize)?
 	else {
 		bail!("login start");
@@ -79,9 +79,9 @@ async fn serve_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> 
 	conn.send(encode(&success, login_c::serialize)?).await?;
 	let ack = read(&mut conn).await?;
 	ensure!(
-		packet_name(Root::LoginToServer, SNAPSHOT, &ack) == Some("login_acknowledged"),
+		packet_name(Root::LoginToServer, RELEASE, &ack) == Some("login_acknowledged"),
 		"the proxy acknowledged with {:?}",
-		packet_name(Root::LoginToServer, SNAPSHOT, &ack)
+		packet_name(Root::LoginToServer, RELEASE, &ack)
 	);
 	let _ = events.send("acknowledged uncompressed".to_owned());
 	conn.codec_mut().threshold = usize::try_from(BACKEND_THRESHOLD).ok();
@@ -91,7 +91,7 @@ async fn serve_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> 
 	conn.send(encode(&finish, config_c::serialize)?).await?;
 	loop {
 		let data = read(&mut conn).await?;
-		if packet_name(Root::ConfigurationToServer, SNAPSHOT, &data) == Some("finish_configuration")
+		if packet_name(Root::ConfigurationToServer, RELEASE, &data) == Some("finish_configuration")
 		{
 			let _ = events.send("configured compressed".to_owned());
 			return Ok(());
@@ -100,7 +100,7 @@ async fn serve_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> 
 }
 
 async fn proxy(target: SocketAddr) -> SocketAddr {
-	proxy_for(target, User::guest("snap")).await
+	proxy_for(target, User::guest("release")).await
 }
 
 async fn proxy_for(target: SocketAddr, user: User) -> SocketAddr {
@@ -108,9 +108,9 @@ async fn proxy_for(target: SocketAddr, user: User) -> SocketAddr {
 	let addr = listener.local_addr().unwrap();
 	let config = Arc::new(Config {
 		target: target.to_string(),
-		motd: "snapshot".to_owned(),
+		motd: "release".to_owned(),
 		threshold: PROXY_THRESHOLD,
-		server_version: SNAPSHOT,
+		server_version: RELEASE,
 		users: vec![user],
 		..Config::default()
 	});
@@ -121,14 +121,14 @@ async fn proxy_for(target: SocketAddr, user: User) -> SocketAddr {
 async fn start_login(proxy: SocketAddr) -> Result<Conn> {
 	let mut conn = Framed::new(TcpStream::connect(proxy).await?, Codec::default());
 	let hs = handshake::Ty::SetProtocol(handshaking_to_server_packet_set_protocol::Ty {
-		protocol_version: protocol_of(SNAPSHOT).unwrap(),
+		protocol_version: protocol_of(RELEASE).unwrap(),
 		server_host: "localhost".to_owned(),
 		server_port: proxy.port(),
 		next_state: 2,
 	});
 	conn.send(encode(&hs, handshake::serialize)?).await?;
 	let start = login_s::Ty::LoginStart(login_to_server_packet_login_start::Ty {
-		username: "snap".to_owned(),
+		username: "release".to_owned(),
 		player_uuid: 5,
 	});
 	conn.send(encode(&start, login_s::serialize)?).await?;
@@ -154,7 +154,7 @@ async fn compression_starts_after_the_login_acknowledgement() -> Result<()> {
 	else {
 		bail!("expected login_finished");
 	};
-	assert_eq!(success.username, "snap");
+	assert_eq!(success.username, "release");
 	assert!(success.options.compression);
 	assert!(!success.options.encryption);
 	let ack = login_s::Ty::LoginAcknowledged(login_to_server_packet_login_acknowledged::Ty {});

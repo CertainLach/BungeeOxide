@@ -1,0 +1,11 @@
+namespace(play) {
+	namespace(toServer) {
+		updated(packet) {
+			updated(set_game_rule) {
+				updated(items) {
+					converted(name, up: custom(late_game_rule_up_26_4_1), down: custom(late_game_rule_down_26_4));
+				};
+			};
+		};
+	};
+};

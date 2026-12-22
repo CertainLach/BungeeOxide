@@ -1,4 +1,4 @@
-@!doc "Minecraft protocol types of versions 1.0.1 to 26.4-snapshot-10"
+@!doc "Minecraft protocol types of versions 1.0.1 to 26.4.1"
 @!deduplicate true
 
 package(v1_0_1) {
@@ -473,10 +473,18 @@ package(v26_3) {
 	include("output/configuration.pds");
 };
 
-package(v26_4_snapshot_10) {
-	@!doc "Minecraft 26.4-snapshot-10 protocol types"
+package(v26_4) {
+	@!doc "Minecraft 26.4 protocol types"
 
-	include("pds/26.4-snapshot-10.pds");
+	include("pds/26.4.pds");
+
+	include("output/configuration.pds");
+};
+
+package(v26_4_1) {
+	@!doc "Minecraft 26.4.1 protocol types"
+
+	include("pds/26.4.1.pds");
 
 	include("output/configuration.pds");
 
@@ -719,8 +727,12 @@ package(convert) {
 			include("migrations/26.2-26.3.pds");
 		};
 
-		version(v26_4_snapshot_10, name: "26.4-snapshot-10") {
-			include("migrations/26.3-26.4-snapshot-10.pds");
+		version(v26_4, name: "26.4") {
+			include("migrations/26.3-26.4.pds");
+		};
+
+		version(v26_4_1, name: "26.4.1") {
+			include("migrations/26.4-26.4.1.pds");
 		};
 
 		every {

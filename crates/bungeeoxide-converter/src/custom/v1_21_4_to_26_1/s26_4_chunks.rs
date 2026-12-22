@@ -1,12 +1,12 @@
 use super::{chunk, world};
 use crate::Session;
-use crate::generated::convert::{Version, v26_3 as a, v26_4_snapshot_10 as b};
+use crate::generated::convert::{Version, v26_3 as a, v26_4 as b};
 use crate::pds::convert::Result;
 
 pub use super::chunk::fluid_count_in;
 
 const OLD: Version = Version::V26_3;
-const NEW: Version = Version::V26_4_snapshot_10;
+const NEW: Version = Version::V26_4;
 
 pub fn late_chunk_biomes_up_26_4(
 	v: &a::play_to_client_packet_chunk_biomes_items::Ty,

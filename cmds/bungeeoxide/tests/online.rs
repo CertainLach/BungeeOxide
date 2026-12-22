@@ -19,7 +19,7 @@ use bungeeoxide_converter::generated::convert::v1_8::{
 	login_to_server_packet_encryption_begin, play_to_client_packet as play_c,
 	play_to_client_packet_chat, play_to_client_packet_login, play_to_server_packet as play_s,
 };
-use bungeeoxide_converter::generated::convert::v26_4_snapshot_10 as snap;
+use bungeeoxide_converter::generated::convert::v26_4 as release;
 use futures::SinkExt;
 use rsa::pkcs8::{DecodePublicKey, EncodePublicKey};
 use rsa::{Pkcs1v15Encrypt, RsaPrivateKey, RsaPublicKey};
@@ -387,11 +387,11 @@ async fn downstream_players_the_session_server_did_not_see_are_kicked() -> Resul
 	Ok(())
 }
 
-const SNAPSHOT: Version = Version::V26_4_snapshot_10;
+const RELEASE: Version = Version::V26_4;
 
-const SNAPSHOT_SALT: i64 = -0x0123_4567_89ab_cdef;
+const RELEASE_SALT: i64 = -0x0123_4567_89ab_cdef;
 
-async fn snapshot_backend() -> (SocketAddr, mpsc::UnboundedReceiver<String>) {
+async fn release_backend() -> (SocketAddr, mpsc::UnboundedReceiver<String>) {
 	let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
 	let addr = listener.local_addr().unwrap();
 	let (events, received) = mpsc::unbounded_channel();
@@ -401,7 +401,7 @@ async fn snapshot_backend() -> (SocketAddr, mpsc::UnboundedReceiver<String>) {
 			let events = events.clone();
 			tokio::spawn(async move {
 				let conn = Framed::new(stream, Codec::default());
-				if let Err(e) = snapshot_login(conn, &events).await {
+				if let Err(e) = release_login(conn, &events).await {
 					let _ = events.send(format!("error {e:#}"));
 				}
 			});
@@ -410,17 +410,17 @@ async fn snapshot_backend() -> (SocketAddr, mpsc::UnboundedReceiver<String>) {
 	(addr, received)
 }
 
-async fn snapshot_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> Result<()> {
-	let snap::handshaking_to_server_packet::Ty::SetProtocol(hs) = decode(
+async fn release_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) -> Result<()> {
+	let release::handshaking_to_server_packet::Ty::SetProtocol(hs) = decode(
 		&receive(&mut conn).await?,
-		snap::handshaking_to_server_packet::deserialize,
+		release::handshaking_to_server_packet::deserialize,
 	)?
 	else {
 		bail!("handshake");
 	};
-	let snap::login_to_server_packet::Ty::LoginStart(start) = decode(
+	let release::login_to_server_packet::Ty::LoginStart(start) = decode(
 		&receive(&mut conn).await?,
-		snap::login_to_server_packet::deserialize,
+		release::login_to_server_packet::deserialize,
 	)?
 	else {
 		bail!("login start");
@@ -428,20 +428,20 @@ async fn snapshot_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) 
 	let secret = exchange::secret();
 	let params = Params {
 		protocol: hs.protocol_version,
-		salt: SNAPSHOT_SALT,
+		salt: RELEASE_SALT,
 		authenticate: true,
 	};
-	let key = snap::login_to_client_packet::Ty::Key(snap::login_to_client_packet_key::Ty {
+	let key = release::login_to_client_packet::Ty::Key(release::login_to_client_packet_key::Ty {
 		salt: params.salt,
 		server_id: SERVER_NAME.to_owned(),
 		public_key: exchange::der(&secret),
 		should_authenticate: params.authenticate,
 	});
-	conn.send(encode(&key, snap::login_to_client_packet::serialize)?)
+	conn.send(encode(&key, release::login_to_client_packet::serialize)?)
 		.await?;
-	let snap::login_to_server_packet::Ty::EncryptionBegin(reply) = decode(
+	let release::login_to_server_packet::Ty::EncryptionBegin(reply) = decode(
 		&receive(&mut conn).await?,
-		snap::login_to_server_packet::deserialize,
+		release::login_to_server_packet::deserialize,
 	)?
 	else {
 		bail!("key response");
@@ -457,49 +457,52 @@ async fn snapshot_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) 
 		start.username
 	);
 	events.send(format!("joined {}", keys.authentication))?;
-	let apply = snap::login_to_client_packet::Ty::ApplyOptions(
-		snap::login_to_client_connection_options::Ty {
+	let apply = release::login_to_client_packet::Ty::ApplyOptions(
+		release::login_to_client_connection_options::Ty {
 			encryption: true,
 			compression: false,
 		},
 	);
-	conn.send(encode(&apply, snap::login_to_client_packet::serialize)?)
+	conn.send(encode(&apply, release::login_to_client_packet::serialize)?)
 		.await?;
 	let applied = receive(&mut conn).await?;
-	ensure!(packet_name(Root::LoginToServer, SNAPSHOT, &applied) == Some("options_applied"));
+	ensure!(packet_name(Root::LoginToServer, RELEASE, &applied) == Some("options_applied"));
 	conn.codec_mut().cipher = Some(keys.cipher(Side::Server));
 	conn.send(encode(
-		&snap::login_to_client_packet::Ty::SetupCompression(48),
-		snap::login_to_client_packet::serialize,
+		&release::login_to_client_packet::Ty::SetupCompression(48),
+		release::login_to_client_packet::serialize,
 	)?)
 	.await?;
 	let success =
-		snap::login_to_client_packet::Ty::Success(snap::login_to_client_packet_success::Ty {
+		release::login_to_client_packet::Ty::Success(release::login_to_client_packet_success::Ty {
 			uuid: PROFILE,
 			username: start.username,
 			properties: Vec::new(),
 			session_id: 9,
-			options: snap::login_to_client_connection_options::Ty {
+			options: release::login_to_client_connection_options::Ty {
 				encryption: false,
 				compression: true,
 			},
 		});
-	conn.send(encode(&success, snap::login_to_client_packet::serialize)?)
-		.await?;
+	conn.send(encode(
+		&success,
+		release::login_to_client_packet::serialize,
+	)?)
+	.await?;
 	let ack = receive(&mut conn).await?;
-	ensure!(packet_name(Root::LoginToServer, SNAPSHOT, &ack) == Some("login_acknowledged"));
+	ensure!(packet_name(Root::LoginToServer, RELEASE, &ack) == Some("login_acknowledged"));
 	conn.codec_mut().threshold = Some(48);
-	let finish = snap::configuration_to_client_packet::Ty::FinishConfiguration(
-		snap::configuration_to_client_packet_finish_configuration::Ty {},
+	let finish = release::configuration_to_client_packet::Ty::FinishConfiguration(
+		release::configuration_to_client_packet_finish_configuration::Ty {},
 	);
 	conn.send(encode(
 		&finish,
-		snap::configuration_to_client_packet::serialize,
+		release::configuration_to_client_packet::serialize,
 	)?)
 	.await?;
 	loop {
 		let data = receive(&mut conn).await?;
-		if packet_name(Root::ConfigurationToServer, SNAPSHOT, &data) == Some("finish_configuration")
+		if packet_name(Root::ConfigurationToServer, RELEASE, &data) == Some("finish_configuration")
 		{
 			events.send("configured".to_owned())?;
 			return Ok(());
@@ -507,71 +510,74 @@ async fn snapshot_login(mut conn: Conn, events: &mpsc::UnboundedSender<String>) 
 	}
 }
 
-async fn snapshot_event(events: &mut mpsc::UnboundedReceiver<String>) -> Option<String> {
+async fn release_event(events: &mut mpsc::UnboundedReceiver<String>) -> Option<String> {
 	tokio::time::timeout(Duration::from_secs(10), events.recv())
 		.await
 		.ok()
 		.flatten()
 }
 
-async fn snapshot_start(proxy: SocketAddr, name: &str) -> Result<Conn> {
+async fn release_start(proxy: SocketAddr, name: &str) -> Result<Conn> {
 	let mut conn = Framed::new(TcpStream::connect(proxy).await?, Codec::default());
-	let hs = snap::handshaking_to_server_packet::Ty::SetProtocol(
-		snap::handshaking_to_server_packet_set_protocol::Ty {
-			protocol_version: protocol_of(SNAPSHOT).unwrap(),
+	let hs = release::handshaking_to_server_packet::Ty::SetProtocol(
+		release::handshaking_to_server_packet_set_protocol::Ty {
+			protocol_version: protocol_of(RELEASE).unwrap(),
 			server_host: "localhost".to_owned(),
 			server_port: proxy.port(),
 			next_state: 2,
 		},
 	);
-	conn.send(encode(&hs, snap::handshaking_to_server_packet::serialize)?)
-		.await?;
-	let start = snap::login_to_server_packet::Ty::LoginStart(
-		snap::login_to_server_packet_login_start::Ty {
+	conn.send(encode(
+		&hs,
+		release::handshaking_to_server_packet::serialize,
+	)?)
+	.await?;
+	let start = release::login_to_server_packet::Ty::LoginStart(
+		release::login_to_server_packet_login_start::Ty {
 			username: name.to_owned(),
 			player_uuid: 0,
 		},
 	);
-	conn.send(encode(&start, snap::login_to_server_packet::serialize)?)
+	conn.send(encode(&start, release::login_to_server_packet::serialize)?)
 		.await?;
 	Ok(conn)
 }
 
-async fn snapshot_join(conn: &mut Conn) -> Result<snap::login_to_client_packet_success::Ty> {
-	let snap::login_to_client_packet::Ty::SetupCompression(threshold) = decode(
+async fn release_join(conn: &mut Conn) -> Result<release::login_to_client_packet_success::Ty> {
+	let release::login_to_client_packet::Ty::SetupCompression(threshold) = decode(
 		&receive(conn).await?,
-		snap::login_to_client_packet::deserialize,
+		release::login_to_client_packet::deserialize,
 	)?
 	else {
 		bail!("expected setup_compression");
 	};
-	let snap::login_to_client_packet::Ty::Success(success) = decode(
+	let release::login_to_client_packet::Ty::Success(success) = decode(
 		&receive(conn).await?,
-		snap::login_to_client_packet::deserialize,
+		release::login_to_client_packet::deserialize,
 	)?
 	else {
 		bail!("expected login_finished");
 	};
-	let ack = snap::login_to_server_packet::Ty::LoginAcknowledged(
-		snap::login_to_server_packet_login_acknowledged::Ty {},
+	let ack = release::login_to_server_packet::Ty::LoginAcknowledged(
+		release::login_to_server_packet_login_acknowledged::Ty {},
 	);
-	conn.send(encode(&ack, snap::login_to_server_packet::serialize)?)
+	conn.send(encode(&ack, release::login_to_server_packet::serialize)?)
 		.await?;
 	conn.codec_mut().threshold = Some(usize::try_from(threshold)?);
 	loop {
 		let data = receive(conn).await?;
-		if let snap::configuration_to_client_packet::Ty::FinishConfiguration(_) =
-			decode(&data, snap::configuration_to_client_packet::deserialize)?
+		if let release::configuration_to_client_packet::Ty::FinishConfiguration(_) =
+			decode(&data, release::configuration_to_client_packet::deserialize)?
 		{
 			break;
 		}
 	}
-	let finish = snap::configuration_to_server_packet::Ty::FinishConfiguration(
-		snap::configuration_to_server_packet_finish_configuration::Ty {},
+	let finish = release::configuration_to_server_packet::Ty::FinishConfiguration(
+		release::configuration_to_server_packet_finish_configuration::Ty {},
 	);
 	conn.send(encode(
 		&finish,
-		snap::configuration_to_server_packet::serialize,
+		release::configuration_to_server_packet::serialize,
 	)?)
 	.await?;
 	Ok(success)
@@ -584,15 +590,15 @@ enum Proof {
 	Forged,
 }
 
-async fn snapshot_verify(
+async fn release_verify(
 	conn: &mut Conn,
 	name: &str,
 	session: &Session,
 	proof: Proof,
 ) -> Result<()> {
-	let snap::login_to_client_packet::Ty::Key(request) = decode(
+	let release::login_to_client_packet::Ty::Key(request) = decode(
 		&receive(conn).await?,
-		snap::login_to_client_packet::deserialize,
+		release::login_to_client_packet::deserialize,
 	)?
 	else {
 		bail!("expected the proxy's key");
@@ -601,7 +607,7 @@ async fn snapshot_verify(
 	assert!(request.should_authenticate);
 	let secret = exchange::secret();
 	let params = Params {
-		protocol: protocol_of(SNAPSHOT).unwrap(),
+		protocol: protocol_of(RELEASE).unwrap(),
 		salt: request.salt,
 		authenticate: request.should_authenticate,
 	};
@@ -621,45 +627,48 @@ async fn snapshot_verify(
 	if proof == Proof::Forged {
 		signature[0] ^= 1;
 	}
-	let reply = snap::login_to_server_packet::Ty::EncryptionBegin(
-		snap::login_to_server_packet_encryption_begin::Ty {
+	let reply = release::login_to_server_packet::Ty::EncryptionBegin(
+		release::login_to_server_packet_encryption_begin::Ty {
 			public_key: exchange::der(&secret),
 			signature,
 		},
 	);
-	conn.send(encode(&reply, snap::login_to_server_packet::serialize)?)
+	conn.send(encode(&reply, release::login_to_server_packet::serialize)?)
 		.await?;
 	let data = receive(conn).await?;
-	match decode(&data, snap::login_to_client_packet::deserialize)? {
-		snap::login_to_client_packet::Ty::ApplyOptions(options) => {
+	match decode(&data, release::login_to_client_packet::deserialize)? {
+		release::login_to_client_packet::Ty::ApplyOptions(options) => {
 			assert!(options.encryption && !options.compression, "{options:?}");
 		}
-		snap::login_to_client_packet::Ty::Disconnect(reason) => bail!("kicked: {reason}"),
+		release::login_to_client_packet::Ty::Disconnect(reason) => bail!("kicked: {reason}"),
 		other => bail!("expected apply_options, got {other:?}"),
 	}
-	let applied = snap::login_to_server_packet::Ty::OptionsApplied(
-		snap::login_to_server_packet_options_applied::Ty {},
+	let applied = release::login_to_server_packet::Ty::OptionsApplied(
+		release::login_to_server_packet_options_applied::Ty {},
 	);
-	conn.send(encode(&applied, snap::login_to_server_packet::serialize)?)
-		.await?;
+	conn.send(encode(
+		&applied,
+		release::login_to_server_packet::serialize,
+	)?)
+	.await?;
 	conn.codec_mut().cipher = Some(keys.cipher(Side::Client));
 	Ok(())
 }
 
 #[tokio::test]
-async fn snapshot_players_log_in_upstream_with_their_account() -> Result<()> {
+async fn release_players_log_in_upstream_with_their_account() -> Result<()> {
 	let Session {
 		addr: session,
 		mut joins,
 		..
 	} = session_server().await;
-	let (backend, mut events) = snapshot_backend().await;
-	let proxy = start_proxy(backend, session, SNAPSHOT).await;
-	let mut conn = snapshot_start(proxy, "Steve").await?;
-	let success = snapshot_join(&mut conn).await?;
+	let (backend, mut events) = release_backend().await;
+	let proxy = start_proxy(backend, session, RELEASE).await;
+	let mut conn = release_start(proxy, "Steve").await?;
+	let success = release_join(&mut conn).await?;
 	assert_eq!(success.username, "Notch");
 	assert_eq!(success.uuid, PROFILE);
-	let joined = snapshot_event(&mut events).await.unwrap_or_default();
+	let joined = release_event(&mut events).await.unwrap_or_default();
 	let hash = joined
 		.strip_prefix("joined ")
 		.unwrap_or_else(|| panic!("{joined}"));
@@ -668,44 +677,44 @@ async fn snapshot_players_log_in_upstream_with_their_account() -> Result<()> {
 	assert_eq!(join["selectedProfile"], format!("{PROFILE:032x}"));
 	assert_eq!(join["serverId"], hash);
 	assert_eq!(
-		snapshot_event(&mut events).await.as_deref(),
+		release_event(&mut events).await.as_deref(),
 		Some("configured")
 	);
 	Ok(())
 }
 
 #[tokio::test]
-async fn snapshot_players_prove_their_account_before_joining() -> Result<()> {
+async fn release_players_prove_their_account_before_joining() -> Result<()> {
 	let session = session_server().await;
-	let (backend, mut events) = snapshot_backend().await;
-	let proxy = start_proxy(backend, session.addr, SNAPSHOT).await;
-	let mut conn = snapshot_start(proxy, "Notch").await?;
-	snapshot_verify(&mut conn, "Notch", &session, Proof::Known).await?;
-	let success = snapshot_join(&mut conn).await?;
+	let (backend, mut events) = release_backend().await;
+	let proxy = start_proxy(backend, session.addr, RELEASE).await;
+	let mut conn = release_start(proxy, "Notch").await?;
+	release_verify(&mut conn, "Notch", &session, Proof::Known).await?;
+	let success = release_join(&mut conn).await?;
 	assert_eq!(success.uuid, PROFILE);
 	assert!(
-		snapshot_event(&mut events)
+		release_event(&mut events)
 			.await
 			.is_some_and(|e| e.starts_with("joined ")),
 	);
 	assert_eq!(
-		snapshot_event(&mut events).await.as_deref(),
+		release_event(&mut events).await.as_deref(),
 		Some("configured")
 	);
 	Ok(())
 }
 
 #[tokio::test]
-async fn snapshot_players_without_a_valid_exchange_are_kicked() -> Result<()> {
+async fn release_players_without_a_valid_exchange_are_kicked() -> Result<()> {
 	for (proof, expected) in [
 		(Proof::Unknown, "did not see Notch join"),
 		(Proof::Forged, "signed a different key exchange"),
 	] {
 		let session = session_server().await;
-		let (backend, _events) = snapshot_backend().await;
-		let proxy = start_proxy(backend, session.addr, SNAPSHOT).await;
-		let mut conn = snapshot_start(proxy, "Notch").await?;
-		let kicked = snapshot_verify(&mut conn, "Notch", &session, proof)
+		let (backend, _events) = release_backend().await;
+		let proxy = start_proxy(backend, session.addr, RELEASE).await;
+		let mut conn = release_start(proxy, "Notch").await?;
+		let kicked = release_verify(&mut conn, "Notch", &session, proof)
 			.await
 			.expect_err("the proxy let the player in");
 		assert!(kicked.to_string().contains(expected), "{kicked:#}");

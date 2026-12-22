@@ -43,7 +43,7 @@ pub const PIVOT: Version = Version::V26_3;
 
 pub const TRANSFERS: Version = Version::V1_20_5;
 
-pub const KEY_EXCHANGE: Version = Version::V26_4_snapshot_10;
+pub const KEY_EXCHANGE: Version = Version::V26_4;
 
 const MAX_HOPS: usize = 4;
 

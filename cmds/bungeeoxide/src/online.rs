@@ -8,7 +8,7 @@ use bungeeoxide_converter::generated::convert::v26_3::{
 	login_to_client_packet_success as success, login_to_server_packet as login_s,
 	login_to_server_packet_encryption_begin as response, login_to_server_packet_login_start,
 };
-use bungeeoxide_converter::generated::convert::v26_4_snapshot_10::{
+use bungeeoxide_converter::generated::convert::v26_4::{
 	login_to_client_connection_options as options, login_to_client_packet as key_c,
 	login_to_client_packet_key as key, login_to_server_packet as key_s,
 	login_to_server_packet_encryption_begin as key_response,

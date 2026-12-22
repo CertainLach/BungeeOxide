@@ -8,56 +8,56 @@ use super::util::{encode, lp_vec3, read_lp_vec3, read_varint};
 use super::world;
 use crate::Session;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
-use crate::generated::convert::{Root, Version, v26_3 as a, v26_4_snapshot_10 as b};
+use crate::generated::convert::{Root, Version, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::{pds_entityDelta, pds_vecDelta};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
 const OLD: Version = Version::V26_3;
-const NEW: Version = Version::V26_4_snapshot_10;
+const NEW: Version = Version::V26_4;
 
-remaps!(Version::V26_3 => Version::V26_4_snapshot_10 { late_sound_up_26_4: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V26_4_snapshot_10 => Version::V26_3 { late_sound_down_26_3: a::item_sound_holder::Ty = remap::sound; });
+remaps!(Version::V26_3 => Version::V26_4 { late_sound_up_26_4: a::item_sound_holder::Ty = remap::sound; });
+remaps!(Version::V26_4 => Version::V26_3 { late_sound_down_26_3: a::item_sound_holder::Ty = remap::sound; });
 
-items!(a => b, Version::V26_3 => Version::V26_4_snapshot_10 {
+items!(a => b, Version::V26_3 => Version::V26_4 {
 	slot: late_slot_item_up_26_4, hashed: late_hashed_item_up_26_4, trade1: late_trade1_up_26_4, trade2: late_trade2_up_26_4,
 	display: late_display_item_up_26_4, recipes: late_recipe_items_up_26_4, stonecutter: late_stonecutter_up_26_4,
 	requirements: late_requirements_up_26_4, repairable: late_repairable_up_26_4,
 });
-items!(b => a, Version::V26_4_snapshot_10 => Version::V26_3 {
+items!(b => a, Version::V26_4 => Version::V26_3 {
 	slot: late_slot_item_down_26_3, hashed: late_hashed_item_down_26_3, trade1: late_trade1_down_26_3, trade2: late_trade2_down_26_3,
 	display: late_display_item_down_26_3, recipes: late_recipe_items_down_26_3, stonecutter: late_stonecutter_down_26_3,
 	requirements: late_requirements_down_26_3, repairable: late_repairable_down_26_3,
 });
 
-blocks!(a => b, Version::V26_3 => Version::V26_4_snapshot_10 {
+blocks!(a => b, Version::V26_3 => Version::V26_4 {
 	block_change: late_block_change_up_26_4, multi_block: late_multi_block_up_26_4, block_action: late_block_action_up_26_4,
 	world_event: late_world_event_up_26_4, chunk: late_chunk_up_26_4, tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
 	particle: [late_particle_block_up_26_4, late_particle_marker_up_26_4, late_particle_dust_up_26_4, late_particle_pillar_up_26_4, late_particle_crumble_up_26_4],
 	meta: [late_meta_state_up_26_4, late_meta_optional_state_up_26_4],
 });
-blocks!(b => a, Version::V26_4_snapshot_10 => Version::V26_3 {
+blocks!(b => a, Version::V26_4 => Version::V26_3 {
 	block_change: late_block_change_down_26_3, multi_block: late_multi_block_down_26_3, block_action: late_block_action_down_26_3,
 	world_event: late_world_event_down_26_3, chunk: late_chunk_down_26_3, tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
 	particle: [late_particle_block_down_26_3, late_particle_marker_down_26_3, late_particle_dust_down_26_3, late_particle_pillar_down_26_3, late_particle_crumble_down_26_3],
 	meta: [late_meta_state_down_26_3, late_meta_optional_state_down_26_3],
 });
 
-entities!(a => b, Version::V26_3 => Version::V26_4_snapshot_10 { spawn: late_spawn_type_up_26_4, object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
-entities!(b => a, Version::V26_4_snapshot_10 => Version::V26_3 { spawn: late_spawn_type_down_26_3, object: late_object_data_down_26_3, equippable: late_equip_entities_down_26_3, });
+entities!(a => b, Version::V26_3 => Version::V26_4 { spawn: late_spawn_type_up_26_4, object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
+entities!(b => a, Version::V26_4 => Version::V26_3 { spawn: late_spawn_type_down_26_3, object: late_object_data_down_26_3, equippable: late_equip_entities_down_26_3, });
 
-statistics!(a => b, Version::V26_3 => Version::V26_4_snapshot_10 { late_statistics_up_26_4 });
-statistics!(b => a, Version::V26_4_snapshot_10 => Version::V26_3 { late_statistics_down_26_3 });
+statistics!(a => b, Version::V26_3 => Version::V26_4 { late_statistics_up_26_4 });
+statistics!(b => a, Version::V26_4 => Version::V26_3 { late_statistics_down_26_3 });
 
-hidden!(a, Version::V26_3 => Version::V26_4_snapshot_10, late_hidden_up_26_4);
-hidden!(b, Version::V26_4_snapshot_10 => Version::V26_3, late_hidden_down_26_3);
+hidden!(a, Version::V26_3 => Version::V26_4, late_hidden_up_26_4);
+hidden!(b, Version::V26_4 => Version::V26_3, late_hidden_down_26_3);
 
-untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4_snapshot_10, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
-untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4_snapshot_10 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
+untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
+untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
 
-exact_matchers!(exact_up: a => b, Version::V26_3 => Version::V26_4_snapshot_10);
-exact_matchers!(exact_down: b => a, Version::V26_4_snapshot_10 => Version::V26_3);
+exact_matchers!(exact_up: a => b, Version::V26_3 => Version::V26_4);
+exact_matchers!(exact_down: b => a, Version::V26_4 => Version::V26_3);
 
 pub fn late_matchers_up_26_4(
 	v: &a::item_block_predicate::Ty,
@@ -493,6 +493,53 @@ pub fn late_play_payload_up_26_4(
 	Ok(vec![b::play_to_server_packet::Ty::CustomPayload(v)])
 }
 
+const RELEASE_USE_ITEM: i32 = 6;
+const CANCEL_USE_ITEM: i32 = 7;
+
+pub fn late_dig_status_up_26_4(
+	v: &a::play_to_server_packet_block_dig::Ty,
+	_cx: &mut Session,
+) -> Result<i32> {
+	Ok(if v.status >= CANCEL_USE_ITEM {
+		v.status + 1
+	} else {
+		v.status
+	})
+}
+
+pub fn late_dig_status_down_26_3(
+	v: &b::play_to_server_packet_block_dig::Ty,
+	_cx: &mut Session,
+) -> Result<i32> {
+	Ok(match v.status {
+		CANCEL_USE_ITEM => RELEASE_USE_ITEM,
+		s if s > CANCEL_USE_ITEM => s - 1,
+		s => s,
+	})
+}
+
+const ICICLE_LAND: i32 = 1055;
+const ZOMBIE_TO_FROSTBITE: i32 = 1056;
+const FROSTBITE_TO_ZOMBIE: i32 = 1057;
+const DROWNED_TO_ZOMBIE: i32 = 1058;
+const POINTED_DRIPSTONE_LAND: i32 = 1045;
+const ZOMBIE_TO_DROWNED: i32 = 1040;
+const HUSK_TO_ZOMBIE: i32 = 1041;
+
+pub fn late_world_event_id_down_26_3(
+	v: &b::play_to_client_packet_world_event::Ty,
+	_cx: &mut Session,
+) -> Result<i32> {
+	Ok(match v.effect_id {
+		ICICLE_LAND => POINTED_DRIPSTONE_LAND,
+		ZOMBIE_TO_FROSTBITE => ZOMBIE_TO_DROWNED,
+		FROSTBITE_TO_ZOMBIE | DROWNED_TO_ZOMBIE => HUSK_TO_ZOMBIE,
+		id => id,
+	})
+}
+
+const AIR: i32 = 0;
+
 #[derive(Default)]
 struct Knockback {
 	pending: Option<(f64, f64, f64)>,
@@ -627,7 +674,7 @@ pub fn late_explosion_down_26_3(
 	let knockback = cx.state::<Knockback>().pending.take();
 	let explosion_particle = match &v.explosion_particle {
 		Some(p) => particle_vessel_down(p, cx).unwrap_or(a::particle::Ty::Explosion),
-		None => a::particle::Ty::Explosion,
+		None => a::particle::Ty::Block(AIR),
 	};
 	let mut block_particles = Vec::new();
 	for e in &v.block_particles {

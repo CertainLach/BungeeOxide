@@ -573,7 +573,7 @@ pub(super) fn layout(version: Version) -> Layout {
 	Layout {
 		lengths: version <= Version::V1_21_4,
 		fluids: version >= Version::V26_1,
-		block_biomes: version >= Version::V26_4_snapshot_10,
+		block_biomes: version >= Version::V26_4,
 	}
 }
 

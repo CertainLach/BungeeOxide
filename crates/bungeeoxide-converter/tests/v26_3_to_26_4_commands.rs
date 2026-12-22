@@ -1,4 +1,4 @@
-use bungeeoxide_converter::generated::convert::{Root, v26_3 as z, v26_4_snapshot_10 as w};
+use bungeeoxide_converter::generated::convert::{Root, v26_3 as z, v26_4 as w};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, Version, convert};
 
@@ -35,7 +35,7 @@ fn up(p: &z::play_to_client_packet::Ty) -> w::play_to_client_packet::Ty {
 	let out = convert(
 		Root::PlayToClient,
 		Version::V26_3,
-		Version::V26_4_snapshot_10,
+		Version::V26_4,
 		&encode(p, z::play_to_client_packet::serialize),
 		&mut Session::new(),
 	)
@@ -49,7 +49,7 @@ fn up(p: &z::play_to_client_packet::Ty) -> w::play_to_client_packet::Ty {
 fn down(p: &w::play_to_client_packet::Ty) -> z::play_to_client_packet::Ty {
 	let out = convert(
 		Root::PlayToClient,
-		Version::V26_4_snapshot_10,
+		Version::V26_4,
 		Version::V26_3,
 		&encode(p, w::play_to_client_packet::serialize),
 		&mut Session::new(),
@@ -504,7 +504,7 @@ fn unknown_string_mode_is_unconvertible() {
 		convert(
 			Root::PlayToClient,
 			Version::V26_3,
-			Version::V26_4_snapshot_10,
+			Version::V26_4,
 			&encode(&tree, z::play_to_client_packet::serialize),
 			&mut Session::new(),
 		)

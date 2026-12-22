@@ -130,7 +130,7 @@ macro_rules! blocks {
 			_cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<i32> {
 			match v.effect_id {
-				2001 | 3008 => super::remap::state($from, $to, v.data),
+				2001 | 2014 | 3008 => super::remap::state($from, $to, v.data),
 				_ => Ok(v.data),
 			}
 		}

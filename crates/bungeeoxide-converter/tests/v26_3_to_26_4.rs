@@ -1,15 +1,13 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
-use bungeeoxide_converter::generated::convert::{
-	Root, convert, v26_3 as a, v26_4_snapshot_10 as b,
-};
+use bungeeoxide_converter::generated::convert::{Root, convert, v26_3 as a, v26_4 as b};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::pds_native::pds_entityDelta::{self, Step};
 use bungeeoxide_converter::pds_native::pds_vecDelta;
 use bungeeoxide_converter::registry;
 
 const OLD: Version = Version::V26_3;
-const NEW: Version = Version::V26_4_snapshot_10;
+const NEW: Version = Version::V26_4;
 
 fn encode<T, E: std::fmt::Debug>(
 	v: &T,
@@ -1063,4 +1061,138 @@ fn path_node_types_keep_their_ids() {
 	)
 	.unwrap();
 	assert_eq!(up, [entity_path(NEW, &types)]);
+}
+
+#[test]
+fn player_actions_make_room_for_cancel_use_item() {
+	let dig = |status: i32| a::play_to_server_packet_block_dig::Ty {
+		status,
+		location: a::position::Ty { x: 0, y: 0, z: 0 },
+		face: 0,
+		sequence: 0,
+	};
+	for (old, new) in [(0, 0), (6, 6), (7, 8), (8, 9)] {
+		let out = run(
+			Root::PlayToServer,
+			OLD,
+			NEW,
+			&a::play_to_server_packet::Ty::BlockDig(dig(old)),
+			a::play_to_server_packet::serialize,
+			b::play_to_server_packet::deserialize,
+			&mut Session::new(),
+		);
+		assert!(
+			matches!(out.as_slice(), [b::play_to_server_packet::Ty::BlockDig(d)] if d.status == new),
+			"{old}: {out:?}"
+		);
+	}
+	for (new, old) in [(6, 6), (7, 6), (8, 7), (9, 8)] {
+		let out = run(
+			Root::PlayToServer,
+			NEW,
+			OLD,
+			&b::play_to_server_packet::Ty::BlockDig(dig(new)),
+			b::play_to_server_packet::serialize,
+			a::play_to_server_packet::deserialize,
+			&mut Session::new(),
+		);
+		assert!(
+			matches!(out.as_slice(), [a::play_to_server_packet::Ty::BlockDig(d)] if d.status == old),
+			"{new}: {out:?}"
+		);
+	}
+}
+
+#[test]
+fn tooltip_display_splits_lines_by_default() {
+	let mut cx = Session::new();
+	let packet = cursor(
+		"snowball",
+		vec![b::slot_component::Ty::TooltipDisplay(
+			b::slot_component_tooltip_display::Ty {
+				hide_tooltip: false,
+				split_lines: false,
+				hidden_components: vec![1],
+			},
+		)],
+	);
+	let out = down(&packet, &mut cx);
+	let [a::play_to_client_packet::Ty::SetCursorItem(a::slot::Ty::Default(_, d))] = out.as_slice()
+	else {
+		panic!("{out:?}")
+	};
+	let [a::slot_component::Ty::TooltipDisplay(t)] = d.components.as_slice() else {
+		panic!("{d:?}")
+	};
+	assert!(!t.hide_tooltip);
+	assert_eq!(t.hidden_components, vec![1]);
+	let back = up(&out[0], &mut cx);
+	let [b::play_to_client_packet::Ty::SetCursorItem(b::slot::Ty::Default(_, d))] = back.as_slice()
+	else {
+		panic!("{back:?}")
+	};
+	let [b::slot_component::Ty::TooltipDisplay(t)] = d.components.as_slice() else {
+		panic!("{d:?}")
+	};
+	assert!(t.split_lines);
+	assert_eq!(t.hidden_components, vec![1]);
+}
+
+#[test]
+fn new_world_events_fall_back_and_destroy_particles_follow_blocks() {
+	let mut cx = Session::new();
+	let mut event = |effect_id: i32, data: i32| {
+		let packet =
+			b::play_to_client_packet::Ty::WorldEvent(b::play_to_client_packet_world_event::Ty {
+				effect_id,
+				location: b::position::Ty { x: 1, y: 2, z: 3 },
+				data,
+				global: false,
+			});
+		let out = down(&packet, &mut cx);
+		let [a::play_to_client_packet::Ty::WorldEvent(e)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		(e.effect_id, e.data)
+	};
+	for (new, old) in [
+		(1055, 1045),
+		(1056, 1040),
+		(1057, 1041),
+		(1058, 1041),
+		(1052, 1052),
+	] {
+		assert_eq!(event(new, 0), (old, 0));
+	}
+	let state = |version: Version| {
+		registry::blocks(version)
+			.unwrap()
+			.parse_state("minecraft:firefly_bush")
+			.unwrap() as i32
+	};
+	assert_ne!(state(NEW), state(OLD));
+	for id in [2001, 2014, 3008] {
+		assert_eq!(event(id, state(NEW)), (id, state(OLD)));
+	}
+}
+
+#[test]
+fn explosions_without_a_particle_show_none() {
+	let packet = b::play_to_client_packet::Ty::Explosion(b::play_to_client_packet_explosion::Ty {
+		center: a::vec3f64::Ty {
+			x: 1.0,
+			y: 2.0,
+			z: 3.0,
+		},
+		radius: 4.0,
+		block_count: 0,
+		explosion_particle: None,
+		sound: None,
+		block_particles: vec![],
+	});
+	let out = down(&packet, &mut Session::new());
+	let [a::play_to_client_packet::Ty::Explosion(e)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	assert!(matches!(e.explosion_particle, a::particle::Ty::Block(0)));
 }

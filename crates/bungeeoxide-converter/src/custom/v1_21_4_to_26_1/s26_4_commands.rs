@@ -1,5 +1,5 @@
 use crate::Session;
-use crate::generated::convert::{v26_3 as a, v26_4_snapshot_10 as b};
+use crate::generated::convert::{v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 
 type Old = a::command_node_extra_node_data_v2_properties::Ty;

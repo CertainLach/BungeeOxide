@@ -60,7 +60,8 @@ pub use ::bungeeoxide_minecraft_v1_21_11 as v1_21_11;
 pub use ::bungeeoxide_minecraft_v26_1 as v26_1;
 pub use ::bungeeoxide_minecraft_v26_2 as v26_2;
 pub use ::bungeeoxide_minecraft_v26_3 as v26_3;
-pub use ::bungeeoxide_minecraft_v26_4_snapshot_10 as v26_4_snapshot_10;
+pub use ::bungeeoxide_minecraft_v26_4 as v26_4;
+pub use ::bungeeoxide_minecraft_v26_4_1 as v26_4_1;
 
 pub mod view {
 	pub use ::bungeeoxide_minecraft_root::view::*;
@@ -86,5 +87,6 @@ pub mod view {
 	pub use ::bungeeoxide_minecraft_v26_1::view as v26_1;
 	pub use ::bungeeoxide_minecraft_v26_2::view as v26_2;
 	pub use ::bungeeoxide_minecraft_v26_3::view as v26_3;
-	pub use ::bungeeoxide_minecraft_v26_4_snapshot_10::view as v26_4_snapshot_10;
+	pub use ::bungeeoxide_minecraft_v26_4::view as v26_4;
+	pub use ::bungeeoxide_minecraft_v26_4_1::view as v26_4_1;
 }
