@@ -282,7 +282,9 @@ impl<'a> Gen<'a> {
 				self.used(format!("{}/hooked({name})", r.path));
 			}
 			if let Some(nested) = r.updated.get(name) {
-				self.used(nested.path.clone());
+				if !nested.whole.every {
+					self.used(nested.path.clone());
+				}
 				self.hook_tree(dir, versions, ty, nested, value, depth + 1, body);
 			}
 		};

@@ -515,3 +515,49 @@ fn a_rule_reaches_items_split_on_the_wire() {
 	let code = &out[&PathBuf::from("/host/src/convert.rs")];
 	insta::assert_snapshot!(&code[code.find("pub fn up_v1_2").unwrap()..]);
 }
+
+#[test]
+fn every_step_overrides_the_rule_of_a_field_type() {
+	let version = |v: &str, protocol: i32| {
+		format!(
+			r#"package({v}) {{
+	@!protocol [{protocol}]
+	import("specializer:bytes", i8, varint);
+	import("specializer:protodef", container, union);
+	def(Item) => container {{ field(id) => i8; }};
+	namespace(play) {{
+		namespace(toClient) {{
+			def(packet_cooldown) => container {{ field(item) => Item; }};
+			def(packet) => union(Tag: varint) {{ variant(cooldown, match: 0) => packet_cooldown; }};
+		}};
+		namespace(toServer) {{
+			def(packet) => union(Tag: varint) {{ variant(cooldown, match: 0) => Item; }};
+		}};
+	}};
+}};
+"#
+		)
+	};
+	let convert = |rule: &str| {
+		compile(&format!(
+			"@!deduplicate true\n{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\"); every {{ updated(Item, down: custom(item)); namespace(play) {{ namespace(toClient) {{ {rule} }}; }}; }}; }}; }};\n",
+			version("v1", 1),
+			version("v2", 2),
+		))
+	};
+	let nested = "updated(item, down: custom(plain_item));";
+	let out = convert(&format!("updated(packet_cooldown) {{ {nested} }};")).unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	for f in ["plain_item", "item"] {
+		let call = format!("custom::{f}(v, Version::V2, Version::V1, cx)");
+		assert_eq!(code.matches(&call).count(), 1, "{code}");
+	}
+	let e = convert(&format!(
+		"updated(packet) {{ updated(cooldown) {{ {nested} }}; }};"
+	))
+	.unwrap_err();
+	assert!(
+		format!("{e:#}").contains("cooldown/item is not used"),
+		"{e:#}"
+	);
+}
