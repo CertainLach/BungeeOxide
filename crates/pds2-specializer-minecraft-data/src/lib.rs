@@ -4,6 +4,7 @@ use pds2_specializer_protodef::UpgradeRegistry;
 
 pub mod migrations;
 pub mod named;
+pub mod registries;
 mod registry_holder;
 mod top_bit_set;
 mod upgraders;
@@ -37,6 +38,7 @@ fn register_facets(reg: &mut Facets) {
 
 pub fn register(reg: &mut Registry) {
 	reg.register_definition("migrations", migrations::Migrations);
+	reg.register_definition("registry", registries::Registries);
 	let library = reg.library("minecraft_data");
 	library.set_prelude(include_str!("../prelude.pds"));
 	register_facets(library);

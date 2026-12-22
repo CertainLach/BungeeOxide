@@ -1,9 +1,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use anyhow::{Result, anyhow, bail, ensure};
+use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
+use crate::registries::entry_name;
 
 #[derive(Clone, Debug)]
 #[allow(clippy::large_enum_variant)]
@@ -208,9 +209,62 @@ pub(super) fn merge_rules(into: &mut Rules, from: Rules) -> Result<()> {
 	Ok(())
 }
 
+#[derive(Clone, Default, Debug)]
+pub struct RegistryRules {
+	pub added: BTreeMap<String, Option<String>>,
+	pub removed: BTreeMap<String, Option<String>>,
+	pub renamed: BTreeMap<String, String>,
+}
+
 pub struct Migration {
 	pub rules: BTreeMap<String, Rules>,
+	pub registries: BTreeMap<String, RegistryRules>,
 	pub all: BTreeSet<String>,
+}
+
+fn substitute(op: &Item, key: &str, at: &str) -> Result<Option<String>> {
+	let mut named = op.args.named_values();
+	let value = match (named.next(), named.next()) {
+		(Some((n, v)), None) if n.as_str() == key => v,
+		_ => bail!("{at}: needs `{key}: <name>` or `{key}: drop`"),
+	};
+	if matches!(value, Value::Item(i) if i.name.item.as_str() == "drop" && i.args.is_empty()) {
+		return Ok(None);
+	}
+	entry_name(value).map(Some).with_context(|| at.to_owned())
+}
+
+fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
+	let mut out = RegistryRules::default();
+	for stmt in &block.statements {
+		let Some(Value::Item(op)) = stmt.items.first() else {
+			bail!("registry({name}): expected a rule");
+		};
+		let [entry] = op.args.positional() else {
+			bail!("registry({name}): `{:?}` needs one name", op.name);
+		};
+		let entry = entry_name(entry).with_context(|| format!("registry({name})"))?;
+		let kind = op.name.item.as_str();
+		let at = format!("registry({name})/{kind}({entry})");
+		let fresh = match kind {
+			"added" => out
+				.added
+				.insert(entry, substitute(op, "down", &at)?)
+				.is_none(),
+			"removed" => out
+				.removed
+				.insert(entry, substitute(op, "up", &at)?)
+				.is_none(),
+			"renamed" => {
+				let to = substitute(op, "to", &at)?
+					.ok_or_else(|| anyhow!("{at}: `drop` is not a name"))?;
+				out.renamed.insert(entry, to).is_none()
+			}
+			k => bail!("registry({name}): unknown rule `{k}`, expected added, removed or renamed"),
+		};
+		ensure!(fresh, "{at} is given twice");
+	}
+	Ok(out)
 }
 
 pub fn parse_migration(block: &Block) -> Result<Migration> {
@@ -219,16 +273,30 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 		ns: &mut Vec<String>,
 		out: &mut BTreeMap<String, Rules>,
 		all: &mut BTreeSet<String>,
+		registries: &mut BTreeMap<String, RegistryRules>,
 	) -> Result<()> {
 		for stmt in &block.statements {
 			let Some(Value::Item(head)) = stmt.items.first() else {
-				bail!("expected `namespace` or `updated`");
+				bail!("expected `namespace`, `updated` or `registry`");
 			};
+			if head.name.item.as_str() == "registry" {
+				ensure!(ns.is_empty(), "`registry` rules stand outside of namespaces");
+				let [name] = head.args.positional() else {
+					bail!("`registry` needs a name");
+				};
+				let name = entry_name(name)?;
+				let rules = registry_rules(&name, &head.block)?;
+				ensure!(
+					registries.insert(name.clone(), rules).is_none(),
+					"registry({name}) is given twice"
+				);
+				continue;
+			}
 			let name = first_name(head)?;
 			match head.name.item.as_str() {
 				"namespace" => {
 					ns.push(name);
-					walk(&head.block, ns, out, all)?;
+					walk(&head.block, ns, out, all, registries)?;
 					ns.pop();
 				}
 				"updated" => {
@@ -253,12 +321,27 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 	}
 	let mut rules = BTreeMap::new();
 	let mut all = BTreeSet::new();
-	walk(block, &mut Vec::new(), &mut rules, &mut all)?;
-	Ok(Migration { rules, all })
+	let mut registries = BTreeMap::new();
+	walk(
+		block,
+		&mut Vec::new(),
+		&mut rules,
+		&mut all,
+		&mut registries,
+	)?;
+	Ok(Migration {
+		rules,
+		registries,
+		all,
+	})
 }
 
 pub fn parse_every(block: &Block) -> Result<Migration> {
 	let mut m = parse_migration(block)?;
+	ensure!(
+		m.registries.is_empty(),
+		"entries of a registry change in one step, not in every one"
+	);
 	m.rules.values_mut().try_for_each(Rules::disown)?;
 	Ok(m)
 }

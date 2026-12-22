@@ -1791,10 +1791,7 @@ pub fn generate(
 		.collect();
 	snapshots.sort_by_key(|(p, _, _)| *p);
 	let versions: Vec<String> = data.versions.iter().map(|v| v.name.clone()).collect();
-	let variant_names: Vec<String> = versions
-		.iter()
-		.map(|v| format!("V{}", v.replace(['.', '-'], "_")))
-		.collect();
+	let variant_names = data.variants();
 	ensure!(!versions.is_empty(), "migrations need at least one version");
 	ensure!(
 		migrations.len() + 1 == versions.len(),

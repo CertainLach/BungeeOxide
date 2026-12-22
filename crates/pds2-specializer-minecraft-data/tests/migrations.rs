@@ -561,3 +561,51 @@ fn every_step_overrides_the_rule_of_a_field_type() {
 		"{e:#}"
 	);
 }
+
+fn registries(rules: &str, last: &str) -> Result<BTreeMap<PathBuf, String>> {
+	let text = schema_with(rules, ["", "", ""]);
+	let mut text = text.replacen("version(v3, name: \"3\");", "version(v3, name: \"3\") { registry(item) { removed(\"record.13\", up: drop); }; };", 1);
+	for (package, entries) in [
+		("v1", "[air, stone, grass, 5, shovel, \"record.13\"]"),
+		("v2", "[air, stone, granite, 5, shovel, short_grass, \"record.13\"]"),
+		("v3", last),
+	] {
+		let at = text.find(&format!("package({package}) {{")).unwrap();
+		let at = at + text[at..].find(NATIVES).unwrap();
+		text.insert_str(at, &format!("registry(item) => {entries};\n"));
+	}
+	compile(&text)
+}
+
+#[test]
+fn registries_convert_ids_step_by_step() {
+	let rules = format!(
+		"{CONVERT_X} registry(item) {{ added(granite, down: stone); renamed(grass, to: short_grass); }};"
+	);
+	let last = "[air, stone, granite, 5, shovel, short_grass]";
+	let out = registries(&rules, last).unwrap();
+	let mut shown = String::new();
+	for (path, text) in &out {
+		if path.ends_with("registry.rs") {
+			shown += &format!("// {}\n{text}\n", path.display());
+		}
+	}
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	shown += &code[code.find("pub enum RegistryKey").unwrap()..];
+	insta::assert_snapshot!(shown);
+
+	let e = format!("{:#}", registries(CONVERT_X, last).unwrap_err());
+	for problem in [
+		"1 -> 2: registry(item): add `removed(grass, up: ...);`",
+		"1 -> 2: registry(item): add `added(granite, down: ...);`",
+		"1 -> 2: registry(item): add `added(short_grass, down: ...);`",
+	] {
+		assert!(e.contains(problem), "{e}");
+	}
+	let e = format!("{:#}", registries(&rules.replace("down: stone", "down: rock"), last).unwrap_err());
+	assert!(e.contains("there is no rock to use instead"), "{e}");
+	let e = format!("{:#}", registries(&rules, "[air, stone, granite, 5, shovel, short_grass, \"record.13\"]").unwrap_err());
+	assert!(e.contains("record.13 is in both versions"), "{e}");
+	let e = format!("{:#}", registries(&rules, "[air, stone, 1, shovel]").unwrap_err());
+	assert!(e.contains("both have id 1"), "{e}");
+}

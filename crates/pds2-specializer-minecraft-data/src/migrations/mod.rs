@@ -3,13 +3,14 @@ use std::collections::BTreeMap;
 use anyhow::{Result, ensure};
 use pds2_core::ast::{Attributes, Item, Value};
 use pds2_core::definition::{Definition, DefinitionUse, ExtraModule, LowerCtx, Lowered};
+use pds2_core::generator::layout;
 use pds2_core::generator::rust::DefinitionRustCtx;
 
 mod lower;
 mod rules;
 mod rust;
 
-pub use rules::Migration;
+pub use rules::{Migration, RegistryRules};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 enum Dir {
@@ -42,6 +43,15 @@ pub struct MigrationsData {
 	pub base: BTreeMap<String, String>,
 }
 
+impl MigrationsData {
+	pub(crate) fn variants(&self) -> Vec<String> {
+		self.versions
+			.iter()
+			.map(|v| format!("V{}", v.name.replace(['.', '-'], "_")))
+			.collect()
+	}
+}
+
 pub struct Migrations;
 
 impl Definition for Migrations {
@@ -65,9 +75,15 @@ impl Definition for Migrations {
 			uses.len()
 		);
 		let u = uses[0];
+		let data: &MigrationsData = u.data()?;
+		let tokens = rust::generate(data, ctx, &u.namespace)?;
+		let registries = crate::registries::steps(data, ctx, &u.namespace)?;
 		Ok(vec![ExtraModule {
 			namespace: u.namespace.clone(),
-			tokens: rust::generate(u.data()?, ctx, &u.namespace)?,
+			tokens: match registries {
+				Some(registries) => layout::paragraphs(vec![tokens, registries]),
+				None => tokens,
+			},
 			file: None,
 		}])
 	}

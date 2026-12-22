@@ -8,6 +8,8 @@ description = "PDS2 specializer for minecraft-data protocols"
 [dependencies]
 anyhow.workspace = true
 genco.workspace = true
+phf_generator.workspace = true
+phf_shared.workspace = true
 pds2-core.workspace = true
 pds2-specializer-bytes.workspace = true
 pds2-specializer-generic.workspace = true

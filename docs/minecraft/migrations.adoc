@@ -296,3 +296,31 @@ one) and render the entry's decoration as vanilla clients do: its translation
 key with the `sender`, `target` and `content` parameters and its style, so
 data pack chat types work too. The rendered text goes through the same
 translation fallback.
+
+== Registries
+
+`registry(name) => [entries]` in a package lists a registry of that version. Ids
+count from 0 and a number in the list continues from there. Names that aren't
+identifiers are strings:
+
+[source,pds]
+----
+registry(item) => [air, stone, grass, 256, iron_shovel, "record.13"];
+----
+
+A step says what became of the entries only one of its versions has. The others
+keep their name, and an entry without a rule is an error naming the rule to add:
+
+[source,pds]
+----
+registry(item) {
+    renamed(grass, to: short_grass);
+    added(granite, down: stone);
+    removed("record.13", up: drop);
+};
+----
+
+Every package gets a `registry` module with its lists, the root crate the names
+(looked up through a `phf` map, so the crates need `--crate-dependency phf`), and
+the migrations module `RegistryKey` with `list(version)` and
+`remap(from, to, id)`, which goes through the versions one by one.

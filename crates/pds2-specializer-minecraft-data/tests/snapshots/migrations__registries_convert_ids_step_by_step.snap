@@ -1,0 +1,149 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: shown
+---
+// mc-root/src/registry.rs
+static NAMES: &[&str] = &[
+	"air",
+	"granite",
+	"grass",
+	"record.13",
+	"short_grass",
+	"shovel",
+	"stone",
+];
+
+static INDEX: ::phf::Map<&str, u16> = ::phf::Map {
+	key: 16287231350648472473,
+	disps: &[(4, 4), (0, 0)],
+	entries: &[
+		("grass", 2),
+		("granite", 1),
+		("shovel", 5),
+		("short_grass", 4),
+		("air", 0),
+		("record.13", 3),
+		("stone", 6),
+	],
+};
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Registry {
+	pub names: &'static [u16],
+	pub ids: &'static [u16],
+}
+
+impl Registry {
+	pub fn name(&self, id: u32) -> Option<&'static str> {
+		let name = *self.names.get(usize::try_from(id).ok()?)?;
+		NAMES.get(usize::from(name)).copied()
+	}
+
+	pub fn id(&self, name: &str) -> Option<u32> {
+		let name = *INDEX.get(name)?;
+		let at = self
+			.ids
+			.binary_search_by_key(&name, |id| self.names[usize::from(*id)])
+			.ok()?;
+		Some(self.ids[at].into())
+	}
+
+	pub fn len(&self) -> usize {
+		self.ids.len()
+	}
+
+	pub fn is_empty(&self) -> bool {
+		self.ids.is_empty()
+	}
+
+	pub fn iter(&self) -> impl Iterator<Item = (u32, &'static str)> {
+		(0..)
+			.zip(self.names)
+			.filter_map(|(id, name)| Some((id, *NAMES.get(usize::from(*name))?)))
+	}
+}
+
+// mc-v1/src/registry.rs
+pub static ITEM: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[0, 6, 2, 65535, 65535, 5, 3],
+	ids: &[0, 2, 6, 5, 1],
+};
+
+// mc-v2/src/registry.rs
+pub static ITEM: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[0, 6, 1, 65535, 65535, 5, 4, 3],
+	ids: &[0, 2, 7, 6, 5, 1],
+};
+
+// mc-v3/src/registry.rs
+pub static ITEM: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[0, 6, 1, 65535, 65535, 5, 4],
+	ids: &[0, 2, 6, 5, 1],
+};
+
+pub enum RegistryKey {
+	Item,
+}
+
+impl RegistryKey {
+	pub const ALL: &[RegistryKey] = &[RegistryKey::Item];
+
+	pub fn name(self) -> &'static str {
+		match self {
+			RegistryKey::Item => "item",
+		}
+	}
+
+	pub fn of(name: &str) -> Option<RegistryKey> {
+		Self::ALL.iter().copied().find(|k| k.name() == name)
+	}
+
+	pub fn list(self, version: Version) -> Option<&'static Registry> {
+		REGISTRIES[self as usize][version as usize]
+	}
+
+	pub fn remap(self, from: Version, to: Version, id: u32) -> Option<u32> {
+		let mut id = u16::try_from(id).ok()?;
+		self.list(from)?.name(id.into())?;
+		let (from, to) = (from as usize, to as usize);
+		let next = |id: u16, step: &Step| match step {
+			Step::Same => Some(id),
+			Step::Table(t) => t.get(usize::from(id)).copied().filter(|id| *id != u16::MAX),
+			Step::Missing => None,
+		};
+		if from <= to {
+			for step in &REGISTRY_UP[self as usize][from..to] {
+				id = next(id, step)?;
+			}
+		} else {
+			for step in REGISTRY_DOWN[self as usize][to..from].iter().rev() {
+				id = next(id, step)?;
+			}
+		}
+		Some(id.into())
+	}
+}
+
+enum Step {
+	Same,
+	Table(&'static [u16]),
+	Missing,
+}
+
+static REGISTRIES: &[&[Option<&Registry>]] = &[
+	&[
+		Some(&::mc::v1::registry::ITEM),
+		Some(&::mc::v2::registry::ITEM),
+		Some(&::mc::v3::registry::ITEM),
+	],
+];
+
+static REGISTRY_UP: &[&[Step]] = &[&[Step::Table(ITEM_UP_0), Step::Table(ITEM_UP_1)]];
+
+static REGISTRY_DOWN: &[&[Step]] = &[&[Step::Table(ITEM_DOWN_0), Step::Same]];
+
+static ITEM_UP_0: &[u16] = &[0, 1, 6, 65535, 65535, 5, 7];
+
+static ITEM_DOWN_0: &[u16] = &[0, 1, 1, 65535, 65535, 5, 2, 6];
+
+static ITEM_UP_1: &[u16] = &[0, 1, 2, 65535, 65535, 5, 6, 65535];
