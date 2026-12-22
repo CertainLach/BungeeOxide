@@ -1,6 +1,10 @@
 block
+	+ leaves:3,7,11,15 -> leaves:*&12
 	+ lit_redstone_lamp -> glowstone
+	+ log:3 -> log
 	+ redstone_lamp -> stone
+	+ sapling:3,11 -> sapling:*&8
+	+ stonebrick:3 -> stonebrick
 
 item
 	+ experience_bottle -> glass_bottle

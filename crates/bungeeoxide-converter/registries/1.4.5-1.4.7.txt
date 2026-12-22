@@ -1,3 +1,7 @@
+block
+	+ double_stone_slab:6 -> double_stone_slab
+	+ stone_slab:6,14 -> stone_slab:*&8
+
 item
 	+ double_stone_slab:6 -> double_stone_slab
 	+ enchanted_book -> book

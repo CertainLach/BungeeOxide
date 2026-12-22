@@ -104,6 +104,29 @@ mod tests {
 		assert_eq!(item(Version::V1_8, 430, 2), Some((324, 2)));
 		assert_eq!(item(Version::V1_9, 200, 0), Some((35, 2)));
 		assert_eq!(item(Version::V1_9, 198, 0), Some((50, 0)));
-		assert_eq!(item(Version::V1_3_2, 127, 0), None);
+		assert_eq!(item(Version::V1_3_2, 127, 0), Some((351, 3)));
+	}
+
+	#[test]
+	fn variants_reach_versions_before_1_7() {
+		let block = |to, id, meta| older_block(Version::V1_7, to, id, meta);
+		for (id, meta, to, shown) in [
+			(5, 4, Version::V1_6_4, (5, 0)),
+			(5, 2, Version::V1_2_5, (5, 2)),
+			(5, 2, Version::V1_2_3, (5, 0)),
+			(6, 13, Version::V1_6_4, (6, 8)),
+			(12, 1, Version::V1_6_4, (12, 0)),
+			(17, 5, Version::V1_3_2, (17, 5)),
+			(17, 5, Version::V1_2_5, (17, 1)),
+			(17, 7, Version::V1_1, (17, 0)),
+			(18, 11, Version::V1_1, (18, 8)),
+			(44, 14, Version::V1_4_5, (44, 8)),
+			(44, 15, Version::V1_4_7, (44, 8)),
+			(126, 13, Version::V1_6_4, (126, 8)),
+			(126, 13, Version::V1_2_5, (44, 10)),
+			(161, 9, Version::V1_6_4, (18, 8)),
+		] {
+			assert_eq!(block(to, id, meta), shown, "{id}:{meta} on {to}");
+		}
 	}
 }

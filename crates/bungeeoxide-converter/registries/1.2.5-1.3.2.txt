@@ -6,6 +6,7 @@ block
 	+ emerald_ore -> stone
 	+ ender_chest -> obsidian
 	+ jungle_stairs -> oak_stairs:*
+	+ log:4.. -> log:*&3
 	+ sandstone_stairs -> stone_stairs:*
 	+ spruce_stairs -> oak_stairs:*
 	+ tripwire -> air
@@ -14,11 +15,14 @@ block
 
 item
 	+ birch_stairs -> oak_stairs
+	+ cocoa -> dye:3
+	+ double_wooden_slab -> double_stone_slab:2
 	+ emerald -> diamond
 	+ golden_apple:1 -> golden_apple
 	+ jungle_stairs -> oak_stairs
 	+ sandstone_stairs -> stone_stairs
 	+ spruce_stairs -> oak_stairs
+	+ tripwire -> string
 	+ tripwire_hook -> lever
 	+ wooden_slab -> stone_slab:2
 	+ writable_book -> book

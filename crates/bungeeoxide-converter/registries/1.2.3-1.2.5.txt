@@ -1,3 +1,7 @@
+block
+	+ planks:1..3 -> planks
+	+ sandstone:1..2 -> sandstone
+
 item
 	+ planks:1..3 -> planks
 	+ sandstone:1..2 -> sandstone
