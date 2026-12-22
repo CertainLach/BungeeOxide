@@ -32,6 +32,7 @@ pub mod login;
 pub mod play;
 pub mod previous_messages_value;
 pub mod previous_messages_value_array_inline_varint;
+pub mod registry;
 pub mod status;
 pub mod view;
 

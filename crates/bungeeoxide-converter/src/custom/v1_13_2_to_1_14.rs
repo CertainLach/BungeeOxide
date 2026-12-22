@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 use crate::custom::ids::{EntityType, ItemId, SoundId};
-use crate::generated::convert::{Version, v1_13_2, v1_14};
+use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::pds_native::{pds_bool, pds_i32, pds_u8, pds_varint};
@@ -28,37 +28,18 @@ pub(super) const VIEW_DISTANCE: i32 = 64;
 const GLOBAL_BITS: usize = 14;
 const FULL_LIGHT: [u8; 2048] = [0xff; 2048];
 
-pub(super) fn remap(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	let id = u32::try_from(id).ok()?;
-	registry::remap_name(kind, from, to, id).map(|v| v as i32)
-}
-
 pub(super) fn state(from: Version, to: Version, id: i32) -> i32 {
 	registry::remap_state(from, to, id as u32) as i32
 }
 
 pub(super) fn entity_name(version: Version, id: i32) -> &'static str {
-	registry::names(version, "entities")
-		.and_then(|n| n.name(id as u32))
-		.unwrap_or("")
-}
-
-pub(super) fn entity_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "entities")
-		.and_then(|n| n.id(name))
-		.map(|i| i as i32)
-}
-
-pub(super) fn item_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "items")
-		.and_then(|n| n.id(name))
-		.map(|i| i as i32)
+	RegistryKey::EntityType.name_of(version, id).unwrap_or("")
 }
 
 pub(super) fn item_name(version: Version, slot: &Slot) -> &'static str {
 	match slot {
-		Slot::True(s) => registry::names(version, "items")
-			.and_then(|n| n.name(s.item_id.0 as u32))
+		Slot::True(s) => RegistryKey::Item
+			.name_of(version, s.item_id.0)
 			.unwrap_or(""),
 		_ => "",
 	}
@@ -66,7 +47,7 @@ pub(super) fn item_name(version: Version, slot: &Slot) -> &'static str {
 
 pub(super) fn item(from: Version, to: Version, slot: Slot) -> Slot {
 	match slot {
-		Slot::True(mut s) => match remap("items", from, to, s.item_id.0) {
+		Slot::True(mut s) => match RegistryKey::Item.remap_id(from, to, s.item_id.0) {
 			Some(id) => {
 				s.item_id = ItemId(id);
 				Slot::True(s)
@@ -464,13 +445,11 @@ fn block_flags(name: &str, values: &[(&str, &str)]) -> u8 {
 fn flags_1_14() -> &'static [u8] {
 	static FLAGS: OnceLock<Vec<u8>> = OnceLock::new();
 	FLAGS.get_or_init(|| {
-		let Some(b) = registry::blocks(NEW) else {
-			return vec![];
-		};
-		(0..b.states())
+		let blocks = RegistryKey::Block;
+		(0..blocks.states(NEW).map_or(0, |b| b.len()))
 			.map(|s| {
-				b.owner(s).map_or(SOLID | MOTION, |block| {
-					block_flags(&block.name, &block.values(s))
+				blocks.owner(NEW, s).map_or(SOLID | MOTION, |(name, b)| {
+					block_flags(name, &b.values(s).collect::<Vec<_>>())
 				})
 			})
 			.collect()
@@ -1065,13 +1044,15 @@ fn horse_armor_1_14(id: i32, value: &M14) -> Client14 {
 		M14::V1(3) => "diamond_horse_armor",
 		_ => "",
 	};
-	let item = item_id(NEW, name).map_or(Slot::False, |item_id| {
-		Slot::True(v1_14::slot_true::Ty {
-			item_id: ItemId(item_id),
-			item_count: 1,
-			nbt_data: None,
-		})
-	});
+	let item = RegistryKey::Item
+		.id_of(NEW, name)
+		.map_or(Slot::False, |item_id| {
+			Slot::True(v1_14::slot_true::Ty {
+				item_id: ItemId(item_id),
+				item_count: 1,
+				nbt_data: None,
+			})
+		});
 	Client14::EntityEquipment(v1_14::play_to_client_packet_entity_equipment::Ty {
 		entity_id: id,
 		slot: 4,
@@ -1209,7 +1190,9 @@ fn value_1_13_2(v: M14) -> Option<M13> {
 }
 
 fn particle_data_1_14(id: i32, data: P13) -> Result<(i32, P14)> {
-	let id = remap("particles", OLD, NEW, id).ok_or(Error::Dropped)?;
+	let id = RegistryKey::ParticleType
+		.remap_id(OLD, NEW, id)
+		.ok_or(Error::Dropped)?;
 	let data = match data {
 		P13::V3(s) => P14::V3(state(OLD, NEW, s)),
 		P13::V11(d) => P14::V14(v1_14::particle_data_v14::Ty {
@@ -1226,7 +1209,9 @@ fn particle_data_1_14(id: i32, data: P13) -> Result<(i32, P14)> {
 }
 
 fn particle_data_1_13_2(id: i32, data: P14) -> Result<(i32, P13)> {
-	let id = remap("particles", NEW, OLD, id).ok_or(Error::Dropped)?;
+	let id = RegistryKey::ParticleType
+		.remap_id(NEW, OLD, id)
+		.ok_or(Error::Dropped)?;
 	let data = match data {
 		P14::V3(s) => P13::V3(state(NEW, OLD, s)),
 		P14::V14(d) => P13::V11(v1_13_2::particle_data_v11::Ty {
@@ -1712,7 +1697,7 @@ const MINECARTS: [&str; 7] = [
 ];
 
 fn object_1_14(ty: i8, data: i32) -> Option<&'static str> {
-	match registry::names(OLD, "objects")?.name(ty as u8 as u32)? {
+	match RegistryKey::Object.name_of(OLD, (ty as u8).into())? {
 		"minecart" => Some(
 			usize::try_from(data)
 				.ok()
@@ -1725,7 +1710,7 @@ fn object_1_14(ty: i8, data: i32) -> Option<&'static str> {
 }
 
 fn object_1_13_2(name: &str) -> Option<(i8, Option<i32>)> {
-	let objects = registry::names(OLD, "objects")?;
+	let objects = RegistryKey::Object.list(OLD)?;
 	match MINECARTS.iter().position(|m| *m == name) {
 		Some(variant) => Some((objects.id("minecart")? as i8, Some(variant as i32))),
 		None => Some((objects.id(name)? as i8, None)),
@@ -1743,7 +1728,7 @@ pub fn village_spawn_entity_1_14(
 	let Some(name) = object_1_14(p.r#type, p.object_data) else {
 		return Ok(vec![]);
 	};
-	let Some(ty) = entity_id(NEW, name) else {
+	let Some(ty) = RegistryKey::EntityType.id_of(NEW, name) else {
 		return Ok(vec![]);
 	};
 	cx.state::<State14>().types.insert(p.entity_id, name);
@@ -1812,7 +1797,7 @@ pub fn village_spawn_entity_living_1_14(
 	p: v1_13_2::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client14>> {
-	let Some(mut ty) = remap("entities", OLD, NEW, p.r#type) else {
+	let Some(mut ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type) else {
 		return Ok(vec![]);
 	};
 	let mut name = entity_name(NEW, ty);
@@ -1820,7 +1805,10 @@ pub fn village_spawn_entity_living_1_14(
 		.metadata
 		.iter()
 		.any(|e| e.key == 15 && matches!(e.value, M13::V1(v) if v != 0));
-	if let (true, Some(cat)) = (name == "ocelot" && tamed, entity_id(NEW, "cat")) {
+	if let (true, Some(cat)) = (
+		name == "ocelot" && tamed,
+		RegistryKey::EntityType.id_of(NEW, "cat"),
+	) {
 		(ty, name) = (cat, "cat");
 	}
 	let st = cx.state::<State14>();
@@ -1851,7 +1839,7 @@ pub fn village_spawn_entity_living_1_13_2(
 	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
+	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, p.r#type.0);
@@ -2077,7 +2065,7 @@ pub fn village_entity_sound_effect_1_13_2(
 	p: v1_14::play_to_client_packet_entity_sound_effect::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let Some(sound_id) = remap("sounds", NEW, OLD, p.sound_id.0) else {
+	let Some(sound_id) = RegistryKey::SoundEvent.remap_id(NEW, OLD, p.sound_id.0) else {
 		return Ok(vec![]);
 	};
 	let Some((x, y, z)) = cx.state::<State14>().positions.get(&p.entity_id).copied() else {
@@ -2412,7 +2400,7 @@ pub fn village_trade_list_1_13_2(
 pub fn village_select_trade_1_13_2(slot: i32, cx: &mut Session) -> Result<Vec<Server13>> {
 	let st = cx.state::<State14>();
 	st.actions = st.actions.wrapping_add(1);
-	let stone = item_id(OLD, "stone").unwrap_or(1);
+	let stone = RegistryKey::Item.id_of(OLD, "stone").unwrap_or(1);
 	let resync = Nbt::new(
 		"",
 		Tag::Compound(vec![Nbt::new("force_resync", Tag::Double(f64::NAN))]),
@@ -2462,8 +2450,8 @@ pub fn village_tags_1_14(
 	_cx: &mut Session,
 ) -> Result<v1_14::play_to_client_packet_tags::Ty> {
 	Ok(v1_14::play_to_client_packet_tags::Ty {
-		block_tags: tags_up(p.block_tags, |id| remap("blocks", OLD, NEW, id)),
-		item_tags: tags_up(p.item_tags, |id| remap("items", OLD, NEW, id)),
+		block_tags: tags_up(p.block_tags, |id| RegistryKey::Block.remap_id(OLD, NEW, id)),
+		item_tags: tags_up(p.item_tags, |id| RegistryKey::Item.remap_id(OLD, NEW, id)),
 		fluid_tags: tags_up(p.fluid_tags, Some),
 		entity_tags: Vec::new(),
 	})
@@ -2474,8 +2462,8 @@ pub fn village_tags_1_13_2(
 	_cx: &mut Session,
 ) -> Result<v1_13_2::play_to_client_packet_tags::Ty> {
 	Ok(v1_13_2::play_to_client_packet_tags::Ty {
-		block_tags: tags_down(p.block_tags, |id| remap("blocks", NEW, OLD, id)),
-		item_tags: tags_down(p.item_tags, |id| remap("items", NEW, OLD, id)),
+		block_tags: tags_down(p.block_tags, |id| RegistryKey::Block.remap_id(NEW, OLD, id)),
+		item_tags: tags_down(p.item_tags, |id| RegistryKey::Item.remap_id(NEW, OLD, id)),
 		fluid_tags: tags_down(p.fluid_tags, Some),
 	})
 }
@@ -2598,9 +2586,9 @@ pub(super) fn statistic(
 	custom: i32,
 ) -> Result<Statistic> {
 	let id = match s.category_id {
-		0 => remap("blocks", from, to, s.statistic_id),
-		1..=5 => remap("items", from, to, s.statistic_id),
-		6 | 7 => remap("entities", from, to, s.statistic_id),
+		0 => RegistryKey::Block.remap_id(from, to, s.statistic_id),
+		1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id),
+		6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id),
 		_ => (0..custom)
 			.contains(&s.statistic_id)
 			.then_some(s.statistic_id),
@@ -2621,7 +2609,9 @@ pub fn village_statistic_1_13_2(s: Statistic, _cx: &mut Session) -> Result<Stati
 
 pub(super) fn world_event(effect: i32, data: i32, from: Version, to: Version) -> Result<i32> {
 	Ok(match effect {
-		1010 if data != 0 => remap("items", from, to, data).ok_or(Error::Dropped)?,
+		1010 if data != 0 => RegistryKey::Item
+			.remap_id(from, to, data)
+			.ok_or(Error::Dropped)?,
 		2001 => state(from, to, data),
 		_ => data,
 	})

@@ -3,7 +3,7 @@ use super::remap;
 use super::text;
 use super::util::recode;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Version, v1_21_4 as a, v1_21_5 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Payload, Tag};
 
@@ -29,12 +29,6 @@ const HIDE_ADDITIONAL: &[&str] = &[
 	"tropical_fish_pattern",
 	"written_book_content",
 ];
-
-fn item_name(version: Version, id: i32) -> &'static str {
-	crate::registry::names(version, "items")
-		.and_then(|n| n.name(id.max(0) as u32))
-		.unwrap_or("air")
-}
 
 fn hide(hidden: &mut Vec<i32>, name: &str) {
 	if let Some(id) = components::id(NEW, name) {
@@ -81,7 +75,7 @@ fn predicates_up(v: Vec<a::item_block_predicate::Ty>) -> Result<Vec<b::item_bloc
 					a::item_block_predicate_block_set_items::Ty::Ids(ids) => {
 						b::item_block_predicate_block_set_items::Ty::Ids(
 							ids.into_iter()
-								.filter_map(|i| super::util::remap("blocks", OLD, NEW, i))
+								.filter_map(|i| RegistryKey::Block.remap_id(OLD, NEW, i))
 								.collect(),
 						)
 					}
@@ -112,7 +106,7 @@ fn predicates_down(
 					b::item_block_predicate_block_set_items::Ty::Ids(ids) => {
 						a::item_block_predicate_block_set_items::Ty::Ids(
 							ids.into_iter()
-								.filter_map(|i| super::util::remap("blocks", NEW, OLD, i))
+								.filter_map(|i| RegistryKey::Block.remap_id(NEW, OLD, i))
 								.collect(),
 						)
 					}
@@ -284,7 +278,9 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 		a::slot::Ty::Default(count, d) => (count, d),
 	};
 	let item_id = remap::item(OLD, NEW, d.item_id.0)?;
-	let item = item_name(NEW, item_id);
+	let item = RegistryKey::Item
+		.name_of(NEW, item_id.max(0))
+		.unwrap_or("air");
 	let sword = item.ends_with("_sword");
 	let mut out = Vec::with_capacity(d.components.len());
 	let mut hidden = Vec::new();

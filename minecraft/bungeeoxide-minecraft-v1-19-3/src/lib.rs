@@ -76,6 +76,7 @@ pub mod minecraft_smelting_format;
 pub mod play;
 pub mod previous_messages_value;
 pub mod previous_messages_value_array_inline_varint;
+pub mod registry;
 pub mod sound_source;
 pub mod status;
 pub mod view;

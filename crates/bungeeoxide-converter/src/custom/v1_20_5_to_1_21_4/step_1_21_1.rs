@@ -264,15 +264,13 @@ pub(super) fn attribute(from: &[&str], to: &[&str], id: i32) -> Result<i32> {
 }
 
 fn enchantment_up(cx: &mut Session, id: i32) -> Option<i32> {
-	let name = registry::names(FROM, "enchantments")?.name(u32::try_from(id).ok()?)?;
+	let name = RegistryKey::Enchantment.name_of(FROM, id)?;
 	registry_index(cx, TO, "enchantment", name)
 }
 
 fn enchantment_down(cx: &mut Session, id: i32) -> Option<i32> {
 	let key = registry_key(cx, TO, "enchantment", id)?;
-	registry::names(FROM, "enchantments")?
-		.id(&key)
-		.map(|v| v as i32)
+	RegistryKey::Enchantment.id_of(FROM, &key)
 }
 
 pub fn tricky_registry_data_1_21_1(p: RegistryData, cx: &mut Session) -> Result<Vec<ConfigB>> {
@@ -322,11 +320,8 @@ pub fn tricky_feature_flags_down_1_20_5(p: Vec<String>, _cx: &mut Session) -> Re
 }
 
 fn required_tags(registry: &str) -> Vec<(&'static str, Vec<i32>)> {
-	let id = |n: &str| {
-		registry::names(TO, "enchantments")
-			.and_then(|e| e.id(n))
-			.map(|v| v as i32)
-	};
+	let vanilla = crate::registry::session::Registries::default();
+	let id = |n: &str| vanilla.id(TO, "enchantment", n);
 	let empty = |names: &[&'static str]| names.iter().map(|n| (*n, vec![])).collect::<Vec<_>>();
 	match strip(registry) {
 		"enchantment" => [
@@ -803,7 +798,10 @@ pub fn tricky_spawn_entity_down_1_20_5(
 	p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<a::play_to_client_packet_spawn_entity::Ty> {
-	if entity_name(TO, p.r#type.0).is_some_and(|n| POWERED.contains(&n)) {
+	if RegistryKey::EntityType
+		.name_of(TO, p.r#type.0)
+		.is_some_and(|n| POWERED.contains(&n))
+	{
 		cx.state::<Projectiles>()
 			.0
 			.insert(p.entity_id, motion(&p.velocity));
@@ -860,8 +858,8 @@ pub fn tricky_world_event_1_21_1(
 	if src.effect_id != 1010 {
 		return Ok(src.data);
 	}
-	let name = registry::names(FROM, "items")
-		.and_then(|n| n.name(u32::try_from(src.data).ok()?))
+	let name = RegistryKey::Item
+		.name_of(FROM, src.data)
 		.ok_or(Error::Dropped)?;
 	let song = name.strip_prefix(DISCS).ok_or(Error::Dropped)?;
 	registry_index(cx, TO, "jukebox_song", song).ok_or(Error::Dropped)
@@ -875,7 +873,8 @@ pub fn tricky_world_event_down_1_20_5(
 		return Ok(src.data);
 	}
 	let song = registry_key(cx, TO, "jukebox_song", src.data).ok_or(Error::Dropped)?;
-	item_id(TO, &format!("{DISCS}{song}"))
+	RegistryKey::Item
+		.id_of(TO, &format!("{DISCS}{song}"))
 		.map(|i| item(TO, FROM, i))
 		.ok_or(Error::Dropped)
 }

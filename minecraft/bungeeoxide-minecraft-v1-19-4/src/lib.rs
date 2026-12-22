@@ -72,6 +72,7 @@ pub mod particle_data_v43_destination;
 pub mod particle_data_v43_entity_eye_height;
 pub mod particle_data_v43_entity_id;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod vec3f;
 pub mod vec3f64;

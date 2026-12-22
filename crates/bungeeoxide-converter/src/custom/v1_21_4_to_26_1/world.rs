@@ -1,5 +1,5 @@
 use crate::Session;
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use std::collections::HashMap;
 
 #[derive(Default)]
@@ -20,9 +20,7 @@ pub fn biomes(cx: &Session, version: Version) -> u32 {
 }
 
 pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) {
-	if let Some(name) =
-		crate::registry::names(version, "entities").and_then(|n| n.name(ty.max(0) as u32))
-	{
+	if let Some(name) = RegistryKey::EntityType.name_of(version, ty.max(0)) {
 		let names = world(cx).entities.entry(id).or_default();
 		names.retain(|(v, _)| *v != version);
 		names.push((version, name.to_owned()));

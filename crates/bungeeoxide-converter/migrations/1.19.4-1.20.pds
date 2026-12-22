@@ -70,3 +70,81 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(angler_pottery_sherd, down: pottery_shard_archer);
+	added(blade_pottery_sherd, down: pottery_shard_archer);
+	added(brewer_pottery_sherd, down: pottery_shard_archer);
+	added(burn_pottery_sherd, down: pottery_shard_archer);
+	added(calibrated_sculk_sensor, down: sculk_sensor);
+	added(danger_pottery_sherd, down: pottery_shard_archer);
+	added(explorer_pottery_sherd, down: pottery_shard_archer);
+	added(friend_pottery_sherd, down: pottery_shard_archer);
+	added(heart_pottery_sherd, down: pottery_shard_archer);
+	added(heartbreak_pottery_sherd, down: pottery_shard_archer);
+	added(host_armor_trim_smithing_template, down: sentry_armor_trim_smithing_template);
+	added(howl_pottery_sherd, down: pottery_shard_archer);
+	added(miner_pottery_sherd, down: pottery_shard_archer);
+	added(mourner_pottery_sherd, down: pottery_shard_archer);
+	added(music_disc_relic, down: music_disc_pigstep);
+	added(pitcher_plant, down: lilac);
+	added(pitcher_pod, down: beetroot_seeds);
+	added(plenty_pottery_sherd, down: pottery_shard_archer);
+	added(raiser_armor_trim_smithing_template, down: sentry_armor_trim_smithing_template);
+	added(shaper_armor_trim_smithing_template, down: sentry_armor_trim_smithing_template);
+	added(sheaf_pottery_sherd, down: pottery_shard_archer);
+	added(shelter_pottery_sherd, down: pottery_shard_archer);
+	added(silence_armor_trim_smithing_template, down: sentry_armor_trim_smithing_template);
+	added(sniffer_egg, down: red_glazed_terracotta);
+	added(snort_pottery_sherd, down: pottery_shard_archer);
+	added(suspicious_gravel, down: gravel);
+	added(wayfinder_armor_trim_smithing_template, down: sentry_armor_trim_smithing_template);
+	renamed(pottery_shard_archer, to: archer_pottery_sherd);
+	renamed(pottery_shard_arms_up, to: arms_up_pottery_sherd);
+	renamed(pottery_shard_prize, to: prize_pottery_sherd);
+	renamed(pottery_shard_skull, to: skull_pottery_sherd);
+};
+
+registry(particle_type) {
+	added(egg_crack, down: happy_villager);
+	removed(falling_cherry_leaves, up: cherry_leaves);
+	removed(landing_cherry_leaves, up: cherry_leaves);
+	renamed(dripping_cherry_leaves, to: cherry_leaves);
+};
+
+registry(sound_event) {
+	added("block.amethyst_block.resonate", down: "block.amethyst_block.step");
+	added("block.sign.waxed_interact_fail", down: "block.wood.place");
+	added("block.sniffer_egg.crack", down: "entity.turtle.egg_crack");
+	added("block.sniffer_egg.hatch", down: "entity.turtle.egg_break");
+	added("block.sniffer_egg.plop", down: "entity.chicken.egg");
+	added("block.suspicious_gravel.break", down: "block.suspicious_sand.break");
+	added("block.suspicious_gravel.fall", down: "block.gravel.fall");
+	added("block.suspicious_gravel.hit", down: "block.gravel.hit");
+	added("block.suspicious_gravel.place", down: "block.gravel.place");
+	added("block.suspicious_gravel.step", down: "block.gravel.step");
+	added("item.brush.brushing.generic", down: "block.sand.break");
+	added("item.brush.brushing.gravel", down: "block.sand.break");
+	added("item.brush.brushing.gravel.complete", down: "block.gravel.break");
+	added("item.brush.brushing.sand", down: "block.sand.break");
+	added("item.brush.brushing.sand.complete", down: "block.sand.break");
+	added("music.overworld.badlands", down: "music.overworld.jungle_and_forest");
+	added("music.overworld.bamboo_jungle", down: "music.overworld.jungle_and_forest");
+	added("music.overworld.desert", down: "music.overworld.jungle_and_forest");
+	added("music.overworld.flower_forest", down: "music.overworld.jungle_and_forest");
+	added("music.overworld.forest", down: "music.overworld.jungle_and_forest");
+	added("music.overworld.sparse_jungle", down: "music.overworld.jungle_and_forest");
+	added("music_disc.relic", down: "music_disc.ward");
+	removed("item.brush.brush_sand_completed", up: "item.brush.brushing.sand.complete");
+	removed("item.brush.brushing", up: "item.brush.brushing.generic");
+	renamed("music.overworld.jungle_and_forest", to: "music.overworld.jungle");
+};
+
+registry(block) {
+	added(calibrated_sculk_sensor, down: sculk_sensor);
+	added(pitcher_crop, down: wheat);
+	added(pitcher_plant, down: lilac);
+	added(sniffer_egg, down: red_glazed_terracotta);
+	added(suspicious_gravel, down: gravel);
+	converted(torchflower_crop(age: 2), up: torchflower);
+};

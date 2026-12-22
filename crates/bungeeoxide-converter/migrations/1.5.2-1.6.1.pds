@@ -53,3 +53,25 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(carpet, down: air);
+	added(coal_block, down: obsidian);
+	added(hardened_clay, down: clay);
+	added(hay_block, down: wool(metadata: 4));
+	added(stained_hardened_clay, down: wool(metadata: ./metadata));
+};
+
+registry(item) {
+	added(carpet, down: wool(metadata: ./metadata));
+	added(coal_block, down: obsidian);
+	added(diamond_horse_armor, down: diamond_chestplate);
+	added(golden_horse_armor, down: golden_chestplate);
+	added(hardened_clay, down: clay);
+	added(hay_block, down: wool(metadata: 4));
+	added(iron_horse_armor, down: iron_chestplate);
+	added(lead, down: string);
+	added(name_tag, down: paper);
+	added(spawn_egg(metadata: 100), down: spawn_egg(metadata: 90));
+	added(stained_hardened_clay, down: wool(metadata: ./metadata));
+};

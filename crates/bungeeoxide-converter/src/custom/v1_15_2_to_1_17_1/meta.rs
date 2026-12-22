@@ -1,10 +1,9 @@
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 use ::bungeeoxide_pds_natives::{EntityMetadata, Extension};
 
-use super::{item, remap, state};
+use super::state;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Version, v1_15_2, v1_16, v1_17};
-use crate::registry;
+use crate::generated::convert::{RegistryKey, Version, v1_15_2, v1_16, v1_17};
 
 pub(super) type Slot = v1_16::slot::Ty;
 pub(super) type Pos = v1_16::position::Ty;
@@ -47,15 +46,7 @@ pub(super) enum Meta {
 }
 
 pub(super) fn item_name(version: Version, id: i32) -> &'static str {
-	registry::names(version, "items")
-		.and_then(|n| n.name(id as u32))
-		.unwrap_or("")
-}
-
-fn item_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "items")?
-		.id(name)
-		.map(|v| v as i32)
+	RegistryKey::Item.name_of(version, id).unwrap_or("")
 }
 
 fn title(name: &str) -> String {
@@ -126,15 +117,16 @@ pub(super) fn slot(
 	{
 		s.nbt_data = None;
 	}
-	let id = match original.as_deref().and_then(|name| item_id(to, name)) {
+	let id = match original
+		.as_deref()
+		.and_then(|name| RegistryKey::Item.id_of(to, name))
+	{
 		Some(id) => id,
-		None => match item(from, to, s.item_id.0).filter(|_| {
-			s.item_id == ItemId(0) || super::direct("items", from, to, s.item_id.0).is_some()
-		}) {
-			Some(id) => id,
+		None => match RegistryKey::Item.exact(from, to, s.item_id.0 as u32) {
+			Some(id) => id as i32,
 			None => {
 				let name = item_name(from, s.item_id.0);
-				let Some(id) = item(from, to, s.item_id.0) else {
+				let Some(id) = RegistryKey::Item.remap_id(from, to, s.item_id.0) else {
 					return Slot::False;
 				};
 				tagged(&mut s, from, name);
@@ -173,13 +165,13 @@ pub(super) fn particle(
 	to: Version,
 	slot: impl FnOnce(Slot) -> Slot,
 ) -> Option<Particle> {
-	let id = remap("particles", from, to, p.id)?;
+	let id = RegistryKey::ParticleType.remap_id(from, to, p.id)?;
 	let data = match p.data {
 		PData::State(s) => PData::State(state(from, to, s)),
 		PData::Item(i) => PData::Item(slot(i)),
 		d => d,
 	};
-	let name = registry::names(to, "particles")?.name(id as u32)?;
+	let name = RegistryKey::ParticleType.name_of(to, id)?;
 	Some(Particle {
 		id,
 		data: adapt(name, data)?,

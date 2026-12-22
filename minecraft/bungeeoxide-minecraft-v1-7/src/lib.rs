@@ -37,6 +37,7 @@ pub mod entity_metadata_value_anon;
 pub mod handshaking;
 pub mod login;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod string_array_inline_i16;
 pub mod string_array_inline_varint;

@@ -1,5 +1,5 @@
 use super::common::{
-	self, ParticleMap, Sound, block_state, decode, encode, item, particle_id, sound_named, varint,
+	self, ParticleMap, Sound, block_state, decode, encode, item, sound_named, varint,
 };
 use super::step_1_20::{
 	entity_sound, object_data, optional_state, record, remap_tags, sound_holder, tag_entries,
@@ -8,7 +8,7 @@ use super::step_1_20::{
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_20_2 as old, v1_20_3 as new};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{CompoundExt, Tag};
@@ -37,9 +37,7 @@ fn normalize_book(s: &mut old::slot_true::Ty) {
 	else {
 		return;
 	};
-	if crate::registry::names(NEW, "items").and_then(|n| n.name(s.item_id.0 as u32))
-		!= Some("written_book")
-	{
+	if RegistryKey::Item.name_of(NEW, s.item_id.0) != Some("written_book") {
 		return;
 	}
 	if let Some(bungeeoxide_nbt::Payload::List(l)) = c.field_mut("pages").as_deref_mut() {
@@ -53,7 +51,7 @@ fn normalize_book(s: &mut old::slot_true::Ty) {
 
 fn remap_slot(v: old::slot::Ty, from: Version, to: Version) -> old::slot::Ty {
 	match v {
-		old::slot::Ty::True(mut s) => match item(from, to, s.item_id.0) {
+		old::slot::Ty::True(mut s) => match RegistryKey::Item.remap_id(from, to, s.item_id.0) {
 			Some(id) => {
 				s.item_id = ItemId(id);
 				if common::later(from, to) {
@@ -289,7 +287,12 @@ pub fn trails_explosion_1_20_2_to_1_20_3(
 	let mut bytes = encode(&p, old::play_to_client_packet_explosion::serialize)?;
 	varint(&mut bytes, 1);
 	for name in ["explosion", "explosion_emitter"] {
-		varint(&mut bytes, particle_id(NEW, name).ok_or(Error::Dropped)?);
+		varint(
+			&mut bytes,
+			RegistryKey::ParticleType
+				.id_of(NEW, name)
+				.ok_or(Error::Dropped)?,
+		);
 	}
 	bytes.extend(sound_bytes(sound_named(NEW, "entity.generic.explode")));
 	Ok(vec![Client::Explosion(decode(&bytes, |i| {
@@ -667,7 +670,7 @@ arm!(
 	SetCooldown,
 	old::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
+		p.item_id = item(OLD, NEW, p.item_id)?;
 		p
 	}
 );
@@ -678,7 +681,7 @@ arm!(
 	SetCooldown,
 	new::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
+		p.item_id = item(NEW, OLD, p.item_id)?;
 		p
 	}
 );

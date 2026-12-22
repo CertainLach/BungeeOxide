@@ -23,3 +23,44 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(activator_rail, down: rail(metadata: ./metadata % 8));
+	added(daylight_detector, down: stone_slab);
+	added(double_stone_slab(metadata: 7), down: double_stone_slab);
+	added(dropper, down: dispenser(metadata: ./metadata % 8));
+	added(heavy_weighted_pressure_plate, down: stone_pressure_plate(metadata: ./metadata));
+	added(hopper, down: dispenser(metadata: ./metadata % 8));
+	added(light_weighted_pressure_plate, down: stone_pressure_plate(metadata: ./metadata));
+	added(powered_comparator, down: powered_repeater(metadata: ./metadata % 4));
+	added(quartz_block, down: sandstone);
+	added(quartz_ore, down: netherrack);
+	added(quartz_stairs, down: sandstone_stairs(metadata: ./metadata));
+	added(redstone_block, down: stone);
+	added(stone_slab(metadata: [7, 15]), down: stone_slab(metadata: ./metadata / 8 * 8));
+	added(trapped_chest, down: chest(metadata: ./metadata));
+	added(unpowered_comparator, down: unpowered_repeater(metadata: ./metadata % 4));
+};
+
+registry(item) {
+	added(activator_rail, down: rail);
+	added(comparator, down: repeater);
+	added(daylight_detector, down: stone_slab);
+	added(double_stone_slab(metadata: 7), down: double_stone_slab);
+	added(dropper, down: dispenser);
+	added(heavy_weighted_pressure_plate, down: stone_pressure_plate);
+	added(hopper, down: dispenser);
+	added(hopper_minecart, down: minecart);
+	added(light_weighted_pressure_plate, down: stone_pressure_plate);
+	added(netherbrick, down: brick);
+	added(powered_comparator, down: repeater);
+	added(quartz, down: glowstone_dust);
+	added(quartz_block, down: sandstone);
+	added(quartz_ore, down: netherrack);
+	added(quartz_stairs, down: sandstone_stairs);
+	added(redstone_block, down: stone);
+	added(stone_slab(metadata: 7), down: stone_slab);
+	added(tnt_minecart, down: minecart);
+	added(trapped_chest, down: chest);
+	added(unpowered_comparator, down: repeater);
+};

@@ -35,3 +35,7 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(spawn_egg, down: egg);
+};

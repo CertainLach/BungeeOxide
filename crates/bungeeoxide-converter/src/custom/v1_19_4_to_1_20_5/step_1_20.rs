@@ -1,7 +1,7 @@
 use super::common::{self, ParticleMap, Sound, block_state, encode, item, sound};
 use crate::Session;
 use crate::custom::ids::{EntityType, ItemId};
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_19_4 as old, v1_20 as new};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload};
@@ -41,7 +41,7 @@ fn stash_trim(nbt: &mut Option<Entry>, down: bool) {
 
 pub(super) fn remap_slot(v: Slot, from: Version, to: Version) -> Slot {
 	match v {
-		Slot::True(mut s) => match item(from, to, s.item_id.0) {
+		Slot::True(mut s) => match RegistryKey::Item.remap_id(from, to, s.item_id.0) {
 			Some(id) => {
 				s.item_id = ItemId(id);
 				stash_trim(&mut s.nbt_data, !common::later(from, to));
@@ -717,7 +717,7 @@ pub(super) fn spawn_data(
 	cx: &mut Session,
 ) -> i32 {
 	common::spawned(cx, from, entity, ty.0);
-	match crate::registry::names(from, "entities").and_then(|n| n.name(ty.0 as u32)) {
+	match RegistryKey::EntityType.name_of(from, ty.0) {
 		Some("falling_block") => block_state(from, to, data),
 		_ => data,
 	}
@@ -750,7 +750,7 @@ pub fn trails_set_cooldown_1_19_4_to_1_20(
 	mut p: old::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client>> {
-	p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
+	p.item_id = item(OLD, NEW, p.item_id)?;
 	Ok(vec![Client::SetCooldown(p)])
 }
 
@@ -758,7 +758,7 @@ pub fn trails_set_cooldown_1_20_to_1_19_4(
 	mut p: new::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
+	p.item_id = item(NEW, OLD, p.item_id)?;
 	Ok(vec![ClientOld::SetCooldown(p)])
 }
 
@@ -838,13 +838,15 @@ pub(super) fn tag_entries(
 	to: Version,
 	entries: Vec<i32>,
 ) -> Vec<i32> {
-	let map: &dyn Fn(i32) -> Option<i32> =
-		match registry.strip_prefix("minecraft:").unwrap_or(registry) {
-			"block" => &|id| common::exact("blocks", from, to, id),
-			"item" => &|id| common::exact("items", from, to, id),
-			"entity_type" => &|id| common::exact("entities", from, to, id),
-			_ => &|id| Some(id),
+	let map = |id: i32| {
+		let new = match registry.strip_prefix("minecraft:").unwrap_or(registry) {
+			"block" => crate::generated::convert::RegistryKey::Block.exact(from, to, id as u32),
+			"item" => RegistryKey::Item.exact(from, to, id as u32),
+			"entity_type" => RegistryKey::EntityType.exact(from, to, id as u32),
+			_ => return Some(id),
 		};
+		new.map(|id| id as i32)
+	};
 	entries.into_iter().filter_map(map).collect()
 }
 

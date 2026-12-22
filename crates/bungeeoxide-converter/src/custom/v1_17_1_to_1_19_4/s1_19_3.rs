@@ -132,16 +132,10 @@ pub fn caves_encryption_crypto_down_1_19_2(
 }
 
 fn sound_name(version: V, id: i32) -> Result<String> {
-	let name = registry::names(version, "sounds")
-		.and_then(|n| n.name(id as u32))
+	let name = RegistryKey::SoundEvent
+		.name_of(version, id)
 		.ok_or(Error::Dropped)?;
 	Ok(format!("minecraft:{name}"))
-}
-
-fn sound_id(version: V, name: &str) -> Option<i32> {
-	registry::names(version, "sounds")
-		.and_then(|n| n.id(name))
-		.map(|i| i as i32)
 }
 
 enum Sound {
@@ -157,12 +151,14 @@ fn sound_up(id: i32) -> Result<Sound> {
 }
 
 fn sound_down(id: Option<i32>, name: Option<&str>) -> Result<Sound> {
-	let id = id.or_else(|| name.and_then(|n| sound_id(NEW, n)));
+	let id = id.or_else(|| name.and_then(|n| RegistryKey::SoundEvent.id_of(NEW, n)));
 	if let Some(old) = id.and_then(|id| sound(NEW, OLD, id).ok()) {
 		return Ok(Sound::Id(old));
 	}
 	match (name, id) {
-		(Some(n), _) => Ok(sound_id(OLD, n).map_or_else(|| Sound::Named(n.to_owned()), Sound::Id)),
+		(Some(n), _) => Ok(RegistryKey::SoundEvent
+			.id_of(OLD, n)
+			.map_or_else(|| Sound::Named(n.to_owned()), Sound::Id)),
 		(None, Some(id)) => Ok(Sound::Named(sound_name(NEW, id)?)),
 		(None, None) => Err(Error::Dropped),
 	}
@@ -291,7 +287,9 @@ pub fn caves_named_sound_1_19_3(
 	p: v1_19_2::play_to_client_packet_named_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client193>> {
-	let sound = sound_id(NEW, &p.sound_name).map_or(Sound::Named(p.sound_name), Sound::Id);
+	let sound = RegistryKey::SoundEvent
+		.id_of(NEW, &p.sound_name)
+		.map_or(Sound::Named(p.sound_name), Sound::Id);
 	Ok(vec![Client193::SoundEffect(
 		v1_19_3::play_to_client_packet_sound_effect::Ty {
 			sound: holder(sound),
@@ -661,7 +659,11 @@ pub(super) fn spawn(
 	if w.is(p.entity_id, &["falling_block"]) {
 		p.object_data = state(from, to, p.object_data);
 	}
-	p.r#type = EntityType(entity_type(from, to, p.r#type.0).ok_or(Error::Dropped)?);
+	p.r#type = EntityType(
+		RegistryKey::EntityType
+			.remap_id(from, to, p.r#type.0)
+			.ok_or(Error::Dropped)?,
+	);
 	Ok(p)
 }
 
@@ -763,7 +765,9 @@ pub fn caves_world_event_1_19_3(
 	Ok(vec![Client193::SoundEffect(
 		v1_19_3::play_to_client_packet_sound_effect::Ty {
 			sound: holder(
-				sound_id(NEW, sound).map_or_else(|| Sound::Named(sound.into()), Sound::Id),
+				RegistryKey::SoundEvent
+					.id_of(NEW, sound)
+					.map_or_else(|| Sound::Named(sound.into()), Sound::Id),
 			),
 			sound_category: v1_19_3::sound_source::Ty::Block,
 			x: l.x * 8 + 4,

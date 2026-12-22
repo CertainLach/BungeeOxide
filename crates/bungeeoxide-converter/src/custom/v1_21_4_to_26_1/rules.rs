@@ -100,7 +100,7 @@ macro_rules! blocks {
 				$a::item_block_predicate_block_set_items::Ty::Ids(ids) => {
 					$b::item_block_predicate_block_set_items::Ty::Ids(
 						ids.into_iter()
-							.filter_map(|i| super::util::remap("blocks", $from, $to, i))
+							.filter_map(|i| RegistryKey::Block.remap_id($from, $to, i))
 							.collect(),
 					)
 				}

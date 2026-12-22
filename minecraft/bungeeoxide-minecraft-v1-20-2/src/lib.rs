@@ -52,6 +52,7 @@ pub mod particle_data_v41_destination;
 pub mod particle_data_v41_entity_eye_height;
 pub mod particle_data_v41_entity_id;
 pub mod play;
+pub mod registry;
 pub mod slot;
 pub mod slot_array_inline_varint;
 pub mod slot_true;

@@ -5,14 +5,14 @@ use std::sync::OnceLock;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use super::blocks::{
-	DYES, block_of_legacy, earlier_states, later_states, legacy_of_block, new_blocks, old_blocks,
-	old_items, raw_of_state, state_of_raw,
+	DYES, FLAT, OLD, block_of_legacy, earlier_states, later_states, legacy_of_block, new_states,
+	raw_of_state, state_of_raw,
 };
-use super::connect::{self, Columns};
+use super::connect::{self, Columns, block_name, prop};
 use super::nbtx::{children, invert_colors, root};
 use super::text::legacy_to_json;
 use super::wire::{Reader, put_varint};
-use crate::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_1 as c};
+use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b, v1_13_1 as c};
 use crate::pds::convert::{Result, unconvertible};
 use crate::registry;
 use crate::session::Session;
@@ -204,9 +204,8 @@ enum Special {
 fn special(state: u32) -> Special {
 	static TABLE: OnceLock<Vec<Special>> = OnceLock::new();
 	let table = TABLE.get_or_init(|| {
-		let b = new_blocks();
-		(0..b.states())
-			.map(|s| match b.owner(s).map(|o| o.name.as_str()) {
+		(0..new_states().len())
+			.map(|s| match block_name(s) {
 				Some("flower_pot") => Special::Pot,
 				Some(n) if n.starts_with("potted_") => Special::Pot,
 				Some("red_bed") => Special::Bed,
@@ -231,10 +230,9 @@ const SKULLS: [(&str, &str); 6] = [
 ];
 
 fn with_block(orig: u32, name: &str, overrides: &[(&str, String)]) -> Option<u32> {
-	let b = new_blocks();
-	let block = b.owner(orig)?;
-	let target = b.block(name)?;
-	let mut values: Vec<(&str, &str)> = block.values(orig);
+	let (_, block) = RegistryKey::Block.owner(FLAT, orig)?;
+	let target = RegistryKey::Block.entry(FLAT, name)?;
+	let mut values: Vec<(&str, &str)> = block.values(orig).collect();
 	for (k, v) in overrides {
 		match values.iter_mut().find(|(n, _)| n == k) {
 			Some(slot) => slot.1 = v,
@@ -245,10 +243,10 @@ fn with_block(orig: u32, name: &str, overrides: &[(&str, String)]) -> Option<u32
 }
 
 fn pot_content(te: &[Entry]) -> u32 {
-	let b = new_blocks();
-	let empty = b.block("flower_pot").map_or(0, |p| p.default);
+	let default = |name: &str| RegistryKey::Block.default_state(FLAT, name);
+	let empty = default("flower_pot").unwrap_or(0);
 	let item = match te.field("Item") {
-		Some(Payload::String(s)) => old_items().id(s).map(|i| i as i32),
+		Some(Payload::String(s)) => RegistryKey::Item.id_of(OLD, s),
 		Some(p) => p.to_i32(),
 		None => None,
 	};
@@ -260,8 +258,8 @@ fn pot_content(te: &[Entry]) -> u32 {
 		.ok()
 		.and_then(|d| registry::legacy_item(item, d))
 		.or_else(|| registry::legacy_item(item, 0));
-	name.and_then(|n| b.block(&format!("potted_{}", super::blocks::base(n))))
-		.map_or(empty, |p| p.default)
+	name.and_then(|n| default(&format!("potted_{}", super::blocks::base(n))))
+		.unwrap_or(empty)
 }
 
 fn replacement(orig: u32, te: &[Entry]) -> Option<u32> {
@@ -775,8 +773,7 @@ impl Backwards {
 	}
 
 	fn store(&mut self, pos: (i32, i32, i32), state: u32) {
-		let keep = new_blocks().owner(state).is_some_and(|b| {
-			let n = b.name.as_str();
+		let keep = block_name(state).is_some_and(|n| {
 			n == "flower_pot"
 				|| n == "note_block"
 				|| n == "spawner"
@@ -794,31 +791,16 @@ impl Backwards {
 	}
 }
 
-fn block_name(state: u32) -> Option<&'static str> {
-	new_blocks().owner(state).map(|b| b.name.as_str())
-}
-
-fn property(state: u32, key: &str) -> Option<&'static str> {
-	let b = new_blocks().owner(state)?;
-	b.values(state)
-		.into_iter()
-		.find(|(k, _)| *k == key)
-		.map(|(_, v)| v)
-}
-
 fn pot_te(pos: (i32, i32, i32), state: u32) -> Option<bungeeoxide_nbt::Entry> {
 	let name = block_name(state)?;
 	let (item, data) = match name.strip_prefix("potted_") {
 		Some(plant) => {
-			let id = new_blocks()
-				.block(plant)
-				.map(|b| raw_of_state(b.default))
-				.unwrap_or(0);
-			let old = old_blocks()
-				.list
-				.iter()
-				.find(|b| b.id == id >> 4)
-				.map_or("air", |b| b.name.as_str());
+			let id = RegistryKey::Block
+				.default_state(FLAT, plant)
+				.map_or(0, raw_of_state);
+			let old = RegistryKey::Block
+				.name_of(OLD, (id >> 4) as i32)
+				.unwrap_or("air");
 			(format!("minecraft:{old}"), (id & 15) as i32)
 		}
 		None if name == "flower_pot" => ("minecraft:air".to_owned(), 0),
@@ -941,7 +923,7 @@ pub fn flattening_tile_entity_data_1_12_2(
 				.unwrap_or(0);
 			tag.put("SkullType", Payload::Byte(kind as i8));
 			if let Some(rot) = state
-				.and_then(|s| property(s, "rotation"))
+				.and_then(|s| prop(s, "rotation"))
 				.and_then(|r| r.parse::<i8>().ok())
 			{
 				tag.put("Rot", Payload::Byte(rot));
@@ -1006,7 +988,7 @@ fn piston_state(state: &[bungeeoxide_nbt::Entry]) -> Option<u32> {
 	} else {
 		format!("{name}[{}]", props.join(","))
 	};
-	Some(raw_of_state(new_blocks().parse_state(&text)?))
+	Some(raw_of_state(RegistryKey::Block.parse_state(FLAT, &text)?))
 }
 
 pub fn flattening_multi_block_change_1_13(
@@ -1107,7 +1089,7 @@ pub fn flattening_block_action_1_13(
 	let block = block_of_legacy(p.block.id.into());
 	let mut out = Vec::new();
 	if p.block.id == 25 {
-		let note = new_blocks().block("note_block").map(|n| {
+		let note = RegistryKey::Block.entry(FLAT, "note_block").map(|n| {
 			n.state(&[
 				(
 					"instrument",
@@ -1152,10 +1134,10 @@ pub fn flattening_block_action_1_12_2(
 		.copied();
 	let (byte1, byte2) = match state.filter(|s| block_name(*s) == Some("note_block")) {
 		Some(s) => (
-			property(s, "instrument")
+			prop(s, "instrument")
 				.and_then(|i| INSTRUMENTS.iter().position(|n| *n == i))
 				.unwrap_or(0) as u8,
-			property(s, "note")
+			prop(s, "note")
 				.and_then(|n| n.parse().ok())
 				.unwrap_or(p.byte2),
 		),

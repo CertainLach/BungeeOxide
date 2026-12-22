@@ -76,6 +76,7 @@ pub mod particle_vibration;
 pub mod particle_vibration_position;
 pub mod particle_vibration_position_entity;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod view;
 

@@ -7,7 +7,7 @@ use crate::registry::{self, numeric};
 pub(super) type Slot = v1_8::slot::Ty;
 
 pub(super) fn block_back(target: Version, id: u16, meta: u8) -> (u16, u8) {
-	numeric::older_block(Version::V1_12_2, target, id, meta)
+	numeric::older_block(Version::V1_12_2, target, id, meta).unwrap_or((id, meta))
 }
 
 pub(super) fn state_back(target: Version, state: i32) -> i32 {
@@ -21,9 +21,7 @@ pub(super) fn packed_back(target: Version, state: i32) -> i32 {
 }
 
 pub(in crate::custom) fn item_back(target: Version, id: i16, damage: i16) -> Option<(i16, i16)> {
-	let item = (id as u16, damage as u16);
-	let older = numeric::older("items", Version::V1_12_2, target, item);
-	(older != item).then_some((older.0 as i16, older.1 as i16))
+	numeric::older_item(Version::V1_12_2, target, id, damage).filter(|older| *older != (id, damage))
 }
 
 pub(super) fn item_pair_back(target: Version, [id, damage]: [i32; 2]) -> [i32; 2] {

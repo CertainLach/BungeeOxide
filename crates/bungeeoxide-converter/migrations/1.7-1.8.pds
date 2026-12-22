@@ -215,3 +215,103 @@ namespace(play) {
 };
 
 updated(slot, up: custom(legacy_slot_1_8), down: custom(slot_1_7));
+
+registry(entity_type) {
+	added(endermite, down: silverfish);
+	added(guardian, down: squid);
+	added(mob, down: drop);
+	added(monster, down: drop);
+	added(rabbit, down: chicken);
+};
+
+registry(object) {
+	added(armor_stand, down: drop);
+};
+
+registry(block) {
+	added(acacia_door, down: wooden_door(metadata: ./metadata));
+	added(acacia_fence, down: fence(metadata: ./metadata));
+	added(acacia_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(barrier, down: glass);
+	added(birch_door, down: wooden_door(metadata: ./metadata));
+	added(birch_fence, down: fence(metadata: ./metadata));
+	added(birch_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(dark_oak_door, down: wooden_door(metadata: ./metadata));
+	added(dark_oak_fence, down: fence(metadata: ./metadata));
+	added(dark_oak_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(daylight_detector_inverted, down: daylight_detector(metadata: ./metadata));
+	added(double_stone_slab2, down: double_stone_slab(metadata: 1));
+	added(iron_trapdoor, down: trapdoor(metadata: ./metadata));
+	added(jungle_door, down: wooden_door(metadata: ./metadata));
+	added(jungle_fence, down: fence(metadata: ./metadata));
+	added(jungle_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(prismarine(metadata: 1), down: stonebrick);
+	added(prismarine(metadata: 2..15), down: stonebrick(metadata: 1));
+	added(prismarine, down: stone);
+	added(red_sandstone, down: sandstone(metadata: ./metadata));
+	added(red_sandstone_stairs, down: sandstone_stairs(metadata: ./metadata));
+	added(sea_lantern, down: glowstone);
+	added(slime, down: stained_glass(metadata: 5));
+	added(spruce_door, down: wooden_door(metadata: ./metadata));
+	added(spruce_fence, down: fence(metadata: ./metadata));
+	added(spruce_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(standing_banner, down: standing_sign(metadata: ./metadata));
+	added(stone(metadata: 1..6), down: stone);
+	added(stone_button(metadata: 0), down: lever);
+	added(stone_button(metadata: 13), down: lever(metadata: 14));
+	added(stone_button(metadata: 5), down: lever(metadata: 6));
+	added(stone_button(metadata: 8), down: lever(metadata: 8));
+	added(stone_slab2, down: stone_slab(metadata: ./metadata / 8 * 8 + 1));
+	added(wall_banner, down: wall_sign(metadata: ./metadata));
+	added(wooden_button(metadata: 0), down: lever);
+	added(wooden_button(metadata: 13), down: lever(metadata: 14));
+	added(wooden_button(metadata: 5), down: lever(metadata: 6));
+	added(wooden_button(metadata: 8), down: lever(metadata: 8));
+};
+
+registry(item) {
+	added(acacia_door, down: wooden_door(metadata: ./metadata));
+	added(acacia_fence, down: fence(metadata: ./metadata));
+	added(acacia_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(armor_stand, down: stick);
+	added(banner, down: sign);
+	added(barrier, down: glass);
+	added(birch_door, down: wooden_door(metadata: ./metadata));
+	added(birch_fence, down: fence(metadata: ./metadata));
+	added(birch_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(cooked_mutton, down: cooked_beef);
+	added(cooked_rabbit, down: cooked_chicken);
+	added(dark_oak_door, down: wooden_door(metadata: ./metadata));
+	added(dark_oak_fence, down: fence(metadata: ./metadata));
+	added(dark_oak_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(daylight_detector_inverted, down: daylight_detector(metadata: ./metadata));
+	added(double_stone_slab2, down: stone_slab(metadata: 1));
+	added(iron_trapdoor, down: trapdoor(metadata: ./metadata));
+	added(jungle_door, down: wooden_door(metadata: ./metadata));
+	added(jungle_fence, down: fence(metadata: ./metadata));
+	added(jungle_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(mutton, down: beef);
+	added(potion(metadata: [8203, 8235, 8267, 16395, 16427, 16459]), down: potion);
+	added(prismarine(metadata: 1), down: stonebrick);
+	added(prismarine(metadata: 2..32767), down: stonebrick(metadata: 1));
+	added(prismarine, down: stone);
+	added(prismarine_crystals, down: quartz);
+	added(prismarine_shard, down: quartz);
+	added(rabbit, down: chicken);
+	added(rabbit_foot, down: spider_eye);
+	added(rabbit_hide, down: leather);
+	added(rabbit_stew, down: mushroom_stew);
+	added(red_sandstone, down: sandstone(metadata: ./metadata));
+	added(red_sandstone_stairs, down: sandstone_stairs(metadata: ./metadata));
+	added(sea_lantern, down: glowstone);
+	added(slime, down: stained_glass(metadata: 5));
+	added(spawn_egg(metadata: [30, 67..68, 101]), down: spawn_egg);
+	added(sponge(metadata: 1), down: sponge);
+	added(spruce_door, down: wooden_door(metadata: ./metadata));
+	added(spruce_fence, down: fence(metadata: ./metadata));
+	added(spruce_fence_gate, down: fence_gate(metadata: ./metadata));
+	added(standing_banner, down: standing_sign(metadata: ./metadata));
+	added(stone(metadata: 1..6), down: stone);
+	added(stone_slab2, down: stone_slab(metadata: 1));
+	added(wall_banner, down: wall_sign(metadata: ./metadata));
+};

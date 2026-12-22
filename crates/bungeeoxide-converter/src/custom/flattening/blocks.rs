@@ -1,31 +1,23 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-use crate::generated::convert::Version;
-use crate::registry::{self, Blocks, Names};
+use crate::generated::convert::{Registry, RegistryKey, States, Version};
+use crate::registry;
 
 pub(super) const OLD: Version = Version::V1_12_2;
 pub(super) const FLAT: Version = Version::V1_13;
 pub(super) const LATER: Version = Version::V1_13_1;
 
-pub(super) fn new_blocks() -> &'static Blocks {
-	registry::blocks(FLAT).expect("1.13 blocks")
+pub(super) fn new_states() -> &'static States {
+	RegistryKey::Block.states(FLAT).expect("1.13 blocks")
 }
 
-pub(super) fn later_blocks() -> &'static Blocks {
-	registry::blocks(LATER).expect("1.13.1 blocks")
+pub(super) fn new_blocks() -> &'static Registry {
+	RegistryKey::Block.list(FLAT).expect("1.13 blocks")
 }
 
-pub(super) fn old_blocks() -> &'static Blocks {
-	registry::blocks(OLD).expect("1.12.2 blocks")
-}
-
-pub(super) fn new_items() -> &'static Names {
-	registry::names(FLAT, "items").expect("1.13 items")
-}
-
-pub(super) fn old_items() -> &'static Names {
-	registry::names(OLD, "items").expect("1.12.2 items")
+pub(super) fn new_items() -> &'static Registry {
+	RegistryKey::Item.list(FLAT).expect("1.13 items")
 }
 
 pub(super) fn base(state: &str) -> &str {
@@ -53,13 +45,13 @@ fn axis(facing: &str) -> u8 {
 fn legacy() -> &'static Legacy {
 	static TABLE: OnceLock<Legacy> = OnceLock::new();
 	TABLE.get_or_init(|| {
-		let b = new_blocks();
+		let b = new_states();
 		let exact = |raw: usize| {
 			registry::legacy_block((raw >> 4) as u16, (raw & 15) as u8)
-				.and_then(|s| b.parse_state(s))
+				.and_then(|s| RegistryKey::Block.parse_state(FLAT, s))
 		};
 		let mut up = vec![0; RAW];
-		let mut down = vec![u32::MAX; b.states() as usize];
+		let mut down = vec![u32::MAX; b.len() as usize];
 		let mut by_block: HashMap<u32, Vec<(u32, u32)>> = HashMap::new();
 		let mut by_legacy: HashMap<u32, Vec<(u32, u32)>> = HashMap::new();
 		for raw in (0..RAW).rev() {
@@ -68,10 +60,7 @@ fn legacy() -> &'static Legacy {
 			if down[state as usize] == u32::MAX {
 				down[state as usize] = raw as u32;
 				if let Some(owner) = b.owner(state) {
-					by_block
-						.entry(owner.id)
-						.or_default()
-						.push((state, raw as u32));
+					by_block.entry(owner).or_default().push((state, raw as u32));
 				}
 				by_legacy
 					.entry(raw as u32 >> 4)
@@ -88,20 +77,21 @@ fn legacy() -> &'static Legacy {
 			if *raw != u32::MAX {
 				continue;
 			}
-			let Some(block) = b.owner(state as u32) else {
+			let owner = |s: u32| RegistryKey::Block.owner(FLAT, s);
+			let Some((name, block)) = owner(state as u32) else {
 				*raw = 0;
 				continue;
 			};
-			let target = match by_block.get(&block.id) {
-				Some(c) => Some(c),
-				None => registry::conversions::target("blocks", FLAT, OLD, &block.name)
-					.and_then(|n| b.block(n))
-					.and_then(|t| by_block.get(&t.id)),
-			};
-			let values = block.values(state as u32);
+			let own = |name: &str| by_block.get(&new_blocks().id(name)?);
+			let target = own(name)
+				.or_else(|| own(registry::conversions::target("blocks", FLAT, OLD, name)?));
+			let values: Vec<_> = block.values(state as u32).collect();
 			let identity = values.iter().filter(|v| IDENTITY.contains(&v.0)).count();
 			let score = |s: u32| {
-				let theirs = b.owner(s).map(|o| o.values(s)).unwrap_or_default();
+				let theirs: Vec<_> = owner(s)
+					.into_iter()
+					.flat_map(|(_, o)| o.values(s))
+					.collect();
 				let mut ident = 0;
 				let mut total = 0;
 				for (k, v) in &values {
@@ -139,13 +129,13 @@ fn legacy() -> &'static Legacy {
 pub(super) fn flat_block(id: u32) -> Option<u32> {
 	let id = u16::try_from(id).ok()?;
 	let state = (0..16).find_map(|meta| registry::legacy_block(id, meta))?;
-	new_blocks().block(base(state)).map(|b| b.id)
+	new_blocks().id(base(state))
 }
 
 pub(super) fn legacy_block(id: u32) -> Option<u32> {
-	let block = new_blocks().list.get(id as usize)?;
-	let old = raw_of_state(block.default) >> 4;
-	(old != 0 || block.name.ends_with("air") || block.name == "structure_void").then_some(old)
+	let name = new_blocks().name(id)?;
+	let old = raw_of_state(new_states().entry(id)?.default.into()) >> 4;
+	(old != 0 || name.ends_with("air") || name == "structure_void").then_some(old)
 }
 
 pub(super) fn state_of_raw(raw: u32) -> u32 {
@@ -168,15 +158,13 @@ pub(super) fn packed_of_state(state: u32) -> i32 {
 
 pub(super) fn block_of_legacy(id: i32) -> i32 {
 	let state = state_of_raw((id.max(0) as u32) << 4);
-	new_blocks().owner(state).map_or(0, |b| b.id as i32)
+	new_states().owner(state).map_or(0, |id| id as i32)
 }
 
 pub(super) fn legacy_of_block(id: i32) -> i32 {
-	let b = new_blocks();
-	let Some(block) = b.list.get(id.max(0) as usize) else {
-		return 0;
-	};
-	(raw_of_state(block.default) >> 4) as i32
+	new_states()
+		.entry(id.max(0) as u32)
+		.map_or(0, |b| (raw_of_state(b.default.into()) >> 4) as i32)
 }
 
 pub(super) fn later_states() -> &'static [u32] {
@@ -195,31 +183,33 @@ pub(super) fn state_earlier(state: u32) -> u32 {
 	earlier_states().get(state as usize).copied().unwrap_or(0)
 }
 
-fn block_remap(id: i32, from: &Blocks, to: &Blocks) -> i32 {
-	from.list
-		.get(id.max(0) as usize)
-		.and_then(|b| to.block(&b.name))
-		.map_or(0, |b| b.id as i32)
+fn block_remap(id: i32, from: Version, to: Version) -> i32 {
+	RegistryKey::Block
+		.name_of(from, id.max(0))
+		.and_then(|name| RegistryKey::Block.id_of(to, name))
+		.unwrap_or(0)
 }
 
 pub(super) fn block_later(id: i32) -> i32 {
-	block_remap(id, new_blocks(), later_blocks())
+	block_remap(id, FLAT, LATER)
 }
 
 pub(super) fn block_earlier(id: i32) -> i32 {
-	block_remap(id, later_blocks(), new_blocks())
+	block_remap(id, LATER, FLAT)
 }
 
 pub(super) fn item_later(id: i32) -> Option<i32> {
-	registry::remap_name("items", FLAT, LATER, id.max(0) as u32).map(|i| i as i32)
+	RegistryKey::Item.remap_id(FLAT, LATER, id.max(0))
 }
 
 pub(super) fn item_earlier(id: i32) -> Option<i32> {
-	registry::remap_name("items", LATER, FLAT, id.max(0) as u32).map(|i| i as i32)
+	RegistryKey::Item.remap_id(LATER, FLAT, id.max(0))
 }
 
 pub(super) fn biome_valid(id: u8) -> bool {
-	registry::names(FLAT, "biomes").is_some_and(|n| n.name(id as u32).is_some())
+	RegistryKey::WorldgenBiome
+		.name_of(FLAT, id.into())
+		.is_some()
 }
 
 pub(super) const DYES: [&str; 16] = [

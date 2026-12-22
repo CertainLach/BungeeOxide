@@ -38,6 +38,7 @@ pub mod login;
 pub mod play;
 pub mod position;
 pub mod position_option;
+pub mod registry;
 pub mod slot;
 pub mod slot_array_inline_i16;
 pub mod slot_default;

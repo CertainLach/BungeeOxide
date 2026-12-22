@@ -4,9 +4,8 @@ use std::sync::{Mutex, OnceLock};
 use ::bungeeoxide_nbt::Entry;
 use ::bungeeoxide_nbt::Payload as P;
 
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Result, unconvertible};
-use crate::registry;
 
 pub(super) const BLOCKS: usize = 4096;
 
@@ -163,13 +162,16 @@ fn blocks(version: Version) -> &'static Blocks {
 		.lock()
 		.expect("block cache poisoned");
 	map.entry(version).or_insert_with(|| {
-		let b = registry::blocks(version);
 		let air = ["air", "cave_air", "void_air"]
 			.iter()
-			.filter_map(|n| b.and_then(|b| b.block(n)).map(|x| x.default))
+			.filter_map(|n| RegistryKey::Block.default_state(version, n))
 			.collect();
 		Box::leak(Box::new(Blocks {
-			global_bits: bits_for(b.map_or(1 << 15, |b| b.states() as usize)),
+			global_bits: bits_for(
+				RegistryKey::Block
+					.states(version)
+					.map_or(1 << 15, |b| b.len() as usize),
+			),
 			air,
 		}))
 	})

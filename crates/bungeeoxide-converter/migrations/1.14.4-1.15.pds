@@ -27,3 +27,59 @@ namespace(play) {
 
 	};
 };
+
+registry(item) {
+	added(bee_nest, down: yellow_shulker_box);
+	added(bee_spawn_egg, down: ocelot_spawn_egg);
+	added(beehive, down: barrel);
+	added(honey_block, down: slime_block);
+	added(honey_bottle, down: dragon_breath);
+	added(honeycomb, down: sunflower);
+	added(honeycomb_block, down: horn_coral_block);
+};
+
+registry(entity_type) {
+	added(bee, down: pufferfish);
+};
+
+registry(particle_type) {
+	added(dripping_honey, down: dripping_lava);
+	added(falling_honey, down: falling_lava);
+	added(falling_nectar, down: falling_water);
+	added(landing_honey, down: landing_lava);
+};
+
+registry(sound_event) {
+	added("block.beehive.drip", down: "entity.slime.squish");
+	added("block.beehive.enter", down: "entity.slime.death");
+	added("block.beehive.exit", down: "entity.slime.death_small");
+	added("block.beehive.shear", down: "block.wool.hit");
+	added("block.beehive.work", down: "entity.parrot.fly");
+	added("block.honey_block.break", down: "block.slime_block.break");
+	added("block.honey_block.fall", down: "block.slime_block.fall");
+	added("block.honey_block.hit", down: "block.slime_block.hit");
+	added("block.honey_block.place", down: "block.slime_block.place");
+	added("block.honey_block.slide", down: "block.slime_block.fall");
+	added("block.honey_block.step", down: "block.slime_block.step");
+	added("entity.bee.death", down: "entity.creeper.death");
+	added("entity.bee.hurt", down: "entity.bat.hurt");
+	added("entity.bee.loop", down: "entity.parrot.fly");
+	added("entity.bee.loop_aggressive", down: "entity.enderman.scream");
+	added("entity.bee.pollinate", down: "entity.parrot.fly");
+	added("entity.bee.sting", down: "entity.phantom.bite");
+	added("entity.iron_golem.damage", down: "entity.item.break");
+	added("entity.iron_golem.repair", down: "entity.iron_golem.step");
+	added("item.honey_bottle.drink", down: "entity.generic.drink");
+	removed("entity.parrot.imitate.enderman", up: "entity.enderman.ambient");
+	removed("entity.parrot.imitate.panda", up: "entity.panda.ambient");
+	removed("entity.parrot.imitate.polar_bear", up: "entity.polar_bear.ambient");
+	removed("entity.parrot.imitate.wolf", up: "entity.wolf.ambient");
+	removed("entity.parrot.imitate.zombie_pigman", up: "entity.zombie_pigman.ambient");
+};
+
+registry(block) {
+	added(bee_nest, down: yellow_shulker_box);
+	added(beehive, down: barrel);
+	added(honey_block, down: slime_block);
+	added(honeycomb_block, down: horn_coral_block);
+};

@@ -1,0 +1,166 @@
+import type { Source } from "./mcdata.ts";
+import { Doc, format, NAME, quoted, showValues, split, unquoted, Values } from "./registry-syntax.ts";
+
+type List = { name: string; kind: string; from?: string; until?: string };
+type Properties = [name: string, values: string[]][];
+type Entry = [id: number, name: string, properties?: Properties, defaults?: Values];
+type Named = { id: number; name: string; type?: string };
+type StateList = { name: string; type: string; num_values: number; values?: string[] };
+type Block = Named & { minStateId: number; maxStateId: number; defaultState: number; states?: StateList[] };
+export type BlockStates = { id: number; name: string; first: number; last: number; fallback: number; properties: Properties };
+export type Entries = Map<string, Map<string, string[]>>;
+
+export const LISTS: List[] = [
+	{ name: "block", kind: "blocks", from: "1.13" },
+	{ name: "item", kind: "items", from: "1.13" },
+	{ name: "mob_effect", kind: "effects" },
+	{ name: "entity_type", kind: "entities" },
+	{ name: "object", kind: "objects" },
+	{ name: "particle_type", kind: "particles" },
+	{ name: "sound_event", kind: "sounds" },
+	{ name: "enchantment", kind: "enchantments", until: "1.20.5" },
+	{ name: "worldgen/biome", kind: "biomes", until: "1.16.1" },
+];
+
+const OBJECTS: Record<number, string> = {
+	11: "chest_minecart",
+	12: "furnace_minecart",
+	74: "falling_dragon_egg",
+	92: "tipped_arrow",
+};
+
+export const place = (registry: string) => LISTS.findIndex((l) => l.name === registry);
+
+const LIST = new RegExp(String.raw`^registry\((${NAME})(, metadata: true)?\) => \[\n([\s\S]*?)^\];\n`, "gm");
+
+export const compareVersions = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+
+const listed = ({ from, until }: List, version: string) =>
+	!(from && compareVersions(version, from) < 0) && !(until && compareVersions(version, until) > 0);
+
+export function readIfExists(path: string): string {
+	try {
+		return Deno.readTextFileSync(path);
+	} catch (e) {
+		if (e instanceof Deno.errors.NotFound) return "";
+		throw e;
+	}
+}
+
+export function canonicalNames(aliases: string): (kind: string, name: string) => string {
+	const known = new Map(
+		Deno.readTextFileSync(aliases).split("\n").filter(Boolean).map((l) => l.split("\t")).map(([kind, name, to]) => [`${kind} ${name}`, to]),
+	);
+	return (kind, name) => {
+		if (kind === "sounds") return name;
+		return known.get(`${kind === "objects" ? "entities" : kind} ${name}`) ?? name.replace(/(?<=.)[A-Z]/g, "_$&").toLowerCase();
+	};
+}
+
+export function parseLists(text: string): Map<string, Entries | undefined> {
+	return new Map([...text.matchAll(LIST)].map(([, registry, metadata, body]) => {
+		if (metadata) return [unquoted(registry), undefined];
+		const entries = split(body, 0, body.length, ",").filter((e) => !/^\d+$/.test(e.text)).map(({ text }): [string, Map<string, string[]>] => {
+			const properties = [...text.matchAll(/(\w+):\s*\[([^\]]*)\]/g)];
+			return [
+				unquoted(text.match(NAME)![0]),
+				new Map(properties.map(([, name, values]) => [name, values.match(new RegExp(NAME, "g"))!.map(unquoted)])),
+			];
+		});
+		return [unquoted(registry), new Map(entries)];
+	}));
+}
+
+function entry([, name, properties = [], defaults = []]: Entry): Doc {
+	if (!properties.length) return quoted(name);
+	const items: Doc[] = properties.map(([property, items]) => ({ open: `${property}: [`, items, close: "]" }));
+	if (defaults.length) items.push({ open: "default: (", items: defaults.map((v) => showValues([v])), close: ")" });
+	return { open: `${quoted(name)}(`, items, close: ")" };
+}
+
+export function withList(text: string, registry: string, entries: Entry[]): string {
+	let next = 0;
+	const lines = entries.toSorted(([a], [b]) => a - b).flatMap((e) => {
+		const jump = e[0] === next ? [] : [`\t${e[0]},\n`];
+		next = e[0] + 1;
+		return [...jump, `\t${format(entry(e), 1)},\n`];
+	});
+	const list = `registry(${quoted(registry)}) => [\n${lines.join("")}];\n`;
+	const lists = [...text.matchAll(LIST)];
+	const old = lists.find(([, name]) => unquoted(name) === registry);
+	if (old) return text.slice(0, old.index) + list + text.slice(old.index + old[0].length);
+	const after = lists.find(([, name]) => place(unquoted(name)) > place(registry));
+	if (after) return `${text.slice(0, after.index)}${list}\n${text.slice(after.index)}`;
+	return text ? `${text}\n${list}` : list;
+}
+
+export function writeLists(dir: string, version: string, entries: (list: List) => Entry[] | undefined) {
+	const path = `${dir}/${version}.pds`;
+	const old = readIfExists(path);
+	let text = old;
+	for (const list of LISTS) {
+		const found = listed(list, version) ? entries(list) : undefined;
+		if (found?.length) text = withList(text, list.name, found);
+	}
+	if (text !== old) Deno.writeTextFileSync(path, text);
+}
+
+export const stateValues = (s: StateList) =>
+	s.type === "bool" ? ["true", "false"] : s.values ?? [...Array(s.num_values).keys()].map(String);
+
+export function blockEntries(version: string, blocks: BlockStates[]): Entry[] {
+	let next = 0;
+	return blocks.toSorted((a, b) => a.id - b.id).map(({ id, name, first, last, fallback, properties }, i) => {
+		const count = properties.reduce((n, [, values]) => n * values.length, 1);
+		if (id !== i) throw new Error(`${version}: block ${name} has id ${id}, expected ${i}`);
+		if (first !== next || last !== first + count - 1) {
+			throw new Error(`${version}: ${name} has states ${first} to ${last}, expected ${next} to ${next + count - 1} from its properties`);
+		}
+		if (fallback < first || fallback > last) throw new Error(`${version}: default state ${fallback} of ${name} is not one of its own`);
+		next = last + 1;
+		let state = fallback - first;
+		const defaults: Values = [];
+		for (const [property, values] of properties.toReversed()) {
+			const at = state % values.length;
+			state = Math.floor(state / values.length);
+			if (at) defaults.unshift([property, values[at]]);
+		}
+		return [id, name, properties, defaults];
+	});
+}
+
+function fromData(version: string, kind: string, data: Named[], canonical: (kind: string, name: string) => string): Entry[] {
+	if (kind === "blocks") {
+		return blockEntries(version, (data as Block[]).map((b) => ({
+			id: b.id,
+			name: canonical(kind, b.name),
+			first: b.minStateId,
+			last: b.maxStateId,
+			fallback: b.defaultState,
+			properties: (b.states ?? []).map((s) => [s.name, stateValues(s)]),
+		})));
+	}
+	const own = data.filter(({ type }) => kind === "objects" ? type === "object" : kind !== "entities" || type !== "object");
+	const first = kind === "sounds" ? Math.min(...own.map((x) => x.id)) : 0;
+	const entries = own.map(({ id, name }): Entry => [id - first, kind === "objects" && OBJECTS[id] || canonical(kind, name)]);
+	return kind === "items" && !entries.some(([id]) => id === 0) ? [[0, "air"], ...entries] : entries;
+}
+
+export async function importLists(
+	source: Source,
+	paths: Record<string, Record<string, string>>,
+	versions: string[],
+	aliases: string,
+	dir: string,
+) {
+	const canonical = canonicalNames(aliases);
+	for (const version of versions) {
+		const data = new Map<string, Named[]>();
+		for (const { kind } of LISTS.filter((l) => listed(l, version))) {
+			const file = kind === "objects" ? "entities" : kind;
+			const folder = paths[version]?.[file];
+			if (folder) data.set(kind, await source.json(`${folder}/${file}.json`) as Named[]);
+		}
+		writeLists(dir, version, ({ kind }) => data.has(kind) ? fromData(version, kind, data.get(kind)!, canonical) : undefined);
+	}
+}

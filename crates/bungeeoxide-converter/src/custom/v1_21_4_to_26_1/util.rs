@@ -1,7 +1,5 @@
-use crate::generated::convert::Version;
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
-use crate::registry;
 
 pub fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
@@ -34,11 +32,6 @@ pub fn recode<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	de: impl Fn(&mut Input) -> crate::pds::Result<B, F>,
 ) -> Result<B> {
 	decode(&encode(a, ser)?, de)
-}
-
-pub fn remap(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	registry::remap_name(kind, from, to, u32::try_from(id).ok()?)
-		.and_then(|v| i32::try_from(v).ok())
 }
 
 pub fn read_varint(data: &[u8], at: &mut usize) -> Result<i32> {

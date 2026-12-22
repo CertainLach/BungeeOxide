@@ -6,7 +6,7 @@ use super::util::{encode, recode};
 use super::{chunk, hash, text, world};
 use crate::Session;
 use crate::custom::ids::{BlockState, EffectId, EntityType, ItemId};
-use crate::generated::convert::{Version, v1_21_4 as a, v1_21_5 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
 use std::collections::HashMap;
@@ -196,9 +196,9 @@ pub fn late_experience_orb_up_1_21_5(
 	p: a::play_to_client_packet_spawn_entity_experience_orb::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let r#type = crate::registry::names(NEW, "entities")
-		.and_then(|n| n.id("experience_orb"))
-		.unwrap_or(0) as i32;
+	let r#type = RegistryKey::EntityType
+		.id_of(NEW, "experience_orb")
+		.unwrap_or(0);
 	world::spawned(cx, p.entity_id, NEW, r#type);
 	let uuid = 0x7064_7332_0000_4000_8000_0000_0000_0000u128
 		| (p.entity_id as u32 as u128)
@@ -480,7 +480,7 @@ pub fn late_entity_status_up_1_21_5(
 		30 => ("item.shield.break", 0.8),
 		_ => return Ok(vec![b::play_to_client_packet::Ty::EntityStatus(p)]),
 	};
-	let Some(id) = remap::sound_id(NEW, sound) else {
+	let Some(id) = RegistryKey::SoundEvent.id_of(NEW, sound) else {
 		return Ok(vec![]);
 	};
 	let seed = (p.entity_id as i64).wrapping_mul(0x5DEECE66D) ^ 0x2545F491;
@@ -1167,7 +1167,7 @@ fn particle_up(p: a::particle::Ty) -> Result<b::particle::Ty> {
 		A::BlockCrumble(s) => B::BlockCrumble(state(s)?),
 		A::Item(s) => B::Item(slot_up(s)?),
 		other => super::components::retag(
-			|t| super::util::remap("particles", OLD, NEW, t),
+			|t| RegistryKey::ParticleType.remap_id(OLD, NEW, t),
 			&other,
 			a::particle::serialize,
 			b::particle::deserialize,
@@ -1232,11 +1232,11 @@ fn value_up(v: a::entity_metadata_entry_value::Ty) -> Result<b::entity_metadata_
 }
 
 fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
-	let item = match crate::registry::names(NEW, "items").and_then(|n| n.id("saddle")) {
+	let item = match RegistryKey::Item.id_of(NEW, "saddle") {
 		Some(id) if on => b::slot::Ty::Default(
 			1,
 			b::slot_default::Ty {
-				item_id: ItemId(id as i32),
+				item_id: ItemId(id),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: Vec::new(),
@@ -1488,7 +1488,7 @@ fn particle_down(p: b::particle::Ty) -> Result<a::particle::Ty> {
 		B::BlockCrumble(s) => A::BlockCrumble(state(s)?),
 		B::Item(s) => A::Item(slot_down(s)?),
 		other => super::components::retag(
-			|t| super::util::remap("particles", NEW, OLD, t),
+			|t| RegistryKey::ParticleType.remap_id(NEW, OLD, t),
 			&other,
 			b::particle::serialize,
 			a::particle::deserialize,

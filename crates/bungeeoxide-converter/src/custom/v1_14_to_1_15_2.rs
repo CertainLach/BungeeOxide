@@ -2,10 +2,12 @@ use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
 use super::v1_13_2_to_1_14::{
-	Bytes, entity_name, entry_14, is_living, item, read_states, remap, state, statistic,
-	world_event, write_states,
+	Bytes, entity_name, entry_14, is_living, item, read_states, state, statistic, world_event,
+	write_states,
 };
-use crate::generated::convert::{Root, Version, v1_14, v1_14_1, v1_14_3, v1_14_4, v1_15};
+use crate::generated::convert::{
+	RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_3, v1_14_4, v1_15,
+};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -194,7 +196,9 @@ pub fn village_slot_1_14_4(s: Slot, _cx: &mut Session) -> Result<Slot> {
 }
 
 fn particle_data(id: i32, data: P14, from: Version, to: Version) -> Result<(i32, P14)> {
-	let id = remap("particles", from, to, id).ok_or(Error::Dropped)?;
+	let id = RegistryKey::ParticleType
+		.remap_id(from, to, id)
+		.ok_or(Error::Dropped)?;
 	Ok((
 		id,
 		match data {
@@ -272,7 +276,7 @@ pub fn village_spawn_entity_living_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	let Some(ty) = remap("entities", OLD, NEW, p.r#type.0) else {
+	let Some(ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, ty);
@@ -325,7 +329,7 @@ pub fn village_spawn_entity_living_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
+	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, p.r#type.0);
@@ -378,7 +382,7 @@ pub fn village_spawn_entity_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	let Some(ty) = remap("entities", OLD, NEW, p.r#type.0) else {
+	let Some(ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, ty);
@@ -400,7 +404,7 @@ pub fn village_spawn_entity_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	let Some(ty) = remap("entities", NEW, OLD, p.r#type.0) else {
+	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, p.r#type.0);
@@ -715,9 +719,15 @@ fn tags(
 	from: Version,
 	to: Version,
 ) -> v1_14::play_to_client_packet_tags::Ty {
-	retag(&mut p.block_tags, |id| remap("blocks", from, to, id));
-	retag(&mut p.item_tags, |id| remap("items", from, to, id));
-	retag(&mut p.entity_tags, |id| remap("entities", from, to, id));
+	retag(&mut p.block_tags, |id| {
+		RegistryKey::Block.remap_id(from, to, id)
+	});
+	retag(&mut p.item_tags, |id| {
+		RegistryKey::Item.remap_id(from, to, id)
+	});
+	retag(&mut p.entity_tags, |id| {
+		RegistryKey::EntityType.remap_id(from, to, id)
+	});
 	p
 }
 

@@ -116,8 +116,7 @@ pub fn nether_edit_book_1_17(
 	v: new::play_to_server_packet_edit_book::Ty,
 	_cx: &mut Session,
 ) -> Result<old::play_to_server_packet_edit_book::Ty> {
-	let Some(id) = registry::names(Version::V1_17, "items").and_then(|n| n.id("writable_book"))
-	else {
+	let Some(id) = RegistryKey::Item.id_of(Version::V1_17, "writable_book") else {
 		return unconvertible("1.17 has no writable_book item");
 	};
 	let mut pages: Vec<String> = v.pages.into_iter().take(200).collect();

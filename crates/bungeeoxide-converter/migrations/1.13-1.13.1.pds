@@ -72,3 +72,19 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(dead_brain_coral, down: dead_brain_coral_block);
+	added(dead_bubble_coral, down: dead_bubble_coral_block);
+	added(dead_fire_coral, down: dead_fire_coral_block);
+	added(dead_horn_coral, down: dead_horn_coral_block);
+	added(dead_tube_coral, down: dead_tube_coral_block);
+};
+
+registry(block) {
+	added(dead_brain_coral, down: brain_coral);
+	added(dead_bubble_coral, down: bubble_coral);
+	added(dead_fire_coral, down: fire_coral);
+	added(dead_horn_coral, down: horn_coral);
+	added(dead_tube_coral, down: tube_coral);
+};

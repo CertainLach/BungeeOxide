@@ -5,3 +5,7 @@ updated(entityMetadataItem) {
 		};
 	};
 };
+
+registry(item) {
+	added(record_wait, down: record_13);
+};

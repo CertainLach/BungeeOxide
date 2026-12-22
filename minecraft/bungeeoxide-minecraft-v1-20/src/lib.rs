@@ -44,6 +44,7 @@ pub mod particle_data_v41_destination;
 pub mod particle_data_v41_entity_eye_height;
 pub mod particle_data_v41_entity_id;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod view;
 

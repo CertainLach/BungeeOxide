@@ -51,3 +51,38 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(anvil, down: iron_block);
+	added(beacon, down: glass);
+	added(carrots, down: wheat(metadata: ./metadata));
+	added(cobblestone_wall, down: fence);
+	added(command_block, down: stone);
+	added(flower_pot, down: air);
+	added(potatoes, down: wheat(metadata: ./metadata));
+	added(skull, down: air);
+	added(wooden_button, down: stone_button(metadata: ./metadata));
+};
+
+registry(item) {
+	added(anvil, down: iron_block);
+	added(baked_potato, down: bread);
+	added(beacon, down: glass);
+	added(carrot, down: apple);
+	added(carrot_on_a_stick, down: fishing_rod);
+	added(carrots, down: wheat_seeds);
+	added(cobblestone_wall, down: fence);
+	added(command_block, down: stone);
+	added(flower_pot, down: brick);
+	added(golden_carrot, down: golden_apple);
+	added(item_frame, down: painting);
+	added(map, down: filled_map);
+	added(nether_star, down: diamond);
+	added(poisonous_potato, down: apple);
+	added(potato, down: apple);
+	added(potatoes, down: wheat_seeds);
+	added(pumpkin_pie, down: cookie);
+	added(skull, down: bone);
+	added(spawn_egg(metadata: 65..66), down: spawn_egg(metadata: 90));
+	added(wooden_button, down: stone_button);
+};

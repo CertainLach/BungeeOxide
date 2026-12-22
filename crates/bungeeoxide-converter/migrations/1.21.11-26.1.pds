@@ -200,3 +200,85 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(golden_dandelion, down: dandelion);
+};
+
+registry(particle_type) {
+	added(pause_mob_growth, down: drop);
+	added(reset_mob_growth, down: drop);
+};
+
+registry(sound_event) {
+	added("block.note_block.trumpet", down: "block.note_block.didgeridoo");
+	added("block.note_block.trumpet_exposed", down: "block.note_block.didgeridoo");
+	added("block.note_block.trumpet_oxidized", down: "block.note_block.didgeridoo");
+	added("block.note_block.trumpet_weathered", down: "block.note_block.didgeridoo");
+	added("entity.baby_cat.ambient", down: "entity.cat.ambient");
+	added("entity.baby_cat.beg_for_food", down: "entity.cat.beg_for_food");
+	added("entity.baby_cat.death", down: "entity.cat.death");
+	added("entity.baby_cat.eat", down: "entity.cat.eat");
+	added("entity.baby_cat.hiss", down: "entity.cat.hiss");
+	added("entity.baby_cat.hurt", down: "entity.cat.hurt");
+	added("entity.baby_cat.purr", down: "entity.cat.purr");
+	added("entity.baby_cat.purreow", down: "entity.cat.purreow");
+	added("entity.baby_cat.stray_ambient", down: "entity.cat.stray_ambient");
+	added("entity.baby_chicken.ambient", down: "entity.chicken.ambient");
+	added("entity.baby_chicken.death", down: "entity.chicken.death");
+	added("entity.baby_chicken.hurt", down: "entity.chicken.hurt");
+	added("entity.baby_chicken.step", down: "entity.chicken.step");
+	added("entity.baby_horse.ambient", down: "entity.horse.ambient");
+	added("entity.baby_horse.angry", down: "entity.horse.angry");
+	added("entity.baby_horse.breathe", down: "entity.horse.breathe");
+	added("entity.baby_horse.death", down: "entity.horse.death");
+	added("entity.baby_horse.eat", down: "entity.horse.eat");
+	added("entity.baby_horse.hurt", down: "entity.horse.hurt");
+	added("entity.baby_horse.land", down: "entity.horse.land");
+	added("entity.baby_horse.step", down: "entity.horse.step");
+	added("entity.baby_pig.ambient", down: "entity.pig.ambient");
+	added("entity.baby_pig.death", down: "entity.pig.death");
+	added("entity.baby_pig.eat", down: "entity.pig.ambient");
+	added("entity.baby_pig.hurt", down: "entity.pig.hurt");
+	added("entity.baby_pig.step", down: "entity.pig.step");
+	added("entity.baby_wolf.ambient", down: "entity.wolf.ambient");
+	added("entity.baby_wolf.death", down: "entity.wolf.death");
+	added("entity.baby_wolf.growl", down: "entity.wolf.growl");
+	added("entity.baby_wolf.hurt", down: "entity.wolf.hurt");
+	added("entity.baby_wolf.pant", down: "entity.wolf.pant");
+	added("entity.baby_wolf.step", down: "entity.wolf.step");
+	added("entity.baby_wolf.whine", down: "entity.wolf.whine");
+	added("entity.cat_royal.ambient", down: "entity.cat.ambient");
+	added("entity.cat_royal.beg_for_food", down: "entity.cat.beg_for_food");
+	added("entity.cat_royal.death", down: "entity.cat.death");
+	added("entity.cat_royal.eat", down: "entity.cat.eat");
+	added("entity.cat_royal.hiss", down: "entity.cat.hiss");
+	added("entity.cat_royal.hurt", down: "entity.cat.hurt");
+	added("entity.cat_royal.purr", down: "entity.cat.purr");
+	added("entity.cat_royal.purreow", down: "entity.cat.purreow");
+	added("entity.cat_royal.stray_ambient", down: "entity.cat.stray_ambient");
+	added("entity.chicken_picky.ambient", down: "entity.chicken.ambient");
+	added("entity.chicken_picky.death", down: "entity.chicken.death");
+	added("entity.chicken_picky.hurt", down: "entity.chicken.hurt");
+	added("entity.cow_moody.ambient", down: "entity.cow.ambient");
+	added("entity.cow_moody.death", down: "entity.cow.death");
+	added("entity.cow_moody.hurt", down: "entity.cow.hurt");
+	added("entity.cow_moody.step", down: "entity.cow.step");
+	added("entity.pig.eat", down: "entity.pig.ambient");
+	added("entity.pig_big.ambient", down: "entity.pig.ambient");
+	added("entity.pig_big.death", down: "entity.pig.death");
+	added("entity.pig_big.eat", down: "entity.pig.ambient");
+	added("entity.pig_big.hurt", down: "entity.pig.hurt");
+	added("entity.pig_mini.ambient", down: "entity.pig.ambient");
+	added("entity.pig_mini.death", down: "entity.pig.death");
+	added("entity.pig_mini.eat", down: "entity.pig.ambient");
+	added("entity.pig_mini.hurt", down: "entity.pig.hurt");
+	added("item.golden_dandelion.unuse", down: "item.bone_meal.use");
+	added("item.golden_dandelion.use", down: "item.bone_meal.use");
+};
+
+registry(block) {
+	added(golden_dandelion, down: dandelion);
+	added(potted_golden_dandelion, down: potted_dandelion);
+	converted(instrument, down: (trumpet: harp, trumpet_exposed: harp, trumpet_oxidized: harp, trumpet_weathered: harp));
+};

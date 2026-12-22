@@ -4,7 +4,7 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Paylo
 
 use super::chat_types;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Version as V, v1_13_2, v1_17_1};
+use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -149,7 +149,7 @@ impl World {
 	}
 
 	fn spawned(&mut self, entity: i32, version: V, ty: i32) {
-		if let Some(name) = registry::names(version, "entities").and_then(|n| n.name(ty as u32)) {
+		if let Some(name) = RegistryKey::EntityType.name_of(version, ty) {
 			self.entities.insert(entity, name.to_owned());
 		}
 	}
@@ -265,16 +265,9 @@ fn take<'a>(data: &'a [u8], at: &mut usize, n: usize) -> Result<&'a [u8]> {
 	Ok(s)
 }
 
-fn item(from: V, to: V, id: i32) -> Option<i32> {
-	if id == 0 {
-		return Some(0);
-	}
-	registry::remap_name("items", from, to, id as u32).map(|v| v as i32)
-}
-
 fn slot(from: V, to: V, v: Slot) -> Slot {
 	match v {
-		Slot::True(mut s) => match item(from, to, s.item_id.0) {
+		Slot::True(mut s) => match RegistryKey::Item.remap_id(from, to, s.item_id.0) {
 			Some(id) => {
 				s.item_id = ItemId(id);
 				Slot::True(s)
@@ -285,30 +278,8 @@ fn slot(from: V, to: V, v: Slot) -> Slot {
 	}
 }
 
-fn entity_type(from: V, to: V, id: i32) -> Option<i32> {
-	registry::remap_name("entities", from, to, id as u32).map(|v| v as i32)
-}
-
 fn state(from: V, to: V, id: i32) -> i32 {
 	registry::remap_state(from, to, id as u32) as i32
-}
-
-fn block(from: V, to: V, id: i32) -> Option<i32> {
-	named("blocks", from, to, id)
-}
-
-fn named(kind: &str, from: V, to: V, id: i32) -> Option<i32> {
-	registry::remap_name(kind, from, to, id as u32).map(|v| v as i32)
-}
-
-fn particle_name(version: V, id: i32) -> Option<&'static str> {
-	registry::names(version, "particles")?.name(id as u32)
-}
-
-fn particle_id(version: V, name: &str) -> Option<i32> {
-	registry::names(version, "particles")?
-		.id(name)
-		.map(|v| v as i32)
 }
 
 #[derive(Clone, Copy)]
@@ -427,34 +398,32 @@ fn write_data(from: V, to: V, name: &str, data: Data) -> Result<Option<Vec<u8>>>
 }
 
 fn particle_data(from: V, to: V, id: i32, data: &[u8]) -> Result<Option<(i32, Vec<u8>)>> {
-	let Some(name) = particle_name(from, id) else {
+	let Some(name) = RegistryKey::ParticleType.name_of(from, id) else {
 		return Ok(None);
 	};
 	let source = read_data(from, name, data)?;
 	let target = match (name, &source) {
-		("barrier" | "light", _) if particle_id(to, name).is_none() => {
-			let Some(marker) = particle_id(to, "block_marker") else {
+		("barrier" | "light", _) if RegistryKey::ParticleType.id_of(to, name).is_none() => {
+			let Some(marker) = RegistryKey::ParticleType.id_of(to, "block_marker") else {
 				return Ok(None);
 			};
-			let state = registry::blocks(to)
-				.and_then(|b| b.block(name))
-				.map_or(0, |b| b.default as i32);
+			let state = RegistryKey::Block.default_state(to, name).unwrap_or(0);
 			let mut out = Vec::new();
-			write_varint(&mut out, state);
+			write_varint(&mut out, state as i32);
 			return Ok(Some((marker, out)));
 		}
-		("block_marker", Data::State(s)) if particle_id(to, name).is_none() => {
-			let light = registry::blocks(from)
-				.and_then(|b| b.owner(*s as u32))
-				.is_some_and(|b| b.name == "light");
-			particle_id(to, if light { "light" } else { "barrier" })
+		("block_marker", Data::State(s)) if RegistryKey::ParticleType.id_of(to, name).is_none() => {
+			let light = RegistryKey::Block
+				.owner(from, *s as u32)
+				.is_some_and(|(name, _)| name == "light");
+			RegistryKey::ParticleType.id_of(to, if light { "light" } else { "barrier" })
 		}
-		_ => named("particles", from, to, id),
+		_ => RegistryKey::ParticleType.remap_id(from, to, id),
 	};
 	let Some(target) = target else {
 		return Ok(None);
 	};
-	let Some(target_name) = particle_name(to, target) else {
+	let Some(target_name) = RegistryKey::ParticleType.name_of(to, target) else {
 		return Ok(None);
 	};
 	Ok(write_data(from, to, target_name, source)?.map(|d| (target, d)))
@@ -480,18 +449,18 @@ fn particle<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 }
 
 fn sound(from: V, to: V, id: i32) -> Result<i32> {
-	named("sounds", from, to, id).ok_or(Error::Dropped)
+	RegistryKey::SoundEvent
+		.remap_id(from, to, id)
+		.ok_or(Error::Dropped)
 }
 
 fn tag_entries(version: V, kind: &str, names: &[&str]) -> Vec<i32> {
 	names
 		.iter()
 		.filter_map(|n| match kind.trim_start_matches("minecraft:") {
-			"block" => registry::blocks(version)?.block(n).map(|b| b.id as i32),
-			"item" => registry::names(version, "items")?.id(n).map(|i| i as i32),
-			"entity_type" => registry::names(version, "entities")?
-				.id(n)
-				.map(|i| i as i32),
+			"block" => RegistryKey::Block.id_of(version, n),
+			"item" => RegistryKey::Item.id_of(version, n),
+			"entity_type" => RegistryKey::EntityType.id_of(version, n),
 			_ => None,
 		})
 		.collect()
@@ -510,9 +479,9 @@ fn tags(
 		.map(|mut kind| {
 			let map = |id: i32| -> Option<i32> {
 				match kind.tag_type.trim_start_matches("minecraft:") {
-					"item" => item(from, to, id),
-					"block" => block(from, to, id),
-					"entity_type" => entity_type(from, to, id),
+					"item" => RegistryKey::Item.remap_id(from, to, id),
+					"block" => RegistryKey::Block.remap_id(from, to, id),
+					"entity_type" => RegistryKey::EntityType.remap_id(from, to, id),
 					_ => Some(id),
 				}
 			};
@@ -548,9 +517,9 @@ fn statistics(from: V, to: V, list: Stats) -> Stats {
 	list.into_iter()
 		.filter_map(|mut s| {
 			s.statistic_id = match s.category_id {
-				0 => block(from, to, s.statistic_id)?,
-				1..=5 => item(from, to, s.statistic_id)?,
-				6 | 7 => entity_type(from, to, s.statistic_id)?,
+				0 => RegistryKey::Block.remap_id(from, to, s.statistic_id)?,
+				1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id)?,
+				6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id)?,
 				_ => s.statistic_id,
 			};
 			Some(s)

@@ -4,8 +4,7 @@ use super::formats::{Format, domain, format};
 use super::model::{BLOCKS, Biomes, Column, Light, Section};
 use super::packets::{Packet, decode, encode_chunk};
 use crate::Session;
-use crate::generated::convert::{Root, Version, step};
-use crate::registry;
+use crate::generated::convert::{RegistryKey, Root, Version, step};
 use crate::version_range;
 
 type Cache = OnceLock<Vec<OnceLock<Box<[u32]>>>>;
@@ -63,11 +62,11 @@ pub fn probe(a: Version, b: Version) -> Option<Vec<u32>> {
 }
 
 fn legacy_down(state: u32) -> u32 {
-	let known = |id: u32| {
-		registry::blocks(Version::V1_8).is_some_and(|b| b.list.iter().any(|x| x.id == id))
-	};
 	let (id, meta) = (state >> 4, state & 15);
-	if known(id) {
+	if RegistryKey::Block
+		.name_of(Version::V1_8, id as i32)
+		.is_some()
+	{
 		return state;
 	}
 	let (id, meta) = match id {

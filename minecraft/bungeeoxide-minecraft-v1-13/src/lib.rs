@@ -71,6 +71,7 @@ pub mod particle;
 pub mod particle_data;
 pub mod particle_data_v11;
 pub mod play;
+pub mod registry;
 pub mod slot;
 pub mod slot_array_inline_i16;
 pub mod slot_array_inline_varint;

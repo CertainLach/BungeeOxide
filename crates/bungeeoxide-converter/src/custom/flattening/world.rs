@@ -6,7 +6,7 @@ use super::items::{
 	item_down, item_up, legacy_item_name, legacy_of_item, slot_earlier, slot_later,
 };
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Version, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
 use crate::registry;
 use crate::session::Session;
@@ -23,9 +23,8 @@ fn dust(red: f32, green: f32, blue: f32) -> Data13 {
 }
 
 pub(super) fn particle_up(id: i32, args: &[i32]) -> Option<(i32, Data13)> {
-	let new = registry::remap_name("particles", OLD, FLAT, u32::try_from(id).ok()?)?;
-	let name = registry::names(FLAT, "particles")?.name(new)?;
-	let new = new as i32;
+	let new = RegistryKey::ParticleType.remap_id(OLD, FLAT, id)?;
+	let name = RegistryKey::ParticleType.name_of(FLAT, new)?;
 	let first = args.first().copied().unwrap_or(0);
 	let data = match name {
 		"dust" => dust(1.0, 0.0, 0.0),
@@ -53,7 +52,7 @@ pub(super) fn particle_up(id: i32, args: &[i32]) -> Option<(i32, Data13)> {
 }
 
 pub(super) fn particle_data_down(data: Data13, id: i32) -> Option<(i32, Vec<i32>)> {
-	let old = registry::remap_name("particles", FLAT, OLD, u32::try_from(id).ok()?)? as i32;
+	let old = RegistryKey::ParticleType.remap_id(FLAT, OLD, id)?;
 	Some(match data {
 		Data13::V3(state) | Data13::V20(state) => (old, vec![packed_of_state(state.max(0) as u32)]),
 		Data13::V27(b::slot::Ty::Default(s)) => {
@@ -253,18 +252,21 @@ pub fn flattening_event_location_1_13(src: &Event, _cx: &mut Session) -> Result<
 }
 
 fn sound_up(name: &str) -> String {
-	registry::translate("sounds", OLD, FLAT, name).map_or_else(
-		|| {
-			name.strip_prefix("minecraft:")
-				.unwrap_or(name)
-				.to_ascii_lowercase()
-		},
-		str::to_owned,
-	)
+	RegistryKey::SoundEvent
+		.translate(OLD, FLAT, name)
+		.map_or_else(
+			|| {
+				name.strip_prefix("minecraft:")
+					.unwrap_or(name)
+					.to_ascii_lowercase()
+			},
+			str::to_owned,
+		)
 }
 
 fn sound_down(name: &str) -> String {
-	registry::translate("sounds", FLAT, OLD, name)
+	RegistryKey::SoundEvent
+		.translate(FLAT, OLD, name)
 		.unwrap_or(name.strip_prefix("minecraft:").unwrap_or(name))
 		.to_owned()
 }
@@ -309,7 +311,9 @@ fn enchantment(
 	if id < 0 {
 		return id;
 	}
-	registry::remap_name("enchantments", from, to, id as u32).map_or(-1, |n| n as i16)
+	RegistryKey::Enchantment
+		.remap_id(from, to, id.into())
+		.map_or(-1, |n| n as i16)
 }
 
 pub fn flattening_window_property_1_13(
@@ -418,17 +422,18 @@ pub(super) fn item_of_legacy(id: i32) -> Vec<i32> {
 	let names = new_items();
 	if id == 383 {
 		let mut eggs: Vec<i32> = names
-			.names
 			.iter()
 			.filter(|(_, n)| n.ends_with("_spawn_egg"))
-			.map(|(i, _)| *i as i32)
+			.map(|(i, _)| i as i32)
 			.collect();
 		eggs.sort();
 		return eggs;
 	}
 	let mut out: Vec<i32> = Vec::new();
 	for meta in 0..16 {
-		if let Some(n) = legacy_item_name(id as u16, meta).and_then(|n| names.id(n)) {
+		if let Some(n) =
+			legacy_item_name(id as u16, meta).and_then(|n| names.id(super::blocks::base(n)))
+		{
 			if !out.contains(&(n as i32)) {
 				out.push(n as i32);
 			}

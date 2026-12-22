@@ -106,9 +106,9 @@ macro_rules! exact_matchers {
 			if v.is_empty() {
 				return Ok(Vec::new());
 			}
-			let item_id = crate::registry::names($from, "items")
-				.and_then(|n| n.id("stone"))
-				.unwrap_or(1) as i32;
+			let item_id = crate::generated::convert::RegistryKey::Item
+				.id_of($from, "stone")
+				.unwrap_or(1);
 			let slot = $a::slot::Ty::Default(
 				1,
 				$a::slot_default::Ty {

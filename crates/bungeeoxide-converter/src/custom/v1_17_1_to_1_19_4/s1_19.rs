@@ -269,7 +269,9 @@ pub fn caves_spawn_entity_living_1_19(
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
 	world(cx).spawned(p.entity_id, OLD, p.r#type.0);
-	let ty = entity_type(OLD, NEW, p.r#type.0).ok_or(Error::Dropped)?;
+	let ty = RegistryKey::EntityType
+		.remap_id(OLD, NEW, p.r#type.0)
+		.ok_or(Error::Dropped)?;
 	Ok(vec![Client19::SpawnEntity(
 		v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -309,9 +311,9 @@ pub fn caves_spawn_entity_painting_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity_painting::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
-	let ty = registry::names(NEW, "entities")
-		.and_then(|n| n.id("painting"))
-		.ok_or(Error::Dropped)? as i32;
+	let ty = RegistryKey::EntityType
+		.id_of(NEW, "painting")
+		.ok_or(Error::Dropped)?;
 	world(cx).entities.insert(p.entity_id, "painting".into());
 	let data = match p.direction {
 		2 => 2,
@@ -357,7 +359,9 @@ pub fn caves_spawn_entity_1_19(
 	let w = world(cx);
 	w.spawned(p.entity_id, OLD, p.r#type.0);
 	let falling = w.is(p.entity_id, &["falling_block"]);
-	let ty = entity_type(OLD, NEW, p.r#type.0).ok_or(Error::Dropped)?;
+	let ty = RegistryKey::EntityType
+		.remap_id(OLD, NEW, p.r#type.0)
+		.ok_or(Error::Dropped)?;
 	Ok(vec![Client19::SpawnEntity(
 		v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -384,14 +388,13 @@ pub fn caves_spawn_entity_down_1_18_2(
 	cx: &mut Session,
 ) -> Result<Vec<Client18>> {
 	world(cx).spawned(p.entity_id, NEW, p.r#type.0);
-	let names = registry::names(NEW, "entities").ok_or(Error::Dropped)?;
-	let name = names.name(p.r#type.0 as u32).ok_or(Error::Dropped)?;
-	let category = names
-		.extra
-		.get(&(p.r#type.0 as u32))
-		.and_then(|e| e.first())
-		.map_or("other", String::as_str);
-	let ty = entity_type(NEW, OLD, p.r#type.0).ok_or(Error::Dropped)?;
+	let name = RegistryKey::EntityType
+		.name_of(NEW, p.r#type.0)
+		.ok_or(Error::Dropped)?;
+	let category = registry::entity_category(NEW, p.r#type.0 as u32).unwrap_or("other");
+	let ty = RegistryKey::EntityType
+		.remap_id(NEW, OLD, p.r#type.0)
+		.ok_or(Error::Dropped)?;
 	if name == "painting" {
 		world(cx).paintings.insert(
 			p.entity_id,
@@ -939,7 +942,7 @@ world_particles!(caves_world_particles_down_1_18_2, v1_19, v1_18_2, NEW, OLD);
 pub(super) fn world_event(from: V, to: V, effect: i32, data: i32) -> i32 {
 	match effect {
 		2001 => state(from, to, data),
-		1010 => item(from, to, data).unwrap_or(0),
+		1010 => RegistryKey::Item.remap_id(from, to, data).unwrap_or(0),
 		_ => data,
 	}
 }

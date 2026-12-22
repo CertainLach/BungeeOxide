@@ -6,11 +6,10 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Paylo
 use super::chat_types::{ChatType, Decoration, Parameter};
 use super::localize::localize;
 use crate::Session;
-use crate::generated::convert::{Root, Version, v1_21_1};
+use crate::generated::convert::{RegistryKey, Root, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
-use crate::registry;
-use crate::registry::session::vanilla;
+use crate::registry::{self, session::vanilla};
 
 mod chunk;
 mod step_1_21_1;
@@ -28,49 +27,25 @@ type SoundHolder = v1_21_1::item_sound_holder::Ty;
 type IdSet = v1_21_1::id_set::Ty;
 type Fix = fn(&str, &mut Tag);
 
-fn remap(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	registry::remap_name(kind, from, to, u32::try_from(id).ok()?).map(|v| v as i32)
-}
-
 fn item(from: Version, to: Version, id: i32) -> i32 {
-	remap("items", from, to, id).unwrap_or(0)
+	RegistryKey::Item.remap_id(from, to, id).unwrap_or(0)
 }
 
 fn state(from: Version, to: Version, id: i32) -> i32 {
 	u32::try_from(id).map_or(0, |s| registry::remap_state(from, to, s) as i32)
 }
 
-fn block(from: Version, to: Version, id: i32) -> Option<i32> {
-	remap("blocks", from, to, id)
-}
-
 fn item_name(version: Version, id: i32) -> Option<String> {
-	let name = registry::names(version, "items")?.name(u32::try_from(id).ok()?)?;
+	let name = RegistryKey::Item.name_of(version, id)?;
 	Some(format!("minecraft:{name}"))
-}
-
-fn item_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "items")?
-		.id(name)
-		.map(|v| v as i32)
-}
-
-fn sound_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "sounds")?.name(u32::try_from(id).ok()?)
-}
-
-fn sound_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "sounds")?
-		.id(name)
-		.map(|v| v as i32)
 }
 
 fn sound(from: Version, to: Version, holder: SoundHolder) -> SoundHolder {
 	let SoundHolder::Id(id) = holder else {
 		return holder;
 	};
-	match sound_name(from, id) {
-		Some(name) => match remap("sounds", from, to, id) {
+	match RegistryKey::SoundEvent.name_of(from, id) {
+		Some(name) => match RegistryKey::SoundEvent.remap_id(from, to, id) {
 			Some(id) => SoundHolder::Id(id),
 			None => SoundHolder::Inline(v1_21_1::item_sound_event::Ty {
 				sound_name: format!("minecraft:{name}"),
@@ -88,23 +63,17 @@ fn id_set(set: IdSet, map: impl Fn(i32) -> Option<i32>) -> IdSet {
 	}
 }
 
-fn tag_kind(registry: &str) -> Option<&'static str> {
-	Some(match strip(registry) {
-		"item" => "items",
-		"block" => "blocks",
-		"entity_type" => "entities",
-		_ => return None,
-	})
-}
-
 fn remap_tags(from: Version, to: Version, registry: &str, tags: &mut [TagList]) {
-	let Some(kind) = tag_kind(registry) else {
-		return;
+	let map = |id: i32| match strip(registry) {
+		"item" => RegistryKey::Item.remap_id(from, to, id),
+		"block" => RegistryKey::Block.remap_id(from, to, id),
+		"entity_type" => RegistryKey::EntityType.remap_id(from, to, id),
+		_ => Some(id),
 	};
 	for tag in tags {
 		tag.entries = std::mem::take(&mut tag.entries)
 			.into_iter()
-			.filter_map(|id| remap(kind, from, to, id))
+			.filter_map(map)
 			.collect();
 	}
 }
@@ -421,10 +390,6 @@ fn send<A, E: std::fmt::Debug>(
 	Ok(())
 }
 
-fn entity_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "entities")?.name(u32::try_from(id).ok()?)
-}
-
 #[derive(Default)]
 struct Tracker {
 	types: HashMap<(Version, i32), &'static str>,
@@ -448,10 +413,12 @@ fn spawn_data(
 	data: i32,
 	cx: &mut Session,
 ) -> Result<i32> {
-	let name = entity_name(from, ty.0);
-	let id = remap("entities", from, to, ty.0).ok_or(Error::Dropped)?;
+	let name = RegistryKey::EntityType.name_of(from, ty.0);
+	let id = RegistryKey::EntityType
+		.remap_id(from, to, ty.0)
+		.ok_or(Error::Dropped)?;
 	spawned(cx, from, entity, name);
-	spawned(cx, to, entity, entity_name(to, id));
+	spawned(cx, to, entity, RegistryKey::EntityType.name_of(to, id));
 	Ok(match name {
 		Some("falling_block") => state(from, to, data),
 		_ => data,
@@ -537,16 +504,19 @@ mod tests {
 			Version::V1_21_4,
 		] {
 			assert_eq!(
-				sound_name(v, 0),
+				RegistryKey::SoundEvent.name_of(v, 0),
 				Some("entity.allay.ambient_with_item"),
 				"{v:?}"
 			);
 			assert_eq!(
-				sound_id(v, "entity.allay.ambient_with_item"),
+				RegistryKey::SoundEvent.id_of(v, "entity.allay.ambient_with_item"),
 				Some(0),
 				"{v:?}"
 			);
 		}
-		assert_eq!(sound_id(Version::V1_20_5, "entity.armadillo.eat"), Some(54));
+		assert_eq!(
+			RegistryKey::SoundEvent.id_of(Version::V1_20_5, "entity.armadillo.eat"),
+			Some(54)
+		);
 	}
 }

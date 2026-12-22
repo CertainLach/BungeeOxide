@@ -61,3 +61,38 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(birch_stairs, down: oak_stairs(metadata: ./metadata));
+	added(cocoa, down: air);
+	added(double_wooden_slab, down: double_stone_slab(metadata: 2));
+	added(emerald_block, down: diamond_block);
+	added(emerald_ore, down: stone);
+	added(ender_chest, down: obsidian);
+	added(jungle_stairs, down: oak_stairs(metadata: ./metadata));
+	added(log(metadata: 4..15), down: log(metadata: ./metadata % 4));
+	added(sandstone_stairs, down: stone_stairs(metadata: ./metadata));
+	added(spruce_stairs, down: oak_stairs(metadata: ./metadata));
+	added(tripwire, down: air);
+	added(tripwire_hook, down: air);
+	added(wooden_slab, down: stone_slab(metadata: ./metadata / 8 * 8 + 2));
+};
+
+registry(item) {
+	added(birch_stairs, down: oak_stairs);
+	added(cocoa, down: dye(metadata: 3));
+	added(double_wooden_slab, down: double_stone_slab(metadata: 2));
+	added(emerald, down: diamond);
+	added(emerald_block, down: diamond_block);
+	added(emerald_ore, down: stone);
+	added(ender_chest, down: obsidian);
+	added(golden_apple(metadata: 1), down: golden_apple);
+	added(jungle_stairs, down: oak_stairs);
+	added(sandstone_stairs, down: stone_stairs);
+	added(spruce_stairs, down: oak_stairs);
+	added(tripwire, down: string);
+	added(tripwire_hook, down: lever);
+	added(wooden_slab, down: stone_slab(metadata: 2));
+	added(writable_book, down: book);
+	added(written_book, down: book);
+};

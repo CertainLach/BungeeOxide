@@ -1,10 +1,5 @@
 import { KINDS } from "./registry-data.ts";
 
-export const NONE = "none";
-export const OPEN = "?";
-
-export const withoutMeta = (name: string) => name.split(":")[0];
-
 export type Entry = { sign: "+" | "-" | "="; name: string; target: string; note?: string };
 type Line = { text: string; entry?: Entry };
 type Section = { kind: string; header: string; lines: Line[] };

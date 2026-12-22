@@ -1,6 +1,6 @@
 use super::common::translate;
 use crate::Session;
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag, snbt};
 
@@ -62,7 +62,7 @@ fn hover(p: &mut Payload, up: bool) {
 fn rename(id: &str, up: bool) -> String {
 	let name = id.strip_prefix("minecraft:").unwrap_or(id);
 	let (from, to) = if up { (OLD, NEW) } else { (NEW, OLD) };
-	format!("minecraft:{}", translate("items", from, to, name))
+	format!("minecraft:{}", translate(RegistryKey::Item, from, to, name))
 }
 
 fn enchantment(id: &str, up: bool) -> String {

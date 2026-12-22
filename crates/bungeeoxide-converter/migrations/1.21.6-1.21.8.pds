@@ -48,3 +48,11 @@ namespace(play) {
 
 	};
 };
+
+registry(item) {
+	added(music_disc_lava_chicken, down: music_disc_pigstep);
+};
+
+registry(sound_event) {
+	added("music_disc.lava_chicken", down: "music_disc.pigstep");
+};

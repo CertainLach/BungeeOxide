@@ -221,3 +221,67 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(black_harness, down: wolf_armor);
+	added(blue_harness, down: wolf_armor);
+	added(brown_harness, down: wolf_armor);
+	added(cyan_harness, down: wolf_armor);
+	added(dried_ghast, down: skeleton_skull);
+	added(gray_harness, down: wolf_armor);
+	added(green_harness, down: wolf_armor);
+	added(happy_ghast_spawn_egg, down: ghast_spawn_egg);
+	added(light_blue_harness, down: wolf_armor);
+	added(light_gray_harness, down: wolf_armor);
+	added(lime_harness, down: wolf_armor);
+	added(magenta_harness, down: wolf_armor);
+	added(music_disc_tears, down: music_disc_precipice);
+	added(orange_harness, down: wolf_armor);
+	added(pink_harness, down: wolf_armor);
+	added(purple_harness, down: wolf_armor);
+	added(red_harness, down: wolf_armor);
+	added(white_harness, down: wolf_armor);
+	added(yellow_harness, down: wolf_armor);
+};
+
+registry(entity_type) {
+	added(happy_ghast, down: ghast);
+};
+
+registry(sound_event) {
+	added("block.dried_ghast.ambient", down: "block.pale_hanging_moss.idle");
+	added("block.dried_ghast.ambient_water", down: "block.bubble_column.bubble_pop");
+	added("block.dried_ghast.break", down: "block.crop.break");
+	added("block.dried_ghast.fall", down: "block.resin.step");
+	added("block.dried_ghast.place", down: "block.crop.break");
+	added("block.dried_ghast.place_in_water", down: "entity.axolotl.splash");
+	added("block.dried_ghast.step", down: "block.resin.step");
+	added("block.dried_ghast.transition", down: "block.grass.step");
+	added("block.dry_grass.ambient", down: "block.sand.wind");
+	added("entity.ghastling.ambient", down: "entity.ghast.ambient");
+	added("entity.ghastling.death", down: "entity.ghast.death");
+	added("entity.ghastling.hurt", down: "entity.ghast.ambient");
+	added("entity.ghastling.spawn", down: "entity.ghast.ambient");
+	added("entity.happy_ghast.ambient", down: "entity.ghast.ambient");
+	added("entity.happy_ghast.death", down: "entity.ghast.death");
+	added("entity.happy_ghast.equip", down: "entity.horse.saddle");
+	added("entity.happy_ghast.harness_goggles_down", down: "block.crafter.craft");
+	added("entity.happy_ghast.harness_goggles_up", down: "block.crafter.fail");
+	added("entity.happy_ghast.hurt", down: "entity.ghast.ambient");
+	added("entity.happy_ghast.riding", down: "item.elytra.flying");
+	added("entity.happy_ghast.unequip", down: "entity.sheep.shear");
+	added("item.horse_armor.unequip", down: "entity.sheep.shear");
+	added("item.lead.break", down: "entity.leash_knot.break");
+	added("item.llama_carpet.unequip", down: "entity.sheep.shear");
+	added("item.saddle.unequip", down: "entity.sheep.shear");
+	added("item.shears.snip", down: "entity.sheep.shear");
+	added("music_disc.tears", down: "music_disc.precipice");
+	removed("block.sand.wind", up: "block.sand.idle");
+	removed("entity.puffer_fish.ambient", up: "entity.puffer_fish.flop");
+	renamed("entity.leash_knot.break", to: "item.lead.untied");
+	renamed("entity.leash_knot.place", to: "item.lead.tied");
+};
+
+registry(block) {
+	added(dried_ghast, down: chorus_plant);
+};

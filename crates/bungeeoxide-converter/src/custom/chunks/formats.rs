@@ -1,4 +1,4 @@
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::version_range;
 use std::io::{Read, Write};
 use std::sync::OnceLock;
@@ -55,7 +55,9 @@ pub(super) fn global_bits(version: Version) -> u32 {
 		Format::Legacy7 | Format::Raw8 => 16,
 		Format::Pal9 => 13,
 		Format::Flat13 | Format::Count14 => 14,
-		_ => registry::blocks(version).map_or(15, |b| bits_for(b.states() as usize)),
+		_ => RegistryKey::Block
+			.states(version)
+			.map_or(15, |b| bits_for(b.len() as usize)),
 	})
 }
 
@@ -66,10 +68,9 @@ pub(super) fn domain(version: Version) -> usize {
 fn air(version: Version) -> &'static [u32] {
 	static CACHE: OnceLock<Vec<OnceLock<Vec<u32>>>> = OnceLock::new();
 	cached(&CACHE, version, || {
-		let b = registry::blocks(version);
 		let out: Vec<u32> = ["air", "cave_air", "void_air"]
 			.iter()
-			.filter_map(|n| b?.block(n).map(|x| x.default))
+			.filter_map(|n| RegistryKey::Block.default_state(version, n))
 			.collect();
 		if out.is_empty() { vec![0] } else { out }
 	})

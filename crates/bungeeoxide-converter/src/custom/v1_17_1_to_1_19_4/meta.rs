@@ -182,7 +182,7 @@ fn skip_slot(data: &[u8], at: &mut usize) -> Result<()> {
 fn particle_len(version: V, data: &[u8]) -> Result<usize> {
 	let mut at = 0;
 	let id = read_varint(data, &mut at)?;
-	match particle_name(version, id) {
+	match RegistryKey::ParticleType.name_of(version, id) {
 		Some("block" | "block_marker" | "falling_dust" | "shriek") => skip_varint(data, &mut at)?,
 		Some("dust") => at += 16,
 		Some("dust_color_transition") => at += 28,

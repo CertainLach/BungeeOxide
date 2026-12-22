@@ -1,6 +1,5 @@
-use crate::generated::convert::{Version, v1_8, v1_9};
+use crate::generated::convert::{RegistryKey, Version, v1_8, v1_9};
 use crate::pds::convert::{Error, Result};
-use crate::registry;
 use crate::session::Session;
 
 type C8 = v1_8::play_to_client_packet::Ty;
@@ -32,11 +31,6 @@ const HOSTILE: &[&str] = &[
 	"zombie_villager",
 ];
 
-fn rename(name: &str, from: Version, to: Version) -> Option<&'static str> {
-	let id = registry::names(from, "sounds")?.id(name)?;
-	registry::names(to, "sounds")?.name(registry::remap_name("sounds", from, to, id)?)
-}
-
 fn category(name: &str) -> i32 {
 	let mob = name
 		.strip_prefix("entity.")
@@ -62,7 +56,8 @@ pub fn legacy_sound_name_1_9(
 	src: &v1_8::play_to_client_packet_named_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<String> {
-	Ok(rename(&src.sound_name, Version::V1_8, Version::V1_9)
+	Ok(RegistryKey::SoundEvent
+		.translate(Version::V1_8, Version::V1_9, &src.sound_name)
 		.map_or_else(|| src.sound_name.clone(), str::to_owned))
 }
 
@@ -71,7 +66,9 @@ pub fn legacy_sound_category_1_9(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	Ok(category(
-		rename(&src.sound_name, Version::V1_8, Version::V1_9).unwrap_or(&src.sound_name),
+		RegistryKey::SoundEvent
+			.translate(Version::V1_8, Version::V1_9, &src.sound_name)
+			.unwrap_or(&src.sound_name),
 	))
 }
 
@@ -79,13 +76,14 @@ pub fn legacy_sound_name_1_8(
 	src: &v1_9::play_to_client_packet_named_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<String> {
-	let vanilla = Version::ALL
-		.iter()
-		.any(|v| registry::names(*v, "sounds").is_some_and(|n| n.id(&src.sound_name).is_some()));
-	match registry::translate("sounds", Version::LATEST, Version::V1_8, &src.sound_name) {
-		Some(name) => Ok(name.to_owned()),
-		None if vanilla => Err(Error::Dropped),
-		None => Ok(src.sound_name.clone()),
+	let (sounds, name) = (RegistryKey::SoundEvent, &src.sound_name);
+	let mut versions = Version::ALL.iter().rev();
+	match versions.find(|v| sounds.id_of(**v, name).is_some()) {
+		Some(newest) => sounds
+			.translate(*newest, Version::V1_8, name)
+			.map(str::to_owned)
+			.ok_or(Error::Dropped),
+		None => Ok(name.clone()),
 	}
 }
 
@@ -93,10 +91,9 @@ pub fn legacy_down_sound_effect_1_8(
 	p: v1_9::play_to_client_packet_sound_effect::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	let name = u32::try_from(p.sound_id.0)
-		.ok()
-		.and_then(|id| registry::remap_name("sounds", Version::V1_9, Version::V1_8, id))
-		.and_then(|id| registry::names(Version::V1_8, "sounds")?.name(id));
+	let name = RegistryKey::SoundEvent
+		.remap_id(Version::V1_9, Version::V1_8, p.sound_id.0)
+		.and_then(|id| RegistryKey::SoundEvent.name_of(Version::V1_8, id));
 	let Some(name) = name else { return Ok(vec![]) };
 	Ok(vec![C8::NamedSoundEffect(
 		v1_8::play_to_client_packet_named_sound_effect::Ty {

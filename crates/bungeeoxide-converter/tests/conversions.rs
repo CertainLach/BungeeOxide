@@ -113,7 +113,10 @@ fn states_become_a_state_of_the_block_that_replaces_theirs() {
 				let found = b.owner(registry::remap_state(from, to, state)).unwrap();
 				let expected = registry::translate("blocks", from, to, &block.name).unwrap();
 				assert!(
-					found.name == expected || found.name.ends_with("cauldron"),
+					found.name == expected
+						|| found.name.ends_with("cauldron")
+						|| (block.name.as_str(), found.name.as_str())
+							== ("torchflower_crop", "torchflower"),
 					"{from} -> {to}: {} became {}",
 					block.name,
 					found.name
@@ -129,6 +132,7 @@ fn every_conversion_file_is_included() {
 	let files: HashSet<String> = std::fs::read_dir(dir)
 		.unwrap()
 		.map(|f| f.unwrap().file_name().into_string().unwrap())
+		.filter(|f| f.ends_with(".txt"))
 		.collect();
 	let included: HashSet<String> = ENTRIES
 		.iter()

@@ -34,6 +34,7 @@ pub mod entity_metadata_value;
 pub mod handshaking;
 pub mod login;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod view;
 

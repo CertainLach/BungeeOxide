@@ -9,4 +9,5 @@ license.workspace = true
 [dependencies]
 bungeeoxide-pds-natives.workspace = true
 pds-bytes-runtime.workspace = true
+phf.workspace = true
 thiserror.workspace = true

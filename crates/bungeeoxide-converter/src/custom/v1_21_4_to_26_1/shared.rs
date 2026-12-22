@@ -3,7 +3,7 @@ use super::world;
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
-use crate::generated::convert::{Root, Version, step};
+use crate::generated::convert::{RegistryKey, Root, Version, step};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::session::vanilla;
 use bungeeoxide_nbt::Payload;
@@ -25,16 +25,18 @@ pub fn meta_entity(cx: &mut Session, version: Version, id: i32) {
 
 pub fn fallback_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Option<Result<u8>> {
 	let name = meta(cx).entity.clone()?;
-	let id = crate::registry::names(from, "entities")?.id(&name)?;
-	if crate::registry::names(to, "entities")?.id(&name).is_some() {
+	let id = RegistryKey::EntityType.list(from)?.id(&name)?;
+	if RegistryKey::EntityType.list(to)?.id(&name).is_some() {
 		return None;
 	}
-	let mapped = crate::registry::remap_name("entities", from, to, id).and_then(|target| {
-		let field = crate::registry::entity_metadata_keys(from, id)?.get(key as usize)?;
-		crate::registry::entity_metadata_keys(to, target)?
-			.iter()
-			.position(|k| k == field)
-	});
+	let mapped = RegistryKey::EntityType
+		.remap(from, to, id)
+		.and_then(|target| {
+			let field = crate::registry::entity_metadata_keys(from, id)?.get(key as usize)?;
+			crate::registry::entity_metadata_keys(to, target)?
+				.iter()
+				.position(|k| k == field)
+		});
 	Some(mapped.map(|i| i as u8).ok_or(Error::Dropped))
 }
 
@@ -47,7 +49,7 @@ pub fn is(cx: &mut Session, names: &[&str]) -> bool {
 
 pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) -> Option<&'static str> {
 	world::spawned(cx, id, version, ty);
-	crate::registry::names(version, "entities")?.name(ty.max(0) as u32)
+	RegistryKey::EntityType.name_of(version, ty.max(0))
 }
 
 pub fn object_data(

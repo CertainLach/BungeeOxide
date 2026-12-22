@@ -4,7 +4,7 @@ use super::step_1_20::{
 };
 use crate::Session;
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{Root, Version};
+use crate::generated::convert::{Registry, RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20 as old, v1_20_2 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
@@ -87,7 +87,7 @@ fn effects(c: &mut Vec<Entry>, up: bool) {
 				.take("id")
 				.as_ref()
 				.and_then(Payload::as_str)
-				.and_then(|k| common::effect_by_key(OLD, k))
+				.and_then(|k| RegistryKey::MobEffect.id_of(OLD, k))
 			{
 				e.push(Entry::new("Id", Payload::Int(id)));
 			}
@@ -413,8 +413,8 @@ pub fn trails_start_configuration_1_20_2_to_1_20(
 }
 
 fn player_id(version: Version) -> Result<i32> {
-	match crate::registry::names(version, "entities").and_then(|n| n.id("player")) {
-		Some(id) => Ok(id as i32),
+	match RegistryKey::EntityType.id_of(version, "player") {
+		Some(id) => Ok(id),
 		None => unconvertible(format!("no player entity type in {}", version.name())),
 	}
 }
@@ -752,16 +752,13 @@ fn block_tag(
 	name: &str,
 	pick: impl Fn(&str) -> bool,
 ) -> new::configuration_to_client_packet_tags_items_tags_items::Ty {
-	let blocks = crate::registry::blocks(NEW);
+	let blocks = RegistryKey::Block.list(NEW);
 	let entries = blocks
-		.map(|b| {
-			b.list
-				.iter()
-				.filter(|x| pick(&x.name))
-				.map(|x| x.id as i32)
-				.collect()
-		})
-		.unwrap_or_default();
+		.into_iter()
+		.flat_map(Registry::iter)
+		.filter(|(_, name)| pick(name))
+		.map(|(id, _)| id as i32)
+		.collect();
 	new::configuration_to_client_packet_tags_items_tags_items::Ty {
 		tag_name: format!("minecraft:{name}"),
 		entries,

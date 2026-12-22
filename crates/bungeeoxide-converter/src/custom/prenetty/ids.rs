@@ -1,17 +1,17 @@
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::registry::numeric;
 
 pub fn item(id: i16, meta: i16, to: Version) -> (i16, i16) {
-	let old = numeric::older("items", Version::V1_7, to, (id as u16, meta as u16));
-	(old.0 as i16, old.1 as i16)
+	numeric::older_item(Version::V1_7, to, id, meta).unwrap_or((id, meta))
 }
 
 pub fn block(id: u16, meta: u8, to: Version) -> (u16, u8) {
-	numeric::older_block(Version::V1_7, to, id, meta)
+	numeric::older_block(Version::V1_7, to, id, meta).unwrap_or((id, meta))
 }
 
 pub fn block_changes(to: Version) -> bool {
-	to < Version::V1_7 && to.next().is_some_and(|v| numeric::changes("blocks", v))
+	let lists = |v| RegistryKey::Block.list(v);
+	to < Version::V1_7 && to.next().is_some_and(|v| lists(v) != lists(to))
 }
 
 pub fn mob_exists(kind: u8, to: Version) -> bool {

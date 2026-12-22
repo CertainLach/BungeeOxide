@@ -4,7 +4,7 @@ use super::blocks::{FLAT, OLD, packed_of_state, state_earlier, state_later, stat
 use super::items::{slot_down, slot_earlier, slot_later, slot_up};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::world::{particle_data_down, particle_data_earlier, particle_data_later, particle_up};
-use crate::generated::convert::{Version, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
 use crate::registry;
 use crate::session::Session;
@@ -34,10 +34,8 @@ pub(super) fn legacy_entity_name(name: &str) -> String {
 }
 
 fn mob(from: Version, to: Version, id: i32) -> Result<i32> {
-	u32::try_from(id)
-		.ok()
-		.and_then(|id| registry::remap_name("entities", from, to, id))
-		.map(|id| id as i32)
+	RegistryKey::EntityType
+		.remap_id(from, to, id)
 		.ok_or(Error::Dropped)
 }
 

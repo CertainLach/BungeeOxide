@@ -7,7 +7,7 @@ use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{Version, v1_21_8 as a, v1_21_9 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_21_8 as a, v1_21_9 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::HashMap;
@@ -197,9 +197,9 @@ pub fn late_entity_data_up_1_21_9(
 	_cx: &mut Session,
 ) -> Result<b::slot_component::Ty> {
 	let name = tag_id(&v).unwrap_or("pig");
-	let r#type = crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.id(name))
-		.unwrap_or(0) as i32;
+	let r#type = RegistryKey::EntityType
+		.id_of(Version::V1_21_9, name)
+		.unwrap_or(0);
 	Ok(b::slot_component::Ty::EntityData(
 		b::slot_component_entity_data::Ty {
 			r#type: EntityType(r#type),
@@ -212,8 +212,7 @@ pub fn late_entity_data_down_1_21_8(
 	v: b::slot_component_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<a::slot_component::Ty> {
-	let name = crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.name(v.r#type.0.max(0) as u32));
+	let name = RegistryKey::EntityType.name_of(Version::V1_21_9, v.r#type.0.max(0));
 	Ok(a::slot_component::Ty::EntityData(match name {
 		Some(name) => with_id(v.data, name),
 		None => v.data,
@@ -560,9 +559,9 @@ pub fn late_bee_type_up_1_21_9(
 	_cx: &mut Session,
 ) -> Result<EntityType> {
 	Ok(EntityType(
-		crate::registry::names(Version::V1_21_9, "entities")
-			.and_then(|n| n.id("bee"))
-			.unwrap_or(0) as i32,
+		RegistryKey::EntityType
+			.id_of(Version::V1_21_9, "bee")
+			.unwrap_or(0),
 	))
 }
 
@@ -839,14 +838,14 @@ fn forget(m: &Mannequin) -> [a::play_to_client_packet::Ty; 2] {
 }
 
 fn player_spawn(id: i32, m: &Mannequin) -> Result<a::play_to_client_packet::Ty> {
-	let player = crate::registry::names(Version::V1_21_8, "entities")
-		.and_then(|n| n.id("player"))
+	let player = RegistryKey::EntityType
+		.id_of(Version::V1_21_8, "player")
 		.ok_or(Error::Dropped)?;
 	Ok(a::play_to_client_packet::Ty::SpawnEntity(
 		a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: id,
 			object_uuid: m.uuid,
-			r#type: EntityType(player as i32),
+			r#type: EntityType(player),
 			x: m.x,
 			y: m.y,
 			z: m.z,
@@ -939,7 +938,8 @@ fn mannequin_metadata(
 }
 
 fn is_custom_name(key: u8) -> bool {
-	crate::registry::names(Version::V1_21_9, "entities")
+	RegistryKey::EntityType
+		.list(Version::V1_21_9)
 		.and_then(|n| n.id("mannequin"))
 		.and_then(|id| crate::registry::entity_metadata_keys(Version::V1_21_9, id))
 		.and_then(|keys| keys.get(key as usize))
@@ -1027,8 +1027,7 @@ pub fn late_spawn_entity_down_1_21_8(
 	if let Some(stale) = mannequins(cx).by_id.remove(&p.entity_id) {
 		out.extend(forget(&stale));
 	}
-	let kind = crate::registry::names(Version::V1_21_9, "entities")
-		.and_then(|n| n.name(p.r#type.0.max(0) as u32));
+	let kind = RegistryKey::EntityType.name_of(Version::V1_21_9, p.r#type.0.max(0));
 	if kind == Some("mannequin") {
 		let m = Mannequin {
 			uuid: p.object_uuid,

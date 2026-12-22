@@ -44,6 +44,7 @@ pub mod position;
 pub mod position_array_inline_varint;
 pub mod position_array_inline_varint_option;
 pub mod position_option;
+pub mod registry;
 pub mod status;
 pub mod tags_value;
 pub mod tags_value_array_inline_varint;

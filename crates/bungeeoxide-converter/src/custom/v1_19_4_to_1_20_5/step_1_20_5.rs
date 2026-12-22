@@ -1,12 +1,11 @@
 use super::common::{
-	self, BLOCK_PARTICLES, block_state, decode, encode, item, meta_key, particle_id, particle_name,
-	read_varint, varint,
+	self, BLOCK_PARTICLES, block_state, decode, encode, item, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
 use super::step_1_20::{object_data, optional_state, record, tag_entries, world_event_data};
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Root, Version};
+use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry;
@@ -76,12 +75,14 @@ fn down_payload(name: &str, payload: &[u8]) -> Result<Vec<u8>> {
 }
 
 fn particle_target(from: Version, to: Version, id: i32) -> Result<(&'static str, i32)> {
-	let name = particle_name(from, id).ok_or(Error::Dropped)?;
-	let id = particle_id(to, name)
+	let particles = RegistryKey::ParticleType;
+	let name = particles.name_of(from, id).ok_or(Error::Dropped)?;
+	let id = particles
+		.id_of(to, name)
 		.filter(|_| common::later(to, from))
-		.or_else(|| particle_id(to, common::translate("particles", from, to, name)));
+		.or_else(|| particles.id_of(to, common::translate(particles, from, to, name)));
 	let id = id.ok_or(Error::Dropped)?;
-	Ok((particle_name(to, id).ok_or(Error::Dropped)?, id))
+	Ok((particles.name_of(to, id).ok_or(Error::Dropped)?, id))
 }
 
 fn new_particle(id: i32, color: i32, payload: &[u8]) -> Result<new::particle::Ty> {
@@ -226,7 +227,7 @@ fn entry_bytes(key: u8, ty: i32, payload: &[u8]) -> Vec<u8> {
 }
 
 fn keys(version: Version, kind: &str) -> Option<&'static [String]> {
-	let id = crate::registry::names(version, "entities")?.id(kind)?;
+	let id = RegistryKey::EntityType.list(version)?.id(kind)?;
 	crate::registry::entity_metadata_keys(version, id)
 }
 
@@ -237,7 +238,9 @@ fn effect_particles(color: i32) -> Result<Vec<u8>> {
 		return Ok(out);
 	}
 	varint(&mut out, 1);
-	let id = particle_id(NEW, "entity_effect").ok_or(Error::Dropped)?;
+	let id = RegistryKey::ParticleType
+		.id_of(NEW, "entity_effect")
+		.ok_or(Error::Dropped)?;
 	varint(&mut out, id);
 	out.extend((color | (0xff << 24)).to_be_bytes());
 	Ok(out)
@@ -266,7 +269,7 @@ fn carpet(entity: i32, color: i32) -> Client {
 	let item = usize::try_from(color)
 		.ok()
 		.and_then(|c| CARPETS.get(c))
-		.and_then(|n| crate::registry::names(NEW, "items")?.id(n))
+		.and_then(|n| RegistryKey::Item.id_of(NEW, n))
 		.map_or(Slot::V0, |id| {
 			Slot::Default(
 				1,
@@ -305,7 +308,11 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 ) -> Result<Vec<Client>> {
 	use old::entity_metadata_item::Ty as V;
 	let kind = common::entity_kind(cx, OLD, p.entity_id).unwrap_or_default();
-	let target_keys = keys(NEW, common::translate("entities", OLD, NEW, &kind)).unwrap_or_default();
+	let target_keys = keys(
+		NEW,
+		common::translate(RegistryKey::EntityType, OLD, NEW, &kind),
+	)
+	.unwrap_or_default();
 	let source_keys = keys(OLD, &kind).unwrap_or_default();
 	let name_of = |key: u8| source_keys.get(key as usize).map(String::as_str);
 	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
@@ -384,7 +391,9 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 	if let (Some(color), false, Some(key)) = (cloud_color, has_particle, key_of("particle")) {
 		if color != 0 {
 			let particle = new_particle(
-				particle_id(OLD, "entity_effect").ok_or(Error::Dropped)?,
+				RegistryKey::ParticleType
+					.id_of(OLD, "entity_effect")
+					.ok_or(Error::Dropped)?,
 				color,
 				&[],
 			)?;
@@ -408,7 +417,7 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 fn effect_color(particle: &new::particle::Ty) -> Option<i32> {
 	let b = encode(particle, new::particle::serialize).ok()?;
 	let (id, rest) = read_varint(&b).ok()?;
-	(particle_name(NEW, id) == Some("entity_effect") && rest.len() == 4)
+	(RegistryKey::ParticleType.name_of(NEW, id) == Some("entity_effect") && rest.len() == 4)
 		.then(|| i32::from_be_bytes([0, rest[1], rest[2], rest[3]]))
 }
 
@@ -419,7 +428,11 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 	use new::entity_metadata_entry_value::Ty as V;
 	let kind = common::entity_kind(cx, NEW, p.entity_id).unwrap_or_default();
 	let source_keys = keys(NEW, &kind).unwrap_or_default();
-	let target_keys = keys(OLD, common::translate("entities", NEW, OLD, &kind)).unwrap_or_default();
+	let target_keys = keys(
+		OLD,
+		common::translate(RegistryKey::EntityType, NEW, OLD, &kind),
+	)
+	.unwrap_or_default();
 	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
 	let mut out = Vec::with_capacity(p.metadata.len());
 	for e in p.metadata {
@@ -1410,7 +1423,7 @@ arm!(
 	SetCooldown,
 	old::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = ItemId(item(OLD, NEW, p.item_id.0).ok_or(Error::Dropped)?);
+		p.item_id = item(OLD, NEW, p.item_id)?;
 		p
 	}
 );
@@ -1421,7 +1434,7 @@ arm!(
 	SetCooldown,
 	new::play_to_client_packet_set_cooldown::Ty,
 	|mut p, _cx| {
-		p.item_id = ItemId(item(NEW, OLD, p.item_id.0).ok_or(Error::Dropped)?);
+		p.item_id = item(NEW, OLD, p.item_id)?;
 		p
 	}
 );
@@ -1738,8 +1751,8 @@ const LLAMAS: &[&str] = &["llama", "trader_llama"];
 
 fn swag(entity: i32, item: &Slot) -> Result<ClientOld> {
 	let color = match item {
-		Slot::Default(_, d) => registry::names(NEW, "items")
-			.and_then(|n| n.name(d.item_id.0 as u32))
+		Slot::Default(_, d) => RegistryKey::Item
+			.name_of(NEW, d.item_id.0)
 			.and_then(|n| n.strip_suffix("_carpet"))
 			.and_then(|c| items::DYES.iter().position(|d| *d == c))
 			.map_or(-1, |i| i as i32),

@@ -1,6 +1,6 @@
-use super::util::remap;
-use crate::generated::convert::Version;
 use crate::generated::convert::v1_21_4::play_to_client_packet_statistics_items as stat;
+use crate::generated::convert::{RegistryKey, Version};
+use crate::registry;
 
 const CUSTOM_STATS: &[(Version, i32)] = &[(Version::V1_21_6, 17), (Version::V1_21_11, 22)];
 
@@ -20,9 +20,9 @@ pub fn statistics(from: Version, to: Version, v: Vec<stat::Ty>) -> Vec<stat::Ty>
 	v.into_iter()
 		.filter_map(|s| {
 			let id = match s.category_id {
-				0 => remap("blocks", from, to, s.statistic_id),
-				1..=5 => remap("items", from, to, s.statistic_id),
-				6 | 7 => remap("entities", from, to, s.statistic_id),
+				0 => RegistryKey::Block.remap_id(from, to, s.statistic_id),
+				1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id),
+				6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id),
 				8 => custom_stat(from, to, s.statistic_id),
 				_ => None,
 			}?;

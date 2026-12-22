@@ -15,23 +15,7 @@ type Slot8 = v1_8::slot::Ty;
 const MARK: &str = "pds2|1.8";
 
 pub(super) fn block_1_7(id: u16, meta: u8) -> (u16, u8) {
-	match numeric::substitute("blocks", Version::V1_8, id, meta.into()) {
-		Some((id, meta)) => (id, meta as u8),
-		None if known_block_1_7(id) => (id, meta),
-		None => (0, 0),
-	}
-}
-
-fn known_block_1_7(id: u16) -> bool {
-	static KNOWN: OnceLock<Vec<bool>> = OnceLock::new();
-	let known = KNOWN.get_or_init(|| {
-		let mut known = vec![false; 4096];
-		for b in registry::blocks(Version::V1_7).map_or(&[][..], |b| b.list.as_slice()) {
-			known[b.id as usize & 4095] = true;
-		}
-		known
-	});
-	known[id as usize & 4095]
+	numeric::older_block(Version::V1_8, Version::V1_7, id, meta).unwrap_or((0, 0))
 }
 
 pub(super) fn state_1_7(state: u16) -> u16 {
@@ -48,14 +32,8 @@ pub(super) fn state_1_7(state: u16) -> u16 {
 }
 
 pub(in crate::custom) fn item_1_7(id: i16, damage: i16) -> Option<(i16, i16)> {
-	if let Some((id, damage)) =
-		numeric::substitute("items", Version::V1_8, id as u16, damage as u16)
-	{
-		return Some((id as i16, damage as i16));
-	}
-	registry::names(Version::V1_7, "items")
-		.is_some_and(|n| n.name(id as u32).is_none())
-		.then_some((1, 0))
+	let older = numeric::older_item(Version::V1_8, Version::V1_7, id, damage).unwrap_or((1, 0));
+	(older != (id, damage)).then_some(older)
 }
 
 fn encoding(e: impl std::fmt::Debug) -> Error {

@@ -9,7 +9,7 @@ use super::world;
 use crate::Session;
 use crate::custom::ids::{BlockState, ItemId};
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
-use crate::generated::convert::{Root, Version, v26_3 as a, v26_4 as b};
+use crate::generated::convert::{RegistryKey, Root, Version, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::{pds_entityDelta, pds_vecDelta};
 use crate::registry::session::Registries;
@@ -126,11 +126,11 @@ counts! {
 }
 
 pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
-	let snowball = crate::registry::names(NEW, "items")
-		.and_then(|n| n.id("snowball"))
+	let snowball = RegistryKey::Item
+		.id_of(NEW, "snowball")
 		.ok_or(Error::Dropped)?;
 	Ok(b::particle::Ty::Item(b::item_stack_template::Ty {
-		item_id: ItemId(snowball as i32),
+		item_id: ItemId(snowball),
 		item_count: 1,
 		added_component_count: 0,
 		removed_component_count: 0,
@@ -142,12 +142,12 @@ pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::pa
 const SILENT: &str = "intentionally_empty";
 
 fn silent() -> a::item_sound_holder::Ty {
-	a::item_sound_holder::Ty::Id(remap::sound_id(OLD, SILENT).unwrap_or(0))
+	a::item_sound_holder::Ty::Id(RegistryKey::SoundEvent.id_of(OLD, SILENT).unwrap_or(0))
 }
 
 fn sound_up(v: &a::item_sound_holder::Ty) -> Option<b::item_sound_holder::Ty> {
 	if let a::item_sound_holder::Ty::Id(id) = v {
-		if remap::sound_name(OLD, *id) == Some(SILENT) {
+		if RegistryKey::SoundEvent.name_of(OLD, *id) == Some(SILENT) {
 			return None;
 		}
 	}
@@ -155,7 +155,9 @@ fn sound_up(v: &a::item_sound_holder::Ty) -> Option<b::item_sound_holder::Ty> {
 }
 
 fn effect_down(id: i32) -> Result<i32> {
-	super::util::remap("effects", NEW, OLD, id).ok_or(Error::Dropped)
+	RegistryKey::MobEffect
+		.remap_id(NEW, OLD, id)
+		.ok_or(Error::Dropped)
 }
 
 const OLD_POTIONS: i32 = 46;
@@ -254,7 +256,8 @@ fn meta_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Result<u8>
 		return Ok(key);
 	};
 	let keys = |v: Version| {
-		crate::registry::names(v, "entities")
+		RegistryKey::EntityType
+			.list(v)
 			.and_then(|n| n.id(&name))
 			.and_then(|id| crate::registry::entity_metadata_keys(v, id))
 	};

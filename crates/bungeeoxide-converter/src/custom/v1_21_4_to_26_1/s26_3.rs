@@ -9,7 +9,7 @@ use super::util::{decode, encode, read_varint, recode};
 use crate::Session;
 use crate::custom::chunks::bits::{bitset_bytes, bitset_longs};
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Version, v26_2 as a, v26_3 as b};
+use crate::generated::convert::{RegistryKey, Version, v26_2 as a, v26_3 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
 use bungeeoxide_nbt::{Payload, Tag};
@@ -213,9 +213,9 @@ pub fn late_pots_down_26_2(
 	v: b::slot_component_pot_decorations::Ty,
 	_cx: &mut Session,
 ) -> Result<a::slot_component::Ty> {
-	let brick = crate::registry::names(Version::V26_2, "items")
-		.and_then(|n| n.id("brick"))
-		.unwrap_or(0) as i32;
+	let brick = RegistryKey::Item
+		.id_of(Version::V26_2, "brick")
+		.unwrap_or(0);
 	let side = |t: Option<b::item_stack_template::Ty>| -> Result<i32> {
 		t.map_or(Ok(brick), |t| {
 			remap::item(Version::V26_3, Version::V26_2, t.item_id.0)
@@ -419,7 +419,6 @@ pub fn late_recipe_sets_up_26_3(
 			})
 		})
 		.collect::<Result<_>>()?;
-	let items = crate::registry::names(Version::V26_3, "items");
 	for (name, list) in BREWING {
 		if out.iter().any(|r| r.name == *name) {
 			continue;
@@ -428,7 +427,7 @@ pub fn late_recipe_sets_up_26_3(
 			name: (*name).to_owned(),
 			items: list
 				.iter()
-				.filter_map(|i| items?.id(i).map(|id| ItemId(id as i32)))
+				.filter_map(|i| RegistryKey::Item.id_of(Version::V26_3, i).map(ItemId))
 				.collect(),
 		});
 	}

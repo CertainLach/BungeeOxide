@@ -1,6 +1,6 @@
 use super::util::{bits_for, read_varint, write_varint};
 use crate::custom::chunks::{expand_cells, sample_cells};
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result};
 
 #[derive(Clone, Copy)]
@@ -256,7 +256,7 @@ pub fn format(version: Version, biomes: u32) -> Format {
 		lengths: version == Version::V1_21_4,
 		fluids: version >= Version::V26_1,
 		block_biomes: version >= Version::V26_4,
-		block_states: crate::registry::blocks(version).map_or(1, |b| b.states()),
+		block_states: RegistryKey::Block.states(version).map_or(1, |b| b.len()),
 		biomes,
 	}
 }
@@ -280,16 +280,12 @@ fn fluid_states(version: Version) -> &'static [bool] {
 			.collect()
 	})[version.index()]
 	.get_or_init(|| {
-		let Some(blocks) = crate::registry::blocks(version) else {
-			return Vec::new();
-		};
-		(0..blocks.states())
+		let blocks = RegistryKey::Block;
+		(0..blocks.states(version).map_or(0, |b| b.len()))
 			.map(|s| {
-				blocks.owner(s).is_some_and(|b| {
-					FLUID_BLOCKS.contains(&b.name.as_str())
-						|| b.values(s)
-							.iter()
-							.any(|(k, v)| *k == "waterlogged" && *v == "true")
+				blocks.owner(version, s).is_some_and(|(name, b)| {
+					FLUID_BLOCKS.contains(&name)
+						|| b.values(s).any(|p| p == ("waterlogged", "true"))
 				})
 			})
 			.collect()

@@ -309,7 +309,10 @@ pub fn nether_spawn_entity_weather_1_16(
 	p: old::play_to_client_packet_spawn_entity_weather::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	let Some(ty) = entity_id(TO, "lightning_bolt").filter(|_| p.r#type == 1) else {
+	let Some(ty) = RegistryKey::EntityType
+		.id_of(TO, "lightning_bolt")
+		.filter(|_| p.r#type == 1)
+	else {
 		return Ok(vec![]);
 	};
 	track(
@@ -387,7 +390,7 @@ pub fn nether_spawn_entity_1_15_2(
 	p: SpawnObject,
 	cx: &mut Session,
 ) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	if entity_name(TO, p.r#type.0) == Some("lightning_bolt") {
+	if RegistryKey::EntityType.name_of(TO, p.r#type.0) == Some("lightning_bolt") {
 		track(cx, TO, p.entity_id, None);
 		return Ok(vec![old::play_to_client_packet::Ty::SpawnEntityWeather(
 			old::play_to_client_packet_spawn_entity_weather::Ty {
@@ -803,7 +806,9 @@ type ContainerData = new::play_to_client_packet_craft_progress_bar::Ty;
 
 fn enchantment_hint(mut v: ContainerData, from: Version, to: Version) -> ContainerData {
 	if (4..=6).contains(&v.property) && v.value >= 0 {
-		v.value = direct("enchantments", from, to, v.value as i32).map_or(-1, |e| e as i16);
+		v.value = RegistryKey::Enchantment
+			.exact(from, to, v.value as u32)
+			.map_or(-1, |e| e as i16);
 	}
 	v
 }

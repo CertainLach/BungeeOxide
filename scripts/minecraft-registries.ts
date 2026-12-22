@@ -1,8 +1,9 @@
 import { readPins, Source } from "./mcdata.ts";
 import { writeIndex } from "./registry-index.ts";
+import { importLists, stateValues } from "./registry-lists.ts";
 
-const [mcdata, out, patches, pinFile] = Deno.args;
-if (!mcdata || !out) throw new Error("usage: minecraft-registries.ts <minecraft-data cache> <out dir> [patches dir] [pins file]");
+const [mcdata, out, lists, patches, pinFile] = Deno.args;
+if (!mcdata || !out || !lists) throw new Error("usage: minecraft-registries.ts <minecraft-data cache> <out dir> <registry lists dir> [patches dir] [pins file]");
 
 const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds", "loginPacket", "tags"];
 const json = new Set(["loginPacket", "tags"]);
@@ -22,10 +23,7 @@ function blocks(list: Block[]): string {
 	return list
 		.map((b) => {
 			if (b.minStateId === undefined) return `${b.id} ${b.name}`;
-			const props = (b.states ?? []).map((s) => {
-				const values = s.type === "bool" ? ["true", "false"] : s.values ?? [...Array(s.num_values).keys()].map(String);
-				return `${s.name}=${values.join(",")}`;
-			});
+			const props = (b.states ?? []).map((s) => `${s.name}=${stateValues(s).join(",")}`);
 			return [b.id, b.name, b.minStateId, b.defaultState, ...props].join(" ");
 		})
 		.join("\n");
@@ -80,3 +78,4 @@ const legacyLines = [
 await Deno.writeTextFile(`${out}/legacy.txt`, legacyLines.join("\n") + "\n");
 
 writeIndex(out, versions, dataVersions);
+await importLists(source, dataPaths, releases, `${out}/aliases.tsv`, lists);

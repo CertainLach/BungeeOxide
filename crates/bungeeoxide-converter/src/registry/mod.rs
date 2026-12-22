@@ -5,11 +5,11 @@ use std::sync::{LazyLock, OnceLock};
 mod conversion_files;
 pub mod conversions;
 mod files;
+mod keys;
 pub(crate) mod numeric;
 pub mod session;
-mod states;
 
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, States, Version};
 
 pub fn file(path: &str) -> Option<&'static str> {
 	files::FILES
@@ -521,55 +521,16 @@ pub fn remap_name(kind: &str, from: Version, to: Version, id: u32) -> Option<u32
 		.filter(|v| *v != u32::MAX)
 }
 
-pub fn remap_exact(kind: &str, from: Version, to: Version, id: u32) -> Option<u32> {
-	let found = remap_name(kind, from, to, id)?;
-	let name = canonical(kind, names(from, kind)?.name(id)?);
-	let same = canonical(kind, names(to, kind)?.name(found)?) == name;
-	(same || conversions::renamed(kind, from, to, &name)).then_some(found)
-}
-
 pub fn state_table(from: Version, to: Version) -> Option<&'static [u32]> {
 	table(KINDS.len(), from, to, || {
-		let (a, b) = (blocks(from)?, blocks(to)?);
-		if !(a.flattened && b.flattened) {
-			let domain = if a.flattened { a.states() } else { 1 << 16 };
+		let domain = RegistryKey::Block.states(from).map_or(1 << 16, States::len);
+		if from.min(to) < Version::V1_13 {
 			return (0..domain)
 				.map(|s| crate::custom::legacy_state(from, to, s))
 				.collect();
 		}
-		let air = b.block("air").map_or(0, |x| x.default);
-		if folder(from, "blocks") == folder(to, "blocks") {
-			return Some((0..a.states()).collect());
-		}
-		let targets: Vec<Option<&Block>> = a
-			.list
-			.iter()
-			.map(|x| b.block(translate("blocks", from, to, &x.name)?))
-			.collect();
-		Some(
-			(0..a.states())
-				.map(|s| {
-					let Some(i) = a.by_state.get(s as usize).map(|i| *i as usize) else {
-						return air;
-					};
-					let Some(block) = a.list.get(i) else {
-						return air;
-					};
-					let values = block.values(s);
-					let Some((name, values)) = states::adjusted(from, to, &block.name, &values)
-					else {
-						return targets[i].map_or(air, |t| t.state(&values));
-					};
-					let values: Vec<(&str, &str)> = values
-						.iter()
-						.map(|(k, v)| (k.as_str(), v.as_str()))
-						.collect();
-					translate("blocks", from, to, &name)
-						.and_then(|n| b.block(n))
-						.map_or(air, |t| t.state(&values))
-				})
-				.collect(),
-		)
+		let map = |s| RegistryKey::Block.remap_state(from, to, s).unwrap_or(0);
+		Some((0..domain).map(map).collect())
 	})
 }
 
@@ -636,43 +597,4 @@ pub fn legacy_item_of(name: &str) -> Option<(u16, u8)> {
 		.filter(|(_, v)| **v == name)
 		.map(|(k, _)| *k)
 		.min()
-}
-
-#[cfg(test)]
-mod tests {
-	use super::*;
-
-	#[test]
-	fn block_states_round_trip() {
-		let b = blocks(Version::V1_21_4).unwrap();
-		let stairs = b.block("oak_stairs").unwrap();
-		assert_eq!(stairs.state(&[]), stairs.default);
-		assert_eq!(
-			b.describe(stairs.default).unwrap(),
-			"minecraft:oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
-		);
-		assert_eq!(
-			b.parse_state("minecraft:oak_stairs[half=bottom,facing=north]"),
-			Some(stairs.default)
-		);
-	}
-
-	#[test]
-	fn flattening_uses_legacy_names() {
-		let log = legacy_block(17, 0).unwrap();
-		let b = blocks(Version::V1_13).unwrap();
-		let state = b.parse_state(log).unwrap();
-		assert_eq!(b.describe(state).unwrap(), log);
-	}
-
-	#[test]
-	fn states_survive_newer_versions() {
-		let (old, new) = (
-			blocks(Version::V1_13).unwrap(),
-			blocks(Version::V26_1).unwrap(),
-		);
-		let state = old.parse_state("minecraft:oak_log[axis=x]").unwrap();
-		let moved = remap_state(Version::V1_13, Version::V26_1, state);
-		assert_eq!(new.describe(moved).unwrap(), "minecraft:oak_log[axis=x]");
-	}
 }

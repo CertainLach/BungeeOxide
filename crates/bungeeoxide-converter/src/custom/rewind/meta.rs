@@ -1,5 +1,5 @@
 use super::items;
-use crate::generated::convert::{Version, v1_8, v1_9, v1_12};
+use crate::generated::convert::{RegistryKey, Version, v1_8, v1_9, v1_12};
 use crate::registry;
 use crate::session::Kind;
 
@@ -58,7 +58,7 @@ fn e8(key: u8, value: M8) -> E8 {
 }
 
 pub(super) fn mob_back(from: Version, to: Version, ty: u32) -> u32 {
-	registry::remap_name("entities", from, to, ty).unwrap_or(ty)
+	RegistryKey::EntityType.remap(from, to, ty).unwrap_or(ty)
 }
 
 pub(super) fn mob_1_8(ty: u32) -> u32 {

@@ -44,6 +44,7 @@ pub mod particle_data_v15;
 pub mod particle_data_v36;
 pub mod particle_data_v36_destination;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::block_id::Ty as BlockId;

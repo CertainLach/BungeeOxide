@@ -33,6 +33,7 @@ pub mod entity_metadata_item_v6;
 pub mod entity_metadata_value;
 pub mod entity_metadata_value_anon;
 pub mod play;
+pub mod registry;
 
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;

@@ -34,6 +34,7 @@ mod tests {
 	use super::chunk::{Section, format, read_biomes, read_sections, write_biomes, write_sections};
 	use super::*;
 	use crate::custom::chunks::expand_cells;
+	use crate::generated::convert::RegistryKey;
 
 	const REGISTRY: u32 = 68;
 
@@ -46,10 +47,9 @@ mod tests {
 	}
 
 	fn old_section(names: &[&str], biomes: Vec<u32>) -> Section {
-		let table = crate::registry::blocks(OLD).unwrap();
 		let palette: Vec<u32> = names
 			.iter()
-			.map(|n| table.parse_state(n).unwrap())
+			.map(|n| RegistryKey::Block.parse_state(OLD, n).unwrap())
 			.collect();
 		let blocks: Vec<u32> = (0..4096).map(|i| palette[i * 7 % palette.len()]).collect();
 		Section {
@@ -80,10 +80,6 @@ mod tests {
 		let data = write_sections(&sections, format(OLD, REGISTRY));
 		let up = chunk::step(OLD, NEW, &data, REGISTRY).unwrap();
 		let read = read_sections(&up, format(NEW, REGISTRY)).unwrap();
-		let (old_table, new_table) = (
-			crate::registry::blocks(OLD).unwrap(),
-			crate::registry::blocks(NEW).unwrap(),
-		);
 		assert_eq!(read.len(), 2);
 		for (s, r) in sections.iter().zip(&read) {
 			assert_eq!(r.biomes.len(), 4096);
@@ -95,7 +91,10 @@ mod tests {
 				);
 			}
 			for (o, n) in s.blocks.iter().zip(&r.blocks) {
-				assert_eq!(old_table.describe(*o), new_table.describe(*n));
+				assert_eq!(
+					RegistryKey::Block.describe(OLD, *o),
+					RegistryKey::Block.describe(NEW, *n)
+				);
 			}
 			assert_eq!(r.count, 4096);
 			assert_eq!(r.fluids, fluid_count_in(NEW, 4096, &r.blocks));
@@ -215,10 +214,7 @@ mod tests {
 	#[test]
 	fn virtual_columns_write_block_biomes() {
 		use crate::custom::chunks::{self, Biomes, Column, Packet};
-		let stone = crate::registry::blocks(NEW)
-			.unwrap()
-			.parse_state("minecraft:stone")
-			.unwrap();
+		let stone = RegistryKey::Block.default_state(NEW, "stone").unwrap();
 		let mut col = Column::new(1, 2, true, NEW);
 		col.sections = vec![Some(chunks::Section::filled(stone, None)), None];
 		col.biomes = Biomes::Cells((0..128).map(|c| (c % 7) as i32).collect());
@@ -255,10 +251,7 @@ mod tests {
 			"worldgen/biome",
 			(0..200).map(|i| (format!("example:{i}"), None)),
 		);
-		let stone = crate::registry::blocks(NEW)
-			.unwrap()
-			.parse_state("minecraft:stone")
-			.unwrap();
+		let stone = RegistryKey::Block.default_state(NEW, "stone").unwrap();
 		let cells: Vec<u32> = (0..64).map(|c| (c % 12 + 150) as u32).collect();
 		let mut col = Column::new(0, 0, true, NEW);
 		col.sections = vec![Some(chunks::Section::filled(stone, None))];

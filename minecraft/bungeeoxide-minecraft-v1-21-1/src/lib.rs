@@ -56,6 +56,7 @@ pub mod particle_vibration;
 pub mod particle_vibration_position;
 pub mod particle_vibration_position_entity;
 pub mod play;
+pub mod registry;
 pub mod server_link_type;
 pub mod slot;
 pub mod slot_array_inline_varint;

@@ -89,6 +89,7 @@ bungeeoxide-converter = { version = "0.2.0", path = "crates/bungeeoxide-converte
 bungeeoxide-nbt = { version = "0.2.0", path = "crates/bungeeoxide-nbt" }
 
 pds-bytes-runtime = { version = "0.3.2" }
+phf = "0.13"
 
 aes = "0.8"
 anyhow = "1.0"

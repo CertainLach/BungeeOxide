@@ -28,6 +28,7 @@ mod pds_native {
 }
 
 pub mod play;
+pub mod registry;
 pub mod slot;
 pub mod slot_array_inline_i16;
 pub mod slot_default;

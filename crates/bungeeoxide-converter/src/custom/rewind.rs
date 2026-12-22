@@ -10,7 +10,7 @@ use std::collections::{HashMap, VecDeque};
 
 use crate::custom::ids::LegacyItem;
 use crate::generated::convert::{
-	Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
+	RegistryKey, Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
 use crate::pds::convert::Result;
 use crate::registry;
@@ -183,11 +183,9 @@ pub(crate) fn raw_state_back(to: Version, state: u32) -> u32 {
 }
 
 fn object_back(from: Version, to: Version, ty: i8) -> Option<i8> {
-	registry::remap_name("objects", from, to, u32::from(ty as u8)).map(|t| t as i8)
-}
-
-fn particle_back(from: Version, to: Version, id: i32) -> Option<i32> {
-	registry::remap_name("particles", from, to, u32::try_from(id).ok()?).map(|p| p as i32)
+	RegistryKey::Object
+		.remap(from, to, u32::from(ty as u8))
+		.map(|t| t as i8)
 }
 
 pub fn legacy_down_spawn_entity_1_8(
@@ -697,7 +695,7 @@ fn particles_down(
 		D::V36(d) => D::V36(items::item_pair_back(target, d)),
 		D::V37(d) => D::V37(d.map(|s| items::state_back(target, s))),
 		D::V38(d) => D::V38(d.map(|s| items::state_back(target, s))),
-		D::Default(id) => D::Default(particle_back(from, target, id)?),
+		D::Default(id) => D::Default(RegistryKey::ParticleType.remap_id(from, target, id)?),
 	};
 	Some(p)
 }
@@ -759,10 +757,12 @@ pub fn legacy_down_world_particles_1_10(
 		D::V37(d) => D::V37(d.map(|s| items::state_back(Version::V1_10, s))),
 		D::V38(d) => D::V38(d.map(|s| items::state_back(Version::V1_10, s))),
 		D::V46(d) => D::V46(d.map(|s| items::state_back(Version::V1_10, s))),
-		D::Default(id) => match particle_back(Version::V1_11, Version::V1_10, id) {
-			Some(id) => D::Default(id),
-			None => return Ok(vec![]),
-		},
+		D::Default(id) => {
+			match RegistryKey::ParticleType.remap_id(Version::V1_11, Version::V1_10, id) {
+				Some(id) => D::Default(id),
+				None => return Ok(vec![]),
+			}
+		}
 	};
 	Ok(vec![C10::WorldParticles(p)])
 }

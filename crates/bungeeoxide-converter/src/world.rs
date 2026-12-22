@@ -15,9 +15,9 @@ use flate2::write::ZlibEncoder;
 use crate::STACK_BUDGET;
 use crate::custom::chunks::bits::{bits_for, pack, unpack};
 use crate::custom::chunks::composed;
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::{Input, Output, stack};
-use crate::registry::{self, Blocks};
+use crate::registry;
 
 const SECTOR: usize = 4096;
 const SLOTS: usize = 1024;
@@ -385,6 +385,12 @@ fn named_version(dated: Option<Version>) -> Result<Version> {
 	}
 }
 
+fn air(version: Version) -> u32 {
+	RegistryKey::Block
+		.default_state(version, "air")
+		.unwrap_or(0)
+}
+
 fn coords(c: &[Entry]) -> Result<(i32, i32)> {
 	match (
 		c.field("xPos").and_then(Payload::to_i32),
@@ -416,12 +422,6 @@ fn nibble(a: &[i8], i: usize) -> u32 {
 
 fn numeric_space(dated: Option<Version>) -> Version {
 	dated.map_or(Version::V1_8, |v| v.clamp(Version::V1_8, Version::V1_12_2))
-}
-
-fn named_blocks(version: Version) -> Result<&'static Blocks> {
-	registry::blocks(version)
-		.filter(|b| b.flattened)
-		.ok_or_else(|| Error::Data(format!("no block registry for {version}")))
 }
 
 fn mcregion(level: &[Entry], dated: Option<Version>) -> Result<Source> {
@@ -460,10 +460,8 @@ fn anvil(level: &[Entry], dated: Option<Version>) -> Result<Source> {
 	};
 	let biomes = legacy_biomes(level, space);
 	let mut sections = Vec::new();
-	let mut air = 0;
+	let air = air(space);
 	if !numeric {
-		let blocks = named_blocks(space)?;
-		air = blocks.block("air").map_or(0, |b| b.default);
 		for s in listed {
 			let (Some(y), Some(palette)) = (
 				s.field("Y").and_then(Payload::to_i32),
@@ -471,10 +469,7 @@ fn anvil(level: &[Entry], dated: Option<Version>) -> Result<Source> {
 			) else {
 				continue;
 			};
-			let palette: Vec<u32> = palette
-				.iter()
-				.map(|e| named_state(blocks, air, e))
-				.collect();
+			let palette: Vec<u32> = palette.iter().map(|e| named_state(space, e)).collect();
 			sections.push(Section {
 				y: y as i8,
 				states: indexed(&palette, longs(s, "BlockStates"))?,
@@ -567,8 +562,6 @@ fn latest_biome(name: &str) -> String {
 fn modern(root: &[Entry], dated: Option<Version>) -> Result<Source> {
 	let (x, z) = coords(root)?;
 	let space = named_version(dated)?;
-	let blocks = named_blocks(space)?;
-	let air = blocks.block("air").map_or(0, |b| b.default);
 	let mut sections = Vec::new();
 	for s in root.field("sections").map_or(&[][..], Payload::compounds) {
 		let (Some(y), Some(states)) = (
@@ -581,7 +574,7 @@ fn modern(root: &[Entry], dated: Option<Version>) -> Result<Source> {
 			.field("palette")
 			.map_or(&[][..], Payload::compounds)
 			.iter()
-			.map(|e| named_state(blocks, air, e))
+			.map(|e| named_state(space, e))
 			.collect();
 		if palette.is_empty() {
 			continue;
@@ -629,13 +622,13 @@ fn modern_biomes(s: &[Entry]) -> Result<Vec<String>> {
 	}
 }
 
-fn named_state(blocks: &Blocks, air: u32, e: &[Entry]) -> u32 {
+fn named_state(space: Version, e: &[Entry]) -> u32 {
 	let Some(block) = e
 		.field("Name")
 		.and_then(Payload::as_str)
-		.and_then(|n| blocks.block(n))
+		.and_then(|n| RegistryKey::Block.entry(space, n))
 	else {
-		return air;
+		return air(space);
 	};
 	let props: Vec<(&str, &str)> = e
 		.field("Properties")
@@ -669,11 +662,10 @@ fn indexed(palette: &[u32], data: &[i64]) -> Result<Vec<u32>> {
 }
 
 fn write(source: &Source) -> Result<Entry> {
-	let latest = named_blocks(Version::LATEST)?;
 	let Some(data_version) = registry::data_version(Version::LATEST) else {
 		return bad(format!("no data version for {}", Version::LATEST));
 	};
-	let air = latest.block("air").map_or(0, |b| b.default);
+	let air = air(Version::LATEST);
 	let table = (source.space != Version::LATEST).then(|| composed(source.space, Version::LATEST));
 	let mut ordered: Vec<&Section> = source.sections.iter().collect();
 	ordered.sort_by_key(|s| s.y);
@@ -693,7 +685,7 @@ fn write(source: &Source) -> Result<Entry> {
 			}
 			Some(Payload::Compound(vec![
 				Entry::new("Y", s.y),
-				Entry::new("block_states", block_states(latest, &states)),
+				Entry::new("block_states", block_states(&states)),
 				Entry::new("biomes", biome_container(&s.biomes)),
 			]))
 		})
@@ -740,11 +732,11 @@ fn packed(indices: Vec<u32>, bits: u32) -> Payload {
 	)
 }
 
-fn block_states(blocks: &Blocks, states: &[u32]) -> Vec<Entry> {
+fn block_states(states: &[u32]) -> Vec<Entry> {
 	let (palette, indices) = palette_of(states);
 	let entries = palette
 		.iter()
-		.map(|state| Payload::Compound(state_entry(blocks, *state)))
+		.map(|state| Payload::Compound(state_entry(*state)))
 		.collect();
 	let mut out = vec![Entry::new("palette", List::of(entries))];
 	if palette.len() > 1 {
@@ -756,14 +748,13 @@ fn block_states(blocks: &Blocks, states: &[u32]) -> Vec<Entry> {
 	out
 }
 
-fn state_entry(blocks: &Blocks, state: u32) -> Vec<Entry> {
-	let Some(block) = blocks.owner(state) else {
+fn state_entry(state: u32) -> Vec<Entry> {
+	let Some((name, block)) = RegistryKey::Block.owner(Version::LATEST, state) else {
 		return vec![Entry::new("Name", "minecraft:air")];
 	};
-	let mut out = vec![Entry::new("Name", format!("minecraft:{}", block.name))];
-	let values = block.values(state);
-	if !values.is_empty() {
-		let props: Vec<Entry> = values.iter().map(|(k, v)| Entry::new(*k, *v)).collect();
+	let mut out = vec![Entry::new("Name", format!("minecraft:{name}"))];
+	let props: Vec<Entry> = block.values(state).map(|(k, v)| Entry::new(k, v)).collect();
+	if !props.is_empty() {
 		out.push(Entry::new("Properties", props));
 	}
 	out

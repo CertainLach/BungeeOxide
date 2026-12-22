@@ -265,6 +265,7 @@ version = "0.2.0"
 dependencies = [
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -275,6 +276,7 @@ dependencies = [
  "bungeeoxide-minecraft-root",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -286,6 +288,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-0-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -304,6 +307,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -323,6 +327,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -343,6 +348,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -364,6 +370,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -386,6 +393,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -407,6 +415,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -429,6 +438,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -442,6 +452,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-11",
  "bungeeoxide-minecraft-v1-12",
  "bungeeoxide-minecraft-v1-13",
+ "bungeeoxide-minecraft-v1-13-1",
  "bungeeoxide-minecraft-v1-4-2",
  "bungeeoxide-minecraft-v1-6-1",
  "bungeeoxide-minecraft-v1-7",
@@ -451,6 +462,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -472,6 +484,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -494,6 +507,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -516,6 +530,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -538,6 +553,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -561,6 +577,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -585,6 +602,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -609,6 +627,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -633,6 +652,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -658,6 +678,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -683,6 +704,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -709,6 +731,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -736,6 +759,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -764,6 +788,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -793,6 +818,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -821,6 +847,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -850,6 +877,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -880,6 +908,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -911,6 +940,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -923,6 +953,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -936,6 +967,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-2-3",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -968,6 +1000,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -999,6 +1032,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1031,6 +1065,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1063,6 +1098,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1096,6 +1132,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1134,6 +1171,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1167,6 +1205,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1201,6 +1240,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1236,6 +1276,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1272,6 +1313,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1309,6 +1351,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1346,6 +1389,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1359,6 +1403,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-2-3",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1373,6 +1418,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-3-2",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1388,6 +1434,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-4-2",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1404,6 +1451,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-4-5",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1421,6 +1469,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-4-7",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1439,6 +1488,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-5-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1457,6 +1507,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-5-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1476,6 +1527,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-6-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1496,6 +1548,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-6-2",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1512,6 +1565,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-6-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1526,6 +1580,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-7",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1541,6 +1596,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-8",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1557,6 +1613,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1574,6 +1631,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9-2",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1613,6 +1671,7 @@ dependencies = [
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1653,6 +1712,7 @@ dependencies = [
  "bungeeoxide-minecraft-v26-1",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1694,6 +1754,7 @@ dependencies = [
  "bungeeoxide-minecraft-v26-2",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1736,6 +1797,7 @@ dependencies = [
  "bungeeoxide-minecraft-v26-3",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -1779,6 +1841,7 @@ dependencies = [
  "bungeeoxide-minecraft-v26-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
+ "phf",
  "thiserror",
 ]
 
@@ -2394,6 +2457,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
+name = "phf"
+version = "0.13.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c1562dc717473dbaa4c1f85a36410e03c047b2e7df7f45ee938fbef64ae7fadf"
+dependencies = [
+ "phf_shared",
+ "serde",
+]
+
+[[package]]
+name = "phf_shared"
+version = "0.13.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e57fef6bc5981e38c2ce2d63bfa546861309f875b8a75f092d1d54ae2d64f266"
+dependencies = [
+ "siphasher",
+]
+
+[[package]]
 name = "pin-project-lite"
 version = "0.2.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2700,6 +2782,12 @@ name = "simd-adler32"
 version = "0.3.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
+
+[[package]]
+name = "siphasher"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
 
 [[package]]
 name = "slab"

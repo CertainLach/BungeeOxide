@@ -31,6 +31,7 @@ pub mod configuration;
 pub mod handshaking;
 pub mod login;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::armor_trim_material::Ty as ArmorTrimMaterial;

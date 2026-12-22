@@ -236,3 +236,98 @@ namespace(play) {
 		updated(packet_window_click, up: custom(late_window_click_up_1_21_5), down: custom(late_window_click_down_1_21_4));
 	};
 };
+
+registry(item) {
+	added(blue_egg, down: egg);
+	added(brown_egg, down: egg);
+	added(bush, down: short_grass);
+	added(cactus_flower, down: brain_coral_fan);
+	added(firefly_bush, down: short_grass);
+	added(leaf_litter, down: pink_petals);
+	added(short_dry_grass, down: short_grass);
+	added(tall_dry_grass, down: tall_grass);
+	added(test_block, down: structure_block);
+	added(test_instance_block, down: structure_block);
+	added(wildflowers, down: pink_petals);
+};
+
+registry(entity_type) {
+	added(lingering_potion, down: potion);
+	renamed(potion, to: splash_potion);
+};
+
+registry(particle_type) {
+	added(firefly, down: drop);
+	added(tinted_leaves, down: drop);
+};
+
+registry(sound_event) {
+	added("block.cactus_flower.break", down: "block.small_dripleaf.break");
+	added("block.cactus_flower.place", down: "block.nether_sprouts.place");
+	added("block.deadbush.idle", down: "block.pale_hanging_moss.idle");
+	added("block.firefly_bush.idle", down: "block.eyeblossom.idle");
+	added("block.iron.break", down: "block.metal.break");
+	added("block.iron.fall", down: "block.metal.fall");
+	added("block.iron.hit", down: "block.metal.hit");
+	added("block.iron.place", down: "block.metal.place");
+	added("block.iron.step", down: "block.metal.step");
+	added("block.leaf_litter.break", down: "block.azalea_leaves.break");
+	added("block.leaf_litter.fall", down: "block.azalea_leaves.fall");
+	added("block.leaf_litter.hit", down: "block.azalea_leaves.hit");
+	added("block.leaf_litter.place", down: "block.azalea_leaves.place");
+	added("block.leaf_litter.step", down: "block.azalea_leaves.step");
+	added("block.sand.idle", down: "block.pale_hanging_moss.idle");
+	added("block.sand.wind", down: "block.pale_hanging_moss.idle");
+	added("entity.wolf_angry.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_angry.death", down: "entity.wolf.death");
+	added("entity.wolf_angry.growl", down: "entity.wolf.growl");
+	added("entity.wolf_angry.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_angry.pant", down: "entity.wolf.pant");
+	added("entity.wolf_angry.whine", down: "entity.wolf.whine");
+	added("entity.wolf_big.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_big.death", down: "entity.wolf.death");
+	added("entity.wolf_big.growl", down: "entity.wolf.growl");
+	added("entity.wolf_big.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_big.pant", down: "entity.wolf.pant");
+	added("entity.wolf_big.whine", down: "entity.wolf.whine");
+	added("entity.wolf_cute.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_cute.death", down: "entity.wolf.death");
+	added("entity.wolf_cute.growl", down: "entity.wolf.growl");
+	added("entity.wolf_cute.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_cute.pant", down: "entity.wolf.pant");
+	added("entity.wolf_cute.whine", down: "entity.wolf.whine");
+	added("entity.wolf_grumpy.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_grumpy.death", down: "entity.wolf.death");
+	added("entity.wolf_grumpy.growl", down: "entity.wolf.growl");
+	added("entity.wolf_grumpy.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_grumpy.pant", down: "entity.wolf.pant");
+	added("entity.wolf_grumpy.whine", down: "entity.wolf.whine");
+	added("entity.wolf_puglin.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_puglin.death", down: "entity.wolf.death");
+	added("entity.wolf_puglin.growl", down: "entity.wolf.growl");
+	added("entity.wolf_puglin.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_puglin.pant", down: "entity.wolf.pant");
+	added("entity.wolf_puglin.whine", down: "entity.wolf.whine");
+	added("entity.wolf_sad.ambient", down: "entity.wolf.ambient");
+	added("entity.wolf_sad.death", down: "entity.wolf.death");
+	added("entity.wolf_sad.growl", down: "entity.wolf.growl");
+	added("entity.wolf_sad.hurt", down: "entity.wolf.hurt");
+	added("entity.wolf_sad.pant", down: "entity.wolf.pant");
+	added("entity.wolf_sad.whine", down: "entity.wolf.whine");
+	removed("entity.wolf.howl", up: "entity.wolf.growl");
+};
+
+registry(block) {
+	added(bush, down: short_grass);
+	added(cactus_flower, down: brain_coral_fan);
+	added(firefly_bush, down: short_grass);
+	added(leaf_litter, down: pink_petals);
+	added(short_dry_grass, down: short_grass);
+	added(tall_dry_grass, down: short_grass);
+	added(test_block, down: structure_block);
+	added(test_instance_block, down: structure_block);
+	added(wildflowers, down: pink_petals);
+	converted(creaking_heart(active: true), up: creaking_heart(creaking_heart_state: awake));
+	converted(creaking_heart(active: false), up: creaking_heart(creaking_heart_state: dormant));
+	converted(creaking_heart(creaking_heart_state: awake), down: creaking_heart(active: true));
+};

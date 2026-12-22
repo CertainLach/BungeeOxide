@@ -461,7 +461,7 @@ pub fn nether_spawn_entity_1_17(p: SpawnObject, cx: &mut Session) -> Result<Vec<
 	let Ok(p) = spawn_object(p, FROM, TO, cx) else {
 		return Ok(vec![]);
 	};
-	let frame = entity_name(TO, p.r#type.0) == Some("item_frame");
+	let frame = RegistryKey::EntityType.name_of(TO, p.r#type.0) == Some("item_frame");
 	let look = new::play_to_client_packet_entity_look::Ty {
 		entity_id: p.entity_id,
 		yaw: p.yaw,
@@ -870,13 +870,7 @@ pub fn nether_statistics_1_16_2(p: Vec<Stat>, _cx: &mut Session) -> Result<Vec<O
 
 type TagGroup = new::play_to_client_packet_tags_items::Ty;
 
-const TAG_TYPES: [(&str, &str); 5] = [
-	("minecraft:block", "blocks"),
-	("minecraft:item", "items"),
-	("minecraft:fluid", "fluids"),
-	("minecraft:entity_type", "entities"),
-	("minecraft:game_event", "game_events"),
-];
+const TAG_TYPES: [&str; 5] = ["block", "item", "fluid", "entity_type", "game_event"];
 
 pub fn nether_tags_1_17(v: Tags, _cx: &mut Session) -> Result<Vec<TagGroup>> {
 	let mut lists = [
@@ -889,8 +883,8 @@ pub fn nether_tags_1_17(v: Tags, _cx: &mut Session) -> Result<Vec<TagGroup>> {
 	.into_iter();
 	Ok(TAG_TYPES
 		.iter()
-		.map(|(ty, kind)| TagGroup {
-			tag_type: (*ty).to_owned(),
+		.map(|kind| TagGroup {
+			tag_type: format!("minecraft:{kind}"),
 			tags: tags(
 				lists.next().unwrap_or_default(),
 				kind,
@@ -907,10 +901,10 @@ pub fn nether_tags_1_16_2(v: Vec<TagGroup>, _cx: &mut Session) -> Result<Tags> {
 	let mut lists: Vec<Vec<Tag>> = TAG_TYPES
 		.iter()
 		.take(4)
-		.map(|(ty, kind)| {
+		.map(|kind| {
 			let list = v
 				.iter()
-				.find(|g| strip(&g.tag_type) == strip(ty))
+				.find(|g| strip(&g.tag_type) == *kind)
 				.map(|g| g.tags.clone())
 				.unwrap_or_default();
 			tags(list, kind, TO, FROM, &[], &[])

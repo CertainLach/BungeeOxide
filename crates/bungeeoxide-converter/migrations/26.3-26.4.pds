@@ -254,3 +254,139 @@ namespace(play) {
 
 	};
 };
+
+registry(item) {
+	added(brittle_ice, down: ice);
+	added(calcite_pillar, down: calcite);
+	added(calcite_slab, down: diorite_slab);
+	added(calcite_stairs, down: diorite_stairs);
+	added(calcite_wall, down: diorite_wall);
+	added(chiseled_packed_ice, down: packed_ice);
+	added(chiseled_soulshale, down: chiseled_deepslate);
+	added(frostbite_spawn_egg, down: stray_spawn_egg);
+	added(ice_ball, down: snowball);
+	added(ice_crystal, down: amethyst_cluster);
+	added(icicle, down: pointed_dripstone);
+	added(music_disc_flurry, down: music_disc_13);
+	added(packed_ice_brick_slab, down: prismarine_brick_slab);
+	added(packed_ice_brick_stairs, down: prismarine_brick_stairs);
+	added(packed_ice_brick_wall, down: prismarine_wall);
+	added(packed_ice_bricks, down: packed_ice);
+	added(polished_calcite, down: calcite);
+	added(polished_calcite_brick_slab, down: polished_diorite_slab);
+	added(polished_calcite_brick_stairs, down: polished_diorite_stairs);
+	added(polished_calcite_brick_wall, down: diorite_wall);
+	added(polished_calcite_bricks, down: calcite);
+	added(polished_calcite_slab, down: polished_diorite_slab);
+	added(polished_calcite_stairs, down: polished_diorite_stairs);
+	added(polished_calcite_wall, down: diorite_wall);
+	added(snow_brick_slab, down: smooth_quartz_slab);
+	added(snow_brick_stairs, down: smooth_quartz_stairs);
+	added(snow_brick_wall, down: diorite_wall);
+	added(snow_bricks, down: snow_block);
+};
+
+registry(mob_effect) {
+	added(freezing, down: drop);
+};
+
+registry(entity_type) {
+	added(frostbite, down: zombie);
+	added(ice_ball, down: snowball);
+};
+
+registry(particle_type) {
+	added(freezing, down: snowflake);
+	removed(item_snowball, up: item);
+};
+
+registry(sound_event) {
+	added("block.blue_ice.break", down: "block.glass.break");
+	added("block.blue_ice.fall", down: "block.glass.fall");
+	added("block.blue_ice.hit", down: "block.glass.hit");
+	added("block.blue_ice.place", down: "block.glass.place");
+	added("block.blue_ice.step", down: "block.glass.step");
+	added("block.brittle_ice.break", down: "block.glass.break");
+	added("block.brittle_ice.crack", down: "block.sniffer_egg.crack");
+	added("block.brittle_ice.fall", down: "block.glass.fall");
+	added("block.brittle_ice.hit", down: "block.glass.hit");
+	added("block.brittle_ice.place", down: "block.glass.place");
+	added("block.brittle_ice.step", down: "block.glass.step");
+	added("block.chiseled_soulshale.break", down: "block.deepslate_bricks.break");
+	added("block.chiseled_soulshale.fall", down: "block.deepslate_bricks.fall");
+	added("block.chiseled_soulshale.hit", down: "block.deepslate_bricks.hit");
+	added("block.chiseled_soulshale.place", down: "block.deepslate_bricks.place");
+	added("block.chiseled_soulshale.step", down: "block.deepslate_bricks.step");
+	added("block.frosted_ice.break", down: "block.glass.break");
+	added("block.frosted_ice.fall", down: "block.glass.fall");
+	added("block.frosted_ice.hit", down: "block.glass.hit");
+	added("block.frosted_ice.place", down: "block.glass.place");
+	added("block.frosted_ice.step", down: "block.glass.step");
+	added("block.ice.ambient", down: "block.pointed_dripstone.drip_water");
+	added("block.ice.break", down: "block.glass.break");
+	added("block.ice.fall", down: "block.glass.fall");
+	added("block.ice.hit", down: "block.glass.hit");
+	added("block.ice.place", down: "block.glass.place");
+	added("block.ice.step", down: "block.glass.step");
+	added("block.ice_crystal.ambient", down: "block.amethyst_block.chime");
+	added("block.ice_crystal.break", down: "block.amethyst_cluster.break");
+	added("block.ice_crystal.fall", down: "block.amethyst_cluster.fall");
+	added("block.ice_crystal.hit", down: "block.amethyst_cluster.hit");
+	added("block.ice_crystal.place", down: "block.amethyst_cluster.place");
+	added("block.ice_crystal.step", down: "block.amethyst_cluster.step");
+	added("block.icicle.break", down: "block.pointed_dripstone.break");
+	added("block.icicle.fall", down: "block.pointed_dripstone.fall");
+	added("block.icicle.hit", down: "block.pointed_dripstone.hit");
+	added("block.icicle.land", down: "block.pointed_dripstone.land");
+	added("block.icicle.place", down: "block.pointed_dripstone.place");
+	added("block.icicle.step", down: "block.pointed_dripstone.step");
+	added("block.packed_ice.break", down: "block.glass.break");
+	added("block.packed_ice.fall", down: "block.glass.fall");
+	added("block.packed_ice.hit", down: "block.glass.hit");
+	added("block.packed_ice.place", down: "block.glass.place");
+	added("block.packed_ice.step", down: "block.glass.step");
+	added("entity.chicken_picky.step", down: "entity.chicken.step");
+	added("entity.drowned.converted_to_zombie", down: "entity.husk.converted_to_zombie");
+	added("entity.frostbite.ambient", down: "entity.zombie.ambient");
+	added("entity.frostbite.converted_to_zombie", down: "entity.husk.converted_to_zombie");
+	added("entity.frostbite.death", down: "entity.zombie.death");
+	added("entity.frostbite.hurt", down: "entity.zombie.hurt");
+	added("entity.frostbite.step", down: "entity.zombie.step");
+	added("entity.frostbite.throw", down: "entity.snowball.throw");
+	added("entity.ice_ball.break", down: "block.glass.break");
+	added("entity.ice_ball.throw", down: "entity.snowball.throw");
+	added("entity.parrot.imitate.frostbite", down: "entity.parrot.imitate.zombie");
+	added("entity.zombie.converted_to_frostbite", down: "entity.skeleton.converted_to_stray");
+	added("entity.zombie_nautilus.riding", down: "entity.nautilus.riding");
+	added("event.mob_effect.freezing", down: "entity.player.hurt_freeze");
+	added("music_disc.flurry", down: "music_disc.13");
+	removed(intentionally_empty, up: drop);
+};
+
+registry(block) {
+	added(brittle_ice, down: ice);
+	added(calcite_pillar, down: calcite);
+	added(calcite_slab, down: diorite_slab);
+	added(calcite_stairs, down: diorite_stairs);
+	added(calcite_wall, down: diorite_wall);
+	added(chiseled_packed_ice, down: packed_ice);
+	added(chiseled_soulshale, down: chiseled_deepslate);
+	added(ice_crystal, down: amethyst_cluster);
+	added(icicle, down: pointed_dripstone);
+	added(packed_ice_brick_slab, down: prismarine_brick_slab);
+	added(packed_ice_brick_stairs, down: prismarine_brick_stairs);
+	added(packed_ice_brick_wall, down: prismarine_wall);
+	added(packed_ice_bricks, down: packed_ice);
+	added(polished_calcite, down: calcite);
+	added(polished_calcite_brick_slab, down: polished_diorite_slab);
+	added(polished_calcite_brick_stairs, down: polished_diorite_stairs);
+	added(polished_calcite_brick_wall, down: diorite_wall);
+	added(polished_calcite_bricks, down: calcite);
+	added(polished_calcite_slab, down: polished_diorite_slab);
+	added(polished_calcite_stairs, down: polished_diorite_stairs);
+	added(polished_calcite_wall, down: diorite_wall);
+	added(snow_brick_slab, down: smooth_quartz_slab);
+	added(snow_brick_stairs, down: smooth_quartz_stairs);
+	added(snow_brick_wall, down: diorite_wall);
+	added(snow_bricks, down: snow_block);
+};

@@ -25,3 +25,16 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(double_stone_slab(metadata: 6), down: double_stone_slab);
+	added(stone_slab(metadata: [6, 14]), down: stone_slab(metadata: ./metadata / 8 * 8));
+};
+
+registry(item) {
+	added(double_stone_slab(metadata: 6), down: double_stone_slab);
+	added(enchanted_book, down: book);
+	added(firework_charge, down: gunpowder);
+	added(fireworks, down: gunpowder);
+	added(stone_slab(metadata: 6), down: stone_slab);
+};

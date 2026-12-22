@@ -1,8 +1,6 @@
 use std::collections::HashMap;
 
-use super::blocks::{
-	FLAT, OLD, new_blocks, new_items, old_blocks, old_items, raw_of_state, state_of_raw,
-};
+use super::blocks::{FLAT, OLD, block_of_legacy, legacy_of_block, new_blocks, new_items};
 use super::chunk::reset_world;
 use super::entities::forget_flat;
 use super::items::{legacy_of_item, slot_down, slot_up, trader_down, trader_up};
@@ -12,7 +10,7 @@ use super::text::{
 use super::wire::{Reader, put as put_value, put_string, put_varint};
 use super::world::{item_of_legacy, sound_name_down};
 use crate::custom::ids::{ItemId, LegacyItem};
-use crate::generated::convert::{Root, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{RegistryKey, Root, v1_12_2 as a, v1_13 as b};
 use crate::pds::Output;
 use crate::pds::convert::{Error, Result};
 use crate::session::Session;
@@ -928,8 +926,8 @@ fn tags() -> b::play_to_client_packet_tags::Ty {
 					n,
 					names
 						.iter()
-						.filter_map(|b| blocks.block(b))
-						.map(|b| b.id as i32)
+						.filter_map(|b| blocks.id(b))
+						.map(|b| b as i32)
 						.collect(),
 				)
 			})
@@ -1676,14 +1674,8 @@ fn statistic_up(name: &str) -> Option<(i32, i32)> {
 	let category = CATEGORIES.iter().position(|c| *c == category)? as i32;
 	let object = object.strip_prefix("minecraft.").unwrap_or(object);
 	let id = match category {
-		0 => {
-			let old = old_blocks().block(object)?.id;
-			new_blocks().owner(state_of_raw(old << 4))?.id as i32
-		}
-		1..=5 => {
-			let old = old_items().id(object)?;
-			*item_of_legacy(old as i32).first()?
-		}
+		0 => block_of_legacy(RegistryKey::Block.id_of(OLD, object)?),
+		1..=5 => *item_of_legacy(RegistryKey::Item.id_of(OLD, object)?).first()?,
 		_ => return None,
 	};
 	Some((category, id))
@@ -1698,17 +1690,12 @@ fn statistic_down(category: i32, id: i32) -> Option<String> {
 	}
 	let name = match category {
 		0 => {
-			let raw = raw_of_state(new_blocks().list.get(id.max(0) as usize)?.default);
-			old_blocks()
-				.list
-				.iter()
-				.find(|b| b.id == raw >> 4)?
-				.name
-				.clone()
+			new_blocks().name(id.max(0) as u32)?;
+			RegistryKey::Block.name_of(OLD, legacy_of_block(id))?
 		}
 		1..=5 => {
 			let (old, _) = legacy_of_item(id.max(0) as u32)?;
-			old_items().name(old as u32)?.to_owned()
+			RegistryKey::Item.name_of(OLD, old.into())?
 		}
 		_ => return None,
 	};

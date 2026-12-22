@@ -6,7 +6,7 @@ pub(super) mod text;
 use std::collections::{HashMap, HashSet};
 
 use crate::custom::ids::{LegacyItem, undamaged_item};
-use crate::generated::convert::{Version, v1_7, v1_8};
+use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -811,7 +811,8 @@ pub fn spawn_entity_living_1_7(
 		return Ok(vec![]);
 	}
 	cx.spawned(p.entity_id, Kind::Mob(p.r#type));
-	let r#type = registry::remap_name("entities", Version::V1_8, Version::V1_7, p.r#type.into())
+	let r#type = RegistryKey::EntityType
+		.remap(Version::V1_8, Version::V1_7, p.r#type.into())
 		.map_or(p.r#type, |t| t as u8);
 	Ok(vec![Client7::SpawnEntityLiving(
 		v1_7::play_to_client_packet_spawn_entity_living::Ty {

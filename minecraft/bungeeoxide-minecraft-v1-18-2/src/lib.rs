@@ -32,6 +32,7 @@ pub mod effect_id_option;
 pub mod handshaking;
 pub mod login;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::block_id::Ty as BlockId;

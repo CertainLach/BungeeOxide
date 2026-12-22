@@ -71,6 +71,7 @@ pub mod particle_data_v40;
 pub mod particle_data_v40_destination;
 pub mod particle_data_v40_destination_minecraft_entity;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::block_id::Ty as BlockId;

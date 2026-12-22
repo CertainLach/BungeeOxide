@@ -2,7 +2,7 @@ mcdata := "../../target/minecraft-data"
 languages := "../../target/minecraft-languages"
 pds2 := "pds2"
 crates := "../../minecraft"
-split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --crate-dependency thiserror --module convert=src/generated/convert.rs"
+split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --crate-dependency thiserror --crate-dependency phf --module convert=src/generated/convert.rs"
 
 gen:
 	#!/usr/bin/env bash
@@ -26,8 +26,8 @@ update:
 			--protocol "$protocols" ${snapshots:+--snapshot "$snapshots"}
 	done < {{mcdata}}/releases.tsv
 	just pds2={{pds2}} names
-	deno run --allow-net=raw.githubusercontent.com --allow-read={{mcdata}},data,src/registry/files.rs,patches,minecraft-data.pins,../../scripts --allow-write={{mcdata}},data,src/registry \
-		../../scripts/minecraft-registries.ts {{mcdata}} data patches minecraft-data.pins
+	deno run --allow-net=raw.githubusercontent.com --allow-read={{mcdata}},data,src/registry/files.rs,patches,minecraft-data.pins,registries,../../scripts --allow-write={{mcdata}},data,registries,src/registry \
+		../../scripts/minecraft-registries.ts {{mcdata}} data registries patches minecraft-data.pins
 	just languages
 	just pds2={{pds2}} diff
 	just registries
@@ -35,13 +35,17 @@ update:
 registries *flags:
 	deno run --allow-net=raw.githubusercontent.com --allow-read=data,registries,{{mcdata}},patches,minecraft-data.pins,minecraft-data.commit,src/registry/conversion_files.rs --allow-write={{mcdata}},registries,src/registry/conversion_files.rs \
 		../../scripts/registries.ts data registries src/registry/conversion_files.rs {{mcdata}} patches minecraft-data.pins {{flags}}
+	deno run --allow-net=raw.githubusercontent.com --allow-read=data,registries,migrations,minecraft.pds,{{mcdata}},patches,minecraft-data.pins,minecraft-data.commit --allow-write={{mcdata}},migrations,minecraft.pds \
+		../../scripts/registry-rules.ts data registries migrations minecraft.pds {{mcdata}} patches minecraft-data.pins {{flags}}
 
 registries-via refs *flags:
 	deno run --allow-net=raw.githubusercontent.com --allow-read={{refs}},data,registries,{{mcdata}},patches,minecraft-data.pins,minecraft-data.commit,src/registry/conversion_files.rs --allow-write={{mcdata}},registries,src/registry/conversion_files.rs \
 		../../scripts/registries.ts data registries src/registry/conversion_files.rs {{mcdata}} patches minecraft-data.pins via={{refs}} {{flags}}
+	deno run --allow-net=raw.githubusercontent.com --allow-read={{refs}},data,registries,migrations,minecraft.pds,{{mcdata}},patches,minecraft-data.pins,minecraft-data.commit --allow-write={{mcdata}},migrations,minecraft.pds \
+		../../scripts/registry-rules.ts data registries migrations minecraft.pds {{mcdata}} patches minecraft-data.pins via={{refs}} {{flags}}
 
 server-reports reports version data_version="":
-	deno run --allow-read={{reports}},data,src/registry/files.rs --allow-write=data,src/registry/files.rs ../../scripts/server-reports.ts {{reports}} {{version}} data {{data_version}}
+	deno run --allow-read={{reports}},data,registries,src/registry/files.rs --allow-write=data,registries,src/registry/files.rs ../../scripts/server-reports.ts {{reports}} {{version}} data registries {{data_version}}
 	just registries
 
 synced-registries datapack version:

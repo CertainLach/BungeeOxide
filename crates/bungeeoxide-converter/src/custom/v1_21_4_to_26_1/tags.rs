@@ -1,20 +1,10 @@
-use super::util::remap;
-use crate::generated::convert::Version;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
 use crate::generated::convert::v1_21_5::{
 	configuration_to_client_packet_tags_items as config_tags,
 	play_to_client_packet_tags_items as play_tags,
 };
-use crate::registry::session::Registries;
-
-fn kind(registry: &str) -> Option<&'static str> {
-	match registry.strip_prefix("minecraft:").unwrap_or(registry) {
-		"block" => Some("blocks"),
-		"item" => Some("items"),
-		"entity_type" => Some("entities"),
-		_ => None,
-	}
-}
+use crate::generated::convert::{RegistryKey, Version};
+use crate::registry::{self, session::Registries};
 
 fn known(to: Version, registry: &str) -> bool {
 	let since = match registry.strip_prefix("minecraft:").unwrap_or(registry) {
@@ -44,8 +34,13 @@ fn convert(
 	renames: &[(&str, &str, &str)],
 	tags: Vec<tag::Ty>,
 ) -> Vec<tag::Ty> {
-	let kind = kind(registry);
 	let short = registry.strip_prefix("minecraft:").unwrap_or(registry);
+	let map = |id: i32| match short {
+		"block" => RegistryKey::Block.remap_id(from, to, id),
+		"item" => RegistryKey::Item.remap_id(from, to, id),
+		"entity_type" => RegistryKey::EntityType.remap_id(from, to, id),
+		_ => Some(id),
+	};
 	tags.into_iter()
 		.map(|t| {
 			let bare = t.tag_name.strip_prefix("minecraft:").unwrap_or(&t.tag_name);
@@ -56,14 +51,7 @@ fn convert(
 				Some((_, _, new)) => format!("minecraft:{new}"),
 				None => t.tag_name,
 			};
-			let entries = match kind {
-				Some(k) => t
-					.entries
-					.into_iter()
-					.filter_map(|id| remap(k, from, to, id))
-					.collect(),
-				None => t.entries,
-			};
+			let entries = t.entries.into_iter().filter_map(map).collect();
 			tag::Ty { tag_name, entries }
 		})
 		.collect()

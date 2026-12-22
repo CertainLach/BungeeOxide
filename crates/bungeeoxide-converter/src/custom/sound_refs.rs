@@ -1,5 +1,4 @@
-use crate::generated::convert::Version;
-use crate::registry;
+use crate::generated::convert::{RegistryKey, Version};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
 
 fn sound_field(name: &str) -> bool {
@@ -26,19 +25,13 @@ enum Known {
 
 fn known_sound(from: Version, to: Version, value: &str) -> Known {
 	let name = value.strip_prefix("minecraft:").unwrap_or(value);
-	let (Some(old), Some(new)) = (
-		registry::names(from, "sounds"),
-		registry::names(to, "sounds"),
-	) else {
-		return Known::Same;
-	};
-	if new.id(name).is_some() {
+	let sounds = RegistryKey::SoundEvent;
+	if sounds.id_of(from, name).is_none()
+		|| sounds.list(to).is_none_or(|new| new.id(name).is_some())
+	{
 		return Known::Same;
 	}
-	let Some(id) = old.id(name) else {
-		return Known::Same;
-	};
-	match registry::remap_name("sounds", from, to, id).and_then(|id| new.name(id)) {
+	match sounds.translate(from, to, name) {
 		Some(renamed) => Known::Renamed(format!("minecraft:{renamed}")),
 		None => Known::Missing(name.to_owned()),
 	}

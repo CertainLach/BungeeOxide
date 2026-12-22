@@ -78,3 +78,23 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(leaves(metadata: [3, 7, 11, 15]), down: leaves(metadata: ./metadata / 4 * 4));
+	added(lit_redstone_lamp, down: glowstone);
+	added(log(metadata: 3), down: log);
+	added(redstone_lamp, down: stone);
+	added(sapling(metadata: [3, 11]), down: sapling(metadata: ./metadata / 8 * 8));
+	added(stonebrick(metadata: 3), down: stonebrick);
+};
+
+registry(item) {
+	added(experience_bottle, down: glass_bottle);
+	added(fire_charge, down: coal);
+	added(leaves(metadata: 3), down: leaves);
+	added(lit_redstone_lamp, down: glowstone);
+	added(log(metadata: 3), down: log);
+	added(redstone_lamp, down: stone);
+	added(sapling(metadata: 3), down: sapling);
+	added(stonebrick(metadata: 3), down: stonebrick);
+};

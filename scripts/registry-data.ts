@@ -1,3 +1,6 @@
+import { canonicalNames } from "./registry-lists.ts";
+import type { Step } from "./registry-suggest.ts";
+
 export const KINDS: Record<string, string> = {
 	blocks: "block",
 	items: "item",
@@ -14,14 +17,10 @@ const FLAT = "1.13";
 
 const lines = (path: string) => Deno.readTextFileSync(path).split("\n").filter(Boolean);
 const bare = (name: string) => name.replace(/^minecraft:/, "").replace(/\[.*/, "");
-const snake = (name: string) => name.replace(/(?<=.)[A-Z]/g, "_$&").toLowerCase();
-
-export type Step = { kind: string; from: string; to: string };
 
 export class Registry {
 	order: string[];
 	#folders = new Map<string, string>();
-	#aliases = new Map<string, string>();
 	#legacy: Record<string, Map<string, string[]>> = { blocks: new Map(), items: new Map() };
 	#flat: Record<string, Set<string>> = { blocks: new Set(), items: new Set() };
 	#rows = new Map<string, string[][]>();
@@ -30,17 +29,16 @@ export class Registry {
 	#sets = new Map<string, Set<string>>();
 	#fixedUntil: Map<string, number>;
 
+	canonical: (kind: string, name: string) => string;
+
 	constructor(public data: string) {
+		this.canonical = canonicalNames(`${data}/aliases.tsv`);
 		const rows = lines(`${data}/versions.tsv`).map((l) => l.split("\t"));
 		this.order = [...new Set(rows.map(([v]) => v))];
 		for (const [v, kind, folder] of rows) this.#folders.set(`${v} ${kind}`, folder);
 		this.#fixedUntil = new Map(
 			lines(`${data}/fixed-until.tsv`).map((l) => l.split("\t")).map(([kind, v]) => [kind, this.order.indexOf(v)]),
 		);
-		for (const l of lines(`${data}/aliases.tsv`)) {
-			const [kind, name, canonical] = l.split("\t");
-			this.#aliases.set(`${kind} ${name}`, canonical);
-		}
 		for (const l of lines(`${data}/legacy.txt`)) {
 			const [, kind, id, name] = l.match(/^(\w+) (\d+):\d+ (.+)$/)!;
 			const known = this.#legacy[`${kind}s`];
@@ -65,11 +63,6 @@ export class Registry {
 		if (kind === "items" && !rows.some(([id]) => id === "0")) rows.unshift(["0", "air"]);
 		this.#rows.set(key, rows);
 		return rows;
-	}
-
-	canonical(kind: string, name: string): string {
-		if (kind === "sounds") return name;
-		return this.#aliases.get(`${kind === "objects" ? "entities" : kind} ${name}`) ?? snake(name);
 	}
 
 	names(version: string, kind: string): string[] {

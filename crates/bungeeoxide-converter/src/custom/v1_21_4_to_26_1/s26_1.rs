@@ -7,7 +7,7 @@ use super::slots::{self, exact_matchers, untrusted_step};
 use super::util::{encode, read_lp_vec3, read_varint, recode};
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{Root, Version, v1_21_11 as a, v26_1 as b};
+use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::{HashMap, HashSet};
@@ -363,9 +363,9 @@ pub fn late_icon_up_26_1(
 		Some(t) => Ok(t),
 		None => Ok(b::item_stack_template::Ty {
 			item_id: ItemId(
-				crate::registry::names(Version::V26_1, "items")
-					.and_then(|n| n.id("stone"))
-					.unwrap_or(1) as i32,
+				RegistryKey::Item
+					.id_of(Version::V26_1, "stone")
+					.unwrap_or(1),
 			),
 			item_count: 1,
 			added_component_count: 0,

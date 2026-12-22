@@ -1,5 +1,5 @@
-use super::{fixed, login_packet, names, remap_name, remap_state, strip, translate};
-use crate::generated::convert::Version;
+use super::{login_packet, remap_state, strip};
+use crate::generated::convert::{Registry as Generated, RegistryKey, Version};
 use bungeeoxide_nbt::Tag;
 use serde_json::Value;
 use std::collections::HashMap;
@@ -41,19 +41,8 @@ pub fn vanilla(version: Version) -> &'static [Vanilla] {
 	})
 }
 
-fn builtin(version: Version, registry: &str) -> Option<&'static str> {
-	let kind = match registry {
-		"block" => "blocks",
-		"item" => "items",
-		"entity_type" => "entities",
-		"particle_type" => "particles",
-		"mob_effect" => "effects",
-		"sound_event" => "sounds",
-		"enchantment" => "enchantments",
-		"worldgen/biome" => "biomes",
-		_ => return None,
-	};
-	fixed(kind, version).then_some(kind)
+fn generated(version: Version, registry: &str) -> Option<&'static Generated> {
+	RegistryKey::of(strip(registry))?.list(version)
 }
 
 #[derive(Default)]
@@ -100,10 +89,10 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return Some(list.entries.len());
 		}
-		match builtin(version, strip(registry)) {
-			Some(kind) => Some(names(version, kind)?.names.len()),
-			None => Some(synced(version, registry)?.entries.len()),
+		if let Some(list) = generated(version, registry) {
+			return Some(list.len());
 		}
+		Some(synced(version, registry)?.entries.len())
 	}
 
 	pub fn name(&self, version: Version, registry: &str, id: i32) -> Option<&str> {
@@ -111,13 +100,13 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return list.entries.get(index).map(|(name, _)| name.as_str());
 		}
-		match builtin(version, strip(registry)) {
-			Some(kind) => names(version, kind)?.name(id as u32),
-			None => synced(version, registry)?
-				.entries
-				.get(index)
-				.map(|(name, _)| strip(name)),
+		if let Some(list) = generated(version, registry) {
+			return list.name(id as u32);
 		}
+		synced(version, registry)?
+			.entries
+			.get(index)
+			.map(|(name, _)| strip(name))
 	}
 
 	pub fn id(&self, version: Version, registry: &str, name: &str) -> Option<i32> {
@@ -125,14 +114,14 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return list.ids.get(name).copied();
 		}
-		match builtin(version, strip(registry)) {
-			Some(kind) => names(version, kind)?.id(name).map(|id| id as i32),
-			None => synced(version, registry)?
-				.entries
-				.iter()
-				.position(|(n, _)| strip(n) == name)
-				.map(|i| i as i32),
+		if let Some(list) = generated(version, registry) {
+			return list.id(name).map(|id| id as i32);
 		}
+		synced(version, registry)?
+			.entries
+			.iter()
+			.position(|(n, _)| strip(n) == name)
+			.map(|i| i as i32)
 	}
 
 	pub fn value(&self, version: Version, registry: &str, id: i32) -> Option<&Tag> {
@@ -153,21 +142,20 @@ impl Registries {
 	}
 
 	pub fn remap(&self, registry: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-		let kinds = (builtin(from, strip(registry)), builtin(to, strip(registry)));
-		if let (Some(a), Some(b)) = kinds
-			&& a == b && !self.learned(from, registry)
-			&& !self.learned(to, registry)
+		if let Some(key) = RegistryKey::of(strip(registry))
+			&& let (Some(old), Some(new)) = (key.list(from), key.list(to))
 		{
-			return remap_name(a, from, to, u32::try_from(id).ok()?).map(|id| id as i32);
+			if !self.learned(from, registry) && !self.learned(to, registry) {
+				let id = key.remap(from, to, u32::try_from(id).ok()?)?;
+				return Some(id as i32);
+			}
+			let name = self.name(from, registry, id)?;
+			return self.id(to, registry, name).or_else(|| {
+				let id = key.remap(from, to, old.id(name)?)?;
+				self.id(to, registry, new.name(id)?)
+			});
 		}
-		let name = self.name(from, registry, id)?;
-		if let Some(id) = self.id(to, registry, name) {
-			return Some(id);
-		}
-		let (Some(kind), Some(_)) = kinds else {
-			return None;
-		};
-		self.id(to, registry, translate(kind, from, to, name)?)
+		self.id(to, registry, self.name(from, registry, id)?)
 	}
 
 	pub fn remap_state(&self, from: Version, to: Version, id: i32) -> i32 {
@@ -242,11 +230,11 @@ mod tests {
 	#[test]
 	fn builtin_ids_use_the_tables() {
 		let r = Registries::default();
-		for (registry, kind) in [("item", "items"), ("entity_type", "entities")] {
-			for id in 0..names(NEW, kind).unwrap().names.len() as u32 {
+		for key in [RegistryKey::Item, RegistryKey::EntityType] {
+			for id in 0..key.list(NEW).unwrap().len() as i32 {
 				assert_eq!(
-					r.remap(registry, NEW, OLD, id as i32),
-					remap_name(kind, NEW, OLD, id).map(|id| id as i32)
+					r.remap(key.name(), NEW, OLD, id),
+					key.remap_id(NEW, OLD, id)
 				);
 			}
 		}
@@ -256,8 +244,8 @@ mod tests {
 	fn an_extended_builtin_registry_keeps_names_and_substitutes() {
 		let mut r = Registries::default();
 		let vanilla = |v: Version| {
-			let n = names(v, "items").unwrap();
-			(0..n.names.len() as u32).map(move |id| n.name(id).unwrap().to_owned())
+			let items = RegistryKey::Item.list(v).unwrap();
+			items.iter().map(|(_, name)| name.to_owned())
 		};
 		let extended = |v: Version| {
 			["example:gear".to_owned()]

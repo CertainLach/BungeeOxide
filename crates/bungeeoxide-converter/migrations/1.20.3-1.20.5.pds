@@ -243,3 +243,139 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(armadillo_scute, down: scute);
+	added(armadillo_spawn_egg, down: pig_spawn_egg);
+	added(bogged_spawn_egg, down: stray_spawn_egg);
+	added(bolt_armor_trim_smithing_template, down: vex_armor_trim_smithing_template);
+	added(breeze_rod, down: blaze_rod);
+	added(flow_armor_trim_smithing_template, down: vex_armor_trim_smithing_template);
+	added(flow_banner_pattern, down: flower_banner_pattern);
+	added(flow_pottery_sherd, down: friend_pottery_sherd);
+	added(guster_banner_pattern, down: flower_banner_pattern);
+	added(guster_pottery_sherd, down: friend_pottery_sherd);
+	added(heavy_core, down: wither_skeleton_skull);
+	added(mace, down: netherite_axe);
+	added(ominous_bottle, down: honey_bottle);
+	added(ominous_trial_key, down: trial_key);
+	added(scrape_pottery_sherd, down: blade_pottery_sherd);
+	added(vault, down: spawner);
+	added(wind_charge, down: snowball);
+	added(wolf_armor, down: leather_horse_armor);
+	renamed(scute, to: turtle_scute);
+};
+
+registry(mob_effect) {
+	added(infested, down: drop);
+	added(oozing, down: drop);
+	added(raid_omen, down: bad_omen);
+	added(trial_omen, down: bad_omen);
+	added(weaving, down: drop);
+	added(wind_charged, down: drop);
+};
+
+registry(entity_type) {
+	added(armadillo, down: pig);
+	added(bogged, down: stray);
+	added(breeze_wind_charge, down: wind_charge);
+	added(ominous_item_spawner, down: text_display);
+};
+
+registry(particle_type) {
+	added(dust_pillar, down: falling_dust);
+	added(gust_emitter_small, down: gust);
+	added(infested, down: mycelium);
+	added(item_cobweb, down: item_snowball);
+	added(ominous_spawning, down: wax_off);
+	added(raid_omen, down: soul);
+	added(trial_omen, down: soul_fire_flame);
+	added(trial_spawner_detection_ominous, down: soul_fire_flame);
+	added(vault_connection, down: enchant);
+	removed(ambient_entity_effect, up: entity_effect);
+	renamed(gust_dust, to: small_gust);
+	renamed(gust_emitter, to: gust_emitter_large);
+};
+
+registry(sound_event) {
+	added("block.cobweb.break", down: "block.azalea_leaves.break");
+	added("block.cobweb.fall", down: "block.azalea_leaves.fall");
+	added("block.cobweb.hit", down: "block.azalea_leaves.hit");
+	added("block.cobweb.place", down: "block.azalea_leaves.place");
+	added("block.cobweb.step", down: "block.azalea_leaves.step");
+	added("block.heavy_core.break", down: "block.copper.break");
+	added("block.heavy_core.fall", down: "block.copper.fall");
+	added("block.heavy_core.hit", down: "block.copper.hit");
+	added("block.heavy_core.place", down: "block.copper.place");
+	added("block.heavy_core.step", down: "block.copper.step");
+	added("block.trial_spawner.about_to_spawn_item", down: "block.trial_spawner.detect_player");
+	added("block.trial_spawner.ambient_charged", down: "block.trial_spawner.ambient");
+	added("block.trial_spawner.charge_activate", down: "block.trial_spawner.detect_player");
+	added("block.trial_spawner.spawn_item", down: "block.trial_spawner.eject_item");
+	added("block.trial_spawner.spawn_item_begin", down: "block.trial_spawner.spawn_mob");
+	added("block.vault.activate", down: "entity.allay.item_given");
+	added("block.vault.ambient", down: "block.fire.ambient");
+	added("block.vault.break", down: "block.netherite_block.break");
+	added("block.vault.close_shutter", down: "entity.iron_golem.attack");
+	added("block.vault.deactivate", down: "entity.allay.item_taken");
+	added("block.vault.eject_item", down: "block.trial_spawner.eject_item");
+	added("block.vault.fall", down: "block.netherite_block.fall");
+	added("block.vault.hit", down: "block.netherite_block.hit");
+	added("block.vault.insert_item", down: "block.copper_door.open");
+	added("block.vault.insert_item_fail", down: "item.armor.equip_turtle");
+	added("block.vault.open_shutter", down: "block.trial_spawner.open_shutter");
+	added("block.vault.place", down: "block.netherite_block.place");
+	added("block.vault.step", down: "block.netherite_block.step");
+	added("block.wet_sponge.dries", down: "block.fire.extinguish");
+	added("entity.armadillo.ambient", down: "entity.sniffer.idle");
+	added("entity.armadillo.brush", down: "entity.chicken.egg");
+	added("entity.armadillo.death", down: "entity.strider.death");
+	added("entity.armadillo.eat", down: "entity.sniffer.eat");
+	added("entity.armadillo.hurt", down: "entity.llama.hurt");
+	added("entity.armadillo.hurt_reduced", down: "entity.axolotl.idle_air");
+	added("entity.armadillo.land", down: "entity.player.small_fall");
+	added("entity.armadillo.peek", down: "entity.sniffer.step");
+	added("entity.armadillo.roll", down: "entity.player.attack.nodamage");
+	added("entity.armadillo.scute_drop", down: "entity.chicken.egg");
+	added("entity.armadillo.step", down: "entity.horse.step");
+	added("entity.armadillo.unroll_finish", down: "entity.sniffer.step");
+	added("entity.armadillo.unroll_start", down: "entity.sniffer.step");
+	added("entity.bogged.ambient", down: "entity.skeleton.ambient");
+	added("entity.bogged.death", down: "entity.skeleton.death");
+	added("entity.bogged.hurt", down: "entity.skeleton.hurt");
+	added("entity.bogged.shear", down: "entity.sheep.shear");
+	added("entity.bogged.step", down: "entity.skeleton.step");
+	added("entity.breeze.charge", down: "entity.breeze.idle_air");
+	added("entity.breeze.deflect", down: "item.shield.block");
+	added("entity.breeze.whirl", down: "entity.breeze.idle_ground");
+	added("entity.donkey.jump", down: "entity.horse.jump");
+	added("entity.mule.jump", down: "entity.horse.jump");
+	added("entity.parrot.imitate.bogged", down: "entity.skeleton.ambient");
+	added("entity.wind_charge.throw", down: "entity.arrow.shoot");
+	added("entity.wind_charge.wind_burst", down: "entity.generic.wind_burst");
+	added("event.mob_effect.bad_omen", down: "entity.shulker.teleport");
+	added("event.mob_effect.raid_omen", down: "entity.warden.roar");
+	added("event.mob_effect.trial_omen", down: "entity.shulker.teleport");
+	added("item.armor.equip_wolf", down: "item.armor.equip_leather");
+	added("item.armor.unequip_wolf", down: "entity.sheep.shear");
+	added("item.mace.smash_air", down: "entity.player.attack.knockback");
+	added("item.mace.smash_ground", down: "entity.player.attack.strong");
+	added("item.mace.smash_ground_heavy", down: "entity.player.attack.crit");
+	added("item.ominous_bottle.dispose", down: "entity.splash_potion.break");
+	added("item.wolf_armor.break", down: "entity.item.break");
+	added("item.wolf_armor.crack", down: "entity.iron_golem.damage");
+	added("item.wolf_armor.damage", down: "item.shield.block");
+	added("item.wolf_armor.repair", down: "item.armor.equip_netherite");
+	renamed("entity.generic.wind_burst", to: "entity.breeze.wind_burst");
+};
+
+registry(enchantment) {
+	added(breach, down: drop);
+	added(density, down: drop);
+	added(wind_burst, down: drop);
+};
+
+registry(block) {
+	added(heavy_core, down: wither_skeleton_skull);
+	added(vault, down: spawner);
+};

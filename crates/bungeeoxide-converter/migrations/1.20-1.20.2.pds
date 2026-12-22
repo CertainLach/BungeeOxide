@@ -79,3 +79,17 @@ namespace(play) {
 		};
 	};
 };
+
+registry(sound_event) {
+	added("block.sponge.absorb", down: "item.bucket.fill");
+	added("block.sponge.break", down: "block.grass.break");
+	added("block.sponge.fall", down: "block.grass.fall");
+	added("block.sponge.hit", down: "block.grass.hit");
+	added("block.sponge.place", down: "block.grass.place");
+	added("block.sponge.step", down: "block.grass.step");
+	added("block.wet_sponge.break", down: "block.grass.break");
+	added("block.wet_sponge.fall", down: "block.grass.fall");
+	added("block.wet_sponge.hit", down: "block.grass.hit");
+	added("block.wet_sponge.place", down: "block.grass.place");
+	added("block.wet_sponge.step", down: "block.grass.step");
+};

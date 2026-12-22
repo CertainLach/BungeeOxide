@@ -5,7 +5,7 @@ use super::slots::{self, exact_matchers, untrusted_step};
 use super::text;
 use crate::Session;
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{Version, v1_21_5 as a, v1_21_6 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_21_5 as a, v1_21_6 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::Payload;
 
@@ -132,7 +132,9 @@ pub fn late_shearing_sound_up_1_21_6(
 	_cx: &mut Session,
 ) -> Result<b::item_sound_holder::Ty> {
 	Ok(b::item_sound_holder::Ty::Id(
-		remap::sound_id(Version::V1_21_6, "item.shears.snip").unwrap_or(0),
+		RegistryKey::SoundEvent
+			.id_of(Version::V1_21_6, "item.shears.snip")
+			.unwrap_or(0),
 	))
 }
 
@@ -316,7 +318,8 @@ text_down!(b => a, text::undialog, {
 });
 
 fn living(name: &str) -> bool {
-	crate::registry::names(Version::V1_21_6, "entities")
+	RegistryKey::EntityType
+		.list(Version::V1_21_6)
 		.and_then(|n| crate::registry::entity_metadata_keys(Version::V1_21_6, n.id(name)?))
 		.is_some_and(|keys| keys.iter().any(|f| f == "living_entity_flags"))
 }
@@ -331,8 +334,8 @@ pub fn late_spawn_entity_down_1_21_5(
 		p.r#type.0,
 	)?);
 	let object_data = late_object_data_down_1_21_5(&p, cx)?;
-	let name = crate::registry::names(Version::V1_21_6, "entities")
-		.and_then(|n| n.name(p.r#type.0.max(0) as u32))
+	let name = RegistryKey::EntityType
+		.name_of(Version::V1_21_6, p.r#type.0.max(0))
 		.unwrap_or_default();
 	let v = p.velocity.clone();
 	let moving = v.x != 0 || v.y != 0 || v.z != 0;

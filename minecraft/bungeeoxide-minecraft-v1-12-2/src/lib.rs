@@ -30,6 +30,7 @@ mod pds_native {
 pub mod handshaking;
 pub mod login;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::byte_array::Ty as ByteArray;

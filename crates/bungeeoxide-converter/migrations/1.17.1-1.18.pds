@@ -47,3 +47,28 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(music_disc_otherside, down: music_disc_ward);
+};
+
+registry(particle_type) {
+	removed(light, up: block_marker);
+	renamed(barrier, to: block_marker);
+};
+
+registry(sound_event) {
+	added("block.growing_plant.crop", down: "entity.sheep.shear");
+	added("item.bundle.drop_contents", down: "item.armor.equip_leather");
+	added("item.bundle.insert", down: "item.armor.equip_leather");
+	added("item.bundle.remove_one", down: "item.armor.equip_leather");
+	added("music.overworld.dripstone_caves", down: "music.game");
+	added("music.overworld.frozen_peaks", down: "music.game");
+	added("music.overworld.grove", down: "music.game");
+	added("music.overworld.jagged_peaks", down: "music.game");
+	added("music.overworld.lush_caves", down: "music.game");
+	added("music.overworld.meadow", down: "music.game");
+	added("music.overworld.snowy_slopes", down: "music.game");
+	added("music.overworld.stony_peaks", down: "music.game");
+	added("music_disc.otherside", down: "music_disc.mall");
+};

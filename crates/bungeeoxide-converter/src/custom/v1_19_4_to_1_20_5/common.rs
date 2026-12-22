@@ -1,5 +1,6 @@
 use crate::Session;
-use crate::generated::convert::{Root, Version};
+use crate::custom::ids::ItemId;
+use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -41,7 +42,7 @@ pub fn reply<T, E: std::fmt::Debug>(
 }
 
 pub fn meta_index(version: Version, kind: &str, key: &str) -> Option<u8> {
-	let id = registry::names(version, "entities")?.id(kind)?;
+	let id = RegistryKey::EntityType.list(version)?.id(kind)?;
 	registry::entity_metadata_keys(version, id)?
 		.iter()
 		.position(|k| k == key)
@@ -108,7 +109,7 @@ pub fn later(from: Version, to: Version) -> bool {
 }
 
 pub fn spawned(cx: &mut Session, version: Version, entity: i32, kind: i32) {
-	if let Some(name) = registry::names(version, "entities").and_then(|n| n.name(kind as u32)) {
+	if let Some(name) = RegistryKey::EntityType.name_of(version, kind) {
 		named(cx, version, entity, name);
 		state(cx).displays.remove(&entity);
 	}
@@ -134,26 +135,15 @@ pub fn entity_kind(cx: &mut Session, version: Version, entity: i32) -> Option<St
 	}
 }
 
-pub fn translate<'a>(kind: &str, from: Version, to: Version, name: &'a str) -> &'a str {
-	registry::translate(kind, from, to, name).unwrap_or(name)
+pub fn translate<'a>(key: RegistryKey, from: Version, to: Version, name: &'a str) -> &'a str {
+	key.translate(from, to, name).unwrap_or(name)
 }
 
-pub fn name_id(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	if from == to || registry::folder(from, kind) == registry::folder(to, kind) {
-		return Some(id);
-	}
-	registry::remap_name(kind, from, to, u32::try_from(id).ok()?).map(|i| i as i32)
-}
-
-pub fn exact(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	if registry::folder(from, kind) == registry::folder(to, kind) {
-		return Some(id);
-	}
-	registry::remap_exact(kind, from, to, u32::try_from(id).ok()?).map(|i| i as i32)
-}
-
-pub fn item(from: Version, to: Version, id: i32) -> Option<i32> {
-	name_id("items", from, to, id)
+pub fn item(from: Version, to: Version, id: ItemId) -> Result<ItemId> {
+	RegistryKey::Item
+		.remap_id(from, to, id.0)
+		.map(ItemId)
+		.ok_or(Error::Dropped)
 }
 
 pub fn state_map(from: Version, to: Version) -> Option<&'static [u32]> {
@@ -175,17 +165,7 @@ pub fn block_state(from: Version, to: Version, s: i32) -> i32 {
 }
 
 pub fn states(version: Version) -> u32 {
-	registry::blocks(version).map_or(1, |b| b.states())
-}
-
-pub fn particle_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "particles")?.name(u32::try_from(id).ok()?)
-}
-
-pub fn particle_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "particles")?
-		.id(name)
-		.map(|i| i as i32)
+	RegistryKey::Block.states(version).map_or(1, |b| b.len())
 }
 
 pub enum Sound {
@@ -194,21 +174,18 @@ pub enum Sound {
 }
 
 pub fn sound(from: Version, to: Version, id: i32) -> Result<Sound> {
-	let Some(name) = registry::names(from, "sounds").and_then(|n| n.name(id as u32)) else {
+	let Some(name) = RegistryKey::SoundEvent.name_of(from, id) else {
 		return Err(Error::Dropped);
 	};
-	Ok(match registry::remap_name("sounds", from, to, id as u32) {
-		Some(id) => Sound::Id(id as i32),
-		None => sound_named(
-			to,
-			&format!("minecraft:{}", translate("sounds", from, to, name)),
-		),
+	Ok(match RegistryKey::SoundEvent.remap_id(from, to, id) {
+		Some(id) => Sound::Id(id),
+		None => sound_named(to, &format!("minecraft:{name}")),
 	})
 }
 
 pub fn sound_named(to: Version, name: &str) -> Sound {
-	match registry::names(to, "sounds").and_then(|n| n.id(name)) {
-		Some(id) => Sound::Id(id as i32),
+	match RegistryKey::SoundEvent.id_of(to, name) {
+		Some(id) => Sound::Id(id),
 		None => Sound::Named(name.to_owned()),
 	}
 }
@@ -300,10 +277,10 @@ pub fn vibration(from: Version, to: Version, payload: &[u8]) -> Result<Vec<u8>> 
 }
 
 pub fn particle(m: &ParticleMap, id: i32, payload: &[u8]) -> Result<(i32, Vec<u8>)> {
-	let Some(name) = particle_name(m.from, id) else {
+	let Some(name) = RegistryKey::ParticleType.name_of(m.from, id) else {
 		return Err(Error::Dropped);
 	};
-	let Some(new) = name_id("particles", m.from, m.to, id) else {
+	let Some(new) = RegistryKey::ParticleType.remap_id(m.from, m.to, id) else {
 		return Err(Error::Dropped);
 	};
 	let payload = if BLOCK_PARTICLES.contains(&name) {
@@ -334,8 +311,8 @@ pub fn meta_key(
 		return Some(key);
 	};
 	let keys = |version: Version| {
-		let kind = translate("entities", from, version, &kind);
-		let id = registry::names(version, "entities")?.id(kind)?;
+		let kind = translate(RegistryKey::EntityType, from, version, &kind);
+		let id = RegistryKey::EntityType.list(version)?.id(kind)?;
 		registry::entity_metadata_keys(version, id)
 	};
 	let (Some(a), Some(b)) = (keys(from), keys(to)) else {
@@ -352,36 +329,7 @@ pub fn meta_key(
 	b.iter().position(|k| k == name).map(|i| i as u8)
 }
 
-pub fn effect_key(display: &str) -> String {
-	if display == "BadLuck" {
-		return "unluck".to_owned();
-	}
-	let mut out = String::new();
-	for (i, c) in display.chars().enumerate() {
-		if c.is_ascii_uppercase() {
-			if i > 0 {
-				out.push('_');
-			}
-			out.push(c.to_ascii_lowercase());
-		} else {
-			out.push(c);
-		}
-	}
-	out
-}
-
-pub fn effect_by_key(version: Version, key: &str) -> Option<i32> {
-	let key = key.strip_prefix("minecraft:").unwrap_or(key);
-	let names = registry::names(version, "effects")?;
-	names
-		.names
-		.iter()
-		.find(|(_, n)| effect_key(n) == key)
-		.map(|(id, _)| *id as i32)
-}
-
 pub fn effect_name(version: Version, id: i32) -> Option<String> {
-	registry::names(version, "effects")?
-		.name(id as u32)
-		.map(|n| format!("minecraft:{}", effect_key(n)))
+	let name = RegistryKey::MobEffect.name_of(version, id)?;
+	Some(format!("minecraft:{name}"))
 }

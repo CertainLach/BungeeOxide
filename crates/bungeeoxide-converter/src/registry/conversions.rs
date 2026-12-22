@@ -150,7 +150,7 @@ pub static ENTRIES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
 });
 
 type Key = (&'static str, Version, Version, &'static str);
-type Targets = HashMap<Key, (Option<&'static str>, bool)>;
+type Targets = HashMap<Key, Option<&'static str>>;
 
 static TARGETS: LazyLock<Targets> = LazyLock::new(|| {
 	let mut out = HashMap::new();
@@ -158,14 +158,14 @@ static TARGETS: LazyLock<Targets> = LazyLock::new(|| {
 		let target = Some(e.target).filter(|t| !matches!(*t, "none" | "?"));
 		match e.change {
 			Change::Added => {
-				out.insert((e.kind, e.newer, e.older, e.name), (target, false));
+				out.insert((e.kind, e.newer, e.older, e.name), target);
 			}
 			Change::Removed => {
-				out.insert((e.kind, e.older, e.newer, e.name), (target, false));
+				out.insert((e.kind, e.older, e.newer, e.name), target);
 			}
 			Change::Renamed => {
-				out.insert((e.kind, e.older, e.newer, e.name), (target, true));
-				out.insert((e.kind, e.newer, e.older, e.target), (Some(e.name), true));
+				out.insert((e.kind, e.older, e.newer, e.name), target);
+				out.insert((e.kind, e.newer, e.older, e.target), Some(e.name));
 			}
 		}
 	}
@@ -173,11 +173,5 @@ static TARGETS: LazyLock<Targets> = LazyLock::new(|| {
 });
 
 pub fn target(kind: &str, from: Version, to: Version, name: &str) -> Option<&'static str> {
-	TARGETS.get(&(kind, from, to, name))?.0
-}
-
-pub fn renamed(kind: &str, from: Version, to: Version, name: &str) -> bool {
-	TARGETS
-		.get(&(kind, from, to, name))
-		.is_some_and(|(_, renamed)| *renamed)
+	*TARGETS.get(&(kind, from, to, name))?
 }

@@ -10,3 +10,7 @@ namespace(play) {
 		};
 	};
 };
+
+registry(sound_event) {
+	added("item.elytra.flying", down: "entity.minecart.inside");
+};

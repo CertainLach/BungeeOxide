@@ -672,14 +672,18 @@ pub fn tricky_tool_blocks_1_21_3(
 	src: &a::slot_component_tool_rules_items::Ty,
 	_cx: &mut Session,
 ) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| block(FROM, TO, id)))
+	Ok(id_set(src.blocks.clone(), |id| {
+		RegistryKey::Block.remap_id(FROM, TO, id)
+	}))
 }
 
 pub fn tricky_tool_blocks_down_1_21_1(
 	src: &b::slot_component_tool_rules_items::Ty,
 	_cx: &mut Session,
 ) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| block(TO, FROM, id)))
+	Ok(id_set(src.blocks.clone(), |id| {
+		RegistryKey::Block.remap_id(TO, FROM, id)
+	}))
 }
 
 type BlockSet = a::item_block_predicate_block_set_items::Ty;
@@ -698,14 +702,18 @@ pub fn tricky_predicate_blocks_1_21_3(
 	src: &a::item_block_predicate::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| block(FROM, TO, id)))
+	Ok(block_set(src.block_set.clone(), |id| {
+		RegistryKey::Block.remap_id(FROM, TO, id)
+	}))
 }
 
 pub fn tricky_predicate_blocks_down_1_21_1(
 	src: &b::item_block_predicate::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| block(TO, FROM, id)))
+	Ok(block_set(src.block_set.clone(), |id| {
+		RegistryKey::Block.remap_id(TO, FROM, id)
+	}))
 }
 
 fn argb(r: f32, g: f32, b: f32) -> i32 {
@@ -872,9 +880,13 @@ pub fn tricky_spawn_entity_down_1_21_1(
 	mut p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
-	let name = entity_name(TO, p.r#type.0);
+	let name = RegistryKey::EntityType.name_of(TO, p.r#type.0);
 	p.object_data = spawn_data(TO, FROM, p.entity_id, p.r#type, p.object_data, cx)?;
-	p.r#type = EntityType(remap("entities", TO, FROM, p.r#type.0).ok_or(Error::Dropped)?);
+	p.r#type = EntityType(
+		RegistryKey::EntityType
+			.remap_id(TO, FROM, p.r#type.0)
+			.ok_or(Error::Dropped)?,
+	);
 	let entity = p.entity_id;
 	let mut out = vec![ClientA::SpawnEntity(p)];
 	if let Some(name) = name.filter(|n| boat(n)) {
@@ -917,7 +929,7 @@ pub fn tricky_multi_block_down_1_21_1(
 }
 
 pub(super) fn chunk(from: Version, to: Version, data: &[u8]) -> Result<Vec<u8>> {
-	let states = registry::blocks(to).map_or(1, |b| b.states());
+	let states = RegistryKey::Block.states(to).map_or(1, |b| b.len());
 	let table = registry::state_table(from, to).unwrap_or_default();
 	chunk::remap_sections(data, states, &|s| {
 		usize::try_from(s)
@@ -1077,7 +1089,8 @@ pub fn tricky_cooldown_item_down_1_21_1(
 	src: &b::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<ItemId> {
-	item_id(TO, &src.cooldown_group)
+	RegistryKey::Item
+		.id_of(TO, &src.cooldown_group)
 		.map(|id| ItemId(item_down(id)))
 		.ok_or(Error::Dropped)
 }
@@ -1657,7 +1670,7 @@ fn station(d: &Display) -> Option<&'static str> {
 		Display::ItemStack(b::slot::Ty::Default(_, s)) => s.item_id,
 		_ => return None,
 	};
-	registry::names(TO, "items")?.name(u32::try_from(id.0).ok()?)
+	RegistryKey::Item.name_of(TO, id.0)
 }
 
 fn book_category(

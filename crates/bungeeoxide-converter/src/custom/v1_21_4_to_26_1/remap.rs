@@ -1,12 +1,11 @@
-use super::util::remap;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::Version;
 use crate::generated::convert::v1_21_5::{id_set, item_sound_event, item_sound_holder};
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result};
 use crate::registry;
 
 pub fn item(from: Version, to: Version, v: i32) -> Result<i32> {
-	Ok(remap("items", from, to, v).unwrap_or(0))
+	Ok(RegistryKey::Item.remap_id(from, to, v).unwrap_or(0))
 }
 
 pub fn state(from: Version, to: Version, v: i32) -> Result<i32> {
@@ -14,17 +13,9 @@ pub fn state(from: Version, to: Version, v: i32) -> Result<i32> {
 }
 
 pub fn entity(from: Version, to: Version, v: i32) -> Result<i32> {
-	remap("entities", from, to, v).ok_or(Error::Dropped)
-}
-
-pub fn sound_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "sounds")?.name(u32::try_from(id).ok()?)
-}
-
-pub fn sound_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "sounds")?
-		.id(name)
-		.map(|v| v as i32)
+	RegistryKey::EntityType
+		.remap_id(from, to, v)
+		.ok_or(Error::Dropped)
 }
 
 pub fn sound(
@@ -35,10 +26,10 @@ pub fn sound(
 	let item_sound_holder::Ty::Id(id) = v else {
 		return Ok(v);
 	};
-	if let Some(new) = remap("sounds", from, to, id) {
+	if let Some(new) = RegistryKey::SoundEvent.remap_id(from, to, id) {
 		return Ok(item_sound_holder::Ty::Id(new));
 	}
-	match sound_name(from, id) {
+	match RegistryKey::SoundEvent.name_of(from, id) {
 		Some(name) => Ok(item_sound_holder::Ty::Inline(item_sound_event::Ty {
 			sound_name: format!("minecraft:{name}"),
 			fixed_range: None,
@@ -47,40 +38,36 @@ pub fn sound(
 	}
 }
 
-fn list(kind: &str, from: Version, to: Version, v: Vec<i32>) -> Vec<i32> {
-	v.into_iter()
-		.filter_map(|id| remap(kind, from, to, id))
-		.collect()
-}
-
 pub fn item_ids(from: Version, to: Version, v: &[ItemId]) -> Vec<ItemId> {
 	v.iter()
-		.filter_map(|id| remap("items", from, to, id.0))
+		.filter_map(|id| RegistryKey::Item.remap_id(from, to, id.0))
 		.map(ItemId)
 		.collect()
 }
 
 pub fn items(from: Version, to: Version, v: Vec<i32>) -> Result<Vec<i32>> {
-	Ok(list("items", from, to, v))
+	Ok(v.into_iter()
+		.filter_map(|id| RegistryKey::Item.remap_id(from, to, id))
+		.collect())
 }
 
-fn set(kind: &str, from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
+fn set(v: id_set::Ty, map: impl Fn(i32) -> Option<i32>) -> Result<id_set::Ty> {
 	Ok(match v {
-		id_set::Ty::Ids(ids) => id_set::Ty::Ids(list(kind, from, to, ids)),
+		id_set::Ty::Ids(ids) => id_set::Ty::Ids(ids.into_iter().filter_map(map).collect()),
 		named => named,
 	})
 }
 
 pub fn item_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set("items", from, to, v)
+	set(v, |id| RegistryKey::Item.remap_id(from, to, id))
 }
 
 pub fn block_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set("blocks", from, to, v)
+	set(v, |id| RegistryKey::Block.remap_id(from, to, id))
 }
 
 pub fn entity_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set("entities", from, to, v)
+	set(v, |id| RegistryKey::EntityType.remap_id(from, to, id))
 }
 
 macro_rules! remaps {

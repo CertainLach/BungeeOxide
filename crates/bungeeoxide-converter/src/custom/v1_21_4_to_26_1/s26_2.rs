@@ -7,7 +7,7 @@ use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
 use super::util::{encode, read_varint};
 use crate::Session;
-use crate::generated::convert::{Version, v26_1 as a, v26_2 as b};
+use crate::generated::convert::{RegistryKey, Version, v26_1 as a, v26_2 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
@@ -351,7 +351,8 @@ fn targets_entity(cx: &mut Session) -> bool {
 		return false;
 	};
 	let key = meta(cx).key as usize;
-	let field = crate::registry::names(Version::V26_1, "entities")
+	let field = RegistryKey::EntityType
+		.list(Version::V26_1)
 		.and_then(|n| n.id(&entity))
 		.and_then(|id| crate::registry::entity_metadata_keys(Version::V26_1, id))
 		.and_then(|keys| keys.get(key));

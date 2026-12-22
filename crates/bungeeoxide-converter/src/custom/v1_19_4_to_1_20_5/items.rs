@@ -1,9 +1,8 @@
-use super::common::{decode, effect_by_key, effect_name, item};
+use super::common::{decode, effect_name};
 use super::text;
 use crate::custom::ids::{EffectId, ItemId};
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_20_2 as legacy, v1_20_5 as new};
-use crate::registry;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
 use std::sync::OnceLock;
 
@@ -227,13 +226,11 @@ fn enchantment_id(key: &str) -> Option<i32> {
 		"sweeping" => "sweeping_edge",
 		k => k,
 	};
-	registry::names(NEW, "enchantments")?
-		.id(key)
-		.map(|i| i as i32)
+	RegistryKey::Enchantment.id_of(NEW, key)
 }
 
 fn enchantment_key(id: i32) -> Option<String> {
-	let name = registry::names(NEW, "enchantments")?.name(id as u32)?;
+	let name = RegistryKey::Enchantment.name_of(NEW, id)?;
 	Some(format!(
 		"minecraft:{}",
 		if name == "sweeping_edge" {
@@ -265,8 +262,10 @@ fn effect(c: &[Entry]) -> Option<new::item_potion_effect::Ty> {
 		c.field("id").and_then(Payload::as_str),
 		c.field("Id").and_then(Payload::to_i32),
 	) {
-		(Some(key), _) => effect_by_key(NEW, key)?,
-		(None, Some(legacy)) => effect_by_key(NEW, &effect_name(Version::V1_20, legacy)?)?,
+		(Some(key), _) => RegistryKey::MobEffect.id_of(NEW, key)?,
+		(None, Some(legacy)) => {
+			RegistryKey::MobEffect.id_of(NEW, &effect_name(Version::V1_20, legacy)?)?
+		}
 		_ => return None,
 	};
 	let flag = |a: &str, b: &str, default: bool| {
@@ -377,7 +376,6 @@ fn banner(c: &[Entry]) -> Vec<new::banner_pattern_layer::Ty> {
 }
 
 fn predicates(c: &[Entry], key: &str, show: bool) -> Option<new::slot_component_can_place_on::Ty> {
-	let blocks = registry::blocks(NEW)?;
 	let names = c.field(key).map(Payload::values).unwrap_or_default();
 	if names.is_empty() {
 		return None;
@@ -386,10 +384,10 @@ fn predicates(c: &[Entry], key: &str, show: bool) -> Option<new::slot_component_
 		.iter()
 		.filter_map(|n| {
 			let Payload::String(n) = n else { return None };
-			let block = blocks.block(n.split('[').next().unwrap_or(n))?;
+			let block = RegistryKey::Block.id_of(NEW, n.split('[').next().unwrap_or(n))?;
 			Some(new::item_block_predicate::Ty {
 				block_set: Some(new::item_block_predicate_block_set_items::Ty::Ids(vec![
-					block.id as i32,
+					block,
 				])),
 				properties: None,
 				nbt: None,
@@ -671,12 +669,13 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 
 pub fn to_components(v: Old) -> New {
 	let Old::True(s) = v else { return New::V0 };
-	let Some(id) = item(OLD, NEW, s.item_id.0).filter(|_| s.item_count > 0) else {
+	let Some(id) = RegistryKey::Item
+		.remap_id(OLD, NEW, s.item_id.0)
+		.filter(|_| s.item_count > 0)
+	else {
 		return New::V0;
 	};
-	let name = registry::names(NEW, "items")
-		.and_then(|n| n.name(id as u32))
-		.unwrap_or_default();
+	let name = RegistryKey::Item.name_of(NEW, id).unwrap_or_default();
 	let mut added = Vec::new();
 	if let Some(Tag {
 		value: Payload::Compound(c),
@@ -959,7 +958,10 @@ pub fn to_legacy(v: New) -> Old {
 	let New::Default(count, s) = v else {
 		return Old::False;
 	};
-	let Some(id) = item(NEW, OLD, s.item_id.0).filter(|_| count > 0) else {
+	let Some(id) = RegistryKey::Item
+		.remap_id(NEW, OLD, s.item_id.0)
+		.filter(|_| count > 0)
+	else {
 		return Old::False;
 	};
 	let backup = (!restored(&s.components)

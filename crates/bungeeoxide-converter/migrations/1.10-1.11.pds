@@ -31,3 +31,153 @@ namespace(play) {
 		};
 	};
 };
+
+registry(entity_type) {
+	added(area_effect_cloud, down: drop);
+	added(armor_stand, down: drop);
+	added(arrow, down: drop);
+	added(boat, down: drop);
+	added(chest_minecart, down: drop);
+	added(command_block_minecart, down: drop);
+	added(donkey, down: horse);
+	added(dragon_fireball, down: drop);
+	added(egg, down: drop);
+	added(elder_guardian, down: guardian);
+	added(end_crystal, down: drop);
+	added(ender_pearl, down: drop);
+	added(evoker, down: villager);
+	added(evoker_fangs, down: drop);
+	added(experience_bottle, down: drop);
+	added(experience_orb, down: drop);
+	added(eye_of_ender, down: drop);
+	added(falling_block, down: drop);
+	added(fireball, down: drop);
+	added(firework_rocket, down: drop);
+	added(furnace_minecart, down: drop);
+	added(hopper_minecart, down: drop);
+	added(husk, down: zombie);
+	added(item, down: drop);
+	added(item_frame, down: drop);
+	added(leash_knot, down: drop);
+	added(llama, down: horse);
+	added(llama_spit, down: drop);
+	added(minecart, down: drop);
+	added(mule, down: horse);
+	added(painting, down: drop);
+	added(potion, down: drop);
+	added(shulker_bullet, down: drop);
+	added(skeleton_horse, down: horse);
+	added(small_fireball, down: drop);
+	added(snowball, down: drop);
+	added(spawner_minecart, down: drop);
+	added(spectral_arrow, down: drop);
+	added(stray, down: skeleton);
+	added(tnt, down: drop);
+	added(tnt_minecart, down: drop);
+	added(vex, down: bat);
+	added(vindicator, down: villager);
+	added(wither_skeleton, down: skeleton);
+	added(wither_skull, down: drop);
+	added(zombie_horse, down: horse);
+	added(zombie_villager, down: zombie);
+	removed(mob, up: drop);
+	removed(monster, up: drop);
+};
+
+registry(object) {
+	added(evoker_fangs, down: drop);
+	added(llama_spit, down: snowball);
+	removed(chest_minecart, up: minecart);
+	removed(falling_dragon_egg, up: falling_block);
+	removed(furnace_minecart, up: minecart);
+	removed(tipped_arrow, up: arrow);
+};
+
+registry(particle_type) {
+	added(spit, down: drop);
+	added(totem_of_undying, down: drop);
+};
+
+registry(sound_event) {
+	added("block.shulker_box.close", down: "block.wooden_trapdoor.close");
+	added("block.shulker_box.open", down: "block.wooden_trapdoor.open");
+	added("entity.elder_guardian.flop", down: "entity.guardian.flop");
+	added("entity.evocation_fangs.attack", down: "entity.zombie.attack_iron_door");
+	added("entity.evocation_illager.ambient", down: "entity.villager.ambient");
+	added("entity.evocation_illager.cast_spell", down: "entity.irongolem.hurt");
+	added("entity.evocation_illager.death", down: "entity.zombie_villager.death");
+	added("entity.evocation_illager.hurt", down: "entity.villager.hurt");
+	added("entity.evocation_illager.prepare_attack", down: "entity.elder_guardian.curse");
+	added("entity.evocation_illager.prepare_summon", down: "block.portal.trigger");
+	added("entity.evocation_illager.prepare_wololo", down: "entity.witch.ambient");
+	added("entity.llama.ambient", down: "entity.horse.ambient");
+	added("entity.llama.angry", down: "entity.horse.angry");
+	added("entity.llama.chest", down: "entity.donkey.chest");
+	added("entity.llama.death", down: "entity.donkey.death");
+	added("entity.llama.eat", down: "entity.horse.eat");
+	added("entity.llama.hurt", down: "entity.donkey.hurt");
+	added("entity.llama.spit", down: "entity.shulker.shoot");
+	added("entity.llama.step", down: "entity.horse.step");
+	added("entity.llama.swag", down: "item.armor.equip_generic");
+	added("entity.mule.chest", down: "entity.donkey.chest");
+	added("entity.vex.ambient", down: "entity.horse.breathe");
+	added("entity.vex.charge", down: "entity.elder_guardian.ambient");
+	added("entity.vex.death", down: "entity.cat.death");
+	added("entity.vex.hurt", down: "entity.cat.hurt");
+	added("entity.vindication_illager.ambient", down: "entity.villager.ambient");
+	added("entity.vindication_illager.death", down: "entity.villager.death");
+	added("entity.vindication_illager.hurt", down: "entity.villager.hurt");
+	added("item.armor.equip_elytra", down: "item.armor.equip_generic");
+	added("item.bottle.empty", down: "item.bottle.fill");
+	added("item.totem.use", down: "block.anvil.destroy");
+	removed("entity.experience_orb.touch", up: "entity.experience_orb.pickup");
+};
+
+registry(enchantment) {
+	added(binding_curse, down: drop);
+	added(sweeping_edge, down: drop);
+	added(vanishing_curse, down: drop);
+};
+
+registry(block) {
+	added(black_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(blue_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(brown_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(cyan_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(gray_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(green_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(light_blue_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(light_gray_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(lime_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(magenta_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(observer, down: dispenser(metadata: ./metadata));
+	added(orange_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(pink_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(purple_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(red_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(white_shulker_box, down: dropper(metadata: ./metadata % 8));
+	added(yellow_shulker_box, down: dropper(metadata: ./metadata % 8));
+};
+
+registry(item) {
+	added(black_shulker_box, down: dropper);
+	added(blue_shulker_box, down: dropper);
+	added(brown_shulker_box, down: dropper);
+	added(cyan_shulker_box, down: dropper);
+	added(gray_shulker_box, down: dropper);
+	added(green_shulker_box, down: dropper);
+	added(iron_nugget, down: iron_ingot);
+	added(light_blue_shulker_box, down: dropper);
+	added(lime_shulker_box, down: dropper);
+	added(magenta_shulker_box, down: dropper);
+	added(observer, down: dispenser);
+	added(orange_shulker_box, down: dropper);
+	added(pink_shulker_box, down: dropper);
+	added(purple_shulker_box, down: dropper);
+	added(red_shulker_box, down: dropper);
+	added(shulker_shell, down: chorus_fruit_popped);
+	added(silver_shulker_box, down: dropper);
+	added(totem_of_undying, down: golden_horse_armor);
+	added(white_shulker_box, down: dropper);
+	added(yellow_shulker_box, down: dropper);
+};

@@ -106,3 +106,44 @@ namespace(play) {
 
 	};
 };
+
+registry(block) {
+	added(acacia_stairs, down: oak_stairs(metadata: ./metadata));
+	added(dark_oak_stairs, down: oak_stairs(metadata: ./metadata));
+	added(dirt(metadata: 2), down: dirt);
+	added(double_plant, down: tallgrass(metadata: 1));
+	added(double_wooden_slab(metadata: 4..5), down: double_wooden_slab);
+	added(leaves2, down: leaves(metadata: ./metadata / 4 * 4));
+	added(log2, down: log(metadata: ./metadata / 4 * 4));
+	added(monster_egg(metadata: 3..5), down: monster_egg);
+	added(packed_ice, down: ice);
+	added(planks(metadata: 4..5), down: planks);
+	added(red_flower(metadata: 1..8), down: red_flower);
+	added(sand(metadata: 1), down: sand);
+	added(sapling(metadata: [4, 5, 12, 13]), down: sapling(metadata: ./metadata / 8 * 8));
+	added(stained_glass, down: glass);
+	added(stained_glass_pane, down: glass_pane);
+	added(wooden_slab(metadata: [4, 5, 12, 13]), down: wooden_slab(metadata: ./metadata / 8 * 8));
+};
+
+registry(item) {
+	added(acacia_stairs, down: oak_stairs);
+	added(command_block_minecart, down: minecart);
+	added(cooked_fish(metadata: 1), down: cooked_fish);
+	added(dark_oak_stairs, down: oak_stairs);
+	added(dirt(metadata: 2), down: dirt);
+	added(double_plant, down: tallgrass(metadata: 1));
+	added(double_wooden_slab(metadata: 4..5), down: double_wooden_slab);
+	added(fish(metadata: 1..3), down: fish);
+	added(leaves2, down: leaves);
+	added(log2, down: log);
+	added(monster_egg(metadata: 3..5), down: monster_egg);
+	added(packed_ice, down: ice);
+	added(planks(metadata: 4..5), down: planks);
+	added(red_flower(metadata: 1..8), down: red_flower);
+	added(sand(metadata: 1), down: sand);
+	added(sapling(metadata: 4..5), down: sapling);
+	added(stained_glass, down: glass);
+	added(stained_glass_pane, down: glass_pane);
+	added(wooden_slab(metadata: 4..5), down: wooden_slab);
+};

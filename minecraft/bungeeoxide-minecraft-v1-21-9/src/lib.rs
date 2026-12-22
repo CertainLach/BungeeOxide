@@ -103,6 +103,7 @@ pub mod play;
 pub mod player_skin_patch;
 pub mod player_skin_patch_model_value;
 pub mod player_skin_patch_model_value_option;
+pub mod registry;
 pub mod resolvable_profile;
 pub mod resolvable_profile_anon;
 pub mod respawn_data;

@@ -28,6 +28,7 @@ mod pds_native {
 }
 
 pub mod play;
+pub mod registry;
 
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;

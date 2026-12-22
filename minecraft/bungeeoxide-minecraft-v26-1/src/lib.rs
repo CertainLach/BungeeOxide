@@ -102,6 +102,7 @@ pub mod particle_vibration_position_entity;
 pub mod path;
 pub mod path_debug_data;
 pub mod play;
+pub mod registry;
 pub mod slot;
 pub mod slot_array_inline_varint;
 pub mod slot_component;

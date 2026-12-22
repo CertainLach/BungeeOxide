@@ -166,3 +166,59 @@ namespace(play) {
 		};
 	};
 };
+
+registry(item) {
+	added(chiseled_resin_bricks, down: chiseled_copper);
+	added(closed_eyeblossom, down: cornflower);
+	added(open_eyeblossom, down: torchflower);
+	added(resin_block, down: cut_copper);
+	added(resin_brick, down: copper_ingot);
+	added(resin_brick_slab, down: red_sandstone_slab);
+	added(resin_brick_stairs, down: red_sandstone_stairs);
+	added(resin_brick_wall, down: red_sandstone_wall);
+	added(resin_bricks, down: red_nether_bricks);
+	added(resin_clump, down: raw_copper);
+};
+
+registry(entity_type) {
+	removed(creaking_transient, up: creaking);
+};
+
+registry(particle_type) {
+	added(pale_oak_leaves, down: cherry_leaves);
+};
+
+registry(sound_event) {
+	added("block.eyeblossom.close", down: "block.big_dripleaf.tilt_down");
+	added("block.eyeblossom.close_long", down: "block.big_dripleaf.tilt_down");
+	added("block.eyeblossom.idle", down: "block.pale_hanging_moss.idle");
+	added("block.eyeblossom.open", down: "block.big_dripleaf.tilt_up");
+	added("block.eyeblossom.open_long", down: "block.big_dripleaf.tilt_up");
+	added("block.resin.break", down: "block.frogspawn.break");
+	added("block.resin.fall", down: "block.nether_gold_ore.fall");
+	added("block.resin.place", down: "block.moss.place");
+	added("block.resin.step", down: "block.slime_block.step");
+	added("block.resin_bricks.break", down: "block.tuff_bricks.break");
+	added("block.resin_bricks.fall", down: "block.tuff_bricks.fall");
+	added("block.resin_bricks.hit", down: "block.deepslate_tiles.hit");
+	added("block.resin_bricks.place", down: "block.deepslate_bricks.place");
+	added("block.resin_bricks.step", down: "block.deepslate_tiles.step");
+	added("entity.creaking.twitch", down: "entity.creaking.sway");
+};
+
+registry(block) {
+	added(chiseled_resin_bricks, down: chiseled_copper);
+	added(closed_eyeblossom, down: cornflower);
+	added(open_eyeblossom, down: torchflower);
+	added(potted_closed_eyeblossom, down: potted_cornflower);
+	added(potted_open_eyeblossom, down: potted_torchflower);
+	added(resin_block, down: cut_copper);
+	added(resin_brick_slab, down: brick_slab);
+	added(resin_brick_stairs, down: brick_stairs);
+	added(resin_brick_wall, down: brick_wall);
+	added(resin_bricks, down: bricks);
+	added(resin_clump, down: glow_lichen);
+	converted(creaking_heart(creaking: active), up: creaking_heart(active: true));
+	converted(creaking_heart(active: true), down: creaking_heart(creaking: active));
+	converted(creaking_heart(active: false), down: creaking_heart(creaking: dormant));
+};

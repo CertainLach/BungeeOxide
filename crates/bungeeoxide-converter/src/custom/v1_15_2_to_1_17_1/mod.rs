@@ -2,7 +2,7 @@ use crate::custom::ids::{EntityType, ItemId};
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
-use crate::generated::convert::Version;
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry;
 use crate::session::Session;
@@ -74,49 +74,8 @@ fn untrack(cx: &mut Session, entities: &[i32]) {
 	}
 }
 
-fn same_registry(kind: &str, from: Version, to: Version) -> bool {
-	matches!((registry::folder(from, kind), registry::folder(to, kind)), (Some(a), Some(b)) if a == b)
-}
-
-fn direct(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	if id < 0 {
-		return None;
-	}
-	if same_registry(kind, from, to) {
-		return Some(id);
-	}
-	registry::remap_exact(kind, from, to, id as u32).map(|v| v as i32)
-}
-
-fn remap(kind: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-	if id < 0 {
-		return None;
-	}
-	if same_registry(kind, from, to) {
-		return Some(id);
-	}
-	registry::remap_name(kind, from, to, id as u32).map(|v| v as i32)
-}
-
-fn item(from: Version, to: Version, id: i32) -> Option<i32> {
-	if id == 0 {
-		return Some(0);
-	}
-	remap("items", from, to, id)
-}
-
-fn entity_name(version: Version, id: i32) -> Option<&'static str> {
-	registry::names(version, "entities")?.name(u32::try_from(id).ok()?)
-}
-
-fn entity_id(version: Version, name: &str) -> Option<i32> {
-	registry::names(version, "entities")?
-		.id(name)
-		.map(|v| v as i32)
-}
-
 fn states(from: Version, to: Version) -> Option<&'static [u32]> {
-	if same_registry("blocks", from, to) {
+	if registry::folder(from, "blocks") == registry::folder(to, "blocks") {
 		return None;
 	}
 	registry::state_table(from, to)
@@ -182,17 +141,16 @@ fn tags(
 	added: &[(&str, &str, &[&str])],
 	removed: &[&str],
 ) -> Vec<Tag> {
+	let key = RegistryKey::of(kind);
 	let mut out: Vec<Tag> = list
 		.into_iter()
 		.filter(|t| !removed.contains(&strip(&t.tag_name)))
 		.map(|mut t| {
-			if kind != "fluids" {
-				t.entries = t
-					.entries
-					.into_iter()
-					.filter_map(|id| direct(kind, from, to, id))
-					.collect();
-			}
+			t.entries.retain_mut(|id| {
+				let Some(key) = key else { return true };
+				let new = key.exact(from, to, *id as u32);
+				new.map(|new| *id = new as i32).is_some()
+			});
 			t
 		})
 		.collect();
@@ -200,10 +158,7 @@ fn tags(
 		if out.iter().any(|t| strip(&t.tag_name) == *name) {
 			continue;
 		}
-		let entries = members
-			.iter()
-			.filter_map(|m| registry::names(to, kind)?.id(m).map(|v| v as i32))
-			.collect();
+		let entries = members.iter().filter_map(|m| key?.id_of(to, m)).collect();
 		out.push(Tag {
 			tag_name: format!("minecraft:{name}"),
 			entries,
@@ -213,10 +168,10 @@ fn tags(
 }
 
 fn spawned(from: Version, to: Version, id: i32) -> Option<(i32, Kind)> {
-	let original = entity_name(from, id)?;
-	let ty = remap("entities", from, to, id)?;
-	let name = entity_name(to, ty)?;
-	let substitute = direct("entities", from, to, id).is_none();
+	let original = RegistryKey::EntityType.name_of(from, id)?;
+	let ty = RegistryKey::EntityType.remap_id(from, to, id)?;
+	let name = RegistryKey::EntityType.name_of(to, ty)?;
+	let substitute = RegistryKey::EntityType.exact(from, to, id as u32).is_none();
 	Some((
 		ty,
 		Kind {
@@ -261,9 +216,9 @@ fn statistics(list: Vec<Stat>, from: Version, to: Version) -> Vec<Stat> {
 	list.into_iter()
 		.filter_map(|mut s| {
 			s.statistic_id = match s.category_id {
-				0 => remap("blocks", from, to, s.statistic_id)?,
-				1..=5 => item(from, to, s.statistic_id)?,
-				6 | 7 => remap("entities", from, to, s.statistic_id)?,
+				0 => RegistryKey::Block.remap_id(from, to, s.statistic_id)?,
+				1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id)?,
+				6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id)?,
 				_ => custom_stat(from, to, s.statistic_id)?,
 			};
 			Some(s)
@@ -278,14 +233,14 @@ type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;
 fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEvent> {
 	match v.effect_id {
 		2001 => v.data = state(from, to, v.data),
-		1010 if v.data != 0 => v.data = kept(item(from, to, v.data))?,
+		1010 if v.data != 0 => v.data = kept(RegistryKey::Item.remap_id(from, to, v.data))?,
 		_ => {}
 	}
 	Ok(v)
 }
 
 fn cooldown(mut v: Cooldown, from: Version, to: Version) -> Result<Cooldown> {
-	v.item_id = ItemId(kept(item(from, to, v.item_id.0))?);
+	v.item_id = ItemId(kept(RegistryKey::Item.remap_id(from, to, v.item_id.0))?);
 	Ok(v)
 }
 
@@ -297,10 +252,10 @@ fn all_tags(
 	removed: &[&str],
 ) -> Tags {
 	Tags {
-		block_tags: tags(v.block_tags, "blocks", from, to, added, &[]),
-		item_tags: tags(v.item_tags, "items", from, to, added, removed),
-		fluid_tags: tags(v.fluid_tags, "fluids", from, to, added, &[]),
-		entity_tags: tags(v.entity_tags, "entities", from, to, added, &[]),
+		block_tags: tags(v.block_tags, "block", from, to, added, &[]),
+		item_tags: tags(v.item_tags, "item", from, to, added, removed),
+		fluid_tags: tags(v.fluid_tags, "fluid", from, to, added, &[]),
+		entity_tags: tags(v.entity_tags, "entity_type", from, to, added, &[]),
 	}
 }
 

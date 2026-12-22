@@ -175,3 +175,18 @@ namespace(play) {
 		updated(packet_position_look, up: custom(tricky_position_look_1_21_1));
 	};
 };
+
+registry(item) {
+	added(music_disc_creator, down: music_disc_far);
+	added(music_disc_creator_music_box, down: music_disc_blocks);
+	added(music_disc_precipice, down: music_disc_ward);
+};
+
+registry(sound_event) {
+	added("block.vault.reject_rewarded_player", down: "block.vault.insert_item");
+	added("music_disc.creator", down: "music_disc.far");
+	added("music_disc.creator_music_box", down: "music_disc.blocks");
+	added("music_disc.precipice", down: "music_disc.ward");
+	renamed("block.trial_spawner.ambient_charged", to: "block.trial_spawner.ambient_ominous");
+	renamed("block.trial_spawner.charge_activate", to: "block.trial_spawner.ominous_activate");
+};

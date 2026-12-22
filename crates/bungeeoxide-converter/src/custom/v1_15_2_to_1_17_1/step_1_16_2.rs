@@ -111,7 +111,6 @@ pub fn nether_login_up_1_16_2(
 struct Biomes(std::collections::HashMap<i32, i32>);
 
 fn biome_ids(codec: &Entry) -> std::collections::HashMap<i32, i32> {
-	let known = registry::names(FROM, "biomes");
 	let entries = codec
 		.value
 		.as_compound()
@@ -124,7 +123,10 @@ fn biome_ids(codec: &Entry) -> std::collections::HashMap<i32, i32> {
 		.filter_map(|e| {
 			let id = e.field("id").and_then(Payload::as_i64)? as i32;
 			let name = e.field("name").and_then(Payload::as_str)?;
-			Some((id, known.and_then(|k| k.id(name)).map_or(1, |v| v as i32)))
+			Some((
+				id,
+				RegistryKey::WorldgenBiome.id_of(FROM, name).unwrap_or(1),
+			))
 		})
 		.collect()
 }

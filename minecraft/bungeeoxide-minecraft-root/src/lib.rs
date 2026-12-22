@@ -104,6 +104,7 @@ pub mod non_zero_padding_bits;
 pub mod not_enough_data;
 pub mod optional_nbt;
 pub mod pstring_varint;
+pub mod registry;
 pub mod reserved_length;
 pub mod rest_buffer;
 pub mod rest_buffer_option;

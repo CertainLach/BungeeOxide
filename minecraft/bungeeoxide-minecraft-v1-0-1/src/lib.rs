@@ -40,6 +40,7 @@ pub mod play;
 pub mod position_ibi;
 pub mod position_iii;
 pub mod position_isi;
+pub mod registry;
 pub mod slot_array_inline_i16;
 pub mod string_array_inline_i16;
 pub mod vec3i16;

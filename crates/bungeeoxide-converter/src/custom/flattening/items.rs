@@ -3,14 +3,15 @@ use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
-use super::blocks::{
-	OLD, item_earlier, item_later, new_blocks, new_items, old_blocks, raw_of_state, state_of_raw,
-};
+use super::blocks::{OLD, item_earlier, item_later, legacy_of_block, new_items, state_of_raw};
+use super::connect::block_name;
 use super::nbtx::{self, children, root};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::wire::{Reader, put as put_value};
 use crate::custom::ids::{ItemId, LegacyItem};
-use crate::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_1 as c, v1_13_2 as d};
+use crate::generated::convert::{
+	RegistryKey, v1_12_2 as a, v1_13 as b, v1_13_1 as c, v1_13_2 as d,
+};
 use crate::pds::convert::Result;
 use crate::registry;
 use crate::session::Session;
@@ -42,11 +43,11 @@ pub(super) fn legacy_item_name(id: u16, meta: u8) -> Option<&'static str> {
 
 fn legacy_item(id: i16, damage: i16) -> Option<u32> {
 	let meta = u8::try_from(damage).ok()?;
-	legacy_item_name(u16::try_from(id).ok()?, meta).and_then(|n| new_items().id(n))
+	legacy_item_name(u16::try_from(id).ok()?, meta).and_then(item_named)
 }
 
 fn item_named(name: &str) -> Option<u32> {
-	new_items().id(name)
+	new_items().id(strip(name))
 }
 
 pub(super) fn legacy_of_item(id: u32) -> Option<(i16, i16)> {
@@ -54,11 +55,10 @@ pub(super) fn legacy_of_item(id: u32) -> Option<(i16, i16)> {
 	TABLE
 		.get_or_init(|| {
 			new_items()
-				.names
 				.iter()
 				.filter_map(|(id, name)| {
 					let (old, meta) = registry::legacy_item_of(&format!("minecraft:{name}"))?;
-					Some((*id, (old as i16, meta as i16)))
+					Some((id, (old as i16, meta as i16)))
 				})
 				.collect()
 		})
@@ -103,8 +103,8 @@ fn spawn_egg(tag: &mut Vec<Entry>, damage: i16) -> u32 {
 			.map(|s| strip(s).to_owned())
 	});
 	let entity = from_tag.clone().or_else(|| {
-		registry::names(OLD, "entities")?
-			.name(damage as u32)
+		RegistryKey::EntityType
+			.name_of(OLD, damage.into())
 			.map(str::to_owned)
 	});
 	let Some(egg) = entity
@@ -193,15 +193,14 @@ fn predicates_up(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 		let id = name
 			.parse::<u32>()
 			.ok()
-			.or_else(|| old_blocks().block(&name).map(|b| b.id));
+			.or_else(|| RegistryKey::Block.id_of(OLD, &name).map(|id| id as u32));
 		let Some(id) = id else {
 			out.push(name);
 			continue;
 		};
-		let blocks = new_blocks();
 		for meta in 0..16 {
-			if let Some(block) = blocks.owner(state_of_raw(id << 4 | meta)) {
-				let n = format!("minecraft:{}", block.name);
+			if let Some(block) = block_name(state_of_raw(id << 4 | meta)) {
+				let n = format!("minecraft:{block}");
 				if !out.contains(&n) {
 					out.push(n);
 				}
@@ -222,11 +221,10 @@ fn predicates_down(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 	tag.put(backup, list.clone());
 	let mut out: Vec<String> = Vec::new();
 	for name in nbtx::strings(&list) {
-		let old = new_blocks()
-			.block(&name)
-			.map(|b| raw_of_state(b.default) >> 4)
-			.and_then(|id| old_blocks().list.iter().find(|b| b.id == id))
-			.map_or_else(|| name.clone(), |b| format!("minecraft:{}", b.name));
+		let old = RegistryKey::Block
+			.id_of(super::blocks::FLAT, &name)
+			.and_then(|id| RegistryKey::Block.name_of(OLD, legacy_of_block(id)))
+			.map_or_else(|| name.clone(), |old| format!("minecraft:{old}"));
 		if !out.contains(&old) {
 			out.push(old);
 		}
@@ -540,10 +538,6 @@ pub fn flattening_slot_1_12_2(v: b::slot::Ty, _cx: &mut Session) -> Result<a::sl
 	Ok(slot_down(v))
 }
 
-fn later_items() -> &'static registry::Names {
-	registry::names(super::blocks::LATER, "items").expect("1.13.1 items")
-}
-
 pub(super) fn slot_later(v: b::slot::Ty) -> c::slot::Ty {
 	let b::slot::Ty::Default(s) = v else {
 		return c::slot::Ty::_1;
@@ -553,11 +547,8 @@ pub(super) fn slot_later(v: b::slot::Ty) -> c::slot::Ty {
 		.take(LATER_FLAT)
 		.as_ref()
 		.and_then(Payload::as_str)
-		.and_then(|n| later_items().id(n));
-	match restored
-		.map(|i| i as i32)
-		.or_else(|| item_later(s.item_id.0))
-	{
+		.and_then(|n| RegistryKey::Item.id_of(super::blocks::LATER, n));
+	match restored.or_else(|| item_later(s.item_id.0)) {
 		Some(id) => c::slot::Ty::Default(c::slot_default::Ty {
 			item_id: ItemId(id),
 			item_count: s.item_count,
@@ -571,8 +562,8 @@ pub(super) fn slot_earlier(v: c::slot::Ty) -> b::slot::Ty {
 	let c::slot::Ty::Default(mut s) = v else {
 		return b::slot::Ty::_1;
 	};
-	let name = later_items()
-		.name(s.item_id.0.max(0) as u32)
+	let name = RegistryKey::Item
+		.name_of(super::blocks::LATER, s.item_id.0.max(0))
 		.unwrap_or("stone");
 	if let Some(same) = item_named(name) {
 		s.item_id = ItemId(same as i32);

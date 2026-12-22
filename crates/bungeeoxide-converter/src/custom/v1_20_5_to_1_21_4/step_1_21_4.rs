@@ -104,8 +104,8 @@ fn blocking(slot: &mut c::slot::Ty) {
 	let c::slot::Ty::Default(_, s) = slot else {
 		return;
 	};
-	let sword = registry::names(TO, "items")
-		.and_then(|n| n.name(u32::try_from(s.item_id.0).ok()?))
+	let sword = RegistryKey::Item
+		.name_of(TO, s.item_id.0)
 		.is_some_and(|n| SWORDS.contains(&n));
 	if !sword
 		|| s.components
@@ -145,11 +145,11 @@ fn state_down(id: i32) -> i32 {
 }
 
 fn items_up(set: IdSet) -> IdSet {
-	id_set(set, |id| remap("items", FROM, TO, id))
+	id_set(set, |id| RegistryKey::Item.remap_id(FROM, TO, id))
 }
 
 fn items_down(set: IdSet) -> IdSet {
-	id_set(set, |id| remap("items", TO, FROM, id))
+	id_set(set, |id| RegistryKey::Item.remap_id(TO, FROM, id))
 }
 
 fn trim_model_index(key: &str) -> f32 {
@@ -215,7 +215,7 @@ fn registry_fix_down(registry: &str, tag: &mut Tag) {
 	let older = fields
 		.field("ingredient")
 		.and_then(Payload::as_str)
-		.and_then(|name| item_id(TO, name))
+		.and_then(|name| RegistryKey::Item.id_of(TO, name))
 		.map(item_down)
 		.and_then(|i| item_name(FROM, i));
 	if let Some(older) = older {
@@ -397,7 +397,7 @@ pub fn tricky_equippable_entities_up_1_21_4(
 	Ok(src
 		.allowed_entities
 		.clone()
-		.map(|s| id_set(s, |id| remap("entities", FROM, TO, id))))
+		.map(|s| id_set(s, |id| RegistryKey::EntityType.remap_id(FROM, TO, id))))
 }
 
 pub fn tricky_equippable_entities_down_1_21_3(
@@ -407,35 +407,43 @@ pub fn tricky_equippable_entities_down_1_21_3(
 	Ok(src
 		.allowed_entities
 		.clone()
-		.map(|s| id_set(s, |id| remap("entities", TO, FROM, id))))
+		.map(|s| id_set(s, |id| RegistryKey::EntityType.remap_id(TO, FROM, id))))
 }
 
 pub fn tricky_tool_blocks_up_1_21_4(
 	src: &b::slot_component_tool_rules_items::Ty,
 	_cx: &mut Session,
 ) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| block(FROM, TO, id)))
+	Ok(id_set(src.blocks.clone(), |id| {
+		RegistryKey::Block.remap_id(FROM, TO, id)
+	}))
 }
 
 pub fn tricky_tool_blocks_down_1_21_3(
 	src: &c::slot_component_tool_rules_items::Ty,
 	_cx: &mut Session,
 ) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| block(TO, FROM, id)))
+	Ok(id_set(src.blocks.clone(), |id| {
+		RegistryKey::Block.remap_id(TO, FROM, id)
+	}))
 }
 
 pub fn tricky_predicate_blocks_up_1_21_4(
 	src: &b::item_block_predicate::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| block(FROM, TO, id)))
+	Ok(block_set(src.block_set.clone(), |id| {
+		RegistryKey::Block.remap_id(FROM, TO, id)
+	}))
 }
 
 pub fn tricky_predicate_blocks_down_1_21_3(
 	src: &c::item_block_predicate::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| block(TO, FROM, id)))
+	Ok(block_set(src.block_set.clone(), |id| {
+		RegistryKey::Block.remap_id(TO, FROM, id)
+	}))
 }
 
 fn slot_display_up(d: DisplayB, cx: &mut Session) -> Result<DisplayC> {

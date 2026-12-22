@@ -496,8 +496,8 @@ fn sound_holder(
 			Err(_) => New::Inline(v1_19_4::item_sound_event::Ty {
 				sound_name: format!(
 					"minecraft:{}",
-					registry::names(from, "sounds")
-						.and_then(|n| n.name(*id as u32))
+					RegistryKey::SoundEvent
+						.name_of(from, *id)
 						.ok_or(Error::Dropped)?
 				),
 				fixed_range: None,

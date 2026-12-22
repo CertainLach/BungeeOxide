@@ -41,6 +41,7 @@ pub mod particle_data_v16;
 pub mod particle_data_v37;
 pub mod particle_data_v37_destination;
 pub mod play;
+pub mod registry;
 pub mod status;
 pub mod view;
 

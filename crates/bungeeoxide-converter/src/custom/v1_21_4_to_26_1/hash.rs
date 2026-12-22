@@ -1,7 +1,7 @@
 use super::components;
 use super::remap;
 use super::util::{decode, write_varint};
-use crate::generated::convert::{Version, v1_21_5 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_21_5 as b};
 use crate::registry::session::Registries;
 use bungeeoxide_nbt::Payload;
 use std::collections::HashMap;
@@ -393,15 +393,13 @@ pub fn text(p: &Payload) -> H {
 	}
 }
 
-fn name(kind: &str, id: i32) -> Option<H> {
-	crate::registry::names(V, kind)?
-		.name(u32::try_from(id).ok()?)
-		.map(key)
+fn name(registry: RegistryKey, id: i32) -> Option<H> {
+	registry.name_of(V, id).map(key)
 }
 
 fn sound(s: &b::item_sound_holder::Ty) -> Option<H> {
 	Some(match s {
-		b::item_sound_holder::Ty::Id(id) => key(remap::sound_name(V, *id)?),
+		b::item_sound_holder::Ty::Id(id) => key(RegistryKey::SoundEvent.name_of(V, *id)?),
 		b::item_sound_holder::Ty::Inline(e) => map(vec![
 			("sound_id", Some(key(&e.sound_name))),
 			("range", e.fixed_range.map(H::Float)),
@@ -411,14 +409,16 @@ fn sound(s: &b::item_sound_holder::Ty) -> Option<H> {
 
 fn sound_or(s: &b::item_sound_holder::Ty, default: &str) -> Option<Option<H>> {
 	match s {
-		b::item_sound_holder::Ty::Id(id) if remap::sound_name(V, *id) == Some(default) => {
+		b::item_sound_holder::Ty::Id(id)
+			if RegistryKey::SoundEvent.name_of(V, *id) == Some(default) =>
+		{
 			Some(None)
 		}
 		s => sound(s).map(Some),
 	}
 }
 
-fn set(s: &b::id_set::Ty, kind: &str) -> Option<H> {
+fn set(s: &b::id_set::Ty, kind: RegistryKey) -> Option<H> {
 	match s {
 		b::id_set::Ty::Named(tag) => Some(H::Str(format!("#{}", key_str(tag)))),
 		b::id_set::Ty::Ids(ids) if ids.len() == 1 => name(kind, ids[0]),
@@ -447,7 +447,7 @@ fn effect(e: &b::item_potion_effect::Ty) -> Option<H> {
 	let H::Map(mut entries) = effect_detail(&e.details)? else {
 		return None;
 	};
-	entries.push(("id".to_owned(), name("effects", e.id.0)?));
+	entries.push(("id".to_owned(), name(RegistryKey::MobEffect, e.id.0)?));
 	Some(H::Map(entries))
 }
 
@@ -461,7 +461,7 @@ fn consume_effect(e: &b::item_consume_effect::Ty) -> Option<H> {
 		]),
 		E::RemoveEffects(s) => map(vec![
 			("type", Some(str("minecraft:remove_effects"))),
-			("effects", Some(set(s, "effects")?)),
+			("effects", Some(set(s, RegistryKey::MobEffect)?)),
 		]),
 		E::ClearAllEffects => map(vec![("type", Some(str("minecraft:clear_all_effects")))]),
 		E::TeleportRandomly(d) => map(vec![
@@ -522,7 +522,7 @@ fn stack(s: &b::slot::Ty, keys: &Keys) -> Option<Option<H>> {
 		));
 	}
 	Some(Some(map(vec![
-		("id", Some(name("items", d.item_id.0)?)),
+		("id", Some(name(RegistryKey::Item, d.item_id.0)?)),
 		("count", Some(H::Int(*count))),
 		("components", (!patch.is_empty()).then_some(H::Map(patch))),
 	])))
@@ -675,7 +675,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				"rules",
 				Some(list(&t.rules, |r| {
 					Some(map(vec![
-						("blocks", Some(set(&r.blocks, "blocks")?)),
+						("blocks", Some(set(&r.blocks, RegistryKey::Block)?)),
 						("speed", r.speed.map(H::Float)),
 						("correct_for_drops", r.correct_drop_for_blocks.map(H::Bool)),
 					]))
@@ -725,7 +725,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				(
 					"allowed_entities",
 					match &e.allowed_entities {
-						Some(s) => Some(set(s, "entities")?),
+						Some(s) => Some(set(s, RegistryKey::EntityType)?),
 						None => None,
 					},
 				),
@@ -738,7 +738,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				),
 			])
 		}
-		C::Repairable(s) => map(vec![("items", Some(set(s, "items")?))]),
+		C::Repairable(s) => map(vec![("items", Some(set(s, RegistryKey::Item)?))]),
 		C::ChargedProjectiles(v) | C::BundleContents(v) => stacks(v, keys)?,
 		C::Container(v) => {
 			let mut out = Vec::new();
@@ -766,7 +766,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 		]),
 		C::SuspiciousStewEffects(v) => list(v, |e| {
 			Some(map(vec![
-				("id", Some(name("effects", e.effect.0)?)),
+				("id", Some(name(RegistryKey::MobEffect, e.effect.0)?)),
 				("duration", unless(e.duration, 160, H::Int)),
 			]))
 		})?,
@@ -915,7 +915,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 		| C::ShulkerColor(v)
 		| C::TropicalFishBaseColor(v)
 		| C::TropicalFishPatternColor(v) => pick(DYES, *v)?,
-		C::PotDecorations(v) => list(v, |i| name("items", *i))?,
+		C::PotDecorations(v) => list(v, |i| name(RegistryKey::Item, *i))?,
 		C::BlockState(v) => H::Map(v.iter().map(|p| (p.name.clone(), str(&p.value))).collect()),
 		C::Bees(v) => list(v, |bee| {
 			let empty = matches!(&bee.nbt_data.value, Payload::Compound(e) if e.is_empty());

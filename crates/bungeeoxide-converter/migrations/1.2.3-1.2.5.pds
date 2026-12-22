@@ -17,3 +17,13 @@ namespace(play) {
 		};
 	};
 };
+
+registry(block) {
+	added(planks(metadata: 1..3), down: planks);
+	added(sandstone(metadata: 1..2), down: sandstone);
+};
+
+registry(item) {
+	added(planks(metadata: 1..3), down: planks);
+	added(sandstone(metadata: 1..2), down: sandstone);
+};

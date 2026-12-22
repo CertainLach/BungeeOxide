@@ -40,3 +40,21 @@ namespace(play) {
 		updated(packet_edit_book, up: custom(nether_edit_book_up_1_16_2), down: custom(nether_edit_book_1_16_1));
 	};
 };
+
+registry(item) {
+	added(piglin_brute_spawn_egg, down: piglin_spawn_egg);
+};
+
+registry(entity_type) {
+	added(piglin_brute, down: piglin);
+};
+
+registry(sound_event) {
+	added("entity.parrot.imitate.piglin_brute", down: "entity.parrot.imitate.piglin");
+	added("entity.piglin_brute.ambient", down: "entity.piglin.ambient");
+	added("entity.piglin_brute.angry", down: "entity.piglin.angry");
+	added("entity.piglin_brute.converted_to_zombified", down: "entity.piglin.converted_to_zombified");
+	added("entity.piglin_brute.death", down: "entity.piglin.death");
+	added("entity.piglin_brute.hurt", down: "entity.piglin.hurt");
+	added("entity.piglin_brute.step", down: "entity.piglin.step");
+};

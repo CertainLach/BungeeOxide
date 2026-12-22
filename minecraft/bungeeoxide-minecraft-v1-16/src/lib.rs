@@ -38,6 +38,7 @@ pub mod particle;
 pub mod particle_data;
 pub mod particle_data_v14;
 pub mod play;
+pub mod registry;
 pub mod status;
 
 pub use self::block_id::Ty as BlockId;

@@ -25,3 +25,49 @@ namespace(play) {
 		};
 	};
 };
+
+registry(entity_type) {
+	added(polar_bear, down: sheep);
+};
+
+registry(particle_type) {
+	added(falling_dust, down: drop);
+};
+
+registry(sound_event) {
+	added("block.enchantment_table.use", down: "entity.experience_orb.pickup");
+	added("entity.husk.ambient", down: "entity.zombie.ambient");
+	added("entity.husk.death", down: "entity.zombie.death");
+	added("entity.husk.hurt", down: "entity.zombie.hurt");
+	added("entity.husk.step", down: "entity.zombie.step");
+	added("entity.polar_bear.ambient", down: "entity.zombie.ambient");
+	added("entity.polar_bear.baby_ambient", down: "entity.zombie.ambient");
+	added("entity.polar_bear.death", down: "entity.zombie.death");
+	added("entity.polar_bear.hurt", down: "entity.shulker.hurt");
+	added("entity.polar_bear.step", down: "entity.horse.step");
+	added("entity.polar_bear.warning", down: "entity.wolf.growl");
+	added("entity.stray.ambient", down: "entity.skeleton.ambient");
+	added("entity.stray.death", down: "entity.skeleton.death");
+	added("entity.stray.hurt", down: "entity.skeleton.hurt");
+	added("entity.stray.step", down: "entity.skeleton.step");
+	added("entity.wither_skeleton.ambient", down: "entity.skeleton.ambient");
+	added("entity.wither_skeleton.death", down: "entity.skeleton.death");
+	added("entity.wither_skeleton.hurt", down: "entity.skeleton.hurt");
+	added("entity.wither_skeleton.step", down: "entity.skeleton.step");
+};
+
+registry(block) {
+	added(bone_block, down: quartz_block);
+	added(magma, down: stained_hardened_clay(metadata: 1));
+	added(nether_wart_block, down: stained_hardened_clay(metadata: 14));
+	added(red_nether_brick, down: nether_brick);
+	added(structure_void, down: air);
+};
+
+registry(item) {
+	added(bone_block, down: quartz_block);
+	added(magma, down: stained_hardened_clay(metadata: 1));
+	added(nether_wart_block, down: stained_hardened_clay(metadata: 14));
+	added(red_nether_brick, down: nether_brick);
+	added(structure_void, down: string);
+};

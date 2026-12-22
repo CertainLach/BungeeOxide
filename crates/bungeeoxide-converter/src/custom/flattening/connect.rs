@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-use super::blocks::new_blocks;
+use super::blocks::{FLAT, new_blocks, new_states};
+use crate::generated::convert::RegistryKey;
 
 const PROFILES: &[(&[(u8, u8)], &[(u16, u16)])] = &[
 	(
@@ -774,11 +775,11 @@ struct Tables {
 fn tables() -> &'static Tables {
 	static TABLES: OnceLock<Tables> = OnceLock::new();
 	TABLES.get_or_init(|| {
-		let b = new_blocks();
-		let n = b.states() as usize;
+		let b = new_states();
+		let n = b.len() as usize;
 		let mut kind = vec![Kind::None; n];
-		for block in &b.list {
-			let k = match block.name.as_str() {
+		for ((_, name), block) in new_blocks().iter().zip(b.entries) {
+			let k = match name {
 				"oak_fence" | "spruce_fence" | "birch_fence" | "jungle_fence" | "acacia_fence"
 				| "dark_oak_fence" => Kind::Fence(FENCE),
 				"nether_brick_fence" => Kind::Fence(1),
@@ -796,12 +797,9 @@ fn tables() -> &'static Tables {
 				n if n.ends_with("_stairs") => Kind::Stairs,
 				_ => continue,
 			};
-			for s in block.min..block.min + block.states() {
-				if block
-					.values(s)
-					.iter()
-					.all(|(k, v)| !(*k == "waterlogged" && *v == "true"))
-				{
+			let first = u32::from(block.first);
+			for s in first..first + block.count() {
+				if !block.values(s).any(|p| p == ("waterlogged", "true")) {
 					kind[s as usize] = k;
 				}
 			}
@@ -912,11 +910,10 @@ impl Columns {
 }
 
 fn with(state: u32, props: &[(&str, &str)]) -> u32 {
-	let b = new_blocks();
-	let Some(block) = b.owner(state) else {
+	let Some((_, block)) = RegistryKey::Block.owner(FLAT, state) else {
 		return state;
 	};
-	let mut values = block.values(state);
+	let mut values: Vec<(&str, &str)> = block.values(state).collect();
 	for (k, v) in props {
 		if let Some(slot) = values.iter_mut().find(|(n, _)| n == k) {
 			slot.1 = v;
@@ -926,20 +923,24 @@ fn with(state: u32, props: &[(&str, &str)]) -> u32 {
 }
 
 fn renamed(state: u32, name: &str) -> u32 {
-	let b = new_blocks();
-	let (Some(block), Some(target)) = (b.owner(state), b.block(name)) else {
+	let blocks = RegistryKey::Block;
+	let (Some((_, block)), Some(target)) = (blocks.owner(FLAT, state), blocks.entry(FLAT, name))
+	else {
 		return state;
 	};
-	target.state(&block.values(state))
+	target.state(&block.values(state).collect::<Vec<_>>())
 }
 
-fn prop(state: u32, name: &str) -> Option<&'static str> {
-	let block = new_blocks().owner(state)?;
+pub(super) fn prop(state: u32, name: &str) -> Option<&'static str> {
+	let (_, block) = RegistryKey::Block.owner(FLAT, state)?;
 	block
 		.values(state)
-		.into_iter()
 		.find(|(k, _)| *k == name)
 		.map(|(_, v)| v)
+}
+
+pub(super) fn block_name(state: u32) -> Option<&'static str> {
+	Some(RegistryKey::Block.owner(FLAT, state)?.0)
 }
 
 fn bool_str(b: bool) -> &'static str {
@@ -947,8 +948,8 @@ fn bool_str(b: bool) -> &'static str {
 }
 
 fn same_block(a: u32, b: u32) -> bool {
-	let blocks = new_blocks();
-	matches!((blocks.owner(a), blocks.owner(b)), (Some(x), Some(y)) if x.id == y.id)
+	let owner = new_states().owner(a);
+	owner.is_some() && owner == new_states().owner(b)
 }
 
 fn fence_like(world: &Columns, pos: (i32, i32, i32), state: u32, kind_type: usize) -> [bool; 4] {
@@ -1034,15 +1035,10 @@ fn chest_type(world: &Columns, pos: (i32, i32, i32), state: u32) -> &'static str
 	let Some(face) = facing(state) else {
 		return "single";
 	};
-	let trapped = new_blocks()
-		.owner(state)
-		.is_some_and(|b| b.name == "trapped_chest");
+	let block = block_name(state);
 	let partner = |f: usize| {
 		let n = world.neighbor(pos, f);
-		kind(n) == Kind::Chest
-			&& new_blocks()
-				.owner(n)
-				.is_some_and(|b| (b.name == "trapped_chest") == trapped)
+		kind(n) == Kind::Chest && block_name(n) == block
 	};
 	let left = |is: bool| if is { "left" } else { "right" };
 	if partner(0) {
@@ -1107,9 +1103,9 @@ pub(super) fn connect(world: &Columns, pos: (i32, i32, i32), state: u32) -> u32 
 			let below = world.get(x, y - 1, z);
 			let above = world.get(x, y + 1, z);
 			let lower = |s: u32| kind(s) == Kind::Plant && prop(s, "half") == Some("lower");
-			match new_blocks().owner(below) {
+			match block_name(below) {
 				Some(b) if lower(below) && !lower(above) => {
-					with(renamed(state, &b.name), &[("half", "upper")])
+					with(renamed(state, b), &[("half", "upper")])
 				}
 				_ => state,
 			}

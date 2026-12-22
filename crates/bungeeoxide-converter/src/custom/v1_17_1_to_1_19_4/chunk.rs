@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use super::{Result, V, ceil_log2, read_varint, take, unconvertible, write_varint};
 use crate::custom::chunks::padding;
+use crate::generated::convert::RegistryKey;
 
 pub(super) const BLOCKS: usize = 4096;
 pub(super) const BIOMES: usize = 64;
@@ -14,7 +15,11 @@ pub(super) struct Section {
 }
 
 pub(super) fn global_bits(version: V) -> u32 {
-	ceil_log2(crate::registry::blocks(version).map_or(1 << 15, |b| b.states() as usize))
+	ceil_log2(
+		RegistryKey::Block
+			.states(version)
+			.map_or(1 << 15, |b| b.len() as usize),
+	)
 }
 
 fn read_longs(data: &[u8], at: &mut usize) -> Result<Vec<u64>> {
