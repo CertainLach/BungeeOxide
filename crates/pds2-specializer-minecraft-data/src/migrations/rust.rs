@@ -175,8 +175,13 @@ fn field_use<'t>(types: &'t TypeMap, id: TypeId, name: &str) -> Option<&'t mir::
 }
 
 impl<'a> Gen<'a> {
-	fn resolve(&self, id: TypeId) -> TypeId {
-		self.elab.resolve(id)
+	fn resolve(&self, mut id: TypeId) -> TypeId {
+		while let TypeKind::Alias(t) = &self.types[id].kind
+			&& !self.types[id].nominal
+		{
+			id = t.target;
+		}
+		id
 	}
 
 	fn children(&self, id: TypeId) -> Vec<TypeId> {
@@ -417,8 +422,8 @@ impl<'a> Gen<'a> {
 	}
 
 	fn numeric(&self, id: TypeId) -> bool {
-		scalar_of(self.types, id)
-			.is_some_and(|s| s.is_number() || s == Scalar::Bool)
+		!self.types[id].nominal
+			&& scalar_of(self.types, id).is_some_and(|s| s.is_number() || s == Scalar::Bool)
 	}
 
 	fn fresh(&self, step: &Step, dir: Dir, to: TypeId) -> String {
@@ -741,6 +746,43 @@ impl<'a> Gen<'a> {
 		}
 	}
 
+	fn remapped(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		f: &str,
+		at: &str,
+	) -> Option<rust::Tokens> {
+		for id in [from, to] {
+			let small = matches!(
+				scalar_of(self.types, id),
+				Some(Scalar::I8 | Scalar::U8 | Scalar::I16 | Scalar::U16 | Scalar::I32)
+			);
+			if !self.types[id].nominal || !small {
+				self.error(format!(
+					"{at}: a rule of a `nominal` type needs both versions to be one over a number that fits i32, not {}",
+					full_name(self.types, id)
+				));
+				return None;
+			}
+		}
+		let (old, new) = (step.index, step.index + 1);
+		let (a, b) = match dir {
+			Dir::Up => (old, new),
+			Dir::Down => (new, old),
+		};
+		let version = |i: usize| quote!(Version::$(&self.version_variants[i]));
+		let repr = self.names.ty(self.elab.resolve(to));
+		let f = self.custom(f);
+		let call = layout::call(
+			f,
+			vec![quote!(v.0 as i32), version(a), version(b), quote!(cx)],
+		);
+		Some(quote!(Ok($(self.names.ty(to))($call? as $repr))))
+	}
+
 	fn body(
 		&self,
 		step: &Step,
@@ -753,6 +795,9 @@ impl<'a> Gen<'a> {
 	) -> Option<rust::Tokens> {
 		if let Some(action) = rules.and_then(|r| r.whole.get(dir)) {
 			return match action {
+				Action::Custom(f) if self.types[from].nominal || self.types[to].nominal => {
+					self.remapped(step, dir, from, to, f, at)
+				}
 				Action::Custom(f) => {
 					let f = self.custom(f);
 					Some(quote!($f(v, cx)))
@@ -1795,7 +1840,13 @@ pub fn generate(
 		let mut merged = rules.rules.clone();
 		for (name, hooks) in every.iter().flat_map(|e| &e.rules) {
 			match merged.get_mut(name) {
-				Some(existing) => merge_rules(existing, hooks.clone())?,
+				Some(existing) => {
+					let mut hooks = hooks.clone();
+					if existing.whole.up.is_some() || existing.whole.down.is_some() {
+						hooks.whole = Default::default();
+					}
+					merge_rules(existing, hooks)?
+				}
 				None => {
 					merged.insert(name.clone(), hooks.clone());
 				}

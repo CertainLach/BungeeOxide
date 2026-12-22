@@ -2,6 +2,8 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use anyhow::Result;
+use pds2_core::ast::builder::ItemArgsBuilder;
+use pds2_core::ast::{Block, Ident, Item, ItemArgs, Statement, Value};
 use pds2_core::generator::rust;
 use pds2_core::generator::split::Split;
 use pds2_core::module::{ModuleSpec, NoFiles, parse_program};
@@ -79,10 +81,14 @@ const CONVERT_X: &str =
 	"updated(entity) { converted(x, up: f64(./x) / 32.0, down: i32(./x * 32.0)); };";
 
 fn compile(schema: &str) -> Result<BTreeMap<PathBuf, String>> {
+	compile_ast(ast::parse(schema)?)
+}
+
+fn compile_ast(schema: ast::Block) -> Result<BTreeMap<PathBuf, String>> {
 	let reg = registry();
 	let program = parse_program(
 		&ModuleSpec::File("schema.pds".to_owned()),
-		Some(ast::parse(schema)?),
+		Some(schema),
 		&NoFiles,
 		&reg,
 	)?;
@@ -319,4 +325,118 @@ fn rejects_bad_snapshots() {
 	.collect::<Vec<_>>()
 	.join("\n\n");
 	insta::assert_snapshot!(errors);
+}
+
+fn block(statements: impl IntoIterator<Item = Statement>) -> Block {
+	Block {
+		statements: statements.into_iter().collect(),
+		..Default::default()
+	}
+}
+
+fn statement(name: &str, args: ItemArgsBuilder, body: Block) -> Statement {
+	Statement::simple(
+		Item::simple_builder(name)
+			.argsb(args)
+			.block(body)
+			.build_values(),
+	)
+}
+
+fn name(name: &str) -> ItemArgsBuilder {
+	ItemArgs::builder().arg(Value::new_simple_item(name))
+}
+
+const ID_USES: &str = "
+@encoding bytes::be @scalar i16 def_native(i16);
+@specializer protodef::array
+def_native(array) {
+	type(Value);
+	variant(inline) { type(Count); };
+};
+def(entity) => container { field(item) => ItemId; field(list) => array(Count: varint) => ItemId; };
+namespace(play) {
+	namespace(toClient) {
+		def(packet) => union(Tag: varint) {
+			variant(move, match: 0) => entity;
+			variant(held, match: 1) => ItemId;
+		};
+	};
+};
+";
+
+fn id_package(package: &str, protocol: i128, repr: &str) -> Statement {
+	let mut body = block(
+		[NATIVES, ID_USES]
+			.into_iter()
+			.flat_map(|s| ast::parse(s).unwrap().statements),
+	);
+	body.attributes.insert(
+		Ident::new("protocol"),
+		vec![Value::List(vec![Value::Int(protocol)])],
+	);
+	body.statements.push(Statement::simple(
+		Item::simple_builder("def")
+			.argsb(name("ItemId"))
+			.block(block([
+				statement("derive", name("Copy"), Block::default()),
+				Statement::simple(vec![Value::new_simple_item("nominal")]),
+			]))
+			.then(vec![Value::new_simple_item(repr)]),
+	));
+	statement("package", name(package), body)
+}
+
+fn id_rule(up: &str, down: &str) -> Statement {
+	let custom = |f: &str| Value::Item(Item::simple_builder("custom").argsb(name(f)).build());
+	statement(
+		"updated",
+		name("ItemId")
+			.named("up", custom(up))
+			.named("down", custom(down)),
+		Block::default(),
+	)
+}
+
+#[test]
+fn a_rule_on_an_id_type_reaches_every_use() {
+	let convert = |v1: &str, step: Vec<Statement>| {
+		let version = |package: &str, label: &str, rules: Vec<Statement>| {
+			statement(
+				"version",
+				name(package).named("name", Value::new_string(label.to_owned())),
+				block(rules),
+			)
+		};
+		let migrations = statement(
+			"migrations",
+			ItemArgs::builder(),
+			block([
+				version("v1", "1", vec![]),
+				version("v2", "2", step),
+				version("v3", "3", vec![]),
+				statement(
+					"every",
+					ItemArgs::builder(),
+					block([id_rule("remap_item", "remap_item")]),
+				),
+			]),
+		);
+		let mut schema = block([
+			id_package("v1", 1, v1),
+			id_package("v2", 2, "varint"),
+			id_package("v3", 3, "varint"),
+			statement("package", name("convert"), block([migrations])),
+		]);
+		schema.attributes.insert(
+			Ident::new("deduplicate"),
+			vec![Value::new_simple_item("true")],
+		);
+		schema.root = true;
+		compile_ast(schema).map(|o| o[&PathBuf::from("/host/src/convert.rs")].clone())
+	};
+	let out = convert("i16", vec![id_rule("flatten_item", "remap_item")]).unwrap();
+	insta::assert_snapshot!(&out[out.find("pub fn up_v1_2").unwrap()..]);
+	let e = format!("{:#}", convert("f64", vec![]).unwrap_err());
+	assert!(e.contains("fits i32"), "{e}");
 }

@@ -154,6 +154,22 @@ An action is one of:
   the same tag;
 * `unsupported`: conversion fails at runtime.
 
+A `nominal` alias of a number is a type of its own here, so ids of a registry can
+share one rule wherever they are used. Its function gets the number as `i32` and
+both versions, whatever the number is encoded as in each of them:
+
+[source,pds]
+----
+def(ItemId) { derive(Copy); nominal; } => varint;
+
+every {
+    updated(ItemId, up: custom(remap_item), down: custom(remap_item));
+};
+----
+
+An id for which it returns `Error::Dropped` is left out of the list or option it
+is in. A step with an `up` or `down` of its own for the type uses only those.
+
 `converted(items)` casts list elements whose numeric type changed.
 `updated(name, up: ..., down: ...)` with actions replaces the whole conversion
 of a type, also for types that did not change shape: identical types pass
@@ -175,7 +191,8 @@ straight to that version, otherwise it encodes them where they were queued.
 | field | `fn(source: &SourceContainer, cx) -> Result<Field>`
 | packet arm | `fn(payload, cx) -> Result<Vec<TargetPacket>>`
 | whole type | `fn(value: Source, cx) -> Result<Target>`
-| hook | `fn(value: &mut T, from: usize, to: usize, cx) -> Result<()>`
+| hook | `fn(value: &mut T, from: Version, to: Version, cx) -> Result<()>`
+| `nominal` type | `fn(value: i32, from: Version, to: Version, cx) -> Result<i32>`
 |===
 
 A hook names a field or arm holding a leaf value: a string, a native such as
@@ -190,7 +207,7 @@ hooked(message, ...) } }`) runs even in steps that convert that packet arm by
 hand.
 
 `every` holds hooks that apply to every step, written like a step but with
-`hooked` and `updated` rules only. Each step merges them
+`hooked` and `updated` rules and functions of `nominal` types only. Each step merges them
 into its own rules wherever the named definitions, fields and arms exist in
 its source version; a step only has to convert a type because of them in the
 hook's direction. A rule of `every` that no step uses is an error.

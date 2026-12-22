@@ -52,16 +52,18 @@ impl Rules {
 
 	fn disown(&mut self) -> Result<()> {
 		ensure!(
-			self.whole.up.is_none()
-				&& self.whole.down.is_none()
+			[&self.whole.up, &self.whole.down]
+				.into_iter()
+				.flatten()
+				.all(|a| matches!(a, Action::Custom(_)))
 				&& self.added.is_empty()
 				&& self.removed.is_empty()
 				&& self.converted.is_empty()
 				&& self.renamed.is_empty(),
-			"{}: rules for every step can only be `hooked` or `updated`",
+			"{}: rules for every step can only be `hooked`, `updated` or a custom function of a `nominal` type",
 			self.path
 		);
-		self.own = false;
+		self.own = self.whole.up.is_some() || self.whole.down.is_some();
 		self.updated.values_mut().try_for_each(Rules::disown)
 	}
 }
