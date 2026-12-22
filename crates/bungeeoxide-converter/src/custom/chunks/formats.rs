@@ -13,6 +13,7 @@ use super::model::{
 };
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry;
+use crate::registry::session::Registries;
 
 const MAX_STATE: u32 = 1 << 20;
 
@@ -97,7 +98,10 @@ fn count_of(version: Version, section: &Section) -> i16 {
 pub(super) fn biome_bits(version: Version) -> u32 {
 	static CACHE: OnceLock<Vec<OnceLock<u32>>> = OnceLock::new();
 	*cached(&CACHE, version, || {
-		let n = registry::names(version, "biomes").map_or(64, |n| n.names.len());
+		let n = Registries::default()
+			.len(version, "worldgen/biome")
+			.or_else(|| Some(registry::names(version, "biomes")?.names.len()))
+			.unwrap_or(64);
 		bits_for(n.max(2))
 	})
 }
@@ -796,4 +800,21 @@ pub(super) fn encode_18(col: &Column, version: Version) -> Vec<u8> {
 		}
 	}
 	out
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn biomes_take_the_bits_of_the_vanilla_list() {
+		for (version, bits) in [
+			(Version::V1_18, 6),
+			(Version::V1_21_3, 6),
+			(Version::V1_21_4, 7),
+			(Version::V26_1, 7),
+		] {
+			assert_eq!(biome_bits(version), bits, "{version}");
+		}
+	}
 }
