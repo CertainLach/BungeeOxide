@@ -557,7 +557,6 @@ mod manual {
 			let varint = ctx.core.specialization("Id")?;
 			let (_, poutput, presult) = ctx.io();
 			let (poutput, presult) = (&poutput, &presult);
-			let lt = &ctx.lt();
 			let this = &ctx.this();
 			let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
 				bail!("registryEntryHolder needs an inline field from its body");
@@ -571,7 +570,7 @@ mod manual {
 				2,
 			);
 			Ok(quote! {
-				pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
+				pub fn $(ctx.func("serialize"))$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 					match _0 {
 						Ty::Id(id) => $(ctx.core.names.serialize(varint))(&(id + 1), output),
 						Ty::Inline(v) => {
@@ -581,7 +580,7 @@ mod manual {
 					}
 				}
 
-				pub fn $(ctx.func("deserialize"))$lt$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
+				pub fn $(ctx.func("deserialize"))$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
 					let n = $(ctx.core.names.deserialize(varint))(input)?;
 					Ok(if n == 0 {
 						Ty::Inline($read_inline)
@@ -590,7 +589,7 @@ mod manual {
 					})
 				}
 
-				pub fn $(ctx.func("size_of"))$lt$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
+				pub fn $(ctx.func("size_of"))$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 					match _0 {
 						Ty::Id(id) => $(ctx.core.names.sized(varint, quote!(&(id + 1)))),
 						$inline_size
@@ -611,7 +610,6 @@ mod manual {
 			let varint = ctx.core.specialization("Id")?;
 			let (_, poutput, presult) = ctx.io();
 			let (poutput, presult) = (&poutput, &presult);
-			let lt = &ctx.lt();
 			let this = &ctx.this();
 			let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
 				bail!("registryEntryHolderSet needs a named field from its body");
@@ -639,7 +637,7 @@ mod manual {
 			}
 			let len_size = layout::call(ctx.core.names.size_of(varint), len_args);
 			Ok(quote! {
-				pub fn $(ctx.func("serialize"))$lt$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
+				pub fn $(ctx.func("serialize"))$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 					match _0 {
 						Ty::Named(v) => {
 							$(ctx.core.names.serialize(varint))(&0, output)?;
@@ -655,7 +653,7 @@ mod manual {
 					}
 				}
 
-				pub fn $(ctx.func("deserialize"))$lt$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
+				pub fn $(ctx.func("deserialize"))$(ctx.de_generics())$(ctx.de_params(quote!(input: &mut $(ctx.input())))) -> $presult<$this>$(ctx.de_where()) {
 					let n: usize = $read_len
 					Ok(if n == 0 {
 						Ty::Named($read_named)
@@ -668,7 +666,7 @@ mod manual {
 					})
 				}
 
-				pub fn $(ctx.func("size_of"))$lt$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
+				pub fn $(ctx.func("size_of"))$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 					match _0 {
 						Ty::Named(v) => 1 + $(ctx.core.names.sized(nty, quote!(v))),
 						Ty::Ids(ids) => {
