@@ -5,7 +5,7 @@ import { Doc, format, NAME, quoted, showValues, split, unquoted, Values } from "
 type List = { name: string; kind: string; from?: string; until?: string; flat?: string };
 type Properties = [name: string, values: string[]][];
 type Entry = [id: number, name: string, properties?: Properties, defaults?: Values];
-export type Named = { id: number; name: string; type?: string; metadataKeys?: string[] };
+export type Named = { id: number; name: string; type?: string };
 type Canonical = (kind: string, name: string) => string;
 type StateList = { name: string; type: string; num_values: number; values?: string[] };
 type Block = Named & { minStateId: number; maxStateId: number; defaultState: number; states?: StateList[] };
@@ -200,7 +200,7 @@ export function writeData(dir: string, version: string, rows: (list: List) => Na
 			if (name === "object" && (OBJECTS[x.id] ?? plain) !== plain) return [];
 			const facts = strings({
 				name: x.name === plain ? undefined : x.name,
-				...(name === "entity_type" ? { category: x.type, metadata: x.metadataKeys } : {}),
+				...(name === "entity_type" ? { category: x.type } : {}),
 			});
 			return facts.value.length ? [[plain, facts]] : [];
 		});

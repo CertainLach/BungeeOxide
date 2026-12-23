@@ -1139,14 +1139,9 @@ fn llama_carpet_becomes_swag() {
 	}) else {
 		panic!()
 	};
-	let swag = RegistryKey::EntityType
-		.metadata_keys(Version::V1_20_3, "llama")
-		.unwrap()
-		.iter()
-		.position(|k| *k == "swag")
-		.unwrap();
+	const SWAG: u8 = 20;
 	assert_eq!(m.metadata.len(), 1);
-	assert_eq!(m.metadata[0].key as usize, swag);
+	assert_eq!(m.metadata[0].key, SWAG);
 	assert!(matches!(
 		m.metadata[0].value,
 		v1_20_3::entity_metadata_item::Ty::Int(14)

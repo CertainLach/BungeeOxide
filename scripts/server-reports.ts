@@ -56,11 +56,10 @@ const known = new Map([previous, version].flatMap((v) => parseContents(readIfExi
 function entity(id: number, name: string): Named {
 	const old = known.get(name);
 	if (!old) {
-		left.push(`${lists}/${version}.pds: category and metadata of ${name} in registry(entity_type, data: true)`);
+		left.push(`${lists}/${version}.pds: category of ${name} in registry(entity_type, data: true)`);
 		return { id, name };
 	}
-	const facts = stringsOf(old);
-	return { id, name, type: facts.get("category")?.[0], metadataKeys: facts.get("metadata") };
+	return { id, name, type: stringsOf(old).get("category")?.[0] };
 }
 
 const written: string[] = [];

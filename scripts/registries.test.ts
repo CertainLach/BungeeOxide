@@ -262,8 +262,8 @@ Deno.test("server reports become registry data", async () => {
 	const write = (path: string, text: string) => Deno.writeTextFile(`${dir}/${path}`, text);
 	await write("data/data-versions.tsv", "1\t100\n");
 	await write("data/aliases.tsv", "");
-	const PIG = '	pig: (category: "animal", metadata: ["shared_flags", "baby"]),\n';
-	await write("registries/1.pds", `registry(entity_type) => [\n	pig,\n];\n\nregistry(entity_type, data: true) => (\n${PIG});\n`);
+	const PIG = 'registry(entity_type, data: true) => (pig: (category: "animal"));\n';
+	await write("registries/1.pds", `registry(entity_type) => [\n	pig,\n];\n\n${PIG}`);
 	const entries = (...names: string[]) => ({
 		entries: Object.fromEntries(names.map((n, protocol_id) => [`minecraft:${n}`, { protocol_id }])),
 	});
@@ -290,11 +290,11 @@ Deno.test("server reports become registry data", async () => {
 	}).output();
 	const [out, err] = [stdout, stderr].map((b) => new TextDecoder().decode(b));
 	if (!success) throw new Error(err);
-	equal(out.includes("category and metadata of cushion"), true);
+	equal(out.includes("category of cushion"), true);
 	equal(out.includes("2.pds: contents of the registries"), true);
 	equal(await Deno.readTextFile(`${data}/data-versions.tsv`), "1\t100\n2\t200\n");
 	const text = await Deno.readTextFile(`${lists}/2.pds`);
-	equal(text.endsWith("registry(entity_type, data: true) => (\n" + PIG + ");\n"), true);
+	equal(text.endsWith(PIG), true);
 	const list = parseLists(text);
 	equal([...list.keys()], ["block", "item", "mob_effect", "potion", "entity_type", "particle_type", "sound_event"]);
 	equal([...list.get("entity_type")!.entries.keys()], ["cushion", "pig"]);

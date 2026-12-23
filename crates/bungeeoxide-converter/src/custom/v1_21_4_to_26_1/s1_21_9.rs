@@ -6,7 +6,9 @@ use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
 use crate::custom::ids::{BlockEntityType, EntityType};
-use crate::generated::convert::{RegistryKey, Version, v1_21_8 as a, v1_21_9 as b};
+use crate::generated::convert::{
+	EntityTypeName, MetadataKey, RegistryKey, Version, metadata_name, v1_21_8 as a, v1_21_9 as b,
+};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::HashMap;
@@ -653,9 +655,8 @@ fn mannequin_metadata(
 }
 
 fn is_custom_name(key: u8) -> bool {
-	RegistryKey::EntityType
-		.metadata_keys(Version::V1_21_9, "mannequin")
-		.is_some_and(|keys| keys.get(key as usize) == Some(&"custom_name"))
+	let name = metadata_name(Version::V1_21_9, EntityTypeName::Mannequin, key);
+	name == Some(MetadataKey::CustomName)
 }
 
 fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {

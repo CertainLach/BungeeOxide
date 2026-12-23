@@ -40,8 +40,7 @@ function extra(version: string, kind: string, name: string): Set<string> {
 	if (!facts.has(version)) {
 		const entities = parseContents(files.get(version)!, true).get("entity_type") ?? [];
 		facts.set(version, new Map(entities.map(([entity, nbt]) => {
-			const known = stringsOf(nbt);
-			return [entity, new Set([...known.get("category") ?? [], ...known.get("metadata") ?? []])];
+			return [entity, new Set(stringsOf(nbt).get("category"))];
 		})));
 	}
 	return kind === "entities" && facts.get(version)!.get(name) || new Set();

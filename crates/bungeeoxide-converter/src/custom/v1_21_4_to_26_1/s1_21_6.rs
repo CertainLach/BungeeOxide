@@ -4,7 +4,9 @@ use super::slots::{self, untrusted_step};
 use super::text;
 use crate::Session;
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{RegistryKey, Version, v1_21_5 as a, v1_21_6 as b};
+use crate::generated::convert::{
+	EntityTypeName, MetadataKey, RegistryKey, Version, metadata_keys, v1_21_5 as a, v1_21_6 as b,
+};
 use crate::pds::convert::Result;
 use bungeeoxide_nbt::Payload;
 
@@ -118,9 +120,11 @@ pub fn late_text_down(
 }
 
 fn living(name: &str) -> bool {
-	RegistryKey::EntityType
-		.metadata_keys(Version::V1_21_6, name)
-		.is_some_and(|keys| keys.contains(&"living_entity_flags"))
+	EntityTypeName::of(name).is_some_and(|entity| {
+		let keys = metadata_keys(Version::V1_21_6, entity);
+		keys.iter()
+			.any(|(_, key, _)| *key == MetadataKey::LivingEntityFlags)
+	})
 }
 
 pub fn late_spawn_entity_down_1_21_5(

@@ -56,19 +56,6 @@ impl RegistryKey {
 		}
 	}
 
-	pub fn metadata_keys(self, version: Version, name: &str) -> Option<Vec<&'static str>> {
-		let id = self.list(version)?.id(name)?;
-		self.category(version, id)?;
-		let Some(Nbt::List(keys)) = self.fact(version, id, "metadata") else {
-			return Some(vec![]);
-		};
-		let text = |key: &Nbt| match *key {
-			Nbt::String(key) => key,
-			_ => "",
-		};
-		Some(keys.iter().map(text).collect())
-	}
-
 	pub fn entry(self, version: Version, name: &str) -> Option<&'static EntryStates> {
 		self.states(version)?
 			.entry(self.list(version)?.id(strip(name))?)
@@ -134,7 +121,7 @@ mod tests {
 	}
 
 	#[test]
-	fn entries_have_old_spellings_and_metadata_keys() {
+	fn entries_have_old_spellings_and_categories() {
 		let entity = RegistryKey::EntityType;
 		let slime = entity.wire_id(Version::V1_8, "LavaSlime").unwrap();
 		assert_eq!(
@@ -145,8 +132,6 @@ mod tests {
 		let pig = entity.id_of(Version::V1_21_5, "pig").unwrap() as u32;
 		assert_eq!(entity.wire_name(Version::V1_21_5, pig), Some("pig"));
 		assert_eq!(entity.category(Version::V1_21_5, pig), Some("animal"));
-		let keys = entity.metadata_keys(Version::V1_21_5, "pig").unwrap();
-		assert_eq!((keys[0], keys.last()), ("shared_flags", Some(&"variant")));
 	}
 
 	#[test]
