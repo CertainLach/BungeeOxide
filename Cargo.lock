@@ -412,7 +412,6 @@ dependencies = [
  "bungeeoxide-minecraft-v1-8",
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-minecraft-v1-9-2",
- "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
  "phf",
@@ -435,7 +434,6 @@ dependencies = [
  "bungeeoxide-minecraft-v1-8",
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-minecraft-v1-9-2",
- "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
  "phf",
@@ -459,7 +457,6 @@ dependencies = [
  "bungeeoxide-minecraft-v1-8",
  "bungeeoxide-minecraft-v1-9",
  "bungeeoxide-minecraft-v1-9-2",
- "bungeeoxide-minecraft-v1-9-4",
  "bungeeoxide-pds-natives",
  "pds-bytes-runtime",
  "phf",
@@ -2454,9 +2451,9 @@ dependencies = [
 
 [[package]]
 name = "pds-bytes-runtime"
-version = "0.3.2"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d326dce967c8cfa2796d5ca90432d3a981b7f1ac1f18696d721cd19e15f8a62"
+checksum = "e645f86a406d168c1ec0b49636fc4308324a55eb9d9212260b1d28a757dfec54"
 dependencies = [
  "psm",
  "thiserror",
