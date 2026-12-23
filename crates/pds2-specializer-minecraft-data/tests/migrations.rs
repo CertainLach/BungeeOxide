@@ -855,3 +855,82 @@ fn flattening_goes_both_ways_and_entries_carry_data() {
 		assert!(e.contains(problem), "{e}");
 	}
 }
+
+fn id_registries(repr: &str, every: &str, step: &str) -> Result<String> {
+	let version = |v: &str, protocol: i32, repr: &str, item: &str, block: &str| {
+		format!(
+			r#"package({v}) {{
+	@!protocol [{protocol}]
+	{NATIVES}
+	@encoding bytes::be @scalar i16 def_native(i16);
+	registry(item) => {item};
+	registry(block, metadata: true) => {block};
+	def(ItemId) {{ derive(Copy); nominal; }} => {repr};
+	def(StateId) {{ derive(Copy); nominal; }} => varint;
+	def(BlockId) {{ derive(Copy); nominal; }} => varint;
+	def(Block) {{ derive(Copy); }} => container {{ field(id) => i16; field(metadata) => u8; }};
+	namespace(play) {{
+		namespace(toClient) {{
+			def(packet) => union(Tag: varint) {{
+				variant(item, match: 0) => ItemId;
+				variant(state, match: 1) => StateId;
+				variant(block, match: 2) => BlockId;
+				variant(place, match: 3) => Block;
+			}};
+		}};
+	}};
+}};
+"#
+		)
+	};
+	let (old, new) = ("[air, lamp(lit: [true, false])]", "[air, granite, lamp(lit: [true, false])]");
+	let blocks = "[air, stone]";
+	let schema = format!(
+		"@!deduplicate true\n{}{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ registry(item) {{ added(granite, down: air); }}; {step} }}; version(v3, name: \"3\") {{ registry(block) {{ added(stone(metadata: 1), down: stone); }}; }}; every {{ {every} }}; }}; }};\n",
+		version("v1", 1, repr, old, blocks),
+		version("v2", 2, "varint", new, blocks),
+		version("v3", 3, "varint", new, blocks),
+	);
+	Ok(compile(&schema)?[&PathBuf::from("/host/src/convert.rs")].clone())
+}
+
+const ID_RULES: &str = "
+	updated(ItemId, up: registry(item, missing: 0), down: registry(item, missing: 0));
+	updated(StateId, up: registry(item, states: true), down: registry(item, states: true));
+	updated(BlockId, up: registry(block, missing: self), down: registry(block, missing: self));
+	updated(Block, up: registry(block, missing: self), down: registry(block, missing: self));
+";
+
+#[test]
+fn ids_follow_their_registry() {
+	let functions = |code: &str| code[code.find("fn step_").unwrap()..code.find("pub enum RegistryKey").unwrap()].to_owned();
+	let out = id_registries("i16", ID_RULES, "").unwrap();
+	assert!(out.contains("(Root::PlayToClient, Version::V2, Version::V3)"), "{out}");
+	assert!(!out.contains("fn up_v2_3"), "{out}");
+	insta::assert_snapshot!(functions(&out));
+
+	let own = "updated(Block, down: registry(block, missing: 1));";
+	let every = ID_RULES.replace("registry(item, missing: 0)", "registry(item)");
+	let error = |every: &str, step: &str| format!("{:#}", id_registries("i16", every, step).unwrap_err());
+	for (every, step, problem) in [
+		(every.as_str(), own, "1 -> 2: Block, down: registry(block) does not change here"),
+		(&every.replace("(block,", "(rock,"), "", "no version has a registry(rock)"),
+		(&every.replace("(block,", "(block, states: true,"), "", "have no states"),
+		(&every.replace("missing: self", "missing: 1.5"), "", "`missing: drop`, `self` or an id"),
+		(
+			&every.replace("updated(Block, up: registry(block,", "updated(Block, up: registry(item,"),
+			"",
+			"converts a `nominal` number",
+		),
+		(
+			&every,
+			"namespace(play) { namespace(toClient) { updated(packet) { converted(item, up: registry(item)); }; }; };",
+			"write it on `updated`",
+		),
+	] {
+		let e = error(every, step);
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
+	let e = format!("{:#}", id_registries("f64", ID_RULES, "").unwrap_err());
+	assert!(e.contains("fits i32"), "{e}");
+}

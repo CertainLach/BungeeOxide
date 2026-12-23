@@ -16,8 +16,9 @@ use pds2_core::specializer::expr::Elaborator;
 use pds2_core::specializer::{Scalar, VALUE, specialization_use};
 use pds2_specializer_protodef::{container, union};
 
-use super::rules::{Action, Rules, merge_rules};
+use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
 use super::{Dir, MigrationsData};
+use crate::registries::{IdLists, Ids, variant};
 
 #[derive(Clone)]
 enum Conv {
@@ -106,6 +107,7 @@ struct Gen<'a> {
 	dirty: RefCell<BTreeMap<(usize, Dir, TypeId), bool>>,
 	counter: Cell<usize>,
 	version_variants: Vec<String>,
+	id_lists: IdLists,
 }
 
 fn full_name(types: &TypeMap, id: TypeId) -> String {
@@ -123,6 +125,8 @@ struct Step<'s> {
 	name: String,
 	label: String,
 	rules: &'s BTreeMap<String, Rules>,
+	registries: &'s BTreeMap<String, RegistryRules>,
+	kept: BTreeSet<(Dir, String)>,
 }
 
 fn kind_of(types: &TypeMap, id: TypeId) -> Option<&str> {
@@ -612,6 +616,10 @@ impl<'a> Gen<'a> {
 				self.error(format!("{at}: `default` only applies to union arms"));
 				None
 			}
+			Action::Registry(_) => {
+				self.error(format!("{at}: `registry(...)` converts a whole type, write it on `updated`"));
+				None
+			}
 			Action::Drop => Some(quote!(return Err(crate::pds::convert::Error::Dropped))),
 			Action::Unsupported => Some(self.unsupported(at)),
 			Action::Custom(f) => {
@@ -649,7 +657,7 @@ impl<'a> Gen<'a> {
 		if let Some(r) = rules {
 			self.used(r.path.clone());
 		}
-		let rules = rules.filter(|r| r.own);
+		let rules = rules.filter(|r| r.applies(dir));
 		let passed = rules.is_some();
 		if from == to && !root && rules.is_none() && !self.dirty(step, dir, from) {
 			return Conv::Identity;
@@ -751,6 +759,36 @@ impl<'a> Gen<'a> {
 		}
 	}
 
+	fn settle(
+		&self,
+		step: usize,
+		name: &str,
+		registries: &BTreeMap<String, RegistryRules>,
+		r: &mut Rules,
+		kept: &mut BTreeSet<(Dir, String)>,
+	) {
+		for dir in [Dir::Up, Dir::Down] {
+			let Some(Action::Registry(id)) = r.whole.get(dir) else {
+				continue;
+			};
+			let at = format!("{name}: {}, {}", r.path, dir.name());
+			match self.id_lists.between(step, dir, id, registries.get(&id.registry)) {
+				Err(e) => self.error(format!("{at}: {e:#}")),
+				Ok(Ids::Same) if r.whole.every => {
+					r.whole.remove(dir);
+					kept.insert((dir, r.path.clone()));
+				}
+				Ok(Ids::Same) => {
+					self.error(format!("{at}: registry({}) does not change here", id.registry))
+				}
+				Ok(_) => {}
+			}
+		}
+		for nested in r.updated.values_mut() {
+			self.settle(step, name, registries, nested, kept);
+		}
+	}
+
 	fn versions(&self, step: &Step, dir: Dir) -> [rust::Tokens; 2] {
 		let (old, new) = (step.index, step.index + 1);
 		match dir {
@@ -758,6 +796,108 @@ impl<'a> Gen<'a> {
 			Dir::Down => [new, old],
 		}
 		.map(|i| quote!(Version::$(&self.version_variants[i])))
+	}
+
+	fn small(&self, id: TypeId) -> bool {
+		matches!(
+			scalar_of(self.types, id),
+			Some(Scalar::I8 | Scalar::U8 | Scalar::I16 | Scalar::U16 | Scalar::I32)
+		)
+	}
+
+	fn same_ids(&self, from: TypeId, to: TypeId, at: &str) -> Option<()> {
+		for id in [from, to] {
+			if !self.types[id].nominal || !self.small(id) {
+				self.error(format!(
+					"{at}: a rule of a `nominal` type needs both versions to be one over a number that fits i32, not {}",
+					full_name(self.types, id)
+				));
+				return None;
+			}
+		}
+		Some(())
+	}
+
+	fn looked_up(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		rule: &IdRule,
+		at: &str,
+	) -> Option<rust::Tokens> {
+		let name = &rule.registry;
+		let ids = self
+			.id_lists
+			.between(step.index, dir, rule, step.registries.get(name))
+			.ok()?;
+		if ids == Ids::Flattened {
+			self.error(format!(
+				"{at}: registry({name}) has metadata in one version only, the step needs a rule of its own"
+			));
+			return None;
+		}
+		let key = quote!(RegistryKey::$(variant(name)));
+		let [a, b] = self.versions(step, dir);
+		let to_ty = self.names.ty(to);
+		let look = |f: &str, given: Vec<rust::Tokens>, found: rust::Tokens, missing: rust::Tokens| {
+			let call = layout::call(
+				quote!(cx.registries.$f),
+				[key.clone(), a.clone(), b.clone()].into_iter().chain(given).collect(),
+			);
+			quote! {
+				let Some($found) = $call else {
+					return $missing;
+				};
+			}
+		};
+		let missing = |keep: rust::Tokens, id: &dyn Fn(u16) -> rust::Tokens| match rule.missing {
+			Missing::Drop => quote!(Err(crate::pds::convert::Error::Dropped)),
+			Missing::Keep => quote!(Ok($keep)),
+			Missing::Id(n) => quote!(Ok($(id(n)))),
+		};
+		if self.types[from].nominal || self.types[to].nominal {
+			self.same_ids(from, to, at)?;
+			let repr = self.names.ty(self.elab.resolve(to));
+			let given = quote!(v.0 as i32);
+			let missing = missing(quote!($(&to_ty)(v.0 as $(&repr))), &|n| quote!($(&to_ty)($n)));
+			let found = match (rule.states, ids) {
+				(true, _) => look("remap_state", vec![given], quote!(id), missing),
+				(false, Ids::Metadata) => {
+					look("remap_metadata", vec![given, quote!(0)], quote!((id, _)), missing)
+				}
+				(false, _) => look("remap", vec![given], quote!(id), missing),
+			};
+			return Some(layout::lines([found, quote!(Ok($to_ty(id as $repr)))]));
+		}
+		let fields = stored_fields(self.types, from).unwrap_or_default();
+		let ([(id, id_ty), (metadata, metadata_ty)], true) =
+			(fields.as_slice(), from == to && ids == Ids::Metadata)
+		else {
+			self.error(format!(
+				"{at}: registry({name}) converts a `nominal` number, or an id and a metadata where its entries have metadata"
+			));
+			return None;
+		};
+		if !self.small(*id_ty) || !self.small(*metadata_ty) {
+			self.error(format!("{at}: an id and a metadata are numbers that fit i32"));
+			return None;
+		}
+		let [(id, id_ty), (metadata, metadata_ty)] = [(id, id_ty), (metadata, metadata_ty)]
+			.map(|(n, t)| (self.names.field(from, n), self.names.ty(*t)));
+		let record = |i: rust::Tokens, m: rust::Tokens| {
+			layout::record(to_ty.clone(), vec![layout::field(&id, i), layout::field(&metadata, m)])
+		};
+		let given = vec![quote!(v.$(&id) as i32), quote!(v.$(&metadata) as i32)];
+		let missing = missing(quote!(v), &|n| record(quote!($n), quote!(0)));
+		Some(layout::lines([
+			look("remap_metadata", given, quote!((id, metadata)), missing),
+			layout::call(
+				quote!(Ok),
+				vec![record(quote!(id as $id_ty), quote!(metadata as $metadata_ty))],
+			),
+		]))
 	}
 
 	fn remapped(
@@ -769,19 +909,7 @@ impl<'a> Gen<'a> {
 		f: &str,
 		at: &str,
 	) -> Option<rust::Tokens> {
-		for id in [from, to] {
-			let small = matches!(
-				scalar_of(self.types, id),
-				Some(Scalar::I8 | Scalar::U8 | Scalar::I16 | Scalar::U16 | Scalar::I32)
-			);
-			if !self.types[id].nominal || !small {
-				self.error(format!(
-					"{at}: a rule of a `nominal` type needs both versions to be one over a number that fits i32, not {}",
-					full_name(self.types, id)
-				));
-				return None;
-			}
-		}
+		self.same_ids(from, to, at)?;
 		let [a, b] = self.versions(step, dir);
 		let repr = self.names.ty(self.elab.resolve(to));
 		let f = self.custom(f);
@@ -804,6 +932,7 @@ impl<'a> Gen<'a> {
 	) -> Option<rust::Tokens> {
 		if let Some(action) = rules.and_then(|r| r.whole.get(dir)) {
 			return match action {
+				Action::Registry(rule) if !root => self.looked_up(step, dir, from, to, rule, at),
 				Action::Custom(f) if self.types[from].nominal || self.types[to].nominal => {
 					self.remapped(step, dir, from, to, f, at)
 				}
@@ -846,6 +975,12 @@ impl<'a> Gen<'a> {
 		let (kf, kt) = (kind_of(self.types, from), kind_of(self.types, to));
 		if from == to && rules.is_none() && !self.dirty(step, dir, from) {
 			return Some(wrap(quote!(v)));
+		}
+		let kept = |b: &String| step.kept.contains(&(dir, b.clone()));
+		if self.types[from].nominal && self.types[to].nominal && self.base_name(from).is_some_and(kept) {
+			self.same_ids(from, to, at)?;
+			let repr = self.names.ty(self.elab.resolve(to));
+			return Some(wrap(quote!($(self.names.ty(to))(v.0 as $repr))));
 		}
 		match (kf, kt) {
 			(Some("container" | "bitfield" | "bitflags"), Some(k2)) if kf == Some(k2) => self
@@ -1139,7 +1274,7 @@ impl<'a> Gen<'a> {
 		dir: Dir,
 		at: &str,
 	) -> bool {
-		if nested.is_some_and(|r| r.own && r.whole.get(dir).is_some()) {
+		if nested.is_some_and(|r| r.whole.get(dir).is_some()) {
 			return true;
 		}
 		let (af, ato) = (self.args_key(from), self.args_key(to));
@@ -1455,6 +1590,10 @@ impl<'a> Gen<'a> {
 						} else {
 							quote!($call?)
 						}
+					}
+					Action::Registry(_) => {
+						self.field_value(action, ty.target, to, &arm_at);
+						continue;
 					}
 					Action::Expr(v) => {
 						let bind = match (void(ty.target), self.names.boxed(from, name)) {
@@ -1844,6 +1983,7 @@ pub fn generate(
 		dirty: RefCell::default(),
 		counter: Cell::new(0),
 		version_variants: variant_names.clone(),
+		id_lists: IdLists::new(data, ctx)?,
 	};
 	let roots_of = |tag: &str| -> BTreeMap<String, TypeId> {
 		types
@@ -1870,26 +2010,34 @@ pub fn generate(
 	}
 	for (i, rules) in migrations.iter().enumerate() {
 		let Some(rules) = rules else { continue };
+		let name = format!("{} -> {}", versions[i], versions[i + 1]);
+		let mut kept = BTreeSet::new();
 		let mut merged = rules.rules.clone();
-		for (name, hooks) in every.iter().flat_map(|e| &e.rules) {
-			match merged.get_mut(name) {
+		for r in merged.values_mut() {
+			g.settle(i, &name, &rules.registries, r, &mut kept);
+		}
+		for (path, hooks) in every.iter().flat_map(|e| &e.rules) {
+			let mut hooks = hooks.clone();
+			g.settle(i, &name, &rules.registries, &mut hooks, &mut kept);
+			match merged.get_mut(path) {
 				Some(existing) => {
-					let mut hooks = hooks.clone();
 					if existing.whole.up.is_some() || existing.whole.down.is_some() {
 						hooks.whole = Default::default();
 					}
 					merge_rules(existing, hooks)?
 				}
 				None => {
-					merged.insert(name.clone(), hooks.clone());
+					merged.insert(path.clone(), hooks);
 				}
 			}
 		}
 		let step = Step {
 			index: i,
-			name: format!("{} -> {}", versions[i], versions[i + 1]),
+			name,
 			label: format!("{}_{}", tags[i], tags[i + 1].trim_start_matches('v')),
 			rules: &merged,
+			registries: &rules.registries,
+			kept,
 		};
 		let (a, b) = (roots_of(&tags[i]), roots_of(&tags[i + 1]));
 		for (root, ta) in &a {

@@ -9,7 +9,7 @@ use pds2_core::definition::{
 use pds2_core::generator::layout;
 use pds2_core::generator::rust::DefinitionRustCtx;
 
-use crate::migrations::{Dir, MigrationsData, RegistryRules};
+use crate::migrations::{Dir, IdRule, MigrationsData, RegistryRules};
 
 const NONE: u16 = u16::MAX;
 const FILE: &str = "registry";
@@ -612,7 +612,7 @@ fn constant(name: &str) -> String {
 		.to_uppercase()
 }
 
-fn variant(name: &str) -> String {
+pub(crate) fn variant(name: &str) -> String {
 	name.split(|c: char| !c.is_ascii_alphanumeric())
 		.filter(|w| !w.is_empty())
 		.map(|w| w[..1].to_uppercase() + &w[1..])
@@ -1241,6 +1241,73 @@ fn shown(name: &str) -> String {
 	}
 }
 
+fn by_version<'a>(
+	data: &MigrationsData,
+	uses: &'a Collected,
+) -> Vec<BTreeMap<&'a str, &'a RegistryData>> {
+	let of = |package: &str| {
+		uses.iter()
+			.filter(|(ns, _)| ns.iter().map(Ident::as_str).eq([package]))
+			.map(|(_, r)| (r.name.as_str(), r))
+			.collect()
+	};
+	data.versions.iter().map(|v| of(&v.package)).collect()
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Ids {
+	Same,
+	Renumbered,
+	Metadata,
+	Flattened,
+}
+
+pub(crate) struct IdLists(Vec<BTreeMap<String, RegistryData>>);
+
+impl IdLists {
+	pub(crate) fn new(data: &MigrationsData, ctx: &DefinitionRustCtx) -> Result<Self> {
+		let uses = collect(&ctx.definitions("registry"))?;
+		let owned = |v: BTreeMap<&str, &RegistryData>| {
+			v.into_iter().map(|(n, r)| (n.to_owned(), r.clone())).collect()
+		};
+		Ok(Self(by_version(data, &uses).into_iter().map(owned).collect()))
+	}
+
+	pub(crate) fn between(
+		&self,
+		step: usize,
+		dir: Dir,
+		id: &IdRule,
+		rules: Option<&RegistryRules>,
+	) -> Result<Ids> {
+		let name = &id.registry;
+		let lists = || self.0.iter().filter_map(|v| v.get(name));
+		ensure!(lists().next().is_some(), "no version has a registry({name})");
+		ensure!(
+			!id.states || lists().any(|r| !r.shapes.is_empty()),
+			"entries of registry({name}) have no states"
+		);
+		let (Some(old), Some(new)) = (self.0[step].get(name), self.0[step + 1].get(name)) else {
+			return Ok(Ids::Same);
+		};
+		let changed = rules.is_some_and(|r| {
+			!r.renamed.is_empty()
+				|| r.variants.iter().any(|v| v.dir == dir)
+				|| id.states
+					&& (r.states.iter().any(|(d, ..)| *d == dir)
+						|| r.values.keys().any(|(d, _)| *d == dir))
+		});
+		Ok(match old.metadata == new.metadata {
+			false => Ids::Flattened,
+			true if !changed
+				&& old.entries == new.entries
+				&& (!id.states || old.shapes == new.shapes) => Ids::Same,
+			true if old.metadata => Ids::Metadata,
+			true => Ids::Renumbered,
+		})
+	}
+}
+
 pub(crate) fn steps(
 	data: &MigrationsData,
 	ctx: &DefinitionRustCtx,
@@ -1248,16 +1315,7 @@ pub(crate) fn steps(
 ) -> Result<Option<rust::Tokens>> {
 	let uses = collect(&ctx.definitions("registry"))?;
 	let mut problems = Vec::new();
-	let mut by_version: Vec<BTreeMap<&str, &RegistryData>> = Vec::new();
-	for v in &data.versions {
-		let mut own = BTreeMap::new();
-		for (namespace, r) in &uses {
-			if namespace.iter().map(Ident::as_str).eq([v.package.as_str()]) {
-				own.insert(r.name.as_str(), r);
-			}
-		}
-		by_version.push(own);
-	}
+	let by_version = by_version(data, &uses);
 	let known: BTreeSet<&str> = by_version.iter().flat_map(BTreeMap::keys).copied().collect();
 	let none = RegistryRules::default();
 	let mut tables: Vec<rust::Tokens> = Vec::new();

@@ -10,7 +10,7 @@ mod lower;
 mod rules;
 mod rust;
 
-pub use rules::{Migration, RegistryRules};
+pub use rules::{IdRule, Migration, RegistryRules};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(crate) enum Dir {

@@ -10,7 +10,7 @@ version and the migrations between them:
 
 | `minecraft.pds` | the root schema: a package per version, in version order, and the `migrations` definition
 | `pds/<version>.pds` | the schema of a version. `just update` regenerates every release minecraft-data has, headed by `@!doc` (source commit, Minecraft versions served), `@!protocol [...]` and `@!snapshots [(protocol: ..., name: "..."), ...]`. A schema lists the snapshots numbered from `0x40000000` (written in decimal) of the releases it serves: the release in the snapshot's name, or for weekly names the next release by data version, or for April Fools builds off the data version line the release of the build before them. Snapshots of a release no schema serves yet go to the latest schema. Versions minecraft-data lacks are written by hand next to them, with their own `@!protocol` (`@!legacy_protocol` for pre-netty numbers, which collide with netty ones).
-| `names.pds` | number fields that hold an id, as `type(ItemId) => ["Slot/*/itemId", ...];`. `pds2 minecraft-data name` gives them that nominal type in every schema and defines it; `*` is any one name, `items` an array element and `value` an option's. `from: "1.13"` and `until: "1.12.2"` limit an entry to those versions, both included. A `def` of the same name in this file replaces the nominal type, for instance to bound a number: `def(GridSize) => assert(assertion: ./$value <= 10) => varint;`, with the `import` it needs. `join` builds one value from fields lying apart, see below. A path no version has is an error.
+| `names.pds` | number fields that hold an id, as `type(ItemId) => ["Slot/*/itemId", ...];`. `pds2 minecraft-data name` gives them that nominal type in every schema and defines it; a field may also use a name for a number, like `optvarint`; `*` is any one name, `items` an array element and `value` an option's. `from: "1.13"` and `until: "1.12.2"` limit an entry to those versions, both included. A `def` of the same name in this file replaces the nominal type, for instance to bound a number: `def(GridSize) => assert(assertion: ./$value <= 10) => varint;`, with the `import` it needs. `join` builds one value from fields lying apart, see below. A path no version has is an error.
 | `minecraft-data.commit` | the minecraft-data commit `just update` reads; `just bump` moves it to upstream master
 | `minecraft-data.pins` | data folders read from another commit, one `<folder> <commit> <source>` line each (tab separated), for versions only an unmerged minecraft-data branch has
 | `patches/<path>` | fixes to minecraft-data files, `<path>` mirroring the file in minecraft-data: a file or a directory of files applied in name order, RFC 6902 `.json` patches for JSON (guarded by `test` operations) and unified `.patch` diffs for text. A patch can create a file minecraft-data lacks.
@@ -180,6 +180,7 @@ An action is one of:
   matched on: `match(bool(./id >= 7)) { true => ./id + 1; false => ./id; }`. On a union arm, `self` and `./field` read the arm's payload
   and the value is the payload of the target arm, `()` if it has none;
 * `custom(fn)`, calling `crate::custom::fn`;
+* `registry(name)`, looking the ids of a type up, see <<Ids of a registry>>;
 * `drop`: inside a list the element is left out, inside an option it becomes
   empty, anywhere else the packet is not sent;
 * `default`: an arm becomes the target union's payload-less `default` arm with
@@ -201,6 +202,47 @@ every {
 
 An id for which it returns `Error::Dropped` is left out of the list or option it
 is in. A step with an `up` or `down` of its own for the type uses only those.
+
+=== Ids of a registry
+
+An id type needs no function: `registry(name)` converts it with the registry of
+that name:
+
+[source,pds]
+----
+every {
+    updated(ItemId, up: registry(item, missing: 0), down: registry(item, missing: 0));
+    updated(EntityType, up: registry(entity_type), down: registry(entity_type));
+    updated(BlockState, up: registry(block, states: true), down: registry(block, states: true));
+};
+----
+
+`missing` says what an id without a counterpart becomes: `drop` (the default)
+is `Error::Dropped`, `self` keeps the id and a number is the id to use instead.
+`states: true` is for numbers of entry states. Where the entries have metadata,
+the type may also be a container of two numbers, the id and the metadata. A
+`nominal` number has metadata 0 there, and the new metadata is left out. The step
+where metadata goes away needs a rule of its own.
+
+A rule of `every` costs nothing in the steps whose two versions have the same
+registry, or where one of them has none: ids pass through, unknown ones too, and
+so do packets without other changes. In a step's own block such a rule is an error.
+
+The generated code asks the session, which can put ids it learned from the server
+before the generated tables. A learned registry has to be the same in both
+versions wherever the listed one is. `crate::Session` needs a field
+`registries` with
+
+[cols="2,3"]
+|===
+| Method | Used for
+
+| `remap(&self, RegistryKey, from: Version, to: Version, id: i32) -> Option<i32>` | ids
+| `remap_state(&self, RegistryKey, from, to, state: i32) -> Option<i32>` | `states: true`
+| `remap_metadata(&self, RegistryKey, from, to, id: i32, metadata: i32) -> Option<(i32, i32)>` | registries with metadata
+|===
+
+=== Actions on whole types
 
 `converted(items)` casts list elements whose numeric type changed.
 `updated(name, up: ..., down: ...)` with actions replaces the whole conversion
@@ -240,7 +282,7 @@ hooked(message, ...) } }`) runs even in steps that convert that packet arm by
 hand.
 
 `every` holds hooks that apply to every step, written like a step but with
-`hooked` and `updated` rules and functions of whole types only. Each step merges them
+`hooked` and `updated` rules and `custom(...)` or `registry(...)` of whole types only. Each step merges them
 into its own rules wherever the named definitions, fields and arms exist in
 its source version; a step only has to convert a type because of them in the
 hook's direction. A rule of `every` that no step uses is an error.

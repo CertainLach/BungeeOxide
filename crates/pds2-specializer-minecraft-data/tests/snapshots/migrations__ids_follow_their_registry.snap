@@ -1,0 +1,167 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: functions(&out)
+---
+fn step_playtoclient_0_1(
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	let Packet::PlayToClientV1(v) = packet else {
+		return misplaced();
+	};
+	stepped(up_v1_2_v2_play_toClient_packet_0(v, cx), Packet::PlayToClientV2)
+}
+
+fn step_playtoclient_1_0(
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	let Packet::PlayToClientV2(v) = packet else {
+		return misplaced();
+	};
+	stepped(down_v1_2_v1_play_toClient_packet_3(v, cx), Packet::PlayToClientV1)
+}
+
+fn step_playtoclient_2_1(
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	let Packet::PlayToClientV2(v) = packet else {
+		return misplaced();
+	};
+	stepped(down_v2_3_v2_play_toClient_packet_6(v, cx), Packet::PlayToClientV2)
+}
+
+pub fn up_v1_2_v2_ItemId_1(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
+		return Ok(::mc::v2::ItemId(0));
+	};
+	Ok(::mc::v2::ItemId(id as ::mc::Varint))
+}
+
+pub fn up_v1_2_v1_StateId_2(
+	v: ::mc::v1::StateId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::StateId> {
+	let Some(id) = cx.registries.remap_state(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
+		return Err(crate::pds::convert::Error::Dropped);
+	};
+	Ok(::mc::v1::StateId(id as ::mc::Varint))
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_0(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Item(p) => {
+			vec![::mc::v2::play::to_client::Packet::Item(up_v1_2_v2_ItemId_1(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::State(p) => {
+			vec![::mc::v2::play::to_client::Packet::State(up_v1_2_v1_StateId_2(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Block(p) => {
+			vec![::mc::v2::play::to_client::Packet::Block(p)]
+		}
+		::mc::v1::play::to_client::Packet::Place(p) => {
+			vec![::mc::v2::play::to_client::Packet::Place(p)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_ItemId_4(
+	v: ::mc::v2::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V2, Version::V1, v.0 as i32) else {
+		return Ok(::mc::v1::ItemId(0));
+	};
+	Ok(::mc::v1::ItemId(id as ::mc::I16))
+}
+
+pub fn down_v1_2_v1_StateId_5(
+	v: ::mc::v1::StateId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::StateId> {
+	let Some(id) = cx.registries.remap_state(RegistryKey::Item, Version::V2, Version::V1, v.0 as i32) else {
+		return Err(crate::pds::convert::Error::Dropped);
+	};
+	Ok(::mc::v1::StateId(id as ::mc::Varint))
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_3(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Item(p) => {
+			vec![::mc::v1::play::to_client::Packet::Item(down_v1_2_v1_ItemId_4(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::State(p) => {
+			vec![::mc::v1::play::to_client::Packet::State(down_v1_2_v1_StateId_5(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Block(p) => {
+			vec![::mc::v1::play::to_client::Packet::Block(p)]
+		}
+		::mc::v2::play::to_client::Packet::Place(p) => {
+			vec![::mc::v1::play::to_client::Packet::Place(p)]
+		}
+	})
+}
+
+pub fn down_v2_3_v1_BlockId_7(
+	v: ::mc::v1::BlockId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockId> {
+	let Some((id, _)) = cx.registries.remap_metadata(RegistryKey::Block, Version::V3, Version::V2, v.0 as i32, 0) else {
+		return Ok(::mc::v1::BlockId(v.0 as ::mc::Varint));
+	};
+	Ok(::mc::v1::BlockId(id as ::mc::Varint))
+}
+
+pub fn down_v2_3_v1_Block_8(
+	v: ::mc::v1::Block,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Block> {
+	let Some((id, metadata)) = cx.registries.remap_metadata(
+		RegistryKey::Block,
+		Version::V3,
+		Version::V2,
+		v.id as i32,
+		v.metadata as i32,
+	) else {
+		return Ok(v);
+	};
+	Ok(::mc::v1::Block {
+		id: id as ::mc::I16,
+		metadata: metadata as ::mc::U8,
+	})
+}
+
+pub fn down_v2_3_v2_play_toClient_packet_6(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Item(p) => {
+			vec![::mc::v2::play::to_client::Packet::Item(p)]
+		}
+		::mc::v2::play::to_client::Packet::State(p) => {
+			vec![::mc::v2::play::to_client::Packet::State(p)]
+		}
+		::mc::v2::play::to_client::Packet::Block(p) => {
+			vec![::mc::v2::play::to_client::Packet::Block(down_v2_3_v1_BlockId_7(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Place(p) => {
+			vec![::mc::v2::play::to_client::Packet::Place(down_v2_3_v1_Block_8(p, cx)?)]
+		}
+	})
+}
+
+pub use ::mc::registry::Registry;
+pub use ::mc::registry::{EntryStates, Property, States};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

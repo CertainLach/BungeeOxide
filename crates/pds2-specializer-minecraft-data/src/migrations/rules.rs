@@ -13,7 +13,49 @@ pub enum Action {
 	Default,
 	Unsupported,
 	Custom(String),
+	Registry(IdRule),
 	Expr(Value),
+}
+
+#[derive(Clone, Debug)]
+pub struct IdRule {
+	pub registry: String,
+	pub states: bool,
+	pub missing: Missing,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum Missing {
+	Drop,
+	Keep,
+	Id(u16),
+}
+
+impl IdRule {
+	fn parse(item: &Item) -> Result<Self> {
+		let [registry] = item.args.positional() else {
+			bail!("`registry` needs one name");
+		};
+		let mut rule = Self {
+			registry: entry_name(registry)?,
+			states: false,
+			missing: Missing::Drop,
+		};
+		for (key, value) in item.args.named_values() {
+			let word = match value {
+				Value::Item(i) if i.args.is_empty() => i.name.item.as_str(),
+				_ => "",
+			};
+			match (key.as_str(), value, word) {
+				("states", _, "true") => rule.states = true,
+				("missing", _, "drop") => {}
+				("missing", _, "self") => rule.missing = Missing::Keep,
+				("missing", Value::Int(id), _) => rule.missing = Missing::Id(u16::try_from(*id)?),
+				_ => bail!("`registry` takes `states: true` and `missing: drop`, `self` or an id"),
+			}
+		}
+		Ok(rule)
+	}
 }
 
 #[derive(Clone, Default, Debug)]
@@ -28,6 +70,13 @@ impl Change {
 		match dir {
 			Dir::Up => self.up.as_ref(),
 			Dir::Down => self.down.as_ref(),
+		}
+	}
+
+	pub(super) fn remove(&mut self, dir: Dir) {
+		match dir {
+			Dir::Up => self.up = None,
+			Dir::Down => self.down = None,
 		}
 	}
 }
@@ -46,8 +95,12 @@ pub struct Rules {
 }
 
 impl Rules {
+	pub(super) fn applies(&self, dir: Dir) -> bool {
+		self.own || self.whole.every && self.whole.get(dir).is_some()
+	}
+
 	pub(super) fn active(&self, dir: Dir) -> bool {
-		self.own
+		self.applies(dir)
 			|| self.hooked.values().any(|c| c.get(dir).is_some())
 			|| self.updated.values().any(|u| u.active(dir))
 	}
@@ -57,16 +110,16 @@ impl Rules {
 			[&self.whole.up, &self.whole.down]
 				.into_iter()
 				.flatten()
-				.all(|a| matches!(a, Action::Custom(_)))
+				.all(|a| matches!(a, Action::Custom(_) | Action::Registry(_)))
 				&& self.added.is_empty()
 				&& self.removed.is_empty()
 				&& self.converted.is_empty()
 				&& self.renamed.is_empty(),
-			"{}: rules for every step can only be `hooked`, `updated` or a custom function of a type",
+			"{}: rules for every step can only be `hooked`, `updated` or a type's `custom(...)` or `registry(...)`",
 			self.path
 		);
-		self.own = self.whole.up.is_some() || self.whole.down.is_some();
-		self.whole.every = self.own;
+		self.own = false;
+		self.whole.every = self.whole.up.is_some() || self.whole.down.is_some();
 		self.updated.values_mut().try_for_each(Rules::disown)
 	}
 }
@@ -78,9 +131,11 @@ fn first_name(item: &Item) -> Result<String> {
 	}
 }
 
-fn action(item: &Item, key: &str) -> Option<Action> {
-	let (_, v) = item.args.named_values().find(|(n, _)| n.as_str() == key)?;
-	Some(match v {
+fn action(item: &Item, key: &str) -> Result<Option<Action>> {
+	let Some((_, v)) = item.args.named_values().find(|(n, _)| n.as_str() == key) else {
+		return Ok(None);
+	};
+	Ok(Some(match v {
 		Value::Item(i) if i.name.item.as_str() == "drop" && i.args.is_empty() => Action::Drop,
 		Value::Item(i) if i.name.item.as_str() == "default" && i.args.is_empty() => Action::Default,
 		Value::Item(i) if i.name.item.as_str() == "unsupported" && i.args.is_empty() => {
@@ -89,16 +144,17 @@ fn action(item: &Item, key: &str) -> Option<Action> {
 		Value::Item(i) if i.name.item.as_str() == "custom" => {
 			Action::Custom(first_name(i).unwrap_or_default())
 		}
+		Value::Item(i) if i.name.item.as_str() == "registry" => Action::Registry(IdRule::parse(i)?),
 		v => Action::Expr(v.clone()),
-	})
+	}))
 }
 
-fn change(item: &Item) -> Change {
-	Change {
-		up: action(item, "up"),
-		down: action(item, "down"),
+fn change(item: &Item) -> Result<Change> {
+	Ok(Change {
+		up: action(item, "up")?,
+		down: action(item, "down")?,
 		every: false,
-	}
+	})
 }
 
 fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<Rules> {
@@ -106,7 +162,7 @@ fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<
 	let mut r = Rules {
 		path: path.clone(),
 		own: true,
-		whole: change(item),
+		whole: change(item).with_context(|| path.clone())?,
 		..Default::default()
 	};
 	for stmt in &item.block.statements {
@@ -118,11 +174,11 @@ fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<
 		let key = format!("{path}/{kind}({name})");
 		all.insert(key.clone());
 		match kind {
-			"added" => merge_change(r.added.entry(name).or_default(), change(op), &key)?,
-			"removed" => merge_change(r.removed.entry(name).or_default(), change(op), &key)?,
-			"converted" => merge_change(r.converted.entry(name).or_default(), change(op), &key)?,
+			"added" => merge_change(r.added.entry(name).or_default(), change(op)?, &key)?,
+			"removed" => merge_change(r.removed.entry(name).or_default(), change(op)?, &key)?,
+			"converted" => merge_change(r.converted.entry(name).or_default(), change(op)?, &key)?,
 			"hooked" => {
-				let c = change(op);
+				let c = change(op)?;
 				for a in [&c.up, &c.down].into_iter().flatten() {
 					ensure!(
 						matches!(a, Action::Custom(_)),
