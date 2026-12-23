@@ -1,12 +1,11 @@
 use super::chunk::{self, Shape};
 use super::ids;
-use super::{
-	MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, mid_meta_item, older,
-	older_id, state, world_event_data,
-};
+use super::{Pending, Slot, entities, falling_block, older, state, world_event_data};
 use crate::custom::ids::LegacyItem;
 use crate::generated::convert::Version;
-use crate::generated::convert::{v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1};
+use crate::generated::convert::{
+	MetadataOf, down_v1_3_2_1_4_2_metadata, v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1,
+};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
@@ -91,37 +90,6 @@ pub(super) fn remap_bulk(
 
 blocks!(Version::V1_3_2, v1_3_2, prenetty_map_chunk_1_3_2_down);
 
-pub(super) fn meta_1_3_2(m: v1_4_2::entity_metadata::Ty) -> v1_3_2::entity_metadata::Ty {
-	m.into_iter()
-		.map(|e| v1_3_2::entity_metadata_items::Ty {
-			anon: v1_3_2::entity_metadata_items_anon::Ty {
-				r#type: e.anon.r#type,
-				key: e.anon.key,
-			},
-			value: meta_item_1_3_2(e.value),
-		})
-		.collect()
-}
-
-pub fn prenetty_named_entity_spawn_1_3_2_down(
-	p: v1_4_2::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<v1_3_2::play_to_client_packet::Ty>> {
-	Ok(vec![v1_3_2::play_to_client_packet::Ty::NamedEntitySpawn(
-		v1_3_2::play_to_client_packet_named_entity_spawn::Ty {
-			entity_id: p.entity_id,
-			player_name: p.player_name,
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			yaw: p.yaw,
-			pitch: p.pitch,
-			current_item: older_id(p.current_item, Version::V1_3_2),
-			metadata: meta_1_3_2(p.metadata),
-		},
-	)])
-}
-
 pub fn prenetty_spawn_entity_living_1_3_2_down(
 	p: v1_4_2::play_to_client_packet_spawn_entity_living::Ty,
 	cx: &mut Session,
@@ -131,10 +99,14 @@ pub fn prenetty_spawn_entity_living_1_3_2_down(
 		None if ids::mob_exists(p.r#type, Version::V1_3_2) => p.r#type,
 		None => return Ok(vec![]),
 	};
-	let metadata = meta_1_3_2(p.metadata)
-		.into_iter()
-		.filter(|e| entities::keeps(cx, p.entity_id, e.anon.key, e.anon.r#type, Version::V1_3_2))
-		.collect();
+	let of = MetadataOf::new(
+		&cx.known.entities,
+		p.entity_id,
+		Version::V1_4_2,
+		Version::V1_3_2,
+		true,
+	);
+	let metadata = down_v1_3_2_1_4_2_metadata(p.metadata, of, cx)?;
 	Ok(vec![v1_3_2::play_to_client_packet::Ty::SpawnEntityLiving(
 		v1_3_2::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -211,60 +183,8 @@ pub fn prenetty_spawn_entity_1_3_2_down(
 	Ok(vec![v1_3_2::play_to_client_packet::Ty::SpawnEntity(p)])
 }
 
-pub fn prenetty_metadata_item_1_4_2(v: OldMetaItem, _cx: &mut Session) -> Result<MidMetaItem> {
-	use v1_4_2::entity_metadata_item_v5 as Item;
-	Ok(match v {
-		OldMetaItem::V0(x) => MidMetaItem::V0(x),
-		OldMetaItem::V1(x) => MidMetaItem::V1(x),
-		OldMetaItem::V2(x) => MidMetaItem::V2(x),
-		OldMetaItem::V3(x) => MidMetaItem::V3(x),
-		OldMetaItem::V4(x) => MidMetaItem::V4(x),
-		OldMetaItem::V5(item) if item.item.id < 0 => MidMetaItem::V5(Item::Ty::_1),
-		OldMetaItem::V5(item) => MidMetaItem::V5(Item::Ty::Default(
-			v1_4_2::entity_metadata_item_v5_default::Ty {
-				item_count: item.item_count,
-				item: item.item,
-			},
-		)),
-		OldMetaItem::V6(p) => MidMetaItem::V6(v1_4_2::entity_metadata_item_v6::Ty {
-			x: p.x,
-			y: p.y,
-			z: p.z,
-		}),
-		OldMetaItem::Default(t) => MidMetaItem::Default(t),
-	})
-}
-
-fn meta_item_1_3_2(v: MidMetaItem) -> OldMetaItem {
-	use v1_4_2::entity_metadata_item_v5 as Item;
-	let v = mid_meta_item(v, Version::V1_3_2);
-	match v {
-		MidMetaItem::V0(x) => OldMetaItem::V0(x),
-		MidMetaItem::V1(x) => OldMetaItem::V1(x),
-		MidMetaItem::V2(x) => OldMetaItem::V2(x),
-		MidMetaItem::V3(x) => OldMetaItem::V3(x),
-		MidMetaItem::V4(x) => OldMetaItem::V4(x),
-		MidMetaItem::V5(Item::Ty::Default(item)) => {
-			OldMetaItem::V5(v1_3_2::entity_metadata_item_v5::Ty {
-				item_count: item.item_count,
-				item: item.item,
-			})
-		}
-		MidMetaItem::V5(_) => OldMetaItem::V5(v1_3_2::entity_metadata_item_v5::Ty {
-			item_count: 0,
-			item: LegacyItem { id: -1, damage: 0 },
-		}),
-		MidMetaItem::V6(p) => OldMetaItem::V6(v1_3_2::entity_metadata_item_v6::Ty {
-			x: p.x,
-			y: p.y,
-			z: p.z,
-		}),
-		MidMetaItem::Default(t) => OldMetaItem::Default(t),
-	}
-}
-
 pub fn prenetty_no_nbt<T>(
-	_: &v1_4_2::entity_metadata_item_v5_default::Ty,
+	_: &v1_4_2::entity_metadata_item_item_stack_default::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<T>> {
 	Ok(None)
@@ -432,7 +352,7 @@ pub fn prenetty_spawn_entity_item_1_4_7(
 		entity_id: p.entity_id,
 		metadata: vec![v1_4_7::entity_metadata_items::Ty {
 			anon: v1_4_7::entity_metadata_items_anon::Ty { r#type: 5, key: 10 },
-			value: NewMetaItem::V5(p.item),
+			value: NewMetaItem::ItemStack(p.item),
 		}],
 	};
 	Ok(vec![
@@ -492,40 +412,34 @@ pub fn prenetty_spawn_entity_1_4_5(
 	)])
 }
 
-pub fn prenetty_entity_metadata_1_4_5(
-	mut p: v1_4_7::play_to_client_packet_entity_metadata::Ty,
+pub fn prenetty_item_1_4_5(
+	p: &v1_4_7::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<v1_4_5::play_to_client_packet::Ty>> {
-	let mut out = Vec::new();
-	if state(cx).pending.contains_key(&p.entity_id) {
-		let at = p.metadata.iter().position(|e| {
-			e.anon.key == 10 && matches!(e.value, NewMetaItem::V5(Slot::Default(..)))
-		});
-		if let Some(at) = at {
-			let pending = state(cx).pending.remove(&p.entity_id).unwrap_or_default();
-			let NewMetaItem::V5(Slot::Default(mut stack)) = p.metadata.remove(at).value else {
-				unreachable!()
-			};
-			stack.item = older(stack.item, Version::V1_4_5);
-			let velocity = |v: i16| (v as f32 / 8000.0 * 128.0).clamp(-128.0, 127.0) as i8;
-			out.push(v1_4_5::play_to_client_packet::Ty::SpawnEntityItem(
-				v1_4_5::play_to_client_packet_spawn_entity_item::Ty {
-					entity_id: p.entity_id,
-					item: Slot::Default(stack),
-					x: pending.x,
-					y: pending.y,
-					z: pending.z,
-					velocity_x: velocity(pending.velocity.0),
-					velocity_y: velocity(pending.velocity.1),
-					velocity_z: velocity(pending.velocity.2),
-				},
-			));
-		}
-	}
-	if !p.metadata.is_empty() || out.is_empty() {
-		out.push(v1_4_5::play_to_client_packet::Ty::EntityMetadata(p));
-	}
-	Ok(out)
+	let stack = p.metadata.iter().find_map(|e| match &e.value {
+		NewMetaItem::ItemStack(Slot::Default(stack)) => Some(stack.clone()),
+		_ => None,
+	});
+	let Some(mut stack) = stack else {
+		return Ok(vec![]);
+	};
+	let Some(pending) = state(cx).pending.remove(&p.entity_id) else {
+		return Ok(vec![]);
+	};
+	stack.item = older(stack.item, Version::V1_4_5);
+	let velocity = |v: i16| (v as f32 / 8000.0 * 128.0).clamp(-128.0, 127.0) as i8;
+	Ok(vec![v1_4_5::play_to_client_packet::Ty::SpawnEntityItem(
+		v1_4_5::play_to_client_packet_spawn_entity_item::Ty {
+			entity_id: p.entity_id,
+			item: Slot::Default(stack),
+			x: pending.x,
+			y: pending.y,
+			z: pending.z,
+			velocity_x: velocity(pending.velocity.0),
+			velocity_y: velocity(pending.velocity.1),
+			velocity_z: velocity(pending.velocity.2),
+		},
+	)])
 }
 
 pub fn prenetty_entity_destroy_1_4_5(

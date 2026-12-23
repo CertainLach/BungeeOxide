@@ -1,16 +1,15 @@
 use super::blocks::{FLAT, OLD, packed_of_state, state_of_packed};
-use super::items::{slot_down, slot_up};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::world::{particle_data_down, particle_up};
 use crate::generated::convert::v1_13::block_state::BlockState;
-use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, RegistryKey, Version, metadata_name, v1_12_2 as a, v1_13 as b,
+};
 use crate::pds::convert::{Error, Result};
 use crate::session::Session;
 
 type M12 = a::entity_metadata_item::Ty;
 type M13 = b::entity_metadata_item::Ty;
-type Meta12 = a::entity_metadata::Ty;
-type Meta13 = b::entity_metadata::Ty;
 
 pub(super) fn entity_wire_name(from: Version, to: Version, name: &str) -> Option<&'static str> {
 	[RegistryKey::EntityType, RegistryKey::Object]
@@ -48,20 +47,81 @@ fn mob(from: Version, to: Version, id: i32) -> Result<i32> {
 		.ok_or(Error::Dropped)
 }
 
-#[derive(Clone, Copy, PartialEq)]
-enum Kind {
-	Player,
-	Mob(i32),
-	Object(i8),
+pub fn flattening_name_1_13(name: &String, _cx: &mut Session) -> Result<Option<String>> {
+	Ok((!name.is_empty()).then(|| legacy_to_json(name, false)))
 }
 
-fn kind(cx: &Session, version: Version, id: i32) -> Option<Kind> {
-	use crate::session::Kind as Any;
-	Some(match cx.kind(version, id)? {
-		Any::Player => Kind::Player,
-		Any::Mob(ty) => Kind::Mob(ty.into()),
-		Any::Object(ty) => Kind::Object(ty as i8),
+pub fn flattening_name_1_12_2(name: &Option<String>, _cx: &mut Session) -> Result<String> {
+	Ok(name.as_deref().map(json_to_legacy).unwrap_or_default())
+}
+
+pub fn flattening_carried_1_13(block: &i32, _cx: &mut Session) -> Result<BlockState> {
+	Ok(BlockState(state_of_packed(*block) as i32))
+}
+
+pub fn flattening_carried_1_12_2(state: &BlockState, _cx: &mut Session) -> Result<i32> {
+	Ok(match state.0 {
+		..=0 => 0,
+		state => packed_of_state(state as u32),
 	})
+}
+
+pub fn flattening_display_1_13(block: &i32, _cx: &mut Session) -> Result<i32> {
+	Ok(state_of_packed(*block) as i32)
+}
+
+pub fn flattening_display_1_12_2(state: &i32, _cx: &mut Session) -> Result<i32> {
+	Ok(packed_of_state((*state).max(0) as u32))
+}
+
+pub fn flattening_cloud_1_13(
+	entries: &[a::entity_metadata_items::Ty],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<b::entity_metadata_items::Ty>> {
+	let (mut id, mut args) = (None, [0, 0]);
+	for e in entries {
+		match (metadata_name(OLD, of.from, e.key), &e.value) {
+			(Some(MetadataKey::Particle), M12::Int(n)) => id = Some(*n),
+			(Some(MetadataKey::ParticleParam1), M12::Int(n)) => args[0] = *n,
+			(Some(MetadataKey::ParticleParam2), M12::Int(n)) => args[1] = *n,
+			_ => {}
+		}
+	}
+	let mut out = Vec::new();
+	if let Some((particle_id, data)) = id.and_then(|id| particle_up(id, &args)) {
+		let particle = M13::Particle(b::particle::Ty { particle_id, data });
+		of.push(&mut out, FLAT, MetadataKey::Particle, particle);
+	}
+	Ok(out)
+}
+
+pub fn flattening_cloud_1_12_2(
+	entries: &[b::entity_metadata_items::Ty],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<a::entity_metadata_items::Ty>> {
+	let mut out = Vec::new();
+	for e in entries {
+		let M13::Particle(p) = &e.value else {
+			continue;
+		};
+		let old = particle_data_down(p.data.clone(), p.particle_id);
+		let (id, args) = old.unwrap_or((0, vec![]));
+		let first = match (id, args.first()) {
+			(37 | 38 | 46, Some(0)) => 102,
+			(_, first) => first.copied().unwrap_or(0),
+		};
+		let second = args.get(1).copied().unwrap_or(0);
+		for (key, n) in [
+			(MetadataKey::Particle, id),
+			(MetadataKey::ParticleParam1, first),
+			(MetadataKey::ParticleParam2, second),
+		] {
+			of.push(&mut out, OLD, key, M12::Int(n));
+		}
+	}
+	Ok(out)
 }
 
 #[derive(Default)]
@@ -69,223 +129,6 @@ pub(super) struct Position {
 	pub x: f64,
 	pub y: f64,
 	pub z: f64,
-}
-
-fn type_13(v: &M13) -> i32 {
-	match v {
-		M13::Byte(_) => 0,
-		M13::Int(_) => 1,
-		M13::Float(_) => 2,
-		M13::String(_) => 3,
-		M13::Component(_) => 4,
-		M13::OptionalComponent(_) => 5,
-		M13::ItemStack(_) => 6,
-		M13::Boolean(_) => 7,
-		M13::Rotations(_) => 8,
-		M13::BlockPos(_) => 9,
-		M13::OptionalBlockPos(_) => 10,
-		M13::Direction(_) => 11,
-		M13::OptionalUuid(_) => 12,
-		M13::OptionalBlockState(_) => 13,
-		M13::CompoundTag(_) => 14,
-		M13::Particle(_) => 15,
-		M13::Default(t, _) => *t,
-	}
-}
-
-fn type_12(v: &M12) -> i32 {
-	match v {
-		M12::V0(_) => 0,
-		M12::V1(_) => 1,
-		M12::V2(_) => 2,
-		M12::V3(_) => 3,
-		M12::V4(_) => 4,
-		M12::V5(_) => 5,
-		M12::V6(_) => 6,
-		M12::V7(_) => 7,
-		M12::V8(_) => 8,
-		M12::V9(_) => 9,
-		M12::V10(_) => 10,
-		M12::V11(_) => 11,
-		M12::V12(_) => 12,
-		M12::V13(_) => 13,
-		M12::Default(t, _) => *t,
-	}
-}
-
-fn entry_13(key: u8, value: M13) -> b::entity_metadata_items::Ty {
-	b::entity_metadata_items::Ty {
-		key,
-		r#type: type_13(&value),
-		value,
-	}
-}
-
-fn entry_12(key: u8, value: M12) -> a::entity_metadata_items::Ty {
-	a::entity_metadata_items::Ty {
-		key,
-		r#type: type_12(&value),
-		value,
-	}
-}
-
-fn value_up(v: M12) -> M13 {
-	match v {
-		M12::V0(x) => M13::Byte(x),
-		M12::V1(x) => M13::Int(x),
-		M12::V2(x) => M13::Float(x),
-		M12::V3(x) => M13::String(x),
-		M12::V4(x) => M13::Component(x),
-		M12::V5(s) => M13::ItemStack(slot_up(s)),
-		M12::V6(x) => M13::Boolean(x),
-		M12::V7(r) => M13::Rotations(b::entity_metadata_item_rotations::Ty {
-			pitch: r.pitch,
-			yaw: r.yaw,
-			roll: r.roll,
-		}),
-		M12::V8(p) => M13::BlockPos(p),
-		M12::V9(p) => M13::OptionalBlockPos(p),
-		M12::V10(d) => M13::Direction(d),
-		M12::V11(u) => M13::OptionalUuid(u),
-		M12::V12(s) => M13::OptionalBlockState(BlockState(state_of_packed(s) as i32)),
-		M12::V13(n) => M13::CompoundTag(n),
-		M12::Default(t, e) => M13::Default(if t > 4 { t + 1 } else { t }, e),
-	}
-}
-
-fn value_down(v: M13) -> Option<M12> {
-	Some(match v {
-		M13::Byte(x) => M12::V0(x),
-		M13::Int(x) => M12::V1(x),
-		M13::Float(x) => M12::V2(x),
-		M13::String(x) => M12::V3(x),
-		M13::Component(x) => M12::V4(x),
-		M13::OptionalComponent(text) => {
-			M12::V3(text.map(|t| json_to_legacy(&t)).unwrap_or_default())
-		}
-		M13::Particle(_) => return None,
-		M13::ItemStack(s) => M12::V5(slot_down(s)),
-		M13::Boolean(x) => M12::V6(x),
-		M13::Rotations(r) => M12::V7(a::entity_metadata_item_v7::Ty {
-			pitch: r.pitch,
-			yaw: r.yaw,
-			roll: r.roll,
-		}),
-		M13::BlockPos(p) => M12::V8(p),
-		M13::OptionalBlockPos(p) => M12::V9(p),
-		M13::Direction(d) => M12::V10(d),
-		M13::OptionalUuid(u) => M12::V11(u),
-		M13::OptionalBlockState(BlockState(s)) => M12::V12(if s == 0 {
-			0
-		} else {
-			packed_of_state(s.max(0) as u32)
-		}),
-		M13::CompoundTag(n) => M12::V13(n),
-		M13::Default(t, e) => M12::Default(if t > 5 { t - 1 } else { t }, e),
-	})
-}
-
-const ZOMBIES: [i32; 4] = [23, 27, 54, 57];
-const FLAT_ZOMBIES: [i32; 5] = [87, 89, 30, 53, 14];
-const FISH: [i32; 4] = [8, 57, 52, 72];
-
-fn int_12(v: &M12) -> i32 {
-	match v {
-		M12::V0(n) => *n as i32,
-		M12::V1(n) => *n,
-		_ => 0,
-	}
-}
-
-fn meta_up(kind: Option<Kind>, items: Meta12) -> Meta13 {
-	let zombie = matches!(kind, Some(Kind::Mob(m)) if ZOMBIES.contains(&m));
-	let wolf = kind == Some(Kind::Mob(95));
-	let minecart = kind == Some(Kind::Object(10));
-	let cloud = kind == Some(Kind::Object(3));
-	let mut particle: Option<(i32, [i32; 2])> = None;
-	let mut out = Vec::with_capacity(items.len());
-	for e in items {
-		let key = e.key;
-		if cloud && key >= 9 {
-			let p = particle.get_or_insert((0, [0, 0]));
-			match key {
-				9 => p.0 = int_12(&e.value),
-				10 => p.1[0] = int_12(&e.value),
-				11 => p.1[1] = int_12(&e.value),
-				_ => {}
-			}
-			continue;
-		}
-		let value = match (key, e.value) {
-			(0, M12::V0(flags)) => M13::Byte(flags & !0x10),
-			(2, M12::V3(name)) => {
-				M13::OptionalComponent((!name.is_empty()).then(|| legacy_to_json(&name, false)))
-			}
-			(17, M12::V1(color)) if wolf => M13::Int(15 - color),
-			(9, M12::V1(block)) if minecart => M13::Int(state_of_packed(block) as i32),
-			(_, v) => value_up(v),
-		};
-		let key = if zombie && key >= 15 { key + 1 } else { key };
-		out.push(entry_13(key, value));
-	}
-	if let Some((id, args)) = particle {
-		if let Some((particle_id, data)) = particle_up(id, &args) {
-			out.push(entry_13(
-				9,
-				M13::Particle(b::particle::Ty { particle_id, data }),
-			));
-		}
-	}
-	out
-}
-
-fn dropped_down(kind: Option<Kind>, key: u8) -> bool {
-	match kind {
-		Some(Kind::Mob(73)) => (13..=18).contains(&key),
-		Some(Kind::Mob(m)) if FISH.contains(&m) => key == 12 || key == 13,
-		Some(Kind::Mob(12)) => (12..=14).contains(&key),
-		Some(Kind::Mob(90)) => key == 12,
-		Some(Kind::Object(1)) => key == 12,
-		Some(Kind::Object(94)) => key == 7,
-		_ => false,
-	}
-}
-
-fn meta_down(kind: Option<Kind>, items: Meta13) -> Meta12 {
-	let zombie = matches!(kind, Some(Kind::Mob(m)) if FLAT_ZOMBIES.contains(&m));
-	let wolf = kind == Some(Kind::Mob(86));
-	let minecart = kind == Some(Kind::Object(10));
-	let cloud = kind == Some(Kind::Object(3));
-	let mut out = Vec::with_capacity(items.len());
-	for e in items {
-		let key = e.key;
-		if dropped_down(kind, key) || (zombie && key == 15) {
-			continue;
-		}
-		let key = if zombie && key > 15 { key - 1 } else { key };
-		let value = match (key, e.value) {
-			(0, M13::Byte(flags)) => M12::V0(flags & !0x10),
-			(17, M13::Int(color)) if wolf => M12::V1(15 - color),
-			(9, M13::Int(state)) if minecart => M12::V1(packed_of_state(state.max(0) as u32)),
-			(9, M13::Particle(p)) if cloud => {
-				let (id, args) = particle_data_down(p.data, p.particle_id).unwrap_or((0, vec![]));
-				let first = match (id, args.first()) {
-					(37 | 38 | 46, Some(0)) => 102,
-					(_, a) => a.copied().unwrap_or(0),
-				};
-				out.push(entry_12(9, M12::V1(id)));
-				out.push(entry_12(10, M12::V1(first)));
-				out.push(entry_12(11, M12::V1(args.get(1).copied().unwrap_or(0))));
-				continue;
-			}
-			(_, v) => match value_down(v) {
-				Some(v) => v,
-				None => continue,
-			},
-		};
-		out.push(entry_12(key, value));
-	}
-	out
 }
 
 pub fn flattening_object_data_1_13(
@@ -326,54 +169,6 @@ pub fn flattening_mob_type_1_12_2(
 	_cx: &mut Session,
 ) -> Result<i32> {
 	mob(FLAT, OLD, src.r#type)
-}
-
-pub fn flattening_mob_metadata_1_13(
-	src: &a::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
-) -> Result<Meta13> {
-	Ok(meta_up(Some(Kind::Mob(src.r#type)), src.metadata.clone()))
-}
-
-pub fn flattening_mob_metadata_1_12_2(
-	src: &b::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
-) -> Result<Meta12> {
-	let mut out = meta_down(Some(Kind::Mob(src.r#type)), src.metadata.clone());
-	if src.r#type == 90 {
-		out.push(entry_12(15, M12::V1(3)));
-	}
-	Ok(out)
-}
-
-pub fn flattening_player_metadata_1_13(
-	src: &a::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Meta13> {
-	Ok(meta_up(Some(Kind::Player), src.metadata.clone()))
-}
-
-pub fn flattening_player_metadata_1_12_2(
-	src: &b::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<Meta12> {
-	Ok(meta_down(Some(Kind::Player), src.metadata.clone()))
-}
-
-pub fn flattening_entity_metadata_1_13(
-	src: &a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Meta13> {
-	let k = kind(cx, OLD, src.entity_id);
-	Ok(meta_up(k, src.metadata.clone()))
-}
-
-pub fn flattening_entity_metadata_1_12_2(
-	src: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Meta12> {
-	let k = kind(cx, FLAT, src.entity_id);
-	Ok(meta_down(k, src.metadata.clone()))
 }
 
 fn track(cx: &mut Session, x: f64, y: f64, z: f64) {

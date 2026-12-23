@@ -1,5 +1,33 @@
 updated(slot, up: custom(flattening_slot_1_13), down: custom(flattening_slot_1_12_2));
 
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+	converted(optional_block_state, both: drop);
+	added(optional_component, down: drop);
+	added(particle, down: drop);
+};
+
+metadata(entity) {
+	converted(custom_name, up: custom(flattening_name_1_13), down: custom(flattening_name_1_12_2));
+	converted(shared_flags, both: custom(legacy_without_using));
+};
+metadata(abstract_minecart) {
+	converted(display_block, up: custom(flattening_display_1_13), down: custom(flattening_display_1_12_2));
+};
+metadata(area_effect_cloud, up: custom(flattening_cloud_1_13), down: custom(flattening_cloud_1_12_2)) {
+	converted(particle, both: drop);
+};
+metadata(enderman) {
+	converted(carry_state, up: custom(flattening_carried_1_13), down: custom(flattening_carried_1_12_2));
+};
+metadata(phantom) {
+	removed(variant, down: 3);
+};
+metadata(wolf) {
+	renamed(collar_dye, to: collar_color);
+	converted(collar_color, both: 15 - self);
+};
+
 namespace(status) {
 	namespace(toClient) {
 		updated(packet) {
@@ -55,15 +83,6 @@ namespace(play) {
 
 		updated(packet_spawn_entity_living) {
 			converted(type, up: custom(flattening_mob_type_1_13), down: custom(flattening_mob_type_1_12_2));
-			converted(metadata, up: custom(flattening_mob_metadata_1_13), down: custom(flattening_mob_metadata_1_12_2));
-		};
-
-		updated(packet_named_entity_spawn) {
-			converted(metadata, up: custom(flattening_player_metadata_1_13), down: custom(flattening_player_metadata_1_12_2));
-		};
-
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(flattening_entity_metadata_1_13), down: custom(flattening_entity_metadata_1_12_2));
 		};
 
 		updated(packet_spawn_entity_painting) {

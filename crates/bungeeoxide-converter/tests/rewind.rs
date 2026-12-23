@@ -61,12 +61,12 @@ fn one<T: std::fmt::Debug>(v: Vec<T>) -> T {
 
 fn entry(key: u8, value: M12) -> v1_12_2::entity_metadata_items::Ty {
 	let r#type = match &value {
-		M12::V0(_) => 0,
-		M12::V1(_) => 1,
-		M12::V2(_) => 2,
-		M12::V3(_) => 3,
-		M12::V6(_) => 6,
-		M12::V11(_) => 11,
+		M12::Byte(_) => 0,
+		M12::Int(_) => 1,
+		M12::Float(_) => 2,
+		M12::String(_) => 3,
+		M12::Boolean(_) => 6,
+		M12::OptionalUuid(_) => 11,
 		_ => 0,
 	};
 	v1_12_2::entity_metadata_items::Ty { key, r#type, value }
@@ -156,10 +156,10 @@ fn new_mobs_spawn_as_old_mobs_with_valid_metadata() {
 		1,
 		23,
 		vec![
-			entry(0, M12::V0(0)),
-			entry(7, M12::V2(20.0)),
-			entry(12, M12::V6(true)),
-			entry(14, M12::V6(true)),
+			entry(0, M12::Byte(0)),
+			entry(7, M12::Float(20.0)),
+			entry(12, M12::Boolean(true)),
+			entry(14, M12::Boolean(true)),
 		],
 	);
 	let C8::SpawnEntityLiving(z) = one(down(husk, &mut cx)) else {
@@ -169,26 +169,27 @@ fn new_mobs_spawn_as_old_mobs_with_valid_metadata() {
 	assert_eq!(
 		meta8(&z.metadata),
 		vec![
-			(0, M8::V0(0)),
-			(6, M8::V3(20.0)),
-			(12, M8::V0(1)),
-			(13, M8::V0(0))
+			(0, M8::Byte(0)),
+			(6, M8::Float(20.0)),
+			(12, M8::Byte(1)),
+			(13, M8::Byte(0))
 		]
 	);
-	let C8::SpawnEntityLiving(s) = one(down(mob(2, 5, vec![entry(0, M12::V0(0))]), &mut cx)) else {
+	let C8::SpawnEntityLiving(s) = one(down(mob(2, 5, vec![entry(0, M12::Byte(0))]), &mut cx))
+	else {
 		panic!()
 	};
 	assert_eq!(
 		(s.r#type, meta8(&s.metadata)),
-		(51, vec![(0, M8::V0(0)), (13, M8::V0(1))])
+		(51, vec![(0, M8::Byte(0)), (13, M8::Byte(1))])
 	);
-	let C8::SpawnEntityLiving(p) = one(down(mob(3, 105, vec![entry(0, M12::V0(0))]), &mut cx))
+	let C8::SpawnEntityLiving(p) = one(down(mob(3, 105, vec![entry(0, M12::Byte(0))]), &mut cx))
 	else {
 		panic!()
 	};
 	assert_eq!(
 		(p.r#type, meta8(&p.metadata)),
-		(65, vec![(0, M8::V0(0)), (16, M8::V0(0))])
+		(65, vec![(0, M8::Byte(0)), (16, M8::Byte(0))])
 	);
 	let C8::SpawnEntityLiving(m) = one(down(mob(4, 69, vec![]), &mut cx)) else {
 		panic!()
@@ -196,12 +197,12 @@ fn new_mobs_spawn_as_old_mobs_with_valid_metadata() {
 	assert_eq!(m.r#type, 62);
 	let update = C12::EntityMetadata(v1_12_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 1,
-		metadata: vec![entry(12, M12::V6(false))],
+		metadata: vec![entry(12, M12::Boolean(false))],
 	});
 	let C8::EntityMetadata(u) = one(down(update, &mut cx)) else {
 		panic!()
 	};
-	assert_eq!(meta8(&u.metadata), vec![(12, M8::V0(0))]);
+	assert_eq!(meta8(&u.metadata), vec![(12, M8::Byte(0))]);
 }
 
 #[test]
@@ -216,9 +217,9 @@ fn players_spawn_with_1_8_metadata() {
 		yaw: 0,
 		pitch: 0,
 		metadata: vec![
-			entry(0, M12::V0(0)),
-			entry(8, M12::V1(0)),
-			entry(13, M12::V0(0x7f)),
+			entry(0, M12::Byte(0)),
+			entry(8, M12::Int(0)),
+			entry(13, M12::Byte(0x7f)),
 		],
 	});
 	let C8::NamedEntitySpawn(s) = one(down(spawn, &mut cx)) else {
@@ -227,14 +228,14 @@ fn players_spawn_with_1_8_metadata() {
 	assert_eq!((s.x, s.y, s.z), (-32, 2240, 32));
 	assert_eq!(
 		meta8(&s.metadata),
-		vec![(0, M8::V0(0)), (7, M8::V2(0)), (10, M8::V0(0x7f))]
+		vec![(7, M8::Int(0)), (10, M8::Byte(0x7f)), (0, M8::Byte(0))]
 	);
 }
 
 #[test]
 fn relative_moves_do_not_drift() {
 	let mut cx = Session::new();
-	down(mob(1, 54, vec![entry(0, M12::V0(0))]), &mut cx);
+	down(mob(1, 54, vec![entry(0, M12::Byte(0))]), &mut cx);
 	let mut sum = 0i32;
 	for _ in 0..64 {
 		let step = C12::RelEntityMove(v1_12_2::play_to_client_packet_rel_entity_move::Ty {

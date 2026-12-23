@@ -15,6 +15,15 @@ fn(
 	_ => minecart;
 };
 
+fn(old_cart, data) => match(data) {
+	1 => chest_minecart;
+	2 => furnace_minecart;
+	3 => tnt_minecart;
+	4 => spawner_minecart;
+	5 => hopper_minecart;
+	_ => minecart;
+};
+
 every {
 	namespace(play) {
 		namespace(toClient) {
@@ -46,10 +55,6 @@ every {
 					sets(entities(./entityId), experience_orb);
 				};
 
-				updated(spawn_entity_weather) {
-					sets(entities(./entityId), lightning_bolt);
-				};
-
 				updated(spawn_entity_living) {
 					sets(entities(./entityId), entry(entity_type, ./type));
 				};
@@ -66,7 +71,7 @@ every {
 	};
 };
 
-every(until: "1.5.2") {
+every(until: "1.4.7") {
 	namespace(play) {
 		namespace(toClient) {
 			updated(packet) {
@@ -78,7 +83,22 @@ every(until: "1.5.2") {
 	};
 };
 
-every(from: "1.6.1", until: "1.7") {
+every(from: "1.5.1", until: "1.6.4") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), match(./type) {
+						10 => old_cart(./objectData/$tag);
+						_ => entry(object, ./type);
+					});
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.7", until: "1.7") {
 	namespace(play) {
 		namespace(toClient) {
 			updated(packet) {
@@ -123,6 +143,18 @@ every(from: "1.9", until: "1.13.2") {
 	};
 };
 
+every(from: "1.13", until: "1.15.2") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity_weather) {
+					sets(entities(./entityId), lightning_bolt);
+				};
+			};
+		};
+	};
+};
+
 every(from: "1.14") {
 	namespace(play) {
 		namespace(toClient) {
@@ -148,7 +180,7 @@ every(from: "1.13") {
 	};
 };
 
-every(from: "1.13") {
+every {
 	namespace(play) {
 		namespace(toClient) {
 			updated(packet_entity_metadata) {
@@ -158,7 +190,7 @@ every(from: "1.13") {
 	};
 };
 
-every(from: "1.13", until: "1.14.4") {
+every(until: "1.14.4") {
 	namespace(play) {
 		namespace(toClient) {
 			updated(packet_named_entity_spawn) {
@@ -175,5 +207,11 @@ every(from: "1.13", until: "1.14.4") {
 every(from: "1.13", until: "1.21.4") {
 	metadata(abstract_minecart) {
 		converted(display_block, both: converted(BlockState(self)));
+	};
+};
+
+every(until: "1.11") {
+	metadata(entity) {
+		removed(shared_flags, down: 0);
 	};
 };

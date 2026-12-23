@@ -1,3 +1,57 @@
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+	converted(block_pos, both: drop);
+	converted(int);
+	removed(short, up: (int: varint(self)));
+	added(boolean, down: (byte: match(self) { true => 1; false => 0; }));
+	added(component, down: (string: self));
+	added(direction, down: drop);
+	added(optional_block_pos, down: drop);
+	added(optional_block_state, down: drop);
+	added(optional_uuid, down: drop);
+};
+
+metadata(player, down: custom(legacy_using_1_8)) {
+	converted(shared_flags, down: drop);
+	converted(hide_cape, down: drop);
+};
+metadata(entity) {
+	converted(shared_flags, both: custom(legacy_without_using));
+};
+metadata(living_entity, up: custom(legacy_using_1_9));
+metadata(abstract_minecart) {
+	converted(display_block, down: custom(legacy_display_1_8));
+};
+metadata(ageable_mob) {
+	renamed(age, to: baby);
+	converted(baby, up: self < 0, down: match(self) { true => -1; false => 0; });
+};
+metadata(command_block_minecart) {
+	converted(last_output, both: self);
+};
+metadata(enderman) {
+	converted(carry_state, up: match(bool(self < 0)) { true => varint(self) + 65536; false => varint(self); }, down: custom(legacy_carried_1_8));
+};
+metadata(horse) {
+	converted(chest_flags, up: match(bool(self > 127)) { true => i8(self - 256); false => i8(self); }, down: match(bool(self < 0)) { true => i32(self) + 256; false => i32(self); });
+	converted(owner_uuid, up: custom(legacy_owner_1_9), down: custom(legacy_owner_1_8));
+};
+metadata(mob) {
+	renamed(no_ai, to: mob_flags);
+	converted(mob_flags, both: self % 2);
+};
+metadata(tamable_animal) {
+	converted(owneruuid, up: custom(legacy_owner_1_9), down: custom(legacy_owner_1_8));
+};
+metadata(wolf) {
+	renamed(collar_color, to: collar_dye);
+	converted(collar_dye, up: 15 - varint(self), down: i8(15 - self));
+};
+metadata(zombie) {
+	renamed(villager, to: zombie_type);
+	converted(zombie_type, up: varint(self), down: match(self) { [1, 2, 3, 4, 5] => 1; _ => 0; });
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
@@ -20,7 +74,6 @@ namespace(play) {
 			converted(spawn_entity, down: custom(legacy_down_spawn_entity_1_8));
 			converted(spawn_entity_living, down: custom(legacy_down_spawn_entity_living_1_8));
 			converted(named_entity_spawn, down: custom(legacy_down_named_entity_spawn_1_8));
-			converted(entity_metadata, down: custom(legacy_down_entity_metadata_1_8));
 			converted(rel_entity_move, down: custom(legacy_down_rel_entity_move_1_8));
 			converted(entity_move_look, down: custom(legacy_down_entity_move_look_1_8));
 			converted(entity_look, down: custom(legacy_down_entity_look_1_8));
@@ -75,10 +128,6 @@ namespace(play) {
 			converted(dZ, up: i16(./dZ) * 128);
 		};
 
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(entity_metadata_1_9));
-		};
-
 		updated(packet_map) {
 			added(trackingPosition, up: true);
 		};
@@ -88,7 +137,6 @@ namespace(play) {
 			converted(y, up: f64(./y) / 32.0);
 			converted(z, up: f64(./z) / 32.0);
 			removed(currentItem, down: 0);
-			converted(metadata, up: custom(player_metadata_1_9));
 		};
 
 		updated(packet_named_sound_effect) {
@@ -120,7 +168,6 @@ namespace(play) {
 			converted(x, up: f64(./x) / 32.0);
 			converted(y, up: f64(./y) / 32.0);
 			converted(z, up: f64(./z) / 32.0);
-			converted(metadata, up: custom(mob_metadata_1_9));
 		};
 
 		updated(packet_spawn_entity_painting) {

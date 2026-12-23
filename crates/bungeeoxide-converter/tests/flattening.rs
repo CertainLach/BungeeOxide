@@ -554,22 +554,22 @@ fn mobs_get_new_ids_and_metadata() {
 		a::entity_metadata_items::Ty {
 			key: 0,
 			r#type: 0,
-			value: a::entity_metadata_item::Ty::V0(0x10 | 0x02),
+			value: a::entity_metadata_item::Ty::Byte(0x10 | 0x02),
 		},
 		a::entity_metadata_items::Ty {
 			key: 2,
 			r#type: 3,
-			value: a::entity_metadata_item::Ty::V3("\u{a7}aBob".to_owned()),
+			value: a::entity_metadata_item::Ty::String("\u{a7}aBob".to_owned()),
 		},
 		a::entity_metadata_items::Ty {
 			key: 12,
 			r#type: 6,
-			value: a::entity_metadata_item::Ty::V6(true),
+			value: a::entity_metadata_item::Ty::Boolean(true),
 		},
 		a::entity_metadata_items::Ty {
 			key: 16,
 			r#type: 1,
-			value: a::entity_metadata_item::Ty::V1(3),
+			value: a::entity_metadata_item::Ty::Int(3),
 		},
 	];
 	let spawn = Client12::SpawnEntityLiving(a::play_to_client_packet_spawn_entity_living::Ty {
@@ -620,7 +620,7 @@ fn mobs_get_new_ids_and_metadata() {
 		metadata: vec![a::entity_metadata_items::Ty {
 			key: 15,
 			r#type: 6,
-			value: a::entity_metadata_item::Ty::V6(true),
+			value: a::entity_metadata_item::Ty::Boolean(true),
 		}],
 	});
 	let out = to_1_13(update, &mut cx);

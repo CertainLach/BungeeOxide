@@ -25,9 +25,9 @@ mod pds_native {
 
 pub mod entity_metadata;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_v5;
-pub mod entity_metadata_item_v5_default;
-pub mod entity_metadata_item_v6;
+pub mod entity_metadata_item_block_pos;
+pub mod entity_metadata_item_item_stack;
+pub mod entity_metadata_item_item_stack_default;
 pub mod entity_metadata_value;
 pub mod entity_metadata_value_anon;
 pub mod play;
@@ -36,9 +36,9 @@ pub mod registry;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_v5::EntityMetadataItemV5;
-pub use self::entity_metadata_item_v5_default::EntityMetadataItemV5Default;
-pub use self::entity_metadata_item_v6::EntityMetadataItemV6;
+pub use self::entity_metadata_item_block_pos::EntityMetadataItemBlockPos;
+pub use self::entity_metadata_item_item_stack::EntityMetadataItemItemStack;
+pub use self::entity_metadata_item_item_stack_default::EntityMetadataItemItemStackDefault;
 pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::entity_metadata_value_anon::EntityMetadataValueAnon;
 pub use self::legacy_block::Ty as LegacyBlock;

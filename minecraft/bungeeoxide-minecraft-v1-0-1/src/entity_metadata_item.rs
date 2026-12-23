@@ -8,25 +8,25 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum EntityMetadataItem {
-	V0(::bungeeoxide_minecraft_root::I8),
-	V1(::bungeeoxide_minecraft_root::I16be),
-	V2(::bungeeoxide_minecraft_root::I32be),
-	V3(::bungeeoxide_minecraft_root::F32be),
-	V4(::bungeeoxide_minecraft_root::String16),
-	V5(super::EntityMetadataItemV5),
-	V6(super::EntityMetadataItemV6),
+	Byte(::bungeeoxide_minecraft_root::I8),
+	Short(::bungeeoxide_minecraft_root::I16be),
+	Int(::bungeeoxide_minecraft_root::I32be),
+	Float(::bungeeoxide_minecraft_root::F32be),
+	String(::bungeeoxide_minecraft_root::String16),
+	ItemStack(super::EntityMetadataItemItemStack),
+	BlockPos(super::EntityMetadataItemBlockPos),
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
 	match _0 {
-		Ty::V0(_) => "v0",
-		Ty::V1(_) => "v1",
-		Ty::V2(_) => "v2",
-		Ty::V3(_) => "v3",
-		Ty::V4(_) => "v4",
-		Ty::V5(_) => "v5",
-		Ty::V6(_) => "v6",
+		Ty::Byte(_) => "byte",
+		Ty::Short(_) => "short",
+		Ty::Int(_) => "int",
+		Ty::Float(_) => "float",
+		Ty::String(_) => "string",
+		Ty::ItemStack(_) => "item_stack",
+		Ty::BlockPos(_) => "block_pos",
 		Ty::Default(..) => "default",
 	}
 }
@@ -34,13 +34,13 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
 		match _0 {
-			Ty::V0(_) => *__tag == 0_u8,
-			Ty::V1(_) => *__tag == 1_u8,
-			Ty::V2(_) => *__tag == 2_u8,
-			Ty::V3(_) => *__tag == 3_u8,
-			Ty::V4(_) => *__tag == 4_u8,
-			Ty::V5(_) => *__tag == 5_u8,
-			Ty::V6(_) => *__tag == 6_u8,
+			Ty::Byte(_) => *__tag == 0_u8,
+			Ty::Short(_) => *__tag == 1_u8,
+			Ty::Int(_) => *__tag == 2_u8,
+			Ty::Float(_) => *__tag == 3_u8,
+			Ty::String(_) => *__tag == 4_u8,
+			Ty::ItemStack(_) => *__tag == 5_u8,
+			Ty::BlockPos(_) => *__tag == 6_u8,
 			Ty::Default(_) => true,
 		},
 		"union variant does not match its external tag",
@@ -49,13 +49,13 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
-		Ty::V0(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::V4(__v) => ::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output),
-		Ty::V5(__v) => super::entity_metadata_item_v5::serialize_bytes(__v, output),
-		Ty::V6(__v) => super::entity_metadata_item_v6::serialize_bytes(__v, output),
+		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
+		Ty::Short(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
+		Ty::Int(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
+		Ty::String(__v) => ::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output),
+		Ty::ItemStack(__v) => super::entity_metadata_item_item_stack::serialize_bytes(__v, output),
+		Ty::BlockPos(__v) => super::entity_metadata_item_block_pos::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -63,26 +63,28 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.compare_to;
 	match *__tag {
-		0_u8 => Ok(Ty::V0(::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?)),
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::V2(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		3_u8 => Ok(Ty::V3(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
-		4_u8 => Ok(Ty::V4(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?)),
-		5_u8 => Ok(Ty::V5(super::entity_metadata_item_v5::deserialize_bytes(input)?)),
-		6_u8 => Ok(Ty::V6(super::entity_metadata_item_v6::deserialize_bytes(input)?)),
+		0_u8 => Ok(Ty::Byte(::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?)),
+		1_u8 => Ok(Ty::Short(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?)),
+		2_u8 => Ok(Ty::Int(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
+		3_u8 => Ok(Ty::Float(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
+		4_u8 => Ok(Ty::String(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?)),
+		5_u8 => {
+			Ok(Ty::ItemStack(super::entity_metadata_item_item_stack::deserialize_bytes(input)?))
+		}
+		6_u8 => Ok(Ty::BlockPos(super::entity_metadata_item_block_pos::deserialize_bytes(input)?)),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
-		Ty::V0(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-		Ty::V4(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
-		Ty::V5(__v) => super::entity_metadata_item_v5::size_of_bytes(__v),
-		Ty::V6(__v) => super::entity_metadata_item_v6::size_of_bytes(__v),
+		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),
+		Ty::Short(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
+		Ty::Int(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
+		Ty::String(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
+		Ty::ItemStack(__v) => super::entity_metadata_item_item_stack::size_of_bytes(__v),
+		Ty::BlockPos(__v) => super::entity_metadata_item_block_pos::size_of_bytes(__v),
 		Ty::Default(_) => 0,
 	}
 }

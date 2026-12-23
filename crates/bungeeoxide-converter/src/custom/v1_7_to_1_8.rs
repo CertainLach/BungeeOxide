@@ -1,16 +1,18 @@
 mod chunk;
 pub(super) mod item;
-mod meta;
 pub(super) mod text;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use crate::custom::ids::{LegacyItem, LegacyItemId};
-use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, RegistryKey, Version, down_v1_7_1_8_metadata, metadata_name,
+	up_v1_7_1_8_metadata, v1_7, v1_8,
+};
 use crate::pds::convert::{Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry::older_item;
-use crate::session::{Kind, Session};
+use crate::session::Session;
 
 pub use item::{legacy_slot_1_8, slot_1_7};
 
@@ -49,7 +51,6 @@ struct Legacy {
 	windows: HashMap<u8, u8>,
 	cook: HashMap<u8, i16>,
 	offsets: HashMap<i32, i32>,
-	hidden: HashSet<i32>,
 	maps: HashMap<i32, (i8, Vec<Icon8>)>,
 	player: Player,
 }
@@ -58,7 +59,7 @@ fn state(cx: &mut Session) -> &mut Legacy {
 	cx.state::<Legacy>()
 }
 
-fn uuid_string(u: u128) -> String {
+pub(super) fn uuid_string(u: u128) -> String {
 	let h = format!("{u:032x}");
 	format!(
 		"{}-{}-{}-{}-{}",
@@ -70,7 +71,7 @@ fn uuid_string(u: u128) -> String {
 	)
 }
 
-fn parse_uuid(s: &str) -> Option<u128> {
+pub(super) fn parse_uuid(s: &str) -> Option<u128> {
 	let hex: String = s.chars().filter(|c| *c != '-').collect();
 	(hex.len() == 32)
 		.then(|| u128::from_str_radix(&hex, 16).ok())
@@ -168,7 +169,6 @@ pub fn entity_destroy_1_7(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client7
 	let st = state(cx);
 	for id in &ids {
 		st.offsets.remove(id);
-		st.hidden.remove(id);
 	}
 	Ok(ids
 		.chunks(i8::MAX as usize)
@@ -180,7 +180,6 @@ pub fn legacy_entity_destroy_1_8(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<
 	let st = state(cx);
 	for id in &ids {
 		st.offsets.remove(id);
-		st.hidden.remove(id);
 	}
 	Ok(vec![Client8::EntityDestroy(ids)])
 }
@@ -554,7 +553,7 @@ pub fn named_entity_spawn_1_7(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			current_item: LegacyItemId(older_item(Version::V1_7, p.current_item.0, 0).0),
-			metadata: meta::down(Kind::Player, p.metadata)?,
+			metadata: metadata_1_7(p.entity_id, p.metadata, cx)?,
 		},
 	)])
 }
@@ -592,7 +591,7 @@ pub fn legacy_named_entity_spawn_1_8(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			current_item: p.current_item,
-			metadata: meta::up(Kind::Player, p.metadata)?,
+			metadata: metadata_1_8(p.entity_id, p.metadata, cx)?,
 		},
 	));
 	Ok(out)
@@ -627,7 +626,6 @@ pub fn spawn_entity_1_7(
 	use v1_8::play_to_client_packet_spawn_entity_velocity::Ty as V8;
 	let ty = p.r#type as u8;
 	if ty == 78 {
-		state(cx).hidden.insert(p.entity_id);
 		return Ok(vec![]);
 	}
 	let (mut data, velocity) = match p.velocity {
@@ -739,7 +737,6 @@ pub fn spawn_entity_living_1_7(
 	cx: &mut Session,
 ) -> Result<Vec<Client7>> {
 	if p.r#type == 30 {
-		state(cx).hidden.insert(p.entity_id);
 		return Ok(vec![]);
 	}
 	let r#type = RegistryKey::EntityType
@@ -756,14 +753,14 @@ pub fn spawn_entity_living_1_7(
 			pitch: p.pitch,
 			head_pitch: p.head_pitch,
 			velocity: p.velocity,
-			metadata: meta::down(Kind::Mob(p.r#type), p.metadata)?,
+			metadata: metadata_1_7(p.entity_id, p.metadata, cx)?,
 		},
 	)])
 }
 
 pub fn legacy_spawn_entity_living_1_8(
 	p: v1_7::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client8>> {
 	Ok(vec![Client8::SpawnEntityLiving(
 		v1_8::play_to_client_packet_spawn_entity_living::Ty {
@@ -776,9 +773,77 @@ pub fn legacy_spawn_entity_living_1_8(
 			pitch: p.pitch,
 			head_pitch: p.head_pitch,
 			velocity: p.velocity,
-			metadata: meta::up(Kind::Mob(p.r#type), p.metadata)?,
+			metadata: metadata_1_8(p.entity_id, p.metadata, cx)?,
 		},
 	)])
+}
+
+type E7 = v1_7::entity_metadata_items::Ty;
+type E8 = v1_8::entity_metadata_items::Ty;
+type V7 = v1_7::entity_metadata_item::Ty;
+type V8 = v1_8::entity_metadata_item::Ty;
+
+fn metadata_1_7(id: i32, entries: Vec<E8>, cx: &mut Session) -> Result<Vec<E7>> {
+	let of = MetadataOf::new(&cx.known.entities, id, Version::V1_8, Version::V1_7, true);
+	down_v1_7_1_8_metadata(entries, of, cx)
+}
+
+fn metadata_1_8(id: i32, entries: Vec<E7>, cx: &mut Session) -> Result<Vec<E8>> {
+	let of = MetadataOf::new(&cx.known.entities, id, Version::V1_7, Version::V1_8, true);
+	up_v1_7_1_8_metadata(entries, of, cx)
+}
+
+fn older_state(state: i32) -> (i32, i32) {
+	let state = item::state_1_7(((state & 0xfff) << 4 | (state >> 12 & 15)) as u16) as i32;
+	(state >> 4, state & 15)
+}
+
+pub fn display_1_7(state: &i32, _cx: &mut Session) -> Result<i32> {
+	let (id, data) = older_state(*state);
+	Ok(id | data << 16)
+}
+
+pub fn legacy_display_1_8_up(tile: &i32, _cx: &mut Session) -> Result<i32> {
+	Ok((tile & 0xffff) | (tile >> 16 & 15) << 12)
+}
+
+pub fn carried_1_7(entries: &[E8], of: &MetadataOf, _cx: &mut Session) -> Result<Vec<E7>> {
+	let mut out = Vec::new();
+	for e in entries {
+		let name = metadata_name(Version::V1_8, of.from, e.anon.key);
+		if let (Some(MetadataKey::CarryState), V8::Short(state)) = (name, &e.value) {
+			let (id, data) = older_state((*state).into());
+			for (key, n) in [
+				(MetadataKey::CarriedBlock, id),
+				(MetadataKey::CarriedMetadata, data),
+			] {
+				of.push(&mut out, Version::V1_7, key, V7::Byte(n as i8));
+			}
+		}
+	}
+	Ok(out)
+}
+
+pub fn legacy_carried_1_8_up(
+	entries: &[E7],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<E8>> {
+	let byte = |key: MetadataKey| {
+		entries.iter().find_map(|e| match &e.value {
+			V7::Byte(n) if metadata_name(Version::V1_7, of.from, e.anon.key) == Some(key) => {
+				Some(*n as u8 as i16)
+			}
+			_ => None,
+		})
+	};
+	let mut out = Vec::new();
+	if let Some(id) = byte(MetadataKey::CarriedBlock) {
+		let data = byte(MetadataKey::CarriedMetadata).unwrap_or(0);
+		let state = V8::Short(id | data << 12);
+		of.push(&mut out, Version::V1_8, MetadataKey::CarryState, state);
+	}
+	Ok(out)
 }
 
 fn painting_offset(direction: i32) -> (i32, i32) {
@@ -878,40 +943,6 @@ pub fn legacy_entity_teleport_1_8(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			on_ground: true,
-		},
-	)])
-}
-
-pub fn entity_metadata_1_7(
-	p: v1_8::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client7>> {
-	if state(cx).hidden.contains(&p.entity_id) {
-		return Ok(vec![]);
-	}
-	let kind = cx.kind(Version::V1_8, p.entity_id).unwrap_or(Kind::Player);
-	let metadata = meta::down(kind, p.metadata)?;
-	if metadata.is_empty() {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client7::EntityMetadata(
-		v1_7::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata,
-		},
-	)])
-}
-
-pub fn legacy_entity_metadata_1_8(
-	p: v1_7::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	let kind = cx.kind(Version::V1_7, p.entity_id).unwrap_or(Kind::Player);
-	let metadata = meta::up(kind, p.metadata)?;
-	Ok(vec![Client8::EntityMetadata(
-		v1_8::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata,
 		},
 	)])
 }

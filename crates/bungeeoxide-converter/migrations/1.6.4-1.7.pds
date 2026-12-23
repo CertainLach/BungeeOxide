@@ -1,4 +1,14 @@
-updated(entityMetadata, up: custom(prenetty_metadata_1_7), down: custom(prenetty_metadata_1_6_4));
+updated(entityMetadataItem) {
+	added(rotations, down: drop);
+	converted(default, both: drop);
+};
+
+metadata(horse) {
+	renamed(owner, to: owner_uuid);
+};
+metadata(tamable_animal) {
+	renamed(owner, to: owneruuid);
+};
 
 namespace(play) {
 	namespace(toClient) {

@@ -604,10 +604,10 @@ fn mobs_split_in_1_11_keep_their_type_and_metadata() {
 		head_pitch: 0,
 		velocity: v1_9::vec3i16::Ty { x: 0, y: 0, z: 0 },
 		metadata: vec![
-			item(13, 0, M::V0(8)),
-			item(14, 1, M::V1(1)),
-			item(15, 1, M::V1(0)),
-			item(17, 1, M::V1(0)),
+			item(13, 0, M::Byte(8)),
+			item(14, 1, M::Int(1)),
+			item(15, 1, M::Int(0)),
+			item(17, 1, M::Int(0)),
 		],
 	});
 	let mut cx = Session::new();
@@ -616,18 +616,21 @@ fn mobs_split_in_1_11_keep_their_type_and_metadata() {
 		panic!("{out:?}")
 	};
 	assert_eq!(p.r#type, DONKEY);
-	let donkey = vec![item(15, 6, M::V6(true)), item(13, 0, M::V0(8))];
+	let donkey = vec![item(13, 0, M::Byte(0)), item(15, 6, M::Boolean(true))];
 	assert_eq!(p.metadata, donkey);
 	let update = P10::EntityMetadata(v1_10::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 7,
-		metadata: vec![item(16, 11, M::V11(Some(5))), item(17, 1, M::V1(0))],
+		metadata: vec![
+			item(16, 11, M::OptionalUuid(Some(5))),
+			item(17, 1, M::Int(0)),
+		],
 	});
 	let out =
 		run!(PlayToClient, v1_10 V1_10 => v1_11 V1_11, play_to_client_packet, update, &mut cx);
 	let [P11::EntityMetadata(p)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(p.metadata, vec![item(14, 11, M::V11(Some(5)))]);
+	assert_eq!(p.metadata, vec![item(14, 11, M::OptionalUuid(Some(5)))]);
 }
 
 #[test]

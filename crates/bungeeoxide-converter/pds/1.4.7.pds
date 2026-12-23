@@ -71,19 +71,19 @@ def(entityMetadataItem) {
 	argument(compareTo) => u8;
 }
 => union(tag: ./$compareTo) {
-	variant(v0, match: 0) => i8;
+	variant(byte, match: 0) => i8;
 
-	variant(v1, match: 1) => i16;
+	variant(short, match: 1) => i16;
 
-	variant(v2, match: 2) => i32;
+	variant(int, match: 2) => i32;
 
-	variant(v3, match: 3) => f32;
+	variant(float, match: 3) => f32;
 
-	variant(v4, match: 4) => string;
+	variant(string, match: 4) => string;
 
-	variant(v5, match: 5) => slot;
+	variant(item_stack, match: 5) => slot;
 
-	variant(v6, match: 6) => container {
+	variant(block_pos, match: 6) => container {
 		field(x) => i32;
 
 		field(y) => i32;

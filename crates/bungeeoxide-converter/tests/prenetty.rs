@@ -493,15 +493,16 @@ fn metadata_with_nbt_slots_1_4_5_to_1_6_4() {
 	let m = expect!(v1_6_4::play::to_client::packet::EntityMetadata, meta()).metadata;
 	assert_eq!(m.len(), 6);
 	assert_eq!((m[1].anon.r#type, m[1].anon.key), (4, 10));
-	assert_eq!(debug(&m[1].value), "V4(\"Dinnerbone\")");
+	assert_eq!(debug(&m[1].value), "String(\"Dinnerbone\")");
 	assert!(
-		debug(&m[2].value)
-			.starts_with("V5(Default(SlotDefault { item_count: 1, item: LegacyItem { id: 261,")
+		debug(&m[2].value).starts_with(
+			"ItemStack(Default(SlotDefault { item_count: 1, item: LegacyItem { id: 261,"
+		)
 	);
-	assert_eq!(debug(&m[3].value), "V5(_1)");
+	assert_eq!(debug(&m[3].value), "ItemStack(_1)");
 	assert_eq!(
 		debug(&m[4].value),
-		"V6(EntityMetadataItemV6 { x: 1, y: 64, z: -3 })"
+		"BlockPos(EntityMetadataItemBlockPos { x: 1, y: 64, z: -3 })"
 	);
 	assert_eq!((m[5].anon.r#type, m[5].anon.key), (3, 6));
 	expect!(v1_4_5::play::to_client::packet::EntityMetadata, meta());
@@ -573,9 +574,9 @@ fn metadata_without_nbt_1_4_2() {
 	)
 	.metadata;
 	assert!(debug(&m[0].value).starts_with(
-		"V5(Default(EntityMetadataItemV5Default { item_count: 1, item: LegacyItem { id: 264, damage: 0 } })"
+		"ItemStack(Default(EntityMetadataItemItemStackDefault { item_count: 1, item: LegacyItem { id: 264, damage: 0 } })"
 	));
-	assert_eq!(debug(&m[1].value), "V5(_1)");
+	assert_eq!(debug(&m[1].value), "ItemStack(_1)");
 	let map = expect!(
 		v1_4_2::play::to_client::packet::Map,
 		w(0x83).i16(358).i16(4).u8(3).raw(&[2, 0, 1])
@@ -618,9 +619,9 @@ macro_rules! metadata_b1_5 {
 			.metadata;
 			assert_eq!(
 				debug(&m[0].value),
-				"V5(EntityMetadataItemV5 { item_count: 0, item: LegacyItem { id: -1, damage: 0 } })"
+				"ItemStack(EntityMetadataItemItemStack { item_count: 0, item: LegacyItem { id: -1, damage: 0 } })"
 			);
-			assert_eq!(debug(&m[1].value), "V4(\"x\")");
+			assert_eq!(debug(&m[1].value), "String(\"x\")");
 			let item = expect!(
 				$($client)::+::SpawnEntityItem,
 				w(0x15)

@@ -1,5 +1,5 @@
 updated(entityMetadataItem) {
-	updated(v5) {
+	updated(item_stack) {
 		updated(default) {
 			added(nbtData, up: custom(prenetty_no_nbt));
 		};

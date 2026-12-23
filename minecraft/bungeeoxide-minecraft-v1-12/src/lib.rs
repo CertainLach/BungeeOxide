@@ -25,7 +25,7 @@ mod pds_native {
 
 pub mod entity_metadata;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_v7;
+pub mod entity_metadata_item_rotations;
 pub mod entity_metadata_value;
 pub mod handshaking;
 pub mod login;
@@ -38,7 +38,7 @@ pub use self::byte_array::Ty as ByteArray;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_v7::EntityMetadataItemV7;
+pub use self::entity_metadata_item_rotations::EntityMetadataItemRotations;
 pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::legacy_block::Ty as LegacyBlock;
 pub use self::legacy_block_id::Ty as LegacyBlockId;

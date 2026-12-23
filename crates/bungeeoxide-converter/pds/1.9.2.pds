@@ -88,27 +88,27 @@ def(entityMetadataItem) {
 	argument(compareTo) => varint;
 }
 => union(tag: ./$compareTo) {
-	variant(v0, match: 0) => i8;
+	variant(byte, match: 0) => i8;
 
-	variant(v1, match: 1) => varint;
+	variant(int, match: 1) => varint;
 
-	variant(v10, match: 10) => varint;
+	variant(direction, match: 10) => varint;
 
-	variant(v11, match: 11) => option => UUID;
+	variant(optional_uuid, match: 11) => option => UUID;
 
-	variant(v12, match: 12) => varint;
+	variant(optional_block_state, match: 12) => varint;
 
-	variant(v2, match: 2) => f32;
+	variant(float, match: 2) => f32;
 
-	variant(v3, match: 3) => string;
+	variant(string, match: 3) => string;
 
-	variant(v4, match: 4) => string;
+	variant(component, match: 4) => string;
 
-	variant(v5, match: 5) => slot;
+	variant(item_stack, match: 5) => slot;
 
-	variant(v6, match: 6) => bool;
+	variant(boolean, match: 6) => bool;
 
-	variant(v7, match: 7) => container {
+	variant(rotations, match: 7) => container {
 		field(pitch) => f32;
 
 		field(yaw) => f32;
@@ -116,9 +116,9 @@ def(entityMetadataItem) {
 		field(roll) => f32;
 	};
 
-	variant(v8, match: 8) => position;
+	variant(block_pos, match: 8) => position;
 
-	variant(v9, match: 9) => option => position;
+	variant(optional_block_pos, match: 9) => option => position;
 
 	default => metadataExtension(type: varint(../$tag));
 };

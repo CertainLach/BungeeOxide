@@ -1,12 +1,65 @@
 updated(slot, both: custom(legacy_slot_step));
 
+metadata(abstract_horse, up: custom(legacy_horse_flags_1_11), down: custom(legacy_horse_flags_1_10)) {
+	renamed(chest_flags, to: flags);
+	converted(flags, both: drop);
+};
+metadata(donkey, llama) {
+	removed(type, down: 1);
+};
+metadata(mule) {
+	removed(type, down: 2);
+};
+metadata(zombie_horse) {
+	removed(type, down: 3);
+};
+metadata(skeleton_horse) {
+	removed(type, down: 4);
+};
+metadata(elder_guardian) {
+	renamed(flags, to: moving);
+	converted(moving, up: self / 2 % 2 != 0, down: match(self) { true => 6; false => 4; });
+};
+metadata(guardian) {
+	renamed(flags, to: moving);
+	converted(moving, up: self / 2 % 2 != 0, down: match(self) { true => 2; false => 0; });
+};
+metadata(stray) {
+	removed(type, down: 2);
+};
+metadata(wither_skeleton) {
+	removed(type, down: 1);
+};
+metadata(husk) {
+	removed(zombie_type, down: 6);
+};
+metadata(zombie_villager) {
+	removed(zombie_type, down: 1);
+	renamed(zombie_type, to: profession);
+	converted(profession, up: max(self - 1, 0), down: min(self + 1, 5));
+};
+metadata(snow_golem) {
+	renamed(no_pumpkin, to: pumpkin);
+	converted(pumpkin, both: 16 - self);
+};
+metadata(vex) {
+	removed(flags, down: 0);
+	converted(flags, down: 0);
+};
+metadata(villager) {
+	converted(profession, down: match(self) { 5 => 0; _ => self; });
+};
+metadata(vindicator) {
+	removed(profession, down: 4);
+	renamed(profession, to: flags);
+	converted(flags, up: drop, down: match(self) { 1 => 2; _ => 4; });
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			converted(spawn_entity, down: custom(legacy_down_spawn_entity_1_10));
 			converted(spawn_entity_living, down: custom(legacy_down_spawn_entity_living_1_10));
-			converted(entity_metadata, down: custom(legacy_down_entity_metadata_1_10));
-			converted(named_entity_spawn, down: custom(legacy_down_named_entity_spawn_1_10));
 			converted(world_particles, down: custom(legacy_down_world_particles_1_10));
 			converted(block_action, down: (location: ./location, byte1: ./byte1, byte2: ./byte2, blockId: match(bool(i32(./blockId) >= 219)) { true => match(bool(i32(./blockId) <= 234)) { true => 130; false => ./blockId; }; false => ./blockId; }));
 			converted(open_window, down: (windowId: ./windowId, inventoryType: match(./inventoryType) { "minecraft:shulker_box" => "minecraft:chest"; $v => ./$v; }, windowTitle: ./windowTitle, slotCount: ./slotCount, entityId: match(./inventoryType) { "minecraft:shulker_box" => (default: "minecraft:chest"); _ => ./entityId; }));
@@ -18,11 +71,6 @@ namespace(play) {
 
 		updated(packet_spawn_entity_living) {
 			converted(type, up: custom(legacy_mob_type_1_11));
-			converted(metadata, up: custom(legacy_mob_metadata_1_11));
-		};
-
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(legacy_entity_metadata_1_11));
 		};
 
 		updated(packet_title, up: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => (v3: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t + 1); }, down: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => drop; (v3: $t) => (v2: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t - 1); });

@@ -4,7 +4,7 @@ use super::ids;
 use super::{LegacySlot, entities, legacy_slot, older, older_block, older_id};
 use crate::custom::ids::LegacyBlock;
 use crate::generated::convert::Version;
-use crate::generated::convert::{v1_1, v1_2_3};
+use crate::generated::convert::{MetadataOf, down_v1_1_1_2_3_metadata, v1_1, v1_2_3};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
@@ -232,7 +232,14 @@ pub fn prenetty_spawn_entity_living_1_1(
 		(p.x, &mut p.y, p.z),
 		Some((p.yaw, p.pitch)),
 	);
-	let metadata = entities::meta_1_1(cx, p.entity_id, p.metadata);
+	let of = MetadataOf::new(
+		&cx.known.entities,
+		p.entity_id,
+		Version::V1_2_3,
+		Version::V1_1,
+		true,
+	);
+	let metadata = down_v1_1_1_2_3_metadata(p.metadata, of, cx)?;
 	Ok(vec![Client11::SpawnEntityLiving(
 		v1_1::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,

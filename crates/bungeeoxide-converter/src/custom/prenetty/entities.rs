@@ -1,5 +1,4 @@
-use super::c::meta_1_3_2;
-use super::{Kind, OldMetaItem, older, text};
+use super::{Kind, text};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3, v1_3_2, v1_4_2, v1_5_2, v1_6_4, v1_7};
 use crate::pds::convert::Result;
@@ -82,28 +81,6 @@ pub(super) fn object_stand_in(ty: i8, to: Version) -> Option<i8> {
 	(to < since).then_some(with)
 }
 
-fn base_entry(living: bool, key: u8, ty: u8, to: Version) -> bool {
-	match (key, ty) {
-		(0, 0) | (1, 1) => true,
-		_ if !living => false,
-		(8, 2) => true,
-		(9, 0) => to >= Version::V1_4_2,
-		(10, 0) => to >= Version::V1_4_5,
-		(5, 4) | (6, 0) => to >= Version::V1_5_1,
-		_ => false,
-	}
-}
-
-pub(super) fn keeps(cx: &Session, id: i32, key: u8, ty: u8, to: Version) -> bool {
-	let from = to.next().expect("metadata goes down");
-	let own = cx.known.entities.get(id, from);
-	if own.is_none_or(|own| own.next(from, to) == Some(own)) {
-		return true;
-	}
-	let living = matches!(cx.kind(from, id), Some(Kind::Mob(_)));
-	base_entry(living, key, ty, to)
-}
-
 pub fn prenetty_collect_1_6_4(
 	p: v1_7::play_to_client_packet_collect::Ty,
 	cx: &mut Session,
@@ -163,59 +140,7 @@ pub fn prenetty_collect_1_3_2(
 	Ok(vec![Client132::Collect(p)])
 }
 
-pub fn prenetty_entity_metadata_1_3_2(
-	p: v1_4_2::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client132>> {
-	let metadata: Vec<_> = meta_1_3_2(p.metadata)
-		.into_iter()
-		.filter(|e| keeps(cx, p.entity_id, e.anon.key, e.anon.r#type, Version::V1_3_2))
-		.collect();
-	if metadata.is_empty() {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client132::EntityMetadata(
-		v1_3_2::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata,
-		},
-	)])
-}
-
 type Client11 = v1_1::play_to_client_packet::Ty;
-
-pub(super) fn meta_1_1(
-	cx: &mut Session,
-	id: i32,
-	metadata: v1_2_3::entity_metadata::Ty,
-) -> v1_1::entity_metadata::Ty {
-	metadata
-		.into_iter()
-		.filter(|e| keeps(cx, id, e.anon.key, e.anon.r#type, Version::V1_1))
-		.map(|mut e| {
-			if let OldMetaItem::V5(stack) = &mut e.value {
-				stack.item = older(stack.item, Version::V1_1);
-			}
-			e
-		})
-		.collect()
-}
-
-pub fn prenetty_entity_metadata_1_1(
-	p: v1_2_3::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client11>> {
-	let metadata = meta_1_1(cx, p.entity_id, p.metadata);
-	if metadata.is_empty() {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client11::EntityMetadata(
-		v1_1::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata,
-		},
-	)])
-}
 
 pub fn prenetty_open_window_1_1(
 	mut p: v1_2_3::play_to_client_packet_open_window::Ty,

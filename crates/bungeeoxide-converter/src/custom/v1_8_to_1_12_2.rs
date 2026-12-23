@@ -1,131 +1,13 @@
 use super::sections::LegacyState;
-use crate::generated::convert::{Version, v1_8, v1_9, v1_9_2, v1_9_4};
+use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4};
 use crate::pds::convert::{Result, unconvertible};
-use crate::session::{Kind, Session};
+use crate::session::Session;
 use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, Paletted, SectionLight};
 
-type Meta8 = v1_8::entity_metadata_item::Ty;
-type Meta9 = v1_9::entity_metadata_item::Ty;
-type Entry8 = v1_8::entity_metadata_items::Ty;
-type Entry9 = v1_9::entity_metadata_items::Ty;
 type Client9 = v1_9::play_to_client_packet::Ty;
 type Client94 = v1_9_4::play_to_client_packet::Ty;
 fn uuid_of(entity: i32) -> u128 {
 	(0x7064_7332_0000_4000_8000_0000_0000_0000u128) | (entity as u32 as u128)
-}
-
-fn entry(key: u8, value: Meta9) -> Entry9 {
-	let ty = match &value {
-		Meta9::V0(_) => 0,
-		Meta9::V1(_) => 1,
-		Meta9::V2(_) => 2,
-		Meta9::V3(_) => 3,
-		Meta9::V4(_) => 4,
-		Meta9::V5(_) => 5,
-		Meta9::V6(_) => 6,
-		Meta9::V7(_) => 7,
-		Meta9::V8(_) => 8,
-		Meta9::V9(_) => 9,
-		Meta9::V10(_) => 10,
-		Meta9::V11(_) => 11,
-		Meta9::V12(_) => 12,
-		Meta9::Default(t, _) => *t,
-	};
-	Entry9 {
-		key,
-		r#type: ty,
-		value,
-	}
-}
-
-fn int(v: &Meta8) -> Option<i32> {
-	match v {
-		Meta8::V0(n) => Some(*n as i32),
-		Meta8::V1(n) => Some(*n as i32),
-		Meta8::V2(n) => Some(*n),
-		_ => None,
-	}
-}
-
-const AGEABLE: &[u8] = &[54, 57, 90, 91, 92, 93, 95, 96, 98, 100, 101, 120];
-
-fn remap_1_9(kind: Kind, items: &[Entry8]) -> Vec<Entry9> {
-	let living = matches!(kind, Kind::Player | Kind::Mob(_) | Kind::Object(78));
-	let mut out = Vec::new();
-	for item in items {
-		let key = item.anon.key;
-		let v = &item.value;
-		let mapped = match (key, v) {
-			(0, Meta8::V0(flags)) => {
-				if living && flags & 0x10 != 0 {
-					out.push(entry(5, Meta9::V0(1)));
-				}
-				Some((0, Meta9::V0(flags & !0x10)))
-			}
-			(1, _) => int(v).map(|n| (1, Meta9::V1(n))),
-			(2, Meta8::V4(s)) => Some((2, Meta9::V3(s.clone()))),
-			(3, _) => int(v).map(|n| (3, Meta9::V6(n != 0))),
-			(4, _) => int(v).map(|n| (4, Meta9::V6(n != 0))),
-			(6, Meta8::V3(h)) if living => Some((6, Meta9::V2(*h))),
-			(7, _) if living => int(v).map(|n| (7, Meta9::V1(n))),
-			(8, _) if living => int(v).map(|n| (8, Meta9::V6(n != 0))),
-			(9, _) if living => int(v).map(|n| (9, Meta9::V1(n))),
-			_ => match kind {
-				Kind::Player => match (key, v) {
-					(10, Meta8::V0(parts)) => Some((12, Meta9::V0(*parts))),
-					(17, Meta8::V3(f)) => Some((10, Meta9::V2(*f))),
-					(18, _) => int(v).map(|n| (11, Meta9::V1(n))),
-					_ => None,
-				},
-				Kind::Mob(ty) => match (key, v) {
-					(15, _) => int(v).map(|n| (10, Meta9::V0(n as i8))),
-					(12, _) if AGEABLE.contains(&ty) => int(v).map(|n| (11, Meta9::V6(n < 0))),
-					_ => None,
-				},
-				Kind::Object(2) => match (key, v) {
-					(10, Meta8::V5(slot)) => Some((5, Meta9::V5(slot.clone()))),
-					_ => None,
-				},
-				Kind::Object(71) => match (key, v) {
-					(8, Meta8::V5(slot)) => Some((5, Meta9::V5(slot.clone()))),
-					(9, _) => int(v).map(|n| (6, Meta9::V1(n))),
-					_ => None,
-				},
-				Kind::Object(78) => match (key, v) {
-					(10, Meta8::V0(flags)) => Some((10, Meta9::V0(*flags))),
-					(11..=16, Meta8::V7(r)) => Some((
-						key,
-						Meta9::V7(v1_9::entity_metadata_item_v7::Ty {
-							pitch: r.pitch,
-							yaw: r.yaw,
-							roll: r.roll,
-						}),
-					)),
-					_ => None,
-				},
-				Kind::Object(_) => None,
-			},
-		};
-		if let Some((key, value)) = mapped {
-			out.push(entry(key, value));
-		}
-	}
-	out
-}
-
-pub fn entity_metadata_1_9(
-	src: &v1_8::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_9::entity_metadata::Ty> {
-	let kind = cx.kind(Version::V1_8, src.entity_id);
-	Ok(remap_1_9(kind.unwrap_or(Kind::Player), &src.metadata))
-}
-
-pub fn player_metadata_1_9(
-	src: &v1_8::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
-) -> Result<v1_9::entity_metadata::Ty> {
-	Ok(remap_1_9(Kind::Player, &src.metadata))
 }
 
 pub fn mob_uuid_1_9(
@@ -133,13 +15,6 @@ pub fn mob_uuid_1_9(
 	_cx: &mut Session,
 ) -> Result<u128> {
 	Ok(uuid_of(src.entity_id))
-}
-
-pub fn mob_metadata_1_9(
-	src: &v1_8::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
-) -> Result<v1_9::entity_metadata::Ty> {
-	Ok(remap_1_9(Kind::Mob(src.r#type), &src.metadata))
 }
 
 pub fn object_uuid_1_9(
@@ -340,32 +215,4 @@ pub fn update_sign_1_9_4(
 			nbt_data: Some(bungeeoxide_nbt::Entry::new("", P::Compound(compound))),
 		},
 	)])
-}
-
-fn shift_keys(v: v1_9::entity_metadata::Ty, up: bool) -> v1_9::entity_metadata::Ty {
-	v.into_iter()
-		.filter_map(|mut e| {
-			match (up, e.key) {
-				(true, k) if k >= 5 => e.key = k + 1,
-				(false, 5) => return None,
-				(false, k) if k > 5 => e.key = k - 1,
-				_ => {}
-			}
-			Some(e)
-		})
-		.collect()
-}
-
-pub fn metadata_1_10(
-	v: v1_9::entity_metadata::Ty,
-	_cx: &mut Session,
-) -> Result<v1_9::entity_metadata::Ty> {
-	Ok(shift_keys(v, true))
-}
-
-pub fn metadata_1_9_4(
-	v: v1_9::entity_metadata::Ty,
-	_cx: &mut Session,
-) -> Result<v1_9::entity_metadata::Ty> {
-	Ok(shift_keys(v, false))
 }

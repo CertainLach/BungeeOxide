@@ -15,7 +15,7 @@ use std::collections::HashMap;
 
 use crate::custom::ids::{LegacyBlock, LegacyItem, LegacyItemId};
 use crate::custom::tracked::TrackedBlocks;
-use crate::generated::convert::{v1_0_1, v1_4_2, v1_6_4};
+use crate::generated::convert::v1_6_4;
 use crate::pds_native::pds_legacySlot;
 use crate::registry;
 use crate::session::{Kind, Session};
@@ -30,8 +30,6 @@ pub use heights::*;
 
 type LegacySlot = pds_legacySlot::Ty;
 type Slot = v1_6_4::slot::Ty;
-type OldMetaItem = v1_0_1::entity_metadata_item::Ty;
-type MidMetaItem = v1_4_2::entity_metadata_item::Ty;
 
 #[derive(Default)]
 struct Pending {
@@ -88,17 +86,6 @@ fn legacy_slot(v: LegacySlot, to: Version) -> LegacySlot {
 		item.itemDamage = damage;
 		item
 	})
-}
-
-fn mid_meta_item(v: MidMetaItem, to: Version) -> MidMetaItem {
-	use crate::generated::convert::v1_4_2::entity_metadata_item_v5 as Item;
-	match v {
-		MidMetaItem::V5(Item::Ty::Default(mut stack)) => {
-			stack.item = older(stack.item, to);
-			MidMetaItem::V5(Item::Ty::Default(stack))
-		}
-		other => other,
-	}
 }
 
 fn falling_block(data: i32, to: Version, packed: bool) -> i32 {

@@ -1184,7 +1184,7 @@ macro_rules! old_client {
 			let $strings = |m: &$m::entity_metadata::Ty| {
 				m.iter()
 					.filter_map(|e| match &e.value {
-						$m::entity_metadata_item::Ty::V4(s) => Some(s.clone()),
+						$m::entity_metadata_item::Ty::String(s) => Some(s.clone()),
 						_ => None,
 					})
 					.collect::<Vec<_>>()

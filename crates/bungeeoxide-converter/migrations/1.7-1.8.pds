@@ -5,6 +5,28 @@ fn(position_1_8) => (x: ./x, y: match(bool(./x == -1 && ./y == 255 && ./z == -1)
 updated(LegacyBlock, up: registry(block, missing: self), down: registry(block, missing: 0));
 updated(LegacyBlockId, up: registry(block, missing: self), down: registry(block, missing: 0));
 
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+};
+
+metadata(abstract_minecart) {
+	renamed(display_tile, to: display_block);
+	converted(display_block, up: custom(legacy_display_1_8_up), down: custom(display_1_7));
+};
+metadata(ageable_mob) {
+	converted(age, up: i8(clamp(self, -1, 1)));
+};
+metadata(enderman, up: custom(legacy_carried_1_8_up), down: custom(carried_1_7));
+metadata(item_frame) {
+	renamed(quarter_rotation, to: rotation);
+	converted(rotation, up: self % 4 * 2, down: self % 8 / 2);
+};
+metadata(player) {
+	renamed(hide_cape, to: player_mode_customisation);
+	converted(player_mode_customisation, up: match(bool(self / 2 % 2 != 0)) { true => 126; false => 127; }, down: match(bool(self % 2 != 0)) { true => 0; false => 2; });
+	converted(hide_cape, down: drop);
+};
+
 namespace(login) {
 	namespace(toClient) {
 		updated(packet) {
@@ -43,7 +65,6 @@ namespace(play) {
 			converted(spawn_entity_painting, up: custom(legacy_spawn_entity_painting_1_8), down: custom(spawn_entity_painting_1_7));
 			converted(spawn_entity_experience_orb, up: custom(legacy_spawn_entity_experience_orb_1_8), down: custom(spawn_entity_experience_orb_1_7));
 			converted(entity_teleport, up: custom(legacy_entity_teleport_1_8), down: custom(entity_teleport_1_7));
-			converted(entity_metadata, up: custom(legacy_entity_metadata_1_8), down: custom(entity_metadata_1_7));
 			converted(position, up: (x: ./x, y: ./y - 1.6200000047683716, z: ./z, yaw: ./yaw, pitch: ./pitch, flags: 0), down: custom(position_1_7));
 			converted(open_window, up: custom(legacy_open_window_1_8), down: custom(open_window_1_7));
 			hooked(close_window, up: custom(legacy_forget_window), down: custom(legacy_forget_window));
@@ -55,6 +76,11 @@ namespace(play) {
 			converted(scoreboard_score, up: custom(legacy_scoreboard_score_1_8), down: custom(scoreboard_score_1_7));
 			converted(custom_payload, up: custom(legacy_custom_payload_1_8), down: custom(custom_payload_1_7));
 		};
+
+		updated(packet_entity_metadata) {
+			converted(entityId);
+		};
+
 		updated(packet_update_sign) {
 			updated(location, up: position(), down: position());
 			updated(text1, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));

@@ -2,7 +2,9 @@ use super::c::{remap_bulk, remap_single};
 use super::tables::{SOUNDS_1_4_2, SOUNDS_1_6_1, SOUNDS_1_7, STATS_1_7};
 use super::text;
 use super::{falling_block, older_id, state, world_event_data};
-use crate::generated::convert::{Root, Version, v1_6_4, v1_7};
+use crate::generated::convert::{
+	MetadataOf, Root, Version, down_v1_6_4_1_7_metadata, up_v1_6_4_1_7_metadata, v1_6_4, v1_7,
+};
 use crate::pds::convert::Result;
 use crate::registry;
 use crate::session::Session;
@@ -465,8 +467,10 @@ fn offline_uuid(name: &str) -> String {
 
 pub fn prenetty_named_entity_spawn_1_7(
 	p: v1_6_4::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client17>> {
+	let (from, to) = (Version::V1_6_4, Version::V1_7);
+	let of = MetadataOf::new(&cx.known.entities, p.entity_id, from, to, true);
 	Ok(vec![Client17::NamedEntitySpawn(
 		v1_7::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -479,15 +483,17 @@ pub fn prenetty_named_entity_spawn_1_7(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			current_item: p.current_item,
-			metadata: metadata_up(p.metadata),
+			metadata: up_v1_6_4_1_7_metadata(p.metadata, of, cx)?,
 		},
 	)])
 }
 
 pub fn prenetty_named_entity_spawn_1_6_4(
 	p: v1_7::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client164>> {
+	let (from, to) = (Version::V1_7, Version::V1_6_4);
+	let of = MetadataOf::new(&cx.known.entities, p.entity_id, from, to, true);
 	Ok(vec![Client164::NamedEntitySpawn(
 		v1_6_4::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -498,81 +504,9 @@ pub fn prenetty_named_entity_spawn_1_6_4(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			current_item: older_id(p.current_item, TO),
-			metadata: metadata_down(p.metadata),
+			metadata: down_v1_6_4_1_7_metadata(p.metadata, of, cx)?,
 		},
 	)])
-}
-
-type Meta164 = v1_6_4::entity_metadata::Ty;
-type Meta17 = v1_7::entity_metadata::Ty;
-type Item164 = v1_6_4::entity_metadata_item::Ty;
-type Item17 = v1_7::entity_metadata_item::Ty;
-
-fn metadata_up(m: Meta164) -> Meta17 {
-	m.into_iter()
-		.map(|e| v1_7::entity_metadata_items::Ty {
-			anon: v1_7::entity_metadata_items_anon::Ty {
-				r#type: e.anon.r#type,
-				key: e.anon.key,
-			},
-			value: match e.value {
-				Item164::V0(x) => Item17::V0(x),
-				Item164::V1(x) => Item17::V1(x),
-				Item164::V2(x) => Item17::V2(x),
-				Item164::V3(x) => Item17::V3(x),
-				Item164::V4(x) => Item17::V4(x),
-				Item164::V5(x) => Item17::V5(x),
-				Item164::V6(p) => Item17::V6(v1_7::entity_metadata_item_v6::Ty {
-					x: p.x,
-					y: p.y,
-					z: p.z,
-				}),
-				Item164::Default(t) => Item17::Default(t),
-			},
-		})
-		.collect()
-}
-
-fn metadata_down(m: Meta17) -> Meta164 {
-	m.into_iter()
-		.filter_map(|e| {
-			let value = match e.value {
-				Item17::V0(x) => Item164::V0(x),
-				Item17::V1(x) => Item164::V1(x),
-				Item17::V2(x) => Item164::V2(x),
-				Item17::V3(x) => Item164::V3(x),
-				Item17::V4(x) => Item164::V4(text::truncate(&x, i16::MAX as usize)),
-				Item17::V5(mut x) => {
-					if let super::Slot::Default(s) = &mut x {
-						s.item = super::older(s.item, TO);
-					}
-					Item164::V5(x)
-				}
-				Item17::V6(p) => Item164::V6(v1_6_4::entity_metadata_item_v6::Ty {
-					x: p.x,
-					y: p.y,
-					z: p.z,
-				}),
-				Item17::V7(_) => return None,
-				Item17::Default(t) => Item164::Default(t),
-			};
-			Some(v1_6_4::entity_metadata_items::Ty {
-				anon: v1_6_4::entity_metadata_items_anon::Ty {
-					r#type: e.anon.r#type,
-					key: e.anon.key,
-				},
-				value,
-			})
-		})
-		.collect()
-}
-
-pub fn prenetty_metadata_1_7(m: Meta164, _cx: &mut Session) -> Result<Meta17> {
-	Ok(metadata_up(m))
-}
-
-pub fn prenetty_metadata_1_6_4(m: Meta17, _cx: &mut Session) -> Result<Meta164> {
-	Ok(metadata_down(m))
 }
 
 pub fn prenetty_map_chunk_bulk_1_6_4_down(

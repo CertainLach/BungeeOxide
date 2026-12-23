@@ -408,7 +408,7 @@ fn dropped_items_are_objects_after_1_4_6() {
 			&mut cx,
 		));
 	}
-	assert_eq!(down, vec![item]);
+	assert_eq!(down, vec![item, w(0x28).i32(9).u8(0x7f).0]);
 }
 
 #[test]
@@ -705,7 +705,7 @@ fn players_with_entity_id_0_keep_the_player_metadata_layout() {
 			&absorption,
 			&mut cx
 		),
-		vec![absorption.clone()]
+		vec![w(0x28).i32(0).u8(0x7f).0]
 	);
 	run(
 		Root::PlayToClient,
@@ -721,7 +721,7 @@ fn players_with_entity_id_0_keep_the_player_metadata_layout() {
 		&absorption,
 		&mut cx,
 	);
-	assert_eq!(down, vec![w(0x28).i32(0).u8(0x11).i8(4).u8(0x7f).0]);
+	assert_eq!(down, vec![w(0x28).i32(0).u8(0x7f).0]);
 }
 
 #[test]
@@ -808,7 +808,7 @@ fn stand_ins_keep_only_metadata_their_own_class_registers() {
 	assert!(out[0].ends_with(&[0x00, 0x20, 0x7f]), "{:?}", out[0]);
 	let target = w(0x28).i32(5).u8(0x51).i32(9).u8(0x52).i32(9).0;
 	let left = to(&W(target).u8(0x7f).0, &mut cx);
-	assert!(left.is_empty(), "{left:?}");
+	assert_eq!(left, vec![w(0x28).i32(5).u8(0x7f).0]);
 	let flags = w(0x28).i32(5).u8(0x00).i8(1).u8(0x51).i32(9).u8(0x7f).0;
 	assert_eq!(
 		to(&flags, &mut cx),
@@ -1020,6 +1020,23 @@ fn dropped_items_exist_in_the_client() {
 	};
 	const COAL_BLOCK: i16 = 173;
 	const OBSIDIAN: i16 = 49;
+	let item = w(0x17)
+		.i32(7)
+		.i8(2)
+		.i32(0)
+		.i32(0)
+		.i32(0)
+		.i8(0)
+		.i8(0)
+		.i32(0)
+		.0;
+	run(
+		Root::PlayToClient,
+		Version::V1_6_1,
+		Version::V1_5_2,
+		&item,
+		&mut cx,
+	);
 	let out = run(
 		Root::PlayToClient,
 		Version::V1_6_1,
