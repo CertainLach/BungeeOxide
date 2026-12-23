@@ -38,7 +38,7 @@ macro_rules! items {
 macro_rules! blocks {
 	($a:ident => $b:ident, $from:path => $to:path {
 		multi_block: $multi_block:ident,
-		world_event: $world_event:ident, tool: $tool:ident, predicate: $predicate:ident,
+		tool: $tool:ident, predicate: $predicate:ident,
 	}) => {
 		pub fn $multi_block(
 			v: &$a::play_to_client_packet_multi_block_change::Ty,
@@ -51,16 +51,6 @@ macro_rules! blocks {
 						| (r & 0xfff)
 				})
 				.collect())
-		}
-
-		pub fn $world_event(
-			v: &$a::play_to_client_packet_world_event::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<i32> {
-			match v.effect_id {
-				2001 | 2014 | 3008 => super::remap::state($from, $to, v.data),
-				_ => Ok(v.data),
-			}
 		}
 
 		pub fn $tool(

@@ -25,11 +25,11 @@ items!(b => a, Version::V26_1 => Version::V1_21_11 {
 
 blocks!(a => b, Version::V1_21_11 => Version::V26_1 {
 	multi_block: late_multi_block_up_26_1,
-	world_event: late_world_event_up_26_1, tool: late_tool_up_26_1, predicate: late_predicate_up_26_1,
+	tool: late_tool_up_26_1, predicate: late_predicate_up_26_1,
 });
 blocks!(b => a, Version::V26_1 => Version::V1_21_11 {
 	multi_block: late_multi_block_down_1_21_11,
-	world_event: late_world_event_down_1_21_11, tool: late_tool_down_1_21_11, predicate: late_predicate_down_1_21_11,
+	tool: late_tool_down_1_21_11, predicate: late_predicate_down_1_21_11,
 });
 
 statistics!(a => b, Version::V1_21_11 => Version::V26_1 { late_statistics_up_26_1 });
@@ -496,23 +496,6 @@ pub fn late_use_entity_up_26_1(
 		Mouse::Default(1) => vec![b::play_to_server_packet::Ty::Attack(v.target)],
 		_ => Vec::new(),
 	})
-}
-
-pub fn late_client_command_down_1_21_11(
-	v: b::play_to_server_packet_client_command::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	if matches!(
-		v,
-		b::play_to_server_packet_client_command::Ty::RequestGameruleValues
-	) {
-		return Ok(vec![]);
-	}
-	Ok(vec![a::play_to_server_packet::Ty::ClientCommand(recode(
-		&v,
-		b::play_to_server_packet_client_command::serialize,
-		a::play_to_server_packet_client_command::deserialize,
-	)?)])
 }
 
 fn asset_affix(tag: &mut Payload, name: &str) {

@@ -224,10 +224,10 @@ namespace(play) {
 		updated(packet_teams) {
 			updated(mode) {
 				updated(add) {
-					converted(formatting, up: custom(late_team_add_up_26_2), down: custom(late_team_add_down_26_1));
+					converted(formatting, up: match(bool(./formatting >= 0 && ./formatting < 16)) { true => ./formatting; false => none; }, down: match(./formatting) { none => 21; $c => ./$c; });
 				};
 				updated(change) {
-					converted(formatting, up: custom(late_team_change_up_26_2), down: custom(late_team_change_down_26_1));
+					converted(formatting, up: match(bool(./formatting >= 0 && ./formatting < 16)) { true => ./formatting; false => none; }, down: match(./formatting) { none => 21; $c => ./$c; });
 				};
 			};
 		};
@@ -243,10 +243,6 @@ namespace(play) {
 
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_26_2), down: custom(late_multi_block_down_26_1));
-		};
-
-		updated(packet_world_event) {
-			converted(data, up: custom(late_world_event_up_26_2), down: custom(late_world_event_down_26_1));
 		};
 
 		updated(packet_declare_recipes) {

@@ -1,26 +1,14 @@
 use crate::Session;
 use crate::generated::convert::{v26_3 as a, v26_4 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 
 type Old = a::command_node_extra_node_data_v2_properties::Ty;
 type New = b::command_node_extra_node_data_v2_properties::Ty;
-type Mode = a::command_node_extra_node_data_v2_properties_brigadier_string::Ty;
 const CHEST: i32 = 2;
 const COMMAND_PREDICATE: i32 = 3;
 const COMMAND_MODIFIER: i32 = 4;
 const COMMAND_SLOT_SOURCE: i32 = 5;
 const COMMAND_COMPUTE_DEFAULT: i32 = 6;
-
-pub fn late_parser_string_up_26_4(v: Mode, _cx: &mut Session) -> Result<New> {
-	match v {
-		Mode::SingleWord => Ok(New::MinecraftWord),
-		Mode::QuotablePhrase => Ok(New::MinecraftQuotedString),
-		Mode::GreedyPhrase => Ok(New::MinecraftGreedyString),
-		Mode::Default(mode) => Err(Error::Unconvertible(format!(
-			"brigadier:string mode {mode}"
-		))),
-	}
-}
 
 macro_rules! context_sets {
 	($($up:ident, $down:ident, $arm:ident, $set:expr_2021;)*) => {

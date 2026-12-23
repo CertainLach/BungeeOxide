@@ -6,7 +6,7 @@ use super::slots::{self, untrusted_step};
 use super::tags::Derived;
 use crate::Session;
 use crate::generated::convert::{Version, v1_21_9 as a, v1_21_11 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
 use std::collections::HashSet;
 
@@ -34,30 +34,6 @@ tags!(b => a, Version::V1_21_11 => Version::V1_21_9, &[], { config: late_config_
 untrusted_step!(late_untrusted_up_1_21_11: a => b, Version::V1_21_9 => Version::V1_21_11, slots::late_to_slot_1_21_9, slots::late_to_untrusted_1_21_11);
 untrusted_step!(late_untrusted_down_1_21_9: b => a, Version::V1_21_11 => Version::V1_21_9, slots::late_to_slot_1_21_11, slots::late_to_untrusted_1_21_9);
 
-pub fn late_matcher_type_down_1_21_9(
-	v: &b::data_component_matchers_partial_matchers_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	match v.r#type {
-		b::data_component_matchers_partial_matchers_items_type::Ty::True(id) => Ok(id),
-		b::data_component_matchers_partial_matchers_items_type::Ty::False(_) => Err(Error::Dropped),
-	}
-}
-
-pub fn late_border_speed_down_1_21_9(
-	v: &b::play_to_client_packet_initialize_world_border::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(v.speed.saturating_mul(50))
-}
-
-pub fn late_lerp_speed_down_1_21_9(
-	v: &b::play_to_client_packet_world_border_lerp_size::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(v.speed.saturating_mul(50))
-}
-
 #[derive(Default)]
 struct GameTime(i64);
 
@@ -72,16 +48,6 @@ pub fn late_tick_end_down_1_21_9(
 ) -> Result<Vec<a::play_to_server_packet::Ty>> {
 	cx.state::<GameTime>().0 += 1;
 	Ok(vec![a::play_to_server_packet::Ty::TickEnd(v)])
-}
-
-pub fn late_dig_status_down_1_21_9(
-	v: &b::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	match v.status {
-		7 => Err(Error::Dropped),
-		s => Ok(s),
-	}
 }
 
 pub fn late_meta_key_up_1_21_11(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {

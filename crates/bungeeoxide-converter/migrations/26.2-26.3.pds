@@ -129,15 +129,26 @@ namespace(play) {
 		updated(packet) {
 			added(add_transient_block, down: drop);
 			added(post_effects, down: drop);
-			added(swing_animation, down: custom(late_swing_down_26_2));
+			added(swing_animation, down: match(./animationType) { 0 => drop; _ => (animation: (entityId: ./entityId, animation: match(./hand) { 0 => 0; _ => 3; })); });
 			converted(animation, up: custom(late_animation_up_26_3), down: (entityId: ./entityId, animation: match(./animation) { 0 => 2; 1 => 4; 2 => 5; $v => ./$v; }));
 			converted(rel_entity_move, up: custom(late_rel_move_up_26_3), down: custom(late_rel_move_down_26_2));
 			converted(entity_move_look, up: custom(late_move_look_up_26_3), down: custom(late_move_look_down_26_2));
 			converted(sync_entity_position, up: (entityId: ./entityId, ANON: (stepped: [(x: ./x, y: ./y, z: ./z, tickOffset: 3)]), yaw: ./yaw, pitch: ./pitch, onGround: ./onGround), down: custom(late_sync_position_down_26_2));
-			converted(world_event, up: custom(late_world_event_up_26_3), down: custom(late_world_event_down_26_2));
+			converted(world_event, up: match(./effectId) {
+				2002 => [converted(self), (world_event: (effectId: 1053, location: ./location, data: 0, global: false))];
+				2007 => [converted(self), (world_event: (effectId: 1054, location: ./location, data: 0, global: false))];
+				_ => converted(self);
+			}, down: match(./effectId) { [1053, 1054] => drop; _ => converted(self); });
 			converted(statistics, up: custom(late_statistics_up_26_3), down: custom(late_statistics_down_26_2));
 			converted(tags, up: custom(late_play_tags_up_26_3), down: custom(late_play_tags_down_26_2));
-			converted(open_window, up: custom(late_open_window_up_26_3), down: custom(late_open_window_down_26_2));
+			converted(open_window, up: match(./inventoryType) {
+				11 => [
+					converted(self),
+					(craft_progress_bar: (windowId: ./windowId, property: 2, value: 400)),
+					(craft_progress_bar: (windowId: ./windowId, property: 3, value: 20)),
+				];
+				_ => converted(self);
+			}, down: custom(late_open_window_down_26_2));
 			converted(craft_progress_bar, down: custom(late_progress_bar_down_26_2));
 		};
 
@@ -145,8 +156,8 @@ namespace(play) {
 			updated(advancementMapping) {
 				updated(items) {
 					converted(key, down: custom(late_advancement_key_down_26_2));
-					added(x, up: custom(late_advancement_x_up_26_3));
-					added(y, up: custom(late_advancement_y_up_26_3));
+					added(x, up: match(./value/displayData) { none => 0.0; $d => ./$d/xCord; });
+					added(y, up: match(./value/displayData) { none => 0.0; $d => ./$d/yCord; });
 					updated(value) {
 						updated(displayData) {
 							updated(value) {
@@ -203,7 +214,7 @@ namespace(play) {
 			added(yMaxSpeed, up: ./velocityOffset);
 			added(zMaxSpeed, up: ./velocityOffset);
 			removed(velocityOffset, down: ./xMaxSpeed);
-			added(randomizationType, up: custom(late_randomization_up_26_3));
+			added(randomizationType, up: default);
 		};
 
 		updated(packet_spawn_entity) {
@@ -239,16 +250,19 @@ namespace(play) {
 namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
-			removed(arm_animation, up: custom(late_arm_animation_up_26_3));
+			removed(arm_animation, up: match(self) { main_hand => punch; _ => drop; });
 			added(punch, down: (arm_animation: main_hand));
-			converted(teleport_confirm, up: custom(late_teleport_confirm_up_26_3), down: custom(late_teleport_confirm_down_26_2));
+			converted(teleport_confirm, up: custom(late_teleport_confirm_up_26_3), down: [
+				(teleport_confirm: ./teleportId),
+				(position_look: (x: ./x, y: ./y, z: ./z, yaw: ./yRot, pitch: ./xRot, flags: [])),
+			]);
 			converted(position_look, up: custom(late_position_look_up_26_3));
 			converted(position, up: custom(late_position_up_26_3));
 			converted(tick_end, up: custom(late_tick_end_up_26_3));
 		};
 
 		updated(packet_block_dig) {
-			converted(status, up: match(bool(./status >= 1)) { true => ./status + 1; false => ./status; }, down: custom(late_dig_status_down_26_2));
+			converted(status, up: match(bool(./status >= 1)) { true => ./status + 1; false => ./status; }, down: match(./status) { 1 => drop; _ => match(bool(./status > 1)) { true => ./status - 1; false => ./status; }; });
 		};
 	};
 };

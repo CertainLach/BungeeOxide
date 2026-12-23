@@ -31,13 +31,13 @@ updated(SlotComponent) {
 	added(cow_sound_variant, down: drop);
 	added(dye, down: drop);
 	added(pig_sound_variant, down: drop);
-	converted(cat_collar, up: custom(late_cat_collar_up_26_1), down: varint(self));
-	converted(sheep_color, up: custom(late_sheep_color_up_26_1), down: varint(self));
-	converted(shulker_color, up: custom(late_shulker_color_up_26_1), down: varint(self));
-	converted(base_color, up: custom(late_base_color_up_26_1), down: varint(self));
-	converted(wolf_collar, up: custom(late_wolf_collar_up_26_1), down: varint(self));
-	converted(tropical_fish_base_color, up: custom(late_fish_base_up_26_1), down: varint(self));
-	converted(tropical_fish_pattern_color, up: custom(late_fish_pattern_up_26_1), down: varint(self));
+	converted(cat_collar, up: tagged(self), down: varint(self));
+	converted(sheep_color, up: tagged(self), down: varint(self));
+	converted(shulker_color, up: tagged(self), down: varint(self));
+	converted(base_color, up: tagged(self), down: varint(self));
+	converted(wolf_collar, up: tagged(self), down: varint(self));
+	converted(tropical_fish_base_color, up: tagged(self), down: varint(self));
+	converted(tropical_fish_pattern_color, up: tagged(self), down: varint(self));
 	converted(chicken_variant, up: custom(late_chicken_variant_up_26_1), down: (true: self));
 	converted(zombie_nautilus_variant, up: custom(late_nautilus_variant_up_26_1), down: (true: self));
 	converted(use_remainder, up: custom(late_use_remainder_up_26_1), down: custom(late_use_remainder_down_1_21_11));
@@ -137,10 +137,6 @@ namespace(play) {
 			converted(records, up: custom(late_multi_block_up_26_1), down: custom(late_multi_block_down_1_21_11));
 		};
 
-		updated(packet_world_event) {
-			converted(data, up: custom(late_world_event_up_26_1), down: custom(late_world_event_down_1_21_11));
-		};
-
 		updated(packet_declare_recipes) {
 			updated(stoneCutterRecipes) {
 				updated(items) {
@@ -170,7 +166,10 @@ namespace(play) {
 			added(spectate_entity, down: (use_entity: (target: self, mouse: (default: 1), sneaking: false)));
 			converted(arm_animation, up: match(self) { 0 => main_hand; 1 => off_hand; $v => (default: ./$v); }, down: varint(self));
 			converted(use_entity, up: custom(late_use_entity_up_26_1), down: custom(late_use_entity_down_1_21_11));
-			converted(client_command, down: custom(late_client_command_down_1_21_11));
+		};
+
+		updated(packet_client_command) {
+			added(request_gamerule_values, down: drop);
 		};
 
 		updated(packet_block_place) {

@@ -19,7 +19,11 @@ updated(Particle) {
 updated(SlotComponent) {
 	converted(block_entity_data, up: custom(late_block_entity_data_up_1_21_9), down: custom(late_block_entity_data_down_1_21_8));
 	converted(entity_data, up: custom(late_entity_data_up_1_21_9), down: custom(late_entity_data_down_1_21_8));
-	converted(profile, up: custom(late_profile_up_1_21_9), down: custom(late_profile_down_1_21_8));
+	converted(profile, up: (ANON: (partial: (name: ./name, uuid: ./uuid, properties: converted(./properties))), skinPatch: (body: none, cape: none, elytra: none, model: none)), down: match(./ANON) {
+		(partial: $profile) => (name: ./$profile/name, uuid: ./$profile/uuid, properties: converted(./$profile/properties));
+		(complete: $profile) => (name: ./$profile/name, uuid: ./$profile/uuid, properties: converted(./$profile/properties));
+		_ => (name: none, uuid: none, properties: []);
+	});
 	updated(bees) {
 		updated(items) {
 			added(type, up: custom(late_bee_type_up_1_21_9));
@@ -228,10 +232,6 @@ namespace(play) {
 
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_1_21_9), down: custom(late_multi_block_down_1_21_8));
-		};
-
-		updated(packet_world_event) {
-			converted(data, up: custom(late_world_event_up_1_21_9), down: custom(late_world_event_down_1_21_8));
 		};
 
 		updated(packet_declare_recipes) {

@@ -4,11 +4,11 @@ use super::rules::{blocks, entities, items, statistics, tags};
 use super::shared;
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
-use super::util::decode;
+
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v26_2 as a, v26_3 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
@@ -27,11 +27,11 @@ items!(b => a, Version::V26_3 => Version::V26_2 {
 
 blocks!(a => b, Version::V26_2 => Version::V26_3 {
 	multi_block: late_multi_block_up_26_3,
-	world_event: late_world_event_data_up_26_3, tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
+	tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
 });
 blocks!(b => a, Version::V26_3 => Version::V26_2 {
 	multi_block: late_multi_block_down_26_2,
-	world_event: late_world_event_data_down_26_2, tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
+	tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
 });
 
 entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
@@ -161,20 +161,6 @@ struct Placement {
 	y: f32,
 }
 
-pub fn late_advancement_x_up_26_3(
-	v: &a::play_to_client_packet_advancements_advancement_mapping_items::Ty,
-	_cx: &mut Session,
-) -> Result<f32> {
-	Ok(v.value.display_data.as_ref().map_or(0.0, |d| d.x_cord))
-}
-
-pub fn late_advancement_y_up_26_3(
-	v: &a::play_to_client_packet_advancements_advancement_mapping_items::Ty,
-	_cx: &mut Session,
-) -> Result<f32> {
-	Ok(v.value.display_data.as_ref().map_or(0.0, |d| d.y_cord))
-}
-
 pub fn late_advancement_key_down_26_2(
 	v: &b::play_to_client_packet_advancements_advancement_mapping_items::Ty,
 	cx: &mut Session,
@@ -203,13 +189,6 @@ pub fn late_mask_up_26_3(v: Vec<i64>, _cx: &mut Session) -> Result<Vec<u8>> {
 
 pub fn late_mask_down_26_2(v: Vec<u8>, _cx: &mut Session) -> Result<Vec<i64>> {
 	Ok(bitset_longs(&v))
-}
-
-pub fn late_randomization_up_26_3(
-	_v: &a::play_to_client_packet_world_particles::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_world_particles_randomization_type::Ty> {
-	Ok(b::play_to_client_packet_world_particles_randomization_type::Ty::default)
 }
 
 const BREWING: &[(&str, &[&str])] = &[
@@ -392,33 +371,9 @@ pub fn late_map_decorations_down_26_2(
 
 const BREWING_STAND_MENU: i32 = 11;
 const TOTAL_BREW_TIME: i16 = 2;
-const TOTAL_FUEL: i16 = 3;
-
 #[derive(Default)]
 struct BrewingStand {
 	window: Option<i32>,
-}
-
-pub fn late_open_window_up_26_3(
-	v: a::play_to_client_packet_open_window::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let total = |property, value| {
-		b::play_to_client_packet::Ty::CraftProgressBar(
-			b::play_to_client_packet_craft_progress_bar::Ty {
-				window_id: v.window_id,
-				property,
-				value,
-			},
-		)
-	};
-	let mut out = Vec::new();
-	if v.inventory_type == BREWING_STAND_MENU {
-		out.push(total(TOTAL_BREW_TIME, 400));
-		out.push(total(TOTAL_FUEL, 20));
-	}
-	out.insert(0, b::play_to_client_packet::Ty::OpenWindow(v));
-	Ok(out)
 }
 
 pub fn late_open_window_down_26_2(
@@ -470,21 +425,6 @@ pub fn late_animation_up_26_3(
 		5 => animate(2),
 		_ => Vec::new(),
 	})
-}
-
-pub fn late_swing_down_26_2(
-	v: b::play_to_client_packet_swing_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	if v.animation_type == 0 {
-		return Ok(Vec::new());
-	}
-	Ok(vec![a::play_to_client_packet::Ty::Animation(
-		a::play_to_client_packet_animation::Ty {
-			entity_id: v.entity_id,
-			animation: if v.hand == MAIN_HAND { 0 } else { 3 },
-		},
-	)])
 }
 
 const STEP_TICKS: i32 = 3;
@@ -642,63 +582,6 @@ pub fn late_sync_position_down_26_2(
 	)])
 }
 
-const SPLASH_SOUNDS: &[(i32, i32)] = &[(2002, 1053), (2007, 1054)];
-
-pub fn late_world_event_up_26_3(
-	mut v: a::play_to_client_packet_world_event::Ty,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	v.data = late_world_event_data_up_26_3(&v, cx)?;
-	let sound = SPLASH_SOUNDS
-		.iter()
-		.find(|(e, _)| *e == v.effect_id)
-		.map(|(_, s)| {
-			b::play_to_client_packet::Ty::WorldEvent(b::play_to_client_packet_world_event::Ty {
-				effect_id: *s,
-				location: v.location.clone(),
-				data: 0,
-				global: false,
-			})
-		});
-	let mut out = vec![b::play_to_client_packet::Ty::WorldEvent(v)];
-	out.extend(sound);
-	Ok(out)
-}
-
-pub fn late_world_event_down_26_2(
-	mut v: b::play_to_client_packet_world_event::Ty,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	if SPLASH_SOUNDS.iter().any(|(_, s)| *s == v.effect_id) {
-		return Ok(Vec::new());
-	}
-	v.data = late_world_event_data_down_26_2(&v, cx)?;
-	Ok(vec![a::play_to_client_packet::Ty::WorldEvent(v)])
-}
-
-pub fn late_dig_status_down_26_2(
-	v: &b::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	match v.status {
-		1 => Err(Error::Dropped),
-		s if s > 1 => Ok(s - 1),
-		s => Ok(s),
-	}
-}
-
-pub fn late_arm_animation_up_26_3(
-	v: a::play_to_server_packet_arm_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_server_packet::Ty>> {
-	Ok(match v {
-		a::play_to_server_packet_arm_animation::Ty::MainHand => {
-			vec![b::play_to_server_packet::Ty::Punch]
-		}
-		_ => Vec::new(),
-	})
-}
-
 #[derive(Default)]
 struct Teleport {
 	pending: Option<i32>,
@@ -761,23 +644,6 @@ pub fn late_position_look_up_26_3(
 		)]),
 		None => Ok(ticked(cx, b::play_to_server_packet::Ty::PositionLook(v))),
 	}
-}
-
-pub fn late_teleport_confirm_down_26_2(
-	v: b::play_to_server_packet_teleport_confirm::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	Ok(vec![
-		a::play_to_server_packet::Ty::TeleportConfirm(v.teleport_id),
-		a::play_to_server_packet::Ty::PositionLook(a::play_to_server_packet_position_look::Ty {
-			x: v.x,
-			y: v.y,
-			z: v.z,
-			yaw: v.y_rot,
-			pitch: v.x_rot,
-			flags: decode(&[0], a::play_to_server_movement_flags::deserialize)?,
-		}),
-	])
 }
 
 const ADDED: &[&str] = &[

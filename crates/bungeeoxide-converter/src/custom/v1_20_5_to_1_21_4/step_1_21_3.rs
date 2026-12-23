@@ -1,5 +1,5 @@
 use super::*;
-use crate::custom::ids::{BlockState, EntityType, ItemId};
+use crate::custom::ids::{EntityType, ItemId};
 use crate::generated::convert::{v1_21_1 as a, v1_21_3 as b};
 use crate::pds::convert::unconvertible;
 use std::collections::{BTreeMap, BTreeSet};
@@ -349,10 +349,6 @@ pub fn tricky_finish_configuration_1_21_3(
 	Ok(out)
 }
 
-pub fn tricky_feature_flags_1_21_3(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigB>> {
-	Ok(vec![ConfigB::FeatureFlags(features(p, &[], &["bundle"]))])
-}
-
 pub fn tricky_feature_flags_down_1_21_1(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigA>> {
 	Ok(vec![ConfigA::FeatureFlags(features(p, &["bundle"], &[]))])
 }
@@ -414,13 +410,6 @@ stashing! {
 	tricky_slot_item_down_1_21_1: slot_default;
 	tricky_trade_item_down_1_21_1: play_to_client_packet_trade_list_trades_items_input_item1;
 	tricky_trade_item2_down_1_21_1: play_to_client_packet_trade_list_trades_items_input_item2_items;
-}
-
-pub fn tricky_damage_resistant_down_1_21_1(types: String, _cx: &mut Session) -> Result<ComponentA> {
-	match strip(&types) {
-		"is_fire" => Ok(ComponentA::FireResistant),
-		_ => Err(Error::Dropped),
-	}
 }
 
 pub fn tricky_enchantments_1_21_3(
@@ -598,30 +587,6 @@ fn argb(r: f32, g: f32, b: f32) -> i32 {
 fn rgb(c: i32) -> (f32, f32, f32) {
 	let ch = |s: u32| ((c >> s) & 0xff) as f32 / 255.0;
 	(ch(16), ch(8), ch(0))
-}
-
-pub fn tricky_dust_1_21_3(p: a::particle_dust::Ty, _cx: &mut Session) -> Result<ParticleB> {
-	Ok(ParticleB::Dust(b::particle_dust::Ty {
-		color: argb(p.red, p.green, p.blue),
-		scale: p.scale,
-	}))
-}
-
-pub fn tricky_dust_transition_1_21_3(
-	p: a::particle_dust_color_transition::Ty,
-	_cx: &mut Session,
-) -> Result<ParticleB> {
-	Ok(ParticleB::DustColorTransition(
-		b::particle_dust_color_transition::Ty {
-			from_color: argb(p.from_red, p.from_green, p.from_blue),
-			to_color: argb(p.to_red, p.to_green, p.to_blue),
-			scale: p.scale,
-		},
-	))
-}
-
-pub fn tricky_block_crumble_down_1_21_1(state: BlockState, _cx: &mut Session) -> Result<ParticleA> {
-	Ok(ParticleA::Block(BlockState(state_down(state.0))))
 }
 
 pub fn tricky_meta_entity(
@@ -804,28 +769,6 @@ pub fn tricky_respawn_1_21_3(
 	Ok(src.copy_metadata)
 }
 
-pub fn tricky_world_event_1_21_3(
-	src: &a::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if src.effect_id == 2001 {
-		state_up(src.data)
-	} else {
-		src.data
-	})
-}
-
-pub fn tricky_world_event_down_1_21_1(
-	src: &b::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if src.effect_id == 2001 {
-		state_down(src.data)
-	} else {
-		src.data
-	})
-}
-
 pub fn tricky_sound_1_21_3(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
 	Ok(sound(FROM, TO, holder))
 }
@@ -971,43 +914,6 @@ pub fn tricky_set_player_inventory_down_1_21_1(
 			state_id: 0,
 			slot: p.slot_id as i16,
 			item: slot_down(p.contents, cx)?,
-		},
-	)])
-}
-
-pub fn tricky_teleport_1_21_3(
-	p: a::play_to_client_packet_entity_teleport::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientB>> {
-	Ok(vec![ClientB::SyncEntityPosition(
-		b::play_to_client_packet_sync_entity_position::Ty {
-			entity_id: p.entity_id,
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			dx: 0.0,
-			dy: 0.0,
-			dz: 0.0,
-			yaw: angle(p.yaw),
-			pitch: angle(p.pitch),
-			on_ground: p.on_ground,
-		},
-	)])
-}
-
-pub fn tricky_sync_position_down_1_21_1(
-	p: b::play_to_client_packet_sync_entity_position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientA>> {
-	Ok(vec![ClientA::EntityTeleport(
-		a::play_to_client_packet_entity_teleport::Ty {
-			entity_id: p.entity_id,
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			yaw: to_angle(p.yaw),
-			pitch: to_angle(p.pitch),
-			on_ground: p.on_ground,
 		},
 	)])
 }

@@ -19,11 +19,11 @@ remaps!(Version::V1_21_5 => Version::V1_21_4 { late_sound_down_1_21_4: a::item_s
 
 blocks!(a => b, Version::V1_21_4 => Version::V1_21_5 {
 	multi_block: late_multi_block_up_1_21_5,
-	world_event: late_world_event_up_1_21_5, tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
+	tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
 });
 blocks!(b => a, Version::V1_21_5 => Version::V1_21_4 {
 	multi_block: late_multi_block_down_1_21_4,
-	world_event: late_world_event_down_1_21_4, tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
+	tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
 });
 
 statistics!(a => b, Version::V1_21_4 => Version::V1_21_5 { late_statistics_up_1_21_5 });

@@ -9,7 +9,7 @@ updated(ItemBlockPredicate) {
 updated(SlotComponent) {
 	updated(attribute_modifiers) {
 		updated(items) {
-			added(display, up: custom(late_attribute_display_up_1_21_6));
+			added(display, up: default);
 		};
 	};
 	updated(equippable) {
@@ -150,10 +150,6 @@ namespace(play) {
 			converted(records, up: custom(late_multi_block_up_1_21_6), down: custom(late_multi_block_down_1_21_5));
 		};
 
-		updated(packet_world_event) {
-			converted(data, up: custom(late_world_event_up_1_21_6), down: custom(late_world_event_down_1_21_5));
-		};
-
 		updated(packet_spawn_entity) {
 			converted(objectData, up: custom(late_object_data_up_1_21_6));
 		};
@@ -194,7 +190,7 @@ namespace(play) {
 namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
-			added(change_gamemode, down: custom(late_change_gamemode_down_1_21_5));
+			added(change_gamemode, down: match(self) { survival => (chat_command: "gamemode survival"); creative => (chat_command: "gamemode creative"); adventure => (chat_command: "gamemode adventure"); spectator => (chat_command: "gamemode spectator"); _ => drop; });
 			added(custom_click_action, down: drop);
 			converted(player_input, down: custom(late_player_input_down_1_21_5));
 		};

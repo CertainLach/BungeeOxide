@@ -5,7 +5,7 @@ updated(ItemSoundHolder, up: custom(late_sound_up_1_21_11), down: custom(late_so
 updated(DataComponentMatchers) {
 	updated(partialMatchers) {
 		updated(items) {
-			converted(type, up: (true: ./type), down: custom(late_matcher_type_down_1_21_9));
+			converted(type, up: (true: ./type), down: match(./type) { (true: $id) => ./$id; _ => drop; });
 		};
 	};
 };
@@ -78,11 +78,11 @@ namespace(play) {
 		};
 
 		updated(packet_initialize_world_border) {
-			converted(speed, up: ./speed / 50, down: custom(late_border_speed_down_1_21_9));
+			converted(speed, up: ./speed / 50, down: clamp(./speed, -184467440737095516, 184467440737095516) * 50);
 		};
 
 		updated(packet_world_border_lerp_size) {
-			converted(speed, up: ./speed / 50, down: custom(late_lerp_speed_down_1_21_9));
+			converted(speed, up: ./speed / 50, down: clamp(./speed, -184467440737095516, 184467440737095516) * 50);
 		};
 
 		updated(packet_declare_recipes) {
@@ -113,7 +113,7 @@ namespace(play) {
 		};
 
 		updated(packet_block_dig) {
-			converted(status, down: custom(late_dig_status_down_1_21_9));
+			converted(status, down: match(./status) { 7 => drop; _ => ./status; });
 		};
 	};
 };

@@ -253,14 +253,6 @@ pub fn tricky_finish_configuration_up_1_21_4(
 	Ok(out)
 }
 
-pub fn tricky_feature_flags_up_1_21_4(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigC>> {
-	Ok(vec![ConfigC::FeatureFlags(features(
-		p,
-		&[],
-		&["winter_drop"],
-	))])
-}
-
 pub fn tricky_feature_flags_down_1_21_3(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigB>> {
 	Ok(vec![ConfigB::FeatureFlags(features(
 		p,
@@ -573,28 +565,6 @@ pub fn tricky_multi_block_down_1_21_3(
 	_cx: &mut Session,
 ) -> Result<Vec<i32>> {
 	Ok(records(&src.records, state_down))
-}
-
-pub fn tricky_world_event_up_1_21_4(
-	src: &b::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if src.effect_id == 2001 {
-		state_up(src.data)
-	} else {
-		src.data
-	})
-}
-
-pub fn tricky_world_event_down_1_21_3(
-	src: &c::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(if src.effect_id == 2001 {
-		state_down(src.data)
-	} else {
-		src.data
-	})
 }
 
 pub fn tricky_sound_up_1_21_4(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {

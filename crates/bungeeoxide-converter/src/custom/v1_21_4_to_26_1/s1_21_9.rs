@@ -26,11 +26,11 @@ items!(b => a, Version::V1_21_9 => Version::V1_21_8 {
 
 blocks!(a => b, Version::V1_21_8 => Version::V1_21_9 {
 	multi_block: late_multi_block_up_1_21_9,
-	world_event: late_world_event_up_1_21_9, tool: late_tool_up_1_21_9, predicate: late_predicate_up_1_21_9,
+	tool: late_tool_up_1_21_9, predicate: late_predicate_up_1_21_9,
 });
 blocks!(b => a, Version::V1_21_9 => Version::V1_21_8 {
 	multi_block: late_multi_block_down_1_21_8,
-	world_event: late_world_event_down_1_21_8, tool: late_tool_down_1_21_8, predicate: late_predicate_down_1_21_8,
+	tool: late_tool_down_1_21_8, predicate: late_predicate_down_1_21_8,
 });
 
 entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { object: late_object_data_up_1_21_9, equippable: late_equip_entities_up_1_21_9, });
@@ -112,62 +112,6 @@ pub fn late_block_entity_data_down_1_21_8(
 			None => v.data,
 		},
 	))
-}
-
-pub fn late_profile_up_1_21_9(
-	v: a::slot_component_profile::Ty,
-	_cx: &mut Session,
-) -> Result<b::slot_component::Ty> {
-	let properties = v
-		.properties
-		.into_iter()
-		.map(|p| b::game_profile_property::Ty {
-			name: p.name,
-			value: p.value,
-			signature: p.signature,
-		})
-		.collect();
-	Ok(b::slot_component::Ty::Profile(Box::new(
-		b::resolvable_profile::Ty {
-			anon: b::resolvable_profile_anon::Ty::Partial(b::partial_resolvable_profile::Ty {
-				name: v.name,
-				uuid: v.uuid,
-				properties,
-			}),
-			skin_patch: b::player_skin_patch::Ty {
-				body: None,
-				cape: None,
-				elytra: None,
-				model: None,
-			},
-		},
-	)))
-}
-
-pub fn late_profile_down_1_21_8(
-	v: b::resolvable_profile::Ty,
-	_cx: &mut Session,
-) -> Result<a::slot_component::Ty> {
-	let (name, uuid, properties) = match v.anon {
-		b::resolvable_profile_anon::Ty::Partial(p) => (p.name, p.uuid, p.properties),
-		b::resolvable_profile_anon::Ty::Complete(p) => (Some(p.name), Some(p.uuid), p.properties),
-		b::resolvable_profile_anon::Ty::Default(_) => (None, None, Vec::new()),
-	};
-	let properties = properties
-		.into_iter()
-		.map(|p| a::slot_component_profile_properties_items::Ty {
-			name: p.name,
-			value: p.value,
-			signature: p.signature,
-		})
-		.collect();
-	Ok(a::slot_component::Ty::Profile(Box::new(
-		a::slot_component_profile::Ty {
-			name,
-			uuid,
-			properties,
-		},
-	)))
 }
 
 fn velocity_up(v: &a::vec3i16::Ty) -> Vec<u8> {

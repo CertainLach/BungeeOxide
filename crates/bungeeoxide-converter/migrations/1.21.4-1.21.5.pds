@@ -89,25 +89,6 @@ namespace(play) {
 			converted(speed);
 		};
 
-		updated(packet_move_minecart) {
-			updated(steps) {
-				updated(items) {
-					updated(position) {
-						converted(x);
-						converted(y);
-						converted(z);
-					};
-					updated(movement) {
-						converted(x);
-						converted(y);
-						converted(z);
-					};
-					converted(yaw);
-					converted(pitch);
-				};
-			};
-		};
-
 		updated(packet_map_chunk) {
 			converted(heightmaps, up: custom(late_heightmaps_up_1_21_5), down: custom(late_heightmaps_down_1_21_4));
 		};
@@ -176,10 +157,6 @@ namespace(play) {
 
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_1_21_5), down: custom(late_multi_block_down_1_21_4));
-		};
-
-		updated(packet_world_event) {
-			converted(data, up: custom(late_world_event_up_1_21_5), down: custom(late_world_event_down_1_21_4));
 		};
 
 		updated(packet_declare_recipes) {

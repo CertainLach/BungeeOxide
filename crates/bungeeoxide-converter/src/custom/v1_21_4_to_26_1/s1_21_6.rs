@@ -23,11 +23,11 @@ items!(b => a, Version::V1_21_6 => Version::V1_21_5 {
 
 blocks!(a => b, Version::V1_21_5 => Version::V1_21_6 {
 	multi_block: late_multi_block_up_1_21_6,
-	world_event: late_world_event_up_1_21_6, tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
+	tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
 });
 blocks!(b => a, Version::V1_21_6 => Version::V1_21_5 {
 	multi_block: late_multi_block_down_1_21_5,
-	world_event: late_world_event_down_1_21_5, tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
+	tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
 });
 
 entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, equippable: late_equip_entities_up_1_21_6, });
@@ -66,13 +66,6 @@ pub fn late_registry_data_up_1_21_6(
 		}
 	});
 	Ok(vec![b::configuration_to_client_packet::Ty::RegistryData(p)])
-}
-
-pub fn late_attribute_display_up_1_21_6(
-	_v: &a::slot_component_attribute_modifiers_items::Ty,
-	_cx: &mut Session,
-) -> Result<b::slot_component_attribute_modifiers_items_display::Ty> {
-	Ok(b::slot_component_attribute_modifiers_items_display::Ty::default)
 }
 
 pub fn late_shearing_sound_up_1_21_6(
@@ -172,23 +165,6 @@ pub fn late_player_input_down_1_21_5(
 	}
 	out.push(a::play_to_server_packet::Ty::PlayerInput(p));
 	Ok(out)
-}
-
-pub fn late_change_gamemode_down_1_21_5(
-	p: b::play_to_server_packet_change_gamemode::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	use b::play_to_server_packet_change_gamemode::Ty as Mode;
-	let mode = match p {
-		Mode::Survival => "survival",
-		Mode::Creative => "creative",
-		Mode::Adventure => "adventure",
-		Mode::Spectator => "spectator",
-		Mode::Default(_) => return Ok(vec![]),
-	};
-	Ok(vec![a::play_to_server_packet::Ty::ChatCommand(format!(
-		"gamemode {mode}"
-	))])
 }
 
 untrusted_step!(late_untrusted_up_1_21_6: a => b, Version::V1_21_5 => Version::V1_21_6, slots::late_to_slot_1_21_5, slots::late_to_untrusted_1_21_6);

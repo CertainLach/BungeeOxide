@@ -1,13 +1,16 @@
+fn(channel, v) => i32(clamp(v * 255.0, 0.0, 255.0));
+fn(argb, r, g, b) => channel(r) * 65536 + channel(g) * 256 + channel(b) - 16777216;
+
 updated(EntityMetadataPaintingVariant) {
 	added(title, up: none);
 	added(author, up: none);
 };
 
 updated(Particle) {
-	added(block_crumble, down: custom(tricky_block_crumble_down_1_21_1));
+	added(block_crumble, down: (block: converted(self)));
 	added(trail, down: (entity_effect: ./color));
-	converted(dust, up: custom(tricky_dust_1_21_3), down: (red: f32(u32(./color) / 65536 % 256) / 255.0, green: f32(u32(./color) / 256 % 256) / 255.0, blue: f32(u32(./color) % 256) / 255.0, scale: ./scale));
-	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: (fromRed: f32(u32(./fromColor) / 65536 % 256) / 255.0, fromGreen: f32(u32(./fromColor) / 256 % 256) / 255.0, fromBlue: f32(u32(./fromColor) % 256) / 255.0, scale: ./scale, toRed: f32(u32(./toColor) / 65536 % 256) / 255.0, toGreen: f32(u32(./toColor) / 256 % 256) / 255.0, toBlue: f32(u32(./toColor) % 256) / 255.0));
+	converted(dust, up: (color: argb(./red, ./green, ./blue), scale: ./scale), down: (red: f32(u32(./color) / 65536 % 256) / 255.0, green: f32(u32(./color) / 256 % 256) / 255.0, blue: f32(u32(./color) % 256) / 255.0, scale: ./scale));
+	converted(dust_color_transition, up: (fromColor: argb(./fromRed, ./fromGreen, ./fromBlue), toColor: argb(./toRed, ./toGreen, ./toBlue), scale: ./scale), down: (fromRed: f32(u32(./fromColor) / 65536 % 256) / 255.0, fromGreen: f32(u32(./fromColor) / 256 % 256) / 255.0, fromBlue: f32(u32(./fromColor) % 256) / 255.0, scale: ./scale, toRed: f32(u32(./toColor) / 65536 % 256) / 255.0, toGreen: f32(u32(./toColor) / 256 % 256) / 255.0, toBlue: f32(u32(./toColor) % 256) / 255.0));
 };
 
 updated(Slot) {
@@ -18,7 +21,7 @@ updated(Slot) {
 
 updated(SlotComponent) {
 	added(consumable, down: drop);
-	added(damage_resistant, down: custom(tricky_damage_resistant_down_1_21_1));
+	added(damage_resistant, down: match(strip(self, "minecraft:")) { "is_fire" => fire_resistant; _ => drop; });
 	added(death_protection, down: drop);
 	added(enchantable, down: drop);
 	added(equippable, down: drop);
@@ -87,7 +90,7 @@ namespace(configuration) {
 			converted(registry_data, up: custom(tricky_registry_data_1_21_3), down: custom(tricky_registry_data_down_1_21_1));
 			converted(finish_configuration, up: custom(tricky_finish_configuration_1_21_3));
 			converted(tags, up: custom(tricky_config_tags_1_21_3), down: custom(tricky_config_tags_down_1_21_1));
-			converted(feature_flags, up: custom(tricky_feature_flags_1_21_3), down: custom(tricky_feature_flags_down_1_21_1));
+			converted(feature_flags, up: for(self) { ["bundle", "minecraft:bundle"] => drop; $flag => ./$flag; }, down: custom(tricky_feature_flags_down_1_21_1));
 		};
 	};
 };
@@ -126,13 +129,13 @@ namespace(play) {
 			added(recipe_book_settings, down: custom(tricky_recipe_book_settings_down_1_21_1));
 			added(set_cursor_item, down: custom(tricky_set_cursor_item_down_1_21_1));
 			added(set_player_inventory, down: custom(tricky_set_player_inventory_down_1_21_1));
-			added(sync_entity_position, down: custom(tricky_sync_position_down_1_21_1));
+			added(sync_entity_position, down: (entity_teleport: (entityId: ./entityId, x: ./x, y: ./y, z: ./z, yaw: i8(i32(floor(./yaw * 256.0 / 360.0))), pitch: i8(i32(floor(./pitch * 256.0 / 360.0))), onGround: ./onGround)));
 			removed(unlock_recipes, up: drop);
 			converted(declare_recipes, up: custom(tricky_declare_recipes_1_21_3), down: custom(tricky_declare_recipes_down_1_21_1));
 			converted(tags, up: custom(tricky_play_tags_1_21_3), down: custom(tricky_play_tags_down_1_21_1));
 			converted(set_slot, up: custom(tricky_set_slot_1_21_3), down: custom(tricky_set_slot_down_1_21_1));
 			converted(window_items, up: custom(tricky_window_items_1_21_3), down: custom(tricky_window_items_down_1_21_1));
-			converted(entity_teleport, up: custom(tricky_teleport_1_21_3), down: custom(tricky_teleport_down_1_21_1));
+			converted(entity_teleport, up: (sync_entity_position: (entityId: ./entityId, x: ./x, y: ./y, z: ./z, dx: 0.0, dy: 0.0, dz: 0.0, yaw: f32(./yaw) * 360.0 / 256.0, pitch: f32(./pitch) * 360.0 / 256.0, onGround: ./onGround)), down: custom(tricky_teleport_down_1_21_1));
 			converted(explosion, up: custom(tricky_explosion_1_21_3), down: custom(tricky_explosion_down_1_21_1));
 			converted(craft_recipe_response, up: drop, down: drop);
 			hooked(entity_destroy, up: custom(tricky_destroy), down: custom(tricky_destroy));
@@ -210,10 +213,6 @@ namespace(play) {
 		};
 
 		updated(packet_unload_chunk, up: custom(tricky_unload_chunk_1_21_3));
-
-		updated(packet_world_event) {
-			converted(data, up: custom(tricky_world_event_1_21_3), down: custom(tricky_world_event_down_1_21_1));
-		};
 
 		updated(packet_login) {
 			converted(entityId, up: custom(tricky_login_entity_1_21_3), down: custom(tricky_login_entity_down_1_21_1));

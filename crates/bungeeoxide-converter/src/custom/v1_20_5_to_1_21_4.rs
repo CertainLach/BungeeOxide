@@ -399,10 +399,6 @@ fn is_minecart(ty: Option<&str>) -> bool {
 	ty.is_some_and(|t| t.ends_with("minecart"))
 }
 
-fn angle(v: i8) -> f32 {
-	v as f32 * 360.0 / 256.0
-}
-
 fn to_angle(v: f32) -> i8 {
 	(v * 256.0 / 360.0).floor() as i32 as i8
 }

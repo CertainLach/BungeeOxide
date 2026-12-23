@@ -24,11 +24,11 @@ items!(b => a, Version::V26_2 => Version::V26_1 {
 
 blocks!(a => b, Version::V26_1 => Version::V26_2 {
 	multi_block: late_multi_block_up_26_2,
-	world_event: late_world_event_up_26_2, tool: late_tool_up_26_2, predicate: late_predicate_up_26_2,
+	tool: late_tool_up_26_2, predicate: late_predicate_up_26_2,
 });
 blocks!(b => a, Version::V26_2 => Version::V26_1 {
 	multi_block: late_multi_block_down_26_1,
-	world_event: late_world_event_down_26_1, tool: late_tool_down_26_1, predicate: late_predicate_down_26_1,
+	tool: late_tool_down_26_1, predicate: late_predicate_down_26_1,
 });
 
 entities!(a => b, Version::V26_1 => Version::V26_2 { object: object_data_up_26_2, equippable: late_equip_entities_up_26_2, });
@@ -98,42 +98,6 @@ pub fn late_meta_key_down_26_1(e: &b::entity_metadata_entry::Ty, cx: &mut Sessio
 		16 | 17 => Err(Error::Dropped),
 		k => Ok(k - 2),
 	}
-}
-
-fn color_up(c: i32) -> Option<i32> {
-	(0..16).contains(&c).then_some(c)
-}
-
-fn color_down(c: Option<i32>) -> i32 {
-	c.unwrap_or(21)
-}
-
-pub fn late_team_add_up_26_2(
-	v: &a::play_to_client_packet_teams_mode_add::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	Ok(color_up(v.formatting))
-}
-
-pub fn late_team_change_up_26_2(
-	v: &a::play_to_client_packet_teams_mode_change::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	Ok(color_up(v.formatting))
-}
-
-pub fn late_team_add_down_26_1(
-	v: &b::play_to_client_packet_teams_mode_add::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(color_down(v.formatting))
-}
-
-pub fn late_team_change_down_26_1(
-	v: &b::play_to_client_packet_teams_mode_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(color_down(v.formatting))
 }
 
 #[derive(Default)]

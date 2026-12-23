@@ -7,7 +7,7 @@ use super::tags::Derived;
 use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
-use crate::custom::ids::{BlockState, ItemId};
+use crate::custom::ids::ItemId;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
 use crate::generated::convert::{RegistryKey, Root, Version, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
@@ -33,11 +33,11 @@ items!(b => a, Version::V26_4 => Version::V26_3 {
 
 blocks!(a => b, Version::V26_3 => Version::V26_4 {
 	multi_block: late_multi_block_up_26_4,
-	world_event: late_world_event_up_26_4, tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
+	tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
 });
 blocks!(b => a, Version::V26_4 => Version::V26_3 {
 	multi_block: late_multi_block_down_26_3,
-	world_event: late_world_event_down_26_3, tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
+	tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
 });
 
 entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
@@ -285,8 +285,6 @@ pub fn late_play_payload_up_26_4(
 	Ok(vec![b::play_to_server_packet::Ty::CustomPayload(v)])
 }
 
-const AIR: i32 = 0;
-
 #[derive(Default)]
 struct Knockback {
 	pending: Option<(f64, f64, f64)>,
@@ -302,137 +300,44 @@ pub fn late_entity_motion_down_26_3(
 	Ok(Vec::new())
 }
 
-fn particle_vessel_up(p: &a::particle::Ty, cx: &mut Session) -> Result<b::particle::Ty> {
-	let packet = a::play_to_client_packet::Ty::WorldParticles(
-		a::play_to_client_packet_world_particles::Ty {
-			particle: p.clone(),
-			long_distance: false,
-			always_show: false,
-			x: 0.0,
-			y: 0.0,
-			z: 0.0,
-			offset_x: 0.0,
-			offset_y: 0.0,
-			offset_z: 0.0,
-			x_max_speed: 0.0,
-			y_max_speed: 0.0,
-			z_max_speed: 0.0,
-			amount: 0,
-			randomization_type:
-				a::play_to_client_packet_world_particles_randomization_type::Ty::default,
-		},
-	);
-	match shared::via_step(OLD, NEW, Root::PlayToClient, packet, cx)? {
-		b::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),
-		_ => Err(Error::Dropped),
-	}
-}
+type ExplosionOld = a::play_to_client_packet_explosion::Ty;
+type ExplosionNew = b::play_to_client_packet_explosion::Ty;
 
-fn particle_vessel_down(p: &b::particle::Ty, cx: &mut Session) -> Result<a::particle::Ty> {
-	let packet = b::play_to_client_packet::Ty::WorldParticles(
-		b::play_to_client_packet_world_particles::Ty {
-			particle: p.clone(),
-			long_distance: false,
-			always_show: false,
-			x: 0.0,
-			y: 0.0,
-			z: 0.0,
-			offset_x: 0.0,
-			offset_y: 0.0,
-			offset_z: 0.0,
-			x_max_speed: 0.0,
-			y_max_speed: 0.0,
-			z_max_speed: 0.0,
-			amount: 0,
-			randomization_type:
-				b::play_to_client_packet_world_particles_randomization_type::Ty::default,
-		},
-	);
-	match shared::via_step(NEW, OLD, Root::PlayToClient, packet, cx)? {
-		a::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),
-		_ => Err(Error::Dropped),
-	}
-}
-
-pub fn late_explosion_up_26_4(
-	v: a::play_to_client_packet_explosion::Ty,
+pub fn late_explosion_motion_up_26_4(
+	v: ExplosionOld,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let mut out = Vec::new();
-	if let (Some(k), Some(entity_id)) = (&v.player_knockback, world::world(cx).player) {
-		out.push(b::play_to_client_packet::Ty::AddEntityMotion(
-			b::play_to_client_packet_add_entity_motion::Ty {
-				entity_id,
-				impulse: lp_vec3(k.x, k.y, k.z),
-			},
-		));
-	}
-	let mut block_particles = Vec::new();
-	for e in &v.block_particles {
-		let Ok(particle) = particle_vessel_up(&e.data.particle, cx) else {
-			continue;
-		};
-		block_particles.push(b::play_to_client_explosion_particle_entry::Ty {
-			data: b::play_to_client_explosion_particle_info::Ty {
-				particle,
-				scaling: e.data.scaling,
-				speed: e.data.speed,
-			},
-			weight: e.weight,
-		});
-	}
-	out.push(b::play_to_client_packet::Ty::Explosion(
-		b::play_to_client_packet_explosion::Ty {
-			center: v.center,
-			radius: v.radius,
-			block_count: v.block_count,
-			explosion_particle: particle_vessel_up(&v.explosion_particle, cx).ok(),
-			sound: if v.play_sound {
-				sound_up(&v.sound)
-			} else {
-				None
-			},
-			block_particles,
-		},
-	));
-	Ok(out)
-}
-
-pub fn late_explosion_down_26_3(
-	v: b::play_to_client_packet_explosion::Ty,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let knockback = cx.state::<Knockback>().pending.take();
-	let explosion_particle = match &v.explosion_particle {
-		Some(p) => particle_vessel_down(p, cx).unwrap_or(a::particle::Ty::Explosion),
-		None => a::particle::Ty::Block(BlockState(AIR)),
+	let (Some(k), Some(entity_id)) = (&v.player_knockback, world::world(cx).player) else {
+		return Ok(vec![]);
 	};
-	let mut block_particles = Vec::new();
-	for e in &v.block_particles {
-		let Ok(particle) = particle_vessel_down(&e.data.particle, cx) else {
-			continue;
-		};
-		block_particles.push(a::play_to_client_explosion_particle_entry::Ty {
-			data: a::play_to_client_explosion_particle_info::Ty {
-				particle,
-				scaling: e.data.scaling,
-				speed: e.data.speed,
-			},
-			weight: e.weight,
-		});
-	}
-	Ok(vec![a::play_to_client_packet::Ty::Explosion(
-		a::play_to_client_packet_explosion::Ty {
-			center: v.center,
-			radius: v.radius,
-			block_count: v.block_count,
-			player_knockback: knockback.map(|(x, y, z)| a::vec3f64::Ty { x, y, z }),
-			explosion_particle,
-			play_sound: v.sound.is_some(),
-			sound: sound_down(&v.sound),
-			block_particles,
+	Ok(vec![b::play_to_client_packet::Ty::AddEntityMotion(
+		b::play_to_client_packet_add_entity_motion::Ty {
+			entity_id,
+			impulse: lp_vec3(k.x, k.y, k.z),
 		},
 	)])
+}
+
+pub fn late_explosion_knockback_down_26_3(
+	_v: &ExplosionNew,
+	cx: &mut Session,
+) -> Result<Option<a::vec3f64::Ty>> {
+	let knockback = cx.state::<Knockback>().pending.take();
+	Ok(knockback.map(|(x, y, z)| a::vec3f64::Ty { x, y, z }))
+}
+
+pub fn late_explosion_sound_up_26_4(
+	v: &ExplosionOld,
+	_cx: &mut Session,
+) -> Result<Option<b::item_sound_holder::Ty>> {
+	Ok(v.play_sound.then(|| sound_up(&v.sound)).flatten())
+}
+
+pub fn late_explosion_sound_down_26_3(
+	v: &ExplosionNew,
+	_cx: &mut Session,
+) -> Result<a::item_sound_holder::Ty> {
+	Ok(sound_down(&v.sound))
 }
 
 fn delta_up(d: pds_entityDelta::Ty) -> pds_vecDelta::Ty {

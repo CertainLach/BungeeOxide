@@ -71,7 +71,7 @@ updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
 			updated(properties) {
-				removed(brigadier_string, up: custom(late_parser_string_up_26_4));
+				removed(brigadier_string, up: match(self) { SINGLE_WORD => minecraft_word; QUOTABLE_PHRASE => minecraft_quoted_string; GREEDY_PHRASE => minecraft_greedy_string; _ => unsupported; });
 				removed(minecraft_resource_key, up: (minecraft_resource: self));
 				removed(minecraft_resource_or_tag_key, up: (minecraft_resource_or_tag: self));
 				added(minecraft_word, down: (brigadier_string: SINGLE_WORD));
@@ -168,7 +168,7 @@ namespace(play) {
 
 		updated(packet) {
 			added(add_entity_motion, down: custom(late_entity_motion_down_26_3));
-			converted(explosion, up: custom(late_explosion_up_26_4), down: custom(late_explosion_down_26_3));
+			converted(explosion, up: [custom(late_explosion_motion_up_26_4), converted(self)]);
 			converted(rel_entity_move, up: custom(late_rel_move_up_26_4), down: custom(late_rel_move_down_26_3));
 			converted(entity_move_look, up: custom(late_move_look_up_26_4), down: custom(late_move_look_down_26_3));
 			converted(sync_entity_position, up: custom(late_sync_position_up_26_4), down: custom(late_sync_position_down_26_3));
@@ -193,6 +193,16 @@ namespace(play) {
 			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
+		updated(packet_explosion) {
+			removed(playerKnockback, down: custom(late_explosion_knockback_down_26_3));
+			converted(explosionParticle, up: converted(./explosionParticle), down: match(./explosionParticle) {
+				none => (block: 0);
+				$particle => converted(./$particle, missing: explosion);
+			});
+			converted(sound, up: custom(late_explosion_sound_up_26_4), down: custom(late_explosion_sound_down_26_3));
+			removed(playSound, down: match(./sound) { none => false; _ => true; });
+		};
+
 		updated(packet_open_window) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 8)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: custom(late_menu_down_26_3));
 		};
@@ -203,7 +213,6 @@ namespace(play) {
 
 		updated(packet_world_event) {
 			converted(effectId, down: match(./effectId) { 1055 => 1045; 1056 => 1040; 1057 => 1041; 1058 => 1041; $v => ./$v; });
-			converted(data, up: custom(late_world_event_up_26_4), down: custom(late_world_event_down_26_3));
 		};
 
 		updated(packet_declare_recipes) {

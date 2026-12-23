@@ -45,7 +45,7 @@ namespace(configuration) {
 			converted(registry_data, up: custom(tricky_registry_data_up_1_21_4), down: custom(tricky_registry_data_down_1_21_3));
 			converted(finish_configuration, up: custom(tricky_finish_configuration_up_1_21_4));
 			converted(tags, up: custom(tricky_config_tags_up_1_21_4), down: custom(tricky_config_tags_down_1_21_3));
-			converted(feature_flags, up: custom(tricky_feature_flags_up_1_21_4), down: custom(tricky_feature_flags_down_1_21_3));
+			converted(feature_flags, up: for(self) { ["winter_drop", "minecraft:winter_drop"] => drop; $flag => ./$flag; }, down: custom(tricky_feature_flags_down_1_21_3));
 		};
 	};
 
@@ -113,10 +113,6 @@ namespace(play) {
 
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(tricky_multi_block_up_1_21_4), down: custom(tricky_multi_block_down_1_21_3));
-		};
-
-		updated(packet_world_event) {
-			converted(data, up: custom(tricky_world_event_up_1_21_4), down: custom(tricky_world_event_down_1_21_3));
 		};
 
 		updated(packet_login, down: custom(tricky_login_down_1_21_3));
