@@ -6626,6 +6626,27 @@ tags(damage_type) => (
 	no_knockback: [explosion, player_explosion, bad_respawn_point],
 );
 
+registry(entity_type, keys: true) => (
+	display: (
+		extends: entity,
+		transformation_interpolation_start_delta_ticks: int,
+		transformation_interpolation_duration: int,
+		pos_rot_interpolation_duration: int,
+		translation: vector3,
+		scale: vector3,
+		left_rotation: quaternion,
+		right_rotation: quaternion,
+		billboard_render_constraints: byte,
+		brightness_override: int,
+		view_range: float,
+		shadow_radius: float,
+		shadow_strength: float,
+		width: float,
+		height: float,
+		glow_color_override: int,
+	),
+);
+
 registry(trim_pattern) => (
 	coast: (
 		template_item: "minecraft:coast_armor_trim_smithing_template",

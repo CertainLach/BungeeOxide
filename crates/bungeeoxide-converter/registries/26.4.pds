@@ -9404,6 +9404,18 @@ tags(damage_type) => (
 
 tags(block_sound_set) => (sounds_wooden: [wood, nether_wood, stem, cherry_wood, bamboo_wood]);
 
+registry(entity_type, keys: true) => (
+	frostbite: zombie,
+	ice_ball: throwable_item_projectile,
+	zombie: (
+		extends: mob,
+		baby: boolean,
+		special_type: int,
+		drowned_conversion: boolean,
+		frostbite_conversion: boolean,
+	),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (grass_color: "#90814d", foliage_color: "#9e814d", water_color: "#3f76e4"),

@@ -8073,6 +8073,28 @@ tags(timeline) => (
 	universal: [villager_schedule],
 );
 
+registry(entity_type, keys: true) => (
+	abstract_nautilus: (extends: tamable_animal, dash: boolean),
+	avatar: (
+		extends: living_entity,
+		player_main_hand: humanoid_arm,
+		player_mode_customisation: byte,
+	),
+	bee: (extends: ageable_mob, flags: byte, anger_end_time: long),
+	camel_husk: camel,
+	nautilus: abstract_nautilus,
+	parched: mob,
+	wolf: (
+		extends: tamable_animal,
+		interested: boolean,
+		collar_color: int,
+		anger_end_time: long,
+		variant: wolf_variant,
+		sound_variant: wolf_sound_variant,
+	),
+	zombie_nautilus: (extends: abstract_nautilus, variant: zombie_nautilus_variant),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (grass_color: "#90814d", foliage_color: "#9e814d", water_color: "#3f76e4"),

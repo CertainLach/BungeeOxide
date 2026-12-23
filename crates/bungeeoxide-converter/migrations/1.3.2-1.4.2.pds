@@ -86,3 +86,14 @@ registry(item) {
 	added(spawn_egg(metadata: 65..66), down: spawn_egg(metadata: 90));
 	added(wooden_button, down: stone_button);
 };
+
+registry(entity_type) {
+	added(bat, down: chicken);
+	added(witch, down: blaze);
+	added(wither, down: ghast);
+};
+
+registry(object) {
+	added(item_frame, down: drop);
+	added(wither_skull, down: small_fireball);
+};

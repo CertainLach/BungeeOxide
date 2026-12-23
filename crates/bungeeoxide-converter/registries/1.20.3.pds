@@ -6997,6 +6997,26 @@ tags(entity_type) => (
 
 tags(damage_type) => (can_break_armor_stand: [player_attack, player_explosion]);
 
+registry(entity_type, keys: true) => (
+	abstract_minecart: (
+		extends: vehicle_entity,
+		display_block: int,
+		display_offset: int,
+		custom_display: boolean,
+	),
+	boat: (
+		extends: vehicle_entity,
+		type: int,
+		paddle_left: boolean,
+		paddle_right: boolean,
+		bubble_time: int,
+	),
+	breeze: mob,
+	tnt: (extends: entity, fuse: int, block_state: block_state),
+	vehicle_entity: (extends: entity, hurt: int, hurtdir: int, damage: float),
+	wind_charge: entity,
+);
+
 registry(trim_pattern) => (
 	coast: (
 		template_item: "minecraft:coast_armor_trim_smithing_template",

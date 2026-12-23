@@ -7275,6 +7275,47 @@ tags(banner_pattern) => (
 	"pattern_item/field_masoned": [bricks],
 );
 
+registry(entity_type, keys: true) => (
+	abstract_arrow: (extends: entity, flags: byte, pierce_level: byte, in_ground: boolean),
+	abstract_boat: (
+		extends: vehicle_entity,
+		paddle_left: boolean,
+		paddle_right: boolean,
+		bubble_time: int,
+	),
+	acacia_boat: abstract_boat,
+	acacia_chest_boat: abstract_boat,
+	bamboo_chest_raft: abstract_boat,
+	bamboo_raft: abstract_boat,
+	birch_boat: abstract_boat,
+	birch_chest_boat: abstract_boat,
+	cherry_boat: abstract_boat,
+	cherry_chest_boat: abstract_boat,
+	creaking: (extends: mob, can_move: boolean, is_active: boolean),
+	creaking_transient: creaking,
+	dark_oak_boat: abstract_boat,
+	dark_oak_chest_boat: abstract_boat,
+	dolphin: (
+		extends: ageable_mob,
+		treasure_pos: block_pos,
+		got_fish: boolean,
+		moistness_level: int,
+	),
+	glow_squid: (extends: ageable_mob, dark_ticks_remaining: int),
+	jungle_boat: abstract_boat,
+	jungle_chest_boat: abstract_boat,
+	mangrove_boat: abstract_boat,
+	mangrove_chest_boat: abstract_boat,
+	oak_boat: abstract_boat,
+	oak_chest_boat: abstract_boat,
+	pale_oak_boat: abstract_boat,
+	pale_oak_chest_boat: abstract_boat,
+	salmon: (extends: abstract_fish, type: string),
+	spruce_boat: abstract_boat,
+	spruce_chest_boat: abstract_boat,
+	squid: ageable_mob,
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (

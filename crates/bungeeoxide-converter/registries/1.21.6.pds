@@ -7438,6 +7438,13 @@ tags(entity_type) => (
 
 tags(dialog) => (pause_screen_additions: [], quick_actions: []);
 
+registry(entity_type, keys: true) => (
+	hanging_entity: (extends: entity, direction: direction),
+	happy_ghast: (extends: ageable_mob, is_leash_holder: boolean, stays_still: boolean),
+	item_frame: (extends: hanging_entity, item: item_stack, rotation: int),
+	painting: (extends: hanging_entity, painting_variant: painting_variant),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		downfall: 0.0,

@@ -7529,6 +7529,32 @@ tags(damage_type) => (
 	),
 );
 
+registry(entity_type, keys: true) => (
+	abstract_minecart: (
+		extends: vehicle_entity,
+		custom_display_block: optional_block_state,
+		display_offset: int,
+	),
+	chicken: (extends: ageable_mob, variant: chicken_variant),
+	cow: (extends: ageable_mob, variant: cow_variant),
+	dolphin: (extends: ageable_mob, got_fish: boolean, moistness_level: int),
+	experience_orb: (extends: entity, value: int),
+	lingering_potion: throwable_item_projectile,
+	mooshroom: (extends: ageable_mob, type: int),
+	pig: (extends: ageable_mob, boost_time: int, variant: pig_variant),
+	splash_potion: throwable_item_projectile,
+	strider: (extends: ageable_mob, boost_time: int, suffocating: boolean),
+	turtle: (extends: ageable_mob, has_egg: boolean, laying_egg: boolean),
+	wolf: (
+		extends: tamable_animal,
+		interested: boolean,
+		collar_color: int,
+		remaining_anger_time: int,
+		variant: wolf_variant,
+		sound_variant: wolf_sound_variant,
+	),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		downfall: 0.0,

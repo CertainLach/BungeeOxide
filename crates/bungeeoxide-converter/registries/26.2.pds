@@ -8807,6 +8807,13 @@ tags(damage_type) => (
 	],
 );
 
+registry(entity_type, keys: true) => (
+	abstract_cube_mob: (extends: ageable_mob, size: int),
+	magma_cube: abstract_cube_mob,
+	slime: abstract_cube_mob,
+	sulfur_cube: (extends: abstract_cube_mob, max_fuse: int, from_bucket: boolean),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (grass_color: "#90814d", foliage_color: "#9e814d", water_color: "#3f76e4"),

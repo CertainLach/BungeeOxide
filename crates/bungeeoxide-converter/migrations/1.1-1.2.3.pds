@@ -93,3 +93,12 @@ registry(item) {
 	added(sapling(metadata: 3), down: sapling);
 	added(stonebrick(metadata: 3), down: stonebrick);
 };
+
+registry(entity_type) {
+	added(iron_golem, down: snow_golem);
+	added(ocelot, down: wolf);
+};
+
+registry(object) {
+	added(experience_bottle, down: snowball);
+};

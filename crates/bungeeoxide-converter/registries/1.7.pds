@@ -773,9 +773,6 @@ registry(entity_type, keys: true) => (
 		last_output: string,
 	),
 	creeper: (extends: mob, swell_dir: byte(16), is_powered: byte, is_ignited: byte),
-	egg: entity,
-	falling_dragon_egg: falling_block,
-	fishing_bobber: entity,
 	horse: (
 		extends: ageable_mob,
 		chest_flags: int(16),

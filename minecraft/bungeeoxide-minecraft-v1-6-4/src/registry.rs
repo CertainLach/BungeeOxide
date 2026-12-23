@@ -5,3 +5,7 @@ pub use ::bungeeoxide_minecraft_v1_6_1::registry::BLOCK;
 pub use ::bungeeoxide_minecraft_v1_6_1::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v1_0_1::registry::POTION;
+
+pub use ::bungeeoxide_minecraft_v1_6_1::registry::ENTITY_TYPE;
+
+pub use ::bungeeoxide_minecraft_v1_6_1::registry::OBJECT;

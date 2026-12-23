@@ -1,5 +1,4 @@
-import { BOXES, COMMON, ENTITIES, KEYS, RELEASES, RENAMED, SERIALIZERS, SHARED, UNLISTED } from "./entity-keys/names.ts";
-import { parseContents, stringsOf } from "./registry-contents.ts";
+import { BOXES, COMMON, ENTITIES, KEYS, RELEASES, RENAMED, SERIALIZERS, SHARED, TYPES, UNLISTED } from "./entity-keys/names.ts";
 import { canonicalNames, compareVersions, parseLists, readIfExists, update } from "./registry-lists.ts";
 import { Doc, format } from "./registry-syntax.ts";
 
@@ -12,6 +11,7 @@ type Canonical = (name: string) => string;
 
 const MAPPED = "1.14.4";
 const LISTED = "1.19.4";
+const REFERENCES = "26.3";
 const HEAD = "registry(entity_type, keys: true) => (";
 
 const before = (a: string, b: string) => compareVersions(a, b) < 0;
@@ -78,8 +78,11 @@ export function tableOf(version: string, found: Vanilla, mappings: Mappings | un
 	const mapped = [...mappings?.classes ?? []].find(([, name]) => name.endsWith(".EntityDataSerializers"))?.[0];
 	const listed = serializerNames(version, serializers.length);
 	const typeName = (type: string) => {
-		const name = mapped ? mappings!.fields.get(`${mapped} ${type}`)!.toLowerCase() : listed[serializers.indexOf(type)] ?? type.toLowerCase();
-		return name === "block_state" && before(version, LISTED) ? "optional_block_state" : name;
+		const field = mapped ? mappings!.fields.get(`${mapped} ${type}`)! : mappings ? type : listed[serializers.indexOf(type)] ?? type;
+		const name = field.toLowerCase();
+		if (name === "block_state" && before(version, LISTED)) return "optional_block_state";
+		if (name === "optional_living_entity_reference" && before(version, REFERENCES)) return "optional_uuid";
+		return TYPES[name] ?? name;
 	};
 	for (const [c, name] of names) {
 		const given = classes[c].keys;
@@ -163,20 +166,13 @@ async function main([cache, lists, aliases]: string[]) {
 	for (const [i, version] of versions.entries()) {
 		const text = readIfExists(`${lists}/${version}.pds`);
 		const registered = ["entity_type", "object"].flatMap((r) => [...parseLists(text).get(r)?.entries.keys() ?? []]);
-		if (before(version, LISTED)) {
-			for (const name of registered.filter((n) => !tables[i].has(n))) {
-				if (UNLISTED[name]) tables[i].set(name, { parent: UNLISTED[name], keys: [] });
-				else wrong.push(`${version}: ${name} has no class`);
-			}
-			const changed = [...shown(tables[i])].filter(([name, line]) => !same(known.get(name), line));
-			for (const [name, line] of changed) known.set(name, line);
-			update(lists, version, (text) => withKeys(text, changed.map(([, line]) => line)));
-		} else {
-			for (const [name, facts] of parseContents(text, true).get("entity_type") ?? []) {
-				const [given, found] = [stringsOf(facts).get("metadata") ?? [], namesOf(tables[i], name)].map((l) => l.join(" "));
-				if (given !== found) wrong.push(`${version}: ${name} has the metadata ${given}, vanilla ${found}`);
-			}
+		for (const name of registered.filter((n) => !tables[i].has(n))) {
+			if (UNLISTED[name]) tables[i].set(name, { parent: UNLISTED[name], keys: [] });
+			else wrong.push(`${version}: ${name} has no class`);
 		}
+		const changed = [...shown(tables[i])].filter(([name, line]) => !same(known.get(name), line));
+		for (const [name, line] of changed) known.set(name, line);
+		update(lists, version, (text) => withKeys(text, changed.map(([, line]) => line)));
 	}
 	if (wrong.length) throw new Error(wrong.join("\n"));
 }

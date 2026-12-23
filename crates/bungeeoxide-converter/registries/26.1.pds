@@ -8275,6 +8275,38 @@ tags(fluid) => (
 	supports_sugar_cane_adjacently: ["#water"],
 );
 
+registry(entity_type, keys: true) => (
+	ageable_mob: (extends: mob, baby: boolean, age_locked: boolean),
+	cat: (
+		extends: tamable_animal,
+		variant: cat_variant,
+		is_lying: boolean,
+		relax_state_one: boolean,
+		collar_color: int,
+		sound_variant: cat_sound_variant,
+	),
+	chicken: (extends: ageable_mob, variant: chicken_variant, sound_variant: chicken_sound_variant),
+	cow: (extends: ageable_mob, variant: cow_variant, sound_variant: cow_sound_variant),
+	pig: (
+		extends: ageable_mob,
+		boost_time: int,
+		variant: pig_variant,
+		sound_variant: pig_sound_variant,
+	),
+	tadpole: (extends: abstract_fish, age_locked: boolean),
+	villager: (
+		extends: abstract_villager,
+		villager_data: villager_data,
+		villager_finalized: boolean,
+	),
+	zombie_villager: (
+		extends: zombie,
+		converting: boolean,
+		villager_data: villager_data,
+		villager_finalized: boolean,
+	),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (grass_color: "#90814d", foliage_color: "#9e814d", water_color: "#3f76e4"),

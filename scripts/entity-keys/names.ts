@@ -15,10 +15,13 @@ export const ENTITIES: Names = {
 };
 
 export const UNLISTED: Names = {
+	chest_minecart: "minecart",
 	egg: "entity",
 	falling_dragon_egg: "falling_block",
 	fishing_bobber: "entity",
+	furnace_minecart: "minecart",
 	lightning_bolt: "entity",
+	potion: "entity",
 	tipped_arrow: "arrow",
 };
 
@@ -54,6 +57,8 @@ export const BOXES: Names = {
 	"java/lang/Float": "float",
 	"java/lang/String": "string",
 };
+
+export const TYPES: Names = { weathering_copper_state: "weathering_copper_golem_state" };
 
 export const RENAMED: Names = {
 	anger_time: "remaining_anger_time",

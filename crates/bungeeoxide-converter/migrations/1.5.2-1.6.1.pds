@@ -83,3 +83,11 @@ registry(item) {
 	added(spawn_egg(metadata: 100), down: spawn_egg(metadata: 90));
 	added(stained_hardened_clay, down: wool(metadata: ./metadata));
 };
+
+registry(entity_type) {
+	added(horse, down: pig);
+};
+
+registry(object) {
+	added(leash_knot, down: drop);
+};

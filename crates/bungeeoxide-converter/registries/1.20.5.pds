@@ -7359,6 +7359,32 @@ tags(damage_type) => (
 	is_player_attack: [player_attack],
 );
 
+registry(entity_type, keys: true) => (
+	area_effect_cloud: (extends: entity, radius: float, waiting: boolean, particle: particle),
+	armadillo: (extends: ageable_mob, armadillo_state: armadillo_state),
+	bogged: (extends: mob, sheared: boolean),
+	breeze_wind_charge: entity,
+	living_entity: (
+		extends: entity,
+		living_entity_flags: byte,
+		health: float,
+		effect_particles: particles,
+		effect_ambience: boolean,
+		arrow_count: int,
+		stinger_count: int,
+		sleeping_pos: optional_block_pos,
+	),
+	llama: (extends: abstract_chested_horse, strength: int, variant: int),
+	ominous_item_spawner: (extends: entity, item: item_stack),
+	wolf: (
+		extends: tamable_animal,
+		interested: boolean,
+		collar_color: int,
+		remaining_anger_time: int,
+		variant: wolf_variant,
+	),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (

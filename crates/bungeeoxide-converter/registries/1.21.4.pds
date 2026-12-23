@@ -7418,6 +7418,17 @@ tags("worldgen/biome") => (
 	stronghold_biased_to: (added: [pale_garden]),
 );
 
+registry(entity_type, keys: true) => (
+	creaking: (
+		extends: mob,
+		can_move: boolean,
+		is_active: boolean,
+		is_tearing_down: boolean,
+		home_pos: optional_block_pos,
+	),
+	salmon: (extends: abstract_fish, type: int),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		downfall: 0.0,

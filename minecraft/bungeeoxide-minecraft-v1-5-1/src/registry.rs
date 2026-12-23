@@ -222,3 +222,7 @@ pub static ITEM: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxid
 };
 
 pub use ::bungeeoxide_minecraft_v1_0_1::registry::POTION;
+
+pub use ::bungeeoxide_minecraft_v1_4_2::registry::ENTITY_TYPE;
+
+pub use ::bungeeoxide_minecraft_v1_4_7::registry::OBJECT;

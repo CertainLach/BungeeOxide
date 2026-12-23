@@ -8089,6 +8089,28 @@ tags(entity_type) => (
 
 tags("worldgen/biome") => (stronghold_biased_to: (added: [cherry_grove]));
 
+registry(entity_type, keys: true) => (
+	avatar: (extends: living_entity, player_main_hand: byte, player_mode_customisation: byte),
+	copper_golem: (
+		extends: mob,
+		weather_state: weathering_copper_golem_state,
+		copper_golem_state: copper_golem_state,
+	),
+	mannequin: (
+		extends: avatar,
+		profile: resolvable_profile,
+		immovable: boolean,
+		description: optional_component,
+	),
+	player: (
+		extends: avatar,
+		player_absorption: float,
+		score: int,
+		shoulder_parrot_left: optional_unsigned_int,
+		shoulder_parrot_right: optional_unsigned_int,
+	),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		downfall: 0.0,

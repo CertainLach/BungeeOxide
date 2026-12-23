@@ -38,3 +38,7 @@ registry(item) {
 	added(fireworks, down: gunpowder);
 	added(stone_slab(metadata: 6), down: stone_slab);
 };
+
+registry(object) {
+	added(firework_rocket, down: drop);
+};

@@ -6604,6 +6604,39 @@ tags("worldgen/biome") => (
 	],
 );
 
+registry(entity_type, keys: true) => (
+	abstract_horse: (extends: ageable_mob, flags: byte),
+	block_display: (extends: display, block_state: block_state),
+	display: (
+		extends: entity,
+		interpolation_start_delta_ticks: int,
+		interpolation_duration: int,
+		translation: vector3,
+		scale: vector3,
+		left_rotation: quaternion,
+		right_rotation: quaternion,
+		billboard_render_constraints: byte,
+		brightness_override: int,
+		view_range: float,
+		shadow_radius: float,
+		shadow_strength: float,
+		width: float,
+		height: float,
+		glow_color_override: int,
+	),
+	interaction: (extends: entity, width: float, height: float, response: boolean),
+	item_display: (extends: display, item_stack: item_stack, item_display: byte),
+	sniffer: (extends: ageable_mob, state: sniffer_state, drop_seed_at_tick: int),
+	text_display: (
+		extends: display,
+		text: component,
+		line_width: int,
+		background_color: int,
+		text_opacity: byte,
+		style_flags: byte,
+	),
+);
+
 registry(trim_pattern) => ();
 
 registry(trim_material) => ();

@@ -9851,6 +9851,20 @@ tags("worldgen/biome") => (
 
 tags(damage_type) => (bypasses_cooldown: [], no_wolf_retaliation: [sulfur_cube_hot]);
 
+registry(entity_type, keys: true) => (
+	cushion: (extends: entity, color: dye_color),
+	fox: (
+		extends: ageable_mob,
+		type: int,
+		flags: byte,
+		trusted_0: optional_living_entity_reference,
+		trusted_1: optional_living_entity_reference,
+	),
+	poplar_boat: abstract_boat,
+	poplar_chest_boat: abstract_boat,
+	tamable_animal: (extends: ageable_mob, flags: byte, owneruuid: optional_living_entity_reference),
+);
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (grass_color: "#90814d", foliage_color: "#9e814d", water_color: "#3f76e4"),
