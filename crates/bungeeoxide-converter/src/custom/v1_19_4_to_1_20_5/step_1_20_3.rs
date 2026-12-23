@@ -1,9 +1,5 @@
-use super::common::{
-	self, ParticleMap, Sound, block_state, decode, encode, item, sound_named, varint,
-};
-use super::step_1_20::{
-	entity_sound, object_data, record, remap_tags, sound_holder, tag_entries, world_event_data,
-};
+use super::common::{self, ParticleMap, Sound, block_state, decode, encode, sound_named, varint};
+use super::step_1_20::{entity_sound, object_data, record, remap_tags, sound_holder, tag_entries};
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -322,13 +318,6 @@ pub fn trails_login_1_20_2_to_1_20_3(
 	Ok(vec![Client::Login(p), level_chunks_load_start()])
 }
 
-pub fn trails_respawn_1_20_2_to_1_20_3(
-	p: old::play_to_client_packet_respawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	Ok(vec![Client::Respawn(p), level_chunks_load_start()])
-}
-
 pub fn trails_scoreboard_score_1_20_2_to_1_20_3(
 	p: old::play_to_client_packet_scoreboard_score::Ty,
 	_cx: &mut Session,
@@ -361,19 +350,6 @@ pub fn trails_scoreboard_score_1_20_3_to_1_20_2(
 			item_name: p.item_name,
 			score_name: p.score_name,
 			value: old::play_to_client_packet_scoreboard_score_value::Ty::Default(0, p.value),
-		},
-	)])
-}
-
-pub fn trails_reset_score_1_20_3_to_1_20_2(
-	p: new::play_to_client_packet_reset_score::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	Ok(vec![ClientOld::ScoreboardScore(
-		old::play_to_client_packet_scoreboard_score::Ty {
-			item_name: p.entity_name,
-			score_name: p.objective_name.unwrap_or_default(),
-			value: old::play_to_client_packet_scoreboard_score_value::Ty::V1,
 		},
 	)])
 }
@@ -449,24 +425,6 @@ pub fn trails_config_add_resource_pack_1_20_3_to_1_20_2(
 	)])
 }
 
-fn pack_result(result: i32) -> Option<i32> {
-	match result {
-		4 => None,
-		r if r > 4 => Some(2),
-		r => Some(r),
-	}
-}
-
-pub fn trails_resource_pack_receive_1_20_3_to_1_20_2(
-	p: new::play_to_server_packet_resource_pack_receive::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	Ok(pack_result(p.result)
-		.map(old::play_to_server_packet::Ty::ResourcePackReceive)
-		.into_iter()
-		.collect())
-}
-
 fn pack(cx: &mut Session, result: i32) -> u128 {
 	let packs = &mut common::state(cx).packs;
 	let uuid = packs.first().copied().unwrap_or(0);
@@ -486,16 +444,6 @@ pub fn trails_resource_pack_receive_1_20_2_to_1_20_3(
 			result,
 		},
 	)])
-}
-
-pub fn trails_config_resource_pack_receive_1_20_3_to_1_20_2(
-	p: new::configuration_to_server_packet_resource_pack_receive::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::configuration_to_server_packet::Ty>> {
-	Ok(pack_result(p.result)
-		.map(old::configuration_to_server_packet::Ty::ResourcePackReceive)
-		.into_iter()
-		.collect())
 }
 
 pub fn trails_config_resource_pack_receive_1_20_2_to_1_20_3(
@@ -577,28 +525,6 @@ arm!(
 			.into_iter()
 			.map(|r| record(NEW, OLD, r as i64) as i32)
 			.collect();
-		p
-	}
-);
-
-arm!(
-	trails_world_event_1_20_2_to_1_20_3,
-	Client,
-	WorldEvent,
-	old::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(OLD, NEW, p.effect_id, p.data);
-		p
-	}
-);
-
-arm!(
-	trails_world_event_1_20_3_to_1_20_2,
-	ClientOld,
-	WorldEvent,
-	new::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(NEW, OLD, p.effect_id, p.data);
 		p
 	}
 );

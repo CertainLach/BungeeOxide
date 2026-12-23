@@ -560,6 +560,10 @@ fn chat_text(text: &str) -> String {
 	serde_json::json!({ "text": text }).to_string()
 }
 
+pub fn caves_slot(v: Slot, from: V, to: V, _cx: &mut Session) -> Result<Slot> {
+	Ok(slot(from, to, v))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;

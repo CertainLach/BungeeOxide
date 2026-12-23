@@ -1,5 +1,5 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
-use super::s1_19::{dropped_keys, minecart_block, section_records, world_event, world_particles};
+use super::s1_19::{dropped_keys, minecart_block, section_records, world_particles};
 use super::*;
 use crate::custom::ids::{EntityType, SoundId};
 use crate::generated::convert::{v1_19_2, v1_19_3};
@@ -11,22 +11,6 @@ type Info193 = v1_19_3::play_to_client_packet_player_info::Ty;
 
 const OLD: V = V::V1_19_2;
 const NEW: V = V::V1_19_3;
-
-pub fn caves_unsigned_down_1_19_2<S>(_src: &S, _cx: &mut Session) -> Result<Vec<u8>> {
-	Ok(vec![])
-}
-
-pub fn caves_acknowledged_1_19_3<S>(_src: &S, _cx: &mut Session) -> Result<Vec<u8>> {
-	Ok(vec![0; 3])
-}
-
-pub fn caves_slot_1_19_3(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(OLD, NEW, v))
-}
-
-pub fn caves_slot_down_1_19_2(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(NEW, OLD, v))
-}
 
 pub fn caves_particle_1_19_3(
 	v: v1_19_2::particle::Ty,
@@ -175,13 +159,6 @@ pub fn caves_sound_effect_down_1_19_2(
 	}])
 }
 
-pub fn caves_sound_source_1_19_3(
-	src: &v1_19_2::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::sound_source::Ty> {
-	source(src.sound_category)
-}
-
 pub fn caves_entity_sound_event_1_19_3(
 	src: &v1_19_2::play_to_client_packet_entity_sound_effect::Ty,
 	_cx: &mut Session,
@@ -213,13 +190,6 @@ pub fn caves_entity_sound_id_down_1_19_2(
 	}
 }
 
-pub fn caves_entity_sound_source_1_19_3(
-	src: &v1_19_2::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::sound_source::Ty> {
-	source(src.sound_category)
-}
-
 pub fn caves_named_sound_1_19_3(
 	p: v1_19_2::play_to_client_packet_named_sound_effect::Ty,
 	_cx: &mut Session,
@@ -248,18 +218,6 @@ pub fn caves_hide_message_1_19_3(signature: Vec<u8>, _cx: &mut Session) -> Resul
 		)]),
 		_ => Ok(vec![]),
 	}
-}
-
-pub fn caves_hide_message_down_1_19_2(
-	p: v1_19_3::play_to_client_packet_hide_message::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client192>> {
-	Ok(match p {
-		v1_19_3::play_to_client_packet_hide_message::Ty::V0(signature) => {
-			vec![Client192::HideMessage(signature)]
-		}
-		_ => vec![],
-	})
 }
 
 fn decorate_1_19_2(
@@ -497,25 +455,6 @@ pub fn caves_player_info_down_1_19_2(p: Info193, _cx: &mut Session) -> Result<Ve
 	Ok(out)
 }
 
-pub fn caves_player_remove_down_1_19_2(
-	uuids: Vec<u128>,
-	_cx: &mut Session,
-) -> Result<Vec<Client192>> {
-	use v1_19_2::play_to_client_packet_player_info_data_items_anon::Ty as D;
-	Ok(vec![Client192::PlayerInfo(Info192 {
-		action: v1_19_2::play_to_client_packet_player_info_action::Ty::RemovePlayer,
-		data: uuids
-			.into_iter()
-			.map(
-				|uuid| v1_19_2::play_to_client_packet_player_info_data_items::Ty {
-					uuid,
-					anon: D::RemovePlayer,
-				},
-			)
-			.collect(),
-	})])
-}
-
 pub fn caves_section_records_1_19_3(
 	src: &v1_19_2::play_to_client_packet_multi_block_change::Ty,
 	_cx: &mut Session,
@@ -630,17 +569,12 @@ fn removed_event_sound(effect: i32) -> Option<&'static str> {
 	})
 }
 
-pub fn caves_world_event_1_19_3(
+pub fn caves_removed_event_1_19_3(
 	p: v1_19_2::play_to_client_packet_world_event::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client193>> {
 	let Some(sound) = removed_event_sound(p.effect_id) else {
-		return Ok(vec![Client193::WorldEvent(
-			v1_19_3::play_to_client_packet_world_event::Ty {
-				data: world_event(OLD, NEW, p.effect_id, p.data),
-				..p
-			},
-		)]);
+		return Ok(vec![]);
 	};
 	let seed = world(cx).random();
 	let l = &p.location;
@@ -660,13 +594,6 @@ pub fn caves_world_event_1_19_3(
 			seed,
 		},
 	)])
-}
-
-pub fn caves_world_event_data_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(world_event(NEW, OLD, src.effect_id, src.data))
 }
 
 pub fn caves_tags_1_19_3(p: Tags, _cx: &mut Session) -> Result<Vec<Client193>> {

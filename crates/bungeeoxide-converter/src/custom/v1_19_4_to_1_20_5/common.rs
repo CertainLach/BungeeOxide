@@ -1,5 +1,5 @@
 use crate::Session;
-use crate::custom::ids::{BlockEntityType, ItemId};
+use crate::custom::ids::BlockEntityType;
 use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -126,13 +126,6 @@ pub fn entity_kind(cx: &mut Session, version: Version, entity: i32) -> Option<St
 
 pub fn translate<'a>(key: RegistryKey, from: Version, to: Version, name: &'a str) -> &'a str {
 	key.translate(from, to, name).unwrap_or(name)
-}
-
-pub fn item(from: Version, to: Version, id: ItemId) -> Result<ItemId> {
-	RegistryKey::Item
-		.remap_id(from, to, id.0)
-		.map(ItemId)
-		.ok_or(Error::Dropped)
 }
 
 pub fn state_map(from: Version, to: Version) -> Option<&'static [u32]> {

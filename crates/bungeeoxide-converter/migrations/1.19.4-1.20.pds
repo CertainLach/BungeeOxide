@@ -15,12 +15,11 @@ namespace(play) {
 			converted(open_sign_entity, up: (location: self, isFrontText: true), down: custom(trails_open_sign_entity_1_20_to_1_19_4));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_19_4_to_1_20), down: custom(trails_multi_block_change_1_20_to_1_19_4));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_19_4_to_1_20), down: custom(trails_tile_entity_data_1_20_to_1_19_4));
-			converted(world_event, up: custom(trails_world_event_1_19_4_to_1_20), down: custom(trails_world_event_1_20_to_1_19_4));
 			converted(world_particles, up: custom(trails_world_particles_1_19_4_to_1_20), down: custom(trails_world_particles_1_20_to_1_19_4));
 			converted(sound_effect, up: custom(trails_sound_effect_1_19_4_to_1_20), down: custom(trails_sound_effect_1_20_to_1_19_4));
 			converted(entity_sound_effect, up: custom(trails_entity_sound_effect_1_19_4_to_1_20), down: custom(trails_entity_sound_effect_1_20_to_1_19_4));
 			converted(tags, up: custom(trails_tags_1_19_4_to_1_20), down: custom(trails_tags_1_20_to_1_19_4));
-			converted(feature_flags, up: custom(trails_feature_flags_1_19_4_to_1_20), down: custom(trails_feature_flags_1_20_to_1_19_4));
+			converted(feature_flags, up: for(self) { "minecraft:update_1_20" => drop; $flag => ./$flag; }, down: custom(trails_feature_flags_1_20_to_1_19_4));
 		};
 
 		updated(packet_spawn_entity) {
@@ -64,7 +63,7 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(update_sign, down: custom(trails_update_sign_1_20_to_1_19_4));
+			converted(update_sign, down: match(./isFrontText) { true => converted(self); false => drop; });
 		};
 
 		updated(packet_update_sign) {

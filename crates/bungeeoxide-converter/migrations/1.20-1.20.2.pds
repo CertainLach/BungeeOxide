@@ -25,7 +25,6 @@ namespace(play) {
 			converted(entity_metadata, up: custom(trails_entity_metadata_1_20_to_1_20_2), down: custom(trails_entity_metadata_1_20_2_to_1_20));
 			converted(spawn_entity, down: custom(trails_spawn_entity_1_20_2_to_1_20));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_to_1_20_2), down: custom(trails_multi_block_change_1_20_2_to_1_20));
-			converted(world_event, up: custom(trails_world_event_1_20_to_1_20_2), down: custom(trails_world_event_1_20_2_to_1_20));
 			converted(world_particles, up: custom(trails_world_particles_1_20_to_1_20_2), down: custom(trails_world_particles_1_20_2_to_1_20));
 			converted(sound_effect, up: custom(trails_sound_effect_1_20_to_1_20_2), down: custom(trails_sound_effect_1_20_2_to_1_20));
 			converted(entity_sound_effect, up: custom(trails_entity_sound_effect_1_20_to_1_20_2), down: custom(trails_entity_sound_effect_1_20_2_to_1_20));

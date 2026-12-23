@@ -1,4 +1,4 @@
-updated(slot, up: custom(caves_slot_1_19), down: custom(caves_slot_down_1_18_2));
+updated(slot, both: custom(caves_slot));
 
 updated(particle, up: custom(caves_particle_1_19), down: custom(caves_particle_down_1_18_2));
 
@@ -91,23 +91,19 @@ namespace(play) {
 		updated(packet_trade_list) {
 			updated(trades) {
 				updated(items) {
-					converted(inputItem2, up: custom(caves_trade_second_input_1_19), down: custom(caves_trade_second_input_down_1_18_2));
+					converted(inputItem2, up: match(./inputItem2) { none => false; $item => converted(./$item); }, down: match(./inputItem2) { false => none; _ => converted(./inputItem2); });
 				};
 			};
 		};
 
 		updated(packet_world_particles, up: custom(caves_world_particles_1_19), down: custom(caves_world_particles_down_1_18_2));
 
-		updated(packet_world_event) {
-			converted(data, up: custom(caves_world_event_data_1_19), down: custom(caves_world_event_data_down_1_18_2));
-		};
-
 	};
 
 	namespace(toServer) {
 		updated(packet) {
 			removed(chat, up: custom(caves_chat_input_1_19));
-			added(chat_command, down: custom(caves_chat_command_down_1_18_2));
+			added(chat_command, down: (chat: "/" .. ./command));
 			added(chat_message, down: (chat: ./message));
 			added(chat_preview, down: drop);
 			converted(use_item, up: custom(caves_use_item_1_19), down: custom(caves_use_item_down_1_18_2));
@@ -123,7 +119,10 @@ namespace(play) {
 			added(sequence, up: custom(caves_sequence_1_19));
 		};
 
-		updated(packet_set_beacon_effect, up: custom(caves_beacon_1_19), down: custom(caves_beacon_down_1_18_2));
+		updated(packet_set_beacon_effect) {
+			converted(primary_effect, up: match(bool(./primary_effect >= 0)) { true => EffectId(./primary_effect); false => none; }, down: match(./primary_effect) { none => -1; $e => varint(./$e); });
+			converted(secondary_effect, up: match(bool(./secondary_effect >= 0)) { true => EffectId(./secondary_effect); false => none; }, down: match(./secondary_effect) { none => -1; $e => varint(./$e); });
+		};
 	};
 };
 

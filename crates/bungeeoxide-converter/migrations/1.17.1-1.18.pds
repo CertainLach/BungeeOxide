@@ -1,4 +1,4 @@
-updated(slot, up: custom(caves_slot_1_18), down: custom(caves_slot_down_1_17_1));
+updated(slot, both: custom(caves_slot));
 
 updated(particle, up: custom(caves_particle_1_18), down: custom(caves_particle_down_1_17_1));
 

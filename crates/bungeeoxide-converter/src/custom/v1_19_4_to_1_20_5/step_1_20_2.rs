@@ -1,7 +1,5 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
-use super::step_1_20::{
-	entity_sound, object_data, record, sound_holder, spawn_data, world_event_data,
-};
+use super::step_1_20::{entity_sound, object_data, record, sound_holder, spawn_data};
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{Registry, RegistryKey, Root, Version};
@@ -481,28 +479,6 @@ arm!(
 			.into_iter()
 			.map(|r| record(NEW, OLD, r as i64) as i32)
 			.collect();
-		p
-	}
-);
-
-arm!(
-	trails_world_event_1_20_to_1_20_2,
-	Client,
-	WorldEvent,
-	old::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(OLD, NEW, p.effect_id, p.data);
-		p
-	}
-);
-
-arm!(
-	trails_world_event_1_20_2_to_1_20,
-	ClientOld,
-	WorldEvent,
-	new::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(NEW, OLD, p.effect_id, p.data);
 		p
 	}
 );

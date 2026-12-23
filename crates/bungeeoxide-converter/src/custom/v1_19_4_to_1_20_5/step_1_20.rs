@@ -1,4 +1,4 @@
-use super::common::{self, ParticleMap, Sound, block_state, encode, item, sound};
+use super::common::{self, ParticleMap, Sound, block_state, encode, sound};
 use crate::Session;
 use crate::custom::ids::{EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version};
@@ -337,14 +337,6 @@ pub fn trails_codec_1_20_to_1_19_4(mut v: Entry, _cx: &mut Session) -> Result<En
 
 const UPDATE_1_20: &str = "minecraft:update_1_20";
 
-pub fn trails_feature_flags_1_19_4_to_1_20(
-	mut p: Vec<String>,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.retain(|f| f != UPDATE_1_20);
-	Ok(vec![Client::FeatureFlags(p)])
-}
-
 pub fn trails_feature_flags_1_20_to_1_19_4(
 	mut p: Vec<String>,
 	_cx: &mut Session,
@@ -502,29 +494,6 @@ pub fn trails_tile_entity_data_1_20_to_1_19_4(
 		.remap_id(NEW, OLD, p.action.0)
 		.ok_or(Error::Dropped)?;
 	Ok(vec![ClientOld::TileEntityData(p)])
-}
-
-pub(super) fn world_event_data(from: Version, to: Version, effect: i32, data: i32) -> i32 {
-	match effect {
-		2001 => block_state(from, to, data),
-		_ => data,
-	}
-}
-
-pub fn trails_world_event_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.data = world_event_data(OLD, NEW, p.effect_id, p.data);
-	Ok(vec![Client::WorldEvent(p)])
-}
-
-pub fn trails_world_event_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.data = world_event_data(NEW, OLD, p.effect_id, p.data);
-	Ok(vec![ClientOld::WorldEvent(p)])
 }
 
 pub fn trails_world_particles_1_19_4_to_1_20(
@@ -788,24 +757,6 @@ pub fn trails_sign_front_1_19_4_to_1_20(
 ) -> Result<bool> {
 	let at = encode(&src.location, old::position::serialize)?;
 	Ok(common::state(cx).back_sign.take().is_none_or(|b| b != at))
-}
-
-pub fn trails_update_sign_1_20_to_1_19_4(
-	p: new::play_to_server_packet_update_sign::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	Ok(match p.is_front_text {
-		true => vec![old::play_to_server_packet::Ty::UpdateSign(
-			old::play_to_server_packet_update_sign::Ty {
-				location: p.location,
-				text1: p.text1,
-				text2: p.text2,
-				text3: p.text3,
-				text4: p.text4,
-			},
-		)],
-		false => vec![],
-	})
 }
 
 pub fn trails_chunk_entity_1_20(

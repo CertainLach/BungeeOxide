@@ -44,7 +44,7 @@ updated(ItemSoundHolder, up: custom(tricky_sound_1_21_1), down: custom(tricky_so
 updated(entityMetadataEntry) {
 	updated(value) {
 		converted(painting_variant, up: custom(tricky_painting_1_21_1), down: custom(tricky_painting_down_1_20_5));
-		converted(wolf_variant, up: custom(trails_wolf_variant_1_20_5_to_1_21_1), down: custom(trails_wolf_variant_1_21_1_to_1_20_5));
+		converted(wolf_variant, up: (id: self), down: custom(trails_wolf_variant_1_21_1_to_1_20_5));
 	};
 };
 
@@ -55,7 +55,7 @@ namespace(configuration) {
 			added(server_links, down: drop);
 			converted(registry_data, up: custom(tricky_registry_data_1_21_1), down: custom(tricky_registry_data_down_1_20_5));
 			converted(finish_configuration, up: custom(tricky_finish_configuration_1_21_1));
-			converted(feature_flags, up: custom(tricky_feature_flags_1_21_1), down: custom(tricky_feature_flags_down_1_20_5));
+			converted(feature_flags, up: for(self) { ["update_1_21", "minecraft:update_1_21"] => drop; $flag => ./$flag; }, down: custom(tricky_feature_flags_down_1_20_5));
 			converted(tags, up: custom(tricky_config_tags_1_21_1), down: custom(tricky_config_tags_down_1_20_5));
 		};
 	};
@@ -93,7 +93,7 @@ namespace(play) {
 		};
 
 		updated(packet_set_projectile_power) {
-			added(accelerationPower, up: custom(tricky_projectile_power_1_21_1));
+			added(accelerationPower, up: sqrt(./power/x * ./power/x + ./power/y * ./power/y + ./power/z * ./power/z));
 			removed(power, down: custom(tricky_projectile_power_down_1_20_5));
 		};
 

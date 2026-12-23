@@ -1,4 +1,4 @@
-updated(slot, up: custom(caves_slot_up_1_19_4), down: custom(caves_slot_down_1_19_3));
+updated(slot, both: custom(caves_slot));
 
 updated(particle, up: custom(caves_particle_up_1_19_4), down: custom(caves_particle_down_1_19_3));
 
@@ -21,7 +21,7 @@ namespace(play) {
 			added(damage_event, down: (entity_status: (entityId: i32(./entityId), entityStatus: 2)));
 			added(hurt_animation, down: (animation: (entityId: ./entityId, animation: 1)));
 			converted(entity_status, up: custom(caves_entity_status_up_1_19_4));
-			converted(animation, up: custom(caves_animation_up_1_19_4));
+			converted(animation, up: match(./animation) { 1 => (hurt_animation: (entityId: ./entityId, yaw: 0.0)); _ => converted(self); });
 			converted(position, up: custom(caves_position_up_1_19_4));
 			converted(tags, up: custom(caves_tags_up_1_19_4), down: custom(caves_tags_down_1_19_3));
 			converted(statistics, up: custom(caves_statistics_up_1_19_4), down: custom(caves_statistics_down_1_19_3));
@@ -58,7 +58,7 @@ namespace(play) {
 		updated(packet_server_data) {
 			removed(icon, down: custom(caves_icon_down_1_19_3));
 			added(iconBytes, up: custom(caves_icon_up_1_19_4));
-			converted(motd, up: custom(caves_motd_up_1_19_4), down: custom(caves_motd_down_1_19_3));
+			converted(motd, up: match(./motd) { none => "{\"text\":\"\"}"; $motd => ./$motd; }, down: ./motd);
 		};
 
 		updated(packet_entity_metadata) {
@@ -72,10 +72,6 @@ namespace(play) {
 		updated(packet_spawn_entity, up: custom(caves_spawn_entity_up_1_19_4), down: custom(caves_spawn_entity_down_1_19_3));
 
 		updated(packet_world_particles, up: custom(caves_world_particles_up_1_19_4), down: custom(caves_world_particles_down_1_19_3));
-
-		updated(packet_world_event) {
-			converted(data, up: custom(caves_world_event_data_up_1_19_4), down: custom(caves_world_event_data_down_1_19_3));
-		};
 
 		updated(packet_sound_effect) {
 			converted(sound, up: custom(caves_sound_holder_up_1_19_4), down: custom(caves_sound_holder_down_1_19_3));

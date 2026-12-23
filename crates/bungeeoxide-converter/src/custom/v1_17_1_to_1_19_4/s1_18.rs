@@ -12,14 +12,6 @@ const PENDING_LIGHT: usize = 64;
 const OLD: V = V::V1_17_1;
 const NEW: V = V::V1_18;
 
-pub fn caves_slot_1_18(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(OLD, NEW, v))
-}
-
-pub fn caves_slot_down_1_17_1(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(NEW, OLD, v))
-}
-
 pub fn caves_particle_1_18(
 	v: v1_17_1::particle::Ty,
 	_cx: &mut Session,

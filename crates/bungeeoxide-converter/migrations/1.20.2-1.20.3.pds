@@ -25,7 +25,7 @@ namespace(configuration) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(resource_pack_receive, up: custom(trails_config_resource_pack_receive_1_20_2_to_1_20_3), down: custom(trails_config_resource_pack_receive_1_20_3_to_1_20_2));
+			converted(resource_pack_receive, up: custom(trails_config_resource_pack_receive_1_20_2_to_1_20_3), down: match(./result) { 4 => drop; _ => match(bool(./result > 4)) { true => 2; false => ./result; }; });
 		};
 	};
 };
@@ -35,18 +35,17 @@ namespace(play) {
 		updated(packet) {
 			added(add_resource_pack, down: custom(trails_add_resource_pack_1_20_3_to_1_20_2));
 			added(remove_resource_pack, down: drop);
-			added(reset_score, down: custom(trails_reset_score_1_20_3_to_1_20_2));
+			added(reset_score, down: (scoreboard_score: (itemName: ./entity_name, scoreName: match(./objective_name) { none => ""; $name => ./$name; }, value: v1)));
 			removed(resource_pack_send, up: custom(trails_resource_pack_send_1_20_2_to_1_20_3));
 			added(set_ticking_state, down: drop);
 			added(step_tick, down: drop);
 			converted(scoreboard_score, up: custom(trails_scoreboard_score_1_20_2_to_1_20_3), down: custom(trails_scoreboard_score_1_20_3_to_1_20_2));
 			converted(explosion, up: custom(trails_explosion_1_20_2_to_1_20_3));
 			converted(login, up: custom(trails_login_1_20_2_to_1_20_3));
-			converted(respawn, up: custom(trails_respawn_1_20_2_to_1_20_3));
+			converted(respawn, up: [converted(self), (game_state_change: (reason: level_chunks_load_start, gameMode: 0.0))]);
 			converted(open_window, up: custom(trails_open_window_1_20_2_to_1_20_3), down: custom(trails_open_window_1_20_3_to_1_20_2));
 			converted(world_particles, up: custom(trails_world_particles_1_20_2_to_1_20_3), down: custom(trails_world_particles_1_20_3_to_1_20_2));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_2_to_1_20_3), down: custom(trails_multi_block_change_1_20_3_to_1_20_2));
-			converted(world_event, up: custom(trails_world_event_1_20_2_to_1_20_3), down: custom(trails_world_event_1_20_3_to_1_20_2));
 			converted(sound_effect, up: custom(trails_sound_effect_1_20_2_to_1_20_3), down: custom(trails_sound_effect_1_20_3_to_1_20_2));
 			converted(entity_sound_effect, up: custom(trails_entity_sound_effect_1_20_2_to_1_20_3), down: custom(trails_entity_sound_effect_1_20_3_to_1_20_2));
 			converted(tags, up: custom(trails_tags_1_20_2_to_1_20_3), down: custom(trails_tags_1_20_3_to_1_20_2));
@@ -206,7 +205,7 @@ namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
 			added(set_slot_state, down: drop);
-			converted(resource_pack_receive, up: custom(trails_resource_pack_receive_1_20_2_to_1_20_3), down: custom(trails_resource_pack_receive_1_20_3_to_1_20_2));
+			converted(resource_pack_receive, up: custom(trails_resource_pack_receive_1_20_2_to_1_20_3), down: match(./result) { 4 => drop; _ => match(bool(./result > 4)) { true => 2; false => ./result; }; });
 		};
 
 		updated(packet_update_jigsaw_block) {

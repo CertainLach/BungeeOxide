@@ -1,4 +1,4 @@
-updated(slot, up: custom(caves_slot_1_19_3), down: custom(caves_slot_down_1_19_2));
+updated(slot, both: custom(caves_slot));
 
 updated(particle, up: custom(caves_particle_1_19_3), down: custom(caves_particle_down_1_19_2));
 
@@ -41,14 +41,17 @@ namespace(play) {
 			added(feature_flags, down: drop);
 			removed(message_header, up: drop);
 			removed(named_sound_effect, up: custom(caves_named_sound_1_19_3));
-			added(player_remove, down: custom(caves_player_remove_down_1_19_2));
+			added(player_remove, down: (player_info: (action: remove_player, data: for(self) { $uuid => (uuid: ./$uuid, ANON: remove_player); })));
 			added(profileless_chat, down: custom(caves_profileless_chat_down_1_19_2));
 			removed(should_display_chat_preview, up: drop);
-			converted(hide_message, up: custom(caves_hide_message_1_19_3), down: custom(caves_hide_message_down_1_19_2));
+			converted(hide_message, up: custom(caves_hide_message_1_19_3), down: match(self) { (v0: $signature) => (hide_message: converted(./$signature)); _ => drop; });
 			converted(player_info, up: custom(caves_player_info_1_19_3), down: custom(caves_player_info_down_1_19_2));
 			converted(player_chat, up: custom(caves_player_chat_1_19_3), down: custom(caves_player_chat_down_1_19_2));
 			converted(login, up: custom(caves_login_1_19_3), down: custom(caves_login_down_1_19_2));
-			converted(world_event, up: custom(caves_world_event_1_19_3));
+			converted(world_event, up: match(./effectId) {
+				[1005, 1006, 1007, 1008, 1011, 1012, 1013, 1014, 1036, 1037] => custom(caves_removed_event_1_19_3);
+				_ => converted(self);
+			});
 			converted(sound_effect, down: custom(caves_sound_effect_down_1_19_2));
 			converted(tags, up: custom(caves_tags_1_19_3), down: custom(caves_tags_down_1_19_2));
 			converted(statistics, up: custom(caves_statistics_1_19_3), down: custom(caves_statistics_down_1_19_2));
@@ -87,13 +90,13 @@ namespace(play) {
 		updated(packet_entity_sound_effect) {
 			added(soundEvent, up: custom(caves_entity_sound_event_1_19_3));
 			removed(soundId, down: custom(caves_entity_sound_id_down_1_19_2));
-			converted(soundCategory, up: custom(caves_entity_sound_source_1_19_3), down: varint(./soundCategory));
+			converted(soundCategory, up: tagged(./soundCategory), down: varint(./soundCategory));
 		};
 
 		updated(packet_sound_effect) {
 			added(sound, up: custom(caves_sound_holder_1_19_3));
 			removed(soundId);
-			converted(soundCategory, up: custom(caves_sound_source_1_19_3));
+			converted(soundCategory, up: tagged(./soundCategory));
 		};
 
 		updated(packet_explosion) {
@@ -118,10 +121,6 @@ namespace(play) {
 
 		updated(packet_world_particles, up: custom(caves_world_particles_1_19_3), down: custom(caves_world_particles_down_1_19_2));
 
-		updated(packet_world_event) {
-			converted(data, down: custom(caves_world_event_data_down_1_19_2));
-		};
-
 	};
 
 	namespace(toServer) {
@@ -132,7 +131,7 @@ namespace(play) {
 		};
 
 		updated(packet_chat_command) {
-			added(acknowledged, up: custom(caves_acknowledged_1_19_3));
+			added(acknowledged, up: b"\x00\x00\x00");
 			added(messageCount, up: 0);
 			removed(lastRejectedMessage, down: none);
 			removed(previousMessages, down: []);
@@ -141,12 +140,12 @@ namespace(play) {
 		};
 
 		updated(packet_chat_message) {
-			added(acknowledged, up: custom(caves_acknowledged_1_19_3));
+			added(acknowledged, up: b"\x00\x00\x00");
 			added(offset, up: 0);
 			removed(lastRejectedMessage, down: none);
 			removed(previousMessages, down: []);
 			removed(signedPreview, down: false);
-			converted(signature, up: none, down: custom(caves_unsigned_down_1_19_2));
+			converted(signature, up: none, down: b"");
 		};
 	};
 };

@@ -1,6 +1,6 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::*;
-use crate::custom::ids::{BlockState, EffectId, EntityType};
+use crate::custom::ids::{BlockState, EntityType};
 use crate::generated::convert::{v1_18_2, v1_19, v1_19_2};
 
 type Client18 = v1_18_2::play_to_client_packet::Ty;
@@ -14,14 +14,6 @@ const NEWER: V = V::V1_19_2;
 
 pub fn caves_seed_1_19<S>(_src: &S, cx: &mut Session) -> Result<i64> {
 	Ok(world(cx).random())
-}
-
-pub fn caves_slot_1_19(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(OLD, NEW, v))
-}
-
-pub fn caves_slot_down_1_18_2(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(NEW, OLD, v))
 }
 
 pub fn caves_particle_1_19(
@@ -765,26 +757,6 @@ macro_rules! player_info {
 player_info!(caves_player_info_1_19, v1_18_2, v1_19, crypto: None);
 player_info!(caves_player_info_down_1_18_2, v1_19, v1_18_2);
 
-pub fn caves_trade_second_input_1_19(
-	src: &v1_18_2::play_to_client_packet_trade_list_trades_items::Ty,
-	_cx: &mut Session,
-) -> Result<Slot> {
-	Ok(src
-		.input_item2
-		.clone()
-		.map_or(Slot::False, |s| slot(OLD, NEW, s)))
-}
-
-pub fn caves_trade_second_input_down_1_18_2(
-	src: &v1_19::play_to_client_packet_trade_list_trades_items::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Slot>> {
-	Ok(match slot(NEW, OLD, src.input_item2.clone()) {
-		Slot::False => None,
-		s => Some(s),
-	})
-}
-
 macro_rules! world_particles {
 	($name:ident, $from:ident, $to:ident, $a:expr_2021, $b:expr_2021) => {
 		pub fn $name(
@@ -822,28 +794,6 @@ pub(super) use world_particles;
 world_particles!(caves_world_particles_1_19, v1_18_2, v1_19, OLD, NEW);
 world_particles!(caves_world_particles_down_1_18_2, v1_19, v1_18_2, NEW, OLD);
 
-pub(super) fn world_event(from: V, to: V, effect: i32, data: i32) -> i32 {
-	match effect {
-		2001 => state(from, to, data),
-		1010 => RegistryKey::Item.remap_id(from, to, data).unwrap_or(0),
-		_ => data,
-	}
-}
-
-pub fn caves_world_event_data_1_19(
-	src: &v1_18_2::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(world_event(OLD, NEW, src.effect_id, src.data))
-}
-
-pub fn caves_world_event_data_down_1_18_2(
-	src: &v1_19::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(world_event(NEW, OLD, src.effect_id, src.data))
-}
-
 pub(super) fn now_millis() -> i64 {
 	std::time::SystemTime::now()
 		.duration_since(std::time::UNIX_EPOCH)
@@ -867,13 +817,6 @@ pub fn caves_chat_input_1_19(message: String, _cx: &mut Session) -> Result<Vec<S
 			signed_preview: false,
 		}),
 	}])
-}
-
-pub fn caves_chat_command_down_1_18_2(
-	p: v1_19::play_to_server_packet_chat_command::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server18>> {
-	Ok(vec![Server18::Chat(format!("/{}", p.command))])
 }
 
 pub fn caves_sequence_1_19<S>(_src: &S, cx: &mut Session) -> Result<i32> {
@@ -930,26 +873,6 @@ pub fn caves_block_place_down_1_18_2(
 			inside_block: p.inside_block,
 		},
 	)])
-}
-
-pub fn caves_beacon_1_19(
-	v: v1_18_2::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19::play_to_server_packet_set_beacon_effect::Ty> {
-	Ok(v1_19::play_to_server_packet_set_beacon_effect::Ty {
-		primary_effect: (v.primary_effect >= 0).then_some(EffectId(v.primary_effect)),
-		secondary_effect: (v.secondary_effect >= 0).then_some(EffectId(v.secondary_effect)),
-	})
-}
-
-pub fn caves_beacon_down_1_18_2(
-	v: v1_19::play_to_server_packet_set_beacon_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_18_2::play_to_server_packet_set_beacon_effect::Ty> {
-	Ok(v1_18_2::play_to_server_packet_set_beacon_effect::Ty {
-		primary_effect: v.primary_effect.unwrap_or(EffectId(-1)).0,
-		secondary_effect: v.secondary_effect.unwrap_or(EffectId(-1)).0,
-	})
 }
 
 pub fn caves_player_chat_1_19_2(

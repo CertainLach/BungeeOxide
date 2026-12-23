@@ -233,14 +233,6 @@ pub fn tricky_finish_configuration_1_21_1(
 	Ok(out)
 }
 
-pub fn tricky_feature_flags_1_21_1(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigB>> {
-	Ok(vec![ConfigB::FeatureFlags(features(
-		p,
-		&[],
-		&["update_1_21"],
-	))])
-}
-
 pub fn tricky_feature_flags_down_1_20_5(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigA>> {
 	Ok(vec![ConfigA::FeatureFlags(features(
 		p,
@@ -612,14 +604,6 @@ pub fn tricky_player_chat_down_1_20_5(
 			network_target_name: p.network_target_name,
 		},
 	)])
-}
-
-pub fn tricky_projectile_power_1_21_1(
-	src: &a::play_to_client_packet_set_projectile_power::Ty,
-	_cx: &mut Session,
-) -> Result<f64> {
-	let p = &src.power;
-	Ok((p.x * p.x + p.y * p.y + p.z * p.z).sqrt())
 }
 
 const POWERED: &[&str] = &[

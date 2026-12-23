@@ -1,8 +1,8 @@
 use super::common::{
-	self, BLOCK_PARTICLES, block_state, decode, encode, item, meta_key, read_varint, varint,
+	self, BLOCK_PARTICLES, block_state, decode, encode, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::{object_data, record, tag_entries, world_event_data};
+use super::step_1_20::{object_data, record, tag_entries};
 use crate::Session;
 use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
@@ -180,16 +180,6 @@ pub fn trails_sound_1_20_5_to_1_20_3(
 	_cx: &mut Session,
 ) -> Result<old::item_sound_holder::Ty> {
 	sound_down(v)
-}
-
-pub fn trails_wolf_variant_1_20_5_to_1_21_1(
-	id: i32,
-	_cx: &mut Session,
-) -> Result<crate::generated::convert::v1_21_1::entity_metadata_entry_value::Ty> {
-	use crate::generated::convert::v1_21_1 as next;
-	Ok(next::entity_metadata_entry_value::Ty::WolfVariant(
-		next::entity_metadata_entry_value_wolf_variant::Ty::Id(id),
-	))
 }
 
 pub fn trails_wolf_variant_1_21_1_to_1_20_5(
@@ -1300,28 +1290,6 @@ arm!(
 	}
 );
 
-arm!(
-	trails_world_event_1_20_3_to_1_20_5,
-	Client,
-	WorldEvent,
-	old::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(OLD, NEW, p.effect_id, p.data);
-		p
-	}
-);
-
-arm!(
-	trails_world_event_1_20_5_to_1_20_3,
-	ClientOld,
-	WorldEvent,
-	new::play_to_client_packet_world_event::Ty,
-	|mut p, _cx| {
-		p.data = world_event_data(NEW, OLD, p.effect_id, p.data);
-		p
-	}
-);
-
 object_data!(trails_object_data_1_20_3_to_1_20_5, old, OLD, NEW);
 object_data!(trails_object_data_1_20_5_to_1_20_3, new, NEW, OLD);
 
@@ -1560,56 +1528,6 @@ pub fn trails_chat_command_1_20_5_to_1_20_3(
 			argument_signatures: vec![],
 			message_count: 0,
 			acknowledged: vec![0; 3],
-		},
-	)])
-}
-
-pub fn trails_chat_command_signed_1_20_5_to_1_20_3(
-	p: new::play_to_server_packet_chat_command_signed::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	Ok(vec![old::play_to_server_packet::Ty::ChatCommand(
-		old::play_to_server_packet_chat_command::Ty {
-			command: p.command,
-			timestamp: p.timestamp,
-			salt: p.salt,
-			argument_signatures: p
-				.argument_signatures
-				.into_iter()
-				.map(
-					|s| old::play_to_server_packet_chat_command_argument_signatures_items::Ty {
-						argument_name: s.argument_name,
-						signature: s.signature,
-					},
-				)
-				.collect(),
-			message_count: p.message_count,
-			acknowledged: p.acknowledged,
-		},
-	)])
-}
-
-pub fn trails_chat_command_1_20_3_to_1_20_5(
-	p: old::play_to_server_packet_chat_command::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_server_packet::Ty>> {
-	Ok(vec![new::play_to_server_packet::Ty::ChatCommandSigned(
-		new::play_to_server_packet_chat_command_signed::Ty {
-			command: p.command,
-			timestamp: p.timestamp,
-			salt: p.salt,
-			argument_signatures: p
-				.argument_signatures
-				.into_iter()
-				.map(|s| {
-					new::play_to_server_packet_chat_command_signed_argument_signatures_items::Ty {
-						argument_name: s.argument_name,
-						signature: s.signature,
-					}
-				})
-				.collect(),
-			message_count: p.message_count,
-			acknowledged: p.acknowledged,
 		},
 	)])
 }

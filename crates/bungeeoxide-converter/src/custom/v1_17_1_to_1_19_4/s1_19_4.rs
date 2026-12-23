@@ -1,5 +1,5 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
-use super::s1_19::{dropped_keys, minecart_block, section_records, world_event, world_particles};
+use super::s1_19::{dropped_keys, minecart_block, section_records, world_particles};
 use super::s1_19_3::spawn;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
@@ -9,14 +9,6 @@ type Client194 = v1_19_4::play_to_client_packet::Ty;
 
 const OLD: V = V::V1_19_3;
 const NEW: V = V::V1_19_4;
-
-pub fn caves_slot_up_1_19_4(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(OLD, NEW, v))
-}
-
-pub fn caves_slot_down_1_19_3(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot(NEW, OLD, v))
-}
 
 pub fn caves_particle_up_1_19_4(
 	v: v1_19_3::particle::Ty,
@@ -81,19 +73,6 @@ pub fn caves_entity_status_up_1_19_4(
 			source_position: None,
 		},
 	)])
-}
-
-pub fn caves_animation_up_1_19_4(
-	p: v1_19_3::play_to_client_packet_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client194>> {
-	Ok(vec![match p.animation {
-		1 => Client194::HurtAnimation(v1_19_4::play_to_client_packet_hurt_animation::Ty {
-			entity_id: p.entity_id,
-			yaw: 0.0,
-		}),
-		_ => Client194::Animation(p),
-	}])
 }
 
 pub fn caves_position_up_1_19_4(
@@ -269,20 +248,6 @@ pub fn caves_icon_down_1_19_3(
 		.map(|b| format!("{ICON_PREFIX}{}", base64_encode(b))))
 }
 
-pub fn caves_motd_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_server_data::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(src.motd.clone().unwrap_or_else(|| chat_text("")))
-}
-
-pub fn caves_motd_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_server_data::Ty,
-	_cx: &mut Session,
-) -> Result<Option<String>> {
-	Ok(Some(src.motd.clone()))
-}
-
 const HORSES: &[&str] = &[
 	"horse",
 	"donkey",
@@ -381,20 +346,6 @@ pub fn caves_spawn_entity_down_1_19_3(
 	cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
 	spawn(NEW, OLD, p, cx)
-}
-
-pub fn caves_world_event_data_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(world_event(OLD, NEW, src.effect_id, src.data))
-}
-
-pub fn caves_world_event_data_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(world_event(NEW, OLD, src.effect_id, src.data))
 }
 
 fn sound_holder(
