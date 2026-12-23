@@ -1289,10 +1289,16 @@ pub(crate) fn steps(
 					"{label}: registry({name}) is sent by the server, its entries keep their names"
 				));
 			}
-			let flattened = matches!(
-				(by_version[i].get(name), by_version[i + 1].get(name)),
-				(Some(old), Some(new)) if old.metadata != new.metadata
-			);
+			let flattened = match (by_version[i].get(name), by_version[i + 1].get(name)) {
+				(Some(old), Some(new)) if !old.metadata && new.metadata => {
+					problems.push(format!(
+						"{label}: registry({name}): metadata can only go away, not appear"
+					));
+					continue;
+				}
+				(Some(old), Some(new)) => old.metadata != new.metadata,
+				_ => false,
+			};
 			if let (true, Some(old), Some(new)) =
 				(flattened, by_version[i].get(name), by_version[i + 1].get(name))
 			{

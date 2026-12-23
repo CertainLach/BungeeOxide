@@ -744,6 +744,56 @@ fn contents_of_entries_are_shared_between_versions() {
 }
 
 #[test]
+fn registries_lose_their_metadata_in_steps_of_their_own() {
+	let compile = |potions: [&str; 3], blocks: [&str; 3], older: &str, newer: &str| {
+		let mut text = schema(&format!("{CONVERT_X} {older}"));
+		for (i, (potion, block)) in potions.into_iter().zip(blocks).enumerate() {
+			let at = text.find(&format!("package(v{}) {{", i + 1)).unwrap();
+			let at = at + text[at..].find(NATIVES).unwrap();
+			text.insert_str(at, &format!("registry(potion{potion}; registry(block{block};\n"));
+		}
+		let step = "version(v3, name: \"3\")";
+		assert!(text.contains(&format!("{step};")));
+		compile(&text.replace(&format!("{step};"), &format!("{step} {{ {newer} }};")))
+	};
+	let old_blocks = ", metadata: true) => [air, stone]";
+	let old_potions = ", metadata: true) => [potion]";
+	let potions = ") => [empty, healing, leaping, luck]";
+	let blocks = [old_blocks, old_blocks, ") => [air, stone, granite]"];
+	let older = "registry(potion) {
+		renamed(potion(metadata: [8197, 8261]), to: healing);
+		renamed(potion(metadata: 8203), to: leaping);
+		added(empty, down: drop);
+		added(luck, down: leaping);
+	};";
+	let newer = "registry(block) {
+		renamed(air(metadata: 0), to: air);
+		renamed(stone(metadata: 0), to: stone);
+		renamed(stone(metadata: 1), to: granite);
+	};";
+	let out = compile([old_potions, potions, potions], blocks, older, newer).unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	let from = code.find("pub fn flattening").unwrap();
+	let to = from + code[from..].find("pub fn remap_metadata").unwrap();
+	insta::assert_snapshot!(&code[from..to]);
+	for (potions, older, problem) in [
+		(
+			[old_potions, potions, potions],
+			"",
+			"1 -> 2: registry(potion): add `renamed(potion(metadata: ...), to: ...);`",
+		),
+		(
+			[potions, old_potions, old_potions],
+			"",
+			"1 -> 2: registry(potion): metadata can only go away, not appear",
+		),
+	] {
+		let e = format!("{:#}", compile(potions, blocks, older, newer).unwrap_err());
+		assert!(e.contains(problem), "{e}");
+	}
+}
+
+#[test]
 fn flattening_goes_both_ways_and_entries_carry_data() {
 	let compile = |rules: &str, data: &str| {
 		let mut text = schema(&format!("{CONVERT_X} registry(block) {{ {rules} }};"));

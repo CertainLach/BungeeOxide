@@ -350,7 +350,8 @@ registry(block) {
 };
 ----
 
-Before 1.13 blocks and items are an id and a metadata value. `metadata: true` marks
+Before 1.13 blocks and items are an id and a metadata value, and before 1.9 a potion is
+the damage value of its item. `metadata: true` marks
 their lists, and rules can pick values of it and compute the new one. Without a
 `metadata` the substitute gets 0, and an entry both versions have keeps its own:
 
@@ -365,7 +366,8 @@ registry(block) {
 ----
 
 In the step where metadata goes away, `renamed` tells what each value becomes, and
-holds in both directions. An entry nothing becomes needs `added` with another entry
+holds in both directions. Every registry has such a step of its own, and metadata can't
+come back later. An entry nothing becomes needs `added` with another entry
 of the newer version, whose place it takes going down. `flattening()` gives both
 tables:
 
@@ -375,6 +377,19 @@ registry(block) {
     renamed(stone(metadata: 1), to: granite);
     renamed(log(metadata: 4), to: oak_log(axis: x));
     added(blue_ice, down: packed_ice);
+};
+----
+
+A registry whose entries were only metadata has one entry in the older versions:
+
+[source,pds]
+----
+registry(potion, metadata: true) => [potion];
+
+registry(potion) {
+    renamed(potion(metadata: [8197, 8261]), to: healing);
+    renamed(potion(metadata: 8203), to: leaping);
+    added(luck, down: leaping);
 };
 ----
 
