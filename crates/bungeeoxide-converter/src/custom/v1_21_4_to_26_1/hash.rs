@@ -397,10 +397,22 @@ fn filterable(raw: H, filtered: Option<H>) -> H {
 	map(vec![("raw", Some(raw)), ("filtered", filtered)])
 }
 
-fn type_name(t: &b::slot_component_type::Ty) -> Option<&'static str> {
+fn component_name(name: &str) -> String {
+	let owner = name
+		.match_indices('_')
+		.map(|(at, _)| &name[..at])
+		.filter(|owner| *owner != "item")
+		.rfind(|owner| RegistryKey::EntityType.id_of(V, owner).is_some());
+	match owner {
+		Some(owner) => format!("minecraft:{owner}/{}", &name[owner.len() + 1..]),
+		None => format!("minecraft:{name}"),
+	}
+}
+
+fn type_name(t: &b::slot_component_type::Ty) -> Option<String> {
 	match t {
 		b::slot_component_type::Ty::Default(_) => None,
-		t => Some(b::slot_component_type::name(t)),
+		t => Some(component_name(b::slot_component_type::name(t))),
 	}
 }
 
@@ -411,12 +423,12 @@ fn stack(s: &b::slot::Ty, keys: &Keys) -> Option<Option<H>> {
 	let mut patch = Vec::new();
 	for c in &d.components {
 		patch.push((
-			format!("minecraft:{}", b::slot_component::name(c)),
+			component_name(b::slot_component::name(c)),
 			component(c, keys)?,
 		));
 	}
 	for r in &d.remove_components {
-		patch.push((format!("!minecraft:{}", type_name(r)?), H::Map(Vec::new())));
+		patch.push((format!("!{}", type_name(r)?), H::Map(Vec::new())));
 	}
 	Some(Some(map(vec![
 		("id", Some(name(RegistryKey::Item, d.item_id.0)?)),
@@ -521,7 +533,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 			("hide_tooltip", unless(t.hide_tooltip, false, H::Bool)),
 			(
 				"hidden_components",
-				non_empty(&t.hidden_components, |id| Some(key(type_name(id)?)))?,
+				non_empty(&t.hidden_components, |id| Some(str(&type_name(id)?)))?,
 			),
 		]),
 		C::Food(f) => map(vec![
@@ -899,6 +911,51 @@ mod tests {
 	fn crc_matches_unknown_marker() {
 		assert_eq!(crc32c(b"123456789"), 0xE306_9283);
 		assert_eq!(crc32c(&(i32::MIN + 1).to_le_bytes()) as i32, UNKNOWN);
+	}
+
+	#[test]
+	fn components_of_entities_are_named_with_a_slash() {
+		let types = super::super::util::arms(
+			b::slot_component_type::deserialize,
+			b::slot_component_type::name,
+		);
+		let names: Vec<String> = types.iter().map(|n| component_name(n)).collect();
+		let slashed: Vec<&str> = names
+			.iter()
+			.filter(|n| n.contains('/'))
+			.map(|n| n.trim_start_matches("minecraft:"))
+			.collect();
+		assert_eq!(
+			slashed,
+			[
+				"villager/variant",
+				"wolf/variant",
+				"wolf/sound_variant",
+				"wolf/collar",
+				"fox/variant",
+				"salmon/size",
+				"parrot/variant",
+				"tropical_fish/pattern",
+				"tropical_fish/base_color",
+				"tropical_fish/pattern_color",
+				"mooshroom/variant",
+				"rabbit/variant",
+				"pig/variant",
+				"cow/variant",
+				"chicken/variant",
+				"frog/variant",
+				"horse/variant",
+				"painting/variant",
+				"llama/variant",
+				"axolotl/variant",
+				"cat/variant",
+				"cat/collar",
+				"sheep/color",
+				"shulker/color",
+			]
+		);
+		assert_eq!(names.len(), 96);
+		assert_eq!(names[6], "minecraft:item_name");
 	}
 
 	#[test]

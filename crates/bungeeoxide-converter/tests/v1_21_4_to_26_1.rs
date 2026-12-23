@@ -1360,6 +1360,7 @@ fn clicks_reuse_components_the_server_sent() {
 			hidden_components: vec![
 				v1_21_5::slot_component_type::Ty::Enchantments,
 				v1_21_5::slot_component_type::Ty::Damage,
+				v1_21_5::slot_component_type::Ty::CatCollar,
 			],
 		});
 	let sent = v1_21_5::slot::Ty::Default(
@@ -1394,6 +1395,7 @@ fn clicks_reuse_components_the_server_sent() {
 		let mut b = vec![4];
 		b.extend(hash_str("minecraft:enchantments").to_le_bytes());
 		b.extend(hash_str("minecraft:damage").to_le_bytes());
+		b.extend(hash_str("minecraft:cat/collar").to_le_bytes());
 		b.push(5);
 		hash_map(&[(hash_str("hidden_components"), crc32c(&b))])
 	};
