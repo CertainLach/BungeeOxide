@@ -1287,6 +1287,30 @@ fn rule_expressions_read_tags_and_send_other_packets() {
 }
 
 #[test]
+fn arms_bind_what_only_an_operation_or_conversion_reads() {
+	let arm = |value: &str| {
+		let step = STEP.replace(
+			"updated(packet_open)",
+			&format!("updated(packet_event) {{ converted(data, up: match(./kind) {{ 1 => 2; $k => {value}; }}, down: converted(BlockState(./data))); }}; updated(packet_open)"),
+		);
+		let out = compile(&RULES.replace("RULES", &step)).unwrap();
+		let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+		let from = convert.find("\t\t1_i32 => 2_i32,\n").unwrap();
+		convert[from..from + convert[from..].find("\n\t}").unwrap()].to_owned()
+	};
+	insta::assert_snapshot!(
+		[
+			"abs(./$k)",
+			"varint(floor(f64(./$k) / 2.0))",
+			"varint(converted(BlockState(./$k)))",
+			"varint(converted(BlockState(./data), missing: BlockState(./$k)))",
+		]
+		.map(arm)
+		.join("\n")
+	);
+}
+
+#[test]
 fn an_arm_of_the_payload_wins_over_a_packet() {
 	let hand = "union(Tag: varint) { variant(main, match: 0); default; }";
 	let schema = RULES.replace("variant(old, match: 4) => varint;", "variant(old, match: 4) => varint; variant(book, match: 6) => varint;")

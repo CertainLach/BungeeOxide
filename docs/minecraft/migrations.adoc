@@ -279,7 +279,7 @@ every(from: "1.13") {
 | `b"\x00"` | bytes
 | `"a" .. ./name` | joined texts and whole numbers
 | `strip(text, "prefix")` | the text without the prefix, or as it is if it has none
-| `floor`, `ceil`, `round`, `sqrt`, `abs` | of a float; `abs` of any number
+| `floor`, `ceil`, `round`, `sqrt`, `abs` | of a float; `abs` of any signed number
 | `min(a, b)`, `max(a, b)`, `clamp(v, low, high)` | of numbers of one type
 |===
 

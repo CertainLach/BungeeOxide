@@ -1369,7 +1369,8 @@ impl<'a> Gen<'a> {
 					.join(", ")
 			),
 			Expr::List(items) => format!("[{}]", list(items)),
-			Expr::Call(n, args) => format!("{n}({})", list(args)),
+			Expr::Call(n, args, _) => format!("{n}({})", list(args)),
+			Expr::Op(op, args, _) => format!("{}({})", op.name(), list(args)),
 			Expr::Construct(t, c) => format!("{}({c:?})", ty(*t)),
 			Expr::Cast(e, t) | Expr::Typed(e, t) => format!("{}({})", ty(*t), self.expr_key(e)),
 			Expr::Binary(op, a, b) | Expr::Compare(op, a, b, _) => {
@@ -1387,7 +1388,6 @@ impl<'a> Gen<'a> {
 					.join("; ")
 			),
 			Expr::Pattern(p) => format!("{p:?}"),
-			Expr::Rust(r) => layout::text(&r.code),
 		}
 	}
 

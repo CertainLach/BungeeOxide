@@ -1,0 +1,15 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "[\"abs(./$k)\", \"varint(floor(f64(./$k) / 2.0))\",\n\"varint(converted(BlockState(./$k)))\",\n\"varint(converted(BlockState(./data), missing: BlockState(./$k)))\",].map(arm).join(\"\\n\")"
+---
+		1_i32 => 2_i32,
+		b_k => (*b_k).abs(),
+		1_i32 => 2_i32,
+		b_k => (*b_k as ::mc::F64be / 2.0_f64).floor() as ::mc::Varint,
+		1_i32 => 2_i32,
+		b_k => up_v1_2_v1_BlockState_2(::mc::v1::block_state::BlockState(*b_k), cx)?.0,
+		1_i32 => 2_i32,
+		b_k => match up_v1_2_v1_BlockState_2(::mc::v1::block_state::BlockState(_0.data), cx) {
+			Err(crate::pds::convert::Error::Dropped) => ::mc::v1::block_state::BlockState(*b_k),
+			r => r?,
+		}.0,

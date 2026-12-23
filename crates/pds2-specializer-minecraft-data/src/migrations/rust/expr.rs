@@ -1,15 +1,15 @@
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::collections::BTreeMap;
 
 use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use genco::lang::rust;
 use genco::prelude::*;
-use pds2_core::ast::{FieldRefSegment, Ident, Item, ItemArgs, Value};
+use pds2_core::ast::{FieldRefSegment, Ident, Item, Value};
 use pds2_core::generator::common::{bind_local, scalar_of};
 use pds2_core::generator::layout;
 use pds2_core::hir::{Pattern, TypeId, match_arms};
-use pds2_core::mir::{self, Expr, FieldItem, RustExpr};
-use pds2_core::specializer::expr::Elaborator;
+use pds2_core::mir::{self, Expr, FieldItem, Operation};
+use pds2_core::specializer::expr::{Elaborator, LocalCalls};
 use pds2_core::specializer::{Function, Scalar, VALUE};
 
 use pds2_specializer_protodef::union::{self, ArmMatch};
@@ -19,11 +19,8 @@ use super::super::rules::{Action, Rules};
 use super::{Conv, Dir, Gen, Step, full_name, kind_of, stored_fields};
 
 const RULE: &str = "rule";
-const BUILT_IN: &[&str] = &[
-	"converted", "custom", "floor", "ceil", "round", "sqrt", "abs", "min", "max", "clamp", "strip",
-	"size", "tagged",
-	functions::RESTORED,
-];
+const CONVERT: &str = "convert";
+const BUILT_IN: &[&str] = &["converted", "custom", "tagged", functions::RESTORED];
 
 pub(super) struct Place<'p> {
 	pub step: &'p Step<'p>,
@@ -59,26 +56,9 @@ impl Env {
 	}
 }
 
-#[derive(Clone)]
-enum Part {
-	Converted(Value, Option<Value>),
-	Drop,
-	Default,
-	Unsupported,
-	Custom(String),
-	Restored(Expr),
-	Text(rust::Tokens, Vec<Ident>),
-	Size(Expr),
-	Tagged(Expr),
-	Each(Value, Item),
-	Option(Expr, Item),
-	Packets(Value),
-}
-
 struct Rule<'r, 'g> {
 	g: &'r Gen<'g>,
 	place: &'r Place<'r>,
-	parts: RefCell<Vec<(Part, Env)>>,
 	names: Cell<usize>,
 }
 
@@ -110,8 +90,19 @@ fn missing(v: &Value) -> Result<Option<&Value>> {
 	})
 }
 
-fn pushed(value: rust::Tokens) -> rust::Tokens {
-	match layout::text(&value).contains("break 'item") {
+fn called_rule(e: &Expr) -> Option<&str> {
+	match e {
+		Expr::Call(f, ..) if f.library.as_ref().is_some_and(|l| l.as_str() == RULE) => {
+			Some(f.name.as_str())
+		}
+		_ => None,
+	}
+}
+
+fn pushed(e: &Expr, value: rust::Tokens) -> rust::Tokens {
+	let mut skips = false;
+	e.walk(&mut |e| skips |= called_rule(e) == Some("skip"));
+	match skips {
 		true => quote! {
 			$("'item:") {
 				items.push($value);
@@ -158,6 +149,18 @@ pub(super) fn arms(item: &Item) -> Result<(Value, Vec<(Pattern, Value)>)> {
 	match_arms(item)
 }
 
+fn call(library: &str, name: &str, args: Vec<Expr>, ty: TypeId) -> Expr {
+	let f = mir::Callee {
+		library: Some(Ident::new(library)),
+		name: Ident::new(name),
+	};
+	Expr::Call(f, args, ty)
+}
+
+fn rule(name: &str, args: Vec<Expr>) -> Expr {
+	call(RULE, name, args, TypeId::default())
+}
+
 fn dropped() -> rust::Tokens {
 	quote!(crate::pds::convert::Error::Dropped)
 }
@@ -193,7 +196,7 @@ impl<'g> Gen<'g> {
 	}
 
 	pub(super) fn rule_packets(&self, place: &Place, v: &Value) -> Option<rust::Tokens> {
-		self.ruled(place, |rule| rule.packets(v, &Env::default()).map(|(code, _)| code))
+		self.ruled(place, |rule| rule.lower(&rule.packets(v, &Env::default())?))
 	}
 
 	pub(super) fn is_text(&self, id: TypeId) -> bool {
@@ -247,7 +250,6 @@ impl<'g> Gen<'g> {
 		let rule = Rule {
 			g: self,
 			place,
-			parts: RefCell::default(),
 			names: Cell::new(0),
 		};
 		f(&rule)
@@ -301,6 +303,7 @@ impl<'g> Gen<'g> {
 			functions::casts(v, &mut casts);
 			let known = |name: &String| {
 				BUILT_IN.contains(&name.as_str())
+					|| Operation::named(name).is_some()
 					|| [step, step + 1]
 						.iter()
 						.all(|v| self.type_named(name, *v).is_some())
@@ -374,23 +377,15 @@ impl Rule<'_, '_> {
 	}
 
 	fn lowered(&self, v: &Value, to: TypeId, env: &Env) -> Result<rust::Tokens> {
-		self.g.names.lower(&self.elab().coerce(self.expr(v, env)?, to)?)
+		self.lower(&self.elab().coerce(self.expr(v, env)?, to)?)
 	}
 
-	fn part(&self, part: Part, env: &Env) -> Expr {
-		let mut parts = self.parts.borrow_mut();
-		parts.push((part, env.clone()));
-		self.call(parts.len() as i128 - 1)
+	fn lower(&self, e: &Expr) -> Result<rust::Tokens> {
+		self.g.names.with_calls(&|f, args, ty| self.generated(f, args, ty)).lower(e)
 	}
 
-	fn call(&self, n: i128) -> Expr {
-		Expr::Call(
-			mir::Callee {
-				library: None,
-				name: Ident::new(RULE),
-			},
-			vec![Expr::Const(mir::Value::Signed(n))],
-		)
+	fn lower_ref(&self, e: &Expr) -> Result<rust::Tokens> {
+		self.g.names.with_calls(&|f, args, ty| self.generated(f, args, ty)).lower_ref(e)
 	}
 
 	fn local(&self, prefix: &str) -> Ident {
@@ -434,149 +429,38 @@ impl Rule<'_, '_> {
 		(if source { from } else { to }).ok_or_else(|| anyhow!("unknown type {name}"))
 	}
 
-	fn is_string(&self, id: TypeId) -> bool {
-		self.g.is_text(id)
-	}
-
-	fn typed(&self, code: rust::Tokens, ty: TypeId, uses: Vec<Ident>) -> Expr {
-		Expr::Rust(Box::new(RustExpr { code, ty, uses }))
-	}
-
-	fn uses(&self, e: &Expr) -> Vec<Ident> {
-		let mut used = Vec::new();
-		e.walk(&mut |e| match e {
-			Expr::Field(f) => {
-				if let Some(FieldItem {
-					segment: FieldRefSegment::Arg(name),
-					..
-				}) = f.0.first()
-				{
-					used.push(name.clone());
-				}
-			}
-			Expr::Rust(r) => used.extend(r.uses.iter().cloned()),
-			_ => {}
-		});
-		used
-	}
-
-	fn function(&self, name: &str, args: &[Value], env: &Env) -> Result<Option<Expr>> {
+	fn operation(&self, op: &'static Operation, args: &[Value], env: &Env) -> Result<Expr> {
 		let env = env.part();
-		let elab = self.elab();
-		let typed = |v: &Value| {
-			let e = elab.elaborate(self.expr(v, &env)?)?;
-			let ty = e.ty().ok_or_else(|| anyhow!("{name}(...) needs a typed value"))?;
-			Ok::<_, anyhow::Error>((e, ty))
-		};
-		let number = |ty: TypeId, float: bool| {
-			let scalar = scalar_of(self.g.types, self.g.elab.resolve(ty));
-			let fits = scalar.is_some_and(|s| match float {
-				true => matches!(s, Scalar::F32 | Scalar::F64),
-				false => s.is_number(),
-			});
-			ensure!(
-				fits,
-				"{name}(...) takes a {}, got {}",
-				if float { "float" } else { "number" },
-				full_name(self.g.types, ty)
-			);
-			Ok(())
-		};
-		let method = |e: &Expr, method: &str, rest: Vec<rust::Tokens>| {
-			let this = self.g.names.lower(e)?;
-			Ok::<_, anyhow::Error>(quote!(($this).$method($(for a in rest join (, ) => $a))))
-		};
-		Ok(Some(match (name, args) {
-			("floor" | "ceil" | "round" | "sqrt", [x]) => {
-				let (e, ty) = typed(x)?;
-				number(ty, true)?;
-				self.typed(method(&e, name, vec![])?, ty, self.uses(&e))
+		let args = args
+			.iter()
+			.map(|v| self.expr(v, &env))
+			.collect::<Result<Vec<_>>>()?;
+		Ok(match op.call(&self.elab(), None, &args)? {
+			Some(e) => e,
+			None => {
+				let f = mir::Callee {
+					library: None,
+					name: Ident::new(op.name()),
+				};
+				Expr::Call(f, args, TypeId::default())
 			}
-			("abs", [x]) => {
-				let (e, ty) = typed(x)?;
-				number(ty, false)?;
-				self.typed(method(&e, name, vec![])?, ty, self.uses(&e))
-			}
-			("min" | "max", [x, y]) => {
-				let (e, ty) = typed(x)?;
-				number(ty, false)?;
-				let y = elab.coerce(self.expr(y, &env)?, ty)?;
-				let uses = [self.uses(&e), self.uses(&y)].concat();
-				self.typed(method(&e, name, vec![self.g.names.lower(&y)?])?, ty, uses)
-			}
-			("clamp", [x, lo, hi]) => {
-				let (e, ty) = typed(x)?;
-				number(ty, false)?;
-				let lo = elab.coerce(self.expr(lo, &env)?, ty)?;
-				let hi = elab.coerce(self.expr(hi, &env)?, ty)?;
-				let bounds = vec![self.g.names.lower(&lo)?, self.g.names.lower(&hi)?];
-				let uses = [self.uses(&e), self.uses(&lo), self.uses(&hi)].concat();
-				self.typed(method(&e, name, bounds)?, ty, uses)
-			}
-			("size", [x]) => {
-				let (e, ty) = typed(x)?;
-				ensure!(
-					self.g.element(self.g.elab.resolve(ty)).is_some() || self.is_string(ty),
-					"size(...) takes a list or a text"
-				);
-				self.part(Part::Size(e), &env)
-			}
-			("tagged", [x]) => {
-				let (e, _) = typed(x)?;
-				self.part(Part::Tagged(e), &env)
-			}
-			("strip", [x, Value::String { string, .. }]) => {
-				let (e, ty) = typed(x)?;
-				ensure!(self.is_string(ty), "strip(...) takes a text");
-				let text = self.g.names.lower_ref(&e)?;
-				let links = vec![
-					quote!(.strip_prefix($(quoted(string.as_str())))),
-					quote!(.unwrap_or($(&text))),
-					quote!(.to_owned()),
-				];
-				let code = layout::chain(quote!(($(&text))), links, quote!());
-				self.typed(code, ty, self.uses(&e))
-			}
-			_ => return Ok(None),
-		}))
-	}
-
-	fn concat(&self, items: &[Value], env: &Env) -> Result<Expr> {
-		let env = env.part();
-		let mut ty = None;
-		let mut format = String::new();
-		let mut args = Vec::new();
-		let mut uses = Vec::new();
-		for item in items {
-			if let Value::String { string, .. } = item {
-				format.push_str(&string.replace('{', "{{").replace('}', "}}"));
-				continue;
-			}
-			let e = self.elab().elaborate(self.expr(item, &env)?)?;
-			let own = e.ty().ok_or_else(|| anyhow!("`..` needs typed text"))?;
-			let text = self.is_string(own);
-			let whole = scalar_of(self.g.types, self.g.elab.resolve(own))
-				.is_some_and(|s| s.is_number() && !matches!(s, Scalar::F32 | Scalar::F64));
-			ensure!(
-				text || whole,
-				"`..` joins text and whole numbers, got {}",
-				full_name(self.g.types, own)
-			);
-			if text {
-				ty.get_or_insert(own);
-			}
-			format.push_str("{}");
-			uses.extend(self.uses(&e));
-			args.push(self.g.names.lower_ref(&e)?);
-		}
-		let code = quote!(format!($(quoted(format)), $(for a in args join (, ) => $a)));
-		Ok(match ty {
-			Some(ty) => self.typed(code, ty, uses),
-			None => self.part(Part::Text(code, uses), &env),
 		})
 	}
 
-	fn matched(&self, item: &Item, env: &Env) -> Result<Expr> {
+	fn whole(&self, env: &Env) -> Expr {
+		let src = self.g.resolve(self.place.src);
+		match self.place.owner {
+			Some(_) if !env.inner => call(RULE, "owned", vec![], src),
+			_ => Expr::Var(Ident::new("_0"), src),
+		}
+	}
+
+	fn matched(
+		&self,
+		item: &Item,
+		env: &Env,
+		result: &dyn Fn(&Value, &Env) -> Result<Expr>,
+	) -> Result<Expr> {
 		let (scrutinee, arms) = arms(item)?;
 		let scrutinee = self
 			.expr(&scrutinee, &env.part())
@@ -585,10 +469,27 @@ impl Rule<'_, '_> {
 		let ty = scrutinee
 			.ty()
 			.ok_or_else(|| anyhow!("match scrutinee has no type"))?;
-		if kind_of(self.g.types, self.g.elab.resolve(ty)) == Some("option") {
-			return Ok(self.part(Part::Option(scrutinee, item.clone()), env));
+		let option = self.g.elab.resolve(ty);
+		if kind_of(self.g.types, option) != Some("option") {
+			return self.arms(scrutinee, ty, &arms, env, result);
 		}
-		self.arms(scrutinee, ty, &arms, env)
+		let element = self
+			.g
+			.element(option)
+			.ok_or_else(|| anyhow!("option without a value"))?;
+		let none = |p: &Pattern| {
+			matches!(p, Pattern::Const(pds2_core::hir::Value::UnionDescriminator(n)) if n.as_str() == "none")
+		};
+		let missing = arms
+			.iter()
+			.find(|(p, _)| none(p) || matches!(p, Pattern::Wildcard))
+			.ok_or_else(|| anyhow!("match on an option needs a `none` or `_` arm"))?;
+		let some: Vec<_> = arms.iter().filter(|(p, _)| !none(p)).cloned().collect();
+		ensure!(!some.is_empty(), "match on an option needs an arm for its value");
+		let name = self.local("some");
+		let found = self.arms(self.read(&name, element), element, &some, env, result)?;
+		let bound = Expr::Pattern(mir::Pattern::Bind(name, element));
+		Ok(rule("option", vec![scrutinee, bound, found, result(&missing.1, env)?]))
 	}
 
 	fn arms(
@@ -597,6 +498,7 @@ impl Rule<'_, '_> {
 		ty: TypeId,
 		arms: &[(Pattern, Value)],
 		env: &Env,
+		result: &dyn Fn(&Value, &Env) -> Result<Expr>,
 	) -> Result<Expr> {
 		let elab = &self.g.elab;
 		let arms = arms
@@ -606,7 +508,7 @@ impl Rule<'_, '_> {
 				let mut env = env.clone();
 				let bound = elab.elaborate_pattern(pat.clone(), ty)?.1;
 				env.locals.extend(bound);
-				Ok((pat, self.expr(rhs, &env)?))
+				Ok((pat, result(rhs, &env)?))
 			})
 			.collect::<Result<Vec<_>>>()?;
 		let has = |p: fn(&mir::Pattern) -> bool| arms.iter().any(|(pat, _)| p(pat));
@@ -622,6 +524,30 @@ impl Rule<'_, '_> {
 			arms,
 			ty: TypeId::default(),
 		})
+	}
+
+	fn each(&self, item: &Item, env: &Env) -> Result<Vec<Expr>> {
+		let list: Value = item.args.arg(0, "list")?;
+		let (_, arms) = arms(item)?;
+		let list = self.elab().elaborate(self.expr(&list, &env.part())?)?;
+		let ty = list.ty().ok_or_else(|| anyhow!("the list has no type"))?;
+		let from = self
+			.g
+			.element(self.g.elab.resolve(ty))
+			.ok_or_else(|| anyhow!("`for` needs a list, got {}", full_name(self.g.types, ty)))?;
+		let name = self.local("item");
+		let inner = Env {
+			item: true,
+			..env.part()
+		};
+		let value = self.arms(self.read(&name, from), from, &arms, &inner, &|v, env| self.expr(v, env))?;
+		let bound = Expr::Pattern(mir::Pattern::Bind(name, from));
+		Ok(vec![list, bound, value])
+	}
+
+	fn custom(&self, name: &Value, value: Expr) -> Result<Vec<Expr>> {
+		let name = word(name).ok_or_else(|| anyhow!("`custom` needs a name"))?;
+		Ok(vec![Expr::Const(mir::Value::String(name.to_owned())), value])
 	}
 
 	fn field(&self, path: &[FieldRefSegment], env: &Env) -> Result<Expr> {
@@ -666,37 +592,31 @@ impl Rule<'_, '_> {
 
 	fn expr(&self, v: &Value, env: &Env) -> Result<Expr> {
 		if let Some(item) = block(v, "match") {
-			return self.matched(item, env);
+			return self.matched(item, env, &|v, env| self.expr(v, env));
 		}
 		if let Some(item) = block(v, "for") {
-			let list: Value = item.args.arg(0, "list")?;
-			return Ok(self.part(Part::Each(list, item.clone()), env));
+			return Ok(rule("for", self.each(item, env)?));
 		}
 		match called(v, "converted") {
 			Some([value]) => return self.converted(value, missing(v)?, env),
 			Some(_) => bail!("`converted` takes one value"),
 			None => {}
 		}
-		if let Some([Value::Int(n)]) = called(v, RULE) {
-			let part = &mut self.parts.borrow_mut()[*n as usize];
-			part.1.locals.extend(env.locals.clone());
-			return Ok(self.call(*n));
-		}
 		if let Some([name]) = called(v, "custom") {
-			let name = word(name).ok_or_else(|| anyhow!("`custom` needs a name"))?;
-			return Ok(self.part(Part::Custom(name.to_owned()), env));
+			return Ok(rule("custom", self.custom(name, self.whole(&env.part()))?));
 		}
-		if let Some([value]) = called(v, functions::RESTORED) {
-			let value = self.elab().elaborate(self.expr(value, &env.part())?)?;
-			return Ok(self.part(Part::Restored(value), env));
+		for name in ["tagged", functions::RESTORED] {
+			if let Some([value]) = called(v, name) {
+				let value = self.elab().elaborate(self.expr(value, &env.part())?)?;
+				return Ok(rule(name, vec![value]));
+			}
 		}
 		if let Value::Item(item) = v
 			&& item.block.is_empty()
-			&& let Some(name) = item.head_name()
 			&& let args @ [_, ..] = item.args.positional()
-			&& let Some(e) = self.function(name, args, env)?
+			&& let Some(op) = item.head_name().and_then(Operation::named)
 		{
-			return Ok(e);
+			return self.operation(op, args, env);
 		}
 		let nested = env.part();
 		let nested = &nested;
@@ -705,7 +625,7 @@ impl Rule<'_, '_> {
 			Value::Float(f) => Expr::Const(mir::Value::Float(f.0)),
 			Value::String { string, .. } => Expr::Const(mir::Value::String(string.clone())),
 			Value::Bytes(b) => Expr::Const(mir::Value::Bytes(b.clone())),
-			Value::Concat(items) => self.concat(items, env)?,
+			Value::Concat(items) => self.operation(&Operation::Concat, items, env)?,
 			Value::Binary(op, a, b) if op.is_comparison() => Expr::Compare(
 				*op,
 				Box::new(self.expr(a, nested)?),
@@ -746,43 +666,21 @@ impl Rule<'_, '_> {
 			}
 			Value::Item(item) if item.args.positional().len() == 1 => {
 				let ty = self.ty(&item.name.readable_name(), env.source)?;
-				let value = self.expr(&item.args.positional()[0], nested)?;
-				if let Some(flag) = self.flag(&value, ty)? {
-					return Ok(flag);
-				}
-				Expr::Cast(Box::new(value), ty)
+				Expr::Cast(Box::new(self.expr(&item.args.positional()[0], nested)?), ty)
 			}
 			Value::Item(item) if item.args.is_empty() => match item.name.item.as_str() {
 				"true" => Expr::Const(mir::Value::Bool(true)),
 				"false" => Expr::Const(mir::Value::Bool(false)),
-				"self" => Expr::Var(Ident::new("_0"), self.g.resolve(self.place.src)),
-				"drop" => self.part(Part::Drop, env),
-				"unsupported" => self.part(Part::Unsupported, env),
+				"self" => self.whole(nested),
+				"drop" if env.item => rule("skip", vec![]),
+				"drop" | "unsupported" => rule(item.name.item.as_str(), vec![]),
 				"default" if self.place.arm.is_some_and(|a| a.default.is_some()) => {
-					self.part(Part::Default, env)
+					rule("default", vec![])
 				}
 				_ => Expr::Const(mir::Value::UnionDescriminator(item.name.item.clone())),
 			},
 			v => bail!("unsupported rule expression {v:?}"),
 		})
-	}
-
-	fn flag(&self, value: &Expr, ty: TypeId) -> Result<Option<Expr>> {
-		let number = |id: TypeId| {
-			scalar_of(self.g.types, self.g.elab.resolve(id))
-				.is_some_and(|s| s.is_number() && !matches!(s, Scalar::F32 | Scalar::F64))
-		};
-		if !number(ty) || !matches!(value, Expr::Field(_)) {
-			return Ok(None);
-		}
-		let e = self.elab().elaborate(value.clone())?;
-		let from = e.ty().map(|t| self.g.elab.resolve(t));
-		if from.and_then(|t| scalar_of(self.g.types, t)) != Some(Scalar::Bool) {
-			return Ok(None);
-		}
-		let plain = self.g.elab.resolve(ty);
-		let code = quote!($(self.g.names.ty(plain))::from($(self.g.names.lower(&e)?)));
-		Ok(Some(self.typed(code, plain, self.uses(&e))))
 	}
 
 	fn tagged(&self, tag: &Expr, to: TypeId) -> Result<Expr> {
@@ -797,7 +695,7 @@ impl Rule<'_, '_> {
 			};
 			let value = match empty(ty.target) {
 				true => Expr::Const(mir::Value::UnionDescriminator((*name).clone())),
-				false => self.part(Part::Drop, &Env::default()),
+				false => rule("drop", vec![]),
 			};
 			arms.push((mir::Pattern::Const(tag.clone()), value));
 		}
@@ -807,7 +705,7 @@ impl Rule<'_, '_> {
 			Some((name, ty)) if empty(ty.target) => {
 				Expr::Record(vec![(name.clone(), self.read(&other, tag.ty().unwrap_or_default()))])
 			}
-			_ => self.part(Part::Drop, &Env::default()),
+			_ => rule("drop", vec![]),
 		};
 		arms.push((mir::Pattern::Bind(other, ty), rest));
 		self.elab().coerce(
@@ -823,7 +721,7 @@ impl Rule<'_, '_> {
 	fn converted(&self, value: &Value, missing: Option<&Value>, env: &Env) -> Result<Expr> {
 		let source = Env {
 			source: true,
-			..env.part()
+			..env.clone()
 		};
 		if let Value::Item(item) = value
 			&& item.block.is_empty()
@@ -831,120 +729,91 @@ impl Rule<'_, '_> {
 			&& let Some(from) = self.g.type_named(&item.name.readable_name(), self.version(true))
 			&& let Some(to) = self.g.type_named(&item.name.readable_name(), self.version(false))
 		{
-			let e = Expr::Cast(Box::new(self.expr(inner, &source)?), from);
+			let e = Expr::Cast(Box::new(self.expr(inner, &source.part())?), from);
 			let e = self.elab().elaborate(e)?;
-			let value = self.g.names.lower(&e)?;
 			let place = self.place;
 			let rules = missing.and_then(|_| self.g.dropping(place.step, place.dir, to));
-			let missing = missing
-				.map(|v| self.lowered(v, to, &env.clone()))
-				.transpose()?;
-			let code = self.conversion(from, to, rules.as_ref(), value, missing, env)?;
-			return Ok(self.part(Part::Restored(self.typed(code, to, self.uses(&e))), env));
+			let missing = match missing {
+				Some(v) => Some(self.elab().coerce(self.expr(v, env)?, to)?),
+				None => env.item.then(|| call(RULE, "skip", vec![], to)),
+			};
+			let e = self.conversion(e, from, to, rules.as_ref(), missing);
+			return Ok(rule(functions::RESTORED, vec![e]));
 		}
-		Ok(self.part(Part::Converted(value.clone(), missing.cloned()), env))
+		let given = match word(value) {
+			Some("self") => self.whole(&source),
+			_ => self.expr(value, &source)?,
+		};
+		let missing = missing.map(|v| self.expr(v, &env.part())).transpose()?;
+		let name = match missing {
+			None if env.item => "converted_or_skip",
+			_ => "converted",
+		};
+		Ok(rule(name, [given].into_iter().chain(missing).collect()))
 	}
 
 	fn conversion(
 		&self,
+		value: Expr,
 		from: TypeId,
 		to: TypeId,
 		rules: Option<&Rules>,
-		value: rust::Tokens,
-		missing: Option<rust::Tokens>,
-		env: &Env,
-	) -> Result<rust::Tokens> {
+		missing: Option<Expr>,
+	) -> Expr {
 		let place = self.place;
 		let conv = self
 			.g
 			.convert(place.step, place.dir, from, to, rules, false, place.at);
-		Ok(match conv {
-			Conv::Identity => value,
-			Conv::Call(f) if let Some(missing) = missing => quote! {
-				match $f($value, cx) {
-					Err($(dropped())) => $missing,
-					r => r?,
-				}
-			},
-			Conv::Call(f) if env.item => quote! {
-				match $f($value, cx) {
-					Err($(dropped())) => break $("'item"),
-					r => r?,
-				}
-			},
-			Conv::Call(f) => quote!($f($value, cx)?),
-		})
-	}
-
-	fn owned(&self, v: &Value, e: &Expr, env: &Env) -> Result<rust::Tokens> {
-		match &self.place.owner {
-			Some(owner) if !env.inner && word(v) == Some("self") => Ok(owner.clone()),
-			_ => self.g.names.lower(e),
+		match conv {
+			Conv::Identity => call(RULE, "same", vec![value], to),
+			Conv::Call(f) => call(CONVERT, &f, [value].into_iter().chain(missing).collect(), to),
 		}
 	}
 
-	fn converted_as(
-		&self,
-		value: &Value,
-		missing: Option<&Value>,
-		to: TypeId,
-		env: &Env,
-	) -> Result<Expr> {
-		let source = Env {
-			source: true,
-			..env.clone()
-		};
-		let e = self.elab().elaborate(self.expr(value, &source)?)?;
+	fn converted_as(&self, args: &[Expr], skip: bool, to: TypeId) -> Result<Expr> {
+		let e = self.elab().elaborate(args[0].clone())?;
 		let from = e
 			.ty()
 			.ok_or_else(|| anyhow!("the converted value has no type"))?;
-		let option = |id: TypeId| kind_of(self.g.types, self.g.elab.resolve(id)) == Some("option");
-		if option(to) && !option(from) {
+		let rules = self.nested(&e);
+		let missing = |default: Option<Expr>| match args.get(1).cloned().or(default) {
+			Some(e) => self.elab().coerce(e, to).map(Some),
+			None => Ok(None),
+		};
+		if self.is_option(to) && !self.is_option(from) {
 			let element = self
 				.g
 				.element(self.g.elab.resolve(to))
 				.ok_or_else(|| anyhow!("option without a value"))?;
-			let rules = self.nested(value);
-			let given = self.owned(value, &e, env)?;
-			let place = self.place;
-			let conv = self
-				.g
-				.convert(place.step, place.dir, from, element, rules, false, place.at);
-			let missing = match missing {
-				Some(v) => self.lowered(v, to, &env.part())?,
-				None => quote!(None),
+			let e = self.conversion(e, from, element, rules, None);
+			let none = Expr::Const(mir::Value::UnionDescriminator(Ident::new("none")));
+			let missing = missing(Some(none))?;
+			let same = called_rule(&e) == Some("same");
+			let Expr::Call(f, mut args, _) = e else {
+				unreachable!("built by conversion");
 			};
-			let boxed = self.g.names.boxed(self.g.elab.resolve(to), &Ident::new(VALUE));
-			let some = |v: rust::Tokens| match boxed {
-				true => quote!(Some(Box::new($v))),
-				false => quote!(Some($v)),
-			};
-			let code = match conv {
-				Conv::Identity => some(given),
-				Conv::Call(f) => quote! {
-					match $f($given, cx) {
-						Ok(v) => $(some(quote!(v))),
-						Err($(dropped())) => $missing,
-						Err(e) => return Err(e),
-					}
-				},
-			};
-			return Ok(self.typed(code, to, self.uses(&e)));
+			if !same {
+				args.extend(missing);
+			}
+			return Ok(Expr::Call(f, args, to));
 		}
-		let nested = self.nested(value);
-		let missing = missing
-			.map(|v| self.lowered(v, to, &env.part()))
-			.transpose()?;
-		let code =
-			self.conversion(from, to, nested, self.owned(value, &e, env)?, missing, env)?;
-		Ok(self.typed(code, to, self.uses(&e)))
+		let missing = missing(skip.then(|| rule("skip", vec![])))?;
+		Ok(self.conversion(e, from, to, rules, missing))
 	}
 
-	fn nested(&self, value: &Value) -> Option<&Rules> {
+	fn is_option(&self, id: TypeId) -> bool {
+		kind_of(self.g.types, self.g.elab.resolve(id)) == Some("option")
+	}
+
+	fn nested(&self, value: &Expr) -> Option<&Rules> {
 		match value {
-			_ if word(value) == Some("self") => self.place.rules,
-			Value::FieldRef(r) => match r.path.0.as_slice() {
-				[FieldRefSegment::Down { to, .. }] if self.place.arm.is_none() => {
+			Expr::Var(..) => self.place.rules,
+			e if called_rule(e) == Some("owned") => self.place.rules,
+			Expr::Field(f) => match f.0.as_slice() {
+				[FieldItem {
+					segment: FieldRefSegment::Down { to, .. },
+					..
+				}] if self.place.arm.is_none() => {
 					self.place.rules.and_then(|r| r.updated.get(to.as_str()))
 				}
 				_ => None,
@@ -953,231 +822,231 @@ impl Rule<'_, '_> {
 		}
 	}
 
-	fn item(&self, scrutinee: rust::Tokens, name: &Ident, boxed: bool) -> rust::Tokens {
-		let local = bind_local(name);
-		match boxed {
-			true => quote!(let $local = &**$scrutinee;),
-			false => quote!(let $local = $scrutinee;),
-		}
-	}
-
-	fn each(
-		&self,
-		list: &Value,
-		item: &Item,
-		to: TypeId,
-		env: &Env,
-		packets: bool,
-	) -> Result<(rust::Tokens, Vec<Ident>)> {
-		let (_, arms) = arms(item)?;
-		let list = self.elab().elaborate(self.expr(list, &env.part())?)?;
-		let ty = list.ty().ok_or_else(|| anyhow!("the list has no type"))?;
-		let from = self
-			.g
-			.element(self.g.elab.resolve(ty))
-			.ok_or_else(|| anyhow!("`for` needs a list, got {}", full_name(self.g.types, ty)))?;
-		let name = self.local("item");
-		let inner = Env {
-			item: true,
-			..env.part()
-		};
-		let value = self.arms(self.read(&name, from), from, &arms, &inner)?;
-		let value = match packets {
-			true => self.packet(value, false)?,
-			false => self.elab().coerce(value, to)?,
-		};
-		let uses = [self.uses(&list), self.uses(&value)].concat();
-		let (list, value) = (self.g.names.lower_ref(&list)?, self.g.names.lower(&value)?);
-		let code = quote! {
-			for $(bind_local(&name)) in $list {
-				$(pushed(value))
-			}
-		};
-		Ok((code, uses))
-	}
-
 	fn packet(&self, value: Expr, wrap: bool) -> Result<Expr> {
-		let arm = self
-			.place
-			.arm
-			.ok_or_else(|| anyhow!("only a packet can become several packets"))?;
+		let arm = self.arm()?;
 		match (&arm.payload, wrap) {
-			(Some((ty, ctor, boxed)), true) => {
-				let value = self.elab().coerce(value, *ty)?;
-				let uses = self.uses(&value);
-				let code = match self.g.types.is_void(self.g.elab.resolve(*ty)) {
-					true => ctor.clone(),
-					false => {
-						let value = self.g.names.lower(&value)?;
-						let value = match boxed {
-							true => quote!(Box::new($value)),
-							false => value,
-						};
-						layout::call(ctor.clone(), vec![value])
-					}
-				};
-				Ok(self.typed(code, arm.to, uses))
+			(Some((ty, ..)), true) => {
+				Ok(call(RULE, "arm", vec![self.elab().coerce(value, *ty)?], arm.to))
 			}
 			_ => self.elab().coerce(value, arm.to),
 		}
 	}
 
-	fn packets(&self, v: &Value, env: &Env) -> Result<(rust::Tokens, Vec<Ident>)> {
-		let arm = self
-			.place
+	fn arm(&self) -> Result<&Arm> {
+		self.place
 			.arm
-			.ok_or_else(|| anyhow!("only a packet can become several packets"))?;
+			.ok_or_else(|| anyhow!("only a packet can become several packets"))
+	}
+
+	fn packets(&self, v: &Value, env: &Env) -> Result<Expr> {
+		let arm = self.arm()?;
 		if word(v) == Some("drop") {
-			return Ok((quote!(return Ok(vec![])), vec![]));
+			return Ok(call(RULE, "drop", vec![], arm.to));
 		}
 		if let Some([name]) = called(v, "custom") {
-			let name = word(name).ok_or_else(|| anyhow!("`custom` needs a name"))?;
-			let owned = self.owned(
-				&Value::new_simple_item("self"),
-				&Expr::Var(Ident::new("_0"), self.g.resolve(self.place.src)),
-				env,
-			)?;
-			return Ok((quote!($(self.g.custom(name))($owned, cx)?), vec![]));
+			return Ok(call(RULE, "custom", self.custom(name, self.whole(env))?, arm.to));
 		}
 		if let Some(item) = block(v, "match") {
-			let mut item = item.clone();
-			let results = item.block.statements.iter_mut().filter_map(|s| s.items.last_mut());
-			for rhs in results {
-				let mut parts = self.parts.borrow_mut();
-				parts.push((Part::Packets(rhs.clone()), env.clone()));
-				let n = parts.len() as i128 - 1;
-				*rhs = Item::simple_builder(RULE)
-					.argsb(ItemArgs::builder().arg(Value::Int(n)))
-					.build()
-					.into();
-			}
-			let e = self.elab().coerce(self.matched(&item, env)?, arm.to)?;
-			let uses = self.uses(&e);
-			return Ok((self.g.names.lower(&e)?, uses));
+			let e = self.matched(item, env, &|v, env| self.packets(v, env))?;
+			return self.elab().coerce(e, arm.to);
 		}
 		let items = match v {
-			Value::List(items) => items.as_slice(),
+			Value::List(items) => items
+				.iter()
+				.map(|item| self.sent(item, &env.part()))
+				.collect::<Result<_>>()?,
 			_ => {
 				let payload = arm.payload.as_ref().map(|(ty, _, _)| *ty);
 				let own = !self.g.names_packet(v, arm.to, payload);
-				let e = self.packet(self.expr(v, env)?, own)?;
-				let uses = self.uses(&e);
-				return Ok((layout::array("vec![", vec![self.g.names.lower(&e)?]), uses));
+				vec![self.packet(self.expr(v, env)?, own)?]
 			}
 		};
-		let mut uses = Vec::new();
-		let mut pushes = Vec::new();
-		let mut plain = Vec::new();
-		for item in items {
-			if let Some(each) = block(item, "for") {
-				let list: Value = each.args.arg(0, "list")?;
-				let (code, used) = self.each(&list, each, arm.to, env, true)?;
-				uses.extend(used);
-				pushes.push(code);
-				plain.clear();
-				continue;
-			}
-			if let Some([name]) = called(item, "custom") {
-				let name = word(name).ok_or_else(|| anyhow!("`custom` needs a name"))?;
-				let whole = Value::new_simple_item("self");
-				let from = Expr::Var(Ident::new("_0"), self.g.resolve(self.place.src));
-				let given = self.owned(&whole, &from, &env.part())?;
-				pushes.push(quote!(items.extend($(self.g.custom(name))($given, cx)?);));
-				plain.clear();
-				continue;
-			}
-			let drops = block(item, "match").is_some();
-			let inner = Env {
-				item: drops,
-				..env.part()
-			};
-			let whole = called(item, "converted").is_some_and(|a| word(&a[0]) == Some("self"));
-			let e = self.packet(self.expr(item, &inner)?, whole)?;
-			uses.extend(self.uses(&e));
-			let code = self.g.names.lower(&e)?;
-			plain.push(code.clone());
-			pushes.push(pushed(code));
-		}
-		let simple = plain.len() == items.len()
-			&& items.iter().all(|i| block(i, "match").is_none());
-		let code = match simple {
-			true => layout::array("vec![", plain),
-			false => quote! {
-				{
-					let mut items = Vec::new();
-					$(for p in pushes join($['\r']) => $p)
-					items
-				}
-			},
-		};
-		Ok((code, uses))
+		Ok(call(RULE, "packets", items, arm.to))
 	}
 
-	fn option(
-		&self,
-		scrutinee: &Expr,
-		item: &Item,
-		to: Option<TypeId>,
-		env: &Env,
-	) -> Result<Expr> {
-		let ty = scrutinee.ty().expect("elaborated");
-		let option = self.g.elab.resolve(ty);
-		let element = self
-			.g
-			.element(option)
-			.ok_or_else(|| anyhow!("option without a value"))?;
-		let (_, arms) = arms(item)?;
-		let none = |p: &Pattern| {
-			matches!(p, Pattern::Const(pds2_core::hir::Value::UnionDescriminator(n)) if n.as_str() == "none")
+	fn sent(&self, item: &Value, env: &Env) -> Result<Expr> {
+		let to = self.arm()?.to;
+		if let Some(each) = block(item, "for") {
+			return self.each_as(&self.each(each, env)?, to, to);
+		}
+		if let Some([name]) = called(item, "custom") {
+			return Ok(call(RULE, "custom", self.custom(name, self.whole(env))?, to));
+		}
+		let inner = Env {
+			item: block(item, "match").is_some(),
+			..env.clone()
 		};
-		let missing = arms
-			.iter()
-			.find(|(p, _)| none(p) || matches!(p, Pattern::Wildcard))
-			.ok_or_else(|| anyhow!("match on an option needs a `none` or `_` arm"))?;
-		let some: Vec<_> = arms.iter().filter(|(p, _)| !none(p)).cloned().collect();
+		let whole = called(item, "converted").is_some_and(|a| word(&a[0]) == Some("self"));
+		self.packet(self.expr(item, &inner)?, whole)
+	}
+
+	fn each_as(&self, args: &[Expr], element: TypeId, ty: TypeId) -> Result<Expr> {
+		let [list, bound, value] = args else {
+			unreachable!("built by each");
+		};
+		let value = self.elab().coerce(value.clone(), element)?;
+		Ok(call(RULE, "for", vec![list.clone(), bound.clone(), value], ty))
+	}
+
+	fn option(&self, args: &[Expr], to: Option<TypeId>) -> Result<Expr> {
+		let [scrutinee, bound, found, missing] = args else {
+			unreachable!("built by matched");
+		};
 		let elab = self.elab();
-		let coerced = |e: Expr, to: Option<TypeId>| match to {
-			Some(ty) => elab.coerce(e, ty),
-			None => elab.elaborate(e),
+		let coerced = |e: &Expr, to: Option<TypeId>| match to {
+			Some(ty) => elab.coerce(e.clone(), ty),
+			None => elab.elaborate(e.clone()),
 		};
-		let name = self.local("some");
-		let found = match some.as_slice() {
-			[] => bail!("match on an option needs an arm for its value"),
-			some => coerced(self.arms(self.read(&name, element), element, some, env)?, to)?,
-		};
-		let missing = coerced(self.expr(&missing.1, env)?, to.or(found.ty()))?;
-		let result = to
+		let found = coerced(found, to)?;
+		let missing = coerced(missing, to.or(found.ty()))?;
+		let ty = to
 			.or(found.ty())
 			.or(missing.ty())
 			.ok_or_else(|| anyhow!("match expression has no result type"))?;
-		let uses = [self.uses(scrutinee), self.uses(&found), self.uses(&missing)].concat();
-		let boxed = self.g.names.boxed(option, &Ident::new(VALUE));
-		let names = &self.g.names;
-		let local = bind_local(&name);
-		let code = quote! {
-			match $(names.lower_ref(scrutinee)?) {
-				None => $(names.lower(&missing)?),
-				Some($(&local)) => {
-					$(if boxed => $(self.item(quote!($(&local)), &name, true)))
-					$(names.lower(&found)?)
+		Ok(call(RULE, "option", vec![scrutinee.clone(), bound.clone(), found, missing], ty))
+	}
+
+	fn generated(&self, f: &mir::Callee, args: &[Expr], ty: TypeId) -> Result<rust::Tokens> {
+		let name = f.name.as_str();
+		if f.library.as_ref().is_some_and(|l| l.as_str() == CONVERT) {
+			let value = self.lower(&args[0])?;
+			let Some(missing) = args.get(1) else {
+				return Ok(quote!($name($value, cx)?));
+			};
+			let missing = self.lower(missing)?;
+			if self.fills(&args[0], ty) {
+				return Ok(quote! {
+					match $name($value, cx) {
+						Ok(v) => $(self.filled(ty, quote!(v))),
+						Err($(dropped())) => $missing,
+						Err(e) => return Err(e),
+					}
+				});
+			}
+			return Ok(quote! {
+				match $name($value, cx) {
+					Err($(dropped())) => $missing,
+					r => r?,
+				}
+			});
+		}
+		Ok(match (name, args) {
+			("drop", _) if self.place.root => quote!(return Ok(vec![])),
+			("drop", _) => quote!(return Err($(dropped()))),
+			("skip", _) => quote!(break $("'item")),
+			("unsupported", _) => self.g.unsupported(self.place.at),
+			("owned", _) => self.place.owner.clone().expect("checked where it was read"),
+			("default", _) => {
+				let arm = self.place.arm.expect("checked where it was read");
+				arm.default.clone().expect("checked where it was read")
+			}
+			("same", [value]) if self.fills(value, ty) => self.filled(ty, self.lower(value)?),
+			("same", [value]) => self.lower(value)?,
+			("custom", [Expr::Const(mir::Value::String(f)), value]) => {
+				let value = match self.place.arm {
+					Some(_) => self.lower(value)?,
+					None => self.lower_ref(value)?,
+				};
+				quote!($(self.g.custom(f))($value, cx)?)
+			}
+			("arm", [value]) => {
+				let (to, ctor, boxed) = self.arm()?.payload.as_ref().expect("checked where it was built");
+				if self.g.types.is_void(self.g.elab.resolve(*to)) {
+					return Ok(ctor.clone());
+				}
+				let value = self.lower(value)?;
+				let value = match boxed {
+					true => quote!(Box::new($value)),
+					false => value,
+				};
+				layout::call(ctor.clone(), vec![value])
+			}
+			("option", [scrutinee, Expr::Pattern(mir::Pattern::Bind(name, _)), found, missing]) => {
+				let option = self.g.elab.resolve(scrutinee.ty().expect("elaborated"));
+				let local = bind_local(name);
+				let boxed = self.g.names.boxed(option, &Ident::new(VALUE));
+				quote! {
+					match $(self.lower_ref(scrutinee)?) {
+						None => $(self.lower(missing)?),
+						Some($(&local)) => {
+							$(if boxed => let $(&local) = &**$(&local);)
+							$(self.lower(found)?)
+						}
+					}
 				}
 			}
-		};
-		Ok(self.typed(code, result, uses))
+			("for", [list, Expr::Pattern(mir::Pattern::Bind(name, _)), value]) => quote! {
+				{
+					let mut items = Vec::new();
+					$(self.looped(list, name, value)?)
+					items
+				}
+			},
+			("packets", items) => {
+				let sends = |e: &Expr| {
+					matches!(e, Expr::Match { .. })
+						|| matches!(called_rule(e), Some("for" | "custom" | "option"))
+				};
+				if !items.iter().any(sends) {
+					let items = items.iter().map(|e| self.lower(e)).collect::<Result<_>>()?;
+					return Ok(layout::array("vec![", items));
+				}
+				let pushes = items
+					.iter()
+					.map(|e| match e {
+						Expr::Call(_, args, _) if called_rule(e) == Some("for") => match args.as_slice() {
+							[list, Expr::Pattern(mir::Pattern::Bind(name, _)), value] => {
+								self.looped(list, name, value)
+							}
+							_ => unreachable!("built by each"),
+						},
+						e if called_rule(e) == Some("custom") => {
+							Ok(quote!(items.extend($(self.lower(e)?));))
+						}
+						e => Ok(pushed(e, self.lower(e)?)),
+					})
+					.collect::<Result<Vec<_>>>()?;
+				quote! {
+					{
+						let mut items = Vec::new();
+						$(for p in pushes join($['\r']) => $p)
+						items
+					}
+				}
+			}
+			_ => bail!("{f} was not evaluated"),
+		})
+	}
+
+	fn fills(&self, value: &Expr, to: TypeId) -> bool {
+		self.is_option(to) && !value.ty().is_some_and(|ty| self.is_option(ty))
+	}
+
+	fn filled(&self, option: TypeId, value: rust::Tokens) -> rust::Tokens {
+		match self.g.names.boxed(self.g.elab.resolve(option), &Ident::new(VALUE)) {
+			true => quote!(Some(Box::new($value))),
+			false => quote!(Some($value)),
+		}
+	}
+
+	fn looped(&self, list: &Expr, name: &Ident, value: &Expr) -> Result<rust::Tokens> {
+		let code = self.lower(value)?;
+		Ok(quote! {
+			for $(bind_local(name)) in $(self.lower_ref(list)?) {
+				$(pushed(value, code))
+			}
+		})
 	}
 }
 
-impl Function for Rule<'_, '_> {
-	fn call(&self, _: &Elaborator, ty: Option<TypeId>, args: &[Expr]) -> Result<Option<Expr>> {
-		let [Expr::Const(mir::Value::Signed(n))] = args else {
-			bail!("unknown function {RULE}");
-		};
-		let (part, env) = self.parts.borrow()[*n as usize].clone();
-		if let Part::Option(scrutinee, item) = &part {
-			return self.option(scrutinee, item, ty, &env).map(Some);
+impl LocalCalls for Rule<'_, '_> {
+	fn call(&self, name: &str, ty: Option<TypeId>, args: &[Expr]) -> Result<Option<Expr>> {
+		if name == "option" {
+			return self.option(args, ty).map(Some);
 		}
-		if let Part::Restored(value) = &part {
-			let own = value.ty().expect("typed");
+		if name == functions::RESTORED {
+			let value = &args[0];
+			let own = value.ty().expect("elaborated");
 			let kind = |id: TypeId| (self.g.elab.resolve(id), self.g.types.nominal(id));
 			let number = |id: TypeId| {
 				scalar_of(self.g.types, self.g.elab.resolve(id)).is_some_and(|s| s.is_number())
@@ -1192,69 +1061,28 @@ impl Function for Rule<'_, '_> {
 		let Some(ty) = ty else {
 			return Ok(None);
 		};
-		let code = match &part {
-			Part::Option(..) | Part::Restored(..) => unreachable!("handled above"),
-			Part::Converted(value, missing) => {
-				return self.converted_as(value, missing.as_ref(), ty, &env).map(Some);
+		match name {
+			"converted" => return self.converted_as(args, false, ty).map(Some),
+			"converted_or_skip" => return self.converted_as(args, true, ty).map(Some),
+			"tagged" => return self.tagged(&args[0], ty).map(Some),
+			"for" => {
+				let element = self.g.element(self.g.elab.resolve(ty)).ok_or_else(|| {
+					anyhow!("`for` makes a list, not {}", full_name(self.g.types, ty))
+				})?;
+				return self.each_as(args, element, ty).map(Some);
 			}
-			Part::Drop if env.item => quote!(break $("'item")),
-			Part::Drop if self.place.root => quote!(return Ok(vec![])),
-			Part::Drop => quote!(return Err($(dropped()))),
-			Part::Default => {
+			"default" => {
 				let arm = self.place.arm.expect("checked where it was read");
 				ensure!(
 					self.g.elab.resolve(ty) == self.g.elab.resolve(arm.to),
 					"`default` is only a result for a whole arm"
 				);
-				arm.default.clone().expect("checked where it was read")
 			}
-			Part::Size(list) => {
-				let plain = self.g.elab.resolve(ty);
-				ensure!(
-					scalar_of(self.g.types, plain).is_some_and(|s| s.is_number()),
-					"size(...) is a number, not {}",
-					full_name(self.g.types, ty)
-				);
-				let list_code = self.g.names.lower_ref(list)?;
-				let code = quote!((($list_code).len() as $(self.g.names.ty(plain))));
-				return Ok(Some(self.typed(code, ty, self.uses(list))));
+			"custom" if self.place.arm.is_some() => {
+				bail!("`custom` makes whole packets, not a part of one")
 			}
-			Part::Tagged(tag) => return self.tagged(tag, ty).map(Some),
-			Part::Text(code, uses) => {
-				ensure!(
-					self.is_string(ty),
-					"`..` makes a text, not {}",
-					full_name(self.g.types, ty)
-				);
-				return Ok(Some(self.typed(code.clone(), ty, uses.clone())));
-			}
-			Part::Unsupported => self.g.unsupported(self.place.at),
-			Part::Custom(f) => {
-				let f = self.g.custom(f);
-				match self.place.arm {
-					Some(_) => bail!("`custom` makes whole packets, not a part of one"),
-					None => quote!($f(_0, cx)?),
-				}
-			}
-			Part::Each(list, item) => {
-				let to = self.g.element(self.g.elab.resolve(ty)).ok_or_else(|| {
-					anyhow!("`for` makes a list, not {}", full_name(self.g.types, ty))
-				})?;
-				let (code, uses) = self.each(list, item, to, &env, false)?;
-				let code = quote! {
-					{
-						let mut items = Vec::new();
-						$code
-						items
-					}
-				};
-				return Ok(Some(self.typed(code, ty, uses)));
-			}
-			Part::Packets(value) => {
-				let (code, uses) = self.packets(value, &env)?;
-				return Ok(Some(self.typed(code, ty, uses)));
-			}
-		};
-		Ok(Some(self.typed(code, ty, vec![])))
+			_ => {}
+		}
+		Ok(Some(call(RULE, name, args.to_vec(), ty)))
 	}
 }
