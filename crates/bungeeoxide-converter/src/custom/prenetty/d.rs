@@ -1,7 +1,7 @@
 use super::c::{blocks, remap_bulk};
 use super::ids;
 use super::text;
-use super::{Kind, falling_block, older_id, state};
+use super::{Kind, falling_block, older, older_id, state};
 use crate::generated::convert::{Root, Version, v1_5_2, v1_6_1, v1_6_2};
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -172,6 +172,11 @@ pub fn prenetty_entity_metadata_1_5_2(
 		.into_iter()
 		.filter(|e| super::entities::keeps(cx, p.entity_id, e.anon.key, e.anon.r#type, TO))
 		.collect();
+	for e in &mut p.metadata {
+		if let Value::V5(v1_6_2::slot::Ty::Default(stack)) = &mut e.value {
+			stack.item = older(stack.item, TO);
+		}
+	}
 	if p.metadata.is_empty() {
 		return Ok(vec![]);
 	}

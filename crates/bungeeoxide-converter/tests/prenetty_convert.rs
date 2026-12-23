@@ -1003,3 +1003,29 @@ fn a_frozen_time_is_not_negative_before_1_6() {
 	assert_eq!(down(-6000), vec![w(0x04).i64(9).i64(6000).0]);
 	assert_eq!(down(6000), vec![w(0x04).i64(9).i64(6000).0]);
 }
+
+#[test]
+fn dropped_items_exist_in_the_client() {
+	let mut cx = Session::new();
+	let stack = |id| {
+		w(0x28)
+			.i32(7)
+			.u8(5 << 5 | 10)
+			.i16(id)
+			.i8(1)
+			.i16(0)
+			.i16(-1)
+			.u8(127)
+			.0
+	};
+	const COAL_BLOCK: i16 = 173;
+	const OBSIDIAN: i16 = 49;
+	let out = run(
+		Root::PlayToClient,
+		Version::V1_6_1,
+		Version::V1_5_2,
+		&stack(COAL_BLOCK),
+		&mut cx,
+	);
+	assert_eq!(out, vec![stack(OBSIDIAN)]);
+}
