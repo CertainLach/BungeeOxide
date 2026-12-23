@@ -15,16 +15,152 @@ const NONE: u16 = u16::MAX;
 const FILE: &str = "registry";
 const METADATA: &str = "metadata";
 
+#[derive(Clone)]
 pub struct RegistryData {
 	name: String,
 	entries: BTreeMap<u16, String>,
 	shapes: BTreeMap<u16, Shape>,
 	metadata: bool,
+	sent: bool,
+	contents: BTreeMap<u16, Nbt>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+enum Nbt {
+	Byte(i8),
+	Short(i16),
+	Int(i32),
+	Long(i64),
+	Float(f32),
+	Double(f64),
+	String(String),
+	Ints(Vec<i32>),
+	List(Vec<Nbt>),
+	Compound(Vec<(String, Nbt)>),
+}
+
+impl Nbt {
+	fn parse(value: &Value) -> Result<Self> {
+		let int = |v: &Value| match v {
+			Value::Int(n) => Ok(*n),
+			v => bail!("expected a number, got {}", ast::format_value(v)),
+		};
+		Ok(match value {
+			Value::Int(_) => Self::Int(int(value)?.try_into()?),
+			Value::Float(f) => Self::Float(f.0 as f32),
+			Value::String { string, .. } => Self::String(string.clone()),
+			Value::Record(fields) => Self::Compound(
+				fields
+					.iter()
+					.map(|(k, v)| {
+						let v = Self::parse(v).with_context(|| k.as_str().to_owned())?;
+						Ok((k.as_str().to_owned(), v))
+					})
+					.collect::<Result<_>>()?,
+			),
+			Value::List(items) => {
+				let items = items.iter().map(Self::parse).collect::<Result<Vec<_>>>()?;
+				ensure!(
+					items
+						.windows(2)
+						.all(|w| std::mem::discriminant(&w[0]) == std::mem::discriminant(&w[1])),
+					"a list holds values of one type"
+				);
+				Self::List(items)
+			}
+			Value::Item(item) if item.block.is_empty() && item.name.path.is_empty() => {
+				match (item.name.item.as_str(), item.args.positional()) {
+					("true", []) => Self::Byte(1),
+					("false", []) => Self::Byte(0),
+					("i8", [v]) => Self::Byte(int(v)?.try_into()?),
+					("i16", [v]) => Self::Short(int(v)?.try_into()?),
+					("i64", [v]) => Self::Long(int(v)?.try_into()?),
+					("f64", [Value::Float(f)]) => Self::Double(f.0),
+					("f64", [v]) => Self::Double(int(v)? as f64),
+					("ints", values) => Self::Ints(
+						values
+							.iter()
+							.map(|v| Ok(int(v)?.try_into()?))
+							.collect::<Result<_>>()?,
+					),
+					_ => bail!("expected a value, got {}", ast::format_value(value)),
+				}
+			}
+			v => bail!("expected a value, got {}", ast::format_value(v)),
+		})
+	}
+
+	fn tokens(&self, ty: &rust::Tokens) -> rust::Tokens {
+		let nested = |items: Vec<rust::Tokens>| layout::array_at("&[", items, 2);
+		match self {
+			Self::Byte(n) => quote!($ty::Byte($(*n))),
+			Self::Short(n) => quote!($ty::Short($(*n))),
+			Self::Int(n) => quote!($ty::Int($(*n))),
+			Self::Long(n) => quote!($ty::Long($(*n))),
+			Self::Float(n) => quote!($ty::Float($(format!("{n:?}")))),
+			Self::Double(n) => quote!($ty::Double($(format!("{n:?}")))),
+			Self::String(s) => quote!($ty::String($(quoted(s)))),
+			Self::Ints(items) => {
+				let items = items.iter().map(|n| quote!($(*n))).collect();
+				quote!($ty::Ints($(nested(items))))
+			}
+			Self::List(items) => {
+				let items = items.iter().map(|v| v.tokens(ty)).collect();
+				quote!($ty::List($(nested(items))))
+			}
+			Self::Compound(fields) => {
+				let fields = fields
+					.iter()
+					.map(|(k, v)| quote!(($(quoted(k)), $(v.tokens(ty)))))
+					.collect();
+				quote!($ty::Compound($(nested(fields))))
+			}
+		}
+	}
+}
+
+type Collected<'a> = Vec<(&'a [Ident], RegistryData)>;
+
+fn collect<'a>(uses: &[&'a DefinitionUse]) -> Result<Collected<'a>> {
+	let mut out: Collected = Vec::new();
+	for u in uses {
+		let r: &RegistryData = u.data()?;
+		let same = out
+			.iter_mut()
+			.find(|(ns, o)| **ns == *u.namespace && o.name == r.name);
+		match same {
+			None => out.push((&u.namespace, r.clone())),
+			Some((_, o)) => {
+				let (list, contents) = match (o.sent, r.sent) {
+					(false, true) => (&*o, r),
+					(true, false) => (r, &*o),
+					_ => bail!("registry {} is given twice in {:?}", r.name, u.namespace),
+				};
+				let ids = index(list);
+				let mut merged = list.clone();
+				merged.sent = true;
+				for (id, value) in &contents.contents {
+					let name = &contents.entries[id];
+					let id = ids
+						.get(name.as_str())
+						.with_context(|| format!("registry {}: {name} is not in its list", r.name))?;
+					merged.contents.insert(*id, value.clone());
+				}
+				ensure!(
+					merged.contents.len() == merged.entries.len(),
+					"registry {}: entries of its list have no contents",
+					r.name
+				);
+				*o = merged;
+			}
+		}
+	}
+	Ok(out)
 }
 
 type Properties = Vec<(String, Vec<String>)>;
 
-#[derive(Default, PartialEq, Eq)]
+#[derive(Clone, Default, PartialEq, Eq)]
 struct Shape {
 	properties: Properties,
 	default: u16,
@@ -265,12 +401,32 @@ impl RegistryData {
 			entries,
 			shapes,
 			metadata,
+			sent: false,
+			contents: BTreeMap::new(),
 		};
 		ensure!(
 			!metadata || out.shapes.is_empty(),
 			"entries have metadata or properties, not both"
 		);
 		ensure!(out.states().last().is_none_or(|(_, first, shape)| first + shape.states() < NONE.into()), "too many states");
+		Ok(out)
+	}
+
+	fn with_contents(name: String, fields: &[(Ident, Value)]) -> Result<Self> {
+		ensure!(fields.len() < NONE.into(), "too many entries");
+		let mut out = Self {
+			name,
+			entries: BTreeMap::new(),
+			shapes: BTreeMap::new(),
+			metadata: false,
+			sent: true,
+			contents: BTreeMap::new(),
+		};
+		for ((name, value), id) in fields.iter().zip(0..) {
+			let value = Nbt::parse(value).with_context(|| name.as_str().to_owned())?;
+			out.entries.insert(id, name.as_str().to_owned());
+			out.contents.insert(id, value);
+		}
 		Ok(out)
 	}
 
@@ -315,10 +471,14 @@ impl Definition for Registries {
 			_ => bail!("registry {name} takes a name and `{METADATA}: true`"),
 		};
 		ensure!(item.block.is_empty(), "registry {name} has no block");
-		let [Value::List(values)] = chain.as_slice() else {
-			bail!("registry {name} needs `=> [entry, ...]`");
-		};
-		let data = RegistryData::parse(name.clone(), metadata, values).with_context(|| name)?;
+		let data = match chain.as_slice() {
+			[Value::List(values)] => RegistryData::parse(name.clone(), metadata, values),
+			[Value::Record(fields)] if !metadata => {
+				RegistryData::with_contents(name.clone(), fields)
+			}
+			_ => bail!("registry {name} needs `=> [entry, ...]` or `=> (entry: contents, ...)`"),
+		}
+		.with_context(|| name)?;
 		Ok(Lowered {
 			statements: vec![],
 			data: Box::new(data),
@@ -331,37 +491,62 @@ impl Definition for Registries {
 		uses: &[&DefinitionUse],
 		ctx: &DefinitionRustCtx,
 	) -> Result<Vec<ExtraModule>> {
-		let names = Names::of(uses)?;
-		let shapes = Shapes::of(uses)?;
-		let mut out = vec![module(
-			vec![],
-			layout::paragraphs(vec![names.module()?, shapes.module()]),
-		)];
+		let uses = collect(uses)?;
+		let names = Names::of(&uses)?;
+		let shapes = Shapes::of(&uses);
+		let mut root = vec![names.module()?, shapes.module()];
+		if uses.iter().any(|(_, r)| r.sent) {
+			root.push(nbt_module());
+		}
+		let mut out = vec![module(vec![], layout::paragraphs(root))];
 		let mut packages: BTreeMap<&[Ident], Vec<&RegistryData>> = BTreeMap::new();
-		for u in uses {
-			packages.entry(&u.namespace).or_default().push(u.data()?);
+		for (namespace, r) in &uses {
+			packages.entry(namespace).or_default().push(r);
 		}
 		for (package, registries) in packages {
 			let mut statics = Vec::new();
-			let mut seen = BTreeSet::new();
+			if registries.iter().any(|r| r.sent) {
+				let nbt = ctx.item_in(package, &[], &format!("{FILE}::Nbt"))?;
+				statics.push(quote!(use $nbt;));
+			}
 			for r in registries {
-				ensure!(
-					seen.insert(&r.name),
-					"registry {} is given twice in {:?}",
-					r.name,
-					package
-				);
 				let first = uses
 					.iter()
-					.map(|u| Ok((&u.namespace, u.data::<RegistryData>()?)))
-					.collect::<Result<Vec<_>>>()?
-					.into_iter()
 					.find(|(_, o)| {
 						o.name == r.name && o.entries == r.entries && o.shapes == r.shapes
 					})
-					.map(|(namespace, _)| namespace.as_slice())
+					.map(|(namespace, _)| *namespace)
 					.expect("it is among them");
 				let ident = constant(&r.name);
+				if r.sent {
+					let nbt = quote!(Nbt);
+					let mut entries = Vec::new();
+					for (id, value) in &r.contents {
+						let entry = &r.entries[id];
+						let first = uses
+							.iter()
+							.find(|(_, o)| {
+								o.name == r.name
+									&& o.contents
+										.iter()
+										.any(|(i, v)| v == value && o.entries[i] == *entry)
+							})
+							.map(|(namespace, _)| *namespace)
+							.expect("it is among them");
+						let own = format!("{ident}_{}", constant(entry));
+						if first == package {
+							statics.push(quote!(pub static $(&own): $(&nbt) = $(value.tokens(&nbt));));
+						}
+						let path = match first == package {
+							true => quote!($own),
+							false => ctx.item_in(package, first, &format!("{FILE}::{own}"))?,
+						};
+						entries.push(quote!(($(*id), &$path)));
+					}
+					statics.push(quote! {
+						pub static $(&ident)_CONTENTS: &[(u16, &$nbt)] = $(layout::array_at("&[", entries, 1));
+					});
+				}
 				let states = format!("{ident}_STATES");
 				if !r.shapes.is_empty() {
 					statics.push(match first == package {
@@ -419,10 +604,9 @@ fn variant(name: &str) -> String {
 struct Names<'a>(BTreeMap<&'a str, u16>);
 
 impl<'a> Names<'a> {
-	fn of(uses: &[&'a DefinitionUse]) -> Result<Self> {
+	fn of(uses: &'a Collected) -> Result<Self> {
 		let mut names = BTreeSet::new();
-		for u in uses {
-			let r: &RegistryData = u.data()?;
+		for (_, r) in uses {
 			names.extend(r.entries.values().map(String::as_str));
 		}
 		ensure!(names.len() < usize::from(NONE), "too many registry entries");
@@ -515,16 +699,15 @@ impl<'a> Names<'a> {
 struct Shapes<'a>(BTreeMap<(&'a str, &'a [String]), usize>);
 
 impl<'a> Shapes<'a> {
-	fn of(uses: &[&'a DefinitionUse]) -> Result<Self> {
+	fn of(uses: &'a Collected) -> Self {
 		let mut out = BTreeMap::new();
-		for u in uses {
-			let r: &RegistryData = u.data()?;
+		for (_, r) in uses {
 			for (name, values) in r.shapes.values().flat_map(|s| &s.properties) {
 				let next = out.len();
 				out.entry((name.as_str(), values.as_slice())).or_insert(next);
 			}
 		}
-		Ok(Self(out))
+		Self(out)
 	}
 
 	fn module(&self) -> rust::Tokens {
@@ -654,6 +837,24 @@ impl<'a> Shapes<'a> {
 				entries: $(layout::array_at("&[", entries, 2)),
 			};
 		})
+	}
+}
+
+fn nbt_module() -> rust::Tokens {
+	quote! {
+		#[derive(Debug, Clone, Copy, PartialEq)]
+		pub enum Nbt {
+			Byte(i8),
+			Short(i16),
+			Int(i32),
+			Long(i64),
+			Float(f32),
+			Double(f64),
+			String(&'static str),
+			Ints(&'static [i32]),
+			List(&'static [Nbt]),
+			Compound(&'static [(&'static str, Nbt)]),
+		}
 	}
 }
 
@@ -956,14 +1157,13 @@ pub(crate) fn steps(
 	ctx: &DefinitionRustCtx,
 	namespace: &[Ident],
 ) -> Result<Option<rust::Tokens>> {
-	let uses = ctx.definitions("registry");
+	let uses = collect(&ctx.definitions("registry"))?;
 	let mut problems = Vec::new();
 	let mut by_version: Vec<BTreeMap<&str, &RegistryData>> = Vec::new();
 	for v in &data.versions {
 		let mut own = BTreeMap::new();
-		for u in &uses {
-			if u.namespace.iter().map(Ident::as_str).eq([v.package.as_str()]) {
-				let r: &RegistryData = u.data()?;
+		for (namespace, r) in &uses {
+			if namespace.iter().map(Ident::as_str).eq([v.package.as_str()]) {
 				own.insert(r.name.as_str(), r);
 			}
 		}
@@ -991,6 +1191,14 @@ pub(crate) fn steps(
 		for name in &known {
 			let mut pushed = [const { Vec::new() }; 2];
 			let mut formulas = [quote!(None), quote!(None)];
+			let sent = [i, i + 1]
+				.iter()
+				.any(|v| by_version[*v].get(name).is_some_and(|r| r.sent));
+			if sent && rules.is_some_and(|r| r.contains_key(*name)) {
+				problems.push(format!(
+					"{label}: registry({name}) is sent by the server, its entries keep their names"
+				));
+			}
 			let flattened = matches!(
 				(by_version[i].get(name), by_version[i + 1].get(name)),
 				(Some(old), Some(new)) if old.metadata != new.metadata
@@ -1003,7 +1211,7 @@ pub(crate) fn steps(
 			if let (Some(old), Some(new), true) = (
 				by_version[i].get(name),
 				by_version[i + 1].get(name),
-				step.is_some() && !flattened,
+				step.is_some() && !flattened && !sent,
 			) {
 				let rules = rules.and_then(|r| r.get(*name)).unwrap_or(&none);
 				let mut found = Vec::new();
@@ -1095,6 +1303,24 @@ pub(crate) fn steps(
 		.flat_map(BTreeMap::values)
 		.any(|r| !r.shapes.is_empty());
 	let has_metadata = by_version.iter().flat_map(BTreeMap::values).any(|r| r.metadata);
+	let has_contents = uses.iter().any(|(_, r)| r.sent);
+	let content_lists = known
+		.iter()
+		.map(|name| {
+			let of = |v: usize| -> Result<rust::Tokens> {
+				Ok(match by_version[v].get(name) {
+					Some(r) if r.sent => {
+						let package = [Ident::new(&data.versions[v].package)];
+						let item = format!("{FILE}::{}_CONTENTS", constant(name));
+						quote!(Some($(ctx.item_in(namespace, &package, &item)?)))
+					}
+					_ => quote!(None),
+				})
+			};
+			(0..by_version.len()).map(of).collect::<Result<Vec<_>>>().map(list)
+		})
+		.collect::<Result<Vec<_>>>()?;
+	let nbt = ctx.item_in(namespace, &[], &format!("{FILE}::Nbt"))?;
 	let state_lists = known
 		.iter()
 		.map(|name| {
@@ -1117,6 +1343,7 @@ pub(crate) fn steps(
 	Ok(Some(quote! {
 		pub use $ty;
 		$(if has_states { pub use $states_ty; })
+		$(if has_contents { pub use $nbt; })
 
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 		pub enum RegistryKey $(layout::block(keys(&|_, v| quote!($v,))))
@@ -1140,6 +1367,12 @@ pub(crate) fn steps(
 				self.list(from)?.name(id)?;
 				follow(&REGISTRY_STEPS, self, from, to, id)
 			}
+
+			$(if has_contents {
+				pub fn contents(self, version: Version) -> Option<&'static [(u16, &'static Nbt)]> {
+					REGISTRY_CONTENTS[self as usize][version as usize]
+				}
+			})
 
 			$(if has_metadata {
 				pub fn remap_metadata(
@@ -1226,6 +1459,12 @@ pub(crate) fn steps(
 		static REGISTRIES: &[&[Option<&Registry>]] = $(layout::array_at("&[", lists, 1));
 
 		static REGISTRY_STEPS: [&[&[Step]]; 2] = $(step_lists(ids));
+
+		$(if has_contents {
+			type Contents = &'static [(u16, &'static Nbt)];
+
+			static REGISTRY_CONTENTS: &[&[Option<Contents>]] = $(layout::array_at("&[", content_lists, 1));
+		})
 
 		$(if has_metadata {
 			type Formula = fn(u16, u16) -> Option<(u16, u16)>;

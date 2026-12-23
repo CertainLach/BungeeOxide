@@ -363,6 +363,23 @@ registry(block) {
 
 Lists with and without metadata have no step between them.
 
+A registry the server sends to the client is a record from the entries to their
+contents, as NBT. `true` and `false` are bytes, a number with a point is a float,
+one without an int, and `i8`, `i16`, `i64`, `f64` and `ints(...)` (an int array)
+give the others:
+
+[source,pds]
+----
+registry(jukebox_song) => (
+    13: (length_in_seconds: 178.0, sound_event: "minecraft:music_disc.13"),
+    cat: (length_in_seconds: 185.0, sound_event: "minecraft:music_disc.cat"),
+);
+----
+
+If its ids have gaps, a list of the same registry gives them. Entries of these
+registries keep their names between versions, so they take no rules, and
+`contents(version)` reads the values.
+
 Every package gets a `registry` module with its lists, the root crate the names
 (looked up through a `phf` map, so the crates need `--crate-dependency phf`), and
 the migrations module `RegistryKey` with `list(version)` and

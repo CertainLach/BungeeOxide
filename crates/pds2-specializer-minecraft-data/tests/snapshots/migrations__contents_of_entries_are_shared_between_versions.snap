@@ -1,0 +1,37 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: shown
+---
+use ::mc_root::registry::Nbt;
+
+pub static JUKEBOX_SONG_13: Nbt = Nbt::Compound(&[("length", Nbt::Float(178.0)), ("on", Nbt::Byte(1))]);
+
+pub static JUKEBOX_SONG_CAT: Nbt = Nbt::Compound(&[("time", Nbt::Long(5000000000))]);
+
+pub static JUKEBOX_SONG_CONTENTS: &[(u16, &Nbt)] = &[(2, &JUKEBOX_SONG_13), (5, &JUKEBOX_SONG_CAT)];
+
+pub static JUKEBOX_SONG: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[65535, 65535, 0, 65535, 65535, 1],
+	ids: &[2, 5],
+};
+
+use ::mc_root::registry::Nbt;
+
+pub static JUKEBOX_SONG_CAT: Nbt = Nbt::Compound(&[
+	("length", Nbt::Double(1.0)),
+	("list", Nbt::List(&[Nbt::Int(1), Nbt::Int(2)])),
+	("minecraft:x/y", Nbt::Ints(&[0, -1])),
+]);
+
+pub static JUKEBOX_SONG_NEW: Nbt = Nbt::Compound(&[]);
+
+pub static JUKEBOX_SONG_CONTENTS: &[(u16, &Nbt)] = &[
+	(0, &::mc_v1::registry::JUKEBOX_SONG_13),
+	(1, &JUKEBOX_SONG_CAT),
+	(2, &JUKEBOX_SONG_NEW),
+];
+
+pub static JUKEBOX_SONG: ::mc_root::registry::Registry = ::mc_root::registry::Registry {
+	names: &[0, 1, 2],
+	ids: &[0, 1, 2],
+};

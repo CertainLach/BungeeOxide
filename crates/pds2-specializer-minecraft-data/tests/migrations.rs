@@ -701,3 +701,44 @@ fn metadata_picks_variants_and_is_carried_over() {
 		assert!(e.contains(problem), "{e}");
 	}
 }
+
+#[test]
+fn contents_of_entries_are_shared_between_versions() {
+	let compile = |first: &str| {
+		let mut text = schema(CONVERT_X);
+		for (package, list) in [
+			("v1", first),
+			("v2", r#"registry(jukebox_song) => ("13": (length: 178.0, on: true), cat: (length: f64(1), list: [1, 2], "minecraft:x/y": ints(0, -1)), new: ());"#),
+		] {
+			let at = text.find(&format!("package({package}) {{")).unwrap();
+			let at = at + text[at..].find(NATIVES).unwrap();
+			text.insert_str(at, &format!("{list}\n"));
+		}
+		compile(&text)
+	};
+	let first = r#"registry(jukebox_song) => [2, "13", 5, cat]; registry(jukebox_song) => ("13": (length: 178.0, on: true), cat: (time: i64(5000000000)));"#;
+	let out = compile(first).unwrap();
+	let mut shown = String::new();
+	for path in ["mc-v1/src/registry.rs", "mc-v2/src/registry.rs"] {
+		shown += &format!("{}\n", out[&PathBuf::from(path)]);
+	}
+	insta::assert_snapshot!(shown);
+	let error = |first: &str| format!("{:#}", compile(first).unwrap_err());
+	for (broken, problem) in [
+		(
+			first.replace("5, cat]", "5, dog]"),
+			"cat is not in its list",
+		),
+		(
+			first.replace("i64(5000000000)", "5000000000"),
+			"time: ",
+		),
+		(
+			first.replace("on: true", "on: [1, true]"),
+			"a list holds values of one type",
+		),
+	] {
+		let e = error(&broken);
+		assert!(e.contains(problem), "{e}");
+	}
+}
