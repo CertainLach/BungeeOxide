@@ -666,17 +666,21 @@ pub fn trails_registry_data_1_20_5_to_1_20_3(
 	Ok(vec![])
 }
 
+fn pending_registries(cx: &mut Session) -> Vec<ConfigOld> {
+	let pending = std::mem::take(&mut common::state(cx).pending);
+	match pending.is_empty() {
+		true => Vec::new(),
+		false => vec![ConfigOld::RegistryData(Tag::new(Payload::Compound(
+			pending,
+		)))],
+	}
+}
+
 pub fn trails_finish_configuration_1_20_5_to_1_20_3(
 	p: new::configuration_to_client_packet_finish_configuration::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ConfigOld>> {
-	let pending = std::mem::take(&mut common::state(cx).pending);
-	let mut out = Vec::new();
-	if !pending.is_empty() {
-		out.push(ConfigOld::RegistryData(Tag::new(Payload::Compound(
-			pending,
-		))));
-	}
+	let mut out = pending_registries(cx);
 	out.push(ConfigOld::FinishConfiguration(p));
 	Ok(out)
 }
@@ -702,13 +706,14 @@ arm!(
 	|p, _cx| config_tags(OLD, NEW, p)
 );
 
-arm!(
-	trails_config_tags_1_20_5_to_1_20_3,
-	ConfigOld,
-	Tags,
-	Vec<new::configuration_to_client_packet_tags_items::Ty>,
-	|p, _cx| config_tags(NEW, OLD, p)
-);
+pub fn trails_config_tags_1_20_5_to_1_20_3(
+	p: Vec<new::configuration_to_client_packet_tags_items::Ty>,
+	cx: &mut Session,
+) -> Result<Vec<ConfigOld>> {
+	let mut out = pending_registries(cx);
+	out.push(ConfigOld::Tags(config_tags(NEW, OLD, p)));
+	Ok(out)
+}
 
 arm!(
 	trails_tags_1_20_3_to_1_20_5,

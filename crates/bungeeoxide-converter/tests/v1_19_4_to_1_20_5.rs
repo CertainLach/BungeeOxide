@@ -786,8 +786,8 @@ fn newer_server_configuration_feeds_old_clients() {
 		seen,
 		[
 			"feature_flags",
-			"tags",
 			"registry_data",
+			"tags",
 			"finish_configuration"
 		]
 	);
