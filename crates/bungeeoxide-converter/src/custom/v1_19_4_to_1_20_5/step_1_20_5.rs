@@ -507,6 +507,18 @@ fn element(registry: &str, element: &mut Payload, up: bool) {
 				}
 			}
 		}
+		"trim_pattern" if !up => {
+			let known = c
+				.field("template_item")
+				.and_then(Payload::as_str)
+				.is_some_and(|item| RegistryKey::Item.id_of(OLD, item).is_some());
+			if !known {
+				c.put(
+					"template_item",
+					"minecraft:spire_armor_trim_smithing_template",
+				);
+			}
+		}
 		"trim_material" if !up => {
 			if let Some(overrides) = c.compound_mut("override_armor_materials") {
 				for e in overrides.iter_mut() {

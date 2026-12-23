@@ -1,8 +1,9 @@
-use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::{
 	Root, Version, convert, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3,
+	v1_20_3, v1_20_5, v1_21_1, v1_21_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
+use bungeeoxide_converter::{Session, registry};
 
 fn encode<T, E: std::fmt::Debug>(
 	v: &T,
@@ -187,4 +188,76 @@ fn argument_types_a_client_lacks_are_replaced() {
 		parsers!(v1_16_2 V1_16_2 => v1_16_1 V1_16_1, "minecraft:angle" P16::MinecraftAngle),
 		["brigadier:string"]
 	);
+}
+
+macro_rules! vanilla {
+	($module:ident $version:ident, $id:literal) => {{
+		use $module::configuration_to_client_packet_registry_data as packet;
+		use $module::configuration_to_client_packet_registry_data_entries_items as entry;
+		let vanilla = registry::synced::vanilla(Version::$version)
+			.iter()
+			.find(|r| r.id == $id)
+			.unwrap();
+		$module::configuration_to_client_packet::Ty::RegistryData(packet::Ty {
+			id: vanilla.id.clone(),
+			entries: vanilla
+				.entries
+				.iter()
+				.map(|(key, value)| entry::Ty {
+					key: key.clone(),
+					value: Some(value.clone()),
+				})
+				.collect(),
+		})
+	}};
+}
+
+#[test]
+fn attributes_in_enchantments_have_the_names_of_the_client() {
+	let down = run!(
+		ConfigurationToClient,
+		v1_21_3 V1_21_3 => v1_21_1 V1_21_1,
+		configuration_to_client_packet,
+		vanilla!(v1_21_3 V1_21_3, "minecraft:enchantment"),
+		&mut Session::new()
+	);
+	let down = format!("{down:?}");
+	assert!(down.contains("\"minecraft:player.sneaking_speed\""));
+	assert!(!down.contains("\"minecraft:sneaking_speed\""));
+	let up = run!(
+		ConfigurationToClient,
+		v1_21_1 V1_21_1 => v1_21_3 V1_21_3,
+		configuration_to_client_packet,
+		vanilla!(v1_21_1 V1_21_1, "minecraft:enchantment"),
+		&mut Session::new()
+	);
+	let up = format!("{up:?}");
+	assert!(up.contains("\"minecraft:sneaking_speed\""));
+	assert!(!up.contains("\"minecraft:player.sneaking_speed\""));
+}
+
+#[test]
+fn trim_patterns_name_items_the_client_knows() {
+	let mut patterns = vanilla!(v1_20_5 V1_20_5, "minecraft:trim_pattern");
+	let v1_20_5::configuration_to_client_packet::Ty::RegistryData(p) = &mut patterns else {
+		panic!()
+	};
+	for e in &mut p.entries {
+		if e.key == "minecraft:spire" {
+			let value = &mut e.value.as_mut().unwrap().value;
+			value.put(
+				"template_item",
+				bungeeoxide_nbt::Payload::from("minecraft:flow_armor_trim_smithing_template"),
+			);
+		}
+	}
+	let mut cx = Session::new();
+	run!(ConfigurationToClient, v1_20_5 V1_20_5 => v1_20_3 V1_20_3, configuration_to_client_packet, patterns, &mut cx);
+	let finish = v1_20_5::configuration_to_client_packet::Ty::FinishConfiguration(
+		v1_20_5::configuration_to_client_packet_finish_configuration::Ty {},
+	);
+	let out = run!(ConfigurationToClient, v1_20_5 V1_20_5 => v1_20_3 V1_20_3, configuration_to_client_packet, finish, &mut cx);
+	let out = format!("{out:?}");
+	assert!(out.contains("trim_smithing_template"));
+	assert!(!out.contains("flow_armor_trim_smithing_template"));
 }

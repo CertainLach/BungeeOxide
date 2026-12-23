@@ -318,10 +318,45 @@ fn dust_colors(registry: &str, tag: &mut Tag, to_int: bool) {
 	}
 }
 
+fn attribute_names(value: &mut Payload, from: Version, to: Version) -> bool {
+	match value {
+		Payload::Compound(fields) => fields.iter_mut().all(|f| match &mut f.value {
+			Payload::String(name) if f.name == "attribute" => {
+				if RegistryKey::Attribute.wire_id(to, name).is_some() {
+					return true;
+				}
+				let renamed = RegistryKey::Attribute
+					.wire_id(from, name)
+					.and_then(|id| RegistryKey::Attribute.remap(from, to, id))
+					.and_then(|id| RegistryKey::Attribute.wire_name(to, id));
+				if let Some(renamed) = renamed {
+					*name = format!("minecraft:{renamed}");
+				}
+				renamed.is_some()
+			}
+			value => attribute_names(value, from, to),
+		}),
+		Payload::List(List {
+			items: ListItems::Compound(list),
+			..
+		}) => {
+			list.retain_mut(|c| {
+				let mut element = Payload::Compound(std::mem::take(c));
+				let keep = attribute_names(&mut element, from, to);
+				*c = element.into_compound().unwrap_or_default();
+				keep
+			});
+			true
+		}
+		_ => true,
+	}
+}
+
 fn registry_fix_up(registry: &str, tag: &mut Tag) {
 	dust_colors(registry, tag, true);
 	if strip(registry) == "enchantment" {
 		rename_strings(&mut tag.value, "damage_item", "change_item_damage");
+		attribute_names(&mut tag.value, FROM, TO);
 	}
 }
 
@@ -329,6 +364,7 @@ fn registry_fix_down(registry: &str, tag: &mut Tag) {
 	dust_colors(registry, tag, false);
 	if strip(registry) == "enchantment" {
 		rename_strings(&mut tag.value, "change_item_damage", "damage_item");
+		attribute_names(&mut tag.value, TO, FROM);
 	}
 	if strip(registry) == "painting_variant" {
 		for field in ["title", "author"] {
@@ -350,7 +386,11 @@ pub fn tricky_finish_configuration_1_21_3(
 }
 
 pub fn tricky_feature_flags_down_1_21_1(p: Vec<String>, _cx: &mut Session) -> Result<Vec<ConfigA>> {
-	Ok(vec![ConfigA::FeatureFlags(features(p, &["bundle"], &[]))])
+	Ok(vec![ConfigA::FeatureFlags(features(
+		p,
+		&["bundle"],
+		&["winter_drop"],
+	))])
 }
 
 pub fn tricky_config_tags_1_21_3(
