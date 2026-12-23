@@ -12,7 +12,7 @@ pub enum SlotDisplay<'i> {
 	OnlyWithComponent(Box<super::SlotDisplayOnlyWithComponent<'i>>),
 	Item(::bungeeoxide_minecraft_v1_13::ItemId),
 	ItemStack(Box<super::super::super::ItemStackTemplate<'i>>),
-	Tag(::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>),
+	Tag(::bungeeoxide_minecraft_v1_21_3::view::ItemSet<'i>),
 	DyedSlotDemo(Box<super::SlotDisplayDyedSlotDemo<'i>>),
 	SmithingTrim(Box<super::SlotDisplaySmithingTrim<'i>>),
 	WithRemainder(Box<super::SlotDisplayWithRemainder<'i>>),
@@ -73,7 +73,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::SlotDisplay
 			Ty::ItemStack(Box::new(super::super::super::item_stack_template::view(__v)))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::Tag(__v) => {
-			Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::view(__v))
+			Ty::Tag(::bungeeoxide_minecraft_v1_21_3::view::item_set::view(__v))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::DyedSlotDemo(__v) => {
 			Ty::DyedSlotDemo(Box::new(super::slot_display_dyed_slot_demo::view(__v)))
@@ -110,7 +110,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Sl
 			Ty::ItemStack(Box::new(super::super::super::item_stack_template::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::Tag(__v) => {
-			Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::into_view(__v))
+			Ty::Tag(::bungeeoxide_minecraft_v1_21_3::view::item_set::into_view(__v))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::DyedSlotDemo(__v) => {
 			Ty::DyedSlotDemo(Box::new(super::slot_display_dyed_slot_demo::into_view(__v)))
@@ -141,7 +141,9 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::ItemStack(__v) => {
 			super::super::super::item_stack_template::serialize_bytes(__v, output)
 		}
-		Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_20_5::view::id_set::serialize_bytes(__v, output),
+		Ty::Tag(__v) => {
+			::bungeeoxide_minecraft_v1_21_3::view::item_set::serialize_bytes(__v, output)
+		}
 		Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::serialize_bytes(__v, output),
 		Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::serialize_bytes(__v, output),
 		Ty::WithRemainder(__v) => super::slot_display_with_remainder::serialize_bytes(__v, output),
@@ -166,7 +168,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?),
 		)),
 		6_i32 => {
-			Ok(Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?))
+			Ok(Ty::Tag(::bungeeoxide_minecraft_v1_21_3::view::item_set::deserialize_bytes(input)?))
 		}
 		7_i32 => Ok(Ty::DyedSlotDemo(
 			Box::new(super::slot_display_dyed_slot_demo::deserialize_bytes(input)?),
@@ -193,7 +195,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			}
 			Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(__v),
 			Ty::ItemStack(__v) => super::super::super::item_stack_template::size_of_bytes(__v),
-			Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_20_5::view::id_set::size_of_bytes(__v),
+			Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_21_3::view::item_set::size_of_bytes(__v),
 			Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::size_of_bytes(__v),
 			Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::size_of_bytes(__v),
 			Ty::WithRemainder(__v) => super::slot_display_with_remainder::size_of_bytes(__v),

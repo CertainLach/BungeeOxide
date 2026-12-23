@@ -308,9 +308,9 @@ fn predicates(c: &[Entry], key: &str, show: bool) -> Option<new::slot_component_
 			let Payload::String(n) = n else { return None };
 			let block = RegistryKey::Block.id_of(NEW, n.split('[').next().unwrap_or(n))?;
 			Some(new::item_block_predicate::Ty {
-				block_set: Some(new::item_block_predicate_block_set_items::Ty::Ids(vec![
+				block_set: Some(new::block_set::Ty::Ids(vec![crate::custom::ids::BlockId(
 					block,
-				])),
+				)])),
 				properties: None,
 				nbt: None,
 			})

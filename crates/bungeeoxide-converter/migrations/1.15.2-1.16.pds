@@ -15,10 +15,14 @@ namespace(login) {
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
+			updated(statistics) {
+				updated(items) {
+					converted(statisticId, up: statistic(match(bool(./statisticId >= 19)) { true => ./statisticId + 1; false => ./statisticId; }), down: statistic(match(./statisticId) { 19 => drop; _ => match(bool(./statisticId >= 72)) { true => drop; false => match(bool(./statisticId > 19)) { true => ./statisticId - 1; false => ./statisticId; }; }; }));
+				};
+			};
 			removed(spawn_entity_weather, up: custom(nether_spawn_entity_weather_1_16));
 			converted(entity_equipment, up: (entity_equipment: (entityId: ./entityId, equipments: [(slot: i8(./slot), item: converted(./item))])), down: [for(./equipments) { $e => (entity_equipment: (entityId: ./entityId, slot: varint(./$e/slot), item: converted(./$e/item))); }]);
 			hooked(entity_destroy, up: custom(nether_entity_destroy), down: custom(nether_entity_destroy));
-			converted(statistics, up: custom(nether_statistics_1_16), down: custom(nether_statistics_1_15_2));
 			converted(spawn_entity, up: custom(nether_spawn_entity_1_16), down: custom(nether_spawn_entity_1_15_2));
 			converted(respawn, up: (dimension: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, worldName: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, hashedSeed: ./hashedSeed, gamemode: ./gamemode, previousGamemode: 255, isDebug: false, isFlat: match(./levelType) { "flat" => true; _ => false; }, copyMetadata: true), down: custom(nether_respawn_1_15_2));
 			converted(kick_disconnect, down: custom(nether_kick_disconnect_1_15_2));

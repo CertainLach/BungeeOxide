@@ -4,33 +4,33 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketDeclareRecipesStoneCutterRecipesValue<'i> {
-	pub input: ::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>,
+	pub input: ::bungeeoxide_minecraft_v1_21_3::view::ItemSet<'i>,
 	pub slot_display: super::SlotDisplay<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
 	Ty {
-		input: ::bungeeoxide_minecraft_v1_20_5::view::id_set::view(&_0.input),
+		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::view(&_0.input),
 		slot_display: super::slot_display::view(&_0.slot_display),
 	}
 }
 
 pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
 	Ty {
-		input: ::bungeeoxide_minecraft_v1_20_5::view::id_set::into_view(&mut _0.input),
+		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::into_view(&mut _0.input),
 		slot_display: super::slot_display::into_view(&mut _0.slot_display),
 	}
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_v1_20_5::view::id_set::serialize_bytes(&_0.input, output)?;
+	::bungeeoxide_minecraft_v1_21_3::view::item_set::serialize_bytes(&_0.input, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.slot_display, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_input = ::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?;
+	let f_input = ::bungeeoxide_minecraft_v1_21_3::view::item_set::deserialize_bytes(input)?;
 	let f_slotDisplay = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
 		input: f_input,
@@ -39,7 +39,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::view::id_set::size_of_bytes(&_0.input)
+	::bungeeoxide_minecraft_v1_21_3::view::item_set::size_of_bytes(&_0.input)
 		+ super::slot_display::size_of_bytes(&_0.slot_display)
 }
 

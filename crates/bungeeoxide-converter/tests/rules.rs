@@ -1,4 +1,4 @@
-use bungeeoxide_converter::generated::convert::{Packet, v1_2_5, v1_3_2};
+use bungeeoxide_converter::generated::convert::{Packet, RegistryKey, v1_2_5, v1_3_2};
 use bungeeoxide_converter::{Root, Session, Version, convert};
 
 fn converted(root: Root, from: Version, to: Version, packet: impl Into<Packet>) -> Vec<Packet> {
@@ -47,4 +47,26 @@ fn a_brewing_stand_gets_its_totals() {
 		["open_window", "craft_progress_bar", "craft_progress_bar"]
 	);
 	assert_eq!(kinds(12), ["open_window"]);
+}
+
+#[test]
+fn statistics_follow_their_registries_through_every_version() {
+	let id =
+		|version: Version, key: RegistryKey, name: &str| key.id_of(version, name).unwrap() as u8;
+	let (old, new) = (Version::V1_14_4, Version::V1_21_5);
+	let bytes = |version: Version, number: u8| {
+		let item = id(version, RegistryKey::Item, "grass_block");
+		let block = id(version, RegistryKey::Block, "grass_block");
+		let pig = id(version, RegistryKey::EntityType, "pig");
+		vec![number, 4, 0, block, 1, 2, item, 2, 6, pig, 3, 8, 1, 4]
+	};
+	let (up, down) = (bytes(old, 0x07), bytes(new, 0x03));
+	assert_ne!(up[1..], down[1..]);
+	let mut cx = Session::new();
+	let root = Root::PlayToClient;
+	assert_eq!(
+		convert(root, old, new, &up, &mut cx).unwrap(),
+		[down.clone()]
+	);
+	assert_eq!(convert(root, new, old, &down, &mut cx).unwrap(), [up]);
 }

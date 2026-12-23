@@ -4,7 +4,6 @@ namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			converted(multi_block_change, up: custom(nether_multi_block_change_up_1_16_2), down: custom(nether_multi_block_change_1_16_1));
-			converted(statistics, up: custom(nether_statistics_up_1_16_2), down: custom(nether_statistics_1_16_1));
 			hooked(held_item_slot, up: custom(nether_client_held_item_slot), down: custom(nether_client_held_item_slot));
 			converted(spawn_entity, up: custom(nether_spawn_entity_up_1_16_2), down: custom(nether_spawn_entity_1_16_1));
 		};

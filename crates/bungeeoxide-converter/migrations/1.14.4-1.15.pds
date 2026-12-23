@@ -13,9 +13,6 @@ namespace(play) {
 			hooked(entity_destroy, up: custom(village_entity_destroy_1_15), down: custom(village_entity_destroy_1_15));
 			converted(game_state_change, down: custom(village_game_state_change_1_14_4));
 			converted(update_health, down: custom(village_update_health_1_14_4));
-			updated(statistics) {
-				updated(items, up: custom(village_statistic_1_15), down: custom(village_statistic_1_14_4));
-			};
 		};
 
 		updated(packet_world_particles, up: custom(village_world_particles_1_15), down: custom(village_world_particles_1_14_4));

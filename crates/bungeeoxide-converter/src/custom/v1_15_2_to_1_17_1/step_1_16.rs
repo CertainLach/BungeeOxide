@@ -392,24 +392,6 @@ pub fn nether_entity_destroy(
 	Ok(())
 }
 
-pub fn nether_statistics_1_16(
-	p: Vec<Stat>,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(vec![new::play_to_client_packet::Ty::Statistics(
-		statistics(p, FROM, TO),
-	)])
-}
-
-pub fn nether_statistics_1_15_2(
-	p: Vec<Stat>,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	Ok(vec![old::play_to_client_packet::Ty::Statistics(
-		statistics(p, TO, FROM),
-	)])
-}
-
 pub fn nether_login_1_16(
 	v: old::play_to_client_packet_login::Ty,
 	cx: &mut Session,

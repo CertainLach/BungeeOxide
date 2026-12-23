@@ -56,6 +56,10 @@ import(
 
 import("specializer:generic", assert);
 
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
+	field(name) => string;
+};
+
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -208,11 +212,7 @@ def(InstrumentData) => container {
 };
 
 def(ItemBlockPredicate) => container {
-	field(blockSet) => option => registryEntryHolderSet {
-		field(name) => string;
-
-		field(blockIds) => varint;
-	};
+	field(blockSet) => option => BlockSet;
 
 	field(properties) => option => array(Count: varint) => ItemBlockProperty;
 
@@ -710,7 +710,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(tool, match: 22) => container {
 		field(rules) => array(Count: varint) => container {
-			field(blocks) => IDSet;
+			field(blocks) => BlockSet;
 
 			field(speed) => option => f32;
 

@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum ItemConsumeEffect<'i> {
 	ApplyEffects(super::super::ItemConsumeEffectApplyEffects),
-	RemoveEffects(::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>),
+	RemoveEffects(::bungeeoxide_minecraft_v1_21_3::view::EffectSet<'i>),
 	ClearAllEffects,
 	TeleportRandomly(super::super::ItemConsumeEffectTeleportRandomly),
 	PlaySound(::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolder<'i>),
@@ -40,7 +40,7 @@ pub fn view<'i>(_0: &'i super::super::ItemConsumeEffect) -> Ty<'i> {
 			Ty::ApplyEffects(::core::clone::Clone::clone(__v))
 		}
 		super::super::ItemConsumeEffect::RemoveEffects(__v) => {
-			Ty::RemoveEffects(::bungeeoxide_minecraft_v1_20_5::view::id_set::view(__v))
+			Ty::RemoveEffects(::bungeeoxide_minecraft_v1_21_3::view::effect_set::view(__v))
 		}
 		super::super::ItemConsumeEffect::ClearAllEffects => Ty::ClearAllEffects,
 		super::super::ItemConsumeEffect::TeleportRandomly(__v) => {
@@ -61,7 +61,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ItemConsumeEffect) -> Ty<'i> {
 			Ty::ApplyEffects(super::item_consume_effect_apply_effects::into_view(__v))
 		}
 		super::super::ItemConsumeEffect::RemoveEffects(__v) => {
-			Ty::RemoveEffects(::bungeeoxide_minecraft_v1_20_5::view::id_set::into_view(__v))
+			Ty::RemoveEffects(::bungeeoxide_minecraft_v1_21_3::view::effect_set::into_view(__v))
 		}
 		super::super::ItemConsumeEffect::ClearAllEffects => Ty::ClearAllEffects,
 		super::super::ItemConsumeEffect::TeleportRandomly(__v) => {
@@ -83,7 +83,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			super::super::item_consume_effect_apply_effects::serialize_bytes(__v, output)
 		}
 		Ty::RemoveEffects(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::id_set::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_21_3::view::effect_set::serialize_bytes(__v, output)
 		}
 		Ty::ClearAllEffects => Ok(()),
 		Ty::TeleportRandomly(__v) => {
@@ -103,7 +103,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			super::super::item_consume_effect_apply_effects::deserialize_bytes(input)?,
 		)),
 		1_i32 => Ok(Ty::RemoveEffects(
-			::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_21_3::view::effect_set::deserialize_bytes(input)?,
 		)),
 		2_i32 => Ok(Ty::ClearAllEffects),
 		3_i32 => Ok(Ty::TeleportRandomly(
@@ -123,7 +123,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 				super::super::item_consume_effect_apply_effects::size_of_bytes(__v)
 			}
 			Ty::RemoveEffects(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::id_set::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_21_3::view::effect_set::size_of_bytes(__v)
 			}
 			Ty::ClearAllEffects => 0,
 			Ty::TeleportRandomly(__v) => {

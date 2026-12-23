@@ -1,11 +1,5 @@
 updated(UntrustedSlot, up: custom(late_untrusted_up_26_2), down: custom(late_untrusted_down_26_1));
 
-updated(ItemSoundHolder, up: custom(late_sound_up_26_2), down: custom(late_sound_down_26_1));
-
-updated(ItemBlockPredicate) {
-	converted(blockSet, up: custom(late_predicate_up_26_2), down: custom(late_predicate_down_26_1));
-};
-
 updated(Particle) {
 	added(geyser, down: custom(late_particle_geyser_down_26_1));
 	added(geyser_base, down: custom(late_particle_geyser_base_down_26_1));
@@ -44,17 +38,6 @@ updated(DebugSubscriptionEvent) {
 
 updated(SlotComponent) {
 	added(sulfur_cube_content, down: drop);
-	updated(equippable) {
-		converted(allowedEntities, up: custom(late_equip_entities_up_26_2), down: custom(late_equip_entities_down_26_1));
-	};
-	updated(tool) {
-		updated(rules) {
-			updated(items) {
-				converted(blocks, up: custom(late_tool_up_26_2), down: custom(late_tool_down_26_1));
-			};
-		};
-	};
-	converted(repairable, up: custom(late_repairable_up_26_2), down: custom(late_repairable_down_26_1));
 };
 
 updated(SlotComponentType) {
@@ -94,7 +77,6 @@ namespace(play) {
 	namespace(toClient) {
 
 		updated(packet) {
-			converted(statistics, up: custom(late_statistics_up_26_2), down: custom(late_statistics_down_26_1));
 			converted(tags, up: custom(late_play_tags_up_26_2), down: custom(late_play_tags_down_26_1));
 			hooked(camera, up: custom(late_fake_entity_up_26_2));
 			updated(entity_destroy) {
@@ -239,28 +221,6 @@ namespace(play) {
 
 		updated(packet_entity_metadata) {
 			hooked(entityId, up: custom(late_fake_meta_entity_up_26_2), down: custom(late_meta_entity));
-		};
-
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(late_multi_block_up_26_2), down: custom(late_multi_block_down_26_1));
-		};
-
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(late_stonecutter_up_26_2), down: custom(late_stonecutter_down_26_1));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(late_requirements_up_26_2), down: custom(late_requirements_down_26_1));
-					};
-				};
-			};
 		};
 
 	};

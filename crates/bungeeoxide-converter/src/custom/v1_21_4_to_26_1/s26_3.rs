@@ -1,6 +1,6 @@
 use super::registries;
-use super::remap::{self, remaps};
-use super::rules::{blocks, entities, items, statistics, tags};
+use super::remap;
+use super::rules::{entities, tags};
 use super::shared;
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
@@ -13,32 +13,8 @@ use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
 
-remaps!(Version::V26_2 => Version::V26_3 { late_sound_up_26_3: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V26_3 => Version::V26_2 { late_sound_down_26_2: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V26_2 => Version::V26_3 {
-	stonecutter: late_stonecutter_up_26_3,
-	requirements: late_requirements_up_26_3, repairable: late_repairable_up_26_3,
-});
-items!(b => a, Version::V26_3 => Version::V26_2 {
-	stonecutter: late_stonecutter_down_26_2,
-	requirements: late_requirements_down_26_2, repairable: late_repairable_down_26_2,
-});
-
-blocks!(a => b, Version::V26_2 => Version::V26_3 {
-	multi_block: late_multi_block_up_26_3,
-	tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
-});
-blocks!(b => a, Version::V26_3 => Version::V26_2 {
-	multi_block: late_multi_block_down_26_2,
-	tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
-});
-
-entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
-entities!(b => a, Version::V26_3 => Version::V26_2 { object: late_object_data_down_26_2, equippable: late_equip_entities_down_26_2, });
-
-statistics!(a => b, Version::V26_2 => Version::V26_3 { late_statistics_up_26_3 });
-statistics!(b => a, Version::V26_3 => Version::V26_2 { late_statistics_down_26_2 });
+entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, });
+entities!(b => a, Version::V26_3 => Version::V26_2 { object: late_object_data_down_26_2, });
 
 const TAG_RENAMES_UP: &[(&str, &str, &str)] =
 	&[("block", "convertable_to_mud", "convertible_to_mud")];
@@ -131,27 +107,16 @@ pub fn late_trim_asset_down_26_2(
 	Ok(path.strip_prefix("trim/").unwrap_or(path).to_owned())
 }
 
-pub fn late_display_tag_up_26_3(
-	tag: String,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_slot_display::Ty> {
-	Ok(b::play_to_client_slot_display::Ty::Tag(
-		b::id_set::Ty::Named(tag.trim_start_matches('#').to_owned()),
-	))
-}
-
 pub fn late_display_tag_down_26_2(
-	v: b::id_set::Ty,
+	v: b::item_set::Ty,
 	_cx: &mut Session,
 ) -> Result<a::play_to_client_slot_display::Ty> {
-	Ok(match v {
-		b::id_set::Ty::Named(name) => a::play_to_client_slot_display::Ty::Tag(name),
-		b::id_set::Ty::Ids(ids) => a::play_to_client_slot_display::Ty::Composite(
-			remap::items(Version::V26_3, Version::V26_2, ids)?
-				.into_iter()
-				.map(|id| a::play_to_client_slot_display::Ty::Item(ItemId(id)))
-				.collect(),
-		),
+	use a::play_to_client_slot_display::Ty as Display;
+	Ok(match remap::items(Version::V26_3, Version::V26_2, v) {
+		b::item_set::Ty::Named(name) => Display::Tag(name),
+		b::item_set::Ty::Ids(ids) => {
+			Display::Composite(ids.into_iter().map(Display::Item).collect())
+		}
 	})
 }
 

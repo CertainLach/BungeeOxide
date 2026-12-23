@@ -147,6 +147,7 @@ import(
 	chunkColumn,
 	chunkSections,
 	palettedContainer,
+	registryEntryHolderSet,
 );
 
 def(LegacyState) {
@@ -214,3 +215,28 @@ type(ComponentCount, from: "1.20.5") => [
 	"play::toClient::packet_trade_list/trades/items/inputItem1/addedComponentCount",
 	"play::toClient::packet_trade_list/trades/items/inputItem2/value/addedComponentCount",
 ];
+
+def(ItemSet) => registryEntryHolderSet(Id: ItemId) {
+	field(name) => string;
+};
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
+	field(name) => string;
+};
+def(EntitySet) => registryEntryHolderSet(Id: EntityType) {
+	field(name) => string;
+};
+def(EffectSet) => registryEntryHolderSet(Id: EffectId) {
+	field(name) => string;
+};
+
+field("ItemBlockPredicate/blockSet/value", from: "1.20.5") => BlockSet;
+field("SlotComponent/tool/rules/items/blocks", from: "1.20.5") => BlockSet;
+field("SlotComponent/equippable/allowedEntities/value", from: "1.21.3") => EntitySet;
+field("SlotComponent/repairable", from: "1.21.3") => ItemSet;
+field("SlotComponent/mob_visibility/entities", from: "26.3") => EntitySet;
+field("ItemConsumeEffect/remove_effects", from: "1.21.3") => EffectSet;
+field("play::toClient::SlotDisplay/tag", from: "26.3") => ItemSet;
+field("play::toClient::packet_declare_recipes/stoneCutterRecipes/items/input", from: "1.21.3") => ItemSet;
+field("play::toClient::packet_recipe_book_add/entries/items/recipe/craftingRequirements/value/items", from: "1.21.3") => ItemSet;
+
+field("play::toClient::packet_entity_sound_effect/soundEvent", from: "1.19.3", until: "1.20.3") => ItemSoundHolder;

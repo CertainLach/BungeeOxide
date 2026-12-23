@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemBlockPredicate {
-	pub block_set: Option<super::ItemBlockPredicateBlockSetValue>,
+	pub block_set: Option<::bungeeoxide_minecraft_v1_20_5::BlockSet>,
 	pub properties: Option<Vec<::bungeeoxide_minecraft_v1_20_5::ItemBlockProperty>>,
 	pub nbt: ::bungeeoxide_minecraft_root::AnonOptionalNbt,
 	pub components: super::DataComponentMatchers,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	super::item_block_predicate_block_set_value_option::serialize_bytes(&_0.block_set, output)?;
+	::bungeeoxide_minecraft_v1_20_5::block_set_option::serialize_bytes(&_0.block_set, output)?;
 	::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::serialize_bytes(
 		&_0.properties,
 		output,
@@ -23,7 +23,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_blockSet = super::item_block_predicate_block_set_value_option::deserialize_bytes(input)?;
+	let f_blockSet = ::bungeeoxide_minecraft_v1_20_5::block_set_option::deserialize_bytes(input)?;
 	let f_properties = ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::deserialize_bytes(
 		input,
 	)?;
@@ -38,7 +38,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::item_block_predicate_block_set_value_option::size_of_bytes(&_0.block_set)
+	::bungeeoxide_minecraft_v1_20_5::block_set_option::size_of_bytes(&_0.block_set)
 		+ ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::size_of_bytes(
 			&_0.properties,
 		)

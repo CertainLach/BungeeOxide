@@ -617,6 +617,16 @@ package(v26_4_1) {
 
 package(convert) {
 	migrations {
+		fn(statistic, custom) => match(./categoryId) {
+			0 => converted(BlockId(./statisticId));
+			[1, 2, 3, 4, 5] => converted(ItemId(./statisticId), missing: drop);
+			[6, 7] => converted(EntityType(./statisticId));
+			8 => custom;
+			_ => drop;
+		};
+
+		fn(moved_state, record) => varlong(converted(BlockState(varint(record / 4096)))) * 4096 + record % 4096;
+
 		version(v1_0_1, name: "1.0.1");
 
 		version(v1_1, name: "1.1") {
@@ -865,6 +875,40 @@ package(convert) {
 
 		every(from: "1.13.1", until: "1.20.5") {
 			include("migrations/every-1.13.pds");
+		};
+
+		every(from: "1.14") {
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet) {
+						updated(statistics) {
+							updated(items) {
+								converted(statisticId, both: statistic(./statisticId));
+							};
+						};
+					};
+				};
+			};
+		};
+
+		every(from: "1.17", until: "1.19.3") {
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet_multi_block_change) {
+						converted(records, both: for(./records) { $r => moved_state(./$r); });
+					};
+				};
+			};
+		};
+
+		every(from: "1.19.4") {
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet_multi_block_change) {
+						converted(records, both: for(./records) { $r => varint(moved_state(varlong(u32(./$r)))); });
+					};
+				};
+			};
 		};
 
 		every(from: "1.21.1") {

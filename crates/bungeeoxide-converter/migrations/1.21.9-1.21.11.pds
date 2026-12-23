@@ -1,7 +1,5 @@
 updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_11), down: custom(late_untrusted_down_1_21_9));
 
-updated(ItemSoundHolder, up: custom(late_sound_up_1_21_11), down: custom(late_sound_down_1_21_9));
-
 updated(DataComponentMatchers) {
 	updated(partialMatchers) {
 		updated(items) {
@@ -19,10 +17,6 @@ updated(SlotComponent) {
 	added(swing_animation, down: drop);
 	added(use_effects, down: drop);
 	added(zombie_nautilus_variant, down: drop);
-	updated(equippable) {
-		converted(allowedEntities, up: custom(late_equip_entities_up_1_21_11), down: custom(late_equip_entities_down_1_21_9));
-	};
-	converted(repairable, up: custom(late_repairable_up_1_21_11), down: custom(late_repairable_down_1_21_9));
 };
 
 updated(SlotComponentType) {
@@ -61,7 +55,11 @@ namespace(play) {
 	namespace(toClient) {
 
 		updated(packet) {
-			converted(statistics, up: custom(late_statistics_up_1_21_11), down: custom(late_statistics_down_1_21_9));
+			updated(statistics) {
+				updated(items) {
+					converted(statisticId, up: statistic(match(bool(./statisticId >= 22)) { true => ./statisticId + 1; false => ./statisticId; }), down: statistic(match(./statisticId) { 22 => drop; _ => match(bool(./statisticId > 22)) { true => ./statisticId - 1; false => ./statisticId; }; }));
+				};
+			};
 			converted(tags, up: custom(late_play_tags_up_1_21_11), down: custom(late_play_tags_down_1_21_9));
 		};
 
@@ -83,24 +81,6 @@ namespace(play) {
 
 		updated(packet_world_border_lerp_size) {
 			converted(speed, up: ./speed / 50, down: clamp(./speed, -184467440737095516, 184467440737095516) * 50);
-		};
-
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(late_stonecutter_up_1_21_11), down: custom(late_stonecutter_down_1_21_9));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(late_requirements_up_1_21_11), down: custom(late_requirements_down_1_21_9));
-					};
-				};
-			};
 		};
 
 	};

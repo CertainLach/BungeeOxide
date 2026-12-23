@@ -774,14 +774,6 @@ pub fn nether_action_location_1_16_2(v: &BlockAction, cx: &mut Session) -> Resul
 	Ok(shifted(v.location.clone(), -view_base(cx)))
 }
 
-pub fn nether_statistics_1_17(p: Vec<Stat>, _cx: &mut Session) -> Result<Vec<NewRoot>> {
-	Ok(vec![NewRoot::Statistics(statistics(p, FROM, TO))])
-}
-
-pub fn nether_statistics_1_16_2(p: Vec<Stat>, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Statistics(statistics(p, TO, FROM))])
-}
-
 type TagGroup = new::play_to_client_packet_tags_items::Ty;
 
 const TAG_TYPES: [&str; 5] = ["block", "item", "fluid", "entity_type", "game_event"];

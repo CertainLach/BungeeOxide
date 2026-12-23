@@ -2,7 +2,7 @@ use super::common::{
 	self, BLOCK_PARTICLES, block_state, decode, encode, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::{object_data, record, tag_entries};
+use super::step_1_20::{object_data, tag_entries};
 use crate::Session;
 use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
@@ -132,54 +132,6 @@ pub fn trails_particle_1_20_5_to_1_20_3(
 	varint(&mut b, id);
 	b.extend(payload);
 	decode(&b, |i| old::particle::deserialize(i))
-}
-
-pub(super) fn sound_up(s: old::item_sound_holder::Ty) -> Result<new::item_sound_holder::Ty> {
-	use new::item_sound_holder::Ty as H;
-	Ok(match s {
-		old::item_sound_holder::Ty::Id(id) => match common::sound(OLD, NEW, id)? {
-			common::Sound::Id(id) => H::Id(id),
-			common::Sound::Named(sound_name) => H::Inline(new::item_sound_event::Ty {
-				sound_name,
-				fixed_range: None,
-			}),
-		},
-		old::item_sound_holder::Ty::Inline(e) => H::Inline(new::item_sound_event::Ty {
-			sound_name: e.sound_name,
-			fixed_range: e.fixed_range,
-		}),
-	})
-}
-
-pub(super) fn sound_down(s: new::item_sound_holder::Ty) -> Result<old::item_sound_holder::Ty> {
-	use old::item_sound_holder::Ty as H;
-	Ok(match s {
-		new::item_sound_holder::Ty::Id(id) => match common::sound(NEW, OLD, id)? {
-			common::Sound::Id(id) => H::Id(id),
-			common::Sound::Named(sound_name) => H::Inline(old::item_sound_event::Ty {
-				sound_name,
-				fixed_range: None,
-			}),
-		},
-		new::item_sound_holder::Ty::Inline(e) => H::Inline(old::item_sound_event::Ty {
-			sound_name: e.sound_name,
-			fixed_range: e.fixed_range,
-		}),
-	})
-}
-
-pub fn trails_sound_1_20_3_to_1_20_5(
-	v: old::item_sound_holder::Ty,
-	_cx: &mut Session,
-) -> Result<new::item_sound_holder::Ty> {
-	sound_up(v)
-}
-
-pub fn trails_sound_1_20_5_to_1_20_3(
-	v: new::item_sound_holder::Ty,
-	_cx: &mut Session,
-) -> Result<old::item_sound_holder::Ty> {
-	sound_down(v)
 }
 
 pub fn trails_wolf_variant_1_21_1_to_1_20_5(
@@ -1039,36 +991,6 @@ pub fn trails_attribute_name_1_20_5_to_1_20_3(
 	Ok(format!("minecraft:{name}"))
 }
 
-pub fn trails_entity_sound_1_20_3_to_1_20_5(
-	src: &old::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<new::item_sound_holder::Ty> {
-	use old::play_to_client_packet_entity_sound_effect_sound_event::Ty as E;
-	sound_up(match &src.sound_event {
-		E::V0(e) => old::item_sound_holder::Ty::Inline(old::item_sound_event::Ty {
-			sound_name: e.resource.clone(),
-			fixed_range: e.range,
-		}),
-		E::Default(tag) => old::item_sound_holder::Ty::Id(tag - 1),
-	})
-}
-
-pub fn trails_entity_sound_1_20_5_to_1_20_3(
-	src: &new::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<old::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
-	use old::play_to_client_packet_entity_sound_effect_sound_event::Ty as E;
-	Ok(match sound_down(src.sound.clone())? {
-		old::item_sound_holder::Ty::Id(id) => E::Default(id + 1),
-		old::item_sound_holder::Ty::Inline(e) => E::V0(
-			old::play_to_client_packet_entity_sound_effect_sound_event_v0::Ty {
-				resource: e.sound_name,
-				range: e.fixed_range,
-			},
-		),
-	})
-}
-
 fn cost(s: Slot) -> Option<new::play_to_client_packet_trade_list_trades_items_input_item1::Ty> {
 	let Slot::Default(count, d) = s else {
 		return None;
@@ -1256,36 +1178,6 @@ arm!(
 			return Err(Error::Dropped);
 		}
 		block_entity_down(p.action.0, &mut p.nbt_data);
-		p
-	}
-);
-
-arm!(
-	trails_multi_block_change_1_20_3_to_1_20_5,
-	Client,
-	MultiBlockChange,
-	old::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(OLD, NEW, r as i64) as i32)
-			.collect();
-		p
-	}
-);
-
-arm!(
-	trails_multi_block_change_1_20_5_to_1_20_3,
-	ClientOld,
-	MultiBlockChange,
-	new::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(NEW, OLD, r as i64) as i32)
-			.collect();
 		p
 	}
 );

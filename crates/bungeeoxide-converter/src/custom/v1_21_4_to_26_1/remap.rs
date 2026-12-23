@@ -1,5 +1,7 @@
-use crate::custom::ids::ItemId;
-use crate::generated::convert::v1_21_5::{id_set, item_sound_event, item_sound_holder};
+use crate::custom::ids::{BlockId, EntityType, ItemId};
+use crate::generated::convert::v1_21_5::{
+	block_set, entity_set, item_set, item_sound_event, item_sound_holder,
+};
 use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result};
 use crate::registry;
@@ -45,39 +47,26 @@ pub fn item_ids(from: Version, to: Version, v: &[ItemId]) -> Vec<ItemId> {
 		.collect()
 }
 
-pub fn items(from: Version, to: Version, v: Vec<i32>) -> Result<Vec<i32>> {
-	Ok(v.into_iter()
-		.filter_map(|id| RegistryKey::Item.remap_id(from, to, id))
-		.collect())
-}
-
-fn set(v: id_set::Ty, map: impl Fn(i32) -> Option<i32>) -> Result<id_set::Ty> {
-	Ok(match v {
-		id_set::Ty::Ids(ids) => id_set::Ty::Ids(ids.into_iter().filter_map(map).collect()),
-		named => named,
-	})
-}
-
-pub fn item_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set(v, |id| RegistryKey::Item.remap_id(from, to, id))
-}
-
-pub fn block_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set(v, |id| RegistryKey::Block.remap_id(from, to, id))
-}
-
-pub fn entity_set(from: Version, to: Version, v: id_set::Ty) -> Result<id_set::Ty> {
-	set(v, |id| RegistryKey::EntityType.remap_id(from, to, id))
-}
-
-macro_rules! remaps {
-	($from:path => $to:path { $($name:ident: $ty:ty = $f:path;)* }) => {
+macro_rules! sets {
+	($($name:ident: $ty:ident, $id:ident, $kind:ident;)*) => {
 		$(
-			pub fn $name(v: $ty, _cx: &mut crate::Session) -> crate::pds::convert::Result<$ty> {
-				$f($from, $to, v)
+			pub fn $name(from: Version, to: Version, v: $ty::Ty) -> $ty::Ty {
+				match v {
+					$ty::Ty::Ids(ids) => $ty::Ty::Ids(
+						ids.into_iter()
+							.filter_map(|id| RegistryKey::$kind.remap_id(from, to, id.0))
+							.map($id)
+							.collect(),
+					),
+					named => named,
+				}
 			}
 		)*
 	};
 }
 
-pub(crate) use remaps;
+sets! {
+	items: item_set, ItemId, Item;
+	blocks: block_set, BlockId, Block;
+	entities: entity_set, EntityType, EntityType;
+}

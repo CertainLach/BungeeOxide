@@ -4,10 +4,14 @@ updated(position, up: custom(nether_position_1_17), down: custom(nether_position
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
+			updated(statistics) {
+				updated(items) {
+					converted(statisticId, up: statistic(match(bool(./statisticId >= 2)) { true => ./statisticId + 1; false => ./statisticId; }), down: statistic(match(./statisticId) { 2 => drop; _ => match(bool(./statisticId > 2)) { true => ./statisticId - 1; false => ./statisticId; }; }));
+				};
+			};
 			converted(map_chunk, up: custom(nether_map_chunk_1_17), down: custom(nether_map_chunk_1_16_2));
 			converted(position, up: custom(nether_player_position_1_17), down: custom(nether_player_position_1_16_2));
 			converted(spawn_entity, up: custom(nether_spawn_entity_1_17), down: custom(nether_spawn_entity_1_16_2));
-			converted(statistics, up: custom(nether_statistics_1_17), down: custom(nether_statistics_1_16_2));
 			converted(unload_chunk, down: custom(nether_unload_chunk_1_16_2));
 			converted(respawn, up: custom(nether_respawn_1_17), down: custom(nether_respawn_1_16_2));
 			removed(title, up: match(self) {

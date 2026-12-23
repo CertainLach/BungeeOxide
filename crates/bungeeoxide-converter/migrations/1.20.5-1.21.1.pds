@@ -39,8 +39,6 @@ updated(SlotComponentType) {
 	added(jukebox_playable, down: drop);
 };
 
-updated(ItemSoundHolder, up: custom(tricky_sound_1_21_1), down: custom(tricky_sound_down_1_20_5));
-
 updated(entityMetadataEntry) {
 	updated(value) {
 		converted(painting_variant, up: custom(tricky_painting_1_21_1), down: custom(tricky_painting_down_1_20_5));

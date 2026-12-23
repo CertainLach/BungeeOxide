@@ -1,6 +1,7 @@
 use std::io::Write;
 
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
+use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_18::biome_id::BiomeId;
 use bungeeoxide_converter::generated::convert::{
 	Packet, v1_7, v1_8, v1_9, v1_13, v1_14, v1_17, v1_18, v1_21_1, v1_21_3, v1_21_5, v26_4,
@@ -325,7 +326,7 @@ fn recipes_do_not_multiply_tags() {
 				stone_cutter_recipes: (0..refs)
 					.map(|_| {
 						v1_21_3::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
-							input: v1_21_3::id_set::Ty::Ids(vec![1]),
+							input: v1_21_3::item_set::Ty::Ids(vec![ItemId(1)]),
 							slot_display: Display::Tag("minecraft:all".to_owned()),
 						}
 					})

@@ -429,51 +429,6 @@ pub(super) fn record(from: Version, to: Version, r: i64) -> i64 {
 	(s << 12) | (r & 0xfff)
 }
 
-pub fn trails_multi_block_change_1_19_4_to_1_20(
-	p: old::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	let c = p.chunk_coordinates;
-	Ok(vec![Client::MultiBlockChange(
-		new::play_to_client_packet_multi_block_change::Ty {
-			chunk_coordinates:
-				new::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
-					x: c.x,
-					z: c.z,
-					y: c.y,
-				},
-			records: p
-				.records
-				.into_iter()
-				.map(|r| record(OLD, NEW, r as i64) as i32)
-				.collect(),
-		},
-	)])
-}
-
-pub fn trails_multi_block_change_1_20_to_1_19_4(
-	p: new::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	let c = p.chunk_coordinates;
-	Ok(vec![ClientOld::MultiBlockChange(
-		old::play_to_client_packet_multi_block_change::Ty {
-			chunk_coordinates:
-				old::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
-					x: c.x,
-					z: c.z,
-					y: c.y,
-				},
-			suppress_light_updates: false,
-			records: p
-				.records
-				.into_iter()
-				.map(|r| record(NEW, OLD, r as i64) as i32)
-				.collect(),
-		},
-	)])
-}
-
 pub fn trails_tile_entity_data_1_19_4_to_1_20(
 	mut p: old::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
@@ -620,58 +575,6 @@ pub(super) fn sound_holder(
 		},
 		inline => inline,
 	})
-}
-
-pub fn trails_sound_effect_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.sound = sound_holder(OLD, NEW, p.sound)?;
-	Ok(vec![Client::SoundEffect(p)])
-}
-
-pub fn trails_sound_effect_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.sound = sound_holder(NEW, OLD, p.sound)?;
-	Ok(vec![ClientOld::SoundEffect(p)])
-}
-
-pub(super) fn entity_sound(
-	from: Version,
-	to: Version,
-	s: old::play_to_client_packet_entity_sound_effect_sound_event::Ty,
-) -> Result<old::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
-	use old::play_to_client_packet_entity_sound_effect_sound_event::Ty as E;
-	Ok(match s {
-		E::Default(tag) => match sound(from, to, tag - 1)? {
-			Sound::Id(id) => E::Default(id + 1),
-			Sound::Named(resource) => E::V0(
-				old::play_to_client_packet_entity_sound_effect_sound_event_v0::Ty {
-					resource,
-					range: None,
-				},
-			),
-		},
-		inline => inline,
-	})
-}
-
-pub fn trails_entity_sound_effect_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.sound_event = entity_sound(OLD, NEW, p.sound_event)?;
-	Ok(vec![Client::EntitySoundEffect(p)])
-}
-
-pub fn trails_entity_sound_effect_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.sound_event = entity_sound(NEW, OLD, p.sound_event)?;
-	Ok(vec![ClientOld::EntitySoundEffect(p)])
 }
 
 pub(super) fn tag_entries(

@@ -80,24 +80,6 @@ fn state(from: Version, to: Version, id: i32) -> i32 {
 	}
 }
 
-fn custom_stat(from: Version, to: Version, id: i32) -> Option<i32> {
-	match (from, to) {
-		(Version::V1_15_2, Version::V1_16) => Some(if id >= 19 { id + 1 } else { id }),
-		(Version::V1_16, Version::V1_15_2) => match id {
-			19 | 72.. => None,
-			i if i > 19 => Some(i - 1),
-			i => Some(i),
-		},
-		(Version::V1_16_2, Version::V1_17) => Some(if id >= 2 { id + 1 } else { id }),
-		(Version::V1_17, Version::V1_16_2) => match id {
-			2 => None,
-			i if i > 2 => Some(i - 1),
-			i => Some(i),
-		},
-		_ => Some(id),
-	}
-}
-
 fn codec(version: Version) -> Result<::bungeeoxide_nbt::Entry> {
 	static CACHE: OnceLock<Mutex<HashMap<Version, Option<::bungeeoxide_nbt::Entry>>>> =
 		OnceLock::new();
@@ -120,8 +102,6 @@ fn codec(version: Version) -> Result<::bungeeoxide_nbt::Entry> {
 type Tag = crate::generated::convert::v1_16::play_to_client_packet_tags_block_tags_items::Ty;
 type SpawnObject = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity::Ty;
 type SpawnMob = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity_living::Ty;
-type Stat = crate::generated::convert::v1_16::play_to_client_packet_statistics_items::Ty;
-
 fn strip(name: &str) -> &str {
 	name.strip_prefix("minecraft:").unwrap_or(name)
 }
@@ -203,20 +183,6 @@ fn spawn_mob(mut p: SpawnMob, from: Version, to: Version, cx: &mut Session) -> R
 	p.r#type = EntityType(ty);
 	track(cx, at, p.entity_id, Some(kind));
 	Ok(p)
-}
-
-fn statistics(list: Vec<Stat>, from: Version, to: Version) -> Vec<Stat> {
-	list.into_iter()
-		.filter_map(|mut s| {
-			s.statistic_id = match s.category_id {
-				0 => RegistryKey::Block.remap_id(from, to, s.statistic_id)?,
-				1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id)?,
-				6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id)?,
-				_ => custom_stat(from, to, s.statistic_id)?,
-			};
-			Some(s)
-		})
-		.collect()
 }
 
 type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;

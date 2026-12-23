@@ -8,7 +8,7 @@ pub struct SlotComponentEquippable {
 	pub sound: Option<::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder>,
 	pub model: Option<String>,
 	pub camera_overlay: Option<String>,
-	pub allowed_entities: Option<::bungeeoxide_minecraft_v1_20_5::IdSet>,
+	pub allowed_entities: Option<::bungeeoxide_minecraft_v1_21_3::EntitySet>,
 	pub dispensable: ::bungeeoxide_minecraft_root::Bool,
 	pub swappable: ::bungeeoxide_minecraft_root::Bool,
 	pub damageable: ::bungeeoxide_minecraft_root::Bool,
@@ -22,7 +22,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&_0.sound, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.model, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.camera_overlay, output)?;
-	::bungeeoxide_minecraft_v1_20_5::id_set_option::serialize_bytes(&_0.allowed_entities, output)?;
+	::bungeeoxide_minecraft_v1_21_3::entity_set_option::serialize_bytes(
+		&_0.allowed_entities,
+		output,
+	)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.dispensable, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.swappable, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.damageable, output)?;
@@ -43,7 +46,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_model = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	let f_cameraOverlay = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	let f_allowedEntities =
-		::bungeeoxide_minecraft_v1_20_5::id_set_option::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_v1_21_3::entity_set_option::deserialize_bytes(input)?;
 	let f_dispensable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_swappable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_damageable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -71,7 +74,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&_0.sound)
 		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.model)
 		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.camera_overlay)
-		+ ::bungeeoxide_minecraft_v1_20_5::id_set_option::size_of_bytes(&_0.allowed_entities)
+		+ ::bungeeoxide_minecraft_v1_21_3::entity_set_option::size_of_bytes(&_0.allowed_entities)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.dispensable)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.swappable)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.damageable)

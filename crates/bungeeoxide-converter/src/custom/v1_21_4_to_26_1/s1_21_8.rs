@@ -1,25 +1,9 @@
-use super::remap::{self, remaps};
-use super::rules::{items, statistics, tags};
+use super::rules::tags;
 use super::shared;
 use super::slots::{self, untrusted_step};
 use crate::Session;
 use crate::generated::convert::{Version, v1_21_6 as a, v1_21_8 as b};
 use crate::pds::convert::Result;
-
-remaps!(Version::V1_21_6 => Version::V1_21_8 { late_sound_up_1_21_8: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V1_21_8 => Version::V1_21_6 { late_sound_down_1_21_6: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V1_21_6 => Version::V1_21_8 {
-	stonecutter: late_stonecutter_up_1_21_8,
-	requirements: late_requirements_up_1_21_8, repairable: late_repairable_up_1_21_8,
-});
-items!(b => a, Version::V1_21_8 => Version::V1_21_6 {
-	stonecutter: late_stonecutter_down_1_21_6,
-	requirements: late_requirements_down_1_21_6, repairable: late_repairable_down_1_21_6,
-});
-
-statistics!(a => b, Version::V1_21_6 => Version::V1_21_8 { late_statistics_up_1_21_8 });
-statistics!(b => a, Version::V1_21_8 => Version::V1_21_6 { late_statistics_down_1_21_6 });
 
 tags!(a => b, Version::V1_21_6 => Version::V1_21_8, &[], { config: late_config_tags_up_1_21_8, play: late_play_tags_up_1_21_8 });
 tags!(b => a, Version::V1_21_8 => Version::V1_21_6, &[], { config: late_config_tags_down_1_21_6, play: late_play_tags_down_1_21_6 });

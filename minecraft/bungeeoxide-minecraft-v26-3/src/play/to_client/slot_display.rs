@@ -12,7 +12,7 @@ pub enum SlotDisplay {
 	OnlyWithComponent(Box<super::SlotDisplayOnlyWithComponent>),
 	Item(::bungeeoxide_minecraft_v1_13::ItemId),
 	ItemStack(Box<super::super::super::ItemStackTemplate>),
-	Tag(::bungeeoxide_minecraft_v1_20_5::IdSet),
+	Tag(::bungeeoxide_minecraft_v1_21_3::ItemSet),
 	DyedSlotDemo(Box<super::SlotDisplayDyedSlotDemo>),
 	SmithingTrim(Box<super::SlotDisplaySmithingTrim>),
 	WithRemainder(Box<super::SlotDisplayWithRemainder>),
@@ -67,7 +67,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::ItemStack(__v) => {
 			super::super::super::item_stack_template::serialize_bytes(__v, output)
 		}
-		Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_20_5::id_set::serialize_bytes(__v, output),
+		Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_21_3::item_set::serialize_bytes(__v, output),
 		Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::serialize_bytes(__v, output),
 		Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::serialize_bytes(__v, output),
 		Ty::WithRemainder(__v) => super::slot_display_with_remainder::serialize_bytes(__v, output),
@@ -91,7 +91,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		5_i32 => Ok(Ty::ItemStack(
 			Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?),
 		)),
-		6_i32 => Ok(Ty::Tag(::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?)),
+		6_i32 => Ok(Ty::Tag(::bungeeoxide_minecraft_v1_21_3::item_set::deserialize_bytes(input)?)),
 		7_i32 => Ok(Ty::DyedSlotDemo(
 			Box::new(super::slot_display_dyed_slot_demo::deserialize_bytes(input)?),
 		)),
@@ -117,7 +117,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			}
 			Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(__v),
 			Ty::ItemStack(__v) => super::super::super::item_stack_template::size_of_bytes(__v),
-			Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(__v),
+			Ty::Tag(__v) => ::bungeeoxide_minecraft_v1_21_3::item_set::size_of_bytes(__v),
 			Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::size_of_bytes(__v),
 			Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::size_of_bytes(__v),
 			Ty::WithRemainder(__v) => super::slot_display_with_remainder::size_of_bytes(__v),

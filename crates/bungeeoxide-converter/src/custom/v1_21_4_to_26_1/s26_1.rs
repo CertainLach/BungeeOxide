@@ -1,6 +1,4 @@
 use super::registries;
-use super::remap::{self, remaps};
-use super::rules::{blocks, items, statistics};
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::util::{read_lp_vec3, recode};
@@ -10,30 +8,6 @@ use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{CompoundVecExt, Entry, Payload, Tag};
 use std::collections::{HashMap, HashSet};
-
-remaps!(Version::V1_21_11 => Version::V26_1 { late_sound_up_26_1: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V26_1 => Version::V1_21_11 { late_sound_down_1_21_11: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V1_21_11 => Version::V26_1 {
-	stonecutter: late_stonecutter_up_26_1,
-	requirements: late_requirements_up_26_1, repairable: late_repairable_up_26_1,
-});
-items!(b => a, Version::V26_1 => Version::V1_21_11 {
-	stonecutter: late_stonecutter_down_1_21_11,
-	requirements: late_requirements_down_1_21_11, repairable: late_repairable_down_1_21_11,
-});
-
-blocks!(a => b, Version::V1_21_11 => Version::V26_1 {
-	multi_block: late_multi_block_up_26_1,
-	tool: late_tool_up_26_1, predicate: late_predicate_up_26_1,
-});
-blocks!(b => a, Version::V26_1 => Version::V1_21_11 {
-	multi_block: late_multi_block_down_1_21_11,
-	tool: late_tool_down_1_21_11, predicate: late_predicate_down_1_21_11,
-});
-
-statistics!(a => b, Version::V1_21_11 => Version::V26_1 { late_statistics_up_26_1 });
-statistics!(b => a, Version::V26_1 => Version::V1_21_11 { late_statistics_down_1_21_11 });
 
 untrusted_step!(late_untrusted_up_26_1: a => b, Version::V1_21_11 => Version::V26_1, slots::late_to_slot_1_21_11, slots::late_to_untrusted_26_1);
 untrusted_step!(late_untrusted_down_1_21_11: b => a, Version::V26_1 => Version::V1_21_11, slots::late_to_slot_26_1, slots::late_to_untrusted_1_21_11);

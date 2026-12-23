@@ -1,6 +1,6 @@
 use super::items5::{components_down, components_up, slot_down, slot_up, slots_up};
-use super::remap::{self, remaps};
-use super::rules::{blocks, statistics, tags};
+use super::remap;
+use super::rules::tags;
 use super::shared;
 use super::util::{encode, recode};
 use super::{hash, text, world};
@@ -13,21 +13,6 @@ use std::collections::HashMap;
 
 const OLD: Version = Version::V1_21_4;
 const NEW: Version = Version::V1_21_5;
-
-remaps!(Version::V1_21_4 => Version::V1_21_5 { late_sound_up_1_21_5: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V1_21_5 => Version::V1_21_4 { late_sound_down_1_21_4: a::item_sound_holder::Ty = remap::sound; });
-
-blocks!(a => b, Version::V1_21_4 => Version::V1_21_5 {
-	multi_block: late_multi_block_up_1_21_5,
-	tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
-});
-blocks!(b => a, Version::V1_21_5 => Version::V1_21_4 {
-	multi_block: late_multi_block_down_1_21_4,
-	tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
-});
-
-statistics!(a => b, Version::V1_21_4 => Version::V1_21_5 { late_statistics_up_1_21_5 });
-statistics!(b => a, Version::V1_21_5 => Version::V1_21_4 { late_statistics_down_1_21_4 });
 
 const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
 	"block",
@@ -135,48 +120,6 @@ pub fn late_trade_input2_down_1_21_4(
 					components,
 				},
 			)
-		})
-		.transpose()
-}
-
-pub fn late_stonecutter_up_1_21_5(
-	v: &a::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<b::id_set::Ty> {
-	remap::item_set(OLD, NEW, v.input.clone())
-}
-
-pub fn late_stonecutter_down_1_21_4(
-	v: &b::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<a::id_set::Ty> {
-	remap::item_set(NEW, OLD, v.input.clone())
-}
-
-pub fn late_requirements_up_1_21_5(
-	v: &a::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Vec<b::id_set::Ty>>> {
-	v.crafting_requirements
-		.clone()
-		.map(|s| {
-			s.into_iter()
-				.map(|s| remap::item_set(OLD, NEW, s))
-				.collect()
-		})
-		.transpose()
-}
-
-pub fn late_requirements_down_1_21_4(
-	v: &b::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Vec<a::id_set::Ty>>> {
-	v.crafting_requirements
-		.clone()
-		.map(|s| {
-			s.into_iter()
-				.map(|s| remap::item_set(NEW, OLD, s))
-				.collect()
 		})
 		.transpose()
 }

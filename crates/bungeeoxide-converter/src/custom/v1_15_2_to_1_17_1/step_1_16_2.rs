@@ -339,24 +339,6 @@ pub fn nether_multi_block_change_1_16_1(
 	)])
 }
 
-pub fn nether_statistics_up_1_16_2(
-	p: Vec<Stat>,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(vec![new::play_to_client_packet::Ty::Statistics(
-		statistics(p, FROM, TO),
-	)])
-}
-
-pub fn nether_statistics_1_16_1(
-	p: Vec<Stat>,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	Ok(vec![old::play_to_client_packet::Ty::Statistics(
-		statistics(p, TO, FROM),
-	)])
-}
-
 pub fn nether_spawn_entity_up_1_16_2(
 	p: SpawnObject,
 	cx: &mut Session,

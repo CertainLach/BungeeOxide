@@ -531,54 +531,6 @@ pub fn tricky_food_effects_down_1_21_1(
 		.unwrap_or_default())
 }
 
-pub fn tricky_tool_blocks_1_21_3(
-	src: &a::slot_component_tool_rules_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| {
-		RegistryKey::Block.remap_id(FROM, TO, id)
-	}))
-}
-
-pub fn tricky_tool_blocks_down_1_21_1(
-	src: &b::slot_component_tool_rules_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| {
-		RegistryKey::Block.remap_id(TO, FROM, id)
-	}))
-}
-
-type BlockSet = a::item_block_predicate_block_set_items::Ty;
-
-pub(super) fn block_set(
-	set: Option<BlockSet>,
-	map: impl Fn(i32) -> Option<i32>,
-) -> Option<BlockSet> {
-	set.map(|s| match s {
-		BlockSet::Ids(ids) => BlockSet::Ids(ids.into_iter().filter_map(map).collect()),
-		named => named,
-	})
-}
-
-pub fn tricky_predicate_blocks_1_21_3(
-	src: &a::item_block_predicate::Ty,
-	_cx: &mut Session,
-) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| {
-		RegistryKey::Block.remap_id(FROM, TO, id)
-	}))
-}
-
-pub fn tricky_predicate_blocks_down_1_21_1(
-	src: &b::item_block_predicate::Ty,
-	_cx: &mut Session,
-) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| {
-		RegistryKey::Block.remap_id(TO, FROM, id)
-	}))
-}
-
 fn argb(r: f32, g: f32, b: f32) -> i32 {
 	let c = |v: f32| ((v * 255.0) as i32).clamp(0, 255);
 	(255 << 24) | (c(r) << 16) | (c(g) << 8) | c(b)
@@ -691,27 +643,6 @@ pub fn tricky_spawn_entity_down_1_21_1(
 	Ok(out)
 }
 
-pub(super) fn records(records: &[i32], map: impl Fn(i32) -> i32) -> Vec<i32> {
-	records
-		.iter()
-		.map(|r| (map((*r as u32 >> 12) as i32) << 12) | (r & 0xfff))
-		.collect()
-}
-
-pub fn tricky_multi_block_1_21_3(
-	src: &a::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(records(&src.records, state_up))
-}
-
-pub fn tricky_multi_block_down_1_21_1(
-	src: &b::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(records(&src.records, state_down))
-}
-
 #[derive(Default)]
 struct Chunks {
 	loaded: HashSet<(i32, i32)>,
@@ -767,14 +698,6 @@ pub fn tricky_respawn_1_21_3(
 ) -> Result<u8> {
 	cx.state::<Chunks>().loaded.clear();
 	Ok(src.copy_metadata)
-}
-
-pub fn tricky_sound_1_21_3(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(FROM, TO, holder))
-}
-
-pub fn tricky_sound_down_1_21_1(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(TO, FROM, holder))
 }
 
 pub fn tricky_cooldown_group_1_21_3(
@@ -1233,7 +1156,7 @@ pub fn tricky_declare_recipes_1_21_3(p: Vec<RecipeA>, cx: &mut Session) -> Resul
 	for (input, result) in stonecutter {
 		cutting.push(
 			b::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
-				input: IdSet::Ids(input),
+				input: b::item_set::Ty::Ids(input.into_iter().map(ItemId).collect()),
 				slot_display: Display::ItemStack(slot_up(result, cx)?),
 			},
 		);
@@ -1470,8 +1393,8 @@ pub fn tricky_declare_recipes_down_1_21_1(
 	let mut stonecutter = Vec::new();
 	for (i, r) in p.stone_cutter_recipes.into_iter().enumerate() {
 		let input: Vec<i32> = match r.input {
-			IdSet::Ids(ids) => ids,
-			IdSet::Named(tag) => item_tag(cx, TO, &tag),
+			b::item_set::Ty::Ids(ids) => ids.into_iter().map(|id| id.0).collect(),
+			b::item_set::Ty::Named(tag) => item_tag(cx, TO, &tag),
 		};
 		spend(input.len(), cx)?;
 		let result = display_result(&r.slot_display, cx)?;

@@ -68,6 +68,22 @@ import(
 
 import("specializer:generic", assert);
 
+def(ItemSet) => registryEntryHolderSet(Id: ItemId) {
+	field(name) => string;
+};
+
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
+	field(name) => string;
+};
+
+def(EntitySet) => registryEntryHolderSet(Id: EntityType) {
+	field(name) => string;
+};
+
+def(EffectSet) => registryEntryHolderSet(Id: EffectId) {
+	field(name) => string;
+};
+
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -606,11 +622,7 @@ def(InstrumentData) => container {
 };
 
 def(ItemBlockPredicate) => container {
-	field(blockSet) => option => registryEntryHolderSet {
-		field(name) => string;
-
-		field(blockIds) => varint;
-	};
+	field(blockSet) => option => BlockSet;
 
 	field(properties) => option => array(Count: varint) => ItemBlockProperty;
 
@@ -646,7 +658,7 @@ def(ItemConsumeEffect) => union(Tag: varint) {
 		field(probability) => f32;
 	};
 
-	variant(remove_effects, match: 1) => IDSet;
+	variant(remove_effects, match: 1) => EffectSet;
 
 	variant(clear_all_effects, match: 2) => void;
 
@@ -1466,7 +1478,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(tool, match: 28) => container {
 		field(rules) => array(Count: varint) => container {
-			field(blocks) => IDSet;
+			field(blocks) => BlockSet;
 
 			field(speed) => option => f32;
 
@@ -1531,7 +1543,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 		field(cameraOverlay) => option => string;
 
-		field(allowedEntities) => option => IDSet;
+		field(allowedEntities) => option => EntitySet;
 
 		field(dispensable) => bool;
 
@@ -1546,7 +1558,7 @@ def(SlotComponent) => union(Tag: varint) {
 		field(shearingSound) => ItemSoundHolder;
 	};
 
-	variant(repairable, match: 33) => IDSet;
+	variant(repairable, match: 33) => ItemSet;
 
 	variant(glider, match: 34) => void;
 
@@ -1835,7 +1847,7 @@ def(SlotComponent) => union(Tag: varint) {
 	};
 
 	variant(mob_visibility, match: 87) => container {
-		field(entities) => IDSet;
+		field(entities) => EntitySet;
 
 		field(multiplier) => f32;
 	};
@@ -3175,7 +3187,7 @@ namespace(play) {
 
 			variant(item_stack, match: 5) => ItemStackTemplate;
 
-			variant(tag, match: 6) => IDSet;
+			variant(tag, match: 6) => ItemSet;
 
 			variant(dyed_slot_demo, match: 7) => container {
 				field(dye) => SlotDisplay;
@@ -3780,7 +3792,7 @@ namespace(play) {
 			};
 
 			field(stoneCutterRecipes) => array(Count: varint) => container {
-				field(input) => IDSet;
+				field(input) => ItemSet;
 
 				field(slotDisplay) => SlotDisplay;
 			};
@@ -4425,7 +4437,7 @@ namespace(play) {
 						default;
 					};
 
-					field(craftingRequirements) => option => array(Count: varint) => IDSet;
+					field(craftingRequirements) => option => array(Count: varint) => ItemSet;
 				};
 
 				field(flags)

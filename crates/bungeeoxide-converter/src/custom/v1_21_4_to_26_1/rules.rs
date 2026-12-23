@@ -1,117 +1,12 @@
-macro_rules! items {
-	($a:ident => $b:ident, $from:path => $to:path {
-		stonecutter: $stonecutter:ident,
-		requirements: $requirements:ident, repairable: $repairable:ident,
-	}) => {
-		pub fn $stonecutter(
-			v: &$a::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::id_set::Ty> {
-			super::remap::item_set($from, $to, v.input.clone())
-		}
-
-		pub fn $requirements(
-			v: &$a::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Option<Vec<$b::id_set::Ty>>> {
-			v.crafting_requirements
-				.clone()
-				.map(|sets| {
-					sets.into_iter()
-						.map(|s| super::remap::item_set($from, $to, s))
-						.collect()
-				})
-				.transpose()
-		}
-
-		pub fn $repairable(
-			v: $a::id_set::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::slot_component::Ty> {
-			Ok($b::slot_component::Ty::Repairable(super::remap::item_set(
-				$from, $to, v,
-			)?))
-		}
-	};
-}
-
-macro_rules! blocks {
-	($a:ident => $b:ident, $from:path => $to:path {
-		multi_block: $multi_block:ident,
-		tool: $tool:ident, predicate: $predicate:ident,
-	}) => {
-		pub fn $multi_block(
-			v: &$a::play_to_client_packet_multi_block_change::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<i32>> {
-			Ok(v.records
-				.iter()
-				.map(|r| {
-					(crate::registry::remap_state($from, $to, (*r as u32) >> 12) as i32) << 12
-						| (r & 0xfff)
-				})
-				.collect())
-		}
-
-		pub fn $tool(
-			v: &$a::slot_component_tool_rules_items::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::id_set::Ty> {
-			super::remap::block_set($from, $to, v.blocks.clone())
-		}
-
-		pub fn $predicate(
-			v: &$a::item_block_predicate::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Option<$b::item_block_predicate_block_set_items::Ty>> {
-			Ok(v.block_set.clone().map(|s| match s {
-				$a::item_block_predicate_block_set_items::Ty::Named(n) => {
-					$b::item_block_predicate_block_set_items::Ty::Named(n)
-				}
-				$a::item_block_predicate_block_set_items::Ty::Ids(ids) => {
-					$b::item_block_predicate_block_set_items::Ty::Ids(
-						ids.into_iter()
-							.filter_map(|i| RegistryKey::Block.remap_id($from, $to, i))
-							.collect(),
-					)
-				}
-			}))
-		}
-	};
-}
-
 macro_rules! entities {
 	($a:ident => $b:ident, $from:path => $to:path {
-		object: $object:ident, equippable: $equippable:ident,
+		object: $object:ident,
 	}) => {
 		pub fn $object(
 			v: &$a::play_to_client_packet_spawn_entity::Ty,
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<i32> {
 			super::shared::object_data($from, $to, v.entity_id, v.r#type, v.object_data, cx)
-		}
-
-		pub fn $equippable(
-			v: &$a::slot_component_equippable::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Option<$b::id_set::Ty>> {
-			v.allowed_entities
-				.clone()
-				.map(|s| super::remap::entity_set($from, $to, s))
-				.transpose()
-		}
-	};
-}
-
-macro_rules! statistics {
-	($a:ident => $b:ident, $from:path => $to:path { $name:ident }) => {
-		pub fn $name(
-			v: Vec<$a::play_to_client_packet_statistics_items::Ty>,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<$b::play_to_client_packet::Ty>> {
-			Ok(vec![$b::play_to_client_packet::Ty::Statistics(
-				super::ids::statistics($from, $to, v),
-			)])
 		}
 	};
 }
@@ -138,4 +33,4 @@ macro_rules! tags {
 	};
 }
 
-pub(crate) use {blocks, entities, items, statistics, tags};
+pub(crate) use {entities, tags};

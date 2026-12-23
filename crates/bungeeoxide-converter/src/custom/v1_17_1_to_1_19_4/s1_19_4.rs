@@ -1,5 +1,5 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
-use super::s1_19::{dropped_keys, minecart_block, section_records, world_particles};
+use super::s1_19::{dropped_keys, minecart_block, world_particles};
 use super::s1_19_3::spawn;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
@@ -316,24 +316,6 @@ pub fn caves_metadata_down_1_19_3(
 	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
 }
 
-pub fn caves_section_records_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(section_records(OLD, NEW, &src.records)
-		.into_iter()
-		.map(|r| r as i32)
-		.collect())
-}
-
-pub fn caves_section_records_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i64>> {
-	let records: Vec<i64> = src.records.iter().map(|r| *r as u32 as i64).collect();
-	Ok(section_records(NEW, OLD, &records))
-}
-
 pub fn caves_spawn_entity_up_1_19_4(
 	p: v1_19_3::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
@@ -348,71 +330,6 @@ pub fn caves_spawn_entity_down_1_19_3(
 	spawn(NEW, OLD, p, cx)
 }
 
-fn sound_holder(
-	from: V,
-	to: V,
-	holder: &v1_19_3::item_sound_holder::Ty,
-) -> Result<v1_19_4::item_sound_holder::Ty> {
-	use v1_19_3::item_sound_holder::Ty as Old;
-	use v1_19_4::item_sound_holder::Ty as New;
-	Ok(match holder {
-		Old::Inline(e) => New::Inline(e.clone()),
-		Old::Id(id) => match sound(from, to, *id) {
-			Ok(id) => New::Id(id),
-			Err(_) => New::Inline(v1_19_4::item_sound_event::Ty {
-				sound_name: format!(
-					"minecraft:{}",
-					RegistryKey::SoundEvent
-						.name_of(from, *id)
-						.ok_or(Error::Dropped)?
-				),
-				fixed_range: None,
-			}),
-		},
-	})
-}
-
-pub fn caves_sound_holder_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_4::item_sound_holder::Ty> {
-	sound_holder(OLD, NEW, &src.sound)
-}
-
-pub fn caves_sound_holder_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::item_sound_holder::Ty> {
-	sound_holder(NEW, OLD, &src.sound)
-}
-
-fn sound_event(
-	from: V,
-	to: V,
-	event: &v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty,
-) -> Result<v1_19_4::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
-	use v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty as Old;
-	use v1_19_4::play_to_client_packet_entity_sound_effect_sound_event::Ty as New;
-	Ok(match event {
-		Old::V0(e) => New::V0(e.clone()),
-		Old::Default(tag) => New::Default(sound(from, to, tag - 1)? + 1),
-	})
-}
-
-pub fn caves_entity_sound_event_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_4::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
-	sound_event(OLD, NEW, &src.sound_event)
-}
-
-pub fn caves_entity_sound_event_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::play_to_client_packet_entity_sound_effect_sound_event::Ty> {
-	sound_event(NEW, OLD, &src.sound_event)
-}
-
 pub fn caves_tags_up_1_19_4(p: Tags, _cx: &mut Session) -> Result<Vec<Client194>> {
 	Ok(vec![Client194::Tags(tags(
 		OLD,
@@ -425,12 +342,4 @@ pub fn caves_tags_up_1_19_4(p: Tags, _cx: &mut Session) -> Result<Vec<Client194>
 
 pub fn caves_tags_down_1_19_3(p: Tags, _cx: &mut Session) -> Result<Vec<Client193>> {
 	Ok(vec![Client193::Tags(tags(NEW, OLD, p, &[], &[]))])
-}
-
-pub fn caves_statistics_up_1_19_4(p: Stats, _cx: &mut Session) -> Result<Vec<Client194>> {
-	Ok(vec![Client194::Statistics(statistics(OLD, NEW, p))])
-}
-
-pub fn caves_statistics_down_1_19_3(p: Stats, _cx: &mut Session) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::Statistics(statistics(NEW, OLD, p))])
 }

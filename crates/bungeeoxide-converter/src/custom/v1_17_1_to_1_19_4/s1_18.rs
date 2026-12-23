@@ -413,14 +413,6 @@ pub fn caves_tags_down_1_17_1(p: Tags, _cx: &mut Session) -> Result<Vec<Client17
 	))])
 }
 
-pub fn caves_statistics_1_18(p: Stats, _cx: &mut Session) -> Result<Vec<Client18>> {
-	Ok(vec![Client18::Statistics(statistics(OLD, NEW, p))])
-}
-
-pub fn caves_statistics_down_1_17_1(p: Stats, _cx: &mut Session) -> Result<Vec<Client17>> {
-	Ok(vec![Client17::Statistics(statistics(NEW, OLD, p))])
-}
-
 fn infiniburn(c: &mut [Entry], up: bool) {
 	if let Some(Payload::String(s)) = c.field_mut("infiniburn").as_deref_mut() {
 		match (up, s.strip_prefix('#')) {

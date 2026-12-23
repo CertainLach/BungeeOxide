@@ -1,5 +1,5 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
-use super::step_1_20::{entity_sound, object_data, record, sound_holder, spawn_data};
+use super::step_1_20::{object_data, record, spawn_data};
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{Registry, RegistryKey, Root, Version};
@@ -468,21 +468,6 @@ arm!(
 	}
 );
 
-arm!(
-	trails_multi_block_change_1_20_2_to_1_20,
-	ClientOld,
-	MultiBlockChange,
-	new::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(NEW, OLD, r as i64) as i32)
-			.collect();
-		p
-	}
-);
-
 macro_rules! world_particles {
 	($name:ident, $root:ty, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $item:expr_2021) => {
 		arm!(
@@ -541,50 +526,6 @@ world_particles!(
 	NEW,
 	OLD,
 	slot_bytes_down
-);
-
-arm!(
-	trails_sound_effect_1_20_to_1_20_2,
-	Client,
-	SoundEffect,
-	old::play_to_client_packet_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound = sound_holder(OLD, NEW, p.sound)?;
-		p
-	}
-);
-
-arm!(
-	trails_sound_effect_1_20_2_to_1_20,
-	ClientOld,
-	SoundEffect,
-	new::play_to_client_packet_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound = sound_holder(NEW, OLD, p.sound)?;
-		p
-	}
-);
-
-arm!(
-	trails_entity_sound_effect_1_20_to_1_20_2,
-	Client,
-	EntitySoundEffect,
-	old::play_to_client_packet_entity_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound_event = entity_sound(OLD, NEW, p.sound_event)?;
-		p
-	}
-);
-
-arm!(
-	trails_entity_sound_effect_1_20_2_to_1_20,
-	ClientOld,
-	EntitySoundEffect,
-	new::play_to_client_packet_entity_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound_event = entity_sound(NEW, OLD, p.sound_event)?;
-		p
-	}
 );
 
 pub fn trails_criteria_1_20_2_to_1_20(

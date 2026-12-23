@@ -1,5 +1,5 @@
-use super::remap::{self, remaps};
-use super::rules::{blocks, entities, items, statistics, tags};
+use super::remap;
+use super::rules::{entities, tags};
 use super::shared::{self, same_bytes, text_down};
 use super::slots::{self, untrusted_step};
 use super::text;
@@ -9,32 +9,8 @@ use crate::generated::convert::{RegistryKey, Version, v1_21_5 as a, v1_21_6 as b
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::Payload;
 
-remaps!(Version::V1_21_5 => Version::V1_21_6 { late_sound_up_1_21_6: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V1_21_6 => Version::V1_21_5 { late_sound_down_1_21_5: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V1_21_5 => Version::V1_21_6 {
-	stonecutter: late_stonecutter_up_1_21_6,
-	requirements: late_requirements_up_1_21_6, repairable: late_repairable_up_1_21_6,
-});
-items!(b => a, Version::V1_21_6 => Version::V1_21_5 {
-	stonecutter: late_stonecutter_down_1_21_5,
-	requirements: late_requirements_down_1_21_5, repairable: late_repairable_down_1_21_5,
-});
-
-blocks!(a => b, Version::V1_21_5 => Version::V1_21_6 {
-	multi_block: late_multi_block_up_1_21_6,
-	tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
-});
-blocks!(b => a, Version::V1_21_6 => Version::V1_21_5 {
-	multi_block: late_multi_block_down_1_21_5,
-	tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
-});
-
-entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, equippable: late_equip_entities_up_1_21_6, });
-entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, equippable: late_equip_entities_down_1_21_5, });
-
-statistics!(a => b, Version::V1_21_5 => Version::V1_21_6 { late_statistics_up_1_21_6 });
-statistics!(b => a, Version::V1_21_6 => Version::V1_21_5 { late_statistics_down_1_21_5 });
+entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, });
+entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, });
 
 const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
 	"block",

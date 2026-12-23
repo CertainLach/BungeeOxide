@@ -2,19 +2,19 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 use crate::pds::{Input, Output};
 
-pub type Ty = Option<Vec<super::IdSet>>;
+pub type Ty = Option<super::BlockSet>;
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
 	if let Some(v) = _0 {
-		super::id_set_array_inline_varint::serialize_bytes(v, output)?;
+		super::block_set::serialize_bytes(v, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	Ok(if ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		Some(super::id_set_array_inline_varint::deserialize_bytes(input)?)
+		Some(super::block_set::deserialize_bytes(input)?)
 	} else {
 		None
 	})
@@ -23,7 +23,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
 	if let Some(v) = _0 {
-		n += super::id_set_array_inline_varint::size_of_bytes(v);
+		n += super::block_set::size_of_bytes(v);
 	}
 	n
 }

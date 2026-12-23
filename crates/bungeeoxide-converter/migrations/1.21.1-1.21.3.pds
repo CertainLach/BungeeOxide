@@ -47,13 +47,6 @@ updated(SlotComponent) {
 		removed(secondsToEat, down: custom(tricky_food_seconds_down_1_21_1));
 		removed(usingConvertsTo, down: custom(tricky_food_remainder_down_1_21_1));
 	};
-	updated(tool) {
-		updated(rules) {
-			updated(items) {
-				converted(blocks, up: custom(tricky_tool_blocks_1_21_3), down: custom(tricky_tool_blocks_down_1_21_1));
-			};
-		};
-	};
 };
 
 updated(SlotComponentType) {
@@ -70,12 +63,6 @@ updated(SlotComponentType) {
 	added(use_cooldown, down: drop);
 	added(use_remainder, down: drop);
 };
-
-updated(ItemBlockPredicate) {
-	converted(blockSet, up: custom(tricky_predicate_blocks_1_21_3), down: custom(tricky_predicate_blocks_down_1_21_1));
-};
-
-updated(ItemSoundHolder, up: custom(tricky_sound_1_21_3), down: custom(tricky_sound_down_1_21_1));
 
 updated(entityMetadataEntry) {
 	converted(key, up: custom(tricky_meta_key_1_21_3), down: custom(tricky_meta_key_down_1_21_1));
@@ -202,10 +189,6 @@ namespace(play) {
 
 		updated(packet_spawn_entity) {
 			converted(objectData, up: custom(tricky_object_data_1_21_3));
-		};
-
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(tricky_multi_block_1_21_3), down: custom(tricky_multi_block_down_1_21_1));
 		};
 
 		updated(packet_respawn) {

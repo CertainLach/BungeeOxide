@@ -12,24 +12,7 @@ updated(Particle) {
 
 updated(SlotComponent) {
 	converted(custom_model_data, up: (floats: [f32(self)], flags: [], strings: [], colors: []), down: custom(tricky_custom_model_data_down_1_21_3));
-	converted(repairable, up: custom(tricky_repairable_up_1_21_4), down: custom(tricky_repairable_down_1_21_3));
-	updated(equippable) {
-		converted(allowedEntities, up: custom(tricky_equippable_entities_up_1_21_4), down: custom(tricky_equippable_entities_down_1_21_3));
-	};
-	updated(tool) {
-		updated(rules) {
-			updated(items) {
-				converted(blocks, up: custom(tricky_tool_blocks_up_1_21_4), down: custom(tricky_tool_blocks_down_1_21_3));
-			};
-		};
-	};
 };
-
-updated(ItemBlockPredicate) {
-	converted(blockSet, up: custom(tricky_predicate_blocks_up_1_21_4), down: custom(tricky_predicate_blocks_down_1_21_3));
-};
-
-updated(ItemSoundHolder, up: custom(tricky_sound_up_1_21_4), down: custom(tricky_sound_down_1_21_3));
 
 updated(entityMetadataEntry) {
 	converted(key, up: custom(tricky_meta_key_up_1_21_4), down: custom(tricky_meta_key_down_1_21_3));
@@ -85,34 +68,12 @@ namespace(play) {
 			added(alwaysShow, up: false);
 		};
 
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(tricky_stonecutter_input_up_1_21_4), down: custom(tricky_stonecutter_input_down_1_21_3));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(tricky_requirements_up_1_21_4), down: custom(tricky_requirements_down_1_21_3));
-					};
-				};
-			};
-		};
-
 		updated(packet_entity_metadata) {
 			hooked(entityId, up: custom(tricky_meta_entity), down: custom(tricky_meta_entity));
 		};
 
 		updated(packet_spawn_entity) {
 			converted(objectData, up: custom(tricky_object_data_up_1_21_4), down: custom(tricky_object_data_down_1_21_3));
-		};
-
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(tricky_multi_block_up_1_21_4), down: custom(tricky_multi_block_down_1_21_3));
 		};
 
 		updated(packet_login, down: custom(tricky_login_down_1_21_3));

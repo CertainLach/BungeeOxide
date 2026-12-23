@@ -27,8 +27,6 @@ pub use s1_19_4::*;
 type Slot = v1_13_2::slot::Ty;
 type Light = v1_17_1::play_to_client_packet_update_light::Ty;
 type Tags = Vec<v1_17_1::play_to_client_packet_tags_items::Ty>;
-type Stats = Vec<v1_17_1::play_to_client_packet_statistics_items::Ty>;
-
 struct Painting {
 	uuid: u128,
 	position: (f64, f64, f64),
@@ -519,20 +517,6 @@ fn tags(
 		}
 	}
 	list
-}
-
-fn statistics(from: V, to: V, list: Stats) -> Stats {
-	list.into_iter()
-		.filter_map(|mut s| {
-			s.statistic_id = match s.category_id {
-				0 => RegistryKey::Block.remap_id(from, to, s.statistic_id)?,
-				1..=5 => RegistryKey::Item.remap_id(from, to, s.statistic_id)?,
-				6 | 7 => RegistryKey::EntityType.remap_id(from, to, s.statistic_id)?,
-				_ => s.statistic_id,
-			};
-			Some(s)
-		})
-		.collect()
 }
 
 fn registry_entries<'a>(codec: &'a mut Entry, name: &str) -> Option<&'a mut Vec<Vec<Entry>>> {

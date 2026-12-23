@@ -1528,15 +1528,7 @@ namespace(play) {
 		};
 
 		def(packet_entity_sound_effect) => container {
-			field(soundEvent) => union(Tag: varint) {
-				variant(v0, match: 0) => container {
-					field(resource) => string;
-
-					field(range) => option => f32;
-				};
-
-				default => void;
-			};
+			field(soundEvent) => ItemSoundHolder;
 
 			field(soundCategory) => soundSource;
 

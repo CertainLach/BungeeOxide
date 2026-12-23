@@ -1,11 +1,5 @@
 updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_8), down: custom(late_untrusted_down_1_21_6));
 
-updated(ItemSoundHolder, up: custom(late_sound_up_1_21_8), down: custom(late_sound_down_1_21_6));
-
-updated(SlotComponent) {
-	converted(repairable, up: custom(late_repairable_up_1_21_8), down: custom(late_repairable_down_1_21_6));
-};
-
 namespace(configuration) {
 	namespace(toClient) {
 		updated(packet) {
@@ -19,26 +13,7 @@ namespace(play) {
 	namespace(toClient) {
 
 		updated(packet) {
-			converted(statistics, up: custom(late_statistics_up_1_21_8), down: custom(late_statistics_down_1_21_6));
 			converted(tags, up: custom(late_play_tags_up_1_21_8), down: custom(late_play_tags_down_1_21_6));
-		};
-
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(late_stonecutter_up_1_21_8), down: custom(late_stonecutter_down_1_21_6));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(late_requirements_up_1_21_8), down: custom(late_requirements_down_1_21_6));
-					};
-				};
-			};
 		};
 
 	};

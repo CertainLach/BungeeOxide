@@ -24,7 +24,6 @@ namespace(play) {
 			converted(animation, up: match(./animation) { 1 => (hurt_animation: (entityId: ./entityId, yaw: 0.0)); _ => converted(self); });
 			converted(position, up: custom(caves_position_up_1_19_4));
 			converted(tags, up: custom(caves_tags_up_1_19_4), down: custom(caves_tags_down_1_19_3));
-			converted(statistics, up: custom(caves_statistics_up_1_19_4), down: custom(caves_statistics_down_1_19_3));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {
@@ -66,20 +65,12 @@ namespace(play) {
 		};
 
 		updated(packet_multi_block_change) {
-			converted(records, up: custom(caves_section_records_up_1_19_4), down: custom(caves_section_records_down_1_19_3));
+			converted(records, up: for(./records) { $r => varint(moved_state(./$r)); }, down: for(./records) { $r => moved_state(varlong(u32(./$r))); });
 		};
 
 		updated(packet_spawn_entity, up: custom(caves_spawn_entity_up_1_19_4), down: custom(caves_spawn_entity_down_1_19_3));
 
 		updated(packet_world_particles, up: custom(caves_world_particles_up_1_19_4), down: custom(caves_world_particles_down_1_19_3));
-
-		updated(packet_sound_effect) {
-			converted(sound, up: custom(caves_sound_holder_up_1_19_4), down: custom(caves_sound_holder_down_1_19_3));
-		};
-
-		updated(packet_entity_sound_effect) {
-			converted(soundEvent, up: custom(caves_entity_sound_event_up_1_19_4), down: custom(caves_entity_sound_event_down_1_19_3));
-		};
 
 		updated(packet_initialize_world_border) {
 			converted(speed);

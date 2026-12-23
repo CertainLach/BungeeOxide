@@ -27,7 +27,7 @@ pub enum SlotComponent {
 	Weapon(super::SlotComponentWeapon),
 	Enchantable(::bungeeoxide_minecraft_root::Varint),
 	Equippable(Box<super::SlotComponentEquippable>),
-	Repairable(::bungeeoxide_minecraft_v1_20_5::IdSet),
+	Repairable(::bungeeoxide_minecraft_v1_21_3::ItemSet),
 	Damage(::bungeeoxide_minecraft_root::Varint),
 	Glider,
 	TooltipStyle(String),
@@ -354,7 +354,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Equippable(__v) => super::slot_component_equippable::serialize_bytes(__v, output),
 		Ty::Repairable(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::id_set::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_21_3::item_set::serialize_bytes(__v, output)
 		}
 		Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Glider => Ok(()),
@@ -579,7 +579,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			Box::new(super::slot_component_equippable::deserialize_bytes(input)?),
 		)),
 		29_i32 => Ok(Ty::Repairable(
-			::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_21_3::item_set::deserialize_bytes(input)?,
 		)),
 		3_i32 => Ok(Ty::Damage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		30_i32 => Ok(Ty::Glider),
@@ -827,7 +827,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Weapon(__v) => super::slot_component_weapon::size_of_bytes(__v),
 			Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Equippable(__v) => super::slot_component_equippable::size_of_bytes(__v),
-			Ty::Repairable(__v) => ::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(__v),
+			Ty::Repairable(__v) => ::bungeeoxide_minecraft_v1_21_3::item_set::size_of_bytes(__v),
 			Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Glider => 0,
 			Ty::TooltipStyle(__v) => {

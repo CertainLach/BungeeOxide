@@ -55,7 +55,7 @@ pub enum SlotComponent<'i> {
 	AttackRange(super::super::SlotComponentAttackRange),
 	Enchantable(::bungeeoxide_minecraft_root::Varint),
 	Equippable(Box<super::SlotComponentEquippable<'i>>),
-	Repairable(::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>),
+	Repairable(::bungeeoxide_minecraft_v1_21_3::view::ItemSet<'i>),
 	Glider,
 	TooltipStyle(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
 	DeathProtection(::bungeeoxide_minecraft_v26_3::view::ItemConsumeEffectArrayInlineVarint<'i>),
@@ -528,7 +528,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponent) -> Ty<'i> {
 			Ty::Equippable(Box::new(super::slot_component_equippable::view(__v)))
 		}
 		super::super::SlotComponent::Repairable(__v) => {
-			Ty::Repairable(::bungeeoxide_minecraft_v1_20_5::view::id_set::view(__v))
+			Ty::Repairable(::bungeeoxide_minecraft_v1_21_3::view::item_set::view(__v))
 		}
 		super::super::SlotComponent::Glider => Ty::Glider,
 		super::super::SlotComponent::TooltipStyle(__v) => {
@@ -879,7 +879,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponent) -> Ty<'i> {
 			Ty::Equippable(Box::new(super::slot_component_equippable::into_view(__v)))
 		}
 		super::super::SlotComponent::Repairable(__v) => {
-			Ty::Repairable(::bungeeoxide_minecraft_v1_20_5::view::id_set::into_view(__v))
+			Ty::Repairable(::bungeeoxide_minecraft_v1_21_3::view::item_set::into_view(__v))
 		}
 		super::super::SlotComponent::Glider => Ty::Glider,
 		super::super::SlotComponent::TooltipStyle(__v) => {
@@ -1201,7 +1201,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Equippable(__v) => super::slot_component_equippable::serialize_bytes(__v, output),
 		Ty::Repairable(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::id_set::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_21_3::view::item_set::serialize_bytes(__v, output)
 		}
 		Ty::Glider => Ok(()),
 		Ty::TooltipStyle(__v) => {
@@ -1529,7 +1529,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			Box::new(super::slot_component_equippable::deserialize_bytes(input)?),
 		)),
 		33_i32 => Ok(Ty::Repairable(
-			::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_21_3::view::item_set::deserialize_bytes(input)?,
 		)),
 		34_i32 => Ok(Ty::Glider),
 		35_i32 => Ok(Ty::TooltipStyle(
@@ -1829,7 +1829,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Equippable(__v) => super::slot_component_equippable::size_of_bytes(__v),
 			Ty::Repairable(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::id_set::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_21_3::view::item_set::size_of_bytes(__v)
 			}
 			Ty::Glider => 0,
 			Ty::TooltipStyle(__v) => {

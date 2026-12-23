@@ -1,6 +1,5 @@
 use super::registries;
-use super::remap::{self, remaps};
-use super::rules::{entities, items, statistics, tags};
+use super::rules::{entities, tags};
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
@@ -10,23 +9,8 @@ use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
 use std::collections::HashSet;
 
-remaps!(Version::V1_21_9 => Version::V1_21_11 { late_sound_up_1_21_11: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V1_21_11 => Version::V1_21_9 { late_sound_down_1_21_9: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V1_21_9 => Version::V1_21_11 {
-	stonecutter: late_stonecutter_up_1_21_11,
-	requirements: late_requirements_up_1_21_11, repairable: late_repairable_up_1_21_11,
-});
-items!(b => a, Version::V1_21_11 => Version::V1_21_9 {
-	stonecutter: late_stonecutter_down_1_21_9,
-	requirements: late_requirements_down_1_21_9, repairable: late_repairable_down_1_21_9,
-});
-
-entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { object: late_object_data_up_1_21_11, equippable: late_equip_entities_up_1_21_11, });
-entities!(b => a, Version::V1_21_11 => Version::V1_21_9 { object: late_object_data_down_1_21_9, equippable: late_equip_entities_down_1_21_9, });
-
-statistics!(a => b, Version::V1_21_9 => Version::V1_21_11 { late_statistics_up_1_21_11 });
-statistics!(b => a, Version::V1_21_11 => Version::V1_21_9 { late_statistics_down_1_21_9 });
+entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { object: late_object_data_up_1_21_11, });
+entities!(b => a, Version::V1_21_11 => Version::V1_21_9 { object: late_object_data_down_1_21_9, });
 
 tags!(a => b, Version::V1_21_9 => Version::V1_21_11, &[], { config: config_tags_up_1_21_11, play: late_play_tags_up_1_21_11 });
 tags!(b => a, Version::V1_21_11 => Version::V1_21_9, &[], { config: late_config_tags_down_1_21_9, play: late_play_tags_down_1_21_9 });

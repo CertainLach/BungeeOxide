@@ -26,7 +26,7 @@ pub enum SlotComponent {
 	Tool(super::SlotComponentTool),
 	Enchantable(::bungeeoxide_minecraft_root::Varint),
 	Equippable(Box<super::SlotComponentEquippable>),
-	Repairable(::bungeeoxide_minecraft_v1_20_5::IdSet),
+	Repairable(super::ItemSet),
 	Damage(::bungeeoxide_minecraft_root::Varint),
 	Glider,
 	TooltipStyle(String),
@@ -257,9 +257,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Tool(__v) => super::slot_component_tool::serialize_bytes(__v, output),
 		Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Equippable(__v) => super::slot_component_equippable::serialize_bytes(__v, output),
-		Ty::Repairable(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::id_set::serialize_bytes(__v, output)
-		}
+		Ty::Repairable(__v) => super::item_set::serialize_bytes(__v, output),
 		Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Glider => Ok(()),
 		Ty::TooltipStyle(__v) => {
@@ -417,9 +415,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		28_i32 => Ok(Ty::Equippable(
 			Box::new(super::slot_component_equippable::deserialize_bytes(input)?),
 		)),
-		29_i32 => Ok(Ty::Repairable(
-			::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?,
-		)),
+		29_i32 => Ok(Ty::Repairable(super::item_set::deserialize_bytes(input)?)),
 		3_i32 => Ok(Ty::Damage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		30_i32 => Ok(Ty::Glider),
 		31_i32 => Ok(Ty::TooltipStyle(
@@ -575,7 +571,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Tool(__v) => super::slot_component_tool::size_of_bytes(__v),
 			Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Equippable(__v) => super::slot_component_equippable::size_of_bytes(__v),
-			Ty::Repairable(__v) => ::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(__v),
+			Ty::Repairable(__v) => super::item_set::size_of_bytes(__v),
 			Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Glider => 0,
 			Ty::TooltipStyle(__v) => {

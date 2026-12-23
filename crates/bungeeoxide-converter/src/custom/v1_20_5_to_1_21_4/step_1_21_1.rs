@@ -711,14 +711,6 @@ pub fn tricky_world_event_down_1_20_5(
 		.ok_or(Error::Dropped)
 }
 
-pub fn tricky_sound_1_21_1(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(FROM, TO, holder))
-}
-
-pub fn tricky_sound_down_1_20_5(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(TO, FROM, holder))
-}
-
 #[derive(Default)]
 struct Menus(HashMap<i32, i32>);
 

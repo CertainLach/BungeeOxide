@@ -1,6 +1,6 @@
 use super::registries;
-use super::remap::{self, remaps};
-use super::rules::{blocks, entities, items, statistics};
+use super::remap;
+use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
@@ -19,32 +19,8 @@ use std::collections::{HashMap, HashSet};
 const OLD: Version = Version::V26_3;
 const NEW: Version = Version::V26_4;
 
-remaps!(Version::V26_3 => Version::V26_4 { late_sound_up_26_4: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V26_4 => Version::V26_3 { late_sound_down_26_3: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V26_3 => Version::V26_4 {
-	stonecutter: late_stonecutter_up_26_4,
-	requirements: late_requirements_up_26_4, repairable: late_repairable_up_26_4,
-});
-items!(b => a, Version::V26_4 => Version::V26_3 {
-	stonecutter: late_stonecutter_down_26_3,
-	requirements: late_requirements_down_26_3, repairable: late_repairable_down_26_3,
-});
-
-blocks!(a => b, Version::V26_3 => Version::V26_4 {
-	multi_block: late_multi_block_up_26_4,
-	tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
-});
-blocks!(b => a, Version::V26_4 => Version::V26_3 {
-	multi_block: late_multi_block_down_26_3,
-	tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
-});
-
-entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });
-entities!(b => a, Version::V26_4 => Version::V26_3 { object: late_object_data_down_26_3, equippable: late_equip_entities_down_26_3, });
-
-statistics!(a => b, Version::V26_3 => Version::V26_4 { late_statistics_up_26_4 });
-statistics!(b => a, Version::V26_4 => Version::V26_3 { late_statistics_down_26_3 });
+entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, });
+entities!(b => a, Version::V26_4 => Version::V26_3 { object: late_object_data_down_26_3, });
 
 untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
 untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
@@ -76,26 +52,6 @@ fn sound_up(v: &a::item_sound_holder::Ty) -> Option<b::item_sound_holder::Ty> {
 		}
 	}
 	remap::sound(OLD, NEW, v.clone()).ok()
-}
-
-fn effect_down(id: i32) -> Result<i32> {
-	RegistryKey::MobEffect
-		.remap_id(NEW, OLD, id)
-		.ok_or(Error::Dropped)
-}
-
-pub fn late_remove_effects_down_26_3(
-	v: b::id_set::Ty,
-	_cx: &mut Session,
-) -> Result<a::item_consume_effect::Ty> {
-	Ok(a::item_consume_effect::Ty::RemoveEffects(match v {
-		b::id_set::Ty::Ids(ids) => b::id_set::Ty::Ids(
-			ids.into_iter()
-				.filter_map(|id| effect_down(id).ok())
-				.collect(),
-		),
-		named => named,
-	}))
 }
 
 fn sound_down(v: &Option<b::item_sound_holder::Ty>) -> a::item_sound_holder::Ty {

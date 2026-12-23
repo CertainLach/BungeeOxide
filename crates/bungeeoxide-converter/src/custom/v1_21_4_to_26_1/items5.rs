@@ -68,18 +68,7 @@ fn predicates_up(v: Vec<a::item_block_predicate::Ty>) -> Result<Vec<b::item_bloc
 	v.into_iter()
 		.map(|p| {
 			Ok(b::item_block_predicate::Ty {
-				block_set: p.block_set.map(|s| match s {
-					a::item_block_predicate_block_set_items::Ty::Named(n) => {
-						b::item_block_predicate_block_set_items::Ty::Named(n)
-					}
-					a::item_block_predicate_block_set_items::Ty::Ids(ids) => {
-						b::item_block_predicate_block_set_items::Ty::Ids(
-							ids.into_iter()
-								.filter_map(|i| RegistryKey::Block.remap_id(OLD, NEW, i))
-								.collect(),
-						)
-					}
-				}),
+				block_set: p.block_set.map(|s| remap::blocks(OLD, NEW, s)),
 				properties: p.properties,
 				nbt: p.nbt,
 				components: b::data_component_matchers::Ty {
@@ -99,18 +88,7 @@ fn predicates_down(
 		predicates: v
 			.into_iter()
 			.map(|p| a::item_block_predicate::Ty {
-				block_set: p.block_set.map(|s| match s {
-					b::item_block_predicate_block_set_items::Ty::Named(n) => {
-						a::item_block_predicate_block_set_items::Ty::Named(n)
-					}
-					b::item_block_predicate_block_set_items::Ty::Ids(ids) => {
-						a::item_block_predicate_block_set_items::Ty::Ids(
-							ids.into_iter()
-								.filter_map(|i| RegistryKey::Block.remap_id(NEW, OLD, i))
-								.collect(),
-						)
-					}
-				}),
+				block_set: p.block_set.map(|s| remap::blocks(NEW, OLD, s)),
 				properties: p.properties,
 				nbt: p.nbt,
 			})
@@ -451,7 +429,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 						.into_iter()
 						.map(|r| {
 							Ok(b::slot_component_tool_rules_items::Ty {
-								blocks: remap::block_set(OLD, NEW, r.blocks)?,
+								blocks: remap::blocks(OLD, NEW, r.blocks),
 								speed: r.speed,
 								correct_drop_for_blocks: r.correct_drop_for_blocks,
 							})
@@ -471,16 +449,13 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 				sound: sound_up(e.sound)?,
 				model: e.model,
 				camera_overlay: e.camera_overlay,
-				allowed_entities: e
-					.allowed_entities
-					.map(|s| remap::entity_set(OLD, NEW, s))
-					.transpose()?,
+				allowed_entities: e.allowed_entities.map(|s| remap::entities(OLD, NEW, s)),
 				dispensable: e.dispensable,
 				swappable: e.swappable,
 				damageable: e.damageable,
 				equip_on_interact: false,
 			})),
-			A::Repairable(s) => B::Repairable(remap::item_set(OLD, NEW, s)?),
+			A::Repairable(s) => B::Repairable(remap::items(OLD, NEW, s)),
 			A::PotDecorations(v) => B::PotDecorations(remap::item_ids(OLD, NEW, &v)),
 			A::UseRemainder(s) => B::UseRemainder(slot_up(s)?),
 			A::ChargedProjectiles(v) => B::ChargedProjectiles(slots_up(v)?),
@@ -693,7 +668,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 					.into_iter()
 					.map(|r| {
 						Ok(a::slot_component_tool_rules_items::Ty {
-							blocks: remap::block_set(NEW, OLD, r.blocks)?,
+							blocks: remap::blocks(NEW, OLD, r.blocks),
 							speed: r.speed,
 							correct_drop_for_blocks: r.correct_drop_for_blocks,
 						})
@@ -714,15 +689,12 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				sound: sound_down(e.sound)?,
 				model: e.model,
 				camera_overlay: e.camera_overlay,
-				allowed_entities: e
-					.allowed_entities
-					.map(|s| remap::entity_set(NEW, OLD, s))
-					.transpose()?,
+				allowed_entities: e.allowed_entities.map(|s| remap::entities(NEW, OLD, s)),
 				dispensable: e.dispensable,
 				swappable: e.swappable,
 				damageable: e.damageable,
 			})),
-			B::Repairable(s) => A::Repairable(remap::item_set(NEW, OLD, s)?),
+			B::Repairable(s) => A::Repairable(remap::items(NEW, OLD, s)),
 			B::PotDecorations(v) => A::PotDecorations(remap::item_ids(NEW, OLD, &v)),
 			B::UseRemainder(s) => A::UseRemainder(slot_down(s)?),
 			B::ChargedProjectiles(v) => A::ChargedProjectiles(slots_down(v)?),

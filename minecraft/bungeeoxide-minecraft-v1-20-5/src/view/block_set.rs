@@ -3,26 +3,26 @@
 use crate::pds::{Error, Input, InvalidLength, Output};
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum ItemBlockPredicateBlockSetValue<'i> {
+pub enum BlockSet<'i> {
 	Named(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
-	Ids(Vec<::bungeeoxide_minecraft_root::Varint>),
+	Ids(Vec<::bungeeoxide_minecraft_v1_13::BlockId>),
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemBlockPredicateBlockSetValue) -> Ty<'i> {
+pub fn view<'i>(_0: &'i super::super::BlockSet) -> Ty<'i> {
 	match _0 {
-		super::super::ItemBlockPredicateBlockSetValue::Named(__v) => {
+		super::super::BlockSet::Named(__v) => {
 			Ty::Named(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
-		super::super::ItemBlockPredicateBlockSetValue::Ids(__v) => Ty::Ids(__v.clone()),
+		super::super::BlockSet::Ids(__v) => Ty::Ids(__v.clone()),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ItemBlockPredicateBlockSetValue) -> Ty<'i> {
+pub fn into_view<'i>(_0: &'i mut super::super::BlockSet) -> Ty<'i> {
 	match _0 {
-		super::super::ItemBlockPredicateBlockSetValue::Named(__v) => {
+		super::super::BlockSet::Named(__v) => {
 			Ty::Named(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
-		super::super::ItemBlockPredicateBlockSetValue::Ids(__v) => Ty::Ids(::core::mem::take(__v)),
+		super::super::BlockSet::Ids(__v) => Ty::Ids(::core::mem::take(__v)),
 	}
 }
 
@@ -38,7 +38,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 				output,
 			)?;
 			for id in ids.iter() {
-				::bungeeoxide_minecraft_root::varint::serialize_bytes(id, output)?;
+				::bungeeoxide_minecraft_v1_13::block_id::serialize_bytes(id, output)?;
 			}
 			Ok(())
 		}
@@ -54,7 +54,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	} else {
 		let mut ids = Vec::with_capacity((n - 1).min(input.remaining()));
 		for _ in 0..n - 1 {
-			ids.push(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?);
+			ids.push(::bungeeoxide_minecraft_v1_13::block_id::deserialize_bytes(input)?);
 		}
 		Ty::Ids(ids)
 	})
@@ -68,7 +68,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 				&(ids.len() + 1).try_into().unwrap_or_default(),
 			);
 			for id in ids.iter() {
-				n += ::bungeeoxide_minecraft_root::varint::size_of_bytes(id);
+				n += ::bungeeoxide_minecraft_v1_13::block_id::size_of_bytes(id);
 			}
 			n
 		}
@@ -80,4 +80,4 @@ pub use self::{
 	size_of_bytes as size_of,
 };
 
-pub type Ty<'i> = ItemBlockPredicateBlockSetValue<'i>;
+pub type Ty<'i> = BlockSet<'i>;

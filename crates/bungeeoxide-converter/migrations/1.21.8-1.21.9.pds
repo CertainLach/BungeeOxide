@@ -1,11 +1,5 @@
 updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_9), down: custom(late_untrusted_down_1_21_8));
 
-updated(ItemSoundHolder, up: custom(late_sound_up_1_21_9), down: custom(late_sound_down_1_21_8));
-
-updated(ItemBlockPredicate) {
-	converted(blockSet, up: custom(late_predicate_up_1_21_9), down: custom(late_predicate_down_1_21_8));
-};
-
 updated(packet_common_add_resource_pack, down: custom(late_resource_pack_down_1_21_8));
 
 updated(Particle) {
@@ -37,17 +31,6 @@ updated(SlotComponent) {
 			};
 		};
 	};
-	updated(equippable) {
-		converted(allowedEntities, up: custom(late_equip_entities_up_1_21_9), down: custom(late_equip_entities_down_1_21_8));
-	};
-	updated(tool) {
-		updated(rules) {
-			updated(items) {
-				converted(blocks, up: custom(late_tool_up_1_21_9), down: custom(late_tool_down_1_21_8));
-			};
-		};
-	};
-	converted(repairable, up: custom(late_repairable_up_1_21_9), down: custom(late_repairable_down_1_21_8));
 };
 
 updated(entityMetadataEntry) {
@@ -100,7 +83,6 @@ namespace(play) {
 			converted(kick_disconnect, down: custom(late_kick_down_1_21_8));
 			converted(server_links, down: custom(late_links_down_1_21_8));
 			converted(spawn_position, up: custom(late_spawn_position_up_1_21_9), down: (location: ./globalPos/location, angle: ./yaw));
-			converted(statistics, up: custom(late_statistics_up_1_21_9), down: custom(late_statistics_down_1_21_8));
 			converted(tags, up: custom(late_play_tags_up_1_21_9), down: custom(late_play_tags_down_1_21_8));
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_8));
 			converted(entity_destroy, down: custom(late_entity_destroy_down_1_21_8));
@@ -228,28 +210,6 @@ namespace(play) {
 		updated(packet_world_border_center) {
 			converted(x, up: custom(late_border_center_x_up_1_21_9), down: custom(late_border_center_x_down_1_21_8));
 			converted(z, up: custom(late_border_center_z_up_1_21_9), down: custom(late_border_center_z_down_1_21_8));
-		};
-
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(late_multi_block_up_1_21_9), down: custom(late_multi_block_down_1_21_8));
-		};
-
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(late_stonecutter_up_1_21_9), down: custom(late_stonecutter_down_1_21_8));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(late_requirements_up_1_21_9), down: custom(late_requirements_down_1_21_8));
-					};
-				};
-			};
 		};
 
 	};

@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentMobVisibility {
-	pub entities: ::bungeeoxide_minecraft_v1_20_5::IdSet,
+	pub entities: ::bungeeoxide_minecraft_v1_21_3::EntitySet,
 	pub multiplier: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_v1_20_5::id_set::serialize_bytes(&_0.entities, output)?;
+	::bungeeoxide_minecraft_v1_21_3::entity_set::serialize_bytes(&_0.entities, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.multiplier, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_entities = ::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?;
+	let f_entities = ::bungeeoxide_minecraft_v1_21_3::entity_set::deserialize_bytes(input)?;
 	let f_multiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		entities: f_entities,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(&_0.entities)
+	::bungeeoxide_minecraft_v1_21_3::entity_set::size_of_bytes(&_0.entities)
 		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.multiplier)
 }
 

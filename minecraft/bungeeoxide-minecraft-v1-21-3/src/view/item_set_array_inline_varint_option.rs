@@ -2,27 +2,27 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 use crate::pds::{Input, Output};
 
-pub type Ty<'i> = Option<super::ItemBlockPredicateBlockSetValue<'i>>;
+pub type Ty<'i> = Option<super::ItemSetArrayInlineVarint<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::ItemBlockPredicateBlockSetValueOption) -> Ty<'i> {
-	_0.as_ref().map(|v| super::item_block_predicate_block_set_value::view(v))
+pub fn view<'i>(_0: &'i super::super::ItemSetArrayInlineVarintOption) -> Ty<'i> {
+	_0.as_ref().map(|v| super::item_set_array_inline_varint::view(v))
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ItemBlockPredicateBlockSetValueOption) -> Ty<'i> {
-	_0.as_mut().map(|v| super::item_block_predicate_block_set_value::into_view(v))
+pub fn into_view<'i>(_0: &'i mut super::super::ItemSetArrayInlineVarintOption) -> Ty<'i> {
+	_0.as_mut().map(|v| super::item_set_array_inline_varint::into_view(v))
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
 	if let Some(v) = _0 {
-		super::item_block_predicate_block_set_value::serialize_bytes(v, output)?;
+		super::item_set_array_inline_varint::serialize_bytes(v, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	Ok(if ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		Some(super::item_block_predicate_block_set_value::deserialize_bytes(input)?)
+		Some(super::item_set_array_inline_varint::deserialize_bytes(input)?)
 	} else {
 		None
 	})
@@ -31,7 +31,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
 	if let Some(v) = _0 {
-		n += super::item_block_predicate_block_set_value::size_of_bytes(v);
+		n += super::item_set_array_inline_varint::size_of_bytes(v);
 	}
 	n
 }

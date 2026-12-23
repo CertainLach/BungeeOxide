@@ -1,4 +1,3 @@
-use super::step_1_21_3::{block_set, records};
 use super::*;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{v1_21_3 as b, v1_21_4 as c};
@@ -17,7 +16,6 @@ type MetaB = b::entity_metadata_entry_value::Ty;
 type MetaC = c::entity_metadata_entry_value::Ty;
 type DisplayB = b::play_to_client_slot_display::Ty;
 type DisplayC = c::play_to_client_slot_display::Ty;
-type BlockSet = b::item_block_predicate_block_set_items::Ty;
 
 const SWORDS: &[&str] = &[
 	"wooden_sword",
@@ -138,14 +136,6 @@ fn state_up(id: i32) -> i32 {
 
 fn state_down(id: i32) -> i32 {
 	state(TO, FROM, id)
-}
-
-fn items_up(set: IdSet) -> IdSet {
-	id_set(set, |id| RegistryKey::Item.remap_id(FROM, TO, id))
-}
-
-fn items_down(set: IdSet) -> IdSet {
-	id_set(set, |id| RegistryKey::Item.remap_id(TO, FROM, id))
 }
 
 fn trim_model_index(key: &str) -> f32 {
@@ -322,70 +312,6 @@ pub fn tricky_custom_model_data_down_1_21_3(
 		.ok_or(Error::Dropped)
 }
 
-pub fn tricky_repairable_up_1_21_4(set: IdSet, _cx: &mut Session) -> Result<ComponentC> {
-	Ok(ComponentC::Repairable(items_up(set)))
-}
-
-pub fn tricky_repairable_down_1_21_3(set: IdSet, _cx: &mut Session) -> Result<ComponentB> {
-	Ok(ComponentB::Repairable(items_down(set)))
-}
-
-pub fn tricky_equippable_entities_up_1_21_4(
-	src: &b::slot_component_equippable::Ty,
-	_cx: &mut Session,
-) -> Result<Option<IdSet>> {
-	Ok(src
-		.allowed_entities
-		.clone()
-		.map(|s| id_set(s, |id| RegistryKey::EntityType.remap_id(FROM, TO, id))))
-}
-
-pub fn tricky_equippable_entities_down_1_21_3(
-	src: &c::slot_component_equippable::Ty,
-	_cx: &mut Session,
-) -> Result<Option<IdSet>> {
-	Ok(src
-		.allowed_entities
-		.clone()
-		.map(|s| id_set(s, |id| RegistryKey::EntityType.remap_id(TO, FROM, id))))
-}
-
-pub fn tricky_tool_blocks_up_1_21_4(
-	src: &b::slot_component_tool_rules_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| {
-		RegistryKey::Block.remap_id(FROM, TO, id)
-	}))
-}
-
-pub fn tricky_tool_blocks_down_1_21_3(
-	src: &c::slot_component_tool_rules_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(id_set(src.blocks.clone(), |id| {
-		RegistryKey::Block.remap_id(TO, FROM, id)
-	}))
-}
-
-pub fn tricky_predicate_blocks_up_1_21_4(
-	src: &b::item_block_predicate::Ty,
-	_cx: &mut Session,
-) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| {
-		RegistryKey::Block.remap_id(FROM, TO, id)
-	}))
-}
-
-pub fn tricky_predicate_blocks_down_1_21_3(
-	src: &c::item_block_predicate::Ty,
-	_cx: &mut Session,
-) -> Result<Option<BlockSet>> {
-	Ok(block_set(src.block_set.clone(), |id| {
-		RegistryKey::Block.remap_id(TO, FROM, id)
-	}))
-}
-
 fn slot_display_up(d: DisplayB, cx: &mut Session) -> Result<DisplayC> {
 	Ok(match d {
 		DisplayB::Empty => DisplayC::Empty,
@@ -450,40 +376,6 @@ pub fn tricky_slot_display_up_1_21_4(d: DisplayB, cx: &mut Session) -> Result<Di
 
 pub fn tricky_slot_display_down_1_21_3(d: DisplayC, cx: &mut Session) -> Result<DisplayB> {
 	slot_display_down(d, cx)
-}
-
-pub fn tricky_stonecutter_input_up_1_21_4(
-	src: &b::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(items_up(src.input.clone()))
-}
-
-pub fn tricky_stonecutter_input_down_1_21_3(
-	src: &c::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
-	_cx: &mut Session,
-) -> Result<IdSet> {
-	Ok(items_down(src.input.clone()))
-}
-
-pub fn tricky_requirements_up_1_21_4(
-	src: &b::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Vec<IdSet>>> {
-	Ok(src
-		.crafting_requirements
-		.clone()
-		.map(|r| r.into_iter().map(items_up).collect()))
-}
-
-pub fn tricky_requirements_down_1_21_3(
-	src: &c::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty,
-	_cx: &mut Session,
-) -> Result<Option<Vec<IdSet>>> {
-	Ok(src
-		.crafting_requirements
-		.clone()
-		.map(|r| r.into_iter().map(items_down).collect()))
 }
 
 pub fn tricky_meta_key_up_1_21_4(
@@ -551,28 +443,6 @@ pub fn tricky_object_data_down_1_21_3(
 	cx: &mut Session,
 ) -> Result<i32> {
 	spawn_data(TO, FROM, src.entity_id, src.r#type, src.object_data, cx)
-}
-
-pub fn tricky_multi_block_up_1_21_4(
-	src: &b::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(records(&src.records, state_up))
-}
-
-pub fn tricky_multi_block_down_1_21_3(
-	src: &c::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(records(&src.records, state_down))
-}
-
-pub fn tricky_sound_up_1_21_4(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(FROM, TO, holder))
-}
-
-pub fn tricky_sound_down_1_21_3(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
-	Ok(sound(TO, FROM, holder))
 }
 
 pub fn tricky_window_items_up_1_21_4(

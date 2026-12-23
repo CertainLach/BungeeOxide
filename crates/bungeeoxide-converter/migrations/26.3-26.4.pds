@@ -1,11 +1,5 @@
 updated(UntrustedSlot, up: custom(late_untrusted_up_26_4), down: custom(late_untrusted_down_26_3));
 
-updated(ItemSoundHolder, up: custom(late_sound_up_26_4), down: custom(late_sound_down_26_3));
-
-updated(ItemBlockPredicate) {
-	converted(blockSet, up: custom(late_predicate_up_26_4), down: custom(late_predicate_down_26_3));
-};
-
 updated(Particle) {
 	added(freezing, down: snowflake);
 	removed(item_snowball, up: custom(late_particle_snowball_up_26_4));
@@ -19,25 +13,12 @@ updated(SlotComponent) {
 		converted(sound, up: custom(late_consume_sound_up_26_4), down: custom(late_consume_sound_down_26_3));
 	};
 	updated(equippable) {
-		converted(allowedEntities, up: custom(late_equip_entities_up_26_4), down: custom(late_equip_entities_down_26_3));
 		converted(sound, up: custom(late_equip_sound_up_26_4), down: custom(late_equip_sound_down_26_3));
 		converted(shearingSound, up: custom(late_shearing_sound_up_26_4), down: custom(late_shearing_sound_down_26_3));
 	};
-	updated(tool) {
-		updated(rules) {
-			updated(items) {
-				converted(blocks, up: custom(late_tool_up_26_4), down: custom(late_tool_down_26_3));
-			};
-		};
-	};
-	converted(repairable, up: custom(late_repairable_up_26_4), down: custom(late_repairable_down_26_3));
 	updated(tooltip_display) {
 		added(splitLines, up: true);
 	};
-};
-
-updated(ItemConsumeEffect) {
-	converted(remove_effects, down: custom(late_remove_effects_down_26_3));
 };
 
 updated(SlotComponentType) {
@@ -98,8 +79,6 @@ updated(command_node) {
 
 updated(entityMetadataEntry) {
 	converted(key, up: custom(late_meta_key_up_26_4), down: custom(late_meta_key_down_26_3));
-	updated(value) {
-	};
 };
 
 updated(packet_common_transfer) {
@@ -172,7 +151,6 @@ namespace(play) {
 			converted(rel_entity_move, up: custom(late_rel_move_up_26_4), down: custom(late_rel_move_down_26_3));
 			converted(entity_move_look, up: custom(late_move_look_up_26_4), down: custom(late_move_look_down_26_3));
 			converted(sync_entity_position, up: custom(late_sync_position_up_26_4), down: custom(late_sync_position_down_26_3));
-			converted(statistics, up: custom(late_statistics_up_26_4), down: custom(late_statistics_down_26_3));
 			converted(tags, up: custom(late_play_tags_up_26_4), down: custom(late_play_tags_down_26_3));
 		};
 
@@ -207,30 +185,8 @@ namespace(play) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 8)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: custom(late_menu_down_26_3));
 		};
 
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(late_multi_block_up_26_4), down: custom(late_multi_block_down_26_3));
-		};
-
 		updated(packet_world_event) {
 			converted(effectId, down: match(./effectId) { 1055 => 1045; 1056 => 1040; 1057 => 1041; 1058 => 1041; $v => ./$v; });
-		};
-
-		updated(packet_declare_recipes) {
-			updated(stoneCutterRecipes) {
-				updated(items) {
-					converted(input, up: custom(late_stonecutter_up_26_4), down: custom(late_stonecutter_down_26_3));
-				};
-			};
-		};
-
-		updated(packet_recipe_book_add) {
-			updated(entries) {
-				updated(items) {
-					updated(recipe) {
-						converted(craftingRequirements, up: custom(late_requirements_up_26_4), down: custom(late_requirements_down_26_3));
-					};
-				};
-			};
 		};
 
 	};

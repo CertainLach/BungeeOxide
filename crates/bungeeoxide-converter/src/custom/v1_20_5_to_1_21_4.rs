@@ -22,7 +22,6 @@ type RegistryData = v1_21_1::configuration_to_client_packet_registry_data::Ty;
 type RegistryEntry = v1_21_1::configuration_to_client_packet_registry_data_entries_items::Ty;
 type TagList = v1_21_1::configuration_to_client_packet_tags_items_tags_items::Ty;
 type SoundHolder = v1_21_1::item_sound_holder::Ty;
-type IdSet = v1_21_1::id_set::Ty;
 type Fix = fn(&str, &mut Tag);
 
 fn item(from: Version, to: Version, id: i32) -> i32 {
@@ -51,13 +50,6 @@ fn sound(from: Version, to: Version, holder: SoundHolder) -> SoundHolder {
 			}),
 		},
 		None => SoundHolder::Id(id),
-	}
-}
-
-fn id_set(set: IdSet, map: impl Fn(i32) -> Option<i32>) -> IdSet {
-	match set {
-		IdSet::Ids(ids) => IdSet::Ids(ids.into_iter().filter_map(map).collect()),
-		named => named,
 	}
 }
 

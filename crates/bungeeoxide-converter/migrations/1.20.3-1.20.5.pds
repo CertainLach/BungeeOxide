@@ -1,7 +1,5 @@
 updated(Particle, up: custom(trails_particle_1_20_3_to_1_20_5), down: custom(trails_particle_1_20_5_to_1_20_3));
 
-updated(ItemSoundHolder, up: custom(trails_sound_1_20_3_to_1_20_5), down: custom(trails_sound_1_20_5_to_1_20_3));
-
 updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
@@ -75,7 +73,6 @@ namespace(play) {
 			converted(server_data, up: custom(trails_server_data_1_20_3_to_1_20_5));
 			converted(world_particles, up: custom(trails_world_particles_1_20_3_to_1_20_5), down: custom(trails_world_particles_1_20_5_to_1_20_3));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_20_3_to_1_20_5), down: custom(trails_tile_entity_data_1_20_5_to_1_20_3));
-			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_3_to_1_20_5), down: custom(trails_multi_block_change_1_20_5_to_1_20_3));
 			converted(entity_equipment, up: custom(trails_entity_equipment_1_20_3_to_1_20_5), down: custom(trails_entity_equipment_1_20_5_to_1_20_3));
 			converted(tags, up: custom(trails_tags_1_20_3_to_1_20_5), down: custom(trails_tags_1_20_5_to_1_20_3));
 			updated(action_bar, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
@@ -178,8 +175,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_sound_effect) {
-			added(sound, up: custom(trails_entity_sound_1_20_3_to_1_20_5));
-			removed(soundEvent, down: custom(trails_entity_sound_1_20_5_to_1_20_3));
+			renamed(soundEvent, to: sound);
 		};
 
 		updated(packet_entity_update_attributes) {

@@ -8,7 +8,7 @@ pub struct PacketRecipeBookAddEntriesValueRecipe<'i> {
 	pub display: super::RecipeDisplay<'i>,
 	pub group: ::bungeeoxide_minecraft_root::Varint,
 	pub category: super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipeCategory,
-	pub crafting_requirements: ::bungeeoxide_minecraft_v1_20_5::view::IdSetArrayInlineVarintOption<'i>,
+	pub crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::ItemSetArrayInlineVarintOption<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipe) -> Ty<'i> {
@@ -17,7 +17,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketRecip
 		display: super::recipe_display::view(&_0.display),
 		group: ::core::clone::Clone::clone(&_0.group),
 		category: ::core::clone::Clone::clone(&_0.category),
-		crafting_requirements: ::bungeeoxide_minecraft_v1_20_5::view::id_set_array_inline_varint_option::view(&_0.crafting_requirements),
+		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::view(&_0.crafting_requirements),
 	}
 }
 
@@ -27,7 +27,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 		display: super::recipe_display::into_view(&mut _0.display),
 		group: ::core::clone::Clone::clone(&mut _0.group),
 		category: ::core::clone::Clone::clone(&mut _0.category),
-		crafting_requirements: ::bungeeoxide_minecraft_v1_20_5::view::id_set_array_inline_varint_option::into_view(&mut _0.crafting_requirements),
+		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::into_view(&mut _0.crafting_requirements),
 	}
 }
 
@@ -39,7 +39,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		&_0.category,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_20_5::view::id_set_array_inline_varint_option::serialize_bytes(
+	::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::serialize_bytes(
 		&_0.crafting_requirements,
 		output,
 	)?;
@@ -54,7 +54,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let f_category = super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::deserialize_bytes(
 		input,
 	)?;
-	let f_craftingRequirements = ::bungeeoxide_minecraft_v1_20_5::view::id_set_array_inline_varint_option::deserialize_bytes(
+	let f_craftingRequirements = ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::deserialize_bytes(
 		input,
 	)?;
 	Ok(Ty {
@@ -73,7 +73,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 		+ super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::size_of_bytes(
 			&_0.category,
 		)
-		+ ::bungeeoxide_minecraft_v1_20_5::view::id_set_array_inline_varint_option::size_of_bytes(
+		+ ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::size_of_bytes(
 			&_0.crafting_requirements,
 		)
 }

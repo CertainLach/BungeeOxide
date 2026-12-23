@@ -8,7 +8,7 @@ pub struct SlotComponentEquippable<'i> {
 	pub sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 	pub model: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 	pub camera_overlay: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
-	pub allowed_entities: ::bungeeoxide_minecraft_v1_20_5::view::IdSetOption<'i>,
+	pub allowed_entities: ::bungeeoxide_minecraft_v1_21_3::view::EntitySetOption<'i>,
 	pub dispensable: ::bungeeoxide_minecraft_root::Bool,
 	pub swappable: ::bungeeoxide_minecraft_root::Bool,
 	pub damageable: ::bungeeoxide_minecraft_root::Bool,
@@ -23,7 +23,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentEquippable) -> Ty<'i> {
 		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.sound),
 		model: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.model),
 		camera_overlay: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.camera_overlay),
-		allowed_entities: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::view(&_0.allowed_entities),
+		allowed_entities: ::bungeeoxide_minecraft_v1_21_3::view::entity_set_option::view(&_0.allowed_entities),
 		dispensable: ::core::clone::Clone::clone(&_0.dispensable),
 		swappable: ::core::clone::Clone::clone(&_0.swappable),
 		damageable: ::core::clone::Clone::clone(&_0.damageable),
@@ -39,7 +39,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentEquippable) -> Ty<'i
 		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut _0.sound),
 		model: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut _0.model),
 		camera_overlay: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut _0.camera_overlay),
-		allowed_entities: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::into_view(&mut _0.allowed_entities),
+		allowed_entities: ::bungeeoxide_minecraft_v1_21_3::view::entity_set_option::into_view(&mut _0.allowed_entities),
 		dispensable: ::core::clone::Clone::clone(&mut _0.dispensable),
 		swappable: ::core::clone::Clone::clone(&mut _0.swappable),
 		damageable: ::core::clone::Clone::clone(&mut _0.damageable),
@@ -57,7 +57,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.model, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.camera_overlay, output)?;
-	::bungeeoxide_minecraft_v1_20_5::view::id_set_option::serialize_bytes(
+	::bungeeoxide_minecraft_v1_21_3::view::entity_set_option::serialize_bytes(
 		&_0.allowed_entities,
 		output,
 	)?;
@@ -82,7 +82,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let f_cameraOverlay =
 		::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
 	let f_allowedEntities =
-		::bungeeoxide_minecraft_v1_20_5::view::id_set_option::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_v1_21_3::view::entity_set_option::deserialize_bytes(input)?;
 	let f_dispensable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_swappable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_damageable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -110,7 +110,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.model)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.camera_overlay)
-		+ ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::size_of_bytes(&_0.allowed_entities)
+		+ ::bungeeoxide_minecraft_v1_21_3::view::entity_set_option::size_of_bytes(&_0.allowed_entities)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.dispensable)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.swappable)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.damageable)

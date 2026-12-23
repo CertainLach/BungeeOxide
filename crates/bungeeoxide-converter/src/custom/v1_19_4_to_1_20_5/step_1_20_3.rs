@@ -1,5 +1,5 @@
 use super::common::{self, ParticleMap, Sound, block_state, decode, encode, sound_named, varint};
-use super::step_1_20::{entity_sound, object_data, record, remap_tags, sound_holder, tag_entries};
+use super::step_1_20::{object_data, remap_tags, sound_holder, tag_entries};
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -499,36 +499,6 @@ arm!(
 	}
 );
 
-arm!(
-	trails_multi_block_change_1_20_2_to_1_20_3,
-	Client,
-	MultiBlockChange,
-	old::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(OLD, NEW, r as i64) as i32)
-			.collect();
-		p
-	}
-);
-
-arm!(
-	trails_multi_block_change_1_20_3_to_1_20_2,
-	ClientOld,
-	MultiBlockChange,
-	new::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(NEW, OLD, r as i64) as i32)
-			.collect();
-		p
-	}
-);
-
 object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
 object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);
 
@@ -539,39 +509,6 @@ arm!(
 	old::play_to_client_packet_sound_effect::Ty,
 	|mut p, _cx| {
 		p.sound = sound_holder(OLD, NEW, p.sound)?;
-		p
-	}
-);
-
-arm!(
-	trails_sound_effect_1_20_3_to_1_20_2,
-	ClientOld,
-	SoundEffect,
-	new::play_to_client_packet_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound = sound_holder(NEW, OLD, p.sound)?;
-		p
-	}
-);
-
-arm!(
-	trails_entity_sound_effect_1_20_2_to_1_20_3,
-	Client,
-	EntitySoundEffect,
-	old::play_to_client_packet_entity_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound_event = entity_sound(OLD, NEW, p.sound_event)?;
-		p
-	}
-);
-
-arm!(
-	trails_entity_sound_effect_1_20_3_to_1_20_2,
-	ClientOld,
-	EntitySoundEffect,
-	new::play_to_client_packet_entity_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound_event = entity_sound(NEW, OLD, p.sound_event)?;
 		p
 	}
 );

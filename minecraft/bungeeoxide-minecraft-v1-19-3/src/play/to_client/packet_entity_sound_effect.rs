@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketEntitySoundEffect {
-	pub sound_event: super::PacketEntitySoundEffectSoundEvent,
+	pub sound_event: super::super::super::ItemSoundHolder,
 	pub sound_category: super::super::super::SoundSource,
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
 	pub volume: ::bungeeoxide_minecraft_root::F32be,
@@ -13,7 +13,7 @@ pub struct PacketEntitySoundEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	super::packet_entity_sound_effect_sound_event::serialize_bytes(&_0.sound_event, output)?;
+	super::super::super::item_sound_holder::serialize_bytes(&_0.sound_event, output)?;
 	super::super::super::sound_source::serialize_bytes(&_0.sound_category, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.volume, output)?;
@@ -24,7 +24,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(19)?;
-	let f_soundEvent = super::packet_entity_sound_effect_sound_event::deserialize_bytes(input)?;
+	let f_soundEvent = super::super::super::item_sound_holder::deserialize_bytes(input)?;
 	let f_soundCategory = super::super::super::sound_source::deserialize_bytes(input)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_volume = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
@@ -41,7 +41,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_entity_sound_effect_sound_event::size_of_bytes(&_0.sound_event)
+	super::super::super::item_sound_holder::size_of_bytes(&_0.sound_event)
 		+ super::super::super::sound_source::size_of_bytes(&_0.sound_category)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.volume)

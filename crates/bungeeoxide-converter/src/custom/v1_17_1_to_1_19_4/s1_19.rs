@@ -390,48 +390,11 @@ pub fn caves_block_change_1_19(
 	Ok(acknowledge(cx, vec![packet], true))
 }
 
-pub(super) fn section_records(from: V, to: V, records: &[i64]) -> Vec<i64> {
-	let table = registry::state_table(from, to).unwrap_or_default();
-	records
-		.iter()
-		.map(|r| ((table.get((r >> 12) as usize).copied().unwrap_or(0) as i64) << 12) | (r & 0xfff))
-		.collect()
-}
-
-pub fn caves_multi_block_change_1_19(
-	p: v1_18_2::play_to_client_packet_multi_block_change::Ty,
+pub fn caves_block_change_acknowledged_1_19(
+	_p: v1_18_2::play_to_client_packet_multi_block_change::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
-	let c = &p.chunk_coordinates;
-	let packet = Client19::MultiBlockChange(v1_19::play_to_client_packet_multi_block_change::Ty {
-		chunk_coordinates: v1_19::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
-			x: c.x,
-			z: c.z,
-			y: c.y,
-		},
-		not_trust_edges: p.not_trust_edges,
-		records: section_records(OLD, NEW, &p.records),
-	});
-	Ok(acknowledge(cx, vec![packet], true))
-}
-
-pub fn caves_multi_block_change_down_1_18_2(
-	p: v1_19::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client18>> {
-	let c = &p.chunk_coordinates;
-	Ok(vec![Client18::MultiBlockChange(
-		v1_18_2::play_to_client_packet_multi_block_change::Ty {
-			chunk_coordinates:
-				v1_18_2::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
-					x: c.x,
-					z: c.z,
-					y: c.y,
-				},
-			not_trust_edges: p.not_trust_edges,
-			records: section_records(NEW, OLD, &p.records),
-		},
-	)])
+	Ok(acknowledge(cx, vec![], true))
 }
 
 pub fn caves_update_time_1_19(
@@ -474,14 +437,6 @@ pub fn caves_tags_1_19(p: Tags, _cx: &mut Session) -> Result<Vec<Client19>> {
 pub fn caves_tags_down_1_18_2(p: Tags, _cx: &mut Session) -> Result<Vec<Client18>> {
 	let back: Vec<(&str, &str)> = TAG_RENAMES_1_19.iter().map(|(a, b)| (*b, *a)).collect();
 	Ok(vec![Client18::Tags(tags(NEW, OLD, p, &back, &[]))])
-}
-
-pub fn caves_statistics_1_19(p: Stats, _cx: &mut Session) -> Result<Vec<Client19>> {
-	Ok(vec![Client19::Statistics(statistics(OLD, NEW, p))])
-}
-
-pub fn caves_statistics_down_1_18_2(p: Stats, _cx: &mut Session) -> Result<Vec<Client18>> {
-	Ok(vec![Client18::Statistics(statistics(NEW, OLD, p))])
 }
 
 fn monster_spawning(c: &mut Vec<Entry>) {

@@ -2,14 +2,14 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 use crate::pds::{Error, Input, InvalidLength, Output};
 
-pub type Ty<'i> = Vec<super::IdSet<'i>>;
+pub type Ty<'i> = Vec<super::ItemSet<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::IdSetArrayInlineVarint) -> Ty<'i> {
-	_0.iter().map(|e| super::id_set::view(e)).collect()
+pub fn view<'i>(_0: &'i super::super::ItemSetArrayInlineVarint) -> Ty<'i> {
+	_0.iter().map(|e| super::item_set::view(e)).collect()
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::IdSetArrayInlineVarint) -> Ty<'i> {
-	_0.iter_mut().map(|e| super::id_set::into_view(e)).collect()
+pub fn into_view<'i>(_0: &'i mut super::super::ItemSetArrayInlineVarint) -> Ty<'i> {
+	_0.iter_mut().map(|e| super::item_set::into_view(e)).collect()
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -18,7 +18,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		output,
 	)?;
 	for e in _0.iter() {
-		super::id_set::serialize_bytes(e, output)?;
+		super::item_set::serialize_bytes(e, output)?;
 	}
 	Ok(())
 }
@@ -30,7 +30,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(count)?;
 	let mut out = Vec::with_capacity(count.min(input.remaining()));
 	for _ in 0..count {
-		out.push(super::id_set::deserialize_bytes(input)?);
+		out.push(super::item_set::deserialize_bytes(input)?);
 	}
 	Ok(out)
 }
@@ -39,7 +39,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	let mut n =
 		::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
 	for e in _0.iter() {
-		n += super::id_set::size_of_bytes(e);
+		n += super::item_set::size_of_bytes(e);
 	}
 	n
 }

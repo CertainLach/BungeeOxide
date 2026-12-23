@@ -1,5 +1,5 @@
-use super::remap::{self, remaps};
-use super::rules::{blocks, entities, items, statistics, tags};
+use super::remap;
+use super::rules::{entities, tags};
 use super::shared::{self, meta, text_down};
 use super::slots::{self, untrusted_step};
 use super::text;
@@ -12,32 +12,8 @@ use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::HashMap;
 
-remaps!(Version::V1_21_8 => Version::V1_21_9 { late_sound_up_1_21_9: a::item_sound_holder::Ty = remap::sound; });
-remaps!(Version::V1_21_9 => Version::V1_21_8 { late_sound_down_1_21_8: a::item_sound_holder::Ty = remap::sound; });
-
-items!(a => b, Version::V1_21_8 => Version::V1_21_9 {
-	stonecutter: late_stonecutter_up_1_21_9,
-	requirements: late_requirements_up_1_21_9, repairable: late_repairable_up_1_21_9,
-});
-items!(b => a, Version::V1_21_9 => Version::V1_21_8 {
-	stonecutter: late_stonecutter_down_1_21_8,
-	requirements: late_requirements_down_1_21_8, repairable: late_repairable_down_1_21_8,
-});
-
-blocks!(a => b, Version::V1_21_8 => Version::V1_21_9 {
-	multi_block: late_multi_block_up_1_21_9,
-	tool: late_tool_up_1_21_9, predicate: late_predicate_up_1_21_9,
-});
-blocks!(b => a, Version::V1_21_9 => Version::V1_21_8 {
-	multi_block: late_multi_block_down_1_21_8,
-	tool: late_tool_down_1_21_8, predicate: late_predicate_down_1_21_8,
-});
-
-entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { object: late_object_data_up_1_21_9, equippable: late_equip_entities_up_1_21_9, });
-entities!(b => a, Version::V1_21_9 => Version::V1_21_8 { object: late_object_data_down_1_21_8, equippable: late_equip_entities_down_1_21_8, });
-
-statistics!(a => b, Version::V1_21_8 => Version::V1_21_9 { late_statistics_up_1_21_9 });
-statistics!(b => a, Version::V1_21_9 => Version::V1_21_8 { late_statistics_down_1_21_8 });
+entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { object: late_object_data_up_1_21_9, });
+entities!(b => a, Version::V1_21_9 => Version::V1_21_8 { object: late_object_data_down_1_21_8, });
 
 tags!(a => b, Version::V1_21_8 => Version::V1_21_9, &[], { config: late_config_tags_up_1_21_9, play: late_play_tags_up_1_21_9 });
 tags!(b => a, Version::V1_21_9 => Version::V1_21_8, &[], { config: late_config_tags_down_1_21_8, play: late_play_tags_down_1_21_8 });

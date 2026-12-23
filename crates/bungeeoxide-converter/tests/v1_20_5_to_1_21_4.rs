@@ -1452,7 +1452,7 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 		C::DeclareRecipes(d::play_to_client_packet_declare_recipes::Ty {
 			recipes: vec![d::play_to_client_packet_declare_recipes_recipes_items::Ty { name: "minecraft:furnace_input".to_owned(), items: vec![ItemId(id(Version::V1_21_4, RegistryKey::Item, "beef"))] }],
 			stone_cutter_recipes: vec![d::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
-				input: d::id_set::Ty::Ids(vec![id(Version::V1_21_4, RegistryKey::Item, "stone")]),
+				input: d::item_set::Ty::Ids(vec![ItemId(id(Version::V1_21_4, RegistryKey::Item, "stone"))]),
 				slot_display: S::ItemStack(item_d("stone_slab", vec![])),
 			}],
 		}),
@@ -2111,7 +2111,7 @@ fn world_and_recipes_going_down() {
 		recipes: vec![],
 		stone_cutter_recipes: vec![
 			d::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
-				input: d::id_set::Ty::Ids(vec![stone]),
+				input: d::item_set::Ty::Ids(vec![ItemId(stone)]),
 				slot_display: d::play_to_client_slot_display::Ty::ItemStack(item_d(
 					"stone_slab",
 					vec![],

@@ -2,7 +2,7 @@ use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
 use super::sections::{Section15, remap};
-use super::v1_13_2_to_1_14::{entity_name, entry_14, is_living, item, state, statistic};
+use super::v1_13_2_to_1_14::{entity_name, entry_14, is_living, item, state};
 use crate::generated::convert::{RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_4, v1_15};
 use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -19,8 +19,6 @@ type E14 = v1_14::entity_metadata_items::Ty;
 type P14 = v1_14::particle_data::Ty;
 const OLD: Version = Version::V1_14_4;
 const NEW: Version = Version::V1_15;
-const CUSTOM_STATISTICS: i32 = 69;
-
 #[derive(Default)]
 struct Traders(HashSet<i32>);
 
@@ -689,16 +687,6 @@ pub fn village_tags_1_14_4(
 	_cx: &mut Session,
 ) -> Result<v1_14_4::play_to_client_packet_tags::Ty> {
 	Ok(tags(p, NEW, OLD))
-}
-
-type Statistic = v1_14::play_to_client_packet_statistics_items::Ty;
-
-pub fn village_statistic_1_15(s: Statistic, _cx: &mut Session) -> Result<Statistic> {
-	statistic(s, OLD, NEW, CUSTOM_STATISTICS)
-}
-
-pub fn village_statistic_1_14_4(s: Statistic, _cx: &mut Session) -> Result<Statistic> {
-	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
 }
 
 pub fn village_slot(v: Slot, from: Version, to: Version, _cx: &mut Session) -> Result<Slot> {

@@ -54,7 +54,6 @@ namespace(play) {
 			});
 			converted(sound_effect, down: custom(caves_sound_effect_down_1_19_2));
 			converted(tags, up: custom(caves_tags_1_19_3), down: custom(caves_tags_down_1_19_2));
-			converted(statistics, up: custom(caves_statistics_1_19_3), down: custom(caves_statistics_down_1_19_2));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {
@@ -111,10 +110,6 @@ namespace(play) {
 
 		updated(packet_respawn) {
 			hooked(dimension, up: custom(caves_track_dimension_key), down: custom(caves_track_dimension_key));
-		};
-
-		updated(packet_multi_block_change) {
-			converted(records, up: custom(caves_section_records_1_19_3), down: custom(caves_section_records_down_1_19_2));
 		};
 
 		updated(packet_spawn_entity, up: custom(caves_spawn_entity_1_19_3), down: custom(caves_spawn_entity_down_1_19_2));

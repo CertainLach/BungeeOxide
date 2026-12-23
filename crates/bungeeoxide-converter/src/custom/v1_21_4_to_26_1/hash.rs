@@ -324,12 +324,22 @@ fn sound_or(s: &b::item_sound_holder::Ty, default: &str) -> Option<Option<H>> {
 	}
 }
 
-fn set(s: &b::id_set::Ty, kind: RegistryKey) -> Option<H> {
-	match s {
-		b::id_set::Ty::Named(tag) => Some(H::Str(format!("#{}", key_str(tag)))),
-		b::id_set::Ty::Ids(ids) if ids.len() == 1 => name(kind, ids[0]),
-		b::id_set::Ty::Ids(ids) => list(ids, |i| name(kind, *i)),
+fn members(ids: Vec<i32>, kind: RegistryKey) -> Option<H> {
+	match ids.as_slice() {
+		[id] => name(kind, *id),
+		ids => list(ids, |i| name(kind, *i)),
 	}
+}
+
+macro_rules! set {
+	($set:expr_2021, $ty:ident, $kind:ident) => {
+		match $set {
+			b::$ty::Ty::Named(tag) => Some(H::Str(format!("#{}", key_str(tag)))),
+			b::$ty::Ty::Ids(ids) => {
+				members(ids.iter().map(|id| id.0).collect(), RegistryKey::$kind)
+			}
+		}
+	};
 }
 
 fn effect_detail(d: &b::item_effect_detail::Ty) -> Option<H> {
@@ -367,7 +377,7 @@ fn consume_effect(e: &b::item_consume_effect::Ty) -> Option<H> {
 		]),
 		E::RemoveEffects(s) => map(vec![
 			("type", Some(str("minecraft:remove_effects"))),
-			("effects", Some(set(s, RegistryKey::MobEffect)?)),
+			("effects", Some(set!(s, effect_set, MobEffect)?)),
 		]),
 		E::ClearAllEffects => map(vec![("type", Some(str("minecraft:clear_all_effects")))]),
 		E::TeleportRandomly(d) => map(vec![
@@ -590,7 +600,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				"rules",
 				Some(list(&t.rules, |r| {
 					Some(map(vec![
-						("blocks", Some(set(&r.blocks, RegistryKey::Block)?)),
+						("blocks", Some(set!(&r.blocks, block_set, Block)?)),
 						("speed", r.speed.map(H::Float)),
 						("correct_for_drops", r.correct_drop_for_blocks.map(H::Bool)),
 					]))
@@ -640,7 +650,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				(
 					"allowed_entities",
 					match &e.allowed_entities {
-						Some(s) => Some(set(s, RegistryKey::EntityType)?),
+						Some(s) => Some(set!(s, entity_set, EntityType)?),
 						None => None,
 					},
 				),
@@ -653,7 +663,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				),
 			])
 		}
-		C::Repairable(s) => map(vec![("items", Some(set(s, RegistryKey::Item)?))]),
+		C::Repairable(s) => map(vec![("items", Some(set!(s, item_set, Item)?))]),
 		C::ChargedProjectiles(v) | C::BundleContents(v) => stacks(v, keys)?,
 		C::Container(v) => {
 			let mut out = Vec::new();

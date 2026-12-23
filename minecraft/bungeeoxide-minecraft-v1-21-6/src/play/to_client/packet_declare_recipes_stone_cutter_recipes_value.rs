@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketDeclareRecipesStoneCutterRecipesValue {
-	pub input: ::bungeeoxide_minecraft_v1_20_5::IdSet,
+	pub input: ::bungeeoxide_minecraft_v1_21_3::ItemSet,
 	pub slot_display: super::SlotDisplay,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_v1_20_5::id_set::serialize_bytes(&_0.input, output)?;
+	::bungeeoxide_minecraft_v1_21_3::item_set::serialize_bytes(&_0.input, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.slot_display, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_input = ::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?;
+	let f_input = ::bungeeoxide_minecraft_v1_21_3::item_set::deserialize_bytes(input)?;
 	let f_slotDisplay = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
 		input: f_input,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(&_0.input)
+	::bungeeoxide_minecraft_v1_21_3::item_set::size_of_bytes(&_0.input)
 		+ super::slot_display::size_of_bytes(&_0.slot_display)
 }
 
