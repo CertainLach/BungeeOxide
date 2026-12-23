@@ -277,8 +277,8 @@ static REGISTRIES: &[&[Option<&Registry>]] = &[
 ];
 
 static REGISTRY_STEPS: [&[&[Step]]; 2] = [
-	&[&[Step::Runs(BLOCK_UP_0), Step::Same]],
-	&[&[Step::Runs(BLOCK_DOWN_0), Step::Same]],
+	&[&[Step::Runs(BLOCK_UP_V1_2), Step::Same]],
+	&[&[Step::Runs(BLOCK_DOWN_V1_2), Step::Same]],
 ];
 
 static REGISTRY_STATES: &[&[Option<&States>]] = &[
@@ -290,14 +290,14 @@ static REGISTRY_STATES: &[&[Option<&States>]] = &[
 ];
 
 static STATE_STEPS: [&[&[Step]]; 2] = [
-	&[&[Step::Runs(BLOCK_STATES_UP_0), Step::Same]],
-	&[&[Step::Runs(BLOCK_STATES_DOWN_0), Step::Same]],
+	&[&[Step::Runs(BLOCK_STATES_UP_V1_2), Step::Same]],
+	&[&[Step::Runs(BLOCK_STATES_DOWN_V1_2), Step::Same]],
 ];
 
-static BLOCK_UP_0: &[(u16, u16)] = &[(0, 0), (1, 2), (3, 5)];
+static BLOCK_UP_V1_2: &[(u16, u16)] = &[(0, 0), (1, 2), (3, 5)];
 
-static BLOCK_STATES_UP_0: &[(u16, u16)] = &[(0, 0), (1, 4), (3, 2), (5, 8)];
+static BLOCK_STATES_UP_V1_2: &[(u16, u16)] = &[(0, 0), (1, 4), (3, 2), (5, 8)];
 
-static BLOCK_DOWN_0: &[(u16, u16)] = &[(0, 0), (1, 0), (4, 2)];
+static BLOCK_DOWN_V1_2: &[(u16, u16)] = &[(0, 0), (1, 0), (4, 2)];
 
-static BLOCK_STATES_DOWN_0: &[(u16, u16)] = &[(0, 0), (1, 0), (2, 3), (4, 1), (6, 1), (8, 5)];
+static BLOCK_STATES_DOWN_V1_2: &[(u16, u16)] = &[(0, 0), (1, 0), (2, 3), (4, 1), (6, 1), (8, 5)];

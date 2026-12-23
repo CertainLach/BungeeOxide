@@ -1,4 +1,4 @@
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, bail, ensure};
@@ -48,6 +48,7 @@ impl Place {
 }
 
 struct ConvFn {
+	at: (usize, Dir),
 	name: String,
 	from: rust::Tokens,
 	ret: rust::Tokens,
@@ -123,7 +124,7 @@ struct Gen<'a> {
 	passed: RefCell<BTreeMap<(usize, Dir, TypeId, TypeId), Passed>>,
 	needs: &'a BTreeMap<String, String>,
 	tests: Vec<String>,
-	counter: Cell<usize>,
+	taken: RefCell<BTreeSet<String>>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
 	tags: Vec<String>,
@@ -521,15 +522,37 @@ impl<'a> Gen<'a> {
 			&& scalar_of(self.types, id).is_some_and(|s| s.is_number() || s == Scalar::Bool)
 	}
 
-	fn fresh(&self, step: &Step, dir: Dir, to: TypeId) -> String {
-		let n = self.counter.get();
-		self.counter.set(n + 1);
-		format!(
-			"{}_{}_{}_{n}",
-			dir.name(),
-			step.label,
-			self.names.flat_name(to)
-		)
+	fn fresh(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		same: bool,
+		nested: Option<&Rules>,
+	) -> String {
+		let unversioned = |id: TypeId| {
+			let name = full_name(self.types, id);
+			let own = self.tags.iter().find_map(|tag| name.strip_prefix(tag)?.strip_prefix("::"));
+			own.unwrap_or(&name).to_owned()
+		};
+		let ident = |name: &str| {
+			let words = name.split(|c: char| !c.is_ascii_alphanumeric());
+			words.filter(|w| !w.is_empty()).collect::<Vec<_>>().join("_")
+		};
+		let what = match nested {
+			Some(rules) => ident(&rules.path),
+			None if same || unversioned(from) == unversioned(to) => self.names.flat_name(to).to_owned(),
+			None => format!("{}_from_{}", self.names.flat_name(to), ident(&unversioned(from))),
+		};
+		let name = format!("{}_{}_{what}", dir.name(), step.label);
+		let mut taken = self.taken.borrow_mut();
+		let free = std::iter::once(name.clone())
+			.chain((2..).map(|n| format!("{name}_{n}")))
+			.find(|name| !taken.contains(name))
+			.expect("numbers don't end");
+		taken.insert(free.clone());
+		free
 	}
 
 	fn apply(&self, conv: &Conv, value: rust::Tokens) -> rust::Tokens {
@@ -600,7 +623,7 @@ impl<'a> Gen<'a> {
 			self.used(r.path.clone());
 		}
 		let rules = rules.filter(|r| r.applies(dir));
-		let passed = rules.is_some();
+		let nested = rules;
 		if let Some(r) = rules.filter(|r| !r.own && r.whole.get(dir).is_none())
 			&& let Some(own) = bt.and_then(|b| step.rules.get(b)).filter(|own| own.active(dir))
 		{
@@ -649,7 +672,7 @@ impl<'a> Gen<'a> {
 			self.call(name);
 			return Conv::Call(name.clone());
 		}
-		let name = self.fresh(step, dir, to);
+		let name = self.fresh(step, dir, from, to, same, nested);
 		self.call(&name);
 		self.fns.borrow_mut().insert(key, name.clone());
 		self.current.borrow_mut().push(name.clone());
@@ -660,7 +683,7 @@ impl<'a> Gen<'a> {
 			to_ty.clone()
 		};
 		let mut hooks = Vec::new();
-		if let Some(r) = rules.filter(|_| !passed) {
+		if let Some(r) = rules.filter(|_| nested.is_none()) {
 			let versions = match dir {
 				Dir::Up => (step.index, step.index + 1),
 				Dir::Down => (step.index + 1, step.index),
@@ -691,6 +714,7 @@ impl<'a> Gen<'a> {
 		};
 		self.current.borrow_mut().pop();
 		self.code.borrow_mut().push(ConvFn {
+			at: (step.index, dir),
 			name: name.clone(),
 			from: from_ty,
 			ret,
@@ -2231,7 +2255,7 @@ pub fn generate(
 		passed: RefCell::default(),
 		needs,
 		tests: needs.values().cloned().collect::<BTreeSet<_>>().into_iter().collect(),
-		counter: Cell::new(0),
+		taken: RefCell::default(),
 		version_variants: variant_names.clone(),
 		id_lists: IdLists::new(data, ctx)?,
 		tags: tags.clone(),
@@ -2290,7 +2314,7 @@ pub fn generate(
 		let step = Step {
 			index: i,
 			name,
-			label: format!("{}_{}", tags[i], tags[i + 1].trim_start_matches('v')),
+			label: data.step_label(i),
 			rules: &merged,
 			registries: &rules.registries,
 			kept,
@@ -2331,7 +2355,7 @@ pub fn generate(
 						tested.push(layout::arm(at.clone(), vec![], layout::array("&[", some), 2));
 					}
 				}
-				let arm = format!("step_{}_{fi}_{ti}", variant.to_lowercase());
+				let arm = format!("step_{}_{}_{}", variant.to_lowercase(), tags[fi], tags[ti]);
 				dispatch.push(layout::arm(at, vec![], quote!($(&arm)(packet, cx)), 2));
 				let signature = layout::signature(
 					quote!(fn $(&arm)),
@@ -2563,6 +2587,7 @@ pub fn generate(
 		})
 		.collect::<Result<_>>()?;
 	let guarded = feedback_vertices(&g.calls.borrow());
+	g.code.borrow_mut().sort_by(|a, b| (a.at, &a.name).cmp(&(b.at, &b.name)));
 	let code: Vec<rust::Tokens> = g
 		.code
 		.borrow()

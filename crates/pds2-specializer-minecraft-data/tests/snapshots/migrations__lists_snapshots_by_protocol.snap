@@ -301,8 +301,8 @@ pub fn step(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	match (root, from, to) {
-		(Root::PlayToClient, Version::V1, Version::V2) => step_playtoclient_0_1(packet, cx),
-		(Root::PlayToClient, Version::V2, Version::V1) => step_playtoclient_1_0(packet, cx),
+		(Root::PlayToClient, Version::V1, Version::V2) => step_playtoclient_v1_v2(packet, cx),
+		(Root::PlayToClient, Version::V2, Version::V1) => step_playtoclient_v2_v1(packet, cx),
 		_ if unchanged(root, from, to) => Ok(vec![packet]),
 		_ => crate::pds::convert::unconvertible(format!("no step {from} -> {to} for {root:?}")),
 	}
@@ -530,27 +530,27 @@ pub mod v3 {
 	pub use ::mc::v2::play::to_client::packet as play_to_client_packet;
 }
 
-fn step_playtoclient_0_1(
+fn step_playtoclient_v1_v2(
 	packet: Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	let Packet::PlayToClientV1(v) = packet else {
 		return misplaced();
 	};
-	stepped(up_v1_2_v2_play_toClient_packet_0(v, cx), Packet::PlayToClientV2)
+	stepped(up_v1_2_v2_play_toClient_packet(v, cx), Packet::PlayToClientV2)
 }
 
-fn step_playtoclient_1_0(
+fn step_playtoclient_v2_v1(
 	packet: Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	let Packet::PlayToClientV2(v) = packet else {
 		return misplaced();
 	};
-	stepped(down_v1_2_v1_play_toClient_packet_2(v, cx), Packet::PlayToClientV1)
+	stepped(down_v1_2_v1_play_toClient_packet(v, cx), Packet::PlayToClientV1)
 }
 
-pub fn up_v1_2_v2_entity_1(
+pub fn up_v1_2_v2_entity(
 	v: ::mc::v1::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
@@ -560,13 +560,13 @@ pub fn up_v1_2_v2_entity_1(
 	Ok(::mc::v2::Entity { id, x: __f_x })
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_0(
+pub fn up_v1_2_v2_play_toClient_packet(
 	v: ::mc::v1::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v1::play::to_client::Packet::Move(p) => {
-			vec![::mc::v2::play::to_client::Packet::Move(up_v1_2_v2_entity_1(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Move(up_v1_2_v2_entity(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::Ping(p) => {
 			vec![::mc::v2::play::to_client::Packet::Ping(p)]
@@ -574,7 +574,7 @@ pub fn up_v1_2_v2_play_toClient_packet_0(
 	})
 }
 
-pub fn down_v1_2_v1_entity_3(
+pub fn down_v1_2_v1_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Entity> {
@@ -584,13 +584,13 @@ pub fn down_v1_2_v1_entity_3(
 	Ok(::mc::v1::Entity { id, x: __f_x })
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_2(
+pub fn down_v1_2_v1_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v2::play::to_client::Packet::Move(p) => {
-			vec![::mc::v1::play::to_client::Packet::Move(down_v1_2_v1_entity_3(p, cx)?)]
+			vec![::mc::v1::play::to_client::Packet::Move(down_v1_2_v1_entity(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Ping(p) => {
 			vec![::mc::v1::play::to_client::Packet::Ping(p)]

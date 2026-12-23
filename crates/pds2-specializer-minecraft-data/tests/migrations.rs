@@ -1287,6 +1287,37 @@ fn rule_expressions_read_tags_and_send_other_packets() {
 }
 
 #[test]
+fn a_new_packet_leaves_other_functions_alone() {
+	let functions = |rules: &str| -> Vec<String> {
+		let out = compile(rules).unwrap();
+		let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+		let functions = &convert[convert.find("pub fn up_v1_2").unwrap()..];
+		let names = functions.lines().filter(|l| l.contains("fn "));
+		names.map(str::to_owned).collect()
+	};
+	let old = RULES.replace("RULES", STEP);
+	let mut new = old.clone();
+	for (count, arm) in [("u8", 6), ("varint", 5)] {
+		let packet = format!("def(Item) => container {{ field(id) => varint; field(count) => {count}; }};");
+		assert!(new.contains(&packet));
+		new = new.replace(
+			&packet,
+			&format!("{packet} def(Added) => container {{ field(added) => Item; }};"),
+		);
+		let at = new.match_indices("\t\t\tdefault;\n").nth(usize::from(arm == 5)).unwrap().0;
+		new.insert_str(at, &format!("\t\t\tvariant(added, match: {arm}) => Added;\n"));
+	}
+	let (old, new) = (functions(&old), functions(&new));
+	let added: Vec<_> = new.iter().filter(|f| !old.contains(f)).cloned().collect();
+	assert_eq!(
+		added.iter().map(|f| f.split('(').next().unwrap()).collect::<Vec<_>>(),
+		["pub fn up_v1_2_v2_Added", "pub fn down_v1_2_v1_Added"]
+	);
+	let kept: Vec<_> = new.into_iter().filter(|f| !added.contains(f)).collect();
+	assert_eq!(kept, old);
+}
+
+#[test]
 fn arms_bind_what_only_an_operation_or_conversion_reads() {
 	let arm = |value: &str| {
 		let step = STEP.replace(

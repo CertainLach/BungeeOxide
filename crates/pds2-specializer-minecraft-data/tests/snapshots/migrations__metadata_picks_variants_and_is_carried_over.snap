@@ -79,24 +79,24 @@ static REGISTRIES: &[&[Option<&Registry>]] = &[
 
 static REGISTRY_STEPS: [&[&[Step]]; 2] = [
 	&[&[Step::Same, Step::Same]],
-	&[&[Step::Runs(BLOCK_DOWN_0), Step::Same]],
+	&[&[Step::Runs(BLOCK_DOWN_V1_2), Step::Same]],
 ];
 
 type Formula = fn(u16, u16) -> Option<(u16, u16)>;
 
-static METADATA_STEPS: [&[&[Option<Formula>]]; 2] = [&[&[None, None]], &[&[Some(block_metadata_down_0), None]]];
+static METADATA_STEPS: [&[&[Option<Formula>]]; 2] = [&[&[None, None]], &[&[Some(block_metadata_down_v1_2), None]]];
 
-fn block_metadata_down_0(id: u16, metadata: u16) -> Option<(u16, u16)> {
+fn block_metadata_down_v1_2(id: u16, metadata: u16) -> Option<(u16, u16)> {
 	match (id, metadata) {
 		(1, 1..=6 | 9) => Some((1, 0)),
 		(163, _) => None,
 		(162, _) => Some((17, (metadata / 4) * 4)),
 		(126, _) => Some((44, ((metadata / 8) * 8) + 2)),
-		_ => Step::Runs(BLOCK_DOWN_0).next(id).map(|id| (id, metadata)),
+		_ => Step::Runs(BLOCK_DOWN_V1_2).next(id).map(|id| (id, metadata)),
 	}
 }
 
-static BLOCK_DOWN_0: &[(u16, u16)] = &[
+static BLOCK_DOWN_V1_2: &[(u16, u16)] = &[
 	(0, 0),
 	(2, 65535),
 	(17, 17),

@@ -1381,6 +1381,7 @@ pub(crate) fn steps(
 	let mut flattenings: Vec<rust::Tokens> = Vec::new();
 	for (i, step) in data.steps.iter().enumerate() {
 		let label = format!("{} -> {}", data.versions[i].name, data.versions[i + 1].name);
+		let step_label = data.step_label(i);
 		let rules = step.as_ref().map(|m| &m.registries);
 		for name in rules.into_iter().flat_map(BTreeMap::keys) {
 			if !(by_version[i].contains_key(name.as_str())
@@ -1445,13 +1446,13 @@ pub(crate) fn steps(
 						if identity(t, known) {
 							return quote!(Step::Same);
 						}
-						let ident = format!("{}{kind}_{dir}_{i}", constant(name));
+						let ident = format!("{}{kind}_{dir}_{}", constant(name), step_label.to_uppercase());
 						tables.push(quote!(static $(&ident): &[(u16, u16)] = $(runs(t));));
 						quote!(Step::Runs($ident))
 					};
 					let ids = table("", &t.ids, &|id| from.entries.contains_key(&id));
 					if !t.metadata.is_empty() {
-						let ident = format!("{}_metadata_{}_{i}", constant(name), dir).to_lowercase();
+						let ident = format!("{}_metadata_{dir}_{step_label}", constant(name)).to_lowercase();
 						let body = t.metadata.iter().cloned();
 						let others = quote!(_ => $(&ids).next(id).map(|id| (id, metadata)),);
 						let arms = layout::block(body.chain([others]).collect());

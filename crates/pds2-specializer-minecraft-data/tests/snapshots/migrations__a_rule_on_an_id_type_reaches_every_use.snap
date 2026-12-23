@@ -2,178 +2,178 @@
 source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
 expression: "&out[out.find(\"pub fn up_v1_2\").unwrap()..]"
 ---
-pub fn up_v1_2_v2_ItemId_2(
+pub fn up_v1_2_v2_ItemId(
 	v: ::mc::v1::ItemId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::ItemId> {
 	Ok(::mc::v2::ItemId(crate::custom::flatten_item(v.0 as i32, Version::V1, Version::V2, cx)? as ::mc::Varint))
 }
 
-pub fn up_v1_2_v2_ItemId_array_inline_varint_3(
+pub fn up_v1_2_v2_ItemId_array_inline_varint(
 	v: Vec<::mc::v1::ItemId>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::ItemId>> {
 	v.into_iter()
-		.filter_map(|x| match up_v1_2_v2_ItemId_2(x, cx) {
+		.filter_map(|x| match up_v1_2_v2_ItemId(x, cx) {
 			Err(crate::pds::convert::Error::Dropped) => None,
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn up_v1_2_v2_entity_1(
+pub fn up_v1_2_v2_entity(
 	v: ::mc::v1::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
 	let ::mc::v1::Entity { item, list, .. } = v;
 	Ok(::mc::v2::Entity {
-		item: up_v1_2_v2_ItemId_2(item, cx)?,
-		list: up_v1_2_v2_ItemId_array_inline_varint_3(list, cx)?,
+		item: up_v1_2_v2_ItemId(item, cx)?,
+		list: up_v1_2_v2_ItemId_array_inline_varint(list, cx)?,
 	})
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_0(
+pub fn up_v1_2_v2_play_toClient_packet(
 	v: ::mc::v1::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v1::play::to_client::Packet::Move(p) => {
-			vec![::mc::v2::play::to_client::Packet::Move(up_v1_2_v2_entity_1(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Move(up_v1_2_v2_entity(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::Held(p) => {
-			vec![::mc::v2::play::to_client::Packet::Held(up_v1_2_v2_ItemId_2(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Held(up_v1_2_v2_ItemId(p, cx)?)]
 		}
 	})
 }
 
-pub fn down_v1_2_v1_ItemId_6(
+pub fn down_v1_2_v1_ItemId(
 	v: ::mc::v2::ItemId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::ItemId> {
 	Ok(::mc::v1::ItemId(crate::custom::remap_item(v.0 as i32, Version::V2, Version::V1, cx)? as ::mc::I16))
 }
 
-pub fn down_v1_2_v1_ItemId_array_inline_varint_7(
+pub fn down_v1_2_v1_ItemId_array_inline_varint(
 	v: Vec<::mc::v2::ItemId>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v1::ItemId>> {
 	v.into_iter()
-		.filter_map(|x| match down_v1_2_v1_ItemId_6(x, cx) {
+		.filter_map(|x| match down_v1_2_v1_ItemId(x, cx) {
 			Err(crate::pds::convert::Error::Dropped) => None,
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn down_v1_2_v1_entity_5(
+pub fn down_v1_2_v1_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Entity> {
 	let ::mc::v2::Entity { item, list, .. } = v;
 	Ok(::mc::v1::Entity {
-		item: down_v1_2_v1_ItemId_6(item, cx)?,
-		list: down_v1_2_v1_ItemId_array_inline_varint_7(list, cx)?,
+		item: down_v1_2_v1_ItemId(item, cx)?,
+		list: down_v1_2_v1_ItemId_array_inline_varint(list, cx)?,
 	})
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_4(
+pub fn down_v1_2_v1_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v2::play::to_client::Packet::Move(p) => {
-			vec![::mc::v1::play::to_client::Packet::Move(down_v1_2_v1_entity_5(p, cx)?)]
+			vec![::mc::v1::play::to_client::Packet::Move(down_v1_2_v1_entity(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Held(p) => {
-			vec![::mc::v1::play::to_client::Packet::Held(down_v1_2_v1_ItemId_6(p, cx)?)]
+			vec![::mc::v1::play::to_client::Packet::Held(down_v1_2_v1_ItemId(p, cx)?)]
 		}
 	})
 }
 
-pub fn up_v2_3_v2_ItemId_10(
+pub fn up_v2_3_v2_ItemId(
 	v: ::mc::v2::ItemId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::ItemId> {
 	Ok(::mc::v2::ItemId(crate::custom::remap_item(v.0 as i32, Version::V2, Version::V3, cx)? as ::mc::Varint))
 }
 
-pub fn up_v2_3_v2_ItemId_array_inline_varint_11(
+pub fn up_v2_3_v2_ItemId_array_inline_varint(
 	v: Vec<::mc::v2::ItemId>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::ItemId>> {
 	v.into_iter()
-		.filter_map(|x| match up_v2_3_v2_ItemId_10(x, cx) {
+		.filter_map(|x| match up_v2_3_v2_ItemId(x, cx) {
 			Err(crate::pds::convert::Error::Dropped) => None,
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn up_v2_3_v2_entity_9(
+pub fn up_v2_3_v2_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
 	let ::mc::v2::Entity { item, list, .. } = v;
 	Ok(::mc::v2::Entity {
-		item: up_v2_3_v2_ItemId_10(item, cx)?,
-		list: up_v2_3_v2_ItemId_array_inline_varint_11(list, cx)?,
+		item: up_v2_3_v2_ItemId(item, cx)?,
+		list: up_v2_3_v2_ItemId_array_inline_varint(list, cx)?,
 	})
 }
 
-pub fn up_v2_3_v2_play_toClient_packet_8(
+pub fn up_v2_3_v2_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v2::play::to_client::Packet::Move(p) => {
-			vec![::mc::v2::play::to_client::Packet::Move(up_v2_3_v2_entity_9(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Move(up_v2_3_v2_entity(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Held(p) => {
-			vec![::mc::v2::play::to_client::Packet::Held(up_v2_3_v2_ItemId_10(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Held(up_v2_3_v2_ItemId(p, cx)?)]
 		}
 	})
 }
 
-pub fn down_v2_3_v2_ItemId_14(
+pub fn down_v2_3_v2_ItemId(
 	v: ::mc::v2::ItemId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::ItemId> {
 	Ok(::mc::v2::ItemId(crate::custom::remap_item(v.0 as i32, Version::V3, Version::V2, cx)? as ::mc::Varint))
 }
 
-pub fn down_v2_3_v2_ItemId_array_inline_varint_15(
+pub fn down_v2_3_v2_ItemId_array_inline_varint(
 	v: Vec<::mc::v2::ItemId>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::ItemId>> {
 	v.into_iter()
-		.filter_map(|x| match down_v2_3_v2_ItemId_14(x, cx) {
+		.filter_map(|x| match down_v2_3_v2_ItemId(x, cx) {
 			Err(crate::pds::convert::Error::Dropped) => None,
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn down_v2_3_v2_entity_13(
+pub fn down_v2_3_v2_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
 	let ::mc::v2::Entity { item, list, .. } = v;
 	Ok(::mc::v2::Entity {
-		item: down_v2_3_v2_ItemId_14(item, cx)?,
-		list: down_v2_3_v2_ItemId_array_inline_varint_15(list, cx)?,
+		item: down_v2_3_v2_ItemId(item, cx)?,
+		list: down_v2_3_v2_ItemId_array_inline_varint(list, cx)?,
 	})
 }
 
-pub fn down_v2_3_v2_play_toClient_packet_12(
+pub fn down_v2_3_v2_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v2::play::to_client::Packet::Move(p) => {
-			vec![::mc::v2::play::to_client::Packet::Move(down_v2_3_v2_entity_13(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Move(down_v2_3_v2_entity(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Held(p) => {
-			vec![::mc::v2::play::to_client::Packet::Held(down_v2_3_v2_ItemId_14(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Held(down_v2_3_v2_ItemId(p, cx)?)]
 		}
 	})
 }

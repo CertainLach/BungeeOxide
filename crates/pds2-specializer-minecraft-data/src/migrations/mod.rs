@@ -58,6 +58,11 @@ impl MigrationsData {
 			.map(|v| format!("V{}", v.name.replace(['.', '-'], "_")))
 			.collect()
 	}
+
+	pub(crate) fn step_label(&self, step: usize) -> String {
+		let [old, new] = [step, step + 1].map(|v| self.versions[v].package.as_str());
+		format!("{old}_{}", new.trim_start_matches('v'))
+	}
 }
 
 pub struct Migrations;

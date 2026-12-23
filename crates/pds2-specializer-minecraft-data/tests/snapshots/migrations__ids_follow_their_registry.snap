@@ -2,47 +2,37 @@
 source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
 expression: functions(&out)
 ---
-fn step_playtoclient_0_1(
+fn step_playtoclient_v1_v2(
 	packet: Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	let Packet::PlayToClientV1(v) = packet else {
 		return misplaced();
 	};
-	stepped(up_v1_2_v2_play_toClient_packet_0(v, cx), Packet::PlayToClientV2)
+	stepped(up_v1_2_v2_play_toClient_packet(v, cx), Packet::PlayToClientV2)
 }
 
-fn step_playtoclient_1_0(
+fn step_playtoclient_v2_v1(
 	packet: Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	let Packet::PlayToClientV2(v) = packet else {
 		return misplaced();
 	};
-	stepped(down_v1_2_v1_play_toClient_packet_3(v, cx), Packet::PlayToClientV1)
+	stepped(down_v1_2_v1_play_toClient_packet(v, cx), Packet::PlayToClientV1)
 }
 
-fn step_playtoclient_2_1(
+fn step_playtoclient_v3_v2(
 	packet: Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Packet>> {
 	let Packet::PlayToClientV2(v) = packet else {
 		return misplaced();
 	};
-	stepped(down_v2_3_v2_play_toClient_packet_6(v, cx), Packet::PlayToClientV2)
+	stepped(down_v2_3_v2_play_toClient_packet(v, cx), Packet::PlayToClientV2)
 }
 
-pub fn up_v1_2_v2_ItemId_1(
-	v: ::mc::v1::ItemId,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::mc::v2::ItemId> {
-	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
-		return Ok(::mc::v2::ItemId(0));
-	};
-	Ok(::mc::v2::ItemId(id as ::mc::Varint))
-}
-
-pub fn up_v1_2_v1_StateId_2(
+pub fn up_v1_2_v1_StateId(
 	v: ::mc::v1::StateId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::StateId> {
@@ -52,16 +42,26 @@ pub fn up_v1_2_v1_StateId_2(
 	Ok(::mc::v1::StateId(id as ::mc::Varint))
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_0(
+pub fn up_v1_2_v2_ItemId(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
+		return Ok(::mc::v2::ItemId(0));
+	};
+	Ok(::mc::v2::ItemId(id as ::mc::Varint))
+}
+
+pub fn up_v1_2_v2_play_toClient_packet(
 	v: ::mc::v1::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v1::play::to_client::Packet::Item(p) => {
-			vec![::mc::v2::play::to_client::Packet::Item(up_v1_2_v2_ItemId_1(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Item(up_v1_2_v2_ItemId(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::State(p) => {
-			vec![::mc::v2::play::to_client::Packet::State(up_v1_2_v1_StateId_2(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::State(up_v1_2_v1_StateId(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::Block(p) => {
 			vec![::mc::v2::play::to_client::Packet::Block(p)]
@@ -72,7 +72,7 @@ pub fn up_v1_2_v2_play_toClient_packet_0(
 	})
 }
 
-pub fn down_v1_2_v1_ItemId_4(
+pub fn down_v1_2_v1_ItemId(
 	v: ::mc::v2::ItemId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::ItemId> {
@@ -82,7 +82,7 @@ pub fn down_v1_2_v1_ItemId_4(
 	Ok(::mc::v1::ItemId(id as ::mc::I16))
 }
 
-pub fn down_v1_2_v1_StateId_5(
+pub fn down_v1_2_v1_StateId(
 	v: ::mc::v1::StateId,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::StateId> {
@@ -92,16 +92,16 @@ pub fn down_v1_2_v1_StateId_5(
 	Ok(::mc::v1::StateId(id as ::mc::Varint))
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_3(
+pub fn down_v1_2_v1_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v2::play::to_client::Packet::Item(p) => {
-			vec![::mc::v1::play::to_client::Packet::Item(down_v1_2_v1_ItemId_4(p, cx)?)]
+			vec![::mc::v1::play::to_client::Packet::Item(down_v1_2_v1_ItemId(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::State(p) => {
-			vec![::mc::v1::play::to_client::Packet::State(down_v1_2_v1_StateId_5(p, cx)?)]
+			vec![::mc::v1::play::to_client::Packet::State(down_v1_2_v1_StateId(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Block(p) => {
 			vec![::mc::v1::play::to_client::Packet::Block(p)]
@@ -112,17 +112,7 @@ pub fn down_v1_2_v1_play_toClient_packet_3(
 	})
 }
 
-pub fn down_v2_3_v1_BlockId_7(
-	v: ::mc::v1::BlockId,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::mc::v1::BlockId> {
-	let Some((id, _)) = cx.registries.remap_metadata(RegistryKey::Block, Version::V3, Version::V2, v.0 as i32, 0) else {
-		return Ok(::mc::v1::BlockId(v.0 as ::mc::Varint));
-	};
-	Ok(::mc::v1::BlockId(id as ::mc::Varint))
-}
-
-pub fn down_v2_3_v1_Block_8(
+pub fn down_v2_3_v1_Block(
 	v: ::mc::v1::Block,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Block> {
@@ -141,7 +131,17 @@ pub fn down_v2_3_v1_Block_8(
 	})
 }
 
-pub fn down_v2_3_v2_play_toClient_packet_6(
+pub fn down_v2_3_v1_BlockId(
+	v: ::mc::v1::BlockId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockId> {
+	let Some((id, _)) = cx.registries.remap_metadata(RegistryKey::Block, Version::V3, Version::V2, v.0 as i32, 0) else {
+		return Ok(::mc::v1::BlockId(v.0 as ::mc::Varint));
+	};
+	Ok(::mc::v1::BlockId(id as ::mc::Varint))
+}
+
+pub fn down_v2_3_v2_play_toClient_packet(
 	v: ::mc::v2::play::to_client::Packet,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
@@ -153,10 +153,10 @@ pub fn down_v2_3_v2_play_toClient_packet_6(
 			vec![::mc::v2::play::to_client::Packet::State(p)]
 		}
 		::mc::v2::play::to_client::Packet::Block(p) => {
-			vec![::mc::v2::play::to_client::Packet::Block(down_v2_3_v1_BlockId_7(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Block(down_v2_3_v1_BlockId(p, cx)?)]
 		}
 		::mc::v2::play::to_client::Packet::Place(p) => {
-			vec![::mc::v2::play::to_client::Packet::Place(down_v2_3_v1_Block_8(p, cx)?)]
+			vec![::mc::v2::play::to_client::Packet::Place(down_v2_3_v1_Block(p, cx)?)]
 		}
 	})
 }

@@ -2,21 +2,21 @@
 source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
 expression: "&convert[convert.find(\"pub fn up_v1_2\").unwrap()..]"
 ---
-pub fn up_v1_2_v1_BlockState_2(
+pub fn up_v1_2_v1_BlockState(
 	v: ::mc::v1::BlockState,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::BlockState> {
 	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V1, Version::V2, cx)? as ::mc::Varint))
 }
 
-pub fn up_v1_2_v1_play_toClient_packet_event_1(
+pub fn up_v1_2_v1_play_toClient_packet_event(
 	v: ::mc::v1::play::to_client::PacketEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketEvent> {
 	let _0 = &v;
 	let __f_data = match &_0.kind {
-		3_i32 => up_v1_2_v1_BlockState_2(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		5_i32 => up_v1_2_v1_BlockState_2(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
+		3_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
+		5_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
 		_ => _0.data,
 	};
 	let ::mc::v1::play::to_client::PacketEvent { kind, .. } = v;
@@ -26,7 +26,7 @@ pub fn up_v1_2_v1_play_toClient_packet_event_1(
 	})
 }
 
-pub fn up_v1_2_v2_Item_4(
+pub fn up_v1_2_v2_Item(
 	v: ::mc::v1::Item,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Item> {
@@ -37,7 +37,66 @@ pub fn up_v1_2_v2_Item_4(
 	})
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_open_3(
+pub fn up_v1_2_v2_play_toClient_packet(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Event(p) => {
+			vec![::mc::v2::play::to_client::Packet::Event(up_v1_2_v1_play_toClient_packet_event(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Open(p) => {
+			let _0 = &p;
+			match &_0.kind {
+				7_i32 => vec![
+					::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open(_0.clone(), cx)?),
+					::mc::v2::play::to_client::Packet::Total(_0.kind.wrapping_div(2_i32).wrapping_add(1_i32)),
+				],
+				9_i32 => return Ok(vec![]),
+				_ => vec![::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open(p, cx)?)],
+			}
+		}
+		::mc::v1::play::to_client::Packet::Many(p) => {
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				for b_item_1 in &_0.items {
+					'item: {
+						items.push(match b_item_1 {
+							b_i => ::mc::v2::play::to_client::Packet::Single(::mc::v2::play::to_client::PacketSingle {
+								entity: _0.entity,
+								item: match up_v1_2_v2_Item(b_i.clone(), cx) {
+									Err(crate::pds::convert::Error::Dropped) => break 'item,
+									r => r?,
+								},
+							}),
+						});
+					}
+				}
+				items
+			}
+		}
+		::mc::v1::play::to_client::Packet::Values(p) => {
+			vec![::mc::v2::play::to_client::Packet::Values(up_v1_2_v2_play_toClient_packet_values(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Old(p) => {
+			let _0 = &p;
+			match _0 {
+				0_i32 => return Ok(vec![]),
+				1_i32 => vec![::mc::v2::play::to_client::Packet::Default(4 as ::mc::Varint)],
+				_ => vec![::mc::v2::play::to_client::Packet::Total(*_0)],
+			}
+		}
+		::mc::v1::play::to_client::Packet::Single(p) => {
+			vec![::mc::v2::play::to_client::Packet::Single(up_v1_2_v2_play_toClient_packet_single(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Default(t) => {
+			vec![::mc::v2::play::to_client::Packet::Default(t)]
+		}
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_open(
 	v: ::mc::v1::play::to_client::PacketOpen,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketOpen> {
@@ -53,12 +112,23 @@ pub fn up_v1_2_v2_play_toClient_packet_open_3(
 	let ::mc::v1::play::to_client::PacketOpen { kind, slot, .. } = v;
 	Ok(::mc::v2::play::to_client::PacketOpen {
 		kind,
-		slot: up_v1_2_v2_Item_4(slot, cx)?,
+		slot: up_v1_2_v2_Item(slot, cx)?,
 		title: __f_title,
 	})
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_values_5(
+pub fn up_v1_2_v2_play_toClient_packet_single(
+	v: ::mc::v1::play::to_client::PacketSingle,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSingle> {
+	let ::mc::v1::play::to_client::PacketSingle { entity, item, .. } = v;
+	Ok(::mc::v2::play::to_client::PacketSingle {
+		entity,
+		item: up_v1_2_v2_Item(item, cx)?,
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_values(
 	v: ::mc::v1::play::to_client::PacketValues,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketValues> {
@@ -77,7 +147,7 @@ pub fn up_v1_2_v2_play_toClient_packet_values_5(
 			'item: {
 				items.push(match b_item_1 {
 					::mc::v1::Item { count: 0_u8, .. } => break 'item,
-					b_i => match up_v1_2_v2_Item_4(b_i.clone(), cx) {
+					b_i => match up_v1_2_v2_Item(b_i.clone(), cx) {
 						Err(crate::pds::convert::Error::Dropped) => break 'item,
 						r => r?,
 					},
@@ -97,101 +167,14 @@ pub fn up_v1_2_v2_play_toClient_packet_values_5(
 	})
 }
 
-pub fn up_v1_2_v2_play_toClient_packet_single_6(
-	v: ::mc::v1::play::to_client::PacketSingle,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSingle> {
-	let ::mc::v1::play::to_client::PacketSingle { entity, item, .. } = v;
-	Ok(::mc::v2::play::to_client::PacketSingle {
-		entity,
-		item: up_v1_2_v2_Item_4(item, cx)?,
-	})
-}
-
-pub fn up_v1_2_v2_play_toClient_packet_0(
-	v: ::mc::v1::play::to_client::Packet,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
-	Ok(match v {
-		::mc::v1::play::to_client::Packet::Event(p) => {
-			vec![::mc::v2::play::to_client::Packet::Event(up_v1_2_v1_play_toClient_packet_event_1(p, cx)?)]
-		}
-		::mc::v1::play::to_client::Packet::Open(p) => {
-			let _0 = &p;
-			match &_0.kind {
-				7_i32 => vec![
-					::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open_3(_0.clone(), cx)?),
-					::mc::v2::play::to_client::Packet::Total(_0.kind.wrapping_div(2_i32).wrapping_add(1_i32)),
-				],
-				9_i32 => return Ok(vec![]),
-				_ => vec![::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open_3(p, cx)?)],
-			}
-		}
-		::mc::v1::play::to_client::Packet::Many(p) => {
-			let _0 = &p;
-			{
-				let mut items = Vec::new();
-				for b_item_1 in &_0.items {
-					'item: {
-						items.push(match b_item_1 {
-							b_i => ::mc::v2::play::to_client::Packet::Single(::mc::v2::play::to_client::PacketSingle {
-								entity: _0.entity,
-								item: match up_v1_2_v2_Item_4(b_i.clone(), cx) {
-									Err(crate::pds::convert::Error::Dropped) => break 'item,
-									r => r?,
-								},
-							}),
-						});
-					}
-				}
-				items
-			}
-		}
-		::mc::v1::play::to_client::Packet::Values(p) => {
-			vec![::mc::v2::play::to_client::Packet::Values(up_v1_2_v2_play_toClient_packet_values_5(p, cx)?)]
-		}
-		::mc::v1::play::to_client::Packet::Old(p) => {
-			let _0 = &p;
-			match _0 {
-				0_i32 => return Ok(vec![]),
-				1_i32 => vec![::mc::v2::play::to_client::Packet::Default(4 as ::mc::Varint)],
-				_ => vec![::mc::v2::play::to_client::Packet::Total(*_0)],
-			}
-		}
-		::mc::v1::play::to_client::Packet::Single(p) => {
-			vec![::mc::v2::play::to_client::Packet::Single(up_v1_2_v2_play_toClient_packet_single_6(p, cx)?)]
-		}
-		::mc::v1::play::to_client::Packet::Default(t) => {
-			vec![::mc::v2::play::to_client::Packet::Default(t)]
-		}
-	})
-}
-
-pub fn down_v1_2_v1_BlockState_9(
+pub fn down_v1_2_v1_BlockState(
 	v: ::mc::v1::BlockState,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::BlockState> {
 	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V2, Version::V1, cx)? as ::mc::Varint))
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_event_8(
-	v: ::mc::v1::play::to_client::PacketEvent,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketEvent> {
-	let _0 = &v;
-	let __f_data = match &_0.kind {
-		3_i32 => down_v1_2_v1_BlockState_9(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		5_i32 => down_v1_2_v1_BlockState_9(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		_ => _0.data,
-	};
-	let ::mc::v1::play::to_client::PacketEvent { kind, .. } = v;
-	Ok(::mc::v1::play::to_client::PacketEvent {
-		kind,
-		data: __f_data,
-	})
-}
-
-pub fn down_v1_2_v1_Item_11(
+pub fn down_v1_2_v1_Item(
 	v: ::mc::v2::Item,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Item> {
@@ -202,7 +185,62 @@ pub fn down_v1_2_v1_Item_11(
 	})
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_open_10(
+pub fn down_v1_2_v1_Item_array_inline_varint(
+	v: Vec<::mc::v2::Item>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::Item>> {
+	v.into_iter()
+		.filter_map(|x| match down_v1_2_v1_Item(x, cx) {
+			Err(crate::pds::convert::Error::Dropped) => None,
+			r => Some(r),
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn down_v1_2_v1_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Event(p) => {
+			vec![::mc::v1::play::to_client::Packet::Event(down_v1_2_v1_play_toClient_packet_event(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Open(p) => {
+			vec![::mc::v1::play::to_client::Packet::Open(down_v1_2_v1_play_toClient_packet_open(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Single(p) => {
+			vec![::mc::v1::play::to_client::Packet::Single(down_v1_2_v1_play_toClient_packet_single(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Values(p) => {
+			vec![::mc::v1::play::to_client::Packet::Values(down_v1_2_v1_play_toClient_packet_values(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Total(p) => {
+			return crate::pds::convert::unconvertible("1 -> 2: play::toClient::packet/total");
+		}
+		::mc::v2::play::to_client::Packet::Default(t) => {
+			vec![::mc::v1::play::to_client::Packet::Default(t)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_event(
+	v: ::mc::v1::play::to_client::PacketEvent,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketEvent> {
+	let _0 = &v;
+	let __f_data = match &_0.kind {
+		3_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
+		5_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
+		_ => _0.data,
+	};
+	let ::mc::v1::play::to_client::PacketEvent { kind, .. } = v;
+	Ok(::mc::v1::play::to_client::PacketEvent {
+		kind,
+		data: __f_data,
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_open(
 	v: ::mc::v2::play::to_client::PacketOpen,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketOpen> {
@@ -211,35 +249,23 @@ pub fn down_v1_2_v1_play_toClient_packet_open_10(
 	let ::mc::v2::play::to_client::PacketOpen { kind, slot, .. } = v;
 	Ok(::mc::v1::play::to_client::PacketOpen {
 		kind,
-		slot: down_v1_2_v1_Item_11(slot, cx)?,
+		slot: down_v1_2_v1_Item(slot, cx)?,
 		title: __f_title,
 	})
 }
 
-pub fn down_v1_2_v1_play_toClient_packet_single_12(
+pub fn down_v1_2_v1_play_toClient_packet_single(
 	v: ::mc::v2::play::to_client::PacketSingle,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketSingle> {
 	let ::mc::v2::play::to_client::PacketSingle { entity, item, .. } = v;
 	Ok(::mc::v1::play::to_client::PacketSingle {
 		entity,
-		item: down_v1_2_v1_Item_11(item, cx)?,
+		item: down_v1_2_v1_Item(item, cx)?,
 	})
 }
 
-pub fn down_v1_2_v1_Item_array_inline_varint_14(
-	v: Vec<::mc::v2::Item>,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::mc::v1::Item>> {
-	v.into_iter()
-		.filter_map(|x| match down_v1_2_v1_Item_11(x, cx) {
-			Err(crate::pds::convert::Error::Dropped) => None,
-			r => Some(r),
-		})
-		.collect::<crate::pds::convert::Result<Vec<_>>>()
-}
-
-pub fn down_v1_2_v1_play_toClient_packet_values_13(
+pub fn down_v1_2_v1_play_toClient_packet_values(
 	v: ::mc::v2::play::to_client::PacketValues,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketValues> {
@@ -259,32 +285,6 @@ pub fn down_v1_2_v1_play_toClient_packet_values_13(
 		command: __f_command,
 		angle: __f_angle,
 		kind: __f_kind,
-		items: down_v1_2_v1_Item_array_inline_varint_14(items, cx)?,
-	})
-}
-
-pub fn down_v1_2_v1_play_toClient_packet_7(
-	v: ::mc::v2::play::to_client::Packet,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
-	Ok(match v {
-		::mc::v2::play::to_client::Packet::Event(p) => {
-			vec![::mc::v1::play::to_client::Packet::Event(down_v1_2_v1_play_toClient_packet_event_8(p, cx)?)]
-		}
-		::mc::v2::play::to_client::Packet::Open(p) => {
-			vec![::mc::v1::play::to_client::Packet::Open(down_v1_2_v1_play_toClient_packet_open_10(p, cx)?)]
-		}
-		::mc::v2::play::to_client::Packet::Single(p) => {
-			vec![::mc::v1::play::to_client::Packet::Single(down_v1_2_v1_play_toClient_packet_single_12(p, cx)?)]
-		}
-		::mc::v2::play::to_client::Packet::Values(p) => {
-			vec![::mc::v1::play::to_client::Packet::Values(down_v1_2_v1_play_toClient_packet_values_13(p, cx)?)]
-		}
-		::mc::v2::play::to_client::Packet::Total(p) => {
-			return crate::pds::convert::unconvertible("1 -> 2: play::toClient::packet/total");
-		}
-		::mc::v2::play::to_client::Packet::Default(t) => {
-			vec![::mc::v1::play::to_client::Packet::Default(t)]
-		}
+		items: down_v1_2_v1_Item_array_inline_varint(items, cx)?,
 	})
 }

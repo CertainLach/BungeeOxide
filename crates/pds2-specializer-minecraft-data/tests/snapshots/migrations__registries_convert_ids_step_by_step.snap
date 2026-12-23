@@ -158,12 +158,12 @@ static REGISTRIES: &[&[Option<&Registry>]] = &[
 ];
 
 static REGISTRY_STEPS: [&[&[Step]]; 2] = [
-	&[&[Step::Runs(ITEM_UP_0), Step::Runs(ITEM_UP_1)]],
-	&[&[Step::Runs(ITEM_DOWN_0), Step::Same]],
+	&[&[Step::Runs(ITEM_UP_V1_2), Step::Runs(ITEM_UP_V2_3)]],
+	&[&[Step::Runs(ITEM_DOWN_V1_2), Step::Same]],
 ];
 
-static ITEM_UP_0: &[(u16, u16)] = &[(0, 0), (2, 6), (3, 65535), (5, 5), (6, 7)];
+static ITEM_UP_V1_2: &[(u16, u16)] = &[(0, 0), (2, 6), (3, 65535), (5, 5), (6, 7)];
 
-static ITEM_DOWN_0: &[(u16, u16)] = &[(0, 0), (2, 1), (3, 65535), (5, 5), (6, 2), (7, 6)];
+static ITEM_DOWN_V1_2: &[(u16, u16)] = &[(0, 0), (2, 1), (3, 65535), (5, 5), (6, 2), (7, 6)];
 
-static ITEM_UP_1: &[(u16, u16)] = &[(0, 0), (3, 65535), (5, 5), (7, 65535)];
+static ITEM_UP_V2_3: &[(u16, u16)] = &[(0, 0), (3, 65535), (5, 5), (7, 65535)];
