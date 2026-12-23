@@ -1,3 +1,12 @@
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			converted(parser, down: match(./parser) { "minecraft:column_pos" => "minecraft:vec2"; "minecraft:dimension" => "brigadier:string"; $v => ./$v; });
+			converted(properties, down: match(./parser) { "minecraft:column_pos" => minecraft_vec2; "minecraft:dimension" => (brigadier_string: SINGLE_WORD); _ => ./properties; });
+		};
+	};
+};
+
 updated(slot, up: custom(flattening_item_ids_1_13_1), down: custom(flattening_item_ids_1_13));
 
 updated(particleData, up: custom(flattening_particle_data_1_13_1), down: custom(flattening_particle_data_1_13));
@@ -13,7 +22,6 @@ namespace(play) {
 			hooked(dimension, up: custom(flattening_dimension_change), down: custom(flattening_dimension_change));
 		};
 
-		updated(packet_declare_commands, down: custom(flattening_declare_commands_1_13));
 
 		updated(packet_open_window) {
 			converted(windowTitle, down: custom(flattening_window_title_1_13));

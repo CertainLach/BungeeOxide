@@ -1118,49 +1118,6 @@ pub fn village_world_particles_1_13_2(
 	})
 }
 
-type Node = v1_13_2::command_node::Ty;
-
-fn rename_parser(mut node: Node, up: bool) -> Node {
-	use v1_13_2::command_node_extra_node_data::Ty as Extra;
-	use v1_13_2::command_node_extra_node_data_v2_properties::Ty as Parser;
-	use v1_13_2::command_node_extra_node_data_v2_properties_brigadier_integer as Integer;
-	let Extra::V2(arg) = &mut node.extra_node_data else {
-		return node;
-	};
-	let (parser, properties) = match (up, &arg.properties) {
-		(true, Parser::MinecraftNbt) => ("minecraft:nbt_compound_tag", Parser::MinecraftNbtCompoundTag),
-		(false, Parser::MinecraftNbtCompoundTag) => ("minecraft:nbt", Parser::MinecraftNbt),
-		(false, Parser::Default(p)) if p == "minecraft:nbt_tag" => (
-			"brigadier:string",
-			Parser::BrigadierString(v1_13_2::command_node_extra_node_data_v2_properties_brigadier_string::Ty::GreedyPhrase),
-		),
-		(false, Parser::MinecraftTime) => (
-			"brigadier:integer",
-			Parser::BrigadierInteger(Integer::Ty {
-				flags: v1_13_2::command_node_extra_node_data_v2_properties_brigadier_integer_flags::Ty {
-					unused: 0,
-					max_present: 0,
-					min_present: 1,
-				},
-				min: v1_13_2::command_node_extra_node_data_v2_properties_brigadier_integer_min::Ty::V1(0),
-				max: v1_13_2::command_node_extra_node_data_v2_properties_brigadier_integer_max::Ty::Default(0),
-			}),
-		),
-		_ => return node,
-	};
-	arg.parser = parser.into();
-	arg.properties = properties;
-	node
-}
-
-pub fn village_command_node_1_14(node: Node, _cx: &mut Session) -> Result<Node> {
-	Ok(rename_parser(node, true))
-}
-
-pub fn village_command_node_1_13_2(node: Node, _cx: &mut Session) -> Result<Node> {
-	Ok(rename_parser(node, false))
-}
-
 fn difficulty_14(d: u8) -> v1_14::play_to_client_packet_difficulty_difficulty::Ty {
 	use v1_14::play_to_client_packet_difficulty_difficulty::Ty as D;
 	match d {
@@ -2221,115 +2178,6 @@ pub fn village_tags_1_13_2(
 	})
 }
 
-type Recipe13 = v1_13_2::play_to_client_packet_declare_recipes_items::Ty;
-type Recipe14 = v1_14::play_to_client_packet_declare_recipes_items::Ty;
-
-pub fn village_recipe_1_14(r: Recipe13, _cx: &mut Session) -> Result<Recipe14> {
-	use v1_13_2::play_to_client_packet_declare_recipes_items_data::Ty as D13;
-	use v1_14::play_to_client_packet_declare_recipes_items_data::Ty as D14;
-	let items = |v: Vec<Slot>| v.into_iter().map(slot14).collect::<Vec<_>>();
-	let data = match r.data {
-		D13::CraftingShaped(s) => {
-			D14::MinecraftCraftingShaped(Box::new(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
-				width: s.width,
-				height: s.height,
-				group: s.group,
-				ingredients: s.ingredients.into_iter().map(|c| c.into_iter().map(items).collect()).collect(),
-				result: slot14(s.result),
-			}))
-		}
-		D13::CraftingShapeless(s) => {
-			D14::MinecraftCraftingShapeless(Box::new(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
-				group: s.group,
-				ingredients: s.ingredients.into_iter().map(items).collect(),
-				result: slot14(s.result),
-			}))
-		}
-		D13::Smelting(s) => D14::MinecraftSmelting(Box::new(v1_14::minecraft_smelting_format::Ty {
-			group: s.group,
-			ingredient: items(s.ingredient),
-			result: slot14(s.result),
-			experience: s.experience,
-			cook_time: s.cook_time,
-		})),
-		D13::CraftingSpecialArmordye => D14::MinecraftCraftingSpecialArmordye,
-		D13::CraftingSpecialBannerduplicate => D14::MinecraftCraftingSpecialBannerduplicate,
-		D13::CraftingSpecialBookcloning => D14::MinecraftCraftingSpecialBookcloning,
-		D13::CraftingSpecialFireworkRocket => D14::MinecraftCraftingSpecialFireworkRocket,
-		D13::CraftingSpecialFireworkStar => D14::MinecraftCraftingSpecialFireworkStar,
-		D13::CraftingSpecialFireworkStarFade => D14::MinecraftCraftingSpecialFireworkStarFade,
-		D13::CraftingSpecialMapcloning => D14::MinecraftCraftingSpecialMapcloning,
-		D13::CraftingSpecialMapextending => D14::MinecraftCraftingSpecialMapextending,
-		D13::CraftingSpecialShielddecoration => D14::MinecraftCraftingSpecialShielddecoration,
-		D13::CraftingSpecialShulkerboxcoloring => D14::MinecraftCraftingSpecialShulkerboxcoloring,
-		D13::CraftingSpecialTippedarrow => D14::MinecraftCraftingSpecialTippedarrow,
-		D13::CraftingSpecialBanneraddpattern | D13::CraftingSpecialRepairitem | D13::Default(_) => {
-			return Err(Error::Dropped)
-		}
-	};
-	Ok(Recipe14 {
-		r#type: format!("minecraft:{}", r.r#type.trim_start_matches("minecraft:")),
-		recipe_id: r.recipe_id,
-		data,
-	})
-}
-
-pub fn village_recipe_1_13_2(r: Recipe14, _cx: &mut Session) -> Result<Recipe13> {
-	use v1_13_2::play_to_client_packet_declare_recipes_items_data::Ty as D13;
-	use v1_14::play_to_client_packet_declare_recipes_items_data::Ty as D14;
-	let items = |v: Vec<Slot>| v.into_iter().map(slot13).collect::<Vec<_>>();
-	let data = match r.data {
-		D14::MinecraftCraftingShaped(s) => D13::CraftingShaped(Box::new(
-			v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shaped::Ty {
-				width: s.width,
-				height: s.height,
-				group: s.group,
-				ingredients: s
-					.ingredients
-					.into_iter()
-					.map(|c| c.into_iter().map(items).collect())
-					.collect(),
-				result: slot13(s.result),
-			},
-		)),
-		D14::MinecraftCraftingShapeless(s) => D13::CraftingShapeless(Box::new(
-			v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shapeless::Ty {
-				group: s.group,
-				ingredients: s.ingredients.into_iter().map(items).collect(),
-				result: slot13(s.result),
-			},
-		)),
-		D14::MinecraftSmelting(s) => D13::Smelting(Box::new(
-			v1_13_2::play_to_client_packet_declare_recipes_items_data_smelting::Ty {
-				group: s.group,
-				ingredient: items(s.ingredient),
-				result: slot13(s.result),
-				experience: s.experience,
-				cook_time: s.cook_time,
-			},
-		)),
-		D14::MinecraftCraftingSpecialArmordye => D13::CraftingSpecialArmordye,
-		D14::MinecraftCraftingSpecialBanneraddpattern => D13::CraftingSpecialBanneraddpattern,
-		D14::MinecraftCraftingSpecialBannerduplicate => D13::CraftingSpecialBannerduplicate,
-		D14::MinecraftCraftingSpecialBookcloning => D13::CraftingSpecialBookcloning,
-		D14::MinecraftCraftingSpecialFireworkRocket => D13::CraftingSpecialFireworkRocket,
-		D14::MinecraftCraftingSpecialFireworkStar => D13::CraftingSpecialFireworkStar,
-		D14::MinecraftCraftingSpecialFireworkStarFade => D13::CraftingSpecialFireworkStarFade,
-		D14::MinecraftCraftingSpecialMapcloning => D13::CraftingSpecialMapcloning,
-		D14::MinecraftCraftingSpecialMapextending => D13::CraftingSpecialMapextending,
-		D14::MinecraftCraftingSpecialRepairitem => D13::CraftingSpecialRepairitem,
-		D14::MinecraftCraftingSpecialShielddecoration => D13::CraftingSpecialShielddecoration,
-		D14::MinecraftCraftingSpecialShulkerboxcoloring => D13::CraftingSpecialShulkerboxcoloring,
-		D14::MinecraftCraftingSpecialTippedarrow => D13::CraftingSpecialTippedarrow,
-		_ => return Err(Error::Dropped),
-	};
-	Ok(Recipe13 {
-		recipe_id: r.recipe_id,
-		r#type: r.r#type.trim_start_matches("minecraft:").to_owned(),
-		data,
-	})
-}
-
 type Statistic = v1_13_2::play_to_client_packet_statistics_items::Ty;
 
 pub(super) fn statistic(
@@ -2352,10 +2200,11 @@ pub(super) fn statistic(
 	})
 }
 
-pub fn village_statistic_1_14(s: Statistic, _cx: &mut Session) -> Result<Statistic> {
-	statistic(s, OLD, NEW, CUSTOM_STATISTICS)
-}
-
-pub fn village_statistic_1_13_2(s: Statistic, _cx: &mut Session) -> Result<Statistic> {
-	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
+pub fn village_statistic(
+	s: Statistic,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<Statistic> {
+	statistic(s, from, to, CUSTOM_STATISTICS)
 }

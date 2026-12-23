@@ -361,20 +361,6 @@ pub fn flattening_painting_1_12_2(
 		.to_owned())
 }
 
-pub fn flattening_map_icon_1_12_2(
-	v: b::play_to_client_packet_map_icons_items::Ty,
-	_cx: &mut Session,
-) -> Result<a::play_to_client_packet_map_icons_items::Ty> {
-	if !(0..=9).contains(&v.r#type) {
-		return Err(Error::Dropped);
-	}
-	Ok(a::play_to_client_packet_map_icons_items::Ty {
-		direction_and_type: ((v.r#type as u8) << 4 | (v.direction & 15)) as i8,
-		x: v.x,
-		z: v.z,
-	})
-}
-
 pub(super) fn item_of_legacy(id: i32) -> Vec<i32> {
 	let names = new_items();
 	if id == 383 {

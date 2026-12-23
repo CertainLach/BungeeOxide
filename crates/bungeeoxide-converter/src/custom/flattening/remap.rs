@@ -59,37 +59,6 @@ pub fn flattening_window_title_1_13(
 	Ok(legacy_title(&src.window_title))
 }
 
-type Properties = b::command_node_extra_node_data_v2_properties::Ty;
-
-pub fn flattening_declare_commands_1_13(
-	p: c::play_to_client_packet_declare_commands::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_declare_commands::Ty> {
-	let nodes = p
-		.nodes
-		.into_iter()
-		.map(|mut n| {
-			if let b::command_node_extra_node_data::Ty::V2(arg) = &mut n.extra_node_data {
-				let (parser, properties) = match arg.parser.as_str() {
-					"minecraft:column_pos" => ("minecraft:vec2", Properties::MinecraftVec2),
-					"minecraft:dimension" => (
-						"brigadier:string",
-						Properties::BrigadierString(b::command_node_extra_node_data_v2_properties_brigadier_string::Ty::SingleWord),
-					),
-					_ => return n,
-				};
-				arg.parser = parser.to_owned();
-				arg.properties = properties;
-			}
-			n
-		})
-		.collect();
-	Ok(b::play_to_client_packet_declare_commands::Ty {
-		nodes,
-		root_index: p.root_index,
-	})
-}
-
 fn custom_stat_later(id: i32) -> Option<i32> {
 	match id {
 		0..=21 => Some(id),

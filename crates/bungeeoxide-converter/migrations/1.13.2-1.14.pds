@@ -1,5 +1,12 @@
 updated(slot, up: custom(village_slot_1_14), down: custom(village_slot_1_13_2));
-updated(command_node, up: custom(village_command_node_1_14), down: custom(village_command_node_1_13_2));
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			converted(parser, up: match(./parser) { "minecraft:nbt" => "minecraft:nbt_compound_tag"; $v => ./$v; }, down: match(./parser) { "minecraft:nbt_compound_tag" => "minecraft:nbt"; "minecraft:nbt_tag" => "brigadier:string"; "minecraft:time" => "brigadier:integer"; $v => ./$v; });
+			converted(properties, up: match(./parser) { "minecraft:nbt" => minecraft_nbt_compound_tag; _ => ./properties; }, down: match(./parser) { "minecraft:nbt_compound_tag" => minecraft_nbt; "minecraft:nbt_tag" => (brigadier_string: GREEDY_PHRASE); "minecraft:time" => (brigadier_integer: (flags: (unused: 0, max_present: 0, min_present: 1), min: (v1: 0), max: (default: 0))); _ => ./properties; });
+		};
+	};
+};
 
 namespace(play) {
 	namespace(toClient) {
@@ -31,10 +38,37 @@ namespace(play) {
 			added(update_view_distance, down: drop);
 			added(update_view_position, down: drop);
 			updated(declare_recipes) {
-				updated(items, up: custom(village_recipe_1_14), down: custom(village_recipe_1_13_2));
+				updated(items) {
+					converted(type, up: match(./data) { (default: $type) => drop; _ => "minecraft:" .. strip(./type, "minecraft:"); }, down: match(./data) { (default: $type) => drop; _ => strip(./type, "minecraft:"); });
+					updated(data) {
+						renamed(crafting_shaped, to: minecraft_crafting_shaped);
+						renamed(crafting_shapeless, to: minecraft_crafting_shapeless);
+						renamed(smelting, to: minecraft_smelting);
+						renamed(crafting_special_banneraddpattern, to: minecraft_crafting_special_banneraddpattern);
+						renamed(crafting_special_repairitem, to: minecraft_crafting_special_repairitem);
+						renamed(crafting_special_armordye, to: minecraft_crafting_special_armordye);
+						renamed(crafting_special_bannerduplicate, to: minecraft_crafting_special_bannerduplicate);
+						renamed(crafting_special_bookcloning, to: minecraft_crafting_special_bookcloning);
+						renamed(crafting_special_firework_rocket, to: minecraft_crafting_special_firework_rocket);
+						renamed(crafting_special_firework_star, to: minecraft_crafting_special_firework_star);
+						renamed(crafting_special_firework_star_fade, to: minecraft_crafting_special_firework_star_fade);
+						renamed(crafting_special_mapcloning, to: minecraft_crafting_special_mapcloning);
+						renamed(crafting_special_mapextending, to: minecraft_crafting_special_mapextending);
+						renamed(crafting_special_shielddecoration, to: minecraft_crafting_special_shielddecoration);
+						renamed(crafting_special_shulkerboxcoloring, to: minecraft_crafting_special_shulkerboxcoloring);
+						renamed(crafting_special_tippedarrow, to: minecraft_crafting_special_tippedarrow);
+						converted(minecraft_crafting_special_banneraddpattern, up: drop);
+						converted(minecraft_crafting_special_repairitem, up: drop);
+						added(minecraft_blasting, down: drop);
+						added(minecraft_campfire_cooking, down: drop);
+						added(minecraft_crafting_special_suspiciousstew, down: drop);
+						added(minecraft_smoking, down: drop);
+						added(minecraft_stonecutting, down: drop);
+					};
+				};
 			};
 			updated(statistics) {
-				updated(items, up: custom(village_statistic_1_14), down: custom(village_statistic_1_13_2));
+				updated(items, both: custom(village_statistic));
 			};
 		};
 

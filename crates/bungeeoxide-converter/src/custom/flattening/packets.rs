@@ -9,7 +9,7 @@ use super::text::{
 };
 use super::wire::{Reader, put as put_value, put_string, put_varint};
 use super::world::{item_of_legacy, sound_name_down};
-use crate::custom::ids::{ItemId, LegacyItem};
+use crate::custom::ids::ItemId;
 use crate::generated::convert::v1_9::legacy_item_id::LegacyItemId;
 use crate::generated::convert::{RegistryKey, Root, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
@@ -1896,18 +1896,8 @@ fn member_name(name: String) -> String {
 		.collect()
 }
 
-pub fn flattening_score_name_1_13(
-	src: &a::play_to_client_packet_scoreboard_score::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(member_name(src.item_name.clone()))
-}
-
-pub fn flattening_player_name_1_13(
-	src: &a::play_to_client_packet_player_info_data_items_anon_add_player::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(member_name(src.name.clone()))
+pub fn flattening_member_name(name: String, _cx: &mut Session) -> Result<String> {
+	Ok(member_name(name))
 }
 
 type Mode13 = b::play_to_client_packet_teams_mode::Ty;
@@ -1994,14 +1984,6 @@ pub fn flattening_team_update_1_13(
 	}))
 }
 
-pub fn flattening_team_join_1_13(players: Vec<String>, _cx: &mut Session) -> Result<Mode13> {
-	Ok(Mode13::V3(players.into_iter().map(member_name).collect()))
-}
-
-pub fn flattening_team_leave_1_13(players: Vec<String>, _cx: &mut Session) -> Result<Mode13> {
-	Ok(Mode13::V4(players.into_iter().map(member_name).collect()))
-}
-
 pub fn flattening_team_create_1_12_2(
 	p: b::play_to_client_packet_teams_mode_v0::Ty,
 	_cx: &mut Session,
@@ -2035,80 +2017,18 @@ pub fn flattening_team_update_1_12_2(
 	}))
 }
 
-type Objective13 = b::play_to_client_packet_scoreboard_objective_action::Ty;
-type Objective12 = a::play_to_client_packet_scoreboard_objective_action::Ty;
-
-fn objective_type(t: &str) -> i32 {
-	(t == "hearts") as i32
+pub fn flattening_objective_text_1_13(text: String, _cx: &mut Session) -> Result<String> {
+	Ok(legacy_to_json(&text, false))
 }
 
-fn objective_type_down(t: i32) -> String {
-	if t == 1 { "hearts" } else { "integer" }.to_owned()
-}
-
-pub fn flattening_objective_create_1_13(
-	p: a::play_to_client_packet_scoreboard_objective_action_v0::Ty,
-	_cx: &mut Session,
-) -> Result<Objective13> {
-	Ok(Objective13::V0(
-		b::play_to_client_packet_scoreboard_objective_action_v0::Ty {
-			display_text: legacy_to_json(&p.display_text, false),
-			r#type: objective_type(&p.r#type),
-		},
-	))
-}
-
-pub fn flattening_objective_update_1_13(
-	p: a::play_to_client_packet_scoreboard_objective_action_v2::Ty,
-	_cx: &mut Session,
-) -> Result<Objective13> {
-	Ok(Objective13::V2(
-		b::play_to_client_packet_scoreboard_objective_action_v2::Ty {
-			display_text: legacy_to_json(&p.display_text, false),
-			r#type: objective_type(&p.r#type),
-		},
-	))
-}
-
-pub fn flattening_objective_create_1_12_2(
-	p: b::play_to_client_packet_scoreboard_objective_action_v0::Ty,
-	_cx: &mut Session,
-) -> Result<Objective12> {
-	Ok(Objective12::V0(
-		a::play_to_client_packet_scoreboard_objective_action_v0::Ty {
-			display_text: truncate_legacy(&json_to_legacy(&p.display_text), 'f', 32, false),
-			r#type: objective_type_down(p.r#type),
-		},
-	))
-}
-
-pub fn flattening_objective_update_1_12_2(
-	p: b::play_to_client_packet_scoreboard_objective_action_v2::Ty,
-	_cx: &mut Session,
-) -> Result<Objective12> {
-	Ok(Objective12::V2(
-		a::play_to_client_packet_scoreboard_objective_action_v2::Ty {
-			display_text: truncate_legacy(&json_to_legacy(&p.display_text), 'f', 32, false),
-			r#type: objective_type_down(p.r#type),
-		},
-	))
+pub fn flattening_objective_text_1_12_2(text: String, _cx: &mut Session) -> Result<String> {
+	Ok(truncate_legacy(&json_to_legacy(&text), 'f', 32, false))
 }
 
 const RECIPE: &str = "pds2:legacy_";
 
-fn recipe_up(id: i32) -> String {
-	format!("{RECIPE}{id}")
-}
-
 fn recipe_down(id: &str) -> Option<i32> {
 	id.strip_prefix(RECIPE)?.parse().ok()
-}
-
-pub fn flattening_recipe_list_1_13(
-	src: &a::play_to_client_packet_unlock_recipes::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<String>> {
-	Ok(src.recipes1.iter().copied().map(recipe_up).collect())
 }
 
 fn recipes_down(ids: &[String]) -> Result<Vec<i32>> {
@@ -2124,15 +2044,6 @@ pub fn flattening_recipe_list_1_12_2(
 	recipes_down(&src.recipes1)
 }
 
-pub fn flattening_recipe_init_1_13(
-	ids: Vec<i32>,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_unlock_recipes_recipes2::Ty> {
-	Ok(b::play_to_client_packet_unlock_recipes_recipes2::Ty::V0(
-		ids.into_iter().map(recipe_up).collect(),
-	))
-}
-
 pub fn flattening_recipe_init_1_12_2(
 	ids: Vec<String>,
 	_cx: &mut Session,
@@ -2140,13 +2051,6 @@ pub fn flattening_recipe_init_1_12_2(
 	Ok(a::play_to_client_packet_unlock_recipes_recipes2::Ty::V0(
 		recipes_down(&ids)?,
 	))
-}
-
-pub fn flattening_ghost_recipe_1_13(
-	src: &a::play_to_client_packet_craft_recipe_response::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(recipe_up(src.recipe))
 }
 
 pub fn flattening_ghost_recipe_1_12_2(

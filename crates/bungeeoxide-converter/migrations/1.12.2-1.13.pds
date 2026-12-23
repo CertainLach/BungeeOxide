@@ -97,7 +97,7 @@ namespace(play) {
 
 		updated(packet_map) {
 			updated(icons) {
-				updated(items, up: (type: varint(u8(./directionAndType) / 16), x: ./x, z: ./z, direction: u8(./directionAndType) % 16, displayName: none), down: custom(flattening_map_icon_1_12_2));
+				updated(items, up: (type: varint(u8(./directionAndType) / 16), x: ./x, z: ./z, direction: u8(./directionAndType) % 16, displayName: none), down: match(bool(./type >= 0 && ./type <= 9)) { true => (directionAndType: i8(./type * 16 + varint(./direction % 16)), x: ./x, z: ./z); false => drop; });
 			};
 		};
 
@@ -105,20 +105,30 @@ namespace(play) {
 			updated(mode) {
 				converted(v0, up: custom(flattening_team_create_1_13), down: custom(flattening_team_create_1_12_2));
 				converted(v2, up: custom(flattening_team_update_1_13), down: custom(flattening_team_update_1_12_2));
-				converted(v3, up: custom(flattening_team_join_1_13));
-				converted(v4, up: custom(flattening_team_leave_1_13));
+				updated(v3) {
+					updated(items, up: custom(flattening_member_name));
+				};
+				updated(v4) {
+					updated(items, up: custom(flattening_member_name));
+				};
 			};
 		};
 
 		updated(packet_scoreboard_objective) {
 			updated(action) {
-				converted(v0, up: custom(flattening_objective_create_1_13), down: custom(flattening_objective_create_1_12_2));
-				converted(v2, up: custom(flattening_objective_update_1_13), down: custom(flattening_objective_update_1_12_2));
+				updated(v0) {
+					updated(displayText, up: custom(flattening_objective_text_1_13), down: custom(flattening_objective_text_1_12_2));
+					converted(type, up: match(./type) { "hearts" => 1; _ => 0; }, down: match(./type) { 1 => "hearts"; _ => "integer"; });
+				};
+				updated(v2) {
+					updated(displayText, up: custom(flattening_objective_text_1_13), down: custom(flattening_objective_text_1_12_2));
+					converted(type, up: match(./type) { "hearts" => 1; _ => 0; }, down: match(./type) { 1 => "hearts"; _ => "integer"; });
+				};
 			};
 		};
 
 		updated(packet_scoreboard_score) {
-			converted(itemName, up: custom(flattening_score_name_1_13));
+			updated(itemName, up: custom(flattening_member_name));
 		};
 
 		updated(packet_player_info) {
@@ -127,7 +137,7 @@ namespace(play) {
 					converted(uuid, down: custom(flattening_player_uuid_1_12_2));
 					updated(ANON) {
 						updated(add_player) {
-							converted(name, up: custom(flattening_player_name_1_13));
+							updated(name, up: custom(flattening_member_name));
 						};
 					};
 				};
@@ -137,9 +147,9 @@ namespace(play) {
 		updated(packet_unlock_recipes) {
 			added(smeltingBookOpen, up: false);
 			added(filteringSmeltable, up: false);
-			converted(recipes1, up: custom(flattening_recipe_list_1_13), down: custom(flattening_recipe_list_1_12_2));
+			converted(recipes1, up: for(./recipes1) { $id => "pds2:legacy_" .. ./$id; }, down: custom(flattening_recipe_list_1_12_2));
 			updated(recipes2) {
-				converted(v0, up: custom(flattening_recipe_init_1_13), down: custom(flattening_recipe_init_1_12_2));
+				converted(v0, up: for(self) { $id => "pds2:legacy_" .. ./$id; }, down: custom(flattening_recipe_init_1_12_2));
 			};
 		};
 
@@ -148,7 +158,7 @@ namespace(play) {
 		};
 
 		updated(packet_craft_recipe_response) {
-			converted(recipe, up: custom(flattening_ghost_recipe_1_13), down: custom(flattening_ghost_recipe_1_12_2));
+			converted(recipe, up: "pds2:legacy_" .. ./recipe, down: custom(flattening_ghost_recipe_1_12_2));
 		};
 	};
 };
