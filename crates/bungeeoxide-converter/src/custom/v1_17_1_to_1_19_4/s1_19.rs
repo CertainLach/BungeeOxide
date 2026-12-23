@@ -391,7 +391,9 @@ pub fn caves_spawn_entity_down_1_18_2(
 	let name = RegistryKey::EntityType
 		.name_of(NEW, p.r#type.0)
 		.ok_or(Error::Dropped)?;
-	let category = registry::entity_category(NEW, p.r#type.0 as u32).unwrap_or("other");
+	let category = RegistryKey::EntityType
+		.category(NEW, p.r#type.0 as u32)
+		.unwrap_or("other");
 	let ty = RegistryKey::EntityType
 		.remap_id(NEW, OLD, p.r#type.0)
 		.ok_or(Error::Dropped)?;

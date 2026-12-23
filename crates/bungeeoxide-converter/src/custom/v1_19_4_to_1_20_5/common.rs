@@ -42,10 +42,10 @@ pub fn reply<T, E: std::fmt::Debug>(
 }
 
 pub fn meta_index(version: Version, kind: &str, key: &str) -> Option<u8> {
-	let id = RegistryKey::EntityType.list(version)?.id(kind)?;
-	registry::entity_metadata_keys(version, id)?
+	RegistryKey::EntityType
+		.metadata_keys(version, kind)?
 		.iter()
-		.position(|k| k == key)
+		.position(|k| *k == key)
 		.map(|i| i as u8)
 }
 
@@ -312,8 +312,7 @@ pub fn meta_key(
 	};
 	let keys = |version: Version| {
 		let kind = translate(RegistryKey::EntityType, from, version, &kind);
-		let id = RegistryKey::EntityType.list(version)?.id(kind)?;
-		registry::entity_metadata_keys(version, id)
+		RegistryKey::EntityType.metadata_keys(version, kind)
 	};
 	let (Some(a), Some(b)) = (keys(from), keys(to)) else {
 		return Some(key);
@@ -325,8 +324,8 @@ pub fn meta_key(
 	let name = renames
 		.iter()
 		.find(|(old, new)| if up { old == name } else { new == name })
-		.map_or(name.as_str(), |(old, new)| if up { new } else { old });
-	b.iter().position(|k| k == name).map(|i| i as u8)
+		.map_or(*name, |(old, new)| if up { new } else { old });
+	b.iter().position(|k| *k == name).map(|i| i as u8)
 }
 
 pub fn effect_name(version: Version, id: i32) -> Option<String> {

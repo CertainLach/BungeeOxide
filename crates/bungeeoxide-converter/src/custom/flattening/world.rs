@@ -2,9 +2,7 @@ use super::blocks::{
 	FLAT, OLD, item_earlier, item_later, new_items, packed_of_state, state_earlier, state_later,
 	state_of_packed,
 };
-use super::items::{
-	item_down, item_up, legacy_item_name, legacy_of_item, slot_earlier, slot_later,
-};
+use super::items::{item_down, item_up, legacy_item, legacy_of_item, slot_earlier, slot_later};
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
@@ -431,9 +429,7 @@ pub(super) fn item_of_legacy(id: i32) -> Vec<i32> {
 	}
 	let mut out: Vec<i32> = Vec::new();
 	for meta in 0..16 {
-		if let Some(n) =
-			legacy_item_name(id as u16, meta).and_then(|n| names.id(super::blocks::base(n)))
-		{
+		if let Some(n) = legacy_item(id as i16, meta) {
 			if !out.contains(&(n as i32)) {
 				out.push(n as i32);
 			}

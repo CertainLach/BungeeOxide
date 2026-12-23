@@ -9,6 +9,7 @@ use super::blocks::{
 	raw_of_state, state_of_raw,
 };
 use super::connect::{self, Columns, block_name, prop};
+use super::items::legacy_item;
 use super::nbtx::{children, invert_colors, root};
 use super::text::legacy_to_json;
 use super::wire::{Reader, put_varint};
@@ -254,11 +255,13 @@ fn pot_content(te: &[Entry]) -> u32 {
 	let Some(item) = item.and_then(|i| u16::try_from(i).ok()) else {
 		return empty;
 	};
-	let name = u8::try_from(data)
+	let plant = i16::try_from(data)
 		.ok()
-		.and_then(|d| registry::legacy_item(item, d))
-		.or_else(|| registry::legacy_item(item, 0));
-	name.and_then(|n| default(&format!("potted_{}", super::blocks::base(n))))
+		.and_then(|d| legacy_item(item as i16, d))
+		.or_else(|| legacy_item(item as i16, 0));
+	plant
+		.and_then(|id| super::blocks::new_items().name(id))
+		.and_then(|n| default(&format!("potted_{n}")))
 		.unwrap_or(empty)
 }
 

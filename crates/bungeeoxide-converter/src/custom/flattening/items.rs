@@ -3,8 +3,11 @@ use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
-use super::blocks::{OLD, item_earlier, item_later, legacy_of_block, new_items, state_of_raw};
+use super::blocks::{
+	OLD, flattening, item_earlier, item_later, legacy_of_block, new_items, state_of_raw, substitute,
+};
 use super::connect::block_name;
+use super::entities::entity_wire_name;
 use super::nbtx::{self, children, root};
 use super::text::{json_to_legacy, legacy_to_json};
 use super::wire::{Reader, put as put_value};
@@ -37,13 +40,11 @@ fn strip(s: &str) -> &str {
 	s.strip_prefix("minecraft:").unwrap_or(s)
 }
 
-pub(super) fn legacy_item_name(id: u16, meta: u8) -> Option<&'static str> {
-	registry::legacy_item(id, meta)
-}
-
-fn legacy_item(id: i16, damage: i16) -> Option<u32> {
-	let meta = u8::try_from(damage).ok()?;
-	legacy_item_name(u16::try_from(id).ok()?, meta).and_then(item_named)
+pub(super) fn legacy_item(id: i16, damage: i16) -> Option<u32> {
+	let key = (id as u16, damage as u16);
+	let pairs = flattening(RegistryKey::Item).pairs;
+	let at = pairs.binary_search_by_key(&key, |(id, meta, _)| (*id, *meta));
+	Some(pairs[at.ok()?].2.into())
 }
 
 fn item_named(name: &str) -> Option<u32> {
@@ -54,21 +55,13 @@ pub(super) fn legacy_of_item(id: u32) -> Option<(i16, i16)> {
 	static TABLE: OnceLock<HashMap<u32, (i16, i16)>> = OnceLock::new();
 	TABLE
 		.get_or_init(|| {
-			new_items()
-				.iter()
-				.filter_map(|(id, name)| {
-					let (old, meta) = registry::legacy_item_of(&format!("minecraft:{name}"))?;
-					Some((id, (old as i16, meta as i16)))
-				})
+			let pairs = flattening(RegistryKey::Item).pairs.iter().rev();
+			pairs
+				.map(|(old, meta, id)| (u32::from(*id), (*old as i16, *meta as i16)))
 				.collect()
 		})
 		.get(&id)
 		.copied()
-}
-
-pub(super) fn flat_item(id: u32) -> Option<u32> {
-	let id = i16::try_from(id).ok()?;
-	(0..16).find_map(|meta| legacy_item(id, meta))
 }
 
 pub(super) fn legacy_id(id: u32) -> Option<u32> {
@@ -77,9 +70,7 @@ pub(super) fn legacy_id(id: u32) -> Option<u32> {
 }
 
 fn substitute_of_item(id: u32) -> Option<(i16, i16)> {
-	let name = new_items().name(id)?;
-	let substitute = registry::conversions::target("items", super::blocks::FLAT, OLD, name)?;
-	legacy_of_item(new_items().id(substitute)?)
+	legacy_of_item(substitute(RegistryKey::Item, id)?)
 }
 
 fn pretty(name: &str) -> String {
@@ -108,7 +99,7 @@ fn spawn_egg(tag: &mut Vec<Entry>, damage: i16) -> u32 {
 			.map(str::to_owned)
 	});
 	let Some(egg) = entity
-		.and_then(|e| registry::translate("entities", OLD, super::blocks::FLAT, &e))
+		.and_then(|e| entity_wire_name(OLD, super::blocks::FLAT, &e))
 		.and_then(|egg| item_named(&format!("{egg}_spawn_egg")))
 	else {
 		return bat();
@@ -137,13 +128,14 @@ fn enchantments_up(list: &mut Payload) {
 	let Some(entries) = list.compounds_mut() else {
 		return;
 	};
-	let names = registry::names(OLD, "enchantments");
 	for e in entries.iter_mut() {
 		let id = e.field("id").and_then(Payload::to_i32).unwrap_or(0);
-		let name = names.and_then(|n| n.name(id as u32)).map_or_else(
-			|| format!("{LEGACY_ENCHANTMENT}{id}"),
-			|n| format!("minecraft:{n}"),
-		);
+		let name = RegistryKey::Enchantment
+			.wire_name(OLD, id as u32)
+			.map_or_else(
+				|| format!("{LEGACY_ENCHANTMENT}{id}"),
+				|n| format!("minecraft:{n}"),
+			);
 		e.put("id", Payload::String(name));
 		let lvl = e.field("lvl").and_then(Payload::to_i32).unwrap_or(0);
 		e.put("lvl", Payload::Short(lvl as i16));
@@ -154,7 +146,6 @@ fn enchantments_down(list: &mut Payload) -> Vec<Vec<Entry>> {
 	let Some(entries) = list.compounds_mut() else {
 		return Vec::new();
 	};
-	let names = registry::names(OLD, "enchantments");
 	let mut unknown = Vec::new();
 	entries.retain_mut(|e| {
 		let id = e
@@ -164,7 +155,7 @@ fn enchantments_down(list: &mut Payload) -> Vec<Vec<Entry>> {
 			.unwrap_or_default();
 		let old = match id.strip_prefix(LEGACY_ENCHANTMENT) {
 			Some(n) => n.parse().ok(),
-			None => names.and_then(|n| n.id(strip(&id))),
+			None => RegistryKey::Enchantment.wire_id(OLD, &id),
 		};
 		let Some(old) = old else {
 			unknown.push(e.clone());
@@ -409,8 +400,7 @@ pub(super) fn item_down(id: i16, nbt: Option<Entry>) -> (i16, i16, Option<Entry>
 			let name = new_items().name(id.max(0) as u32).unwrap_or("stone");
 			match name.strip_suffix("_spawn_egg") {
 				Some(egg) => {
-					let entity = registry::translate("entities", super::blocks::FLAT, OLD, egg)
-						.unwrap_or(egg);
+					let entity = entity_wire_name(super::blocks::FLAT, OLD, egg).unwrap_or(egg);
 					let mut entity_tag = match tag.take("EntityTag") {
 						Some(Payload::Compound(c)) => c,
 						_ => Vec::new(),

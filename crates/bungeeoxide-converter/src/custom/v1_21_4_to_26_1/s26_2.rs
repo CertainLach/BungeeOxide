@@ -336,7 +336,7 @@ pub fn late_object_data_up_26_2(
 	cx: &mut Session,
 ) -> Result<i32> {
 	let data = object_data_up_26_2(v, cx)?;
-	let projectile = crate::registry::entity_category(Version::V26_1, v.r#type.0.max(0) as u32)
+	let projectile = RegistryKey::EntityType.category(Version::V26_1, v.r#type.0.max(0) as u32)
 		== Some("projectile");
 	Ok(if projectile { fake(cx, data) } else { data })
 }
@@ -351,12 +351,9 @@ fn targets_entity(cx: &mut Session) -> bool {
 		return false;
 	};
 	let key = meta(cx).key as usize;
-	let field = RegistryKey::EntityType
-		.list(Version::V26_1)
-		.and_then(|n| n.id(&entity))
-		.and_then(|id| crate::registry::entity_metadata_keys(Version::V26_1, id))
-		.and_then(|keys| keys.get(key));
-	field.is_some_and(|f| ENTITY_TARGETS.contains(&(entity.as_str(), f.as_str())))
+	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, &entity);
+	keys.and_then(|keys| keys.get(key).copied())
+		.is_some_and(|field| ENTITY_TARGETS.contains(&(entity.as_str(), field)))
 }
 
 pub fn late_meta_target_up_26_2(

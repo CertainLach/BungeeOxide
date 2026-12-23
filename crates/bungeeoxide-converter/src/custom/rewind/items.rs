@@ -1,7 +1,7 @@
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use crate::custom::ids::{LegacyItem, replaced_item};
-use crate::generated::convert::{Version, v1_8};
+use crate::generated::convert::{RegistryKey, Version, v1_8};
 use crate::registry::{self, numeric};
 
 pub(super) type Slot = v1_8::slot::Ty;
@@ -124,11 +124,11 @@ fn potion_name(damage: i16) -> &'static str {
 }
 
 pub(super) fn mob_name(version: Version, id: u32) -> Option<&'static str> {
-	registry::names(version, "entities")?.name(id)
+	RegistryKey::EntityType.wire_name(version, id)
 }
 
 pub(super) fn mob_id(version: Version, name: &str) -> Option<u32> {
-	registry::names(version, "entities")?.id(name)
+	RegistryKey::EntityType.wire_id(version, name)
 }
 
 fn mark_key(newer: Version) -> String {
@@ -136,8 +136,8 @@ fn mark_key(newer: Version) -> String {
 }
 
 fn pretty(version: Version, id: i16) -> String {
-	let name = registry::names(version, "items")
-		.and_then(|n| n.name(id as u32))
+	let name = RegistryKey::Item
+		.wire_name(version, id as u32)
 		.unwrap_or("item");
 	name.split('_')
 		.map(|w| {

@@ -4,7 +4,7 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Paylo
 
 use super::text;
 use crate::custom::ids::{LegacyItem, replaced_item};
-use crate::generated::convert::{Version, v1_7, v1_8};
+use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
 use crate::registry::{self, numeric};
 use crate::session::Session;
@@ -55,8 +55,8 @@ pub(super) fn decompress(data: &Option<Vec<u8>>) -> Result<Option<Entry>> {
 }
 
 fn pretty(id: i16) -> String {
-	let name = registry::names(Version::V1_8, "items")
-		.and_then(|n| n.name(id as u32))
+	let name = RegistryKey::Item
+		.wire_name(Version::V1_8, id as u32)
 		.unwrap_or("item");
 	name.split('_')
 		.map(|w| {
@@ -202,9 +202,7 @@ pub(super) fn flower_pot_1_7(tag: &mut Option<Entry>) {
 		return;
 	};
 	if let Some(Payload::String(name)) = c.field("Item") {
-		let id = registry::names(Version::V1_8, "items")
-			.and_then(|n| n.id(name))
-			.unwrap_or(0);
+		let id = RegistryKey::Item.wire_id(Version::V1_8, name).unwrap_or(0);
 		let id = item_1_7(id as i16, 0).map_or(id as i32, |(i, _)| i as i32);
 		c.put_last("Item", Payload::Int(id));
 	}
@@ -219,8 +217,8 @@ pub(super) fn flower_pot_1_8(tag: &mut Option<Entry>) {
 		return;
 	};
 	if let Some(Payload::Int(id)) = c.field("Item") {
-		let name = registry::names(Version::V1_8, "items")
-			.and_then(|n| n.name(*id as u32))
+		let name = RegistryKey::Item
+			.wire_name(Version::V1_8, *id as u32)
 			.unwrap_or("air");
 		c.put_last("Item", Payload::String(format!("minecraft:{name}")));
 	}

@@ -939,11 +939,8 @@ fn mannequin_metadata(
 
 fn is_custom_name(key: u8) -> bool {
 	RegistryKey::EntityType
-		.list(Version::V1_21_9)
-		.and_then(|n| n.id("mannequin"))
-		.and_then(|id| crate::registry::entity_metadata_keys(Version::V1_21_9, id))
-		.and_then(|keys| keys.get(key as usize))
-		.is_some_and(|k| k == "custom_name")
+		.metadata_keys(Version::V1_21_9, "mannequin")
+		.is_some_and(|keys| keys.get(key as usize) == Some(&"custom_name"))
 }
 
 fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {

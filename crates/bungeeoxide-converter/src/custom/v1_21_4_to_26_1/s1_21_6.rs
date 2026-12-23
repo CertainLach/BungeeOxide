@@ -319,9 +319,8 @@ text_down!(b => a, text::undialog, {
 
 fn living(name: &str) -> bool {
 	RegistryKey::EntityType
-		.list(Version::V1_21_6)
-		.and_then(|n| crate::registry::entity_metadata_keys(Version::V1_21_6, n.id(name)?))
-		.is_some_and(|keys| keys.iter().any(|f| f == "living_entity_flags"))
+		.metadata_keys(Version::V1_21_6, name)
+		.is_some_and(|keys| keys.contains(&"living_entity_flags"))
 }
 
 pub fn late_spawn_entity_down_1_21_5(

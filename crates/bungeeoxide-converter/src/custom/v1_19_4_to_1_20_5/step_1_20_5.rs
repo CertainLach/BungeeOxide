@@ -226,9 +226,8 @@ fn entry_bytes(key: u8, ty: i32, payload: &[u8]) -> Vec<u8> {
 	out
 }
 
-fn keys(version: Version, kind: &str) -> Option<&'static [String]> {
-	let id = RegistryKey::EntityType.list(version)?.id(kind)?;
-	crate::registry::entity_metadata_keys(version, id)
+fn keys(version: Version, kind: &str) -> Option<Vec<&'static str>> {
+	RegistryKey::EntityType.metadata_keys(version, kind)
 }
 
 fn effect_particles(color: i32) -> Result<Vec<u8>> {
@@ -314,8 +313,8 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 	)
 	.unwrap_or_default();
 	let source_keys = keys(OLD, &kind).unwrap_or_default();
-	let name_of = |key: u8| source_keys.get(key as usize).map(String::as_str);
-	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
+	let name_of = |key: u8| source_keys.get(key as usize).copied();
+	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
 	let cloud_color = p
 		.metadata
 		.iter()
@@ -433,10 +432,10 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 		common::translate(RegistryKey::EntityType, NEW, OLD, &kind),
 	)
 	.unwrap_or_default();
-	let key_of = |name: &str| target_keys.iter().position(|k| k == name).map(|i| i as u8);
+	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
 	let mut out = Vec::with_capacity(p.metadata.len());
 	for e in p.metadata {
-		let name = source_keys.get(e.key as usize).map(String::as_str);
+		let name = source_keys.get(e.key as usize).copied();
 		let target = match name {
 			Some("effect_particles") => "effect_color",
 			Some(n) => n,

@@ -4351,6 +4351,332 @@ pub static ITEM: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxid
 
 pub use ::bungeeoxide_minecraft_v1_14::registry::MOB_EFFECT;
 
+pub static ENTITY_TYPE_AREA_EFFECT_CLOUD: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_ARMOR_STAND: Nbt = Nbt::Compound(&[("category", Nbt::String("living"))]);
+
+pub static ENTITY_TYPE_ARROW: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_AXOLOTL: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_BAT: Nbt = Nbt::Compound(&[("category", Nbt::String("ambient"))]);
+
+pub static ENTITY_TYPE_BEE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_BLAZE: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_BOAT: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_CAT: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_CAVE_SPIDER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_CHICKEN: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_COD: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_COW: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_CREEPER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_DOLPHIN: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_DONKEY: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_DRAGON_FIREBALL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_DROWNED: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ELDER_GUARDIAN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_END_CRYSTAL: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_ENDERMAN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ENDERMITE: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_EVOKER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_EVOKER_FANGS: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_EXPERIENCE_ORB: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_EYE_OF_ENDER: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_FALLING_BLOCK: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_FIREWORK_ROCKET: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_FOX: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_GIANT: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_GLOW_ITEM_FRAME: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_GLOW_SQUID: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_GOAT: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_GUARDIAN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_HOGLIN: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_HORSE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_HUSK: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ILLUSIONER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ITEM: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_ITEM_FRAME: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_FIREBALL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_LEASH_KNOT: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_LIGHTNING_BOLT: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_LLAMA: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_LLAMA_SPIT: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_MARKER: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_CHEST_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_COMMAND_BLOCK_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_FURNACE_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_HOPPER_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_SPAWNER_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_TNT_MINECART: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_MULE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_MOOSHROOM: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_OCELOT: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_PAINTING: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_PANDA: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_PARROT: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_PIG: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_PIGLIN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_PIGLIN_BRUTE: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_PILLAGER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_POLAR_BEAR: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_TNT: Nbt = Nbt::Compound(&[("category", Nbt::String("other"))]);
+
+pub static ENTITY_TYPE_PUFFERFISH: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_RABBIT: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_RAVAGER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_SALMON: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_SHEEP: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_SHULKER_BULLET: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_SILVERFISH: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_SKELETON: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_SKELETON_HORSE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_SMALL_FIREBALL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_SNOWBALL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_SPECTRAL_ARROW: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_SPIDER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_SQUID: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_STRAY: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_STRIDER: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_EGG: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_ENDER_PEARL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_EXPERIENCE_BOTTLE: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_POTION: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_TRIDENT: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_TRADER_LLAMA: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_TROPICAL_FISH: Nbt = Nbt::Compound(&[("category", Nbt::String("water_creature"))]);
+
+pub static ENTITY_TYPE_TURTLE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_VEX: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_VILLAGER: Nbt = Nbt::Compound(&[("category", Nbt::String("passive"))]);
+
+pub static ENTITY_TYPE_VINDICATOR: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_WANDERING_TRADER: Nbt = Nbt::Compound(&[("category", Nbt::String("passive"))]);
+
+pub static ENTITY_TYPE_WITCH: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_WITHER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_WITHER_SKELETON: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_WITHER_SKULL: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_WOLF: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_ZOGLIN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ZOMBIE: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ZOMBIE_HORSE: Nbt = Nbt::Compound(&[("category", Nbt::String("animal"))]);
+
+pub static ENTITY_TYPE_ZOMBIE_VILLAGER: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_ZOMBIFIED_PIGLIN: Nbt = Nbt::Compound(&[("category", Nbt::String("hostile"))]);
+
+pub static ENTITY_TYPE_PLAYER: Nbt = Nbt::Compound(&[("category", Nbt::String("player"))]);
+
+pub static ENTITY_TYPE_FISHING_BOBBER: Nbt = Nbt::Compound(&[("category", Nbt::String("projectile"))]);
+
+pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
+	(0, &ENTITY_TYPE_AREA_EFFECT_CLOUD),
+	(1, &ENTITY_TYPE_ARMOR_STAND),
+	(2, &ENTITY_TYPE_ARROW),
+	(3, &ENTITY_TYPE_AXOLOTL),
+	(4, &ENTITY_TYPE_BAT),
+	(5, &ENTITY_TYPE_BEE),
+	(6, &ENTITY_TYPE_BLAZE),
+	(7, &ENTITY_TYPE_BOAT),
+	(8, &ENTITY_TYPE_CAT),
+	(9, &ENTITY_TYPE_CAVE_SPIDER),
+	(10, &ENTITY_TYPE_CHICKEN),
+	(11, &ENTITY_TYPE_COD),
+	(12, &ENTITY_TYPE_COW),
+	(13, &ENTITY_TYPE_CREEPER),
+	(14, &ENTITY_TYPE_DOLPHIN),
+	(15, &ENTITY_TYPE_DONKEY),
+	(16, &ENTITY_TYPE_DRAGON_FIREBALL),
+	(17, &ENTITY_TYPE_DROWNED),
+	(18, &ENTITY_TYPE_ELDER_GUARDIAN),
+	(19, &ENTITY_TYPE_END_CRYSTAL),
+	(20, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_ENDER_DRAGON),
+	(21, &ENTITY_TYPE_ENDERMAN),
+	(22, &ENTITY_TYPE_ENDERMITE),
+	(23, &ENTITY_TYPE_EVOKER),
+	(24, &ENTITY_TYPE_EVOKER_FANGS),
+	(25, &ENTITY_TYPE_EXPERIENCE_ORB),
+	(26, &ENTITY_TYPE_EYE_OF_ENDER),
+	(27, &ENTITY_TYPE_FALLING_BLOCK),
+	(28, &ENTITY_TYPE_FIREWORK_ROCKET),
+	(29, &ENTITY_TYPE_FOX),
+	(30, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_GHAST),
+	(31, &ENTITY_TYPE_GIANT),
+	(32, &ENTITY_TYPE_GLOW_ITEM_FRAME),
+	(33, &ENTITY_TYPE_GLOW_SQUID),
+	(34, &ENTITY_TYPE_GOAT),
+	(35, &ENTITY_TYPE_GUARDIAN),
+	(36, &ENTITY_TYPE_HOGLIN),
+	(37, &ENTITY_TYPE_HORSE),
+	(38, &ENTITY_TYPE_HUSK),
+	(39, &ENTITY_TYPE_ILLUSIONER),
+	(40, &::bungeeoxide_minecraft_v1_13::registry::ENTITY_TYPE_IRON_GOLEM),
+	(41, &ENTITY_TYPE_ITEM),
+	(42, &ENTITY_TYPE_ITEM_FRAME),
+	(43, &ENTITY_TYPE_FIREBALL),
+	(44, &ENTITY_TYPE_LEASH_KNOT),
+	(45, &ENTITY_TYPE_LIGHTNING_BOLT),
+	(46, &ENTITY_TYPE_LLAMA),
+	(47, &ENTITY_TYPE_LLAMA_SPIT),
+	(48, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_MAGMA_CUBE),
+	(49, &ENTITY_TYPE_MARKER),
+	(50, &ENTITY_TYPE_MINECART),
+	(51, &ENTITY_TYPE_CHEST_MINECART),
+	(52, &ENTITY_TYPE_COMMAND_BLOCK_MINECART),
+	(53, &ENTITY_TYPE_FURNACE_MINECART),
+	(54, &ENTITY_TYPE_HOPPER_MINECART),
+	(55, &ENTITY_TYPE_SPAWNER_MINECART),
+	(56, &ENTITY_TYPE_TNT_MINECART),
+	(57, &ENTITY_TYPE_MULE),
+	(58, &ENTITY_TYPE_MOOSHROOM),
+	(59, &ENTITY_TYPE_OCELOT),
+	(60, &ENTITY_TYPE_PAINTING),
+	(61, &ENTITY_TYPE_PANDA),
+	(62, &ENTITY_TYPE_PARROT),
+	(63, &::bungeeoxide_minecraft_v1_13::registry::ENTITY_TYPE_PHANTOM),
+	(64, &ENTITY_TYPE_PIG),
+	(65, &ENTITY_TYPE_PIGLIN),
+	(66, &ENTITY_TYPE_PIGLIN_BRUTE),
+	(67, &ENTITY_TYPE_PILLAGER),
+	(68, &ENTITY_TYPE_POLAR_BEAR),
+	(69, &ENTITY_TYPE_TNT),
+	(70, &ENTITY_TYPE_PUFFERFISH),
+	(71, &ENTITY_TYPE_RABBIT),
+	(72, &ENTITY_TYPE_RAVAGER),
+	(73, &ENTITY_TYPE_SALMON),
+	(74, &ENTITY_TYPE_SHEEP),
+	(75, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_SHULKER),
+	(76, &ENTITY_TYPE_SHULKER_BULLET),
+	(77, &ENTITY_TYPE_SILVERFISH),
+	(78, &ENTITY_TYPE_SKELETON),
+	(79, &ENTITY_TYPE_SKELETON_HORSE),
+	(80, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_SLIME),
+	(81, &ENTITY_TYPE_SMALL_FIREBALL),
+	(82, &::bungeeoxide_minecraft_v1_13::registry::ENTITY_TYPE_SNOW_GOLEM),
+	(83, &ENTITY_TYPE_SNOWBALL),
+	(84, &ENTITY_TYPE_SPECTRAL_ARROW),
+	(85, &ENTITY_TYPE_SPIDER),
+	(86, &ENTITY_TYPE_SQUID),
+	(87, &ENTITY_TYPE_STRAY),
+	(88, &ENTITY_TYPE_STRIDER),
+	(89, &ENTITY_TYPE_EGG),
+	(90, &ENTITY_TYPE_ENDER_PEARL),
+	(91, &ENTITY_TYPE_EXPERIENCE_BOTTLE),
+	(92, &ENTITY_TYPE_POTION),
+	(93, &ENTITY_TYPE_TRIDENT),
+	(94, &ENTITY_TYPE_TRADER_LLAMA),
+	(95, &ENTITY_TYPE_TROPICAL_FISH),
+	(96, &ENTITY_TYPE_TURTLE),
+	(97, &ENTITY_TYPE_VEX),
+	(98, &ENTITY_TYPE_VILLAGER),
+	(99, &ENTITY_TYPE_VINDICATOR),
+	(100, &ENTITY_TYPE_WANDERING_TRADER),
+	(101, &ENTITY_TYPE_WITCH),
+	(102, &ENTITY_TYPE_WITHER),
+	(103, &ENTITY_TYPE_WITHER_SKELETON),
+	(104, &ENTITY_TYPE_WITHER_SKULL),
+	(105, &ENTITY_TYPE_WOLF),
+	(106, &ENTITY_TYPE_ZOGLIN),
+	(107, &ENTITY_TYPE_ZOMBIE),
+	(108, &ENTITY_TYPE_ZOMBIE_HORSE),
+	(109, &ENTITY_TYPE_ZOMBIE_VILLAGER),
+	(110, &ENTITY_TYPE_ZOMBIFIED_PIGLIN),
+	(111, &ENTITY_TYPE_PLAYER),
+	(112, &ENTITY_TYPE_FISHING_BOBBER),
+];
+
 pub static ENTITY_TYPE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
 	names: &[
 		78, 82, 85, 91, 139, 145, 212, 1177, 1290, 1294, 1337, 1393, 1451, 1468, 1665, 1668, 1677,
@@ -4536,6 +4862,8 @@ pub static SOUND_EVENT: ::bungeeoxide_minecraft_root::registry::Registry = ::bun
 		961, 1057, 1060, 1058, 1059, 1062, 1061, 1063, 1064, 1065, 1111, 1112,
 	],
 };
+
+pub static ENCHANTMENT_DATA: &[(u16, &Nbt)] = &[(18, &::bungeeoxide_minecraft_v1_12::registry::ENCHANTMENT_SWEEPING_EDGE)];
 
 pub use ::bungeeoxide_minecraft_v1_16::registry::ENCHANTMENT;
 

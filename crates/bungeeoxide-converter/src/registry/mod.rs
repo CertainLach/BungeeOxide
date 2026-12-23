@@ -465,20 +465,12 @@ pub fn name_table(kind: &str, from: Version, to: Version) -> Option<&'static [u3
 	table(kind_index(kind)?, from, to, || {
 		let (a, b) = (names(from, kind)?, names(to, kind)?);
 		let len = a.names.keys().max().map_or(0, |m| m + 1);
-		let flattening = matches!(kind, "blocks" | "items")
-			&& matches!(
-				(from, to),
-				(Version::V1_12_2, Version::V1_13) | (Version::V1_13, Version::V1_12_2)
-			);
 		Some(
 			(0..len)
 				.map(|id| {
 					let Some(name) = a.name(id) else {
 						return u32::MAX;
 					};
-					if flattening {
-						return crate::custom::flattened(kind, to, id).unwrap_or(u32::MAX);
-					}
 					target(kind, from, to, name)
 						.map(|t| {
 							let same = |n| {

@@ -25,18 +25,16 @@ pub fn meta_entity(cx: &mut Session, version: Version, id: i32) {
 
 pub fn fallback_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Option<Result<u8>> {
 	let name = meta(cx).entity.clone()?;
-	let id = RegistryKey::EntityType.list(from)?.id(&name)?;
-	if RegistryKey::EntityType.list(to)?.id(&name).is_some() {
+	let entity = RegistryKey::EntityType;
+	entity.list(from)?.id(&name)?;
+	if entity.list(to)?.id(&name).is_some() {
 		return None;
 	}
-	let mapped = RegistryKey::EntityType
-		.remap(from, to, id)
-		.and_then(|target| {
-			let field = crate::registry::entity_metadata_keys(from, id)?.get(key as usize)?;
-			crate::registry::entity_metadata_keys(to, target)?
-				.iter()
-				.position(|k| k == field)
-		});
+	let mapped = entity.translate(from, to, &name).and_then(|target| {
+		let field = *entity.metadata_keys(from, &name)?.get(key as usize)?;
+		let keys = entity.metadata_keys(to, target)?;
+		keys.iter().position(|k| *k == field)
+	});
 	Some(mapped.map(|i| i as u8).ok_or(Error::Dropped))
 }
 

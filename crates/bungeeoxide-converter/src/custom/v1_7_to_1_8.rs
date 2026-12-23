@@ -334,8 +334,7 @@ pub fn world_particles_1_7(
 		D::V37(d) => block("blockcrack", d),
 		D::V38(d) => block("blockdust", d),
 		D::Default(id @ 0..=34) => {
-			let names = registry::names(Version::V1_7, "particles");
-			match names.and_then(|n| n.name(*id as u32)) {
+			match RegistryKey::ParticleType.wire_name(Version::V1_7, *id as u32) {
 				Some(name) => name.to_owned(),
 				None => return Ok(vec![]),
 			}
@@ -374,7 +373,7 @@ pub fn legacy_world_particles_1_8(
 		"iconcrack" => D::V36([num(), num()]),
 		"blockcrack" => D::V37([num() | num() << 12]),
 		"blockdust" => D::V38([num() | num() << 12]),
-		name => match registry::names(Version::V1_7, "particles").and_then(|n| n.id(name)) {
+		name => match RegistryKey::ParticleType.wire_id(Version::V1_7, name) {
 			Some(id) => D::Default(id as i32),
 			None => return Ok(vec![]),
 		},

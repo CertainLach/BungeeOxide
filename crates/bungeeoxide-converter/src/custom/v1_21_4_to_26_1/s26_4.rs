@@ -255,12 +255,7 @@ fn meta_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Result<u8>
 	let Some(name) = meta(cx).entity.clone() else {
 		return Ok(key);
 	};
-	let keys = |v: Version| {
-		RegistryKey::EntityType
-			.list(v)
-			.and_then(|n| n.id(&name))
-			.and_then(|id| crate::registry::entity_metadata_keys(v, id))
-	};
+	let keys = |v: Version| RegistryKey::EntityType.metadata_keys(v, &name);
 	let (Some(source), Some(target)) = (keys(from), keys(to)) else {
 		return Ok(key);
 	};

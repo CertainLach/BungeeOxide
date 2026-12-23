@@ -14,6 +14,17 @@ type M13 = b::entity_metadata_item::Ty;
 type Meta12 = a::entity_metadata::Ty;
 type Meta13 = b::entity_metadata::Ty;
 
+pub(super) fn entity_wire_name(from: Version, to: Version, name: &str) -> Option<&'static str> {
+	[RegistryKey::EntityType, RegistryKey::Object]
+		.into_iter()
+		.find_map(|key| {
+			let id = key
+				.wire_id(from, name)
+				.or_else(|| key.list(from)?.id(name))?;
+			key.wire_name(to, key.remap(from, to, id)?)
+		})
+}
+
 fn entity_name(name: &str, from: Version, to: Version) -> String {
 	let bare = name
 		.strip_prefix("minecraft:")
@@ -21,7 +32,7 @@ fn entity_name(name: &str, from: Version, to: Version) -> String {
 		.to_ascii_lowercase();
 	format!(
 		"minecraft:{}",
-		registry::translate("entities", from, to, &bare).unwrap_or(&bare)
+		entity_wire_name(from, to, &bare).unwrap_or(&bare)
 	)
 }
 

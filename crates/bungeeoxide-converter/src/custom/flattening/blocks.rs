@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-use crate::generated::convert::{Registry, RegistryKey, States, Version};
+use crate::generated::convert::{Flattening, Registry, RegistryKey, States, Version};
 use crate::registry;
 
 pub(super) const OLD: Version = Version::V1_12_2;
@@ -20,9 +20,14 @@ pub(super) fn new_items() -> &'static Registry {
 	RegistryKey::Item.list(FLAT).expect("1.13 items")
 }
 
-pub(super) fn base(state: &str) -> &str {
-	let s = state.strip_prefix("minecraft:").unwrap_or(state);
-	s.split_once('[').map_or(s, |(n, _)| n)
+pub(super) fn flattening(key: RegistryKey) -> &'static Flattening {
+	key.flattening().expect("the step to 1.13")
+}
+
+pub(super) fn substitute(key: RegistryKey, id: u32) -> Option<u32> {
+	let substitutes = flattening(key).substitutes.iter();
+	let mut found = substitutes.filter(|(from, _)| u32::from(*from) == id);
+	found.next().map(|(_, to)| (*to).into())
 }
 
 struct Legacy {
@@ -46,16 +51,16 @@ fn legacy() -> &'static Legacy {
 	static TABLE: OnceLock<Legacy> = OnceLock::new();
 	TABLE.get_or_init(|| {
 		let b = new_states();
-		let exact = |raw: usize| {
-			registry::legacy_block((raw >> 4) as u16, (raw & 15) as u8)
-				.and_then(|s| RegistryKey::Block.parse_state(FLAT, s))
-		};
+		let mut exact = vec![None; RAW];
+		for (id, meta, state) in flattening(RegistryKey::Block).pairs {
+			exact[usize::from(*id) << 4 | usize::from(*meta)] = Some(u32::from(*state));
+		}
 		let mut up = vec![0; RAW];
 		let mut down = vec![u32::MAX; b.len() as usize];
 		let mut by_block: HashMap<u32, Vec<(u32, u32)>> = HashMap::new();
 		let mut by_legacy: HashMap<u32, Vec<(u32, u32)>> = HashMap::new();
 		for raw in (0..RAW).rev() {
-			let Some(state) = exact(raw) else { continue };
+			let Some(state) = exact[raw] else { continue };
 			up[raw] = state;
 			if down[state as usize] == u32::MAX {
 				down[state as usize] = raw as u32;
@@ -69,7 +74,7 @@ fn legacy() -> &'static Legacy {
 			}
 		}
 		for raw in 0..RAW {
-			if exact(raw).is_none() {
+			if exact[raw].is_none() {
 				up[raw] = up[raw & !15];
 			}
 		}
@@ -78,13 +83,14 @@ fn legacy() -> &'static Legacy {
 				continue;
 			}
 			let owner = |s: u32| RegistryKey::Block.owner(FLAT, s);
-			let Some((name, block)) = owner(state as u32) else {
+			let id = b.owner(state as u32);
+			let (Some(id), Some((_, block))) = (id, owner(state as u32)) else {
 				*raw = 0;
 				continue;
 			};
-			let own = |name: &str| by_block.get(&new_blocks().id(name)?);
-			let target = own(name)
-				.or_else(|| own(registry::conversions::target("blocks", FLAT, OLD, name)?));
+			let target = by_block
+				.get(&id)
+				.or_else(|| by_block.get(&substitute(RegistryKey::Block, id)?));
 			let values: Vec<_> = block.values(state as u32).collect();
 			let identity = values.iter().filter(|v| IDENTITY.contains(&v.0)).count();
 			let score = |s: u32| {
@@ -124,18 +130,6 @@ fn legacy() -> &'static Legacy {
 		}
 		Legacy { up, down }
 	})
-}
-
-pub(super) fn flat_block(id: u32) -> Option<u32> {
-	let id = u16::try_from(id).ok()?;
-	let state = (0..16).find_map(|meta| registry::legacy_block(id, meta))?;
-	new_blocks().id(base(state))
-}
-
-pub(super) fn legacy_block(id: u32) -> Option<u32> {
-	let name = new_blocks().name(id)?;
-	let old = raw_of_state(new_states().entry(id)?.default.into()) >> 4;
-	(old != 0 || name.ends_with("air") || name == "structure_void").then_some(old)
 }
 
 pub(super) fn state_of_raw(raw: u32) -> u32 {

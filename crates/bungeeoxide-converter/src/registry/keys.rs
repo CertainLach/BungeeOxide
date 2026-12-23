@@ -1,5 +1,5 @@
 use super::strip;
-use crate::generated::convert::{EntryStates, RegistryKey, Version};
+use crate::generated::convert::{EntryStates, Nbt, RegistryKey, Version};
 
 impl RegistryKey {
 	pub fn exact(self, from: Version, to: Version, id: u32) -> Option<u32> {
@@ -22,6 +22,51 @@ impl RegistryKey {
 
 	pub fn id_of(self, version: Version, name: &str) -> Option<i32> {
 		self.list(version)?.id(strip(name)).map(|id| id as i32)
+	}
+
+	fn fact(self, version: Version, id: u32, field: &str) -> Option<&'static Nbt> {
+		let data = self.data(version)?;
+		let at = data
+			.binary_search_by_key(&id, |(id, _)| (*id).into())
+			.ok()?;
+		let Nbt::Compound(fields) = data[at].1 else {
+			return None;
+		};
+		fields.iter().find(|(k, _)| *k == field).map(|(_, v)| v)
+	}
+
+	pub fn wire_name(self, version: Version, id: u32) -> Option<&'static str> {
+		match self.fact(version, id, "name") {
+			Some(Nbt::String(name)) => Some(name),
+			_ => self.list(version)?.name(id),
+		}
+	}
+
+	pub fn wire_id(self, version: Version, name: &str) -> Option<u32> {
+		let (list, name) = (self.list(version)?, strip(name));
+		list.iter()
+			.map(|(id, _)| id)
+			.find(|id| self.wire_name(version, *id) == Some(name))
+	}
+
+	pub fn category(self, version: Version, id: u32) -> Option<&'static str> {
+		match self.fact(version, id, "category")? {
+			Nbt::String(category) => Some(category),
+			_ => None,
+		}
+	}
+
+	pub fn metadata_keys(self, version: Version, name: &str) -> Option<Vec<&'static str>> {
+		let id = self.list(version)?.id(name)?;
+		self.category(version, id)?;
+		let Some(Nbt::List(keys)) = self.fact(version, id, "metadata") else {
+			return Some(vec![]);
+		};
+		let text = |key: &Nbt| match *key {
+			Nbt::String(key) => key,
+			_ => "",
+		};
+		Some(keys.iter().map(text).collect())
 	}
 
 	pub fn entry(self, version: Version, name: &str) -> Option<&'static EntryStates> {
@@ -69,7 +114,7 @@ impl RegistryKey {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::registry::{legacy_block, remap_state};
+	use crate::registry::remap_state;
 
 	const BLOCK: RegistryKey = RegistryKey::Block;
 
@@ -89,10 +134,19 @@ mod tests {
 	}
 
 	#[test]
-	fn flattening_uses_legacy_names() {
-		let log = legacy_block(17, 0).unwrap();
-		let state = BLOCK.parse_state(Version::V1_13, log).unwrap();
-		assert_eq!(BLOCK.describe(Version::V1_13, state).unwrap(), log);
+	fn entries_have_old_spellings_and_metadata_keys() {
+		let entity = RegistryKey::EntityType;
+		let slime = entity.wire_id(Version::V1_8, "LavaSlime").unwrap();
+		assert_eq!(
+			entity.list(Version::V1_8).unwrap().name(slime),
+			Some("magma_cube")
+		);
+		assert_eq!(entity.wire_name(Version::V1_8, slime), Some("LavaSlime"));
+		let pig = entity.id_of(Version::V1_21_5, "pig").unwrap() as u32;
+		assert_eq!(entity.wire_name(Version::V1_21_5, pig), Some("pig"));
+		assert_eq!(entity.category(Version::V1_21_5, pig), Some("animal"));
+		let keys = entity.metadata_keys(Version::V1_21_5, "pig").unwrap();
+		assert_eq!((keys[0], keys.last()), ("shared_flags", Some(&"variant")));
 	}
 
 	#[test]
