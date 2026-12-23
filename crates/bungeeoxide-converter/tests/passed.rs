@@ -79,7 +79,7 @@ fn packets_which_pass_a_test_are_what_decoding_gives() {
 			}
 		}
 	}
-	assert!(compared > 30, "{compared}");
+	assert!(compared > 500, "{compared}");
 }
 
 #[test]

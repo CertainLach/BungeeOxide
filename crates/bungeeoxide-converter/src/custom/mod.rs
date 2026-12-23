@@ -57,7 +57,7 @@ pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32
 
 pub(crate) use entities::forget_destroyed;
 pub use flattening::*;
-pub use localize::{localize, localize_nbt, localize_status};
+pub use localize::{localize, localize_nbt, localize_status, names_translation};
 pub use prenetty::*;
 pub use rewind::*;
 pub use sections::*;

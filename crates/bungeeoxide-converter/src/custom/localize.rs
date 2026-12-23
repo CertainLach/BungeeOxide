@@ -129,6 +129,14 @@ impl<T: Data> Data for Option<T> {
 	}
 }
 
+pub fn names_translation(data: &[u8]) -> bool {
+	const NAME: &[u8] = b"translate";
+	const WIDE: &[u8] = b"t\0r\0a\0n\0s\0l\0a\0t\0e";
+	(0..data.len())
+		.filter(|i| data[*i] == b't')
+		.any(|i| data[i..].starts_with(NAME) || data[i..].starts_with(WIDE))
+}
+
 pub fn localize<T: Text>(
 	value: &mut T,
 	_from: Version,
@@ -503,6 +511,19 @@ mod tests {
 			[(Version::V1_12_2, "old"), (Version::V1_20_5, "new")],
 			[("old", strings(&old)), ("new", strings(&new))],
 		)
+	}
+
+	#[test]
+	fn translations_are_seen_in_bytes() {
+		let wide: Vec<u8> = "{\"translate\""
+			.encode_utf16()
+			.flat_map(u16::to_be_bytes)
+			.collect();
+		assert!(names_translation(&wide));
+		assert!(names_translation(br#"x{"translate":"a"}"#));
+		assert!(names_translation(b"\x08\0\x09translate\0\x01a"));
+		assert!(!names_translation(b"translat"));
+		assert!(!names_translation(br#"{"text":"tttranslation"}"#));
 	}
 
 	#[test]

@@ -1,3 +1,7 @@
+hook(localize, when: bytes(names_translation));
+hook(localize_nbt, when: bytes(names_translation));
+hook(localize_status, when: bytes(names_translation));
+
 updated(ItemId, up: registry(item, missing: 0), down: registry(item, missing: 0));
 updated(LegacyItem, up: registry(item, missing: self), down: registry(item, missing: self));
 updated(LegacyItemId, up: registry(item, missing: self), down: registry(item, missing: self));
