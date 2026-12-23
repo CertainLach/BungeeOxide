@@ -74,6 +74,11 @@ impl Session {
 		Input::over(SessionInput { data, cx: self })
 	}
 
+	pub fn same_output(&self, from: Version, to: Version) -> bool {
+		let biomes = |version| SessionOutput { cx: self, version }.biomes();
+		biomes(from) == biomes(to)
+	}
+
 	pub fn output(&self, version: Version) -> Output<SessionOutput<'_>> {
 		Output::with_sink(SessionOutput { cx: self, version })
 	}
