@@ -6,7 +6,8 @@
 = ItemBlockPredicate (references changed)
 = Particle (references changed)
 = Slot (references changed)
-~ SlotComponent [Renumbered, ArmsAdded]
+~ SlotComponent [Renumbered, ArmsAdded, ArmsChanged]
+    ~consumable
     +attack_range
     +piercing_weapon
     +kinetic_weapon

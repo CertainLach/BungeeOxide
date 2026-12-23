@@ -1264,15 +1264,15 @@ def(SlotComponent) => union(Tag: varint) {
 		field(slot) => union(Tag: varint) {
 			variant(main_hand, match: 0);
 
-			variant(off_hand, match: 1);
+			variant(feet, match: 1);
 
-			variant(feet, match: 2);
+			variant(legs, match: 2);
 
-			variant(legs, match: 3);
+			variant(chest, match: 3);
 
-			variant(chest, match: 4);
+			variant(head, match: 4);
 
-			variant(head, match: 5);
+			variant(off_hand, match: 5);
 
 			variant(body, match: 6);
 

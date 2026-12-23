@@ -11,6 +11,11 @@ updated(Particle) {
 };
 
 updated(SlotComponent) {
+	updated(consumable) {
+		updated(animation) {
+			added(bundle, down: none);
+		};
+	};
 	converted(custom_model_data, up: (floats: [f32(self)], flags: [], strings: [], colors: []), down: custom(tricky_custom_model_data_down_1_21_3));
 };
 

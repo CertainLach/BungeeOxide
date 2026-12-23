@@ -123,3 +123,30 @@ fn shown_tooltips_stay_shown_on_26_4() {
 		assert_eq!(step(new, old, &new_bytes), [old_bytes], "{hidden}");
 	}
 }
+
+#[test]
+fn equipment_slots_and_animations_have_the_names_of_the_game() {
+	use v1_21_5::slot_component_equippable_slot as slot;
+	let names: Vec<&str> = (0..8)
+		.map(|id| slot::name(&read!(v1_21_5::slot_component_equippable_slot, vec![id])))
+		.collect();
+	assert_eq!(
+		names,
+		[
+			"main_hand",
+			"feet",
+			"legs",
+			"chest",
+			"head",
+			"off_hand",
+			"body",
+			"saddle"
+		]
+	);
+	use v26_4::slot_component_consumable_animation as animation;
+	let name = |id| animation::name(&read!(v26_4::slot_component_consumable_animation, vec![id]));
+	assert_eq!(
+		[name(5), name(10), name(11)],
+		["trident", "bundle", "spear"]
+	);
+}

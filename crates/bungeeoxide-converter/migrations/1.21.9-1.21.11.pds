@@ -19,6 +19,11 @@ updated(DataComponentMatchers) {
 };
 
 updated(SlotComponent) {
+	updated(consumable) {
+		updated(animation) {
+			renamed(spear, to: trident);
+		};
+	};
 	added(attack_range, down: drop);
 	added(damage_type, down: drop);
 	added(kinetic_weapon, down: drop);

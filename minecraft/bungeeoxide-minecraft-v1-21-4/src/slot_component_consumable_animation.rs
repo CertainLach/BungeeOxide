@@ -6,6 +6,7 @@ use crate::pds::{Input, Output};
 pub enum SlotComponentConsumableAnimation {
 	None,
 	Eat,
+	Bundle,
 	Drink,
 	Block,
 	Bow,
@@ -21,6 +22,7 @@ pub fn name(_0: &Ty) -> &'static str {
 	match _0 {
 		Ty::None => "none",
 		Ty::Eat => "eat",
+		Ty::Bundle => "bundle",
 		Ty::Drink => "drink",
 		Ty::Block => "block",
 		Ty::Bow => "bow",
@@ -37,6 +39,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	match _0 {
 		Ty::None => 0_i32,
 		Ty::Eat => 1_i32,
+		Ty::Bundle => 10_i32,
 		Ty::Drink => 2_i32,
 		Ty::Block => 3_i32,
 		Ty::Bow => 4_i32,
@@ -54,6 +57,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	match _0 {
 		Ty::None => Ok(()),
 		Ty::Eat => Ok(()),
+		Ty::Bundle => Ok(()),
 		Ty::Drink => Ok(()),
 		Ty::Block => Ok(()),
 		Ty::Bow => Ok(()),
@@ -71,6 +75,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::None),
 		1_i32 => Ok(Ty::Eat),
+		10_i32 => Ok(Ty::Bundle),
 		2_i32 => Ok(Ty::Drink),
 		3_i32 => Ok(Ty::Block),
 		4_i32 => Ok(Ty::Bow),
@@ -88,6 +93,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ match _0 {
 			Ty::None => 0,
 			Ty::Eat => 0,
+			Ty::Bundle => 0,
 			Ty::Drink => 0,
 			Ty::Block => 0,
 			Ty::Bow => 0,

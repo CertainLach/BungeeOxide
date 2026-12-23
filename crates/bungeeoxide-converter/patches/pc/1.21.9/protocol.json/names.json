@@ -1,0 +1,30 @@
+[
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/equippable/1/0/type/1/mappings",
+		"value": {
+			"0": "main_hand",
+			"1": "off_hand",
+			"2": "feet",
+			"3": "legs",
+			"4": "chest",
+			"5": "head",
+			"6": "body",
+			"7": "saddle"
+		}
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/equippable/1/0/type/1/mappings",
+		"value": {
+			"0": "main_hand",
+			"1": "feet",
+			"2": "legs",
+			"3": "chest",
+			"4": "head",
+			"5": "off_hand",
+			"6": "body",
+			"7": "saddle"
+		}
+	}
+]

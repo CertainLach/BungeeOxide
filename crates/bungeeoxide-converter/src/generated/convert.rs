@@ -225736,6 +225736,69 @@ pub fn up_v1_21_3_1_21_4_Particle_trail(
 	})
 }
 
+pub fn up_v1_21_3_1_21_4_SlotComponent_consumable(
+	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable> {
+	let ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable {
+		consume_seconds,
+		animation,
+		sound,
+		makes_particles,
+		effects,
+		..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable {
+		consume_seconds,
+		animation: up_v1_21_3_1_21_4_SlotComponent_consumable_animation(animation, cx)?,
+		sound: up_v1_21_3_1_21_4_v1_19_3_ItemSoundHolder(sound, cx)?,
+		makes_particles,
+		effects: up_v1_21_3_1_21_4_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
+	})
+}
+
+pub fn up_v1_21_3_1_21_4_SlotComponent_consumable_animation(
+	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::None => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::None
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Eat => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Eat
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Drink => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Drink
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Block => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Block
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Bow => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Bow
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spear
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Crossbow => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Crossbow
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spyglass => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spyglass
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::TootHorn => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::TootHorn
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Brush => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Brush
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Default(t) => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Default(t)
+		}
+	})
+}
+
 pub fn up_v1_21_3_1_21_4_metadata(
 	v: Vec<::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntry>,
 	of: MetadataOf,
@@ -227260,7 +227323,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::Consumable(
-				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable(*p, cx)?),
+				Box::new(up_v1_21_3_1_21_4_SlotComponent_consumable(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::UseRemainder(p) => {
@@ -227693,69 +227756,6 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_can_place_on(
 	})
 }
 
-pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable(
-	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable> {
-	let ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable {
-		consume_seconds,
-		animation,
-		sound,
-		makes_particles,
-		effects,
-		..
-	} = v;
-	Ok(::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable {
-		consume_seconds,
-		animation: up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable_animation(animation, cx)?,
-		sound: up_v1_21_3_1_21_4_v1_19_3_ItemSoundHolder(sound, cx)?,
-		makes_particles,
-		effects: up_v1_21_3_1_21_4_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
-	})
-}
-
-pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable_animation(
-	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation>
-{
-	Ok(match v {
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::None => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::None
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Eat => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Eat
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Drink => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Drink
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Block => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Block
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Bow => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Bow
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spear
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Crossbow => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Crossbow
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spyglass => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spyglass
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::TootHorn => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::TootHorn
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Brush => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Brush
-		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Default(t)
-		}
-	})
-}
-
 pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_dyed_color(
 	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentDyedColor,
 	cx: &mut crate::Session,
@@ -227854,9 +227854,6 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Feet
 		}
@@ -227868,6 +227865,9 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Body
@@ -230667,6 +230667,72 @@ pub fn down_v1_21_3_1_21_4_Particle_trail(
 	Ok(::bungeeoxide_minecraft::v1_21_3::ParticleTrail { target, color })
 }
 
+pub fn down_v1_21_3_1_21_4_SlotComponent_consumable(
+	v: ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable> {
+	let ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable {
+		consume_seconds,
+		animation,
+		sound,
+		makes_particles,
+		effects,
+		..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable {
+		consume_seconds,
+		animation: down_v1_21_3_1_21_4_SlotComponent_consumable_animation(animation, cx)?,
+		sound: down_v1_21_3_1_21_4_v1_19_3_ItemSoundHolder(sound, cx)?,
+		makes_particles,
+		effects: down_v1_21_3_1_21_4_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
+	})
+}
+
+pub fn down_v1_21_3_1_21_4_SlotComponent_consumable_animation(
+	v: ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::None => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::None
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Eat => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Eat
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Bundle => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::None
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Drink => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Drink
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Block => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Block
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Bow => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Bow
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spear
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Crossbow => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Crossbow
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spyglass => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spyglass
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::TootHorn => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::TootHorn
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Brush => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Brush
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Default(t) => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Default(t)
+		}
+	})
+}
+
 pub fn down_v1_21_3_1_21_4_metadata(
 	v: Vec<::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntry>,
 	of: MetadataOf,
@@ -232113,7 +232179,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Consumable(
-				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable(*p, cx)?),
+				Box::new(down_v1_21_3_1_21_4_SlotComponent_consumable(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::UseRemainder(p) => {
@@ -232549,69 +232615,6 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_can_place_on(
 	})
 }
 
-pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable(
-	v: ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable> {
-	let ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumable {
-		consume_seconds,
-		animation,
-		sound,
-		makes_particles,
-		effects,
-		..
-	} = v;
-	Ok(::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumable {
-		consume_seconds,
-		animation: down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable_animation(animation, cx)?,
-		sound: down_v1_21_3_1_21_4_v1_19_3_ItemSoundHolder(sound, cx)?,
-		makes_particles,
-		effects: down_v1_21_3_1_21_4_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
-	})
-}
-
-pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable_animation(
-	v: ::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation>
-{
-	Ok(match v {
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::None => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::None
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Eat => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Eat
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Drink => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Drink
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Block => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Block
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Bow => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Bow
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spear
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Crossbow => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Crossbow
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Spyglass => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Spyglass
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::TootHorn => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::TootHorn
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Brush => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Brush
-		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentConsumableAnimation::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentConsumableAnimation::Default(t)
-		}
-	})
-}
-
 pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_dyed_color(
 	v: ::bungeeoxide_minecraft::v1_21_4::SlotComponentDyedColor,
 	cx: &mut crate::Session,
@@ -232710,9 +232713,6 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Feet
 		}
@@ -232724,6 +232724,9 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentEquippableSlot::Body
@@ -249465,9 +249468,6 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Feet
 		}
@@ -249479,6 +249479,9 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Body
@@ -257082,9 +257085,6 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Feet
 		}
@@ -257096,6 +257096,9 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippableSlot::Body
@@ -270305,9 +270308,6 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Feet
 		}
@@ -270319,6 +270319,9 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Body
@@ -277678,9 +277681,6 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Feet
 		}
@@ -277692,6 +277692,9 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippableSlot::Body
@@ -280676,6 +280679,72 @@ pub fn up_v1_21_9_1_21_11_ItemId_dropping(
 	Ok(::bungeeoxide_minecraft::v1_13::ItemId(id as ::bungeeoxide_minecraft::Varint))
 }
 
+pub fn up_v1_21_9_1_21_11_SlotComponent_consumable(
+	v: ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable> {
+	let ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable {
+		consume_seconds,
+		animation,
+		sound,
+		makes_particles,
+		effects,
+		..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable {
+		consume_seconds,
+		animation: up_v1_21_9_1_21_11_SlotComponent_consumable_animation(animation, cx)?,
+		sound: up_v1_21_9_1_21_11_v1_19_3_ItemSoundHolder(sound, cx)?,
+		makes_particles,
+		effects: up_v1_21_9_1_21_11_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
+	})
+}
+
+pub fn up_v1_21_9_1_21_11_SlotComponent_consumable_animation(
+	v: ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::None => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::None
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Eat => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Eat
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bundle => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Drink => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Block => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Block
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bow => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Trident
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Crossbow => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spyglass => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spyglass
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::TootHorn => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::TootHorn
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Brush => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Brush
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Default(t) => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Default(t)
+		}
+	})
+}
+
 pub fn up_v1_21_9_1_21_11_command_node_extraNodeData(
 	v: ::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData,
 	cx: &mut crate::Session,
@@ -282020,7 +282089,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(
-				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable(*p, cx)?),
+				Box::new(up_v1_21_9_1_21_11_SlotComponent_consumable(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::UseRemainder(p) => {
@@ -282978,72 +283047,6 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_chicken_variant(
 	})
 }
 
-pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable(
-	v: ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable> {
-	let ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable {
-		consume_seconds,
-		animation,
-		sound,
-		makes_particles,
-		effects,
-		..
-	} = v;
-	Ok(::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable {
-		consume_seconds,
-		animation: up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable_animation(animation, cx)?,
-		sound: up_v1_21_9_1_21_11_v1_19_3_ItemSoundHolder(sound, cx)?,
-		makes_particles,
-		effects: up_v1_21_9_1_21_11_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
-	})
-}
-
-pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable_animation(
-	v: ::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation>
-{
-	Ok(match v {
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::None => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::None
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Eat => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Eat
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bundle => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Drink => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Block => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Block
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bow => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Crossbow => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spyglass => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spyglass
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::TootHorn => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::TootHorn
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Brush => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Brush
-		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Default(t)
-		}
-	})
-}
-
 pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_custom_model_data(
 	v: ::bungeeoxide_minecraft::v1_21_9::SlotComponentCustomModelData,
 	cx: &mut crate::Session,
@@ -283138,9 +283141,6 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Feet
 		}
@@ -283152,6 +283152,9 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Body
@@ -286333,6 +286336,75 @@ pub fn down_v1_21_9_1_21_11_ItemId_dropping(
 	Ok(::bungeeoxide_minecraft::v1_13::ItemId(id as ::bungeeoxide_minecraft::Varint))
 }
 
+pub fn down_v1_21_9_1_21_11_SlotComponent_consumable(
+	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable> {
+	let ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable {
+		consume_seconds,
+		animation,
+		sound,
+		makes_particles,
+		effects,
+		..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable {
+		consume_seconds,
+		animation: down_v1_21_9_1_21_11_SlotComponent_consumable_animation(animation, cx)?,
+		sound: down_v1_21_9_1_21_11_v1_19_3_ItemSoundHolder(sound, cx)?,
+		makes_particles,
+		effects: down_v1_21_9_1_21_11_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
+	})
+}
+
+pub fn down_v1_21_9_1_21_11_SlotComponent_consumable_animation(
+	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::None => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::None
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Eat => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Eat
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bundle
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spear
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Drink
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Block => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Block
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bow
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spear
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Crossbow
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spyglass => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spyglass
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::TootHorn => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::TootHorn
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Brush => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Brush
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Default(t) => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Default(t)
+		}
+	})
+}
+
 pub fn down_v1_21_9_1_21_11_command_node_extraNodeData(
 	v: ::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData,
 	cx: &mut crate::Session,
@@ -288656,7 +288728,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(
-				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable(*p, cx)?),
+				Box::new(down_v1_21_9_1_21_11_SlotComponent_consumable(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseRemainder(p) => {
@@ -289292,72 +289364,6 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_chicken_variant(
 	})
 }
 
-pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable(
-	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable> {
-	let ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumable {
-		consume_seconds,
-		animation,
-		sound,
-		makes_particles,
-		effects,
-		..
-	} = v;
-	Ok(::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumable {
-		consume_seconds,
-		animation: down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable_animation(animation, cx)?,
-		sound: down_v1_21_9_1_21_11_v1_19_3_ItemSoundHolder(sound, cx)?,
-		makes_particles,
-		effects: down_v1_21_9_1_21_11_v1_21_3_ItemConsumeEffect_array_inline_varint(effects, cx)?,
-	})
-}
-
-pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable_animation(
-	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation>
-{
-	Ok(match v {
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::None => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::None
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Eat => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Eat
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bundle
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Drink
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Block => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Block
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Bow
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spear
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Crossbow
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spyglass => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Spyglass
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::TootHorn => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::TootHorn
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Brush => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Brush
-		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Default(t) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentConsumableAnimation::Default(t)
-		}
-	})
-}
-
 pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_custom_model_data(
 	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentCustomModelData,
 	cx: &mut crate::Session,
@@ -289451,9 +289457,6 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Feet
 		}
@@ -289465,6 +289468,9 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentEquippableSlot::Body
@@ -296124,6 +296130,9 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Drink
 		}
@@ -296133,8 +296142,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Crossbow
@@ -296243,9 +296252,6 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Feet
 		}
@@ -296257,6 +296263,9 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Body
@@ -301972,6 +301981,9 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Drink
 		}
@@ -301981,8 +301993,8 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentConsumableAnimation::Crossbow
@@ -302093,9 +302105,6 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Feet
 		}
@@ -302107,6 +302116,9 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentEquippableSlot::Body
@@ -309943,6 +309955,9 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Drink
 		}
@@ -309952,8 +309967,8 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Crossbow
@@ -310065,9 +310080,6 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Feet
 		}
@@ -310079,6 +310091,9 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Body
@@ -317320,6 +317335,9 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Drink
 		}
@@ -317329,8 +317347,8 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentConsumableAnimation::Crossbow
@@ -317442,9 +317460,6 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Feet
 		}
@@ -317456,6 +317471,9 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentEquippableSlot::Body
@@ -324161,6 +324179,9 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Drink
 		}
@@ -324170,8 +324191,8 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Crossbow
@@ -324283,9 +324304,6 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Feet
 		}
@@ -324297,6 +324315,9 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Body
@@ -332515,6 +332536,9 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Drink
 		}
@@ -332524,8 +332548,8 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentConsumableAnimation::Crossbow
@@ -332637,9 +332661,6 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Feet
 		}
@@ -332651,6 +332672,9 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentEquippableSlot::Body
@@ -339415,6 +339439,9 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Drink
 		}
@@ -339424,8 +339451,8 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Crossbow
@@ -339519,9 +339546,6 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Feet
 		}
@@ -339533,6 +339557,9 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Body
@@ -347959,6 +347986,9 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Bundle => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bundle
 		}
+		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Spear => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear
+		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Drink => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Drink
 		}
@@ -347968,8 +347998,8 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_consumable_animation(
 		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Bow => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Bow
 		}
-		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Spear => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Spear
+		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Trident => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Trident
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentConsumableAnimation::Crossbow => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentConsumableAnimation::Crossbow
@@ -348063,9 +348093,6 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_equippable_slot(
 		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::MainHand => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::MainHand
 		}
-		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::OffHand => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand
-		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Feet => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Feet
 		}
@@ -348077,6 +348104,9 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_equippable_slot(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Head => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Head
+		}
+		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::OffHand => {
+			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::OffHand
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentEquippableSlot::Body => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentEquippableSlot::Body

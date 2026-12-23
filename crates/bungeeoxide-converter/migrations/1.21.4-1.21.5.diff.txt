@@ -30,7 +30,6 @@
     ~can_break
     ~attribute_modifiers
     +tooltip_display
-    ~consumable
     ~tool
     +weapon
     ~equippable

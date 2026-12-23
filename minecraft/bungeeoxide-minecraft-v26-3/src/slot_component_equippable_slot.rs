@@ -5,11 +5,11 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum SlotComponentEquippableSlot {
 	MainHand,
-	OffHand,
 	Feet,
 	Legs,
 	Chest,
 	Head,
+	OffHand,
 	Body,
 	Saddle,
 	Default(::bungeeoxide_minecraft_root::Varint),
@@ -18,11 +18,11 @@ pub enum SlotComponentEquippableSlot {
 pub fn name(_0: &Ty) -> &'static str {
 	match _0 {
 		Ty::MainHand => "main_hand",
-		Ty::OffHand => "off_hand",
 		Ty::Feet => "feet",
 		Ty::Legs => "legs",
 		Ty::Chest => "chest",
 		Ty::Head => "head",
+		Ty::OffHand => "off_hand",
 		Ty::Body => "body",
 		Ty::Saddle => "saddle",
 		Ty::Default(..) => "default",
@@ -32,11 +32,11 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	match _0 {
 		Ty::MainHand => 0_i32,
-		Ty::OffHand => 1_i32,
-		Ty::Feet => 2_i32,
-		Ty::Legs => 3_i32,
-		Ty::Chest => 4_i32,
-		Ty::Head => 5_i32,
+		Ty::Feet => 1_i32,
+		Ty::Legs => 2_i32,
+		Ty::Chest => 3_i32,
+		Ty::Head => 4_i32,
+		Ty::OffHand => 5_i32,
 		Ty::Body => 6_i32,
 		Ty::Saddle => 7_i32,
 		Ty::Default(__t) => *__t,
@@ -47,11 +47,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::MainHand => Ok(()),
-		Ty::OffHand => Ok(()),
 		Ty::Feet => Ok(()),
 		Ty::Legs => Ok(()),
 		Ty::Chest => Ok(()),
 		Ty::Head => Ok(()),
+		Ty::OffHand => Ok(()),
 		Ty::Body => Ok(()),
 		Ty::Saddle => Ok(()),
 		Ty::Default(_) => Ok(()),
@@ -62,11 +62,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::MainHand),
-		1_i32 => Ok(Ty::OffHand),
-		2_i32 => Ok(Ty::Feet),
-		3_i32 => Ok(Ty::Legs),
-		4_i32 => Ok(Ty::Chest),
-		5_i32 => Ok(Ty::Head),
+		1_i32 => Ok(Ty::Feet),
+		2_i32 => Ok(Ty::Legs),
+		3_i32 => Ok(Ty::Chest),
+		4_i32 => Ok(Ty::Head),
+		5_i32 => Ok(Ty::OffHand),
 		6_i32 => Ok(Ty::Body),
 		7_i32 => Ok(Ty::Saddle),
 		__tagv => Ok(Ty::Default(__tagv)),
@@ -77,11 +77,11 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::MainHand => 0,
-			Ty::OffHand => 0,
 			Ty::Feet => 0,
 			Ty::Legs => 0,
 			Ty::Chest => 0,
 			Ty::Head => 0,
+			Ty::OffHand => 0,
 			Ty::Body => 0,
 			Ty::Saddle => 0,
 			Ty::Default(_) => 0,

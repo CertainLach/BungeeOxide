@@ -12,6 +12,7 @@
 = Slot (references changed)
 ~ SlotComponent [ArmsChanged]
     ~custom_model_data
+    ~consumable
 ~ configuration::toServer::packet [ArmsAdded]
     +custom_report_details
     +server_links
