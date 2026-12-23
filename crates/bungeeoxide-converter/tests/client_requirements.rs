@@ -240,14 +240,18 @@ fn argument_types_a_client_lacks_are_replaced() {
 	);
 }
 
+fn vanilla(version: Version, id: &str) -> &'static registry::synced::Vanilla {
+	registry::synced::vanilla(version)
+		.iter()
+		.find(|r| r.id == id)
+		.unwrap()
+}
+
 macro_rules! vanilla {
 	($module:ident $version:ident, $id:literal) => {{
 		use $module::configuration_to_client_packet_registry_data as packet;
 		use $module::configuration_to_client_packet_registry_data_entries_items as entry;
-		let vanilla = registry::synced::vanilla(Version::$version)
-			.iter()
-			.find(|r| r.id == $id)
-			.unwrap();
+		let vanilla = vanilla(Version::$version, $id);
 		$module::configuration_to_client_packet::Ty::RegistryData(packet::Ty {
 			id: vanilla.id.clone(),
 			entries: vanilla
@@ -319,6 +323,9 @@ fn biomes_keep_their_ids_in_registries_without_ids() {
 		.unwrap();
 	for (name, id) in ids {
 		assert_eq!(biomes.entries[id as usize].key, name);
+	}
+	for (name, _) in &vanilla(Version::V1_20_5, "minecraft:worldgen/biome").entries {
+		assert!(biomes.entries.iter().any(|e| e.key == *name), "{name}");
 	}
 }
 

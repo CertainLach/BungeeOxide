@@ -613,8 +613,8 @@ pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Re
 			.collect();
 		entries.sort_by_key(|(id, _, _)| *id);
 		let mut entries = without_gaps(entries);
-		if short == "damage_type" {
-			for (key, value) in vanilla_entries("minecraft:damage_type") {
+		if matches!(short.as_str(), "damage_type" | "worldgen/biome") {
+			for (key, value) in vanilla_entries(&format!("minecraft:{short}")) {
 				if !entries.iter().any(|(k, _)| strip(k) == strip(&key)) {
 					entries.push((key, value));
 				}
