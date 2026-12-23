@@ -307,10 +307,6 @@ pub fn trails_feet_eyes_1_20_2_to_1_20_3(v: String, _cx: &mut Session) -> Result
 	})
 }
 
-pub fn trails_feet_eyes_1_20_3_to_1_20_2(v: i32, _cx: &mut Session) -> Result<String> {
-	Ok(if v == 1 { "eyes" } else { "feet" }.to_owned())
-}
-
 fn level_chunks_load_start() -> Client {
 	Client::GameStateChange(new::play_to_client_packet_game_state_change::Ty {
 		reason: new::play_to_client_packet_game_state_change_reason::Ty::LevelChunksLoadStart,
@@ -331,20 +327,6 @@ pub fn trails_respawn_1_20_2_to_1_20_3(
 	_cx: &mut Session,
 ) -> Result<Vec<Client>> {
 	Ok(vec![Client::Respawn(p), level_chunks_load_start()])
-}
-
-pub fn trails_objective_styling_1_20_2_to_1_20_3(
-	_src: &old::play_to_client_packet_scoreboard_objective_action_v0::Ty,
-	_cx: &mut Session,
-) -> Result<new::play_to_client_packet_scoreboard_objective_action_v0_styling::Ty> {
-	Ok(new::play_to_client_packet_scoreboard_objective_action_v0_styling::Ty::Default(None))
-}
-
-pub fn trails_objective_update_styling_1_20_2_to_1_20_3(
-	_src: &old::play_to_client_packet_scoreboard_objective_action_v2::Ty,
-	_cx: &mut Session,
-) -> Result<new::play_to_client_packet_scoreboard_objective_action_v2_styling::Ty> {
-	Ok(new::play_to_client_packet_scoreboard_objective_action_v2_styling::Ty::Default(None))
 }
 
 pub fn trails_scoreboard_score_1_20_2_to_1_20_3(

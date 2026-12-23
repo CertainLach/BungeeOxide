@@ -8,20 +8,9 @@ type Client19 = v1_19::play_to_client_packet::Ty;
 type Client192 = v1_19_2::play_to_client_packet::Ty;
 type Server18 = v1_18_2::play_to_server_packet::Ty;
 type Server19 = v1_19::play_to_server_packet::Ty;
-type Login18 = v1_18_2::login_to_server_packet::Ty;
-type Login19 = v1_19::login_to_server_packet::Ty;
-
 const OLD: V = V::V1_18_2;
 const NEW: V = V::V1_19;
 const NEWER: V = V::V1_19_2;
-
-pub fn caves_absent_1_19<S, T>(_src: &S, _cx: &mut Session) -> Result<Option<T>> {
-	Ok(None)
-}
-
-pub fn caves_absent_1_19_2<S, T>(_src: &S, _cx: &mut Session) -> Result<Option<T>> {
-	Ok(None)
-}
 
 pub fn caves_seed_1_19<S>(_src: &S, cx: &mut Session) -> Result<i64> {
 	Ok(world(cx).random())
@@ -127,29 +116,6 @@ pub fn caves_parser_properties_1_19(
 	)
 }
 
-pub fn caves_login_start_1_19(username: String, _cx: &mut Session) -> Result<Vec<Login19>> {
-	Ok(vec![Login19::LoginStart(
-		v1_19::login_to_server_packet_login_start::Ty {
-			username,
-			signature: None,
-		},
-	)])
-}
-
-pub fn caves_login_start_down_1_18_2(
-	p: v1_19::login_to_server_packet_login_start::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Login18>> {
-	Ok(vec![Login18::LoginStart(p.username)])
-}
-
-pub fn caves_encryption_crypto_1_19(
-	src: &v1_18_2::login_to_server_packet_encryption_begin::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19::login_to_server_packet_encryption_begin_crypto::Ty> {
-	Ok(v1_19::login_to_server_packet_encryption_begin_crypto::Ty::True(src.verify_token.clone()))
-}
-
 pub fn caves_encryption_verify_token_down_1_18_2(
 	src: &v1_19::login_to_server_packet_encryption_begin::Ty,
 	_cx: &mut Session,
@@ -160,18 +126,6 @@ pub fn caves_encryption_verify_token_down_1_18_2(
 			"a signed nonce can't become the verify token without the server's private key",
 		),
 	}
-}
-
-pub fn caves_chat_1_19(
-	p: v1_18_2::play_to_client_packet_chat::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client19>> {
-	Ok(vec![Client19::SystemChat(
-		v1_19::play_to_client_packet_system_chat::Ty {
-			content: p.message,
-			r#type: if p.position == 2 { 2 } else { 1 },
-		},
-	)])
 }
 
 fn overlay_1_19(cx: &mut Session, ty: i32) -> bool {
@@ -922,13 +876,6 @@ pub fn caves_chat_command_down_1_18_2(
 	Ok(vec![Server18::Chat(format!("/{}", p.command))])
 }
 
-pub fn caves_chat_message_down_1_18_2(
-	p: v1_19::play_to_server_packet_chat_message::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server18>> {
-	Ok(vec![Server18::Chat(p.message)])
-}
-
 pub fn caves_sequence_1_19<S>(_src: &S, cx: &mut Session) -> Result<i32> {
 	let w = world(cx);
 	w.sequence = w.sequence.wrapping_add(1) & i32::MAX;
@@ -1060,24 +1007,9 @@ pub fn caves_action_bar_1_19_2(
 	Ok(overlay_1_19(cx, src.r#type))
 }
 
-pub fn caves_codec_1_19_2(
-	src: &v1_19::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	chat_types::track(cx, NEW, &src.dimension_codec);
-	let mut codec = src.dimension_codec.clone();
-	put_registry(&mut codec, NEWER, "minecraft:chat_type")?;
-	Ok(codec)
-}
-
-pub fn caves_codec_down_1_19(
-	src: &v1_19_2::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	chat_types::track(cx, NEWER, &src.dimension_codec);
-	let mut codec = src.dimension_codec.clone();
-	put_registry(&mut codec, NEW, "minecraft:chat_type")?;
-	Ok(codec)
+pub fn caves_codec_chat_types(codec: &mut Entry, from: V, to: V, cx: &mut Session) -> Result<()> {
+	chat_types::track(cx, from, codec);
+	put_registry(codec, to, "minecraft:chat_type")
 }
 
 pub fn caves_metadata_down_1_19(

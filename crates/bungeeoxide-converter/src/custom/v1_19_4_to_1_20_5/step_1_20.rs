@@ -771,37 +771,6 @@ pub fn trails_tags_1_20_to_1_19_4(
 	Ok(vec![ClientOld::Tags(tags)])
 }
 
-pub fn trails_end_combat_event_1_19_4_to_1_20(
-	p: old::play_to_client_packet_end_combat_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	Ok(vec![Client::EndCombatEvent(p.duration)])
-}
-
-pub fn trails_end_combat_event_1_20_to_1_19_4(
-	duration: i32,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	Ok(vec![ClientOld::EndCombatEvent(
-		old::play_to_client_packet_end_combat_event::Ty {
-			duration,
-			entity_id: -1,
-		},
-	)])
-}
-
-pub fn trails_open_sign_entity_1_19_4_to_1_20(
-	location: old::position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	Ok(vec![Client::OpenSignEntity(
-		new::play_to_client_packet_open_sign_entity::Ty {
-			location,
-			is_front_text: true,
-		},
-	)])
-}
-
 pub fn trails_open_sign_entity_1_20_to_1_19_4(
 	p: new::play_to_client_packet_open_sign_entity::Ty,
 	cx: &mut Session,

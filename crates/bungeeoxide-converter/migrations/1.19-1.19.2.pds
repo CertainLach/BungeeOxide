@@ -1,7 +1,7 @@
 namespace(login) {
 	namespace(toServer) {
 		updated(packet_login_start) {
-			added(playerUUID, up: custom(caves_absent_1_19_2));
+			added(playerUUID, up: none);
 		};
 	};
 };
@@ -16,7 +16,7 @@ namespace(play) {
 		};
 
 		updated(packet_login) {
-			converted(dimensionCodec, up: custom(caves_codec_1_19_2), down: custom(caves_codec_down_1_19));
+			hooked(dimensionCodec, up: custom(caves_codec_chat_types), down: custom(caves_codec_chat_types));
 		};
 
 		updated(packet_entity_metadata) {
@@ -47,12 +47,12 @@ namespace(play) {
 		};
 
 		updated(packet_chat_command) {
-			added(lastRejectedMessage, up: custom(caves_absent_1_19_2));
+			added(lastRejectedMessage, up: none);
 			added(previousMessages, up: []);
 		};
 
 		updated(packet_chat_message) {
-			added(lastRejectedMessage, up: custom(caves_absent_1_19_2));
+			added(lastRejectedMessage, up: none);
 			added(previousMessages, up: []);
 		};
 	};

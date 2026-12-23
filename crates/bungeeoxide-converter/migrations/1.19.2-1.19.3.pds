@@ -6,12 +6,12 @@ updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
 			updated(properties) {
-				removed(minecraft_entity_summon, up: custom(caves_entity_summon_parser_1_19_3));
-				removed(minecraft_item_enchantment, up: custom(caves_enchantment_parser_1_19_3));
-				removed(minecraft_mob_effect, up: custom(caves_mob_effect_parser_1_19_3));
-				added(minecraft_gamemode, down: custom(caves_gamemode_parser_down_1_19_2));
-				added(minecraft_resource_key, down: custom(caves_resource_key_parser_down_1_19_2));
-				added(minecraft_resource_or_tag_key, down: custom(caves_resource_or_tag_key_parser_down_1_19_2));
+				removed(minecraft_entity_summon, up: (minecraft_resource: "minecraft:entity_type"));
+				removed(minecraft_item_enchantment, up: (minecraft_resource: "minecraft:enchantment"));
+				removed(minecraft_mob_effect, up: (minecraft_resource: "minecraft:mob_effect"));
+				added(minecraft_gamemode, down: (brigadier_string: SINGLE_WORD));
+				added(minecraft_resource_key, down: (minecraft_resource: self));
+				added(minecraft_resource_or_tag_key, down: (minecraft_resource_or_tag: self));
 			};
 		};
 	};
@@ -24,12 +24,12 @@ updated(minecraft_smelting_format) {
 namespace(login) {
 	namespace(toServer) {
 		updated(packet_encryption_begin) {
-			removed(crypto, down: custom(caves_encryption_crypto_down_1_19_2));
+			removed(crypto, down: (true: ./verifyToken));
 			added(verifyToken, up: custom(caves_encryption_verify_token_1_19_3));
 		};
 
 		updated(packet_login_start) {
-			removed(signature, down: custom(caves_absent_down_1_19_2));
+			removed(signature, down: none);
 		};
 	};
 };
@@ -87,7 +87,7 @@ namespace(play) {
 		updated(packet_entity_sound_effect) {
 			added(soundEvent, up: custom(caves_entity_sound_event_1_19_3));
 			removed(soundId, down: custom(caves_entity_sound_id_down_1_19_2));
-			converted(soundCategory, up: custom(caves_entity_sound_source_1_19_3), down: custom(caves_entity_sound_source_down_1_19_2));
+			converted(soundCategory, up: custom(caves_entity_sound_source_1_19_3), down: varint(./soundCategory));
 		};
 
 		updated(packet_sound_effect) {
@@ -134,7 +134,7 @@ namespace(play) {
 		updated(packet_chat_command) {
 			added(acknowledged, up: custom(caves_acknowledged_1_19_3));
 			added(messageCount, up: 0);
-			removed(lastRejectedMessage, down: custom(caves_absent_down_1_19_2));
+			removed(lastRejectedMessage, down: none);
 			removed(previousMessages, down: []);
 			removed(signedPreview, down: false);
 			converted(argumentSignatures, up: [], down: []);
@@ -143,10 +143,10 @@ namespace(play) {
 		updated(packet_chat_message) {
 			added(acknowledged, up: custom(caves_acknowledged_1_19_3));
 			added(offset, up: 0);
-			removed(lastRejectedMessage, down: custom(caves_absent_down_1_19_2));
+			removed(lastRejectedMessage, down: none);
 			removed(previousMessages, down: []);
 			removed(signedPreview, down: false);
-			converted(signature, up: custom(caves_absent_1_19_3), down: custom(caves_unsigned_down_1_19_2));
+			converted(signature, up: none, down: custom(caves_unsigned_down_1_19_2));
 		};
 	};
 };

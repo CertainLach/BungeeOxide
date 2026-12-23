@@ -75,7 +75,6 @@ namespace(play) {
 			converted(server_data, up: custom(trails_server_data_1_20_3_to_1_20_5));
 			converted(world_particles, up: custom(trails_world_particles_1_20_3_to_1_20_5), down: custom(trails_world_particles_1_20_5_to_1_20_3));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_20_3_to_1_20_5), down: custom(trails_tile_entity_data_1_20_5_to_1_20_3));
-			converted(open_horse_window, down: custom(trails_open_horse_window_1_20_5_to_1_20_3));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_3_to_1_20_5), down: custom(trails_multi_block_change_1_20_5_to_1_20_3));
 			converted(world_event, up: custom(trails_world_event_1_20_3_to_1_20_5), down: custom(trails_world_event_1_20_5_to_1_20_3));
 			converted(entity_equipment, up: custom(trails_entity_equipment_1_20_3_to_1_20_5), down: custom(trails_entity_equipment_1_20_5_to_1_20_3));
@@ -101,6 +100,10 @@ namespace(play) {
 
 		updated(packet_death_combat_event) {
 			updated(message, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+		};
+
+		updated(packet_open_horse_window) {
+			converted(nbSlots, down: ./nbSlots + 1);
 		};
 
 		updated(packet_open_window) {

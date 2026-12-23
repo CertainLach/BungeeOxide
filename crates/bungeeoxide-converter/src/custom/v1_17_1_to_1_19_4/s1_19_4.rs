@@ -6,7 +6,6 @@ use crate::generated::convert::{v1_19_3, v1_19_4};
 
 type Client193 = v1_19_3::play_to_client_packet::Ty;
 type Client194 = v1_19_4::play_to_client_packet::Ty;
-type Properties193 = v1_19_3::command_node_extra_node_data_v2_properties::Ty;
 
 const OLD: V = V::V1_19_3;
 const NEW: V = V::V1_19_4;
@@ -54,12 +53,6 @@ world_particles!(
 	OLD
 );
 
-pub fn caves_heightmap_parser_down_1_19_3(_p: (), _cx: &mut Session) -> Result<Properties193> {
-	Ok(Properties193::BrigadierString(
-		v1_19_3::command_node_extra_node_data_v2_properties_brigadier_string::Ty::SingleWord,
-	))
-}
-
 fn damage_type(status: i8) -> Option<&'static str> {
 	Some(match status {
 		2 | 44 => "minecraft:generic",
@@ -90,18 +83,6 @@ pub fn caves_entity_status_up_1_19_4(
 	)])
 }
 
-pub fn caves_damage_event_down_1_19_3(
-	p: v1_19_4::play_to_client_packet_damage_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::EntityStatus(
-		v1_19_3::play_to_client_packet_entity_status::Ty {
-			entity_id: p.entity_id,
-			entity_status: 2,
-		},
-	)])
-}
-
 pub fn caves_animation_up_1_19_4(
 	p: v1_19_3::play_to_client_packet_animation::Ty,
 	_cx: &mut Session,
@@ -113,18 +94,6 @@ pub fn caves_animation_up_1_19_4(
 		}),
 		_ => Client194::Animation(p),
 	}])
-}
-
-pub fn caves_hurt_animation_down_1_19_3(
-	p: v1_19_4::play_to_client_packet_hurt_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::Animation(
-		v1_19_3::play_to_client_packet_animation::Ty {
-			entity_id: p.entity_id,
-			animation: 1,
-		},
-	)])
 }
 
 pub fn caves_position_up_1_19_4(
@@ -154,24 +123,6 @@ pub fn caves_position_up_1_19_4(
 		},
 	));
 	Ok(out)
-}
-
-pub fn caves_position_down_1_19_3(
-	p: v1_19_4::play_to_client_packet_position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::Position(
-		v1_19_3::play_to_client_packet_position::Ty {
-			x: p.x,
-			y: p.y,
-			z: p.z,
-			yaw: p.yaw,
-			pitch: p.pitch,
-			flags: p.flags,
-			teleport_id: p.teleport_id,
-			dismount_vehicle: false,
-		},
-	)])
 }
 
 pub fn caves_set_passengers_up_1_19_4(

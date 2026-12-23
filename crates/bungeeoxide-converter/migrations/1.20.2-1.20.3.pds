@@ -178,7 +178,7 @@ namespace(play) {
 		updated(packet_face_player) {
 			updated(isEntity) {
 				updated(true) {
-					updated(entity_feet_eyes, up: custom(trails_feet_eyes_1_20_2_to_1_20_3), down: custom(trails_feet_eyes_1_20_3_to_1_20_2));
+					updated(entity_feet_eyes, up: custom(trails_feet_eyes_1_20_2_to_1_20_3), down: match(self) { 1 => "eyes"; _ => "feet"; });
 				};
 			};
 		};
@@ -192,11 +192,11 @@ namespace(play) {
 		updated(packet_scoreboard_objective) {
 			updated(action) {
 				updated(v0) {
-					added(styling, up: custom(trails_objective_styling_1_20_2_to_1_20_3));
+					added(styling, up: (default: none));
 					updated(displayText, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 				};
 				updated(v2) {
-					added(styling, up: custom(trails_objective_update_styling_1_20_2_to_1_20_3));
+					added(styling, up: (default: none));
 					updated(displayText, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 				};
 			};

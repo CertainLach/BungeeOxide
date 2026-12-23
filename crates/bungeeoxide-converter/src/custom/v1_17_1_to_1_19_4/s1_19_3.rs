@@ -6,21 +6,11 @@ use crate::generated::convert::{v1_19_2, v1_19_3};
 
 type Client192 = v1_19_2::play_to_client_packet::Ty;
 type Client193 = v1_19_3::play_to_client_packet::Ty;
-type Properties192 = v1_19_2::command_node_extra_node_data_v2_properties::Ty;
-type Properties193 = v1_19_3::command_node_extra_node_data_v2_properties::Ty;
 type Info192 = v1_19_2::play_to_client_packet_player_info::Ty;
 type Info193 = v1_19_3::play_to_client_packet_player_info::Ty;
 
 const OLD: V = V::V1_19_2;
 const NEW: V = V::V1_19_3;
-
-pub fn caves_absent_1_19_3<S, T>(_src: &S, _cx: &mut Session) -> Result<Option<T>> {
-	Ok(None)
-}
-
-pub fn caves_absent_down_1_19_2<S, T>(_src: &S, _cx: &mut Session) -> Result<Option<T>> {
-	Ok(None)
-}
 
 pub fn caves_unsigned_down_1_19_2<S>(_src: &S, _cx: &mut Session) -> Result<Vec<u8>> {
 	Ok(vec![])
@@ -73,44 +63,6 @@ world_particles!(
 	OLD
 );
 
-pub fn caves_entity_summon_parser_1_19_3(_p: (), _cx: &mut Session) -> Result<Properties193> {
-	Ok(Properties193::MinecraftResource(
-		"minecraft:entity_type".into(),
-	))
-}
-
-pub fn caves_enchantment_parser_1_19_3(_p: (), _cx: &mut Session) -> Result<Properties193> {
-	Ok(Properties193::MinecraftResource(
-		"minecraft:enchantment".into(),
-	))
-}
-
-pub fn caves_mob_effect_parser_1_19_3(_p: (), _cx: &mut Session) -> Result<Properties193> {
-	Ok(Properties193::MinecraftResource(
-		"minecraft:mob_effect".into(),
-	))
-}
-
-pub fn caves_gamemode_parser_down_1_19_2(_p: (), _cx: &mut Session) -> Result<Properties192> {
-	Ok(Properties192::BrigadierString(
-		v1_19_2::command_node_extra_node_data_v2_properties_brigadier_string::Ty::SingleWord,
-	))
-}
-
-pub fn caves_resource_key_parser_down_1_19_2(
-	registry: String,
-	_cx: &mut Session,
-) -> Result<Properties192> {
-	Ok(Properties192::MinecraftResource(registry))
-}
-
-pub fn caves_resource_or_tag_key_parser_down_1_19_2(
-	registry: String,
-	_cx: &mut Session,
-) -> Result<Properties192> {
-	Ok(Properties192::MinecraftResourceOrTag(registry))
-}
-
 pub fn caves_encryption_verify_token_1_19_3(
 	src: &v1_19_2::login_to_server_packet_encryption_begin::Ty,
 	_cx: &mut Session,
@@ -121,13 +73,6 @@ pub fn caves_encryption_verify_token_1_19_3(
 		}
 		_ => unconvertible("a 1.19.3 server only accepts the verify token, not a signed nonce"),
 	}
-}
-
-pub fn caves_encryption_crypto_down_1_19_2(
-	src: &v1_19_3::login_to_server_packet_encryption_begin::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_2::login_to_server_packet_encryption_begin_crypto::Ty> {
-	Ok(v1_19_2::login_to_server_packet_encryption_begin_crypto::Ty::True(src.verify_token.clone()))
 }
 
 fn sound_name(version: V, id: i32) -> Result<String> {
@@ -273,13 +218,6 @@ pub fn caves_entity_sound_source_1_19_3(
 	_cx: &mut Session,
 ) -> Result<v1_19_3::sound_source::Ty> {
 	source(src.sound_category)
-}
-
-pub fn caves_entity_sound_source_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_entity_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	category(&src.sound_category)
 }
 
 pub fn caves_named_sound_1_19_3(

@@ -456,57 +456,20 @@ fn codec_infiniburn(codec: &mut Entry, up: bool) {
 	}
 }
 
-pub fn caves_codec_1_18_2(
-	src: &v1_18::play_to_client_packet_login::Ty,
-	_cx: &mut Session,
-) -> Result<Entry> {
-	let mut codec = src.dimension_codec.clone();
-	codec_infiniburn(&mut codec, true);
-	Ok(codec)
+pub fn caves_codec_infiniburn(codec: &mut Entry, from: V, to: V, _cx: &mut Session) -> Result<()> {
+	codec_infiniburn(codec, from < to);
+	Ok(())
 }
 
-pub fn caves_codec_down_1_18(
-	src: &v1_18::play_to_client_packet_login::Ty,
-	_cx: &mut Session,
-) -> Result<Entry> {
-	let mut codec = src.dimension_codec.clone();
-	codec_infiniburn(&mut codec, false);
-	Ok(codec)
-}
-
-fn tracked_dimension(cx: &mut Session, dimension: &Entry, up: bool) -> Result<Entry> {
+pub fn caves_dimension_infiniburn(
+	dimension: &mut Entry,
+	from: V,
+	to: V,
+	cx: &mut Session,
+) -> Result<()> {
 	world(cx).track_dimension(dimension);
-	let mut d = dimension.clone();
-	dimension_infiniburn(&mut d, up);
-	Ok(d)
-}
-
-pub fn caves_login_dimension_1_18_2(
-	src: &v1_18::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	tracked_dimension(cx, &src.dimension, true)
-}
-
-pub fn caves_login_dimension_down_1_18(
-	src: &v1_18::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	tracked_dimension(cx, &src.dimension, false)
-}
-
-pub fn caves_respawn_dimension_1_18_2(
-	src: &v1_18::play_to_client_packet_respawn::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	tracked_dimension(cx, &src.dimension, true)
-}
-
-pub fn caves_respawn_dimension_down_1_18(
-	src: &v1_18::play_to_client_packet_respawn::Ty,
-	cx: &mut Session,
-) -> Result<Entry> {
-	tracked_dimension(cx, &src.dimension, false)
+	dimension_infiniburn(dimension, from < to);
+	Ok(())
 }
 
 const FALL_DAMAGE_RESETTING: &[&str] = &[

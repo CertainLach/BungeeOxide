@@ -6,7 +6,7 @@ updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
 			updated(properties) {
-				added(minecraft_heightmap, down: custom(caves_heightmap_parser_down_1_19_3));
+				added(minecraft_heightmap, down: (brigadier_string: SINGLE_WORD));
 				converted(minecraft_time, up: 0, down: ());
 			};
 		};
@@ -18,11 +18,11 @@ namespace(play) {
 		updated(packet) {
 			added(bundle_delimiter, down: drop);
 			added(chunk_biomes, down: drop);
-			added(damage_event, down: custom(caves_damage_event_down_1_19_3));
-			added(hurt_animation, down: custom(caves_hurt_animation_down_1_19_3));
+			added(damage_event, down: (entity_status: (entityId: i32be(./entityId), entityStatus: 2)));
+			added(hurt_animation, down: (animation: (entityId: ./entityId, animation: 1)));
 			converted(entity_status, up: custom(caves_entity_status_up_1_19_4));
 			converted(animation, up: custom(caves_animation_up_1_19_4));
-			converted(position, up: custom(caves_position_up_1_19_4), down: custom(caves_position_down_1_19_3));
+			converted(position, up: custom(caves_position_up_1_19_4));
 			converted(tags, up: custom(caves_tags_up_1_19_4), down: custom(caves_tags_down_1_19_3));
 			converted(statistics, up: custom(caves_statistics_up_1_19_4), down: custom(caves_statistics_down_1_19_3));
 			updated(declare_recipes) {
@@ -37,6 +37,10 @@ namespace(play) {
 					};
 				};
 			};
+		};
+
+		updated(packet_position) {
+			removed(dismountVehicle, down: false);
 		};
 
 		updated(packet_login) {
