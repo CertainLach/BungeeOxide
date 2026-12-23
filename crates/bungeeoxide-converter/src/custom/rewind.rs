@@ -974,11 +974,12 @@ pub fn legacy_down_keep_alive_1_12_1(id: i64, cx: &mut Session) -> Result<Vec<C1
 
 pub fn legacy_up_keep_alive_1_12_2(id: i32, cx: &mut Session) -> Result<Vec<S122>> {
 	let st = state(cx);
-	let full = match st.keep_alive.iter().position(|(s, _)| *s == id) {
-		Some(at) => st.keep_alive.remove(at).map_or(id as i64, |(_, f)| f),
-		None => id as i64,
-	};
-	Ok(vec![S122::KeepAlive(full)])
+	let asked = st.keep_alive.iter().position(|(s, _)| *s == id);
+	Ok(asked
+		.and_then(|at| st.keep_alive.remove(at))
+		.map(|(_, full)| S122::KeepAlive(full))
+		.into_iter()
+		.collect())
 }
 
 #[cfg(test)]

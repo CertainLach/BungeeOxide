@@ -103,6 +103,13 @@ fn keep_alive_ids_survive_the_round_trip() {
 }
 
 #[test]
+fn keep_alives_nobody_asked_for_are_dropped() {
+	let mut cx = Session::new();
+	down(C12::KeepAlive(1_700_000_000_123), &mut cx);
+	assert_eq!(up(S8::KeepAlive(0), &mut cx), vec![]);
+}
+
+#[test]
 fn attributes_an_entity_lacks_in_1_8_are_left_out() {
 	use v1_8::play_to_client_packet_update_attributes as old;
 	use v1_12_2::play_to_client_packet_entity_update_attributes as new;
