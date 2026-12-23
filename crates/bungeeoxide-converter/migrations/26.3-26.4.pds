@@ -182,7 +182,7 @@ namespace(play) {
 		};
 
 		updated(packet_explosion) {
-			removed(playerKnockback, down: custom(late_explosion_knockback_down_26_3));
+			removed(playerKnockback, down: none);
 			converted(explosionParticle, up: converted(./explosionParticle), down: match(./explosionParticle) {
 				none => (block: 0);
 				$particle => converted(./$particle, missing: explosion);
@@ -234,12 +234,12 @@ registry(item) {
 };
 
 registry(mob_effect) {
-	added(freezing, down: drop);
+	added(freezing, down: slowness);
 };
 
 registry(potion) {
-	added(freezing, down: drop);
-	added(long_freezing, down: drop);
+	added(freezing, down: slowness);
+	added(long_freezing, down: long_slowness);
 };
 
 registry(entity_type) {

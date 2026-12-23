@@ -322,7 +322,22 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 		(l.world_state.hashed_seed, l.world_state.is_debug),
 		(0, false)
 	);
-	assert!(down(&out[0], &mut cx).is_empty());
+	let pushed = down(&out[0], &mut cx);
+	let [a::play_to_client_packet::Ty::Explosion(e)] = pushed.as_slice() else {
+		panic!("{pushed:?}")
+	};
+	let k = e.player_knockback.as_ref().expect("knockback");
+	assert!((k.x - 0.5).abs() < 0.01 && (k.y - 0.25).abs() < 0.01 && (k.z + 1.0).abs() < 0.01);
+	assert!(e.center.y > 1_000_000.0 && e.radius == 0.0 && !e.play_sound);
+	assert!(matches!(
+		e.explosion_particle,
+		a::particle::Ty::Block(BlockState(0))
+	));
+	let mut other = out[0].clone();
+	if let b::play_to_client_packet::Ty::AddEntityMotion(m) = &mut other {
+		m.entity_id = 43;
+	}
+	assert!(down(&other, &mut cx).is_empty());
 	let mut silent = out[1].clone();
 	if let b::play_to_client_packet::Ty::Explosion(e) = &mut silent {
 		e.sound = None;
@@ -331,14 +346,8 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 	let [a::play_to_client_packet::Ty::Explosion(e)] = back.as_slice() else {
 		panic!("{back:?}")
 	};
-	let k = e.player_knockback.as_ref().expect("knockback");
-	assert!((k.x - 0.5).abs() < 0.01 && (k.y - 0.25).abs() < 0.01 && (k.z + 1.0).abs() < 0.01);
+	assert!(e.player_knockback.is_none());
 	assert!(!e.play_sound);
-	let again = down(&silent, &mut cx);
-	assert!(matches!(
-		again.as_slice(),
-		[a::play_to_client_packet::Ty::Explosion(e)] if e.player_knockback.is_none()
-	));
 }
 
 #[test]
@@ -862,7 +871,7 @@ fn a_second_brand_is_not_sent_to_26_4_servers() {
 }
 
 #[test]
-fn the_freezing_effect_and_potions_stay_on_26_4() {
+fn the_freezing_effect_and_potions_become_slowness() {
 	let mut cx = Session::new();
 	let freezing = id(NEW, RegistryKey::MobEffect, "freezing");
 	let speed = id(NEW, RegistryKey::MobEffect, "speed");
@@ -875,7 +884,11 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 			flags: 0,
 		})
 	};
-	assert!(down(&effect(freezing), &mut cx).is_empty());
+	let slowness = EffectId(id(OLD, RegistryKey::MobEffect, "slowness"));
+	assert!(matches!(
+		down(&effect(freezing), &mut cx).as_slice(),
+		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == slowness
+	));
 	assert!(matches!(
 		down(&effect(speed), &mut cx).as_slice(),
 		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == EffectId(id(OLD, RegistryKey::MobEffect, "speed"))
@@ -916,10 +929,13 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	let [a::slot_component::Ty::PotionContents(p)] = d.components.as_slice() else {
 		panic!("{d:?}")
 	};
-	assert_eq!(p.potion_id, None);
+	assert_eq!(
+		p.potion_id,
+		Some(PotionId(id(OLD, RegistryKey::Potion, "slowness")))
+	);
 	assert_eq!(
 		p.custom_effects.iter().map(|e| e.id).collect::<Vec<_>>(),
-		[EffectId(id(OLD, RegistryKey::MobEffect, "speed"))]
+		[slowness, EffectId(id(OLD, RegistryKey::MobEffect, "speed"))]
 	);
 }
 

@@ -346964,7 +346964,7 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet_explosion(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::play::to_client::PacketExplosion> {
 	let _0 = &v;
-	let __f_playerKnockback = crate::custom::late_explosion_knockback_down_26_3(_0, cx)?;
+	let __f_playerKnockback = None;
 	let __f_explosionParticle = match &_0.explosion_particle {
 		None => ::bungeeoxide_minecraft::v26_3::Particle::Block(
 			::bungeeoxide_minecraft::v1_13::block_state::BlockState(0_i32),
@@ -396947,13 +396947,13 @@ static ITEM_DOWN_V26_3_26_4: &[(u16, u16)] = &[
 	(1599, 1571),
 ];
 
-static MOB_EFFECT_DOWN_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (40, 65535)];
+static MOB_EFFECT_DOWN_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (40, 1)];
 
 static PARTICLE_TYPE_UP_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (31, 32), (64, 58), (65, 65)];
 
 static PARTICLE_TYPE_DOWN_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (31, 104), (32, 31), (65, 65)];
 
-static POTION_DOWN_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (46, 65535)];
+static POTION_DOWN_V26_3_26_4: &[(u16, u16)] = &[(0, 0), (46, 16)];
 
 static SOUND_EVENT_UP_V26_3_26_4: &[(u16, u16)] = &[
 	(0, 0),

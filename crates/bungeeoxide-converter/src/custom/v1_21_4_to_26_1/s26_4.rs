@@ -4,7 +4,7 @@ use super::shared;
 use super::slots::{self, untrusted_step};
 use super::util::{lp_vec3, read_lp_vec3};
 use crate::Session;
-use crate::custom::ids::ItemId;
+use crate::custom::ids::{BlockState, ItemId};
 use crate::generated::convert::{RegistryKey, Root, Version, missing_tags, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::{pds_entityDelta, pds_vecDelta};
@@ -203,19 +203,32 @@ pub fn late_play_payload_up_26_4(
 	Ok(vec![b::play_to_server_packet::Ty::CustomPayload(v)])
 }
 
-#[derive(Default)]
-struct Knockback {
-	pending: Option<(f64, f64, f64)>,
-}
+const OUT_OF_REACH: f64 = 10_000_000.0;
 
 pub fn late_entity_motion_down_26_3(
 	v: b::play_to_client_packet_add_entity_motion::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	if cx.known.player.get(NEW) == Some(v.entity_id) {
-		cx.state::<Knockback>().pending = Some(read_lp_vec3(&v.impulse)?);
+	if cx.known.player.get(NEW) != Some(v.entity_id) {
+		return Ok(Vec::new());
 	}
-	Ok(Vec::new())
+	let (x, y, z) = read_lp_vec3(&v.impulse)?;
+	Ok(vec![a::play_to_client_packet::Ty::Explosion(
+		ExplosionOld {
+			center: a::vec3f64::Ty {
+				x: 0.0,
+				y: OUT_OF_REACH,
+				z: 0.0,
+			},
+			radius: 0.0,
+			block_count: 0,
+			player_knockback: Some(a::vec3f64::Ty { x, y, z }),
+			explosion_particle: a::particle::Ty::Block(BlockState(0)),
+			sound: silent(),
+			block_particles: Vec::new(),
+			play_sound: false,
+		},
+	)])
 }
 
 type ExplosionOld = a::play_to_client_packet_explosion::Ty;
@@ -234,14 +247,6 @@ pub fn late_explosion_motion_up_26_4(
 			impulse: lp_vec3(k.x, k.y, k.z),
 		},
 	)])
-}
-
-pub fn late_explosion_knockback_down_26_3(
-	_v: &ExplosionNew,
-	cx: &mut Session,
-) -> Result<Option<a::vec3f64::Ty>> {
-	let knockback = cx.state::<Knockback>().pending.take();
-	Ok(knockback.map(|(x, y, z)| a::vec3f64::Ty { x, y, z }))
 }
 
 pub fn late_explosion_sound_up_26_4(
