@@ -1,6 +1,6 @@
 use super::sections::LegacyState;
 use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4};
-use crate::pds::convert::{Error, Result, unconvertible};
+use crate::pds::convert::{Result, unconvertible};
 use crate::session::{Kind, Session};
 use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, Paletted, SectionLight};
 
@@ -10,7 +10,6 @@ type Entry8 = v1_8::entity_metadata_items::Ty;
 type Entry9 = v1_9::entity_metadata_items::Ty;
 type Client9 = v1_9::play_to_client_packet::Ty;
 type Client94 = v1_9_4::play_to_client_packet::Ty;
-type Server8 = v1_8::play_to_server_packet::Ty;
 fn uuid_of(entity: i32) -> u128 {
 	(0x7064_7332_0000_4000_8000_0000_0000_0000u128) | (entity as u32 as u128)
 }
@@ -165,17 +164,6 @@ pub fn teleport_id_1_9(
 	cx: &mut Session,
 ) -> Result<i32> {
 	Ok(cx.next_teleport_id())
-}
-
-pub fn equipment_slot_1_8(
-	src: &v1_9::play_to_client_packet_entity_equipment::Ty,
-	_cx: &mut Session,
-) -> Result<i16> {
-	match src.slot {
-		0 => Ok(0),
-		1 => Err(Error::Dropped),
-		n => Ok(n as i16 - 1),
-	}
 }
 
 pub fn attach_entity_1_9(
@@ -367,24 +355,4 @@ pub fn metadata_1_9_4(
 	_cx: &mut Session,
 ) -> Result<v1_9::entity_metadata::Ty> {
 	Ok(shift_keys(v, false))
-}
-
-pub fn use_item_1_8(hand: i32, _cx: &mut Session) -> Result<Vec<Server8>> {
-	if hand != 0 {
-		return Ok(vec![]);
-	}
-	Ok(vec![Server8::BlockPlace(
-		v1_8::play_to_server_packet_block_place::Ty {
-			location: v1_8::position::Ty {
-				x: -1,
-				y: -1,
-				z: -1,
-			},
-			direction: -1,
-			held_item: v1_8::slot::Ty::_1,
-			cursor_x: 0,
-			cursor_y: 0,
-			cursor_z: 0,
-		},
-	)])
 }

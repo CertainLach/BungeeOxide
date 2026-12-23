@@ -1,97 +1,21 @@
 use super::chunk::{self, Old, Shape};
 use super::heights;
 use super::ids;
-use super::{Kind, entities, legacy_slot, older, older_block, older_id};
+use super::{Kind, LegacySlot, entities, legacy_slot, older, older_block, older_id};
 use crate::custom::ids::LegacyBlock;
 use crate::generated::convert::Version;
-use crate::generated::convert::{v1_0_1, v1_1, v1_2_3};
+use crate::generated::convert::{v1_1, v1_2_3};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
-macro_rules! legacy_windows {
-	($to:expr_2021, $m:ident, $set_slot:ident, $items:ident, $creative:ident, $creative_server:ident, $click:ident, $place:ident) => {
-		pub fn $set_slot(
-			mut p: $m::play_to_client_packet_set_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			p.item = legacy_slot(p.item, $to);
-			Ok(vec![$m::play_to_client_packet::Ty::SetSlot(p)])
-		}
-
-		pub fn $items(
-			mut p: $m::play_to_client_packet_window_items::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			p.items = p.items.into_iter().map(|i| legacy_slot(i, $to)).collect();
-			Ok(vec![$m::play_to_client_packet::Ty::WindowItems(p)])
-		}
-
-		pub fn $creative(
-			mut p: $m::play_to_client_packet_set_creative_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
-			p.item = legacy_slot(p.item, $to);
-			Ok(vec![$m::play_to_client_packet::Ty::SetCreativeSlot(p)])
-		}
-
-		pub fn $creative_server(
-			mut p: $m::play_to_server_packet_set_creative_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_server_packet::Ty>> {
-			p.item = legacy_slot(p.item, $to);
-			Ok(vec![$m::play_to_server_packet::Ty::SetCreativeSlot(p)])
-		}
-
-		pub fn $click(
-			mut p: $m::play_to_server_packet_window_click::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_server_packet::Ty>> {
-			p.item = legacy_slot(p.item, $to);
-			Ok(vec![$m::play_to_server_packet::Ty::WindowClick(p)])
-		}
-
-		pub fn $place(
-			mut p: $m::play_to_server_packet_block_place::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$m::play_to_server_packet::Ty>> {
-			p.held_item = legacy_slot(p.held_item, $to);
-			Ok(vec![$m::play_to_server_packet::Ty::BlockPlace(p)])
-		}
-	};
+pub fn prenetty_legacy_slot(
+	v: LegacySlot,
+	_from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<LegacySlot> {
+	Ok(legacy_slot(v, to))
 }
-
-legacy_windows!(
-	Version::V1_0_1,
-	v1_0_1,
-	prenetty_set_slot_1_0_1,
-	prenetty_window_items_1_0_1,
-	prenetty_set_creative_slot_1_0_1,
-	prenetty_set_creative_slot_server_1_0_1,
-	prenetty_window_click_1_0_1,
-	prenetty_block_place_1_0_1
-);
-
-legacy_windows!(
-	Version::V1_1,
-	v1_1,
-	prenetty_set_slot_1_1,
-	prenetty_window_items_1_1,
-	prenetty_set_creative_slot_1_1,
-	prenetty_set_creative_slot_server_1_1,
-	prenetty_window_click_1_1,
-	prenetty_block_place_1_1
-);
-
-legacy_windows!(
-	Version::V1_2_3,
-	v1_2_3,
-	prenetty_set_slot_1_2_3,
-	prenetty_window_items_1_2_3,
-	prenetty_set_creative_slot_1_2_3,
-	prenetty_set_creative_slot_server_1_2_3,
-	prenetty_window_click_1_2_3,
-	prenetty_block_place_1_2_3
-);
 
 pub fn prenetty_named_entity_spawn_1_1(
 	mut p: v1_1::play_to_client_packet_named_entity_spawn::Ty,

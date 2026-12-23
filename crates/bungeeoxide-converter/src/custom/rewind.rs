@@ -122,40 +122,16 @@ fn boat(cx: &mut Session, id: i32) -> bool {
 	kind(cx, Version::V1_9, id) == Kind::Object(1)
 }
 
-pub fn legacy_down_slot_1_8(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::down(Version::V1_8, Version::V1_9, v, meta::mob_1_8))
-}
-
-pub fn legacy_up_slot_1_9(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::up(Version::V1_9, Version::V1_8, v))
-}
-
-pub fn legacy_down_slot_1_9_4(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::down(Version::V1_9_4, Version::V1_10, v, |m| m))
-}
-
-pub fn legacy_up_slot_1_10(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::up(Version::V1_10, Version::V1_9_4, v))
-}
-
-pub fn legacy_down_slot_1_10(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::down(Version::V1_10, Version::V1_11, v, |m| {
-		meta::mob_1_10(m).0
+pub fn legacy_slot_step(v: Slot, from: Version, to: Version, _cx: &mut Session) -> Result<Slot> {
+	if from < to {
+		return Ok(items::up(to, from, v));
+	}
+	Ok(items::down(to, from, v, |m| match to {
+		Version::V1_8 => meta::mob_1_8(m),
+		Version::V1_10 => meta::mob_1_10(m).0,
+		Version::V1_11 => meta::mob_1_11(m).0,
+		_ => m,
 	}))
-}
-
-pub fn legacy_up_slot_1_11(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::up(Version::V1_11, Version::V1_10, v))
-}
-
-pub fn legacy_down_slot_1_11(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::down(Version::V1_11, Version::V1_12, v, |m| {
-		meta::mob_1_11(m).0
-	}))
-}
-
-pub fn legacy_up_slot_1_12(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(items::up(Version::V1_12, Version::V1_11, v))
 }
 
 fn slots_down(target: Version, newer: Version, metadata: &mut [meta::E9]) {
@@ -542,20 +518,8 @@ pub fn legacy_up_arm_animation_1_9(
 	Ok(vec![])
 }
 
-pub fn legacy_up_update_sign_1_9(
-	p: v1_8::play_to_server_packet_update_sign::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<S9>> {
-	use super::v1_7_to_1_8::text::to_legacy;
-	Ok(vec![S9::UpdateSign(
-		v1_9::play_to_server_packet_update_sign::Ty {
-			location: p.location,
-			text1: to_legacy(&p.text1),
-			text2: to_legacy(&p.text2),
-			text3: to_legacy(&p.text3),
-			text4: to_legacy(&p.text4),
-		},
-	)])
+pub fn legacy_up_sign_line_1_9(json: String, _cx: &mut Session) -> Result<String> {
+	Ok(super::v1_7_to_1_8::text::to_legacy(&json))
 }
 
 fn brewing(cx: &mut Session, window: u8) -> bool {
@@ -976,26 +940,8 @@ pub fn legacy_down_entity_metadata_1_11(
 	)])
 }
 
-pub fn legacy_down_chat_1_11(
-	mut p: v1_12::play_to_client_packet_chat::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C11>> {
-	p.message = super::v1_7_to_1_8::text::without_keybinds(&p.message);
-	Ok(vec![C11::Chat(p)])
-}
-
-pub fn legacy_down_title_1_11(
-	p: v1_12::play_to_client_packet_title::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C11>> {
-	use super::v1_7_to_1_8::text::without_keybinds;
-	use v1_12::play_to_client_packet_title::Ty as T;
-	Ok(vec![C11::Title(match p {
-		T::V0(s) => T::V0(without_keybinds(&s)),
-		T::V1(s) => T::V1(without_keybinds(&s)),
-		T::V2(s) => T::V2(without_keybinds(&s)),
-		t => t,
-	})])
+pub fn legacy_without_keybinds(json: String, _cx: &mut Session) -> Result<String> {
+	Ok(super::v1_7_to_1_8::text::without_keybinds(&json))
 }
 
 pub fn legacy_down_keep_alive_1_12_1(id: i64, cx: &mut Session) -> Result<Vec<C121>> {

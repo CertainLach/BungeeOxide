@@ -1,0 +1,26 @@
+namespace(play) {
+	namespace(toClient) {
+		updated(packet_set_slot) {
+			updated(item, down: custom(prenetty_legacy_slot));
+		};
+		updated(packet_window_items) {
+			updated(items) {
+				updated(items, down: custom(prenetty_legacy_slot));
+			};
+		};
+		updated(packet_set_creative_slot) {
+			updated(item, down: custom(prenetty_legacy_slot));
+		};
+	};
+	namespace(toServer) {
+		updated(packet_set_creative_slot) {
+			updated(item, down: custom(prenetty_legacy_slot));
+		};
+		updated(packet_window_click) {
+			updated(item, down: custom(prenetty_legacy_slot));
+		};
+		updated(packet_block_place) {
+			updated(heldItem, down: custom(prenetty_legacy_slot));
+		};
+	};
+};

@@ -1,4 +1,4 @@
-updated(slot, up: custom(legacy_up_slot_1_11), down: custom(legacy_down_slot_1_10));
+updated(slot, both: custom(legacy_slot_step));
 
 namespace(play) {
 	namespace(toClient) {

@@ -50,7 +50,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_equipment) {
-			converted(slot, up: match(./slot) { 0 => 0; $v => varint(./$v) + 1; }, down: custom(equipment_slot_1_8));
+			converted(slot, up: match(./slot) { 0 => 0; $v => varint(./$v) + 1; }, down: match(./slot) { 0 => 0; 1 => drop; $v => i16(./$v) - 1; });
 		};
 
 		updated(packet_entity_teleport) {
@@ -134,7 +134,7 @@ namespace(play) {
 		updated(packet) {
 			converted(arm_animation, up: custom(legacy_up_arm_animation_1_9), down: match(self) { 0 => (arm_animation: ()); _ => drop; });
 			added(teleport_confirm, down: drop);
-			added(use_item, down: custom(use_item_1_8));
+			added(use_item, down: match(self) { 0 => (block_place: (location: (x: -1, y: -1, z: -1), direction: -1, heldItem: _1, cursorX: 0, cursorY: 0, cursorZ: 0)); _ => drop; });
 			added(steer_boat, down: drop);
 			added(vehicle_move, down: drop);
 			converted(block_place, up: match(./direction) { -1 => (use_item: 0); _ => (block_place: (location: ./location, direction: varint(./direction), hand: 0, cursorX: ./cursorX, cursorY: ./cursorY, cursorZ: ./cursorZ)); });
@@ -144,8 +144,14 @@ namespace(play) {
 			converted(position_look, up: custom(legacy_up_position_look_1_9));
 			converted(window_click, up: custom(legacy_up_window_click_1_9));
 			hooked(close_window, up: custom(legacy_close_window));
-			converted(update_sign, up: custom(legacy_up_update_sign_1_9));
 		};
+		updated(packet_update_sign) {
+			updated(text1, up: custom(legacy_up_sign_line_1_9));
+			updated(text2, up: custom(legacy_up_sign_line_1_9));
+			updated(text3, up: custom(legacy_up_sign_line_1_9));
+			updated(text4, up: custom(legacy_up_sign_line_1_9));
+		};
+
 
 		updated(packet_block_place) {
 			converted(direction);
@@ -182,7 +188,7 @@ namespace(play) {
 	};
 };
 
-updated(slot, up: custom(legacy_up_slot_1_9), down: custom(legacy_down_slot_1_8));
+updated(slot, both: custom(legacy_slot_step));
 
 registry(mob_effect) {
 	added(glowing, down: drop);

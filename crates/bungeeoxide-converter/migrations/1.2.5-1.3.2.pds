@@ -3,9 +3,6 @@ fn(abilities) => i8(./invulnerable) + i8(./flying) * 2 + i8(./canFly) * 4 + i8(.
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			converted(set_slot, up: custom(prenetty_set_slot_1_3_2), down: custom(prenetty_set_slot_1_2_5));
-			converted(window_items, up: custom(prenetty_window_items_1_3_2), down: custom(prenetty_window_items_1_2_5));
-			converted(set_creative_slot, up: custom(prenetty_set_creative_slot_1_3_2), down: custom(prenetty_set_creative_slot_1_2_5));
 			added(block_break_animation, down: drop);
 			added(encryption_begin, down: drop);
 			removed(handshake, up: drop);
@@ -53,9 +50,6 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(set_creative_slot, up: custom(prenetty_set_creative_slot_server_1_3_2), down: custom(prenetty_set_creative_slot_server_1_2_5));
-			converted(window_click, up: custom(prenetty_window_click_1_3_2), down: custom(prenetty_window_click_1_2_5));
-			converted(block_place, up: custom(prenetty_block_place_1_3_2), down: custom(prenetty_block_place_1_2_5));
 			added(client_command, down: match(self) { perform_respawn => (respawn: (dimension: 0, difficulty: 0, gamemode: 0, worldHeight: 0, levelType: "")); _ => drop; });
 			added(encryption_begin, down: drop);
 			added(settings, down: drop);
@@ -64,6 +58,36 @@ namespace(play) {
 			converted(respawn, up: (client_command: perform_respawn));
 			converted(set_protocol, up: custom(prenetty_set_protocol_1_3_2), down: (usernameAndHost: ./username .. ";" .. ./serverHost .. ":" .. ./serverPort));
 			converted(abilities, up: (flags: abilities(), flyingSpeed: 12, walkingSpeed: 25), down: (invulnerable: u8(./flags) % 2 != 0, flying: u8(./flags) / 2 % 2 != 0, canFly: u8(./flags) / 4 % 2 != 0, instantBuild: u8(./flags) / 8 % 2 != 0));
+		};
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		updated(packet_set_slot) {
+			updated(item, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
+		};
+		updated(packet_window_items) {
+			updated(items) {
+				updated(items, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
+			};
+		};
+		updated(packet_set_creative_slot) {
+			updated(item, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
+		};
+	};
+	namespace(toServer) {
+		updated(packet_set_creative_slot) {
+			updated(item, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
+		};
+		updated(packet_window_click) {
+			updated(item, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
+		};
+		updated(packet_block_place) {
+			added(cursorX, up: 8);
+			added(cursorY, up: 8);
+			added(cursorZ, up: 8);
+			updated(heldItem, up: custom(prenetty_slot_up), down: custom(prenetty_slot_down));
 		};
 	};
 };

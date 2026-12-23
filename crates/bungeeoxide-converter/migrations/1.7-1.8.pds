@@ -1,3 +1,7 @@
+fn(position) => (x: ./x, y: ./y, z: ./z);
+fn(position_ibi) => (x: ./x, y: u8(./y), z: ./z);
+fn(position_1_8) => (x: ./x, y: match(bool(./x == -1 && ./y == 255 && ./z == -1)) { true => -1; false => i16(./y); }, z: ./z);
+
 updated(LegacyBlock, up: registry(block, missing: self), down: registry(block, missing: 0));
 updated(LegacyBlockId, up: registry(block, missing: self), down: registry(block, missing: 0));
 
@@ -29,7 +33,7 @@ namespace(play) {
 			updated(open_sign_entity, up: (x: i32(./x), y: i16(./y), z: i32(./z)), down: (x: i32(./x), y: i32(./y), z: i32(./z)));
 			converted(map_chunk, up: custom(legacy_map_chunk_1_8), down: custom(map_chunk_1_7));
 			converted(map_chunk_bulk, up: custom(legacy_map_chunk_bulk_1_8), down: custom(map_chunk_bulk_1_7));
-			converted(world_event, up: custom(legacy_world_event_1_8), down: custom(world_event_1_7));
+			converted(world_event, down: custom(world_event_1_7));
 			converted(world_particles, up: custom(legacy_world_particles_1_8), down: custom(world_particles_1_7));
 			converted(map, up: custom(legacy_map_1_8), down: custom(map_1_7));
 			converted(player_info, up: custom(legacy_player_info_1_8), down: custom(player_info_1_7));
@@ -46,12 +50,23 @@ namespace(play) {
 			converted(set_slot, up: custom(legacy_set_slot_1_8), down: custom(set_slot_1_7));
 			converted(window_items, up: custom(legacy_window_items_1_8), down: custom(window_items_1_7));
 			converted(craft_progress_bar, up: custom(legacy_craft_progress_bar_1_8), down: custom(craft_progress_bar_1_7));
-			converted(update_sign, up: custom(legacy_update_sign_1_8), down: custom(update_sign_1_7));
 			converted(tile_entity_data, up: custom(legacy_tile_entity_data_1_8), down: custom(tile_entity_data_1_7));
 			converted(scoreboard_objective, up: (name: ./name, action: match(./action) { 0 => (v0: (displayText: ./displayText, type: "integer")); 2 => (v2: (displayText: ./displayText, type: "integer")); $v => (default: ./$v); }), down: custom(scoreboard_objective_1_7));
 			converted(scoreboard_score, up: custom(legacy_scoreboard_score_1_8), down: custom(scoreboard_score_1_7));
 			converted(custom_payload, up: custom(legacy_custom_payload_1_8), down: custom(custom_payload_1_7));
 		};
+		updated(packet_update_sign) {
+			updated(location, up: position(), down: position());
+			updated(text1, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text2, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text3, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text4, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+		};
+
+		updated(packet_world_event) {
+			updated(location, up: position_1_8());
+		};
+
 
 		updated(packet_login) {
 			added(reducedDebugInfo, up: false);
@@ -63,15 +78,15 @@ namespace(play) {
 
 		updated(packet_bed) {
 			converted(entityId);
-			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
+			updated(location, up: position_1_8(), down: position_ibi());
 		};
 
 		updated(packet_block_change) {
-			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
+			updated(location, up: position_1_8(), down: position_ibi());
 		};
 
 		updated(packet_block_action) {
-			updated(location, up: custom(legacy_position_from_isi_1_8), down: custom(position_isi_1_7));
+			updated(location, up: position(), down: position());
 		};
 
 		updated(packet_block_break_animation) {
@@ -170,18 +185,25 @@ namespace(play) {
 			converted(position_look, up: custom(legacy_position_look_1_8));
 			converted(window_click, up: custom(legacy_window_click_1_8), down: custom(window_click_1_7));
 			hooked(close_window, up: custom(legacy_forget_window));
-			converted(update_sign, up: custom(legacy_update_sign_server_1_8), down: custom(update_sign_server_1_7));
 			converted(custom_payload, up: custom(legacy_custom_payload_server_1_8), down: custom(custom_payload_server_1_7));
 		};
+		updated(packet_update_sign) {
+			updated(location, up: position(), down: position());
+			updated(text1, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text2, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text3, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+			updated(text4, up: custom(legacy_sign_line_1_8), down: custom(sign_line_1_7));
+		};
+
 
 		updated(packet_block_dig) {
 			converted(status);
 			converted(face, up: match(bool(./face >= 0)) { true => match(bool(./face <= 5)) { true => ./face; false => 0; }; false => 0; });
-			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
+			updated(location, up: position_1_8(), down: position_ibi());
 		};
 
 		updated(packet_block_place) {
-			updated(location, up: custom(legacy_position_from_ibi_1_8), down: custom(position_ibi_1_7));
+			updated(location, up: position_1_8(), down: position_ibi());
 		};
 
 		updated(packet_entity_action) {

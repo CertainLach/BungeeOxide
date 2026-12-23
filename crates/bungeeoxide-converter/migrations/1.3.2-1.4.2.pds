@@ -29,7 +29,7 @@ namespace(play) {
 
 		updated(packet_spawn_entity_painting) {
 			converted(direction, up: match(./direction) { 0 => 2; 2 => 0; $v => ./$v; }, down: match(./direction) { 0 => 2; 2 => 0; $v => ./$v; });
-			converted(title, down: custom(prenetty_painting_title_1_3_2));
+			converted(title, down: match(./title) { "Wither" => "SkullAndRoses"; ["Aztec", "Alban", "Aztec2", "Bomb", "Plant", "Wasteland", "Pool", "Courbet", "Sea", "Sunset", "Creebet", "Wanderer", "Graham", "Match", "Bust", "Stage", "Void", "SkullAndRoses", "Fighters", "Pointer", "Pigscene", "BurningSkull", "Skeleton", "DonkeyKong"] => ./title; _ => "Kebab"; });
 		};
 
 		updated(packet_map) {

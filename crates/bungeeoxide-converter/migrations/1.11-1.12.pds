@@ -2,7 +2,7 @@ updated(entityMetadataItem) {
 	added(v13, down: drop);
 };
 
-updated(slot, up: custom(legacy_up_slot_1_12), down: custom(legacy_down_slot_1_11));
+updated(slot, both: custom(legacy_slot_step));
 
 namespace(play) {
 	namespace(toClient) {
@@ -12,8 +12,16 @@ namespace(play) {
 			added(unlock_recipes, down: drop);
 			converted(spawn_entity_living, down: custom(legacy_down_spawn_entity_living_1_11));
 			converted(entity_metadata, down: custom(legacy_down_entity_metadata_1_11));
-			converted(chat, down: custom(legacy_down_chat_1_11));
-			converted(title, down: custom(legacy_down_title_1_11));
+		};
+
+		updated(packet_chat) {
+			updated(message, down: custom(legacy_without_keybinds));
+		};
+
+		updated(packet_title) {
+			updated(v0, down: custom(legacy_without_keybinds));
+			updated(v1, down: custom(legacy_without_keybinds));
+			updated(v2, down: custom(legacy_without_keybinds));
 		};
 	};
 

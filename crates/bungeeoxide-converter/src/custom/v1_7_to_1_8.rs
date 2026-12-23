@@ -130,15 +130,6 @@ fn take(input: &Input, n: usize) -> Option<Vec<u8>> {
 	(0..n).map(|_| input.read().ok()).collect()
 }
 
-pub fn legacy_position_from_ibi_1_8(v: v1_7::position_ibi::Ty, _cx: &mut Session) -> Result<Pos8> {
-	let y = if (v.x, v.y, v.z) == (-1, 255, -1) {
-		-1
-	} else {
-		v.y as i16
-	};
-	Ok(Pos8 { x: v.x, y, z: v.z })
-}
-
 pub fn legacy_position_from_isi_1_8(v: v1_7::position_isi::Ty, _cx: &mut Session) -> Result<Pos8> {
 	Ok(Pos8 {
 		x: v.x,
@@ -250,20 +241,6 @@ pub fn world_event_1_7(
 			effect_id: p.effect_id,
 			location: position_ibi_1_7(p.location, cx)?,
 			data,
-			global: p.global,
-		},
-	)])
-}
-
-pub fn legacy_world_event_1_8(
-	p: v1_7::play_to_client_packet_world_event::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	Ok(vec![Client8::WorldEvent(
-		v1_8::play_to_client_packet_world_event::Ty {
-			effect_id: p.effect_id,
-			location: legacy_position_from_ibi_1_8(p.location, cx)?,
-			data: p.data,
 			global: p.global,
 		},
 	)])
@@ -1255,68 +1232,12 @@ pub fn legacy_craft_progress_bar_1_8(mut p: Bar, cx: &mut Session) -> Result<Vec
 	Ok(out)
 }
 
-fn sign_line_1_7(json: &str) -> String {
-	text::fit(text::to_legacy(json), 15)
+pub fn sign_line_1_7(json: String, _cx: &mut Session) -> Result<String> {
+	Ok(text::fit(text::to_legacy(&json), 15))
 }
 
-pub fn update_sign_1_7(
-	p: v1_8::play_to_client_packet_update_sign::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client7>> {
-	Ok(vec![Client7::UpdateSign(
-		v1_7::play_to_client_packet_update_sign::Ty {
-			location: position_isi_1_7(p.location, cx)?,
-			text1: sign_line_1_7(&p.text1),
-			text2: sign_line_1_7(&p.text2),
-			text3: sign_line_1_7(&p.text3),
-			text4: sign_line_1_7(&p.text4),
-		},
-	)])
-}
-
-pub fn legacy_update_sign_1_8(
-	p: v1_7::play_to_client_packet_update_sign::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	Ok(vec![Client8::UpdateSign(
-		v1_8::play_to_client_packet_update_sign::Ty {
-			location: legacy_position_from_isi_1_8(p.location, cx)?,
-			text1: text::from_legacy(&p.text1),
-			text2: text::from_legacy(&p.text2),
-			text3: text::from_legacy(&p.text3),
-			text4: text::from_legacy(&p.text4),
-		},
-	)])
-}
-
-pub fn legacy_update_sign_server_1_8(
-	p: v1_7::play_to_server_packet_update_sign::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Server8>> {
-	Ok(vec![Server8::UpdateSign(
-		v1_8::play_to_server_packet_update_sign::Ty {
-			location: legacy_position_from_isi_1_8(p.location, cx)?,
-			text1: text::from_legacy(&p.text1),
-			text2: text::from_legacy(&p.text2),
-			text3: text::from_legacy(&p.text3),
-			text4: text::from_legacy(&p.text4),
-		},
-	)])
-}
-
-pub fn update_sign_server_1_7(
-	p: v1_8::play_to_server_packet_update_sign::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Server7>> {
-	Ok(vec![Server7::UpdateSign(
-		v1_7::play_to_server_packet_update_sign::Ty {
-			location: position_isi_1_7(p.location, cx)?,
-			text1: sign_line_1_7(&p.text1),
-			text2: sign_line_1_7(&p.text2),
-			text3: sign_line_1_7(&p.text3),
-			text4: sign_line_1_7(&p.text4),
-		},
-	)])
+pub fn legacy_sign_line_1_8(text: String, _cx: &mut Session) -> Result<String> {
+	Ok(text::from_legacy(&text))
 }
 
 pub fn tile_entity_data_1_7(

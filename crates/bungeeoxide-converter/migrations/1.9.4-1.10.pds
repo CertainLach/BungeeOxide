@@ -1,6 +1,6 @@
 updated(entityMetadata, up: custom(metadata_1_10), down: custom(metadata_1_9_4));
 
-updated(slot, up: custom(legacy_up_slot_1_10), down: custom(legacy_down_slot_1_9_4));
+updated(slot, both: custom(legacy_slot_step));
 
 namespace(play) {
 	namespace(toClient) {

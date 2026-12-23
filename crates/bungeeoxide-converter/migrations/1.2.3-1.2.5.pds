@@ -1,18 +1,12 @@
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			converted(set_slot, down: custom(prenetty_set_slot_1_2_3));
-			converted(window_items, down: custom(prenetty_window_items_1_2_3));
-			converted(set_creative_slot, down: custom(prenetty_set_creative_slot_1_2_3));
 			added(abilities, down: drop);
 		};
 	};
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(set_creative_slot, down: custom(prenetty_set_creative_slot_server_1_2_3));
-			converted(window_click, down: custom(prenetty_window_click_1_2_3));
-			converted(block_place, down: custom(prenetty_block_place_1_2_3));
 			added(abilities, down: drop);
 		};
 	};

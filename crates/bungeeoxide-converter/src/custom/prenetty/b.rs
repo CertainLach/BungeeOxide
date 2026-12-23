@@ -1,4 +1,4 @@
-use crate::custom::ids::{LegacyBlock, LegacyItem};
+use crate::custom::ids::LegacyItem;
 use crate::generated::convert::Version;
 use bungeeoxide_nbt::{Entry, Payload};
 
@@ -99,147 +99,13 @@ fn slot_down(v: Slot) -> LegacySlot {
 	}
 }
 
-macro_rules! windows {
-	($set_slot:ident, $items:ident, $creative:ident, $creative_server:ident, $click:ident, $place:ident, $from:ident, $to:ident, $conv:ident) => {
-		pub fn $set_slot(
-			p: $from::play_to_client_packet_set_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_client_packet::Ty>> {
-			Ok(vec![$to::play_to_client_packet::Ty::SetSlot(
-				$to::play_to_client_packet_set_slot::Ty {
-					window_id: p.window_id,
-					slot: p.slot,
-					item: $conv(p.item),
-				},
-			)])
-		}
-
-		pub fn $items(
-			p: $from::play_to_client_packet_window_items::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_client_packet::Ty>> {
-			Ok(vec![$to::play_to_client_packet::Ty::WindowItems(
-				$to::play_to_client_packet_window_items::Ty {
-					window_id: p.window_id,
-					items: p.items.into_iter().map($conv).collect(),
-				},
-			)])
-		}
-
-		pub fn $creative(
-			p: $from::play_to_client_packet_set_creative_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_client_packet::Ty>> {
-			Ok(vec![$to::play_to_client_packet::Ty::SetCreativeSlot(
-				$to::play_to_client_packet_set_creative_slot::Ty {
-					slot: p.slot,
-					item: $conv(p.item),
-				},
-			)])
-		}
-
-		pub fn $creative_server(
-			p: $from::play_to_server_packet_set_creative_slot::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_server_packet::Ty>> {
-			Ok(vec![$to::play_to_server_packet::Ty::SetCreativeSlot(
-				$to::play_to_server_packet_set_creative_slot::Ty {
-					slot: p.slot,
-					item: $conv(p.item),
-				},
-			)])
-		}
-
-		pub fn $click(
-			p: $from::play_to_server_packet_window_click::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_server_packet::Ty>> {
-			Ok(vec![$to::play_to_server_packet::Ty::WindowClick(
-				$to::play_to_server_packet_window_click::Ty {
-					window_id: p.window_id,
-					slot: p.slot,
-					mouse_button: p.mouse_button,
-					action: p.action,
-					mode: p.mode,
-					item: $conv(p.item),
-				},
-			)])
-		}
-
-		pub fn $place(
-			p: $from::play_to_server_packet_block_place::Ty,
-			_cx: &mut Session,
-		) -> Result<Vec<$to::play_to_server_packet::Ty>> {
-			Ok(vec![$to::play_to_server_packet::Ty::BlockPlace(place(
-				p.location,
-				p.direction,
-				$conv(p.held_item),
-			))])
-		}
-	};
+pub fn prenetty_slot_up(v: LegacySlot, _cx: &mut Session) -> Result<Slot> {
+	Ok(slot_up(v))
 }
 
-fn place_up(
-	location: v1_2_5::position_ibi::Ty,
-	direction: i8,
-	held: Slot,
-) -> v1_3_2::play_to_server_packet_block_place::Ty {
-	v1_3_2::play_to_server_packet_block_place::Ty {
-		location,
-		direction,
-		held_item: held,
-		cursor_x: 8,
-		cursor_y: 8,
-		cursor_z: 8,
-	}
+pub fn prenetty_slot_down(v: Slot, _cx: &mut Session) -> Result<LegacySlot> {
+	Ok(slot_down(v))
 }
-
-fn place_down(
-	location: v1_2_5::position_ibi::Ty,
-	direction: i8,
-	held: LegacySlot,
-) -> v1_2_5::play_to_server_packet_block_place::Ty {
-	v1_2_5::play_to_server_packet_block_place::Ty {
-		location,
-		direction,
-		held_item: held,
-	}
-}
-
-mod up {
-	use super::*;
-	use place_up as place;
-	windows!(
-		prenetty_set_slot_1_3_2,
-		prenetty_window_items_1_3_2,
-		prenetty_set_creative_slot_1_3_2,
-		prenetty_set_creative_slot_server_1_3_2,
-		prenetty_window_click_1_3_2,
-		prenetty_block_place_1_3_2,
-		v1_2_5,
-		v1_3_2,
-		slot_up
-	);
-}
-
-mod down {
-	use super::*;
-	use place_down as place;
-	windows!(
-		prenetty_set_slot_1_2_5,
-		prenetty_window_items_1_2_5,
-		prenetty_set_creative_slot_1_2_5,
-		prenetty_set_creative_slot_server_1_2_5,
-		prenetty_window_click_1_2_5,
-		prenetty_block_place_1_2_5,
-		v1_3_2,
-		v1_2_5,
-		slot_down
-	);
-}
-
-pub use down::*;
-pub use up::*;
 
 pub fn prenetty_entity_equipment_1_3_2(
 	p: v1_2_5::play_to_client_packet_entity_equipment::Ty,
