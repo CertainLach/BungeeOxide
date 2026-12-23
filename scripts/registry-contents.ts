@@ -1,4 +1,4 @@
-import { Doc, format, quoted, unquoted } from "./registry-syntax.ts";
+import { Doc, format, NAME, quoted, unquoted } from "./registry-syntax.ts";
 
 export type Nbt =
 	| { type: "string"; value: string }
@@ -10,7 +10,7 @@ export type Nbt =
 export type Contents = { registry: string; entries: [name: string, value: Nbt][]; ids?: number[] };
 type Tagged = { type: string; value: unknown };
 
-const CONTENTS = /^registry\(([^)]*)\) => (\([\s\S]*?\));\n(?=\n|(?![\s\S]))/gm;
+export const CONTENTS = new RegExp(String.raw`^registry\((${NAME})(, data: true)?\) => (\([\s\S]*?\));\n(?=\n|(?![\s\S]))`, "gm");
 const TOKEN = /"(?:[^"\\]|\\.)*"|[\w.+-]+|[()[\],:]/g;
 const WRAPPED: Record<string, "byte" | "short" | "double"> = { i8: "byte", i16: "short", f64: "double" };
 
@@ -98,21 +98,38 @@ export function parseNbt(text: string): Nbt {
 	return value();
 }
 
-export function parseContents(text: string): Map<string, [name: string, value: Nbt][]> {
-	return new Map([...text.matchAll(CONTENTS)].map(([, name, body]) => {
+export function parseContents(text: string, data = false): Map<string, [name: string, value: Nbt][]> {
+	return new Map([...text.matchAll(CONTENTS)].filter(([, , flag]) => !!flag === data).map(([, name, , body]) => {
 		const nbt = parseNbt(body);
 		return [unquoted(name), nbt.type === "compound" ? nbt.value : []];
 	}));
 }
 
+export function stringsOf(nbt: Nbt): Map<string, string[]> {
+	const text = (v: Nbt) => v.type === "string" ? [v.value] : [];
+	return new Map(nbt.type === "compound" ? nbt.value.map(([k, v]) => [k, v.type === "list" ? v.value.flatMap(text) : text(v)]) : []);
+}
+
+const section = (head: string, value: Contents["entries"]) => `${format(show({ type: "compound", value }, head), 0)};\n`;
+const sections = (text: string) => text.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean).map((s) => `${s}\n`);
+
 export function withContents(text: string, contents: Contents[]): string {
-	const registries = contents.map((c) => `registry(${quoted(c.registry)}) => `);
-	const kept = text.replace(CONTENTS, "").replace(/^(registry\(.*\) => )\[\n[\s\S]*?^\];\n/gm, (list, head) => registries.includes(head) ? "" : list);
-	const sections = contents.map(({ entries, ids }, i) => {
-		const list = ids ? `${registries[i]}[\n${numbered(entries.map(([name], n) => [ids[n], keyed(name)]))}];\n\n` : "";
-		return `${list}${format(show({ type: "compound", value: entries }, registries[i]), 0)};\n`;
-	});
-	return [...kept.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean).map((s) => `${s}\n`), ...sections].join("\n");
+	const heads = contents.map((c) => `registry(${quoted(c.registry)}) => `);
+	const kept = sections(text).filter((s) =>
+		!/^registry\([^,)]*\) => \(/.test(s) && !heads.some((head) => s.startsWith(`${head}[`))
+	);
+	const lists = kept.filter((s) => !/^registry\(.*, data: true\)/.test(s));
+	const sent = contents.flatMap(({ entries, ids }, i) => [
+		...(ids ? [`${heads[i]}[\n${numbered(entries.map(([name], n) => [ids[n], keyed(name)]))}];\n`] : []),
+		section(heads[i], entries),
+	]);
+	return [...lists, ...sent, ...kept.filter((s) => !lists.includes(s))].join("\n");
+}
+
+export function withData(text: string, data: Contents[]): string {
+	const kept = sections(text).filter((s) => !/^registry\(.*, data: true\)/.test(s));
+	const facts = data.filter((d) => d.entries.length).map((d) => section(`registry(${quoted(d.registry)}, data: true) => `, d.entries));
+	return [...kept, ...facts].join("\n");
 }
 
 function numbered(entries: [id: number, text: string][]): string {

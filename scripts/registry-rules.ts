@@ -1,24 +1,26 @@
-import { Registry } from "./registry-data.ts";
+import { parseContents, stringsOf } from "./registry-contents.ts";
+import { Flattening } from "./registry-flattening.ts";
 import { compareVersions, Entries, LISTS, parseLists, readIfExists } from "./registry-lists.ts";
 import { DROP, given, Migration, Rule, UNKNOWN } from "./registry-migration.ts";
 import { compareStates } from "./registry-states.ts";
 import { NONE, Suggestions } from "./registry-suggest.ts";
 import { parseState, quoted, showState } from "./registry-syntax.ts";
 
-const [data, dir, migrations, schema, cache, patches, pins, ...flags] = Deno.args;
+const [dir, migrations, schema, commit, cache, patches, pins, ...flags] = Deno.args;
 const fill = flags.includes("fill");
 const via = flags.find((f) => f.startsWith("via="))?.slice(4);
 if (!pins || flags.some((f) => f !== "fill" && !f.startsWith("via="))) {
 	throw new Error(
-		"usage: registry-rules.ts <registry data dir> <registry lists dir> <migrations dir> <minecraft.pds> <minecraft-data cache> <patches dir> <pins file> [fill] [via=<dir with Via checkouts>]",
+		"usage: registry-rules.ts <registry lists dir> <migrations dir> <minecraft.pds> <minecraft-data.commit> <minecraft-data cache> <patches dir> <pins file> [fill] [via=<dir with Via checkouts>]",
 	);
 }
 
 const nameOf = new Map(LISTS.map(({ name, kind }) => [kind, name]));
-const lists = new Map(
+const files = new Map(
 	[...Deno.readDirSync(dir)].filter((f) => f.name.endsWith(".pds")).map((f) => f.name.slice(0, -".pds".length)).sort(compareVersions)
-		.map((version) => [version, parseLists(Deno.readTextFileSync(`${dir}/${version}.pds`))]),
+		.map((version) => [version, Deno.readTextFileSync(`${dir}/${version}.pds`)]),
 );
+const lists = new Map([...files].map(([version, text]) => [version, parseLists(text)]));
 
 const packages = Deno.readTextFileSync(schema);
 let included = packages;
@@ -31,13 +33,28 @@ for (const version of lists.keys()) {
 }
 if (included !== packages) Deno.writeTextFileSync(schema, included);
 
-const registry = new Registry(data);
+const facts = new Map<string, Map<string, Set<string>>>();
+function extra(version: string, kind: string, name: string): Set<string> {
+	const list = nameOf.get(kind)!;
+	if (kind === "blocks") return new Set(lists.get(version)!.get(list)!.entries.get(name)?.keys());
+	if (!facts.has(version)) {
+		const entities = parseContents(files.get(version)!, true).get("entity_type") ?? [];
+		facts.set(version, new Map(entities.map(([entity, nbt]) => {
+			const known = stringsOf(nbt);
+			return [entity, new Set([...known.get("category") ?? [], ...known.get("metadata") ?? []])];
+		})));
+	}
+	return kind === "entities" && facts.get(version)!.get(name) || new Set();
+}
+
+const names = (version: string, kind: string) => [...lists.get(version)!.get(nameOf.get(kind)!)?.entries.keys() ?? []];
 const known = {
-	accepted: ({ kind, to }: { kind: string; to: string }) => new Set(lists.get(to)!.get(nameOf.get(kind)!)!.entries.keys()),
-	extra: (version: string, kind: string, name: string) =>
-		kind === "blocks" ? new Set(lists.get(version)!.get("block")!.entries.get(name)?.keys()) : registry.extra(version, kind, name),
+	order: [...lists.keys()],
+	names,
+	accepted: ({ kind, to }: { kind: string; to: string }) => new Set(names(to, kind)),
+	extra,
 };
-const suggestions = await Suggestions.open(known, registry, [cache, patches, pins], via);
+const suggestions = await Suggestions.open(known, [commit, cache, patches, pins], via);
 
 function problems(rule: Rule, older: string, newer: string, old: Entries, now: Entries, metadata: boolean): string[] {
 	const [from, own, to, other] = rule.op === "added" ? [newer, now, older, old] : [older, old, newer, now];
@@ -70,8 +87,8 @@ for (const [i, newer] of versions.entries()) {
 	};
 	for (const { name: list, kind } of LISTS) {
 		const [before, after] = [older, newer].map((v) => lists.get(v)!.get(list));
-		if (!before || !after || before.metadata !== after.metadata) {
-			if (migration.rules(list).length) console.log(`${path}: registry(${list}) has no step between these versions`);
+		if (!before || !after) {
+			if (migration.rules(list).length) console.log(`${path}: registry(${list}) is not in both versions`);
 			continue;
 		}
 		const [old, now] = [before.entries, after.entries];
@@ -79,35 +96,46 @@ for (const [i, newer] of versions.entries()) {
 			{ op: "added", side: "down", from: now, to: old },
 			{ op: "removed", side: "up", from: old, to: now },
 		] as const;
-		for (const { op, side, from, to } of steps) {
+		const flat = before.metadata !== after.metadata;
+		const flattening = () => new Flattening(migration, list, old, now);
+		for (const { op, entry } of flat ? flattening().missing() : []) {
+			migration.add(list, op, entry);
+			added++;
+		}
+		for (const { op, side, from, to } of flat ? [] : steps) {
 			for (const name of from.keys()) {
 				if (to.has(name) || migration.target(list, side, name) !== undefined) continue;
-				migration.add(list, op, name);
+				migration.add(list, op, { name, values: [] });
 				added++;
 			}
 		}
+		const checked = flattening();
+		const { reached } = checked;
 		const seen = new Set<string>();
 		for (const { op, text, entry } of migration.rules(list)) {
 			if (op === "converted" && entry) continue;
 			const rule = migration.rules(list).find((r) => r.text === text)!;
 			const label = `${path}: registry(${list})/${entry ? `${op}(${showState(entry)})` : text}`;
-			for (const p of problems(rule, older, newer, old, now, before.metadata)) console.log(`${label} ${p}`);
+			const found = flat ? checked.problems(rule) : problems(rule, older, newer, old, now, before.metadata);
+			for (const p of found) console.log(`${label} ${p}`);
 			if (!entry) continue;
 			const down = op === "added";
-			if (seen.has(`${down} ${showState(entry)}`)) console.log(`${label} is listed twice`);
+			if (!flat && seen.has(`${down} ${showState(entry)}`)) console.log(`${label} is listed twice`);
 			seen.add(`${down} ${showState(entry)}`);
 			if (given(rule)?.text !== UNKNOWN) continue;
-			const step = down ? { kind, from: newer, to: older } : { kind, from: older, to: newer };
-			const found = await suggestions.candidates(step, entry.name, targets, down);
-			if (fill && found.length) {
-				migration.fill(rule, found[0]);
+			const step = down ? { kind, from: newer, to: flat ? newer : older } : { kind, from: older, to: newer };
+			const similar = await suggestions.candidates(step, entry.name, targets, down);
+			const fitting = !flat ? similar : down ? similar.filter((n) => reached.has(n)) : [...new Set(now.has(entry.name) ? [entry.name, ...similar] : similar)];
+			if (fill && fitting.length) {
+				migration.fill(rule, fitting[0]);
 				filled++;
 			} else {
-				console.log(`${label} is open: ${found.join(", ") || "no suggestion"}`);
+				console.log(`${label} is open: ${fitting.join(", ") || "no suggestion"}`);
 				open++;
 			}
 		}
-		for (const { side, from, to } of steps) {
+		for (const entry of flat ? checked.twice() : []) console.log(`${path}: registry(${list}): ${entry} is renamed twice`);
+		for (const { side, from, to } of flat ? [] : steps) {
 			for (const { entry, property, value } of compareStates(migration, list, side, from, to).missing) {
 				migration.convert(list, side, entry, property, value);
 				added++;

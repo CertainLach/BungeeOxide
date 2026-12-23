@@ -1,5 +1,0 @@
-item
-	+ music_disc_lava_chicken -> music_disc_pigstep
-
-sound_event
-	+ music_disc.lava_chicken -> music_disc.pigstep

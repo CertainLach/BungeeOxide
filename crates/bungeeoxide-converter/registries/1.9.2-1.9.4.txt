@@ -1,2 +1,0 @@
-sound_event
-	+ item.elytra.flying -> entity.minecart.inside

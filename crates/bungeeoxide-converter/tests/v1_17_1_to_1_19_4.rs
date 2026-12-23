@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
@@ -274,7 +275,6 @@ mod s1_18 {
 mod chain {
 	use super::*;
 	use bungeeoxide_converter::generated::convert::{Version, v1_19_2, v1_19_4};
-	use bungeeoxide_converter::registry;
 	use bungeeoxide_nbt::{List, ListItems};
 	use v1_17_1::play_to_client_packet as old;
 	use v1_17_1::play_to_server_packet as old_server;
@@ -468,10 +468,7 @@ mod chain {
 	}
 
 	fn state(version: Version, text: &str) -> u32 {
-		registry::blocks(version)
-			.unwrap()
-			.parse_state(text)
-			.unwrap()
+		RegistryKey::Block.parse_state(version, text).unwrap()
 	}
 
 	#[test]
@@ -510,9 +507,12 @@ mod chain {
 		let mut at = 0;
 		at += 2;
 		let states = read_container(&c.chunk_data, &mut at, 4096, 4, 8);
-		let b = registry::blocks(Version::V1_19_4).unwrap();
+
 		for (i, s) in states.iter().enumerate().take(8) {
-			assert_eq!(b.describe(*s).unwrap(), names[i % 4]);
+			assert_eq!(
+				RegistryKey::Block.describe(Version::V1_19_4, *s).unwrap(),
+				names[i % 4]
+			);
 		}
 	}
 
@@ -539,7 +539,8 @@ mod chain {
 	}
 
 	fn entity_id(version: Version, name: &str) -> i32 {
-		registry::names(version, "entities")
+		RegistryKey::EntityType
+			.list(version)
 			.unwrap()
 			.id(name)
 			.unwrap() as i32
@@ -634,8 +635,7 @@ mod chain {
 	#[test]
 	fn item_metadata_follows_the_item_registry() {
 		let mut cx = Session::new();
-		let diamond =
-			|v: Version| registry::names(v, "items").unwrap().id("diamond").unwrap() as i32;
+		let diamond = |v: Version| RegistryKey::Item.list(v).unwrap().id("diamond").unwrap() as i32;
 		let metadata =
 			old::Ty::EntityMetadata(v1_17_1::play_to_client_packet_entity_metadata::Ty {
 				entity_id: 3,
@@ -774,8 +774,7 @@ mod chain {
 	#[test]
 	fn client_packets_reach_the_old_server() {
 		let mut cx = Session::new();
-		let diamond =
-			|v: Version| registry::names(v, "items").unwrap().id("diamond").unwrap() as i32;
+		let diamond = |v: Version| RegistryKey::Item.list(v).unwrap().id("diamond").unwrap() as i32;
 		let settings = new_server::Ty::Settings(v1_19_4::play_to_server_packet_settings::Ty {
 			locale: "en_us".into(),
 			view_distance: 10,
@@ -941,8 +940,9 @@ mod chain {
 	#[test]
 	fn sounds_follow_the_sound_registry() {
 		let mut cx = Session::new();
-		let id =
-			|v: Version, name: &str| registry::names(v, "sounds").unwrap().id(name).unwrap() as i32;
+		let id = |v: Version, name: &str| {
+			RegistryKey::SoundEvent.list(v).unwrap().id(name).unwrap() as i32
+		};
 		let ambient = id(Version::V1_17_1, "entity.zombie.ambient");
 		let sound = old::Ty::SoundEffect(v1_17_1::play_to_client_packet_sound_effect::Ty {
 			sound_id: SoundId(ambient),
@@ -1020,7 +1020,8 @@ mod chain {
 		let [new::Ty::SoundEffect(s)] = out.as_slice() else {
 			panic!("{out:?}")
 		};
-		let open = registry::names(Version::V1_19_4, "sounds")
+		let open = RegistryKey::SoundEvent
+			.list(Version::V1_19_4)
 			.unwrap()
 			.id("block.wooden_door.open")
 			.unwrap() as i32;
@@ -1079,7 +1080,7 @@ mod chain {
 	fn particles_keep_their_block() {
 		let mut cx = Session::new();
 		let id =
-			|v: Version, n: &str| registry::names(v, "particles").unwrap().id(n).unwrap() as i32;
+			|v: Version, n: &str| RegistryKey::ParticleType.list(v).unwrap().id(n).unwrap() as i32;
 		let gold = state(Version::V1_17_1, "minecraft:gold_block");
 		let particles =
 			old::Ty::WorldParticles(v1_17_1::play_to_client_packet_world_particles::Ty {
@@ -1108,7 +1109,8 @@ mod chain {
 
 	fn vibration(destination: v1_17_1::particle_data_v37_destination::Ty, kind: &str) -> old::Ty {
 		old::Ty::WorldParticles(v1_17_1::play_to_client_packet_world_particles::Ty {
-			particle_id: registry::names(Version::V1_17_1, "particles")
+			particle_id: RegistryKey::ParticleType
+				.list(Version::V1_17_1)
 				.unwrap()
 				.id("vibration")
 				.unwrap() as i32,
@@ -1344,7 +1346,8 @@ mod chain {
 	#[test]
 	fn old_clients_get_substitutes_for_new_content() {
 		let mut cx = Session::new();
-		let mangrove = registry::names(Version::V1_19_4, "items")
+		let mangrove = RegistryKey::Item
+			.list(Version::V1_19_4)
 			.unwrap()
 			.id("mangrove_planks")
 			.unwrap() as i32;
@@ -1366,7 +1369,8 @@ mod chain {
 			panic!("{w:?}")
 		};
 		assert_eq!(
-			registry::names(Version::V1_17_1, "items")
+			RegistryKey::Item
+				.list(Version::V1_17_1)
 				.unwrap()
 				.name(s.item_id.0 as u32),
 			Some("acacia_planks")
@@ -1381,13 +1385,13 @@ mod chain {
 			panic!("{out:?}")
 		};
 		assert_ne!(
-			registry::blocks(Version::V1_17_1)
-				.unwrap()
-				.describe(b.r#type.0 as u32)
+			RegistryKey::Block
+				.describe(Version::V1_17_1, b.r#type.0 as u32)
 				.unwrap(),
 			"minecraft:air"
 		);
-		let marker = registry::names(Version::V1_19_4, "particles")
+		let marker = RegistryKey::ParticleType
+			.list(Version::V1_19_4)
 			.unwrap()
 			.id("block_marker")
 			.unwrap() as i32;
@@ -1413,7 +1417,8 @@ mod chain {
 			panic!("{out:?}")
 		};
 		assert_eq!(
-			registry::names(Version::V1_17_1, "particles")
+			RegistryKey::ParticleType
+				.list(Version::V1_17_1)
 				.unwrap()
 				.name(p.particle_id as u32),
 			Some("light")

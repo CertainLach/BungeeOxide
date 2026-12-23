@@ -766,18 +766,9 @@ fn block_tag(
 }
 
 fn data_tags(registry: &str) -> Vec<(String, Vec<String>)> {
-	let folder = crate::registry::file("versions.tsv").and_then(|t| {
-		t.lines().find_map(|l| {
-			let mut p = l.split('\t');
-			(p.next() == Some(NEW.name()) && p.next() == Some("tags"))
-				.then(|| p.next())
-				.flatten()
-		})
-	});
-	let json = folder
-		.and_then(|f| crate::registry::file(&format!("{f}/tags.json")))
-		.and_then(|t| serde_json::from_str::<serde_json::Value>(t).ok());
-	let Some(tags) = json.as_ref().and_then(|j| j[registry].as_object()) else {
+	let text = include_str!("../../../data/1.20.2/tags.json");
+	let json: serde_json::Value = serde_json::from_str(text).unwrap_or_default();
+	let Some(tags) = json[registry].as_object() else {
 		return vec![];
 	};
 	tags.iter()

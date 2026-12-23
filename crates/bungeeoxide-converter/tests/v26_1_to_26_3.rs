@@ -1,5 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
@@ -8,7 +9,6 @@ use bungeeoxide_converter::generated::convert::{
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::{Payload, Tag};
 
 fn encode<T, E: std::fmt::Debug>(
@@ -70,15 +70,12 @@ fn down(p: &z::play_to_client_packet::Ty, cx: &mut Session) -> Vec<y::play_to_cl
 	)
 }
 
-fn id(version: Version, kind: &str, name: &str) -> i32 {
-	registry::names(version, kind).unwrap().id(name).unwrap() as i32
+fn id(version: Version, key: RegistryKey, name: &str) -> i32 {
+	key.id_of(version, name).unwrap()
 }
 
-fn name(version: Version, kind: &str, id: i32) -> &'static str {
-	registry::names(version, kind)
-		.unwrap()
-		.name(id as u32)
-		.unwrap()
+fn name(version: Version, key: RegistryKey, id: i32) -> &'static str {
+	key.name_of(version, id).unwrap()
 }
 
 #[test]
@@ -304,7 +301,7 @@ fn item_ids_follow_names_across_inserted_items() {
 		let slot = y::slot::Ty::Default(
 			1,
 			y::slot_default::Ty {
-				item_id: ItemId(id(Version::V26_2, "items", item)),
+				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, item)),
 				added_component_count: 0,
 				removed_component_count: 0,
 				components: vec![],
@@ -317,21 +314,20 @@ fn item_ids_follow_names_across_inserted_items() {
 		else {
 			panic!("{out:?}")
 		};
-		assert_eq!(name(Version::V26_3, "items", d.item_id.0), item);
+		assert_eq!(name(Version::V26_3, RegistryKey::Item, d.item_id.0), item);
 	}
 	assert_ne!(
-		id(Version::V26_2, "items", "diamond_sword"),
-		id(Version::V26_3, "items", "diamond_sword")
+		id(Version::V26_2, RegistryKey::Item, "diamond_sword"),
+		id(Version::V26_3, RegistryKey::Item, "diamond_sword")
 	);
 }
 
 #[test]
 fn block_states_follow_names() {
 	let mut cx = Session::new();
-	let from = registry::blocks(Version::V26_2).unwrap();
-	let to = registry::blocks(Version::V26_3).unwrap();
-	let state = from
-		.parse_state("minecraft:oak_stairs[facing=east,half=top]")
+
+	let state = RegistryKey::Block
+		.parse_state(Version::V26_2, "minecraft:oak_stairs[facing=east,half=top]")
 		.unwrap();
 	let out = up(
 		&y::play_to_client_packet::Ty::BlockChange(y::play_to_client_packet_block_change::Ty {
@@ -345,8 +341,10 @@ fn block_states_follow_names() {
 	};
 	assert_ne!(b.r#type.0, state as i32);
 	assert_eq!(
-		to.describe(b.r#type.0 as u32).unwrap(),
-		from.describe(state).unwrap()
+		RegistryKey::Block
+			.describe(Version::V26_3, b.r#type.0 as u32)
+			.unwrap(),
+		RegistryKey::Block.describe(Version::V26_2, state).unwrap()
 	);
 }
 
@@ -354,7 +352,7 @@ fn cursor_26_2(components: Vec<y::slot_component::Ty>) -> y::play_to_client_pack
 	y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 		1,
 		y::slot_default::Ty {
-			item_id: ItemId(id(Version::V26_2, "items", "diamond_sword")),
+			item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "diamond_sword")),
 			added_component_count: components.len() as i32,
 			removed_component_count: 1,
 			components,
@@ -396,8 +394,8 @@ fn swing_animation_becomes_attack_animation() {
 #[test]
 fn pot_decorations_become_templates() {
 	let mut cx = Session::new();
-	let sherd = id(Version::V26_2, "items", "angler_pottery_sherd");
-	let brick = id(Version::V26_2, "items", "brick");
+	let sherd = id(Version::V26_2, RegistryKey::Item, "angler_pottery_sherd");
+	let brick = id(Version::V26_2, RegistryKey::Item, "brick");
 	let out = up(
 		&cursor_26_2(vec![y::slot_component::Ty::PotDecorations(vec![
 			sherd, brick, brick, sherd,
@@ -412,7 +410,11 @@ fn pot_decorations_become_templates() {
 		panic!("{d:?}")
 	};
 	let item = |t: &Option<z::item_stack_template::Ty>| {
-		name(Version::V26_3, "items", (t.as_ref().unwrap().item_id).0)
+		name(
+			Version::V26_3,
+			RegistryKey::Item,
+			(t.as_ref().unwrap().item_id).0,
+		)
 	};
 	assert_eq!(
 		[item(&p.back), item(&p.left), item(&p.right), item(&p.front)],
@@ -440,7 +442,7 @@ fn pot_decorations_become_templates() {
 fn new_components_are_dropped_with_their_count() {
 	let mut cx = Session::new();
 	let content = y::slot_component::Ty::SulfurCubeContent(y::item_stack_template::Ty {
-		item_id: ItemId(id(Version::V26_2, "items", "tnt")),
+		item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "tnt")),
 		item_count: 1,
 		added_component_count: 0,
 		removed_component_count: 0,
@@ -688,7 +690,7 @@ fn exact_matchers_carry_the_right_component_ids() {
 	let slot = v1_21_5::slot::Ty::Default(
 		1,
 		v1_21_5::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_21_5, "items", "stone")),
+			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "stone")),
 			added_component_count: 1,
 			removed_component_count: 0,
 			components: vec![v1_21_5::slot_component::Ty::CanPlaceOn(vec![predicate])],
@@ -789,7 +791,7 @@ fn spawn_26_1(entity: i32, kind: &str, data: i32) -> x::play_to_client_packet::T
 	x::play_to_client_packet::Ty::SpawnEntity(x::play_to_client_packet_spawn_entity::Ty {
 		entity_id: entity,
 		object_uuid: 0x1234,
-		r#type: EntityType(id(Version::V26_1, "entities", kind)),
+		r#type: EntityType(id(Version::V26_1, RegistryKey::EntityType, kind)),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -1255,7 +1257,7 @@ fn new_map_decorations_become_target_x() {
 		&z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(
 			1,
 			z::slot_default::Ty {
-				item_id: ItemId(id(Version::V26_3, "items", "filled_map")),
+				item_id: ItemId(id(Version::V26_3, RegistryKey::Item, "filled_map")),
 				added_component_count: 1,
 				removed_component_count: 0,
 				components: vec![z::slot_component::Ty::MapDecorations(decorations)],
@@ -1584,7 +1586,7 @@ fn pot_sherds_become_sides_and_back() {
 		y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 			1,
 			y::slot_default::Ty {
-				item_id: ItemId(id(Version::V26_2, "items", "decorated_pot")),
+				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "decorated_pot")),
 				added_component_count: 1,
 				removed_component_count: 0,
 				components: vec![y::slot_component::Ty::BlockEntityData(

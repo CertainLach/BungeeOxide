@@ -1,10 +1,10 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
 use bungeeoxide_converter::generated::convert::{
 	Root, Version, convert, packet_name, v1_8, v1_12_2,
 };
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 
 fn encode<T, E: std::fmt::Debug>(
 	v: &T,
@@ -23,7 +23,8 @@ fn contains(haystack: &[u8], needle: &str) -> bool {
 
 #[test]
 fn numeric_sounds_reach_1_8_by_name() {
-	let id = registry::names(Version::V1_12_2, "sounds")
+	let id = RegistryKey::SoundEvent
+		.list(Version::V1_12_2)
 		.unwrap()
 		.id("entity.zombie.ambient")
 		.unwrap();
@@ -59,7 +60,8 @@ fn numeric_sounds_reach_1_8_by_name() {
 
 #[test]
 fn elytra_wind_reaches_1_8_as_minecart_wind() {
-	let id = registry::names(Version::V1_12_2, "sounds")
+	let id = RegistryKey::SoundEvent
+		.list(Version::V1_12_2)
 		.unwrap()
 		.id("item.elytra.flying")
 		.unwrap();

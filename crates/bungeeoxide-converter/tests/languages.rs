@@ -1,10 +1,11 @@
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_0_1, v1_5_2, v1_8, v1_12_2, v1_16, v1_21_11, v26_1 as z,
 };
 use bungeeoxide_converter::languages::{self, Languages, Piece, pieces};
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::{Session, Version, registry, version_range};
+use bungeeoxide_converter::{Session, Version, version_range};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
 use serde_json::{Value, json};
 
@@ -323,7 +324,8 @@ fn kicks_and_titles_are_readable() {
 }
 
 fn sword(name: Value) -> z::play_to_client_packet::Ty {
-	let id = registry::names(Version::V26_1, "items")
+	let id = RegistryKey::Item
+		.list(Version::V26_1)
 		.unwrap()
 		.id("diamond_sword")
 		.unwrap() as i32;

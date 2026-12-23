@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert};
@@ -6,7 +7,6 @@ use bungeeoxide_converter::generated::convert::{
 	v1_1, v1_2_5, v1_4_7, v1_5_1, v1_5_2, v1_6_4, v1_7, v1_8, v1_10, v1_11, v1_12_2, v1_13,
 };
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 
 macro_rules! step {
 	($p:expr, $a:ident => $b:ident, $from:ident => $to:ident) => {{
@@ -226,7 +226,8 @@ fn flat_slots_store_an_item_id() {
 	let v1_13::slot::Ty::Default(s) = p.item else {
 		panic!()
 	};
-	let name = registry::names(Version::V1_13, "items")
+	let name = RegistryKey::Item
+		.list(Version::V1_13)
 		.unwrap()
 		.name(s.item_id.0 as u32);
 	assert_eq!((name, s.item_count), (Some("red_wool"), 5));

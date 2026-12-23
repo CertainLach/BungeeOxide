@@ -1,4 +1,6 @@
-use super::table;
+use std::sync::LazyLock;
+
+use super::{Tables, table, tables};
 use crate::generated::convert::{RegistryKey, Version};
 
 pub fn older_item(from: Version, to: Version, id: i16, damage: i16) -> Option<(i16, i16)> {
@@ -12,7 +14,8 @@ pub fn older_block(from: Version, to: Version, id: u16, meta: u8) -> Option<(u16
 		let (id, meta) = RegistryKey::Block.remap_metadata(from, to, id.into(), meta)?;
 		Some(id << 4 | meta as u32)
 	};
-	let states = table(super::KINDS.len() + 1, from, to, || {
+	static TABLES: LazyLock<Tables> = tables();
+	let states = table(&TABLES, from, to, || {
 		let states = (0..=u16::MAX).map(|s| older(s >> 4, s & 15).unwrap_or(u32::MAX));
 		Some(states.collect())
 	})?;

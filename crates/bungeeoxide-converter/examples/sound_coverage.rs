@@ -1,22 +1,22 @@
 use std::collections::BTreeMap;
 
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert, packet_name, v1_8, v26_1};
 use bungeeoxide_converter::pds::Input;
 use bungeeoxide_converter::pds::Output;
-use bungeeoxide_converter::registry;
 
 fn main() {
 	let to = std::env::args()
 		.nth(1)
 		.map_or(Version::V1_8, |v| Version::of(&v).expect("a known version"));
 	let (top, bottom) = (Version::V26_1, to);
-	let names = registry::names(Version::V26_1, "sounds").unwrap();
+	let names = RegistryKey::SoundEvent.list(Version::V26_1).unwrap();
 	let mut lost: BTreeMap<Version, Vec<&str>> = BTreeMap::new();
 	let mut arrived = 0;
 	let mut unknown: Vec<(String, &str)> = Vec::new();
-	let total = names.names.len();
-	for (&id, name) in &names.names {
+	let total = names.len();
+	for (id, name) in names.iter() {
 		let p = v26_1::play_to_client_packet::Ty::SoundEffect(
 			v26_1::play_to_client_packet_sound_effect::Ty {
 				sound: v26_1::item_sound_holder::Ty::Id(id as i32),
@@ -56,7 +56,8 @@ fn main() {
 				for p in &packets {
 					if let Ok(v1_8::play_to_client_packet::Ty::NamedSoundEffect(s)) =
 						v1_8::play_to_client_packet::deserialize(&mut Input::new(p))
-						&& registry::names(Version::V1_8, "sounds")
+						&& RegistryKey::SoundEvent
+							.list(Version::V1_8)
 							.and_then(|n| n.id(&s.sound_name))
 							.is_none()
 					{

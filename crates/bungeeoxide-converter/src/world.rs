@@ -513,7 +513,7 @@ fn anvil(level: &[Entry], dated: Option<Version>) -> Result<Source> {
 }
 
 fn legacy_biomes(level: &[Entry], space: Version) -> impl Fn(i32) -> Vec<String> + use<> {
-	let names = registry::names(space, "biomes");
+	let names = RegistryKey::WorldgenBiome.list(space);
 	let mut known: HashMap<i32, String> = HashMap::new();
 	let mut name = |id: i32| {
 		known
@@ -553,7 +553,7 @@ fn latest_biome(name: &str) -> String {
 		.iter()
 		.find(|(old, _)| *old == name)
 		.map_or(name, |(_, new)| new);
-	match registry::names(Version::LATEST, "biomes").and_then(|n| n.id(name)) {
+	match RegistryKey::WorldgenBiome.id_of(Version::LATEST, name) {
 		Some(_) => format!("minecraft:{name}"),
 		None => PLAINS.to_owned(),
 	}
@@ -776,7 +776,7 @@ mod tests {
 
 	#[test]
 	fn biome_renames_reach_latest_biomes() {
-		let latest = registry::names(Version::LATEST, "biomes").unwrap();
+		let latest = RegistryKey::WorldgenBiome.list(Version::LATEST).unwrap();
 		for (_, new) in BIOME_RENAMES {
 			assert!(latest.id(new).is_some(), "{new}");
 		}

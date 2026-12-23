@@ -182,7 +182,7 @@ pub(super) fn airs(version: Version) -> &'static [u32] {
 }
 
 pub(super) fn state_table(from: Version, to: Version) -> Option<&'static [u32]> {
-	super::states(from, to)
+	crate::registry::changed_states(from, to)
 }
 
 #[derive(Clone, Debug, PartialEq)]

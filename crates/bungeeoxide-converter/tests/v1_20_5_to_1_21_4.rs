@@ -1,5 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
@@ -9,7 +10,6 @@ use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_20_5 as a, v1_21_4 as d,
 };
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry::{blocks, names};
 
 fn run<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	root: Root,
@@ -70,23 +70,23 @@ fn config(
 	)
 }
 
-fn id(version: Version, kind: &str, name: &str) -> i32 {
-	names(version, kind).unwrap().id(name).unwrap() as i32
+fn id(version: Version, key: RegistryKey, name: &str) -> i32 {
+	key.id_of(version, name).unwrap()
 }
 
 fn state(version: Version, text: &str) -> i32 {
-	blocks(version).unwrap().parse_state(text).unwrap() as i32
+	RegistryKey::Block.parse_state(version, text).unwrap() as i32
 }
 
 fn describe(version: Version, state: i32) -> String {
-	blocks(version).unwrap().describe(state as u32).unwrap()
+	RegistryKey::Block.describe(version, state as u32).unwrap()
 }
 
 fn item_a(name: &str, components: Vec<a::slot_component::Ty>) -> a::slot::Ty {
 	a::slot::Ty::Default(
 		1,
 		a::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_20_5, "items", name)),
+			item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, name)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -165,7 +165,8 @@ fn configuration_adds_required_registries() {
 	let enchantments = find("minecraft:enchantment");
 	assert_eq!(enchantments.entries.len(), 42);
 	assert_eq!(
-		enchantments.entries[id(Version::V1_21_4, "enchantments", "sharpness") as usize].key,
+		enchantments.entries[id(Version::V1_21_4, RegistryKey::Enchantment, "sharpness") as usize]
+			.key,
 		"minecraft:sharpness"
 	);
 	let badlands = find("minecraft:worldgen/biome")
@@ -215,8 +216,8 @@ fn tags_get_remapped_and_completed() {
 				a::configuration_to_client_packet_tags_items_tags_items::Ty {
 					tag_name: "minecraft:logs".to_owned(),
 					entries: vec![
-						id(Version::V1_20_5, "blocks", "oak_log"),
-						id(Version::V1_20_5, "blocks", "cherry_log"),
+						id(Version::V1_20_5, RegistryKey::Block, "oak_log"),
+						id(Version::V1_20_5, RegistryKey::Block, "cherry_log"),
 					],
 				},
 			],
@@ -233,8 +234,8 @@ fn tags_get_remapped_and_completed() {
 	assert_eq!(
 		blocks.tags[0].entries,
 		vec![
-			id(Version::V1_21_4, "blocks", "oak_log"),
-			id(Version::V1_21_4, "blocks", "cherry_log")
+			id(Version::V1_21_4, RegistryKey::Block, "oak_log"),
+			id(Version::V1_21_4, RegistryKey::Block, "cherry_log")
 		]
 	);
 	let enchantments = groups
@@ -249,8 +250,12 @@ fn tags_get_remapped_and_completed() {
 	assert_eq!(
 		curse.entries,
 		vec![
-			id(Version::V1_21_4, "enchantments", "binding_curse"),
-			id(Version::V1_21_4, "enchantments", "vanishing_curse")
+			id(Version::V1_21_4, RegistryKey::Enchantment, "binding_curse"),
+			id(
+				Version::V1_21_4,
+				RegistryKey::Enchantment,
+				"vanishing_curse"
+			)
 		]
 	);
 	assert!(
@@ -324,7 +329,7 @@ fn items_and_components() {
 	use d::play_to_client_packet::Ty as Q;
 	let mut cx = Session::new();
 	let enchant = |name: &str, level: i32| a::slot_component_enchantments_enchantments_items::Ty {
-		id: id(Version::V1_20_5, "enchantments", name),
+		id: id(Version::V1_20_5, RegistryKey::Enchantment, name),
 		level,
 	};
 	let sword = item_a(
@@ -367,7 +372,7 @@ fn items_and_components() {
 	};
 	assert_eq!(
 		s.item_id,
-		ItemId(id(Version::V1_21_4, "items", "diamond_sword"))
+		ItemId(id(Version::V1_21_4, RegistryKey::Item, "diamond_sword"))
 	);
 	let [d::slot_component::Ty::Enchantments(e)] = s.components.as_slice() else {
 		panic!("{s:?}")
@@ -376,8 +381,14 @@ fn items_and_components() {
 	assert_eq!(
 		ids,
 		vec![
-			(id(Version::V1_21_4, "enchantments", "sharpness"), 5),
-			(id(Version::V1_21_4, "enchantments", "unbreaking"), 3)
+			(
+				id(Version::V1_21_4, RegistryKey::Enchantment, "sharpness"),
+				5
+			),
+			(
+				id(Version::V1_21_4, RegistryKey::Enchantment, "unbreaking"),
+				3
+			)
 		]
 	);
 	assert!(matches!(&w.items[1], d::slot::Ty::V0));
@@ -412,7 +423,10 @@ fn items_and_components() {
 	let [Q::SetCursorItem(d::slot::Ty::Default(1, s))] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(s.item_id, ItemId(id(Version::V1_21_4, "items", "apple")));
+	assert_eq!(
+		s.item_id,
+		ItemId(id(Version::V1_21_4, RegistryKey::Item, "apple"))
+	);
 }
 
 #[test]
@@ -424,7 +438,7 @@ fn creative_items_go_down() {
 		d::slot::Ty::Default(
 			3,
 			d::slot_default::Ty {
-				item_id: ItemId(id(Version::V1_21_4, "items", name)),
+				item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
 				added_component_count: 2,
 				removed_component_count: 0,
 				components: vec![
@@ -456,7 +470,7 @@ fn creative_items_go_down() {
 		};
 		assert_eq!(
 			s.item_id,
-			ItemId(id(Version::V1_20_5, "items", old)),
+			ItemId(id(Version::V1_20_5, RegistryKey::Item, old)),
 			"{new}"
 		);
 		assert_eq!(s.added_component_count, 1);
@@ -588,7 +602,7 @@ fn spawns_and_metadata() {
 		P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: entity as u128,
-			r#type: EntityType(id(Version::V1_20_5, "entities", ty)),
+			r#type: EntityType(id(Version::V1_20_5, RegistryKey::EntityType, ty)),
 			x: 0.0,
 			y: 70.0,
 			z: 0.0,
@@ -605,7 +619,7 @@ fn spawns_and_metadata() {
 	};
 	assert_eq!(
 		s.r#type,
-		EntityType(id(Version::V1_21_4, "entities", "oak_boat"))
+		EntityType(id(Version::V1_21_4, RegistryKey::EntityType, "oak_boat"))
 	);
 	let sand = state(Version::V1_20_5, "minecraft:sand");
 	let out = up(&spawn(11, "falling_block", sand), &mut cx);
@@ -641,7 +655,7 @@ fn spawns_and_metadata() {
 		&P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 12,
 			object_uuid: 12,
-			r#type: EntityType(id(Version::V1_20_5, "entities", "painting")),
+			r#type: EntityType(id(Version::V1_20_5, RegistryKey::EntityType, "painting")),
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -731,7 +745,11 @@ fn particles_and_sounds() {
 	let sound = "entity.player.levelup";
 	let out = up(
 		&P::SoundEffect(a::play_to_client_packet_sound_effect::Ty {
-			sound: a::item_sound_holder::Ty::Id(id(Version::V1_20_5, "sounds", sound)),
+			sound: a::item_sound_holder::Ty::Id(id(
+				Version::V1_20_5,
+				RegistryKey::SoundEvent,
+				sound,
+			)),
 			sound_category: a::sound_source::Ty::Master,
 			x: 0,
 			y: 0,
@@ -747,14 +765,14 @@ fn particles_and_sounds() {
 	};
 	assert_eq!(
 		s.sound,
-		d::item_sound_holder::Ty::Id(id(Version::V1_21_4, "sounds", sound))
+		d::item_sound_holder::Ty::Id(id(Version::V1_21_4, RegistryKey::SoundEvent, sound))
 	);
 }
 
 fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 	use a::play_to_client_packet::Ty as P;
 	let enchant = |name: &str, level: i32| a::slot_component_enchantments_enchantments_items::Ty {
-		id: id(Version::V1_20_5, "enchantments", name),
+		id: id(Version::V1_20_5, RegistryKey::Enchantment, name),
 		level,
 	};
 	let sword = item_a(
@@ -803,7 +821,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 		P::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: entity as u128,
-			r#type: EntityType(id(Version::V1_20_5, "entities", ty)),
+			r#type: EntityType(id(Version::V1_20_5, RegistryKey::EntityType, ty)),
 			x: 0.5,
 			y: 70.0,
 			z: 0.5,
@@ -832,8 +850,11 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			particle,
 		})
 	};
-	let sound =
-		a::item_sound_holder::Ty::Id(id(Version::V1_20_5, "sounds", "entity.generic.explode"));
+	let sound = a::item_sound_holder::Ty::Id(id(
+		Version::V1_20_5,
+		RegistryKey::SoundEvent,
+		"entity.generic.explode",
+	));
 	let small = || a::particle::Ty::Explosion;
 	vec![
 		P::Position(a::play_to_client_packet_position::Ty {
@@ -912,10 +933,10 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 				modifiers: vec![],
 			}],
 		}),
-		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty { item_id: ItemId(id(Version::V1_20_5, "items", "ender_pearl")), cooldown_ticks: 20 }),
+		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty { item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, "ender_pearl")), cooldown_ticks: 20 }),
 		P::EntityTeleport(a::play_to_client_packet_entity_teleport::Ty { entity_id: 12, x: 1.0, y: 70.0, z: 1.0, yaw: 32, pitch: 0, on_ground: true }),
 		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 2001, location: pos(0, 70, 0), data: stone, global: false }),
-		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 1010, location: pos(0, 70, 0), data: id(Version::V1_20_5, "items", "music_disc_cat"), global: false }),
+		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 1010, location: pos(0, 70, 0), data: id(Version::V1_20_5, RegistryKey::Item, "music_disc_cat"), global: false }),
 		P::TileEntityData(a::play_to_client_packet_tile_entity_data::Ty { location: pos(1, 0, 1), action: 7, nbt_data: Some(tag(vec![])) }),
 		P::SetPassengers(a::play_to_client_packet_set_passengers::Ty { entity_id: 10, passengers: vec![12] }),
 		P::EntityDestroy(vec![10, 11]),
@@ -982,7 +1003,7 @@ fn write_dumps() {
 			tags: vec![
 				a::configuration_to_client_packet_tags_items_tags_items::Ty {
 					tag_name: "minecraft:logs".to_owned(),
-					entries: vec![id(Version::V1_20_5, "items", "oak_log")],
+					entries: vec![id(Version::V1_20_5, RegistryKey::Item, "oak_log")],
 				},
 			],
 		}]),
@@ -1017,7 +1038,7 @@ fn write_dumps() {
 	let slot = d::slot::Ty::Default(
 		1,
 		d::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_21_4, "items", "pale_oak_log")),
+			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, "pale_oak_log")),
 			added_component_count: 1,
 			removed_component_count: 0,
 			components: vec![d::slot_component::Ty::ItemModel(
@@ -1237,13 +1258,13 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 				animation: d::slot_component_consumable_animation::Ty::Eat,
 				sound: d::item_sound_holder::Ty::Id(id(
 					Version::V1_21_4,
-					"sounds",
+					RegistryKey::SoundEvent,
 					"entity.generic.eat",
 				)),
 				makes_particles: true,
 				effects: vec![d::item_consume_effect::Ty::ApplyEffects(
 					d::item_consume_effect_apply_effects::Ty {
-						effects: vec![potion("Hunger")],
+						effects: vec![potion("hunger")],
 						probability: 0.25,
 					},
 				)],
@@ -1313,12 +1334,12 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 			z: 3.0,
 			player_knockback: Some(d::vec3f64::Ty { x: 0.25, y: 0.5, z: 0.0 }),
 			explosion_particle: d::particle::Ty::Explosion,
-			sound: d::item_sound_holder::Ty::Id(id(Version::V1_21_4, "sounds", "entity.generic.explode")),
+			sound: d::item_sound_holder::Ty::Id(id(Version::V1_21_4, RegistryKey::SoundEvent, "entity.generic.explode")),
 		}),
 		C::SpawnEntity(d::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 9,
 			object_uuid: 9,
-			r#type: EntityType(id(Version::V1_21_4, "entities", "spruce_boat")),
+			r#type: EntityType(id(Version::V1_21_4, RegistryKey::EntityType, "spruce_boat")),
 			x: 0.0,
 			y: 64.0,
 			z: 0.0,
@@ -1329,9 +1350,9 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 			velocity: d::vec3i16::Ty { x: 0, y: 0, z: 0 },
 		}),
 		C::DeclareRecipes(d::play_to_client_packet_declare_recipes::Ty {
-			recipes: vec![d::play_to_client_packet_declare_recipes_recipes_items::Ty { name: "minecraft:furnace_input".to_owned(), items: vec![ItemId(id(Version::V1_21_4, "items", "beef"))] }],
+			recipes: vec![d::play_to_client_packet_declare_recipes_recipes_items::Ty { name: "minecraft:furnace_input".to_owned(), items: vec![ItemId(id(Version::V1_21_4, RegistryKey::Item, "beef"))] }],
 			stone_cutter_recipes: vec![d::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
-				input: d::id_set::Ty::Ids(vec![id(Version::V1_21_4, "items", "stone")]),
+				input: d::id_set::Ty::Ids(vec![id(Version::V1_21_4, RegistryKey::Item, "stone")]),
 				slot_display: S::ItemStack(item_d("stone_slab", vec![])),
 			}],
 		}),
@@ -1350,9 +1371,9 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 				recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 					display_id: 7,
 					display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
-						ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, "items", "oak_log")))],
+						ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "oak_log")))],
 						result: S::ItemStack(item_d("oak_planks", vec![])),
-						crafting_station: S::Item(ItemId(id(Version::V1_21_4, "items", "crafting_table"))),
+						crafting_station: S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "crafting_table"))),
 					}),
 					group: 0,
 					category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
@@ -1571,7 +1592,7 @@ fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 	d::slot::Ty::Default(
 		1,
 		d::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_21_4, "items", name)),
+			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -1582,7 +1603,7 @@ fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 
 fn potion(effect: &str) -> d::item_potion_effect::Ty {
 	d::item_potion_effect::Ty {
-		id: EffectId(id(Version::V1_21_4, "effects", effect)),
+		id: EffectId(id(Version::V1_21_4, RegistryKey::MobEffect, effect)),
 		details: d::item_effect_detail::Ty {
 			amplifier: 0,
 			duration: 600,
@@ -1785,7 +1806,7 @@ fn registries_rebuilt_from_server_going_down() {
 	};
 	assert_eq!(
 		e.enchantments[0].id,
-		id(Version::V1_20_5, "enchantments", "sharpness")
+		id(Version::V1_20_5, RegistryKey::Enchantment, "sharpness")
 	);
 }
 
@@ -1957,7 +1978,7 @@ fn world_and_recipes_going_down() {
 		"relative teleport of unknown entity"
 	);
 
-	let sound = |v: Version| id(v, "sounds", "entity.generic.explode");
+	let sound = |v: Version| id(v, RegistryKey::SoundEvent, "entity.generic.explode");
 	let explosion = C::Explosion(d::play_to_client_packet_explosion::Ty {
 		x: 1.0,
 		y: 2.0,
@@ -1987,7 +2008,7 @@ fn world_and_recipes_going_down() {
 		a::item_sound_holder::Ty::Id(sound(Version::V1_20_5))
 	);
 
-	let stone = id(Version::V1_21_4, "items", "stone");
+	let stone = id(Version::V1_21_4, RegistryKey::Item, "stone");
 	let declare = C::DeclareRecipes(d::play_to_client_packet_declare_recipes::Ty {
 		recipes: vec![],
 		stone_cutter_recipes: vec![
@@ -2013,9 +2034,9 @@ fn world_and_recipes_going_down() {
 			recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 				display_id: 7,
 				display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
-					ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, "items", "oak_log")))],
+					ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "oak_log")))],
 					result: S::ItemStack(item_d("oak_planks", vec![])),
-					crafting_station: S::Item(ItemId(id(Version::V1_21_4, "items", "crafting_table"))),
+					crafting_station: S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "crafting_table"))),
 				}),
 				group: 0,
 				category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
@@ -2109,7 +2130,7 @@ fn food_and_sword_blocking() {
 			seconds_to_eat: 1.6,
 			effects: vec![a::slot_component_food_effects_items::Ty {
 				effect: a::item_potion_effect::Ty {
-					id: EffectId(id(Version::V1_20_5, "effects", "Regeneration")),
+					id: EffectId(id(Version::V1_20_5, RegistryKey::MobEffect, "regeneration")),
 					details: a::item_effect_detail::Ty {
 						amplifier: 0,
 						duration: 160,
@@ -2176,13 +2197,13 @@ fn food_and_sword_blocking() {
 				animation: d::slot_component_consumable_animation::Ty::Eat,
 				sound: d::item_sound_holder::Ty::Id(id(
 					Version::V1_21_4,
-					"sounds",
+					RegistryKey::SoundEvent,
 					"entity.generic.eat",
 				)),
 				makes_particles: true,
 				effects: vec![d::item_consume_effect::Ty::ApplyEffects(
 					d::item_consume_effect_apply_effects::Ty {
-						effects: vec![potion("Hunger")],
+						effects: vec![potion("hunger")],
 						probability: 0.25,
 					},
 				)],
@@ -2211,7 +2232,7 @@ fn food_and_sword_blocking() {
 	};
 	assert_eq!(f.seconds_to_eat, 0.8);
 	assert!(
-		matches!(&f.effects[..], [e] if e.probability == 0.25 && e.effect.id == EffectId(id(Version::V1_20_5, "effects", "Hunger")))
+		matches!(&f.effects[..], [e] if e.probability == 0.25 && e.effect.id == EffectId(id(Version::V1_20_5, RegistryKey::MobEffect, "hunger")))
 	);
 }
 
@@ -2223,7 +2244,7 @@ fn projectile_power_going_down() {
 	let spawn = C::SpawnEntity(d::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 3,
 		object_uuid: 3,
-		r#type: EntityType(id(Version::V1_21_4, "entities", "fireball")),
+		r#type: EntityType(id(Version::V1_21_4, RegistryKey::EntityType, "fireball")),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -2320,13 +2341,13 @@ fn block_actions_follow_the_registry() {
 			location: a::position::Ty { x: 1, y: 2, z: 3 },
 			byte1: 1,
 			byte2: 1,
-			block_id: BlockId(id(Version::V1_20_5, "blocks", "chest")),
+			block_id: BlockId(id(Version::V1_20_5, RegistryKey::Block, "chest")),
 		}),
 		&mut Session::new(),
 	);
 	assert!(matches!(
 		out.as_slice(),
 		[d::play_to_client_packet::Ty::BlockAction(p)]
-			if p.block_id == BlockId(id(Version::V1_21_4, "blocks", "chest"))
+			if p.block_id == BlockId(id(Version::V1_21_4, RegistryKey::Block, "chest"))
 	));
 }

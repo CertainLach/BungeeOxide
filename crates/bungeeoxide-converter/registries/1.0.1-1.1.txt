@@ -1,2 +1,0 @@
-item
-	+ spawn_egg -> egg

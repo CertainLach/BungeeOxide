@@ -1,9 +1,10 @@
-import type { Registry } from "./registry-data.ts";
 import { mapping, read } from "./via-data.ts";
 
 const SERVED: Record<string, string> = { "1.21": "1.21.1", "1.21.2": "1.21.3", "1.21.7": "1.21.8" };
 
-export function viaTargets(refs: string, registry: Registry): Map<string, string> {
+export type Listed = { order: string[]; names(version: string, kind: string): string[] };
+
+export function viaTargets(refs: string, registry: Listed): Map<string, string> {
 	const targets = new Map<string, string>();
 	const add = (kind: string, from: string, to: string, tag: unknown) => {
 		const [a, b] = [registry.names(from, kind), registry.names(to, kind)];

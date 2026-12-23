@@ -1,13 +1,13 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::custom::{configuration_1_20_2, configuration_capture_1_20_2};
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_19_4, v1_20, v1_20_2, v1_20_3, v1_20_5,
 };
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
 use serde_json::Value;
 
@@ -328,7 +328,8 @@ fn text_edge_cases() {
 }
 
 fn slot_1_19_4(name: &str, nbt: Vec<Entry>) -> v1_19_4::slot::Ty {
-	let id = registry::names(Version::V1_19_4, "items")
+	let id = RegistryKey::Item
+		.list(Version::V1_19_4)
 		.unwrap()
 		.id(name)
 		.unwrap() as i32;
@@ -396,7 +397,8 @@ fn items_become_components() {
 		panic!("{:?}", s.item)
 	};
 	assert_eq!(
-		registry::names(Version::V1_20_5, "items")
+		RegistryKey::Item
+			.list(Version::V1_20_5)
 			.unwrap()
 			.name(item.item_id.0 as u32),
 		Some("diamond_sword")
@@ -412,7 +414,8 @@ fn items_become_components() {
 	assert!(has(&|c| matches!(c, C::Damage(12))));
 	assert!(has(&|c| matches!(c, C::Unbreakable(true))));
 	assert!(has(&|c| matches!(c, C::CustomModelData(77))));
-	let sharpness = registry::names(Version::V1_20_5, "enchantments")
+	let sharpness = RegistryKey::Enchantment
+		.list(Version::V1_20_5)
 		.unwrap()
 		.id("sharpness")
 		.unwrap() as i32;
@@ -455,7 +458,8 @@ fn items_become_components() {
 			panic!()
 		};
 		assert_eq!(
-			registry::names(Version::V1_19_4, "items")
+			RegistryKey::Item
+				.list(Version::V1_19_4)
 				.unwrap()
 				.name(s.item_id.0 as u32),
 			Some("diamond_sword")
@@ -533,11 +537,15 @@ fn first_palette(data: &[u8]) -> Vec<u32> {
 #[test]
 fn chunk_states_follow_block_renames() {
 	let mut cx = Session::new();
-	let b = registry::blocks(Version::V1_19_4).unwrap();
+
 	let palette = [
 		0,
-		b.parse_state("minecraft:stone").unwrap(),
-		b.parse_state("minecraft:grass").unwrap(),
+		RegistryKey::Block
+			.parse_state(Version::V1_19_4, "minecraft:stone")
+			.unwrap(),
+		RegistryKey::Block
+			.parse_state(Version::V1_19_4, "minecraft:grass")
+			.unwrap(),
 	];
 	let mut data = section(&palette);
 	data.extend(section(&palette));
@@ -570,10 +578,10 @@ fn chunk_states_follow_block_renames() {
 	}) else {
 		panic!()
 	};
-	let n = registry::blocks(Version::V1_20_5).unwrap();
+
 	let described: Vec<String> = first_palette(&c.chunk_data)
 		.into_iter()
-		.map(|s| n.describe(s).unwrap())
+		.map(|s| RegistryKey::Block.describe(Version::V1_20_5, s).unwrap())
 		.collect();
 	assert_eq!(
 		described,
@@ -610,7 +618,8 @@ fn player_spawn_and_metadata() {
 		panic!()
 	};
 	assert_eq!(
-		registry::names(Version::V1_20_5, "entities")
+		RegistryKey::EntityType
+			.list(Version::V1_20_5)
 			.unwrap()
 			.name(s.r#type.0 as u32),
 		Some("player")
@@ -668,7 +677,8 @@ fn commands_and_clicks_reach_1_19_4() {
 		panic!()
 	};
 	assert_eq!(c.command, "spawn");
-	let stone = registry::names(Version::V1_20_5, "items")
+	let stone = RegistryKey::Item
+		.list(Version::V1_20_5)
 		.unwrap()
 		.id("stone")
 		.unwrap() as i32;
@@ -710,7 +720,8 @@ fn commands_and_clicks_reach_1_19_4() {
 	};
 	assert_eq!(
 		(
-			registry::names(Version::V1_19_4, "items")
+			RegistryKey::Item
+				.list(Version::V1_19_4)
 				.unwrap()
 				.name(s.item_id.0 as u32),
 			s.item_count,
@@ -846,13 +857,7 @@ fn newer_server_configuration_feeds_old_clients() {
 		.iter()
 		.find(|t| t.tag_name == "minecraft:mineable/pickaxe")
 		.unwrap();
-	let stone = registry::blocks(Version::V1_20)
-		.unwrap()
-		.list
-		.iter()
-		.find(|b| b.name == "stone")
-		.unwrap()
-		.id as i32;
+	let stone = RegistryKey::Block.id_of(Version::V1_20, "stone").unwrap();
 	assert!(pickaxe.entries.contains(&stone));
 }
 
@@ -926,7 +931,8 @@ fn old_client_handshake_with_newer_server() {
 #[test]
 fn item_display_rotates_both_ways() {
 	let mut cx = Session::new();
-	let display = registry::names(Version::V1_20, "entities")
+	let display = RegistryKey::EntityType
+		.list(Version::V1_20)
 		.unwrap()
 		.id("item_display")
 		.unwrap() as i32;
@@ -1079,7 +1085,8 @@ fn hover_items_switch_between_tag_and_components() {
 #[test]
 fn llama_carpet_becomes_swag() {
 	let mut cx = Session::new();
-	let llama = registry::names(Version::V1_20_5, "entities")
+	let llama = RegistryKey::EntityType
+		.list(Version::V1_20_5)
 		.unwrap()
 		.id("llama")
 		.unwrap() as i32;
@@ -1106,7 +1113,8 @@ fn llama_carpet_becomes_swag() {
 		&mut cx,
 	)
 	.unwrap();
-	let carpet = registry::names(Version::V1_20_5, "items")
+	let carpet = RegistryKey::Item
+		.list(Version::V1_20_5)
 		.unwrap()
 		.id("red_carpet")
 		.unwrap() as i32;
@@ -1144,17 +1152,12 @@ fn llama_carpet_becomes_swag() {
 	}) else {
 		panic!()
 	};
-	let swag = registry::entity_metadata_keys(
-		Version::V1_20_3,
-		registry::names(Version::V1_20_3, "entities")
-			.unwrap()
-			.id("llama")
-			.unwrap(),
-	)
-	.unwrap()
-	.iter()
-	.position(|k| k == "swag")
-	.unwrap();
+	let swag = RegistryKey::EntityType
+		.metadata_keys(Version::V1_20_3, "llama")
+		.unwrap()
+		.iter()
+		.position(|k| *k == "swag")
+		.unwrap();
 	assert_eq!(m.metadata.len(), 1);
 	assert_eq!(m.metadata[0].key as usize, swag);
 	assert!(matches!(
@@ -1191,7 +1194,7 @@ fn new_mobs_become_old_ones_and_keep_only_shared_metadata() {
 			})
 		};
 		let id = |v: Version, name: &str| {
-			registry::names(v, "entities").unwrap().id(name).unwrap() as i32
+			RegistryKey::EntityType.list(v).unwrap().id(name).unwrap() as i32
 		};
 		let spawned = down(New::SpawnEntity(
 			v1_20_5::play_to_client_packet_spawn_entity::Ty {

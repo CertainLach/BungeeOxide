@@ -1,6 +1,6 @@
-import { Conversion } from "./registry-conversion.ts";
 import { loginContents, parseContents, withContents } from "./registry-contents.ts";
 import { blockEntries, parseLists, withList } from "./registry-lists.ts";
+import { Flattening } from "./registry-flattening.ts";
 import { Migration } from "./registry-migration.ts";
 import { compareStates } from "./registry-states.ts";
 
@@ -8,36 +8,6 @@ function equal(a: unknown, b: unknown) {
 	const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
 	if (x !== y) throw new Error(`${x}\nis not\n${y}`);
 }
-
-const TEXT = `# checked by hand
-
-item
-	= grass -> short_grass
-	# no better match
-	+ ice_ball   ->  snowball # thrown
-
-sound_event
-	- intentionally_empty -> none
-`;
-
-Deno.test("conversions keep comments and hand edits", () => {
-	const c = new Conversion(TEXT);
-	equal(c.toString(), TEXT);
-	c.add("items", { sign: "+", name: "blue_shelf", target: "?", note: "oak_shelf, blue_wool" });
-	c.add("items", { sign: "+", name: "ice", target: "?" });
-	c.add("blocks", { sign: "+", name: "icicle", target: "?" });
-	equal(
-		c.toString(),
-		TEXT.replace("item\n", "block\n	+ icicle -> ?\n\nitem\n	+ blue_shelf -> ? # oak_shelf, blue_wool\n")
-			.replace("	# no better match", "	+ ice -> ?\n	# no better match"),
-	);
-	const open = c.entries("items").find((e) => e.name === "blue_shelf")!;
-	c.fill("items", open, "oak_shelf");
-	equal(c.toString().includes("	+ blue_shelf -> oak_shelf\n"), true);
-	equal(c.target("items", true, "short_grass"), "grass");
-	equal(c.target("items", false, "grass"), "short_grass");
-	equal(c.target("items", false, "ice_ball"), undefined);
-});
 
 const LISTS = `registry(item) => [
 	air,
@@ -92,12 +62,12 @@ registry(sound_event) {
 Deno.test("registry rules keep comments and hand edits", () => {
 	const m = new Migration(RULES);
 	equal(m.rules("item").map((r) => r.entry?.name), ["ice_ball", "grass", "lamp"]);
-	m.add("item", "added", "ice");
-	m.add("item", "added", "blue_shelf");
-	m.add("item", "removed", "zinc");
-	m.add("sound_event", "added", "music.ice");
-	m.add("entity_type", "added", "cushion");
-	m.add("enchantment", "added", "mending");
+	m.add("item", "added", { name: "ice", values: [] });
+	m.add("item", "added", { name: "blue_shelf", values: [] });
+	m.add("item", "removed", { name: "zinc", values: [] });
+	m.add("sound_event", "added", { name: "music.ice", values: [] });
+	m.add("entity_type", "added", { name: "cushion", values: [] });
+	m.add("enchantment", "added", { name: "mending", values: [] });
 	equal(
 		m.text,
 		RULES
@@ -196,7 +166,11 @@ Deno.test("contents of sent registries keep their number types", () => {
 	});
 	const listed = loginContents({ "minecraft:jukebox_song": { entries: [{ key: "minecraft:13", value: element }] } });
 	equal(withContents("", listed), SONG);
-	equal(withContents(LISTS + "\n" + SONG, listed), LISTS + "\n" + SONG);
+	const facts = '\nregistry(item, data: true) => (stone: (name: "Stone"));\n';
+	equal(withContents(LISTS + "\n" + SONG + facts, listed), LISTS + "\n" + SONG + facts);
+	equal([...parseContents(SONG + facts).keys()], ["jukebox_song"]);
+	equal([...parseContents(SONG + facts, true).keys()], ["item"]);
+	equal(withList(SONG + facts, "item", [[0, "air"]]), "registry(item) => [\n	air,\n];\n\n" + SONG + facts);
 	equal(withContents("", [...parseContents(SONG)].map(([registry, entries]) => ({ registry, entries }))), SONG);
 	const sent = [[4, "b"], [1, "a"]].map(([id, name]) => ({ id: tag("int", id), name: tag("string", name), element: tag("compound", {}) }));
 	const blob = loginContents({
@@ -209,21 +183,42 @@ Deno.test("contents of sent registries keep their number types", () => {
 	equal([...parseLists(gaps)], []);
 });
 
+const FLAT = `registry(block) {
+	renamed(log(metadata: 4), to: oak_log(axis: x));
+	renamed(log(metadata: [4, 5]), to: birch_log(axis: w));
+	renamed(dirt(metadata: 0), to: dirt);
+	added(blue_ice, down: ice);
+	added(dirt, down: ice);
+	removed(web, up: drop);
+};
+`;
+
+Deno.test("the step that drops metadata needs a rule for each entry", () => {
+	const list = (text: string) => parseLists(`registry(block) => [\n${text}\n];\n`).get("block")!.entries;
+	const old = list("log, dirt, web, reeds");
+	const now = list("oak_log(axis: [x, y]), birch_log(axis: [x, y]), dirt, blue_ice, ice, sugar_cane");
+	const m = new Migration(FLAT);
+	const step = () => new Flattening(m, "block", old, now);
+	equal(m.rules("block").flatMap((r) => step().problems(r)), ["becomes birch_log, which has no axis: w", "is not needed, an older entry becomes it"]);
+	equal(step().twice(), ["log(metadata: 4)"]);
+	for (const { op, entry } of step().missing()) m.add("block", op, entry);
+	equal(
+		m.text,
+		FLAT.replace("	added(blue", '	renamed(reeds(metadata: 0), to: "?");\n	added(blue')
+			.replace("	removed(web", '	added(ice, down: "?");\n	added(sugar_cane, down: "?");\n	removed(web'),
+	);
+	equal(step().missing(), []);
+});
+
 Deno.test("server reports become registry data", async () => {
 	const dir = await Deno.makeTempDir();
 	const [reports, data, lists] = [`${dir}/reports`, `${dir}/data`, `${dir}/registries`];
-	for (const d of [reports, lists, `${data}/1`, `${dir}/src/registry`]) await Deno.mkdir(d, { recursive: true });
+	for (const d of [reports, lists, data]) await Deno.mkdir(d, { recursive: true });
 	const write = (path: string, text: string) => Deno.writeTextFile(`${dir}/${path}`, text);
-	const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds"];
-	await write("data/versions.tsv", kinds.map((k) => `1\t${k}\t1\n`).join(""));
 	await write("data/data-versions.tsv", "1\t100\n");
-	for (const f of ["aliases.tsv", "fixed-until.tsv", "legacy.txt"]) await write(`data/${f}`, "");
-	await write("data/1/blocks.txt", "0 air 0 0\n");
-	await write("data/1/items.txt", "0 air\n");
-	await write("data/1/entities.txt", "0 pig animal shared_flags baby\n");
-	await write("data/1/particles.txt", "0 flame\n");
-	await write("data/1/effects.txt", "0 Speed\n");
-	await write("data/1/sounds.txt", "0 entity.pig.ambient\n");
+	await write("data/aliases.tsv", "");
+	const PIG = '	pig: (category: "animal", metadata: ["shared_flags", "baby"]),\n';
+	await write("registries/1.pds", `registry(entity_type) => [\n	pig,\n];\n\nregistry(entity_type, data: true) => (\n${PIG});\n`);
 	const entries = (...names: string[]) => ({
 		entries: Object.fromEntries(names.map((n, protocol_id) => [`minecraft:${n}`, { protocol_id }])),
 	});
@@ -249,19 +244,15 @@ Deno.test("server reports become registry data", async () => {
 	}).output();
 	const [out, err] = [stdout, stderr].map((b) => new TextDecoder().decode(b));
 	if (!success) throw new Error(err);
-	equal(out.includes("metadata keys of cushion"), true);
+	equal(out.includes("category and metadata of cushion"), true);
 	equal(out.includes("2.pds: contents of the registries"), true);
-	const read = (path: string) => Deno.readTextFile(`${data}/${path}`);
-	equal(await read("2/blocks.txt"), "0 air 0 0\n1 lamp 1 3 lit=true,false level=1,2\n");
-	equal(await read("2/entities.txt"), "0 cushion -\n1 pig animal shared_flags baby\n");
-	equal(await read("2/effects.txt"), "0 Speed\n1 NightVision\n");
-	equal(await read("data-versions.tsv"), "1\t100\n2\t200\n");
-	const list = parseLists(await Deno.readTextFile(`${lists}/2.pds`));
+	equal(await Deno.readTextFile(`${data}/data-versions.tsv`), "1\t100\n2\t200\n");
+	const text = await Deno.readTextFile(`${lists}/2.pds`);
+	equal(text.endsWith("registry(entity_type, data: true) => (\n" + PIG + ");\n"), true);
+	const list = parseLists(text);
 	equal([...list.keys()], ["block", "item", "mob_effect", "entity_type", "particle_type", "sound_event"]);
 	equal([...list.get("entity_type")!.entries.keys()], ["cushion", "pig"]);
 	equal([...list.get("mob_effect")!.entries.keys()], ["speed", "night_vision"]);
 	equal([...list.get("block")!.entries.get("lamp")!], [["lit", ["true", "false"]], ["level", ["1", "2"]]]);
-	const folders = (await read("versions.tsv")).trim().split("\n").filter((l) => l.startsWith("2\t"));
-	equal(folders.map((l) => l.split("\t")[2]), ["2", "2", "2", "1", "1", "2", "1", "1"]);
 	await Deno.remove(dir, { recursive: true });
 });

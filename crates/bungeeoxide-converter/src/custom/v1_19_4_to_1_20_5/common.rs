@@ -147,10 +147,7 @@ pub fn item(from: Version, to: Version, id: ItemId) -> Result<ItemId> {
 }
 
 pub fn state_map(from: Version, to: Version) -> Option<&'static [u32]> {
-	if registry::folder(from, "blocks") == registry::folder(to, "blocks") {
-		return None;
-	}
-	registry::state_table(from, to)
+	registry::changed_states(from, to)
 }
 
 pub fn mapped(table: Option<&[u32]>, s: i32) -> i32 {

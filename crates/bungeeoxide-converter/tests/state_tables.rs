@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::registry;
 
 #[test]
@@ -77,15 +78,15 @@ fn states_follow_every_step_between_versions() {
 			"torchflower",
 		),
 	] {
-		let (old, new) = (
-			registry::blocks(from).unwrap(),
-			registry::blocks(to).unwrap(),
+		let blocks = RegistryKey::Block;
+		let id = blocks.parse_state(from, state).unwrap();
+		assert_eq!(
+			blocks.describe(from, id).unwrap(),
+			format!("minecraft:{state}")
 		);
-		let id = old.parse_state(state).unwrap();
-		assert_eq!(old.describe(id).unwrap(), format!("minecraft:{state}"));
 		let mapped = registry::remap_state(from, to, id);
 		assert_eq!(
-			new.describe(mapped).unwrap(),
+			blocks.describe(to, mapped).unwrap(),
 			format!("minecraft:{expected}"),
 			"{from} -> {to}"
 		);

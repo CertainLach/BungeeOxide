@@ -1,11 +1,11 @@
 import type { Source } from "./mcdata.ts";
-import { loginContents, withContents } from "./registry-contents.ts";
+import { Contents, loginContents, Nbt, parseContents, withContents, withData } from "./registry-contents.ts";
 import { Doc, format, NAME, quoted, showValues, split, unquoted, Values } from "./registry-syntax.ts";
 
 type List = { name: string; kind: string; from?: string; until?: string };
 type Properties = [name: string, values: string[]][];
 type Entry = [id: number, name: string, properties?: Properties, defaults?: Values];
-type Named = { id: number; name: string; type?: string };
+export type Named = { id: number; name: string; type?: string; metadataKeys?: string[] };
 type Canonical = (kind: string, name: string) => string;
 type StateList = { name: string; type: string; num_values: number; values?: string[] };
 type Block = Named & { minStateId: number; maxStateId: number; defaultState: number; states?: StateList[] };
@@ -26,6 +26,8 @@ export const LISTS: List[] = [
 	{ name: "enchantment", kind: "enchantments", until: "1.20.5" },
 	{ name: "worldgen/biome", kind: "biomes", until: "1.16.1" },
 ];
+
+const DATA = ["entity_type", "particle_type", "enchantment", "item", "object"];
 
 const OBJECTS: Record<number, string> = {
 	11: "chest_minecart",
@@ -94,8 +96,9 @@ export function withList(text: string, registry: string, entries: Entry[], metad
 	const lists = [...text.matchAll(LIST)];
 	const old = lists.find(([, name]) => unquoted(name) === registry);
 	if (old) return text.slice(0, old.index) + list + text.slice(old.index + old[0].length);
-	const after = lists.find(([, name]) => place(unquoted(name)) > place(registry));
-	if (after) return `${text.slice(0, after.index)}${list}\n${text.slice(after.index)}`;
+	const records = text.match(/^registry\(.*\) => \(/m)?.index ?? text.length;
+	const after = lists.find((l) => l.index < records && place(unquoted(l[1])) > place(registry))?.index ?? records;
+	if (after < text.length) return `${text.slice(0, after)}${list}\n${text.slice(after)}`;
 	return text ? `${text}\n${list}` : list;
 }
 
@@ -117,7 +120,7 @@ export function update(dir: string, version: string, change: (text: string) => s
 	if (text !== old) Deno.writeTextFileSync(path, text);
 }
 
-export const stateValues = (s: StateList) =>
+const stateValues = (s: StateList) =>
 	s.type === "bool" ? ["true", "false"] : s.values ?? [...Array(s.num_values).keys()].map(String);
 
 export function blockEntries(version: string, blocks: BlockStates[]): Entry[] {
@@ -141,6 +144,9 @@ export function blockEntries(version: string, blocks: BlockStates[]): Entry[] {
 	});
 }
 
+const rowsOf = (kind: string, data: Named[]) =>
+	data.filter(({ type }) => kind === "objects" ? type === "object" : kind !== "entities" || type !== "object");
+
 function fromData(version: string, kind: string, data: Named[], blocks: Named[], canonical: Canonical): Entry[] {
 	const flat = compareVersions(version, FLAT) >= 0;
 	if (kind === "blocks" && flat) {
@@ -153,7 +159,7 @@ function fromData(version: string, kind: string, data: Named[], blocks: Named[],
 			properties: (b.states ?? []).map((s) => [s.name, stateValues(s)]),
 		})));
 	}
-	const own = data.filter(({ type }) => kind === "objects" ? type === "object" : kind !== "entities" || type !== "object");
+	const own = rowsOf(kind, data);
 	const first = kind === "sounds" ? Math.min(...own.map((x) => x.id)) : 0;
 	const entries = own.map(({ id, name }): Entry => [id - first, kind === "objects" && OBJECTS[id] || canonical(kind, name)]);
 	if (kind === "items" && !flat) {
@@ -162,6 +168,40 @@ function fromData(version: string, kind: string, data: Named[], blocks: Named[],
 		entries.push(...only.filter(([id, name]) => !ids.has(id) && !names.has(name)));
 	}
 	return kind === "items" && !entries.some(([id]) => id === 0) ? [[0, "air"], ...entries] : entries;
+}
+
+const strings = (value: Record<string, string | string[] | undefined>): Nbt & { type: "compound" } => ({
+	type: "compound",
+	value: Object.entries(value).flatMap(([key, v]): [string, Nbt][] => {
+		if (!v?.length) return [];
+		return [[key, typeof v === "string" ? { type: "string", value: v } : { type: "list", value: v.map((value) => ({ type: "string", value })) }]];
+	}),
+});
+
+export function writeData(dir: string, version: string, rows: (list: List) => Named[] | undefined, canonical: Canonical) {
+	const facts = (name: string) => {
+		const list = LISTS[place(name)];
+		return (listed(list, version) ? rows(list) : undefined)?.toSorted((a, b) => a.id - b.id).flatMap((x): Contents["entries"] => {
+			const plain = canonical(list.kind, x.name);
+			if (name === "object" && (OBJECTS[x.id] ?? plain) !== plain) return [];
+			const facts = strings({
+				name: x.name === plain ? undefined : x.name,
+				...(name === "entity_type" ? { category: x.type, metadata: x.metadataKeys } : {}),
+			});
+			return facts.value.length ? [[plain, facts]] : [];
+		});
+	};
+	const found = DATA.map((name) => ({ registry: name, entries: facts(name) }));
+	update(dir, version, (text) => {
+		const old = parseContents(text, true);
+		return withData(text, found.map(({ registry, entries }) => ({ registry, entries: entries ?? old.get(registry) ?? [] })));
+	});
+}
+
+export function updateDataVersions(path: string, versions: string[], rows: string[][]) {
+	const kept = Deno.readTextFileSync(path).split("\n").filter(Boolean).map((l) => l.split("\t")).filter(([v]) => !versions.includes(v));
+	const merged = [...rows, ...kept].sort(([a], [b]) => compareVersions(a, b));
+	Deno.writeTextFileSync(path, merged.map((r) => r.join("\t")).join("\n") + "\n");
 }
 
 export async function importLists(
@@ -181,9 +221,11 @@ export async function importLists(
 		}
 		writeLists(dir, version, ({ kind }) => data.has(kind) ? fromData(version, kind, data.get(kind)!, data.get("blocks") ?? [], canonical) : undefined);
 		const login = paths[version]?.loginPacket;
-		if (!login) continue;
-		const { dimensionCodec } = await source.json(`${login}/loginPacket.json`) as { dimensionCodec: Parameters<typeof loginContents>[0] };
-		const contents = loginContents(dimensionCodec);
-		update(dir, version, (text) => withContents(text, contents));
+		if (login) {
+			const { dimensionCodec } = await source.json(`${login}/loginPacket.json`) as { dimensionCodec: Parameters<typeof loginContents>[0] };
+			const contents = loginContents(dimensionCodec);
+			update(dir, version, (text) => withContents(text, contents));
+		}
+		writeData(dir, version, ({ kind }) => data.has(kind) ? rowsOf(kind, data.get(kind)!) : undefined, canonical);
 	}
 }

@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
 use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
@@ -7,7 +8,6 @@ use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert};
 use bungeeoxide_converter::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_2 as d};
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
 
 type Client12 = a::play_to_client_packet::Ty;
@@ -206,7 +206,7 @@ fn legacy_chunk(blocks: &[(usize, usize, usize, u32)], top: &[u32]) -> Client12 
 }
 
 fn describe(version: Version, state: u32) -> String {
-	registry::blocks(version).unwrap().describe(state).unwrap()
+	RegistryKey::Block.describe(version, state).unwrap()
 }
 
 #[test]
@@ -247,19 +247,22 @@ fn chunks_flatten_palettes_and_direct_sections() {
 		describe(Version::V1_13, low[index(9, 9, 9)]),
 		"minecraft:air"
 	);
-	let blocks13 = registry::blocks(Version::V1_13).unwrap();
+
 	for (i, s) in flat.sections[1].iter().enumerate() {
 		let id = (i as u32 % 200) + 1;
-		let expected = registry::legacy_block(id as u16, (i % 3) as u8)
-			.or_else(|| registry::legacy_block(id as u16, 0))
-			.and_then(|n| blocks13.parse_state(n))
-			.unwrap_or(0);
+		let pairs = RegistryKey::Block.flattening().unwrap().pairs;
+		let flat = |meta: usize| {
+			let mut found = pairs.iter();
+			let found = found.find(|(i, m, _)| (u32::from(*i), usize::from(*m)) == (id, meta));
+			found.map(|(_, _, state)| u32::from(*state))
+		};
+		let expected = flat(i % 3).or_else(|| flat(0)).unwrap_or(0);
 		if ![
 			18, 53, 69, 77, 96, 132, 139, 140, 143, 144, 149, 150, 161, 175,
 		]
 		.contains(&id)
 		{
-			let name = |s: u32| blocks13.owner(s).map(|b| b.name.as_str());
+			let name = |s: u32| RegistryKey::Block.owner(Version::V1_13, s).map(|(n, _)| n);
 			assert_eq!(name(*s), name(expected), "block {id}:{}", i % 3);
 		}
 	}
@@ -483,7 +486,7 @@ fn items_flatten_and_come_back() {
 	let [Client132::WindowItems(w)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	let names = registry::names(Version::V1_13_2, "items").unwrap();
+	let names = RegistryKey::Item.list(Version::V1_13_2).unwrap();
 	let [
 		d::slot::Ty::True(blade),
 		d::slot::Ty::False,
@@ -584,7 +587,8 @@ fn mobs_get_new_ids_and_metadata() {
 		panic!("{out:?}")
 	};
 	assert_eq!(
-		registry::names(Version::V1_13, "entities")
+		RegistryKey::EntityType
+			.list(Version::V1_13)
 			.unwrap()
 			.name(s.r#type as u32),
 		Some("zombie_villager")
@@ -674,7 +678,7 @@ fn login_sends_commands_and_fluid_tags() {
 		.find(|t| t.tag_name == "minecraft:water")
 		.unwrap();
 	assert_eq!(water.entries, vec![1, 2]);
-	let blocks = registry::blocks(Version::V1_13_2).unwrap();
+
 	let ice = t
 		.block_tags
 		.iter()
@@ -683,7 +687,7 @@ fn login_sends_commands_and_fluid_tags() {
 	let names: Vec<&str> = ice
 		.entries
 		.iter()
-		.map(|i| blocks.list[*i as usize].name.as_str())
+		.map(|i| RegistryKey::Block.name_of(Version::V1_13_2, *i).unwrap())
 		.collect();
 	assert_eq!(names, ["ice", "packed_ice", "frosted_ice", "blue_ice"]);
 }
@@ -905,9 +909,8 @@ fn from_1_12_2(
 }
 
 fn state(text: &str) -> i32 {
-	registry::blocks(Version::V1_13_2)
-		.unwrap()
-		.parse_state(text)
+	RegistryKey::Block
+		.parse_state(Version::V1_13_2, text)
 		.unwrap() as i32
 }
 
@@ -962,11 +965,11 @@ fn note_blocks_and_block_entities_use_stored_states() {
 		"minecraft:note_block[instrument=bell,note=7,powered=false]",
 		&mut cx,
 	);
-	let note = registry::blocks(Version::V1_13_2)
+	let note = RegistryKey::Block
+		.list(Version::V1_13_2)
 		.unwrap()
-		.block("note_block")
-		.unwrap()
-		.id as i32;
+		.id("note_block")
+		.unwrap() as i32;
 	let action = Client132::BlockAction(d::play_to_client_packet_block_action::Ty {
 		location: spot(),
 		byte1: 0,
@@ -1089,7 +1092,7 @@ fn note_blocks_and_block_entities_use_stored_states() {
 
 #[test]
 fn items_reach_1_12_2_clients() {
-	let names = registry::names(Version::V1_13_2, "items").unwrap();
+	let names = RegistryKey::Item.list(Version::V1_13_2).unwrap();
 	let enchantments = Payload::List(List::new(ListItems::Compound(vec![vec![
 		named("id", Payload::String("minecraft:sharpness".to_owned())),
 		named("lvl", Payload::Short(3)),
@@ -1205,7 +1208,8 @@ fn particles_reach_1_12_2_clients() {
 		panic!("{out:?}")
 	};
 	assert_eq!(p.data, Old::V46([12]));
-	let sword = registry::names(Version::V1_13_2, "items")
+	let sword = RegistryKey::Item
+		.list(Version::V1_13_2)
 		.unwrap()
 		.id("diamond_sword")
 		.unwrap() as i32;
@@ -1531,7 +1535,7 @@ fn teams_are_truncated_for_1_12_2_clients() {
 #[test]
 fn new_entities_fall_back_for_1_12_2_clients() {
 	let mut cx = Session::new();
-	let ids = registry::names(Version::V1_13_2, "entities").unwrap();
+	let ids = RegistryKey::EntityType.list(Version::V1_13_2).unwrap();
 	let spawn = Client132::SpawnEntityLiving(d::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: 9,
 		entity_uuid: 2,

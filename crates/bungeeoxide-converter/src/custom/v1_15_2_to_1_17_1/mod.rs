@@ -74,15 +74,8 @@ fn untrack(cx: &mut Session, entities: &[i32]) {
 	}
 }
 
-fn states(from: Version, to: Version) -> Option<&'static [u32]> {
-	if registry::folder(from, "blocks") == registry::folder(to, "blocks") {
-		return None;
-	}
-	registry::state_table(from, to)
-}
-
 fn state(from: Version, to: Version, id: i32) -> i32 {
-	match states(from, to) {
+	match registry::changed_states(from, to) {
 		Some(t) => t.get(id.max(0) as usize).copied().unwrap_or(0) as i32,
 		None => id,
 	}

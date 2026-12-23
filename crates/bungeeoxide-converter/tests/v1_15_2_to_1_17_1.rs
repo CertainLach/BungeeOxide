@@ -1,5 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
@@ -7,7 +8,6 @@ use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{Root, convert};
 use bungeeoxide_converter::generated::convert::{v1_15_2, v1_16, v1_16_2, v1_17, v1_17_1};
 use bungeeoxide_converter::pds::{Input, Output, Result};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::CompoundExt;
 use bungeeoxide_nbt::generated::entry::Ty as Entry;
 use bungeeoxide_nbt::generated::list_items::Ty as Items;
@@ -108,22 +108,20 @@ fn int(p: Option<&P>) -> i32 {
 }
 
 fn state(version: Version, text: &str) -> u32 {
-	registry::blocks(version)
-		.unwrap()
-		.parse_state(text)
-		.unwrap()
+	RegistryKey::Block.parse_state(version, text).unwrap()
 }
 
 fn describe(version: Version, s: u32) -> String {
-	registry::blocks(version).unwrap().describe(s).unwrap()
+	RegistryKey::Block.describe(version, s).unwrap()
 }
 
 fn item(version: Version, name: &str) -> i32 {
-	registry::names(version, "items").unwrap().id(name).unwrap() as i32
+	RegistryKey::Item.list(version).unwrap().id(name).unwrap() as i32
 }
 
 fn entity(version: Version, name: &str) -> i32 {
-	registry::names(version, "entities")
+	RegistryKey::EntityType
+		.list(version)
 		.unwrap()
 		.id(name)
 		.unwrap() as i32
@@ -245,7 +243,7 @@ fn read_section(d: &[u8], at: &mut usize, global_bits: usize) -> (i16, Option<Ve
 }
 
 fn global_bits(version: Version) -> usize {
-	let n = registry::blocks(version).unwrap().states() as usize;
+	let n = RegistryKey::Block.states(version).unwrap().len() as usize;
 	(usize::BITS - (n - 1).leading_zeros()) as usize
 }
 
@@ -688,7 +686,8 @@ fn slot(version: Version, name: &str, count: i8) -> v1_15_2::slot::Ty {
 
 fn slot_name(version: Version, s: &v1_15_2::slot::Ty) -> String {
 	match s {
-		v1_15_2::slot::Ty::True(s) => registry::names(version, "items")
+		v1_15_2::slot::Ty::True(s) => RegistryKey::Item
+			.list(version)
 			.unwrap()
 			.name(s.item_id.0 as u32)
 			.unwrap()
@@ -981,7 +980,7 @@ fn items_particles_and_sounds() {
 		matches!(&w.data, v1_17::particle_data::Ty::V36(s) if slot_name(Version::V1_17, s) == "apple")
 	);
 
-	let sounds = registry::names(Version::V1_16, "sounds").unwrap();
+	let sounds = RegistryKey::SoundEvent.list(Version::V1_16).unwrap();
 	let id = sounds.id("entity.player.levelup").unwrap() as i32;
 	assert!(id > 631);
 	let p = v1_16::play_to_client_packet::Ty::SoundEffect(
@@ -1017,7 +1016,8 @@ fn items_particles_and_sounds() {
 		panic!()
 	};
 	assert_eq!(
-		registry::names(Version::V1_17, "sounds")
+		RegistryKey::SoundEvent
+			.list(Version::V1_17)
 			.unwrap()
 			.name(s.sound_id.0 as u32),
 		Some("entity.player.levelup")
@@ -1103,7 +1103,8 @@ fn tags_gain_required_entries() {
 		block_tags: vec![tag(
 			"minecraft:logs",
 			vec![
-				registry::names(Version::V1_15_2, "blocks")
+				RegistryKey::Block
+					.list(Version::V1_15_2)
 					.unwrap()
 					.id("oak_log")
 					.unwrap() as i32,
@@ -1123,7 +1124,7 @@ fn tags_gain_required_entries() {
 		.iter()
 		.find(|t| t.tag_name == "minecraft:climbable")
 		.unwrap();
-	let blocks = registry::names(Version::V1_16, "blocks").unwrap();
+	let blocks = RegistryKey::Block.list(Version::V1_16).unwrap();
 	assert!(
 		climbable
 			.entries
@@ -1361,16 +1362,11 @@ fn bits(n: usize) -> Vec<i64> {
 }
 
 fn tall_chunk(x: i32, z: i32, sections: usize) -> C17 {
-	let names = registry::names(Version::V1_17, "blocks").unwrap();
+	let names = RegistryKey::Block.list(Version::V1_17).unwrap();
 	let blocks = (0..sections)
 		.map(|k| {
-			Some(
-				registry::blocks(Version::V1_17)
-					.unwrap()
-					.block(names.name(1 + k as u32).unwrap())
-					.unwrap()
-					.default,
-			)
+			let name = names.name(1 + k as u32).unwrap();
+			RegistryKey::Block.default_state(Version::V1_17, name)
 		})
 		.collect::<Vec<_>>();
 	filled_chunk(x, z, &blocks)
@@ -1424,7 +1420,8 @@ fn first_section_block(c: &v1_16_2::play_to_client_packet_map_chunk::Ty) -> Stri
 }
 
 fn expected_block(k: u32) -> String {
-	let name = registry::names(Version::V1_17, "blocks")
+	let name = RegistryKey::Block
+		.list(Version::V1_17)
 		.unwrap()
 		.name(1 + k)
 		.unwrap();
@@ -2495,7 +2492,8 @@ fn state_ids_follow_the_server() {
 fn particles_fall_back_for_older_clients() {
 	let mut cx = Session::new();
 	let p = C17::WorldParticles(v1_17::play_to_client_packet_world_particles::Ty {
-		particle_id: registry::names(Version::V1_17, "particles")
+		particle_id: RegistryKey::ParticleType
+			.list(Version::V1_17)
 			.unwrap()
 			.id("dust_color_transition")
 			.unwrap() as i32,

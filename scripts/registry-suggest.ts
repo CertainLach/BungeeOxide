@@ -1,15 +1,12 @@
 import { readPins, Source } from "./mcdata.ts";
-import type { Registry } from "./registry-data.ts";
 import { Facts, likeness, overlap } from "./registry-facts.ts";
-import { viaTargets } from "./registry-via.ts";
+import { Listed, viaTargets } from "./registry-via.ts";
 
 export const NONE = "none";
 export const OPEN = "?";
 
-export const withoutMeta = (name: string) => name.split(":")[0];
-
 export type Step = { kind: string; from: string; to: string };
-type Known = {
+type Known = Listed & {
 	accepted(step: Step): Set<string>;
 	extra(version: string, kind: string, name: string): Set<string>;
 };
@@ -42,10 +39,9 @@ function shortened(name: string): string[] {
 export class Suggestions {
 	constructor(private known: Known, private facts: Facts, private seeds: Map<string, string>) {}
 
-	static async open(known: Known, registry: Registry, [cache, patches, pins]: string[], via?: string): Promise<Suggestions> {
-		const commit = Deno.readTextFileSync(`${registry.data}/../minecraft-data.commit`).trim();
-		const facts = new Facts(await Source.open(cache, commit, patches, await readPins(pins)));
-		return new Suggestions(known, facts, via ? viaTargets(via, registry) : new Map());
+	static async open(known: Known, [commit, cache, patches, pins]: string[], via?: string): Promise<Suggestions> {
+		const facts = new Facts(await Source.open(cache, Deno.readTextFileSync(commit).trim(), patches, await readPins(pins)));
+		return new Suggestions(known, facts, via ? viaTargets(via, known) : new Map());
 	}
 
 	#alike(step: Step, name: string, known: Set<string>): string[] {
@@ -70,7 +66,7 @@ export class Suggestions {
 		const seed = this.seeds.get([step.kind, step.from, step.to, name].join(" "));
 		const block = step.kind === "items" ? conversion.target("blocks", down, name) : undefined;
 		return unique([
-			...(block ? [withoutMeta(block)] : []),
+			...(block ? [block] : []),
 			...await this.facts.similar(step.kind, name, step.from, step.to),
 			...(step.kind === "sounds" ? related(name, conversion, down, known) : []),
 			...(seed ? [seed] : []),
@@ -82,7 +78,7 @@ export class Suggestions {
 function related(name: string, conversion: Targets, down: boolean, known: Set<string>): string[] {
 	const lookup = (kind: string, n: string) => {
 		const target = conversion.target(kind, down, n);
-		return target === undefined || target === NONE || target === OPEN ? undefined : withoutMeta(target);
+		return target === undefined || target === NONE || target === OPEN ? undefined : target;
 	};
 	const [group, subject = "", ...rest] = name.split(".");
 	const action = rest.join(".");

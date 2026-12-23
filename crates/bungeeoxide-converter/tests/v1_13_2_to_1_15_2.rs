@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Session;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::Version::{self, *};
 use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
@@ -6,7 +7,6 @@ use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::{Root, convert, v1_13_2, v1_14, v1_15_2};
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::generated::entry::Ty as Nbt;
 use bungeeoxide_nbt::generated::list::Ty as NbtList;
 use bungeeoxide_nbt::generated::list_items::Ty as NbtItems;
@@ -72,22 +72,20 @@ fn login(cx: &mut Session) {
 }
 
 fn state(version: Version, text: &str) -> u32 {
-	registry::blocks(version)
-		.unwrap()
-		.parse_state(text)
-		.unwrap()
+	RegistryKey::Block.parse_state(version, text).unwrap()
 }
 
 fn describe(version: Version, state: u32) -> String {
-	registry::blocks(version).unwrap().describe(state).unwrap()
+	RegistryKey::Block.describe(version, state).unwrap()
 }
 
 fn item(version: Version, name: &str) -> i32 {
-	registry::names(version, "items").unwrap().id(name).unwrap() as i32
+	RegistryKey::Item.list(version).unwrap().id(name).unwrap() as i32
 }
 
 fn entity(version: Version, name: &str) -> i32 {
-	registry::names(version, "entities")
+	RegistryKey::EntityType
+		.list(version)
 		.unwrap()
 		.id(name)
 		.unwrap() as i32
@@ -740,21 +738,21 @@ fn players_get_a_pose_and_horses_armor_equipment() {
 
 #[test]
 fn every_mob_and_object_keeps_its_type() {
-	let names15 = registry::names(V1_15_2, "entities").unwrap();
+	let names15 = RegistryKey::EntityType.list(V1_15_2).unwrap();
 	let mut cx = Session::new();
 	login(&mut cx);
-	for (id, name) in &registry::names(V1_13_2, "entities").unwrap().names {
-		let out = to15(&living(100 + *id as i32, *id as i32, Vec::new()), &mut cx);
+	for (id, name) in RegistryKey::EntityType.list(V1_13_2).unwrap().iter() {
+		let out = to15(&living(100 + id as i32, id as i32, Vec::new()), &mut cx);
 		let [C15::SpawnEntityLiving(s)] = out.as_slice() else {
 			panic!("{name}: {out:?}")
 		};
-		assert_eq!(names15.name(s.r#type.0 as u32), Some(name.as_str()));
+		assert_eq!(names15.name(s.r#type.0 as u32), Some(name));
 	}
-	for (id, name) in &registry::names(V1_13_2, "objects").unwrap().names {
+	for (id, name) in RegistryKey::Object.list(V1_13_2).unwrap().iter() {
 		let object = C13::SpawnEntity(v1_13_2::play_to_client_packet_spawn_entity::Ty {
-			entity_id: 300 + *id as i32,
+			entity_id: 300 + id as i32,
 			object_uuid: 1,
-			r#type: *id as i8,
+			r#type: id as i8,
 			x: 0.0,
 			y: 0.0,
 			z: 0.0,
@@ -770,7 +768,7 @@ fn every_mob_and_object_keeps_its_type() {
 		let expected = if name == "minecart" {
 			"chest_minecart"
 		} else {
-			name.as_str()
+			name
 		};
 		assert_eq!(names15.name(s.r#type.0 as u32), Some(expected));
 	}
@@ -1123,7 +1121,11 @@ fn recipes_and_tags_use_new_ids() {
 	assert!(
 		matches!(&s.ingredients[0][0][0], Slot::True(i) if i.item_id == ItemId(item(V1_15_2, "stick")))
 	);
-	let sign_block = registry::blocks(V1_13_2).unwrap().block("sign").unwrap().id as i32;
+	let sign_block = RegistryKey::Block
+		.list(V1_13_2)
+		.unwrap()
+		.id("sign")
+		.unwrap() as i32;
 	let tags = C13::Tags(v1_13_2::play_to_client_packet_tags::Ty {
 		block_tags: vec![v1_13_2::play_to_client_packet_tags_block_tags_items::Ty {
 			tag_name: "minecraft:signs".into(),
@@ -1139,11 +1141,11 @@ fn recipes_and_tags_use_new_ids() {
 	let [C15::Tags(t)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	let oak_sign = registry::blocks(V1_15_2)
+	let oak_sign = RegistryKey::Block
+		.list(V1_15_2)
 		.unwrap()
-		.block("oak_sign")
-		.unwrap()
-		.id as i32;
+		.id("oak_sign")
+		.unwrap() as i32;
 	assert_eq!(
 		(
 			t.block_tags[0].entries.as_slice(),
@@ -1449,7 +1451,8 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 		&mut cx,
 	);
 	let sound = |version| {
-		registry::names(version, "sounds")
+		RegistryKey::SoundEvent
+			.list(version)
 			.unwrap()
 			.id("entity.zombie.ambient")
 			.unwrap() as i32

@@ -14,9 +14,6 @@ const OPS = [...Object.keys(KEYS), "converted"];
 const BLOCK = new RegExp(String.raw`^registry\((${NAME})\)\s*\{\n([\s\S]*?)^\};`, "gm");
 
 const order = (registry: string) => registry === "block" ? Infinity : place(registry);
-const after = (rule: Rule, op: Rule["op"], text: string) =>
-	OPS.indexOf(rule.op) - OPS.indexOf(op) || (rule.text > text ? 1 : -1);
-
 function parseRule(source: string, span: Span): Rule[] {
 	const op = span.text.match(/^(\w+)\s*\(/);
 	if (!op || !OPS.includes(op[1])) return [];
@@ -56,9 +53,9 @@ export class Migration {
 	target(registry: string, side: Side, name: string): State | typeof DROP | undefined {
 		for (const rule of this.rules(registry)) {
 			const to = given(rule);
-			if (!to || !rule.entry || rule.entry.metadata) continue;
+			if (!to || !rule.entry || rule.entry.metadata && rule.op !== "renamed") continue;
 			if (rule.op === "renamed" && side === "down") {
-				if (unquoted(to.text) === name) return rule.entry;
+				if (parseState(to.text)?.name === name) return rule.entry;
 			} else if (rule.entry.name === name && (rule.op === "renamed" || KEYS[rule.op as Op] === side)) {
 				return to.text === DROP ? DROP : parseState(to.text);
 			}
@@ -86,13 +83,19 @@ export class Migration {
 			return this.#rule(registry, op, entry, key, value);
 		}
 		const text = `${op}(${entry}, ${key}: ${value})`;
-		const next = block.rules.find((r) => after(r, op, text) > 0);
+		const same = block.rules.filter((r) => r.op === op);
+		const sorted = same.every((r, i) => !i || same[i - 1].text <= r.text);
+		const next = same.length
+			? sorted ? same.find((r) => r.text > text) : undefined
+			: block.rules.find((r) => OPS.indexOf(r.op) > OPS.indexOf(op));
+		const last = same.at(-1);
+		const end = last && !next ? this.text.indexOf("\n", last.end) + 1 : block.end;
 		if (next) this.#insert(next.at, `\t${text};\n`);
-		else this.#splice(block.end, block.end, `\t${text};\n`);
+		else this.#splice(end, end, `\t${text};\n`);
 	}
 
-	add(registry: string, op: Op, name: string) {
-		this.#rule(registry, op, quoted(name), KEYS[op], UNKNOWN);
+	add(registry: string, op: Op, entry: State) {
+		this.#rule(registry, op, showState(entry), KEYS[op], UNKNOWN);
 	}
 
 	convert(registry: string, side: Side, entry: string, property: string, value: string) {

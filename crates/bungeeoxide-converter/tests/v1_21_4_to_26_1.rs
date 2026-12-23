@@ -1,5 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
@@ -7,7 +8,6 @@ use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_8, v1_12_2, v1_21_4 as a, v1_21_5, v1_21_8, v1_21_9, v1_21_11, v26_1 as z,
 };
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry;
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
 
 fn encode<T, E: std::fmt::Debug>(
@@ -85,8 +85,8 @@ fn get<'a>(p: &'a Payload, path: &[&str]) -> Option<&'a Payload> {
 	path.iter().try_fold(p, |p, k| p.field(k))
 }
 
-fn id(version: Version, kind: &str, name: &str) -> i32 {
-	registry::names(version, kind).unwrap().id(name).unwrap() as i32
+fn id(version: Version, key: RegistryKey, name: &str) -> i32 {
+	key.id_of(version, name).unwrap()
 }
 
 fn item(
@@ -98,7 +98,7 @@ fn item(
 	a::slot::Ty::Default(
 		count,
 		a::slot_default::Ty {
-			item_id: ItemId(id(version, "items", name)),
+			item_id: ItemId(id(version, RegistryKey::Item, name)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -319,7 +319,6 @@ fn read_varint(d: &[u8], at: &mut usize) -> u32 {
 
 #[test]
 fn chunk_sections_reach_26_1() {
-	let blocks = registry::blocks(Version::V1_21_4).unwrap();
 	let names = [
 		"minecraft:stone",
 		"minecraft:water[level=0]",
@@ -328,7 +327,7 @@ fn chunk_sections_reach_26_1() {
 	];
 	let states: Vec<u32> = names
 		.iter()
-		.map(|n| blocks.parse_state(n).unwrap())
+		.map(|n| RegistryKey::Block.parse_state(Version::V1_21_4, n).unwrap())
 		.collect();
 	let heightmaps = tag(compound(vec![(
 		"MOTION_BLOCKING",
@@ -359,8 +358,11 @@ fn chunk_sections_reach_26_1() {
 	let mut at = 5;
 	let n = read_varint(d, &mut at);
 	let palette: Vec<u32> = (0..n).map(|_| read_varint(d, &mut at)).collect();
-	let new = registry::blocks(Version::V26_1).unwrap();
-	let described: Vec<String> = palette.iter().map(|p| new.describe(*p).unwrap()).collect();
+
+	let described: Vec<String> = palette
+		.iter()
+		.map(|p| RegistryKey::Block.describe(Version::V26_1, *p).unwrap())
+		.collect();
 	assert_eq!(described[0], "minecraft:stone");
 	assert_eq!(described[1], "minecraft:water[level=0]");
 	assert!(described[2].starts_with("minecraft:oak_stairs[facing=east,half=top"));
@@ -417,7 +419,7 @@ fn hidden_tooltips_become_tooltip_display() {
 	};
 	assert_eq!(
 		d.item_id,
-		ItemId(id(Version::V1_21_5, "items", "diamond_sword"))
+		ItemId(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword"))
 	);
 	assert_eq!(d.added_component_count as usize, d.components.len());
 	let display = d
@@ -480,7 +482,7 @@ fn containers_become_templates_and_clicks_recover_items() {
 	let first = container[0].as_ref().unwrap();
 	assert_eq!(
 		(first.item_id.0, first.item_count),
-		(id(Version::V26_1, "items", "stone"), 3)
+		(id(Version::V26_1, RegistryKey::Item, "stone"), 3)
 	);
 	assert!(container[1].is_none());
 	let hashed = |v: &z::slot::Ty| match v {
@@ -536,7 +538,7 @@ fn creative_items_are_decoded_down() {
 		anon: z::untrusted_slot_anon::Ty::Default(
 			2,
 			z::untrusted_slot_anon_default::Ty {
-				item_id: ItemId(id(Version::V26_1, "items", "golden_dandelion")),
+				item_id: ItemId(id(Version::V26_1, RegistryKey::Item, "golden_dandelion")),
 				added_component_count: 1,
 				removed_component_count: 0,
 				components: vec![z::untrusted_slot_component::Ty {
@@ -592,7 +594,7 @@ fn spawn_velocity_uses_lp_vec3() {
 		v1_21_8::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 7,
 			object_uuid: 1,
-			r#type: EntityType(id(Version::V1_21_8, "entities", "arrow")),
+			r#type: EntityType(id(Version::V1_21_8, RegistryKey::EntityType, "arrow")),
 			x: 0.0,
 			y: 64.0,
 			z: 0.0,
@@ -645,7 +647,7 @@ fn spawn_velocity_uses_lp_vec3() {
 	);
 	assert_eq!(
 		s.r#type,
-		EntityType(id(Version::V1_21_9, "entities", "arrow"))
+		EntityType(id(Version::V1_21_9, RegistryKey::EntityType, "arrow"))
 	);
 	let still = v1_21_8::play_to_client_packet::Ty::EntityVelocity(
 		v1_21_8::play_to_client_packet_entity_velocity::Ty {
@@ -671,7 +673,7 @@ fn spawn(entity: i32, kind: &str) -> a::play_to_client_packet::Ty {
 	a::play_to_client_packet::Ty::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 		entity_id: entity,
 		object_uuid: entity as u128,
-		r#type: EntityType(id(Version::V1_21_4, "entities", kind)),
+		r#type: EntityType(id(Version::V1_21_4, RegistryKey::EntityType, kind)),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -688,7 +690,7 @@ fn pig_metadata_moves_saddle_and_age_index() {
 	let mut cx = Session::new();
 	let out = up(&spawn(3, "pig"), &mut cx);
 	assert!(
-		matches!(out.as_slice(), [z::play_to_client_packet::Ty::SpawnEntity(s)] if s.r#type == EntityType(id(Version::V26_1, "entities", "pig")))
+		matches!(out.as_slice(), [z::play_to_client_packet::Ty::SpawnEntity(s)] if s.r#type == EntityType(id(Version::V26_1, RegistryKey::EntityType, "pig")))
 	);
 	use a::entity_metadata_entry_value::Ty as V;
 	let meta = a::play_to_client_packet::Ty::EntityMetadata(
@@ -722,7 +724,7 @@ fn pig_metadata_moves_saddle_and_age_index() {
 	assert_eq!(keys, vec![0, 18]);
 	assert_eq!(e.equipments[0].slot, 7);
 	assert!(
-		matches!(&e.equipments[0].item, z::slot::Ty::Default(1, d) if d.item_id == ItemId(id(Version::V26_1, "items", "saddle")))
+		matches!(&e.equipments[0].item, z::slot::Ty::Default(1, d) if d.item_id == ItemId(id(Version::V26_1, RegistryKey::Item, "saddle")))
 	);
 }
 
@@ -810,8 +812,8 @@ fn time_becomes_clock_updates() {
 fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 	use a::play_to_client_packet::Ty as P;
 	use a::slot_component::Ty as C;
-	let blocks = registry::blocks(Version::V1_21_4).unwrap();
-	let state = |n: &str| blocks.parse_state(n).unwrap() as i32;
+
+	let state = |n: &str| RegistryKey::Block.parse_state(Version::V1_21_4, n).unwrap() as i32;
 	let pos = a::position::Ty { x: 1, z: 2, y: 64 };
 	let sword = item(
 		Version::V1_21_4,
@@ -913,7 +915,8 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 		}),
 		P::SoundEffect(a::play_to_client_packet_sound_effect::Ty {
 			sound: a::item_sound_holder::Ty::Id(
-				registry::names(Version::V1_21_4, "sounds")
+				RegistryKey::SoundEvent
+					.list(Version::V1_21_4)
 					.unwrap()
 					.id("entity.pig.ambient")
 					.unwrap() as i32,
@@ -937,7 +940,8 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 			player_knockback: None,
 			explosion_particle: a::particle::Ty::Explosion,
 			sound: a::item_sound_holder::Ty::Id(
-				registry::names(Version::V1_21_4, "sounds")
+				RegistryKey::SoundEvent
+					.list(Version::V1_21_4)
 					.unwrap()
 					.id("entity.generic.explode")
 					.unwrap() as i32,
@@ -1329,7 +1333,7 @@ fn old_client_clicks_send_vanilla_hashes() {
 	let slot = c.cursor_item.as_ref().unwrap();
 	assert_eq!(
 		(slot.item_id.0, slot.item_count),
-		(id(Version::V1_21_5, "items", "diamond_sword"), 1)
+		(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword"), 1)
 	);
 }
 
@@ -1348,7 +1352,7 @@ fn clicks_reuse_components_the_server_sent() {
 	let sent = v1_21_5::slot::Ty::Default(
 		1,
 		v1_21_5::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_21_5, "items", "diamond_sword")),
+			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword")),
 			added_component_count: 2,
 			removed_component_count: 0,
 			components: vec![enchantments, hidden],
@@ -1472,7 +1476,7 @@ fn spawn5(entity: i32, kind: &str, data: i32) -> v1_21_5::play_to_client_packet:
 		v1_21_5::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: entity as u128,
-			r#type: EntityType(id(Version::V1_21_5, "entities", kind)),
+			r#type: EntityType(id(Version::V1_21_5, RegistryKey::EntityType, kind)),
 			x: 0.0,
 			y: 64.0,
 			z: 0.0,
@@ -1507,7 +1511,7 @@ fn saddles_and_orbs_reach_old_clients() {
 	let saddle = v1_21_5::slot::Ty::Default(
 		1,
 		v1_21_5::slot_default::Ty {
-			item_id: ItemId(id(Version::V1_21_5, "items", "saddle")),
+			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "saddle")),
 			added_component_count: 0,
 			removed_component_count: 0,
 			components: vec![],
@@ -1828,7 +1832,7 @@ fn armor_stands_reach_1_8_and_1_12_2_with_their_layout() {
 		z::play_to_client_packet::Ty::SpawnEntity(z::play_to_client_packet_spawn_entity::Ty {
 			entity_id: 11,
 			object_uuid: 11,
-			r#type: EntityType(id(Version::V26_1, "entities", "armor_stand")),
+			r#type: EntityType(id(Version::V26_1, RegistryKey::EntityType, "armor_stand")),
 			x: 0.5,
 			y: 64.0,
 			z: 0.5,
@@ -1952,7 +1956,7 @@ fn mannequin_spawn(entity: i32) -> v1_21_9::play_to_client_packet::Ty {
 		v1_21_9::play_to_client_packet_spawn_entity::Ty {
 			entity_id: entity,
 			object_uuid: MANNEQUIN,
-			r#type: EntityType(id(Version::V1_21_9, "entities", "mannequin")),
+			r#type: EntityType(id(Version::V1_21_9, RegistryKey::EntityType, "mannequin")),
 			x: 1.5,
 			y: 64.0,
 			z: -2.5,
@@ -2061,7 +2065,7 @@ fn mannequins_get_a_hidden_player_entry_before_the_spawn() {
 	assert_eq!(add.prefix.value, Payload::String("Mannequin".into()));
 	assert_eq!(
 		spawn.r#type,
-		EntityType(id(Version::V1_21_8, "entities", "player"))
+		EntityType(id(Version::V1_21_8, RegistryKey::EntityType, "player"))
 	);
 	assert_eq!(
 		(spawn.object_uuid, spawn.x, spawn.z),

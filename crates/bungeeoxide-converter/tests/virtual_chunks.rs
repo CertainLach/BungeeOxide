@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
@@ -459,7 +460,7 @@ fn noise(seed: u64) -> impl FnMut() -> u64 {
 }
 
 fn states_of(version: Version) -> u32 {
-	bungeeoxide_converter::registry::blocks(version).map_or(4096, |b| b.states().max(1))
+	RegistryKey::Block.states(version).map_or(4096, |s| s.len())
 }
 
 fn synthetic(version: Version, x: i32, z: i32, sections: usize, seed: u64) -> Column {
@@ -764,8 +765,8 @@ macro_rules! switches {
 			m::play_to_client_packet::serialize(&p, &mut o).unwrap();
 			o.into_inner()
 		};
-		let blocks = bungeeoxide_converter::registry::blocks($version).unwrap();
-		let state = |name: &str| blocks.block(name).unwrap().default as i64;
+
+		let state = |name: &str| RegistryKey::Block.default_state($version, name).unwrap() as i64;
 		let position = |y: f64, flags: i8, id: i32| {
 			ser(m::play_to_client_packet::Ty::Position(
 				m::play_to_client_packet_position::Ty {

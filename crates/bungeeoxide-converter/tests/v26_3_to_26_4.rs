@@ -1,5 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
@@ -9,7 +10,6 @@ use bungeeoxide_converter::generated::convert::{Root, convert, v26_3 as a, v26_4
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::pds_native::pds_entityDelta::{self, Step};
 use bungeeoxide_converter::pds_native::pds_vecDelta;
-use bungeeoxide_converter::registry;
 
 const OLD: Version = Version::V26_3;
 const NEW: Version = Version::V26_4;
@@ -73,15 +73,12 @@ fn down(p: &b::play_to_client_packet::Ty, cx: &mut Session) -> Vec<a::play_to_cl
 	)
 }
 
-fn id(version: Version, kind: &str, name: &str) -> i32 {
-	registry::names(version, kind).unwrap().id(name).unwrap() as i32
+fn id(version: Version, key: RegistryKey, name: &str) -> i32 {
+	key.id_of(version, name).unwrap()
 }
 
-fn name(version: Version, kind: &str, id: i32) -> &'static str {
-	registry::names(version, kind)
-		.unwrap()
-		.name(id as u32)
-		.unwrap()
+fn name(version: Version, key: RegistryKey, id: i32) -> &'static str {
+	key.name_of(version, id).unwrap()
 }
 
 fn step(ticks: i32, d: i16) -> Step {
@@ -276,7 +273,11 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 				z: -1.0,
 			}),
 			explosion_particle: a::particle::Ty::ExplosionEmitter,
-			sound: a::item_sound_holder::Ty::Id(id(OLD, "sounds", "entity.generic.explode")),
+			sound: a::item_sound_holder::Ty::Id(id(
+				OLD,
+				RegistryKey::SoundEvent,
+				"entity.generic.explode",
+			)),
 			block_particles: vec![],
 			play_sound: true,
 		});
@@ -297,7 +298,10 @@ fn explosion_knockback_moves_to_add_entity_motion() {
 		panic!("{e:?}")
 	};
 	assert_eq!(
-		registry::names(NEW, "sounds").unwrap().name(sound as u32),
+		RegistryKey::SoundEvent
+			.list(NEW)
+			.unwrap()
+			.name(sound as u32),
 		Some("entity.generic.explode")
 	);
 	let mut cx = Session::new();
@@ -396,7 +400,7 @@ fn particles_follow_the_registry() {
 	let b::particle::Ty::Item(t) = new(up(&old(a::particle::Ty::ItemSnowball), &mut cx)) else {
 		panic!("snowball")
 	};
-	assert_eq!(name(NEW, "items", t.item_id.0), "snowball");
+	assert_eq!(name(NEW, RegistryKey::Item, t.item_id.0), "snowball");
 	assert!(matches!(
 		new(up(&old(a::particle::Ty::BubbleColumnUp), &mut cx)),
 		b::particle::Ty::BubbleColumnUp(c) if c == 0.5
@@ -411,7 +415,7 @@ fn cursor(item: &str, components: Vec<b::slot_component::Ty>) -> b::play_to_clie
 	b::play_to_client_packet::Ty::SetCursorItem(b::slot::Ty::Default(
 		1,
 		b::slot_default::Ty {
-			item_id: ItemId(id(NEW, "items", item)),
+			item_id: ItemId(id(NEW, RegistryKey::Item, item)),
 			added_component_count: components.len() as i32,
 			removed_component_count: 0,
 			components,
@@ -435,11 +439,11 @@ fn new_items_fall_back_and_old_ones_follow_names() {
 		else {
 			panic!("{out:?}")
 		};
-		assert_eq!(name(OLD, "items", d.item_id.0), old);
+		assert_eq!(name(OLD, RegistryKey::Item, d.item_id.0), old);
 	}
 	assert_ne!(
-		id(OLD, "items", "diamond_sword"),
-		id(NEW, "items", "diamond_sword")
+		id(OLD, RegistryKey::Item, "diamond_sword"),
+		id(NEW, RegistryKey::Item, "diamond_sword")
 	);
 }
 
@@ -493,7 +497,7 @@ fn spawn(entity: i32, kind: &str) -> a::play_to_client_packet::Ty {
 	a::play_to_client_packet::Ty::SpawnEntity(a::play_to_client_packet_spawn_entity::Ty {
 		entity_id: entity,
 		object_uuid: entity as u128,
-		r#type: EntityType(id(OLD, "entities", kind)),
+		r#type: EntityType(id(OLD, RegistryKey::EntityType, kind)),
 		x: 0.0,
 		y: 64.0,
 		z: 0.0,
@@ -511,7 +515,7 @@ fn zombie_villager_metadata_skips_the_frostbite_conversion() {
 	let out = up(&spawn(3, "zombie_villager"), &mut cx);
 	assert!(matches!(
 		out.as_slice(),
-		[b::play_to_client_packet::Ty::SpawnEntity(s)] if name(NEW, "entities", s.r#type.0) == "zombie_villager"
+		[b::play_to_client_packet::Ty::SpawnEntity(s)] if name(NEW, RegistryKey::EntityType, s.r#type.0) == "zombie_villager"
 	));
 	use a::entity_metadata_entry_value::Ty as V;
 	let meta = a::play_to_client_packet::Ty::EntityMetadata(
@@ -861,8 +865,8 @@ fn a_second_brand_is_not_sent_to_26_4_servers() {
 #[test]
 fn the_freezing_effect_and_potions_stay_on_26_4() {
 	let mut cx = Session::new();
-	let freezing = id(NEW, "effects", "Freezing");
-	let speed = id(NEW, "effects", "Speed");
+	let freezing = id(NEW, RegistryKey::MobEffect, "freezing");
+	let speed = id(NEW, RegistryKey::MobEffect, "speed");
 	let effect = |effect_id: i32| {
 		b::play_to_client_packet::Ty::EntityEffect(b::play_to_client_packet_entity_effect::Ty {
 			entity_id: 1,
@@ -875,7 +879,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	assert!(down(&effect(freezing), &mut cx).is_empty());
 	assert!(matches!(
 		down(&effect(speed), &mut cx).as_slice(),
-		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == EffectId(id(OLD, "effects", "Speed"))
+		[a::play_to_client_packet::Ty::EntityEffect(e)] if e.effect_id == EffectId(id(OLD, RegistryKey::MobEffect, "speed"))
 	));
 	let detail = b::item_effect_detail::Ty {
 		amplifier: 0,
@@ -916,7 +920,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	assert_eq!(p.potion_id, None);
 	assert_eq!(
 		p.custom_effects.iter().map(|e| e.id).collect::<Vec<_>>(),
-		[EffectId(id(OLD, "effects", "Speed"))]
+		[EffectId(id(OLD, RegistryKey::MobEffect, "speed"))]
 	);
 }
 
@@ -1168,9 +1172,8 @@ fn new_world_events_fall_back_and_destroy_particles_follow_blocks() {
 		assert_eq!(event(new, 0), (old, 0));
 	}
 	let state = |version: Version| {
-		registry::blocks(version)
-			.unwrap()
-			.parse_state("minecraft:firefly_bush")
+		RegistryKey::Block
+			.parse_state(version, "minecraft:firefly_bush")
 			.unwrap() as i32
 	};
 	assert_ne!(state(NEW), state(OLD));
@@ -1207,8 +1210,7 @@ fn explosions_without_a_particle_show_none() {
 fn block_states_follow_the_registry() {
 	let mut cx = Session::new();
 	let state = |v: Version| {
-		let blocks = registry::blocks(v).unwrap();
-		BlockState(blocks.block("copper_block").unwrap().default as i32)
+		BlockState(RegistryKey::Block.default_state(v, "copper_block").unwrap() as i32)
 	};
 	assert_ne!(state(OLD), state(NEW));
 	let location = || a::position::Ty { x: 1, y: 2, z: 3 };
@@ -1243,7 +1245,7 @@ fn block_states_follow_the_registry() {
 #[test]
 fn debugged_bee_hives_follow_the_registry() {
 	let hive = |v: Version| a::debug_subscription_event_bee_hives::Ty {
-		r#type: BlockId(id(v, "blocks", "beehive")),
+		r#type: BlockId(id(v, RegistryKey::Block, "beehive")),
 		occupant_count: 1,
 		honey_level: 2,
 		sedated: false,
@@ -1263,7 +1265,7 @@ fn debugged_bee_hives_follow_the_registry() {
 
 #[test]
 fn entity_data_follows_the_registry() {
-	let zombie = |v: Version| EntityType(id(v, "entities", "zombie"));
+	let zombie = |v: Version| EntityType(id(v, RegistryKey::EntityType, "zombie"));
 	assert_ne!(zombie(OLD), zombie(NEW));
 	let packet = cursor(
 		"zombie_spawn_egg",

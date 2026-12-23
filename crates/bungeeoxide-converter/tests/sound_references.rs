@@ -1,3 +1,4 @@
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::{Root, convert, packet_name};
 use bungeeoxide_converter::generated::convert::{v1_21_5, v26_4_1};
 use bungeeoxide_converter::pds::{Input, Output};
@@ -119,7 +120,7 @@ fn unknown(version: Version, field: &str, value: &Payload, all: &[Version], out:
 	match value {
 		Payload::String(s) if field != "sound_id" => {
 			let name = s.strip_prefix("minecraft:").unwrap_or(s);
-			let known = |v: Version| registry::names(v, "sounds").unwrap().id(name).is_some();
+			let known = |v: Version| RegistryKey::SoundEvent.list(v).unwrap().id(name).is_some();
 			if name.contains('.') && !known(version) && all.iter().any(|v| known(*v)) {
 				out.push(format!("{field}: {s}"));
 			}
@@ -218,7 +219,8 @@ fn new_sounds_reach_older_clients_as_their_substitute() {
 		),
 		(Version::V1_19_4, "block.sponge.break", "block.grass.break"),
 	] {
-		let id = registry::names(newest, "sounds")
+		let id = RegistryKey::SoundEvent
+			.list(newest)
 			.unwrap()
 			.id(sound)
 			.unwrap() as i32;
@@ -234,7 +236,8 @@ fn new_sounds_reach_older_clients_as_their_substitute() {
 			panic!("{to}: {out:?}")
 		};
 		assert_eq!(
-			registry::names(to, "sounds")
+			RegistryKey::SoundEvent
+				.list(to)
 				.unwrap()
 				.name(sound_id(data) as u32),
 			Some(heard),
@@ -246,10 +249,10 @@ fn new_sounds_reach_older_clients_as_their_substitute() {
 #[test]
 fn sound_ids_keep_their_sound_between_every_version() {
 	let name = "entity.player.levelup";
-	let id = |v: Version| registry::names(v, "sounds").unwrap().id(name).unwrap() as i32;
+	let id = |v: Version| RegistryKey::SoundEvent.list(v).unwrap().id(name).unwrap() as i32;
 	for &v in Version::span(Version::V1_19_3..) {
 		assert_eq!(
-			registry::names(v, "sounds").unwrap().name(0),
+			RegistryKey::SoundEvent.list(v).unwrap().name(0),
 			Some("entity.allay.ambient_with_item"),
 			"{v}"
 		);

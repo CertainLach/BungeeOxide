@@ -1,11 +1,19 @@
-import { parseContents } from "./registry-contents.ts";
-import { writeIndex } from "./registry-index.ts";
-import { Registry } from "./registry-data.ts";
-import { blockEntries, BlockStates, readIfExists, writeLists } from "./registry-lists.ts";
+import { parseContents, stringsOf } from "./registry-contents.ts";
+import {
+	blockEntries,
+	BlockStates,
+	canonicalNames,
+	compareVersions,
+	Named,
+	readIfExists,
+	updateDataVersions,
+	writeData,
+	writeLists,
+} from "./registry-lists.ts";
 
 const [reports, version, data, lists, dataVersion] = Deno.args;
 if (!reports || !version || !data || !lists) {
-	throw new Error("usage: server-reports.ts <reports dir with registries.json and blocks.json> <version> <registry data dir> <registry lists dir> [data version]");
+	throw new Error("usage: server-reports.ts <reports dir with registries.json and blocks.json> <version> <data dir> <registry lists dir> [data version]");
 }
 
 type Entries = { entries: Record<string, { protocol_id: number }> };
@@ -16,19 +24,8 @@ const read = (name: string) => JSON.parse(Deno.readTextFileSync(`${reports}/${na
 const bare = (name: string) => name.replace(/^minecraft:/, "");
 const registries = read("registries.json") as Record<string, Entries>;
 const reported = read("blocks.json") as Record<string, Block>;
-
-const registry = new Registry(data);
-const at = registry.order.indexOf(version);
-const previous = at < 0 ? registry.order.at(-1)! : registry.order[at - 1];
+const canonical = canonicalNames(`${data}/aliases.tsv`);
 const left: string[] = [];
-
-function known(kind: string): Map<string, string[]> {
-	const rows = new Map<string, string[]>();
-	for (const v of [previous, ...(at < 0 ? [] : [version])]) {
-		for (const row of registry.rows(v, kind)) rows.set(registry.canonical(kind, row[1]), row);
-	}
-	return rows;
-}
 
 function entries(name: string): [number, string][] {
 	const list = registries[`minecraft:${name}`]?.entries;
@@ -51,53 +48,38 @@ function block(id: number, name: string): BlockStates {
 	return { id, name, first: min, last: Math.max(...states.map((s) => s.id)), fallback: fallback.id, properties: props };
 }
 
-function entity(id: number, name: string, old: Map<string, string[]>): string {
-	const row = old.get(name);
-	if (!row) left.push(`entities.txt: type and metadata keys of ${name}`);
-	return [id, name, ...(row?.slice(2) ?? ["-"])].join(" ");
-}
-
-function effect(id: number, name: string, old: Map<string, string[]>): string {
-	const pascal = name.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
-	return `${id} ${old.get(name)?.[1] ?? pascal}`;
-}
-
 const blocks = entries("block").map(([id, n]) => block(id, n));
-const [entities, effects] = [known("entities"), known("effects")];
-const written: Record<string, string[]> = {
-	blocks: blocks.map((b) => [b.id, b.name, b.first, b.fallback, ...b.properties.map(([p, values]) => `${p}=${values.join(",")}`)].join(" ")),
-	items: entries("item").map(([id, n]) => `${id} ${n}`),
-	entities: entries("entity_type").map(([id, n]) => entity(id, n, entities)),
-	particles: entries("particle_type").map(([id, n]) => `${id} ${n}`),
-	effects: entries("mob_effect").map(([id, n]) => effect(id, n, effects)),
-	sounds: entries("sound_event").map(([id, n]) => `${id} ${n}`),
-};
-const folders: Record<string, string> = {};
-for (const [kind, rows] of Object.entries(written)) {
-	const text = rows.join("\n") + "\n";
-	const old = registry.folder(previous, kind);
-	folders[kind] = old && old !== version && Deno.readTextFileSync(`${data}/${old}/${kind}.txt`) === text ? old : version;
-	if (folders[kind] !== version) continue;
-	Deno.mkdirSync(`${data}/${version}`, { recursive: true });
-	Deno.writeTextFileSync(`${data}/${version}/${kind}.txt`, text);
+const versions = [...Deno.readDirSync(lists)].map((f) => f.name.replace(/\.pds$/, "")).filter((v) => compareVersions(v, version) < 0);
+const previous = versions.sort(compareVersions).at(-1);
+const known = new Map([previous, version].flatMap((v) => parseContents(readIfExists(`${lists}/${v}.pds`), true).get("entity_type") ?? []));
+
+function entity(id: number, name: string): Named {
+	const old = known.get(name);
+	if (!old) {
+		left.push(`${lists}/${version}.pds: category and metadata of ${name} in registry(entity_type, data: true)`);
+		return { id, name };
+	}
+	const facts = stringsOf(old);
+	return { id, name, type: facts.get("category")?.[0], metadataKeys: facts.get("metadata") };
 }
 
-const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds"];
-const rows = kinds.map((kind) => {
-	if (kind in folders) return [version, kind, folders[kind]];
-	const source = registry.folder(version, kind) ?? registry.folder(previous, kind)!;
-	if (source !== version) left.push(`${kind}: ${version} uses the file of ${source}, add ${data}/${version}/${kind} if it changed`);
-	return [version, kind, source];
+const written: string[] = [];
+writeLists(lists, version, ({ name, kind }) => {
+	if (!registries[`minecraft:${name}`]) return undefined;
+	const found = name === "block" ? blockEntries(version, blocks) : entries(name).map(([id, n]): [number, string] => [id, canonical(kind, n)]);
+	written.push(`${found.length} ${name}`);
+	return found;
 });
-if (!dataVersion && !Deno.readTextFileSync(`${data}/data-versions.tsv`).includes(`${version}\t`)) {
-	left.push(`data-versions.tsv: data version of ${version}`);
+writeData(lists, version, ({ name }) => {
+	if (!registries[`minecraft:${name}`]) return undefined;
+	return entries(name).map(([id, n]) => name === "entity_type" ? entity(id, n) : { id, name: n });
+}, canonical);
+if (dataVersion) updateDataVersions(`${data}/data-versions.tsv`, [version], [[version, dataVersion]]);
+else if (!Deno.readTextFileSync(`${data}/data-versions.tsv`).split("\n").some((l) => l.startsWith(`${version}\t`))) {
+	left.push(`${data}/data-versions.tsv: data version of ${version}`);
 }
-const kept = Deno.readTextFileSync(`${data}/data-versions.tsv`).split("\n").filter((l) => l.startsWith(`${version}\t`));
-writeIndex(data, rows, dataVersion ? [[version, dataVersion]] : kept.map((l) => l.split("\t")));
-writeLists(lists, version, ({ name, kind }) =>
-	name === "block" ? blockEntries(version, blocks) : registries[`minecraft:${name}`] && entries(name).map(([id, n]) => [id, registry.canonical(kind, n)]));
 if (!parseContents(readIfExists(`${lists}/${version}.pds`)).size) {
 	left.push(`${lists}/${version}.pds: contents of the registries the server sends, from just synced-registries`);
 }
-console.log(`wrote ${Object.entries(written).map(([k, r]) => `${r.length} ${k}`).join(", ")} of ${version}`);
+console.log(`wrote ${written.join(", ")} of ${version}`);
 if (left.length) console.log(["left to do by hand:", ...left].join("\n\t"));
