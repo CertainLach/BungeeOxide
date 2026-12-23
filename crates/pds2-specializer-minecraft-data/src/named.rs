@@ -91,6 +91,7 @@ pub struct NamedTypes {
 	named: Vec<Named>,
 	joins: Vec<Join>,
 	structs: Vec<Statement>,
+	imports: Vec<Statement>,
 }
 
 fn known_args(args: &ItemArgs, known: &[&str]) -> Result<()> {
@@ -199,10 +200,15 @@ impl NamedTypes {
 			named: Vec::new(),
 			joins: Vec::new(),
 			structs: Vec::new(),
+			imports: Vec::new(),
 		};
 		for s in ast::parse(text)?.statements {
 			if defined(&s).is_some() {
 				out.structs.push(s);
+				continue;
+			}
+			if is_import(&s) {
+				out.imports.push(s);
 				continue;
 			}
 			let (_, head, values) = s.pop_item()?;
@@ -339,13 +345,40 @@ impl NamedTypes {
 			defined(s).is_some_and(|n| joined.contains(&Ident::new(n)) && missing(n))
 		});
 		let mut seen = BTreeSet::new();
-		let types = self.named.iter().filter_map(|n| {
-			let (encoding, defined) = encodings.get(&n.name)?;
-			(!defined && seen.insert(&n.name)).then(|| definition(&n.name, encoding))
-		});
+		let types = self
+			.named
+			.iter()
+			.filter_map(|n| {
+				let (encoding, defined) = encodings.get(&n.name)?;
+				(!defined && seen.insert(&n.name)).then_some((&n.name, encoding))
+			})
+			.map(|(name, encoding)| self.definition(name, encoding))
+			.collect::<Result<Vec<_>>>()?;
 		let added = structs.cloned().chain(types).collect::<Vec<_>>();
+		let import = self.named.iter().any(|n| {
+			let given = |s: &Statement| defined(s) == Some(n.name.as_str());
+			added.iter().any(given) && self.structs.iter().any(given)
+		});
 		schema.statements.splice(at..at, added);
+		if import {
+			let last = schema.statements.iter().rposition(is_import);
+			let at = last.map_or(0, |at| at + 1);
+			schema.statements.splice(at..at, self.imports.iter().cloned());
+		}
 		Ok(())
+	}
+
+	fn definition(&self, name: &Ident, encoding: &str) -> Result<Statement> {
+		let mut given = self.structs.iter();
+		let Some(def) = given.find(|s| defined(s) == Some(name.as_str())) else {
+			return Ok(definition(name, encoding));
+		};
+		let own = def.items.last().and_then(plain);
+		ensure!(
+			own == Some(encoding),
+			"the `def` of {name:?} is not over {encoding}, which its fields are"
+		);
+		Ok(def.clone())
 	}
 
 	fn join(
@@ -630,6 +663,10 @@ fn plain(value: &Value) -> Option<&str> {
 		.flatten()
 }
 
+fn is_import(s: &Statement) -> bool {
+	s.head().and_then(Item::head_name) == Some("import")
+}
+
 fn defined(s: &Statement) -> Option<&str> {
 	let head = s.head()?;
 	(head.head_name() == Some("def"))
@@ -702,6 +739,28 @@ type(ItemId) => [
 		let mut again = ast::parse(&once).unwrap();
 		types.apply("1.20", &mut again).unwrap();
 		assert_eq!(ast::format(&again), once);
+	}
+
+	#[test]
+	fn a_type_can_bring_its_definition() {
+		let types = |def: &str| {
+			let import = "import(\"specializer:generic\", assert);";
+			let text = format!("{import} {def} type(GridSize) => [\"grid/width\", \"grid/height\"];");
+			NamedTypes::parse(&text).unwrap()
+		};
+		let schema = "import(\"specializer:bytes\", varint);
+			def(grid) => container { field(width) => varint; field(height) => varint; };";
+		let given = types("def(GridSize) => assert(assertion: ./$value <= 10) => varint;");
+		let apply = |types: &NamedTypes, text: &str| {
+			let mut schema = ast::parse(text).unwrap();
+			types.apply("1.13", &mut schema).map(|()| ast::format(&schema))
+		};
+		let once = apply(&given, schema).unwrap();
+		insta::assert_snapshot!(once);
+		assert_eq!(apply(&given, &once).unwrap(), once);
+		let other = types("def(GridSize) => assert(assertion: ./$value <= 10) => u8;");
+		let e = apply(&other, schema).unwrap_err();
+		assert!(e.to_string().contains("not over varint"), "{e}");
 	}
 
 	#[test]
