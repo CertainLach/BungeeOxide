@@ -39,6 +39,10 @@ import(
 	union,
 );
 
+import("specializer:generic", assert);
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
 def(EffectId) {
 	derive(Copy, Eq, Hash);
 
@@ -1671,9 +1675,9 @@ namespace(play) {
 
 					field(category) => varint;
 
-					field(width) => varint;
+					field(width) => GridSize;
 
-					field(height) => varint;
+					field(height) => GridSize;
 
 					field(ingredients)
 					=> array(count: ../width)

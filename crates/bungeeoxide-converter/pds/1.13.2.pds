@@ -17,6 +17,10 @@ import(
 	union,
 );
 
+import("specializer:generic", assert);
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
 def(EffectId) {
 	derive(Copy, Eq, Hash);
 
@@ -921,9 +925,9 @@ namespace(play) {
 
 			field(data) => union(tag: ../type) {
 				variant(crafting_shaped, match: "crafting_shaped") => container {
-					field(width) => varint;
+					field(width) => GridSize;
 
-					field(height) => varint;
+					field(height) => GridSize;
 
 					field(group) => string;
 

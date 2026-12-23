@@ -33,6 +33,7 @@ pub mod anonymous_nbt;
 pub mod anonymous_nbt_array_inline_varint;
 pub mod anonymous_nbt_array_sized_4;
 pub mod anonymous_nbt_option;
+pub mod assertion_failed;
 pub mod bool;
 pub mod bool_array_inline_varint;
 pub mod bool_option;
@@ -148,6 +149,7 @@ pub use self::anonymous_nbt::Ty as AnonymousNbt;
 pub use self::anonymous_nbt_array_inline_varint::Ty as AnonymousNbtArrayInlineVarint;
 pub use self::anonymous_nbt_array_sized_4::Ty as AnonymousNbtArraySized4;
 pub use self::anonymous_nbt_option::Ty as AnonymousNbtOption;
+pub use self::assertion_failed::AssertionFailed;
 pub use self::bool::Ty as Bool;
 pub use self::bool_array_inline_varint::Ty as BoolArrayInlineVarint;
 pub use self::bool_option::Ty as BoolOption;
@@ -274,6 +276,11 @@ impl self::LengthOverflow {
 	pub const ERROR_NAME: &'static str = "LengthOverflow";
 }
 
+impl self::AssertionFailed {
+	pub const ERROR_ID: u32 = 0x2e8fc640;
+	pub const ERROR_NAME: &'static str = "AssertionFailed";
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum BitsError {
 	#[error(transparent)]
@@ -298,6 +305,8 @@ pub type BitsResult<T, E = BitsError> = ::core::result::Result<T, E>;
 pub enum BytesError {
 	#[error(transparent)]
 	Error(#[from] crate::pds::Error),
+	#[error(transparent)]
+	AssertionFailed(#[from] self::AssertionFailed),
 	#[error(transparent)]
 	ElementTopBitSet(#[from] self::ElementTopBitSet),
 	#[error(transparent)]

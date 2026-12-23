@@ -12,8 +12,8 @@ pub struct PacketDeclareRecipesValueDataCraftingShaped {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.width, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.height, output)?;
+	super::super::super::grid_size::serialize_bytes(&_0.width, output)?;
+	super::super::super::grid_size::serialize_bytes(&_0.height, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
 	super::super::super::ingredient_array_sized_array_sized::check_count(&_0.ingredients, &_0.width)?;
 	super::super::super::ingredient_array_sized_array_sized::serialize_bytes(
@@ -26,8 +26,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_width = super::super::super::grid_size::deserialize_bytes(input)?;
+	let f_height = super::super::super::grid_size::deserialize_bytes(input)?;
 	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_ingredients = super::super::super::ingredient_array_sized_array_sized::deserialize_bytes(
 		input,
@@ -47,8 +47,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.width)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.height)
+	super::super::super::grid_size::size_of_bytes(&_0.width)
+		+ super::super::super::grid_size::size_of_bytes(&_0.height)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
 		+ super::super::super::ingredient_array_sized_array_sized::size_of_bytes(&_0.ingredients)
 		+ super::super::super::slot::size_of_bytes(&_0.result)

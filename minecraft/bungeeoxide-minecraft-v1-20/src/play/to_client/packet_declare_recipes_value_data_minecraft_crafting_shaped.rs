@@ -14,8 +14,8 @@ pub struct PacketDeclareRecipesValueDataMinecraftCraftingShaped {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.width, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.height, output)?;
+	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&_0.width, output)?;
+	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&_0.height, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category, output)?;
 	::bungeeoxide_minecraft_v1_13_2::ingredient_array_sized_array_sized::check_count(
@@ -33,8 +33,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_width = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
+	let f_height = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
 	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_category = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_ingredients = ::bungeeoxide_minecraft_v1_13_2::ingredient_array_sized_array_sized::deserialize_bytes(
@@ -58,8 +58,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.width)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.height)
+	::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&_0.width)
+		+ ::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&_0.height)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.category)
 		+ ::bungeeoxide_minecraft_v1_13_2::ingredient_array_sized_array_sized::size_of_bytes(

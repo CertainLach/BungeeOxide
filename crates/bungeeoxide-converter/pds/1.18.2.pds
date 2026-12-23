@@ -27,6 +27,10 @@ import(
 	union,
 );
 
+import("specializer:generic", assert);
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
 def(EffectId) {
 	derive(Copy, Eq, Hash);
 
@@ -1059,9 +1063,9 @@ namespace(play) {
 				=> minecraft_smelting_format;
 
 				variant(minecraft_crafting_shaped, match: "minecraft:crafting_shaped") => container {
-					field(width) => varint;
+					field(width) => GridSize;
 
-					field(height) => varint;
+					field(height) => GridSize;
 
 					field(group) => string;
 

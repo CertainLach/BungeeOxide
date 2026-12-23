@@ -1712,3 +1712,22 @@ fn old_clients_reach_new_servers() {
 		lore_slot(item(V1_15_2, "red_dye"), &["{\"text\":\"\u{a7}aGreen\"}"])
 	);
 }
+
+#[test]
+fn recipes_with_a_huge_empty_grid_are_rejected() {
+	let mut o = Output::new();
+	v1_14::play_to_client_packet::serialize(&C14::DeclareRecipes(vec![]), &mut o).unwrap();
+	let mut packet = o.into_inner();
+	packet.pop();
+	packet.extend([1, 25]);
+	packet.extend(b"minecraft:crafting_shaped");
+	packet.extend([0, 0xff, 0xff, 0xff, 0xff, 0x07, 0, 0]);
+	let out = convert(
+		Root::PlayToClient,
+		V1_14,
+		V1_13_2,
+		&packet,
+		&mut Session::new(),
+	);
+	assert!(out.unwrap_err().to_string().contains("AssertionFailed"));
+}

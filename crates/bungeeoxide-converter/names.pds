@@ -1,3 +1,5 @@
+import("specializer:generic", assert);
+
 def(LegacyItem) {
 	derive(Copy, Eq, Hash);
 } => container {
@@ -106,4 +108,13 @@ type(EffectId) => [
 	"play::toServer::packet_set_beacon_effect/*/value",
 	"ItemPotionEffect/id",
 	"SlotComponent/suspicious_stew_effects/items/effect",
+];
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
+type(GridSize, until: "1.21.1") => [
+	"play::toClient::packet_declare_recipes/items/data/*/width",
+	"play::toClient::packet_declare_recipes/items/data/*/height",
+	"play::toClient::packet_declare_recipes/items/data/*/gridWidth",
+	"play::toClient::packet_declare_recipes/items/data/*/gridHeight",
 ];
