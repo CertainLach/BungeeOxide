@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use anyhow::{Result, anyhow, bail};
@@ -15,6 +16,7 @@ const ACK_AFTER: i32 = 64;
 const LAST_SEEN: usize = 20;
 const LAST_SEEN_1_19_1: usize = 5;
 const SEPARATOR: u8 = 70;
+const MAX_TRIED: usize = 1024;
 
 pub struct Chat {
 	sv: Version,
@@ -679,7 +681,7 @@ impl Tree {
 
 	pub fn signable(&self, command: &str) -> Vec<(String, String)> {
 		let mut found = Vec::new();
-		if self.walk(self.root, command, 0, true, &mut found, 0) {
+		if self.walk(self.root, command, 0, true, &mut found, &mut HashSet::new()) {
 			found
 		} else {
 			Vec::new()
@@ -693,12 +695,12 @@ impl Tree {
 		at: usize,
 		collect: bool,
 		found: &mut Vec<(String, String)>,
-		depth: usize,
+		tried: &mut HashSet<(usize, usize)>,
 	) -> bool {
 		if at >= input.len() {
 			return true;
 		}
-		if depth > 128 {
+		if tried.len() > MAX_TRIED || !tried.insert((node, at)) {
 			return false;
 		}
 		let start = if node == self.root {
@@ -720,14 +722,7 @@ impl Tree {
 			.copied()
 			.find(|c| matches!(&self.nodes[*c].kind, Kind::Literal(name) if name == word))
 		{
-			return self.walk(
-				literal,
-				input,
-				start + word.len(),
-				collect,
-				found,
-				depth + 1,
-			);
+			return self.walk(literal, input, start + word.len(), collect, found, tried);
 		}
 		for &child in children {
 			let Kind::Argument(name, parser) = &self.nodes[child].kind else {
@@ -740,7 +735,7 @@ impl Tree {
 			if collect && *parser == Parser::Message {
 				found.push((name.clone(), input[start..end].to_owned()));
 			}
-			if self.walk(child, input, end, collect, found, depth + 1) {
+			if self.walk(child, input, end, collect, found, tried) {
 				return true;
 			}
 			found.truncate(mark);
@@ -1183,5 +1178,32 @@ mod tests {
 			};
 			assert_eq!(seen.update().signatures, vec![vec![9; 256]], "{sv}");
 		}
+	}
+
+	#[test]
+	fn command_trees_are_not_searched_over_and_over() {
+		let mut nodes = vec![Node {
+			kind: Kind::Root,
+			children: (1..50).collect(),
+			redirect: None,
+		}];
+		nodes.extend((1..50).map(|i| Node {
+			kind: Kind::Argument(format!("a{i}"), Parser::Word),
+			children: (1..50).collect(),
+			redirect: None,
+		}));
+		nodes.push(Node {
+			kind: Kind::Literal("never".to_owned()),
+			children: vec![],
+			redirect: None,
+		});
+		for node in &mut nodes[1..50] {
+			node.children.push(50);
+		}
+		let tree = Tree { nodes, root: 0 };
+		let mut tried = HashSet::new();
+		let command = "x ".repeat(20);
+		assert!(!tree.walk(0, &command, 0, true, &mut Vec::new(), &mut tried));
+		assert!(tried.len() <= 1 + 49 * 20, "{}", tried.len());
 	}
 }
