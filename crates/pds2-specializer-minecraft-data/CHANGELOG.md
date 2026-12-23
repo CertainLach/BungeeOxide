@@ -2,6 +2,45 @@
 
 <!-- bureaucrate goes here -->
 
+## [v0.4.3] 2026-12-23
+
+### Added features
+
+- Match and comparisons in migration rules
+- Migration rules of nominal types
+- Name the id fields of upgraded schemas
+- Computed_field
+- Join split fields of upgraded schemas
+- Join packed fields and ids of other encodings
+- Input requirements in default and view
+- Registries and their migration rules
+- Registry entries with properties and their states
+- Registry entries with metadata
+- Contents of registries the server sends
+- Flattening step and data of registry entries
+- Migration steps pass decoded packets on
+- Names.pds can define the types it names
+- Each registry loses its metadata in a step of its own
+- Fields of aliased numbers can be named
+- Ids are converted with their registry
+- Names.pds can give default arms a payload
+- Output and size requirements in default and view
+- Natives for chunk data
+- Names.pds can give fields another type
+- Prove that the work of a decoder is linear
+- Names.pds can name virtual fields
+
+### Bugfixes
+
+- A chunk can have too many sections
+
+### Dependencies
+
+- Updated `pds2-core` to 0.4.3
+- Updated `pds2-specializer-bytes` to 0.3.3
+- Updated `pds2-specializer-generic` to 0.3.3
+- Updated `pds2-specializer-protodef` to 0.3.3
+
 ## [v0.4.2] 2026-12-22
 
 ### Added features
