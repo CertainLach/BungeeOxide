@@ -702,7 +702,13 @@ impl NamedTypes {
 					fill(last, &payload.value).with_context(|| path.join("/"))?;
 				}
 			}
-			self.name(version, last, path, encodings)
+			let Some(name) = self.name(version, last, path, encodings)? else {
+				return Ok(());
+			};
+			if let Some(Value::Item(head)) = s.items.first_mut() {
+				cast_value(head, name);
+			}
+			Ok(())
 		})
 	}
 
@@ -712,7 +718,7 @@ impl NamedTypes {
 		value: &mut Value,
 		path: &[String],
 		encodings: &mut BTreeMap<Ident, (String, bool)>,
-	) -> Result<()> {
+	) -> Result<Option<&Ident>> {
 		let mut names = self
 			.named
 			.iter()
@@ -720,7 +726,7 @@ impl NamedTypes {
 			.filter(|n| n.paths.iter().filter(|p| p.matches(path)).count() > 0)
 			.map(|n| &n.name);
 		let Some(name) = names.next() else {
-			return Ok(());
+			return Ok(None);
 		};
 		let at = path.join("/");
 		if let Some(other) = names.next() {
@@ -730,7 +736,7 @@ impl NamedTypes {
 			bail!("{at} is not a plain number, it can't be {name:?}");
 		};
 		if encoding == name.as_str() {
-			return Ok(());
+			return Ok(None);
 		}
 		let alias = encodings
 			.get(&Ident::new(encoding))
@@ -749,8 +755,30 @@ impl NamedTypes {
 			"{at} is {encoding}, but {name:?} is {known} elsewhere in this version"
 		);
 		*value = Value::new_simple_item(name.clone());
-		Ok(())
+		Ok(Some(name))
 	}
+}
+
+fn cast_value(virtual_field: &mut Item, to: &Ident) {
+	if virtual_field.head_name() != Some("virtual_field") {
+		return;
+	}
+	let named = virtual_field.args.named_values();
+	let args = (virtual_field.args.positional().iter())
+		.fold(ItemArgs::builder(), |args, v| args.arg(v.clone()));
+	virtual_field.args = named
+		.fold(args, |args, (name, v)| {
+			let v = match name.as_str() {
+				"value" => Value::Item(
+					Item::simple_builder(to.as_str())
+						.argsb(ItemArgs::builder().arg(v.clone()))
+						.build(),
+				),
+				_ => v.clone(),
+			};
+			args.named(name.clone(), v)
+		})
+		.build();
 }
 
 fn mentioned(s: &Statement, names: &mut BTreeSet<Ident>) {
@@ -887,7 +915,7 @@ fn visit(
 				let full = namespace.iter().chain([&name]).cloned();
 				path.push(full.collect::<Vec<_>>().join("::"));
 			}
-			(Some("field" | "variant"), Some(name)) => path.push(name),
+			(Some("field" | "virtual_field" | "variant"), Some(name)) => path.push(name),
 			(Some("default"), None) => path.push("default".to_owned()),
 			_ => continue,
 		}
@@ -1017,6 +1045,28 @@ type(ItemId) => [
 		let other = types("def(GridSize) => assert(assertion: ./$value <= 10) => u8;");
 		let e = apply(&other, schema).unwrap_err();
 		assert!(e.to_string().contains("not over varint"), "{e}");
+	}
+
+	#[test]
+	fn a_virtual_field_casts_its_value() {
+		let types = NamedTypes::parse(
+			"import(\"specializer:generic\", assert);
+			def(Few) => assert(assertion: ./$value <= 9) => varint;
+			type(Few) => [\"slot/count\"];",
+		)
+		.unwrap();
+		let mut schema = ast::parse(
+			"def(slot) => container {
+				virtual_field(count, value: varint(./items/@size)) => varint;
+				field(items) => array(count: ../count) => u8;
+			};",
+		)
+		.unwrap();
+		types.apply("1.21", &mut schema).unwrap();
+		let once = ast::format(&schema);
+		insta::assert_snapshot!(once);
+		types.apply("1.21", &mut schema).unwrap();
+		assert_eq!(ast::format(&schema), once);
 	}
 
 	#[test]

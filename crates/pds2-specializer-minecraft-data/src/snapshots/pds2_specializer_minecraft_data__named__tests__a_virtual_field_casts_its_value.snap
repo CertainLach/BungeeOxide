@@ -1,0 +1,13 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: once
+---
+import("specializer:generic", assert);
+
+def(Few) => assert(assertion: ./$value <= 9) => varint;
+
+def(slot) => container {
+	virtual_field(count, value: Few(varint(./items/@size))) => Few;
+
+	field(items) => array(count: ../count) => u8;
+};
