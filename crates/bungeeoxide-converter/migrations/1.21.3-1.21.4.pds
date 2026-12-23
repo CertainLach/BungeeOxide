@@ -1,8 +1,3 @@
-updated(EntityMetadataPaintingVariant) {
-	converted(width);
-	converted(height);
-};
-
 updated(Particle) {
 	added(pale_oak_leaves, down: cherry_leaves);
 	updated(trail) {

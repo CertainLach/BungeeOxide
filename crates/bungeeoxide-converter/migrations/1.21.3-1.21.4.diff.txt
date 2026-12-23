@@ -2,9 +2,6 @@
 + play::toServer::packet_pick_item_from_entity
 + play::toServer::packet_player_loaded
 - play::toServer::packet_pick_item
-~ EntityMetadataPaintingVariant [FieldsRetypedScalar]
-    ~width: field() => varint; -> field() => i32;
-    ~height: field() => varint; -> field() => i32;
 ~ Particle [Renumbered, ArmsAdded, ArmsChanged]
     +pale_oak_leaves
     ~trail

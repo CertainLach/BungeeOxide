@@ -150,3 +150,12 @@ fn equipment_slots_and_animations_have_the_names_of_the_game() {
 		["trident", "bundle", "spear"]
 	);
 }
+
+#[test]
+fn painting_sizes_are_varints() {
+	let painting = [&[4, 2, 3][..], b"a:b", &[0, 0]].concat();
+	let old = read!(v1_21_5::entity_metadata_painting_variant, painting.clone());
+	let new = read!(v26_4::entity_metadata_painting_variant, painting);
+	assert_eq!((old.width, old.height), (4, 2));
+	assert_eq!((new.width, new.height), (4, 2));
+}

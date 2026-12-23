@@ -1,0 +1,22 @@
+[
+	{
+		"op": "test",
+		"path": "/types/EntityMetadataPaintingVariant/1/0/type",
+		"value": "i32"
+	},
+	{
+		"op": "replace",
+		"path": "/types/EntityMetadataPaintingVariant/1/0/type",
+		"value": "varint"
+	},
+	{
+		"op": "test",
+		"path": "/types/EntityMetadataPaintingVariant/1/1/type",
+		"value": "i32"
+	},
+	{
+		"op": "replace",
+		"path": "/types/EntityMetadataPaintingVariant/1/1/type",
+		"value": "varint"
+	}
+]

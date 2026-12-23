@@ -7,7 +7,6 @@ pub mod banner_pattern_layer_pattern;
 pub mod block_set;
 pub mod block_set_option;
 pub mod configuration;
-pub mod entity_metadata_painting_variant;
 pub mod id_set;
 pub mod id_set_option;
 pub mod item_block_property;
@@ -35,7 +34,6 @@ pub use self::banner_pattern_layer_array_inline_varint::Ty as BannerPatternLayer
 pub use self::banner_pattern_layer_pattern::BannerPatternLayerPattern;
 pub use self::block_set::BlockSet;
 pub use self::block_set_option::Ty as BlockSetOption;
-pub use self::entity_metadata_painting_variant::EntityMetadataPaintingVariant;
 pub use self::id_set::IdSet;
 pub use self::id_set_option::Ty as IdSetOption;
 pub use self::item_block_property::ItemBlockProperty;

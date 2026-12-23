@@ -488,7 +488,6 @@ pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer;
 pub use ::bungeeoxide_minecraft_v1_20_5::block_set;
 pub use ::bungeeoxide_minecraft_v1_20_5::component_count;
-pub use ::bungeeoxide_minecraft_v1_20_5::entity_metadata_painting_variant;
 pub use ::bungeeoxide_minecraft_v1_20_5::id_set;
 pub use ::bungeeoxide_minecraft_v1_20_5::item_block_property;
 pub use ::bungeeoxide_minecraft_v1_20_5::item_book_page;
@@ -507,6 +506,7 @@ pub use ::bungeeoxide_minecraft_v1_21_1::packet_common_server_links_value_array_
 pub use ::bungeeoxide_minecraft_v1_21_1::server_link_type;
 pub use ::bungeeoxide_minecraft_v1_21_1::vec2f;
 pub use ::bungeeoxide_minecraft_v1_21_3::effect_set;
+pub use ::bungeeoxide_minecraft_v1_21_3::entity_metadata_painting_variant;
 pub use ::bungeeoxide_minecraft_v1_21_3::entity_set;
 pub use ::bungeeoxide_minecraft_v1_21_3::item_set;
 pub use ::bungeeoxide_minecraft_v1_21_3::packet_common_settings;

@@ -544,9 +544,9 @@ def(DyeColor) => union(Tag: varint) {
 };
 
 def(EntityMetadataPaintingVariant) => container {
-	field(width) => i32;
+	field(width) => varint;
 
-	field(height) => i32;
+	field(height) => varint;
 
 	field(assetId) => string;
 

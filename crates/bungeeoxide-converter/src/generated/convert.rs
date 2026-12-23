@@ -62853,7 +62853,6 @@ pub mod v1_21_4 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_wolf_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_predicate;
@@ -62918,6 +62917,7 @@ pub mod v1_21_4 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -63304,7 +63304,6 @@ pub mod v1_21_5 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -63361,6 +63360,7 @@ pub mod v1_21_5 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -63820,7 +63820,6 @@ pub mod v1_21_6 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -63875,6 +63874,7 @@ pub mod v1_21_6 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -64365,7 +64365,6 @@ pub mod v1_21_8 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -64420,6 +64419,7 @@ pub mod v1_21_8 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -64905,7 +64905,6 @@ pub mod v1_21_9 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -64960,6 +64959,7 @@ pub mod v1_21_9 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -65504,7 +65504,6 @@ pub mod v1_21_11 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -65559,6 +65558,7 @@ pub mod v1_21_11 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -66111,7 +66111,6 @@ pub mod v26_1 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -66165,6 +66164,7 @@ pub mod v26_1 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -66728,7 +66728,6 @@ pub mod v26_2 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -66782,6 +66781,7 @@ pub mod v26_2 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::instrument_data;
@@ -67347,7 +67347,6 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -67401,6 +67400,7 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::item_set;
@@ -67986,7 +67986,6 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -68037,6 +68036,7 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::item_set;
@@ -68638,7 +68638,6 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_reset_chat as configuration_to_client_packet_reset_chat;
-	pub use ::bungeeoxide_minecraft::v1_20_5::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set;
 	pub use ::bungeeoxide_minecraft::v1_20_5::id_set_option as slot_component_blocks_attacks_damage_reductions_items_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::item_block_property;
@@ -68689,6 +68688,7 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v1_21_1::server_link_type;
 	pub use ::bungeeoxide_minecraft::v1_21_1::vec2f;
 	pub use ::bungeeoxide_minecraft::v1_21_3::effect_set;
+	pub use ::bungeeoxide_minecraft::v1_21_3::entity_metadata_painting_variant;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set;
 	pub use ::bungeeoxide_minecraft::v1_21_3::entity_set_option as slot_component_equippable_allowed_entities;
 	pub use ::bungeeoxide_minecraft::v1_21_3::item_set;
@@ -226363,24 +226363,6 @@ pub fn up_v1_21_3_1_21_4_v1_20_5_BlockSet_option(
 	})
 }
 
-pub fn up_v1_21_3_1_21_4_v1_20_5_EntityMetadataPaintingVariant(
-	v: ::bungeeoxide_minecraft::v1_21_3::EntityMetadataPaintingVariant,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::EntityMetadataPaintingVariant> {
-	let ::bungeeoxide_minecraft::v1_21_3::EntityMetadataPaintingVariant {
-		width, height, asset_id, title, author, ..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_20_5::EntityMetadataPaintingVariant {
-			width: width as ::bungeeoxide_minecraft::I32be,
-			height: height as ::bungeeoxide_minecraft::I32be,
-			asset_id,
-			title,
-			author,
-		},
-	)
-}
-
 pub fn up_v1_21_3_1_21_4_v1_20_5_ItemBlockPredicate(
 	v: ::bungeeoxide_minecraft::v1_20_5::ItemBlockPredicate,
 	cx: &mut crate::Session,
@@ -228541,9 +228523,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_entityMetadataEntry_value_painting_variant(
 			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Inline(
-				Box::new(up_v1_21_3_1_21_4_v1_20_5_EntityMetadataPaintingVariant(*p, cx)?),
-			)
+			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -231479,24 +231459,6 @@ pub fn down_v1_21_3_1_21_4_v1_21_1_configuration_toClient_packet(
 	})
 }
 
-pub fn down_v1_21_3_1_21_4_v1_21_3_EntityMetadataPaintingVariant(
-	v: ::bungeeoxide_minecraft::v1_20_5::EntityMetadataPaintingVariant,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::EntityMetadataPaintingVariant> {
-	let ::bungeeoxide_minecraft::v1_20_5::EntityMetadataPaintingVariant {
-		width, height, asset_id, title, author, ..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_21_3::EntityMetadataPaintingVariant {
-			width: width as ::bungeeoxide_minecraft::Varint,
-			height: height as ::bungeeoxide_minecraft::Varint,
-			asset_id,
-			title,
-			author,
-		},
-	)
-}
-
 pub fn down_v1_21_3_1_21_4_v1_21_3_EntitySet(
 	v: ::bungeeoxide_minecraft::v1_21_3::EntitySet,
 	cx: &mut crate::Session,
@@ -233406,9 +233368,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_entityMetadataEntry_value_painting_variant(
 			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(
-				Box::new(down_v1_21_3_1_21_4_v1_21_3_EntityMetadataPaintingVariant(*p, cx)?),
-			)
+			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }

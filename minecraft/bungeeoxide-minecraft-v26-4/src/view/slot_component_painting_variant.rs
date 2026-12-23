@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum SlotComponentPaintingVariant<'i> {
 	Id(::bungeeoxide_minecraft_root::Varint),
-	Inline(Box<::bungeeoxide_minecraft_v1_20_5::view::EntityMetadataPaintingVariant<'i>>),
+	Inline(Box<::bungeeoxide_minecraft_v1_21_3::view::EntityMetadataPaintingVariant<'i>>),
 }
 
 pub fn view<'i>(_0: &'i super::super::SlotComponentPaintingVariant) -> Ty<'i> {
@@ -14,7 +14,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentPaintingVariant) -> Ty<'i> {
 			Ty::Id(::core::clone::Clone::clone(__v))
 		}
 		super::super::SlotComponentPaintingVariant::Inline(__v) => {
-			Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_20_5::view::entity_metadata_painting_variant::view(__v)))
+			Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_21_3::view::entity_metadata_painting_variant::view(__v)))
 		}
 	}
 }
@@ -25,7 +25,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentPaintingVariant) -> 
 			Ty::Id(::core::clone::Clone::clone(__v))
 		}
 		super::super::SlotComponentPaintingVariant::Inline(__v) => {
-			Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_20_5::view::entity_metadata_painting_variant::into_view(__v)))
+			Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_21_3::view::entity_metadata_painting_variant::into_view(__v)))
 		}
 	}
 }
@@ -35,7 +35,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::Id(id) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&(id + 1), output),
 		Ty::Inline(v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
-			::bungeeoxide_minecraft_v1_20_5::view::entity_metadata_painting_variant::serialize_bytes(v, output)
+			::bungeeoxide_minecraft_v1_21_3::view::entity_metadata_painting_variant::serialize_bytes(v, output)
 		}
 	}
 }
@@ -43,7 +43,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	let n = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(if n == 0 {
-		Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_20_5::view::entity_metadata_painting_variant::deserialize_bytes(
+		Ty::Inline(Box::new(::bungeeoxide_minecraft_v1_21_3::view::entity_metadata_painting_variant::deserialize_bytes(
 			input,
 		)?))
 	} else {
@@ -55,7 +55,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	match _0 {
 		Ty::Id(id) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(&(id + 1)),
 		Ty::Inline(v) => {
-			::bungeeoxide_minecraft_root::varint::size_of_bytes(&0) + ::bungeeoxide_minecraft_v1_20_5::view::entity_metadata_painting_variant::size_of_bytes(v)
+			::bungeeoxide_minecraft_root::varint::size_of_bytes(&0) + ::bungeeoxide_minecraft_v1_21_3::view::entity_metadata_painting_variant::size_of_bytes(v)
 		}
 	}
 }
