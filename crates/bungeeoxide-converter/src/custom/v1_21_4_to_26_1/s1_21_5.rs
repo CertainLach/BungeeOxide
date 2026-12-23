@@ -5,7 +5,7 @@ use super::shared;
 use super::util::{encode, recode};
 use super::{hash, text, world};
 use crate::Session;
-use crate::custom::ids::{BlockState, EffectId, EntityType, ItemId};
+use crate::custom::ids::{BlockState, EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
 use crate::pds::convert::{Error, Result, unconvertible};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
@@ -71,13 +71,6 @@ pub fn late_slot_down_1_21_4(v: b::slot::Ty, cx: &mut Session) -> Result<a::slot
 		sent.slots.insert(key, *original);
 	}
 	Ok(down)
-}
-
-pub fn late_trim_pattern_up_1_21_5(
-	_v: &a::play_to_client_slot_display_smithing_trim::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_slot_display_smithing_trim_pattern::Ty> {
-	Ok(b::play_to_client_slot_display_smithing_trim_pattern::Ty::Id(0))
 }
 
 pub fn late_trade_input1_up_1_21_5(
@@ -342,12 +335,9 @@ pub fn late_login_up_1_21_5(
 	Ok(p.entity_id)
 }
 
-pub fn late_login_down_1_21_4(
-	p: &b::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	world::world(cx).player = Some(p.entity_id);
-	Ok(p.entity_id)
+pub fn late_player(entity: &mut i32, _from: Version, _to: Version, cx: &mut Session) -> Result<()> {
+	world::world(cx).player = Some(*entity);
+	Ok(())
 }
 
 pub fn late_chat_index_up_1_21_5(
@@ -484,17 +474,6 @@ pub fn late_entity_status_up_1_21_5(
 			seed,
 		},
 	)])
-}
-
-pub fn late_effect_flags_up_1_21_5(
-	p: &a::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(if p.effect_id == EffectId(8) {
-		p.flags | 0x08
-	} else {
-		p.flags
-	})
 }
 
 pub(super) type Text = fn(bungeeoxide_nbt::Tag) -> bungeeoxide_nbt::Tag;
@@ -1322,20 +1301,6 @@ pub fn late_metadata_up_1_21_5(
 	)];
 	packets.extend(extra);
 	Ok(packets)
-}
-
-pub fn late_untrusted_down_1_21_4(
-	v: b::untrusted_slot::Ty,
-	_cx: &mut Session,
-) -> Result<a::slot::Ty> {
-	slot_down(super::slots::late_to_slot_1_21_5(v)?)
-}
-
-pub fn late_untrusted_up_1_21_5(
-	v: a::slot::Ty,
-	_cx: &mut Session,
-) -> Result<b::untrusted_slot::Ty> {
-	super::slots::late_to_untrusted_1_21_5(slot_up(v)?)
 }
 
 fn hashed(s: &a::slot::Ty, cx: &mut Session) -> Result<Option<b::hashed_slot::Ty>> {

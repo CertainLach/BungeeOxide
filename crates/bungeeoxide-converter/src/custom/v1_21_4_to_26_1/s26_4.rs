@@ -146,22 +146,6 @@ pub fn late_shearing_sound_down_26_3(
 	Ok(sound_down(&v.shearing_sound))
 }
 
-pub fn late_meta_entity_up_26_4(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, OLD, p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_meta_entity_down_26_3(
-	p: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, NEW, p.entity_id);
-	Ok(p.entity_id)
-}
-
 fn meta_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Result<u8> {
 	if let Some(mapped) = shared::fallback_key(cx, from, to, key) {
 		return mapped;
@@ -190,22 +174,6 @@ pub fn late_meta_key_up_26_4(e: &a::entity_metadata_entry::Ty, cx: &mut Session)
 
 pub fn late_meta_key_down_26_3(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
 	meta_key(cx, NEW, OLD, e.key)
-}
-
-pub fn late_login_entity_up_26_4(
-	p: &a::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	world::world(cx).player = Some(p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_login_entity_down_26_3(
-	p: &b::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	world::world(cx).player = Some(p.entity_id);
-	Ok(p.entity_id)
 }
 
 const JUKEBOX_MENU: i32 = 8;

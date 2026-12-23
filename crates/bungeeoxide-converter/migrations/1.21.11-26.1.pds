@@ -31,13 +31,13 @@ updated(SlotComponent) {
 	added(cow_sound_variant, down: drop);
 	added(dye, down: drop);
 	added(pig_sound_variant, down: drop);
-	converted(cat_collar, up: custom(late_cat_collar_up_26_1), down: custom(late_cat_collar_down_1_21_11));
-	converted(sheep_color, up: custom(late_sheep_color_up_26_1), down: custom(late_sheep_color_down_1_21_11));
-	converted(shulker_color, up: custom(late_shulker_color_up_26_1), down: custom(late_shulker_color_down_1_21_11));
-	converted(base_color, up: custom(late_base_color_up_26_1), down: custom(late_base_color_down_1_21_11));
-	converted(wolf_collar, up: custom(late_wolf_collar_up_26_1), down: custom(late_wolf_collar_down_1_21_11));
-	converted(tropical_fish_base_color, up: custom(late_fish_base_up_26_1), down: custom(late_fish_base_down_1_21_11));
-	converted(tropical_fish_pattern_color, up: custom(late_fish_pattern_up_26_1), down: custom(late_fish_pattern_down_1_21_11));
+	converted(cat_collar, up: custom(late_cat_collar_up_26_1), down: varint(self));
+	converted(sheep_color, up: custom(late_sheep_color_up_26_1), down: varint(self));
+	converted(shulker_color, up: custom(late_shulker_color_up_26_1), down: varint(self));
+	converted(base_color, up: custom(late_base_color_up_26_1), down: varint(self));
+	converted(wolf_collar, up: custom(late_wolf_collar_up_26_1), down: varint(self));
+	converted(tropical_fish_base_color, up: custom(late_fish_base_up_26_1), down: varint(self));
+	converted(tropical_fish_pattern_color, up: custom(late_fish_pattern_up_26_1), down: varint(self));
 	converted(chicken_variant, up: custom(late_chicken_variant_up_26_1), down: (true: self));
 	converted(zombie_nautilus_variant, up: custom(late_nautilus_variant_up_26_1), down: (true: self));
 	converted(use_remainder, up: custom(late_use_remainder_up_26_1), down: custom(late_use_remainder_down_1_21_11));
@@ -104,7 +104,7 @@ namespace(play) {
 		updated(packet) {
 			added(game_rule_values, down: drop);
 			added(low_disk_space_warning, down: drop);
-			converted(open_book, up: custom(late_open_book_up_26_1), down: custom(late_open_book_down_1_21_11));
+			converted(open_book, up: match(self) { 0 => main_hand; 1 => off_hand; $v => (default: ./$v); }, down: varint(self));
 			converted(statistics, up: custom(late_statistics_up_26_1), down: custom(late_statistics_down_1_21_11));
 			converted(tags, up: custom(late_play_tags_up_26_1), down: custom(late_play_tags_down_1_21_11));
 		};
@@ -124,13 +124,13 @@ namespace(play) {
 		};
 
 		updated(packet_update_time) {
-			added(clockUpdates, up: custom(late_update_time_up_26_1));
+			added(clockUpdates, up: [(id: 0, totalTicks: varlong(./time), partialTick: 0.0, rate: match(./tickDayTime) { true => 1.0; false => 0.0; }), (id: 1, totalTicks: varlong(./time), partialTick: 0.0, rate: match(./tickDayTime) { true => 1.0; false => 0.0; })]);
 			removed(tickDayTime, down: custom(late_tick_day_time_down_1_21_11));
 			removed(time, down: custom(late_day_time_down_1_21_11));
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(late_meta_entity_up_26_1), down: custom(late_meta_entity_down_1_21_11));
+			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_multi_block_change) {
@@ -165,20 +165,20 @@ namespace(play) {
 namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
-			added(attack, down: custom(late_attack_down_1_21_11));
+			added(attack, down: (use_entity: (target: self, mouse: (default: 1), sneaking: false)));
 			added(set_game_rule, down: drop);
-			added(spectate_entity, down: custom(late_attack_down_1_21_11));
-			converted(arm_animation, up: custom(late_arm_animation_up_26_1), down: custom(late_arm_animation_down_1_21_11));
+			added(spectate_entity, down: (use_entity: (target: self, mouse: (default: 1), sneaking: false)));
+			converted(arm_animation, up: match(self) { 0 => main_hand; 1 => off_hand; $v => (default: ./$v); }, down: varint(self));
 			converted(use_entity, up: custom(late_use_entity_up_26_1), down: custom(late_use_entity_down_1_21_11));
 			converted(client_command, down: custom(late_client_command_down_1_21_11));
 		};
 
 		updated(packet_block_place) {
-			converted(hand, up: custom(late_block_place_hand_up_26_1), down: custom(late_block_place_hand_down_1_21_11));
+			converted(hand, up: match(./hand) { 0 => main_hand; 1 => off_hand; $v => (default: ./$v); }, down: varint(./hand));
 		};
 
 		updated(packet_use_item) {
-			converted(hand, up: custom(late_use_item_hand_up_26_1), down: custom(late_use_item_hand_down_1_21_11));
+			converted(hand, up: match(./hand) { 0 => main_hand; 1 => off_hand; $v => (default: ./$v); }, down: varint(./hand));
 		};
 	};
 };

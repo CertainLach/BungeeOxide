@@ -91,44 +91,16 @@ same_bytes!(late_teams_down_1_21_5: b::play_to_client_packet_teams => a::play_to
 same_bytes!(late_recipe_settings_up_1_21_6: a::play_to_client_packet_recipe_book_settings => b::play_to_client_packet_recipe_book_settings);
 same_bytes!(late_recipe_settings_down_1_21_5: b::play_to_client_packet_recipe_book_settings => a::play_to_client_packet_recipe_book_settings);
 
-pub fn late_heightmaps_up_1_21_6(
-	v: &a::play_to_client_packet_map_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_map_chunk_heightmaps::Ty> {
-	super::util::recode(
-		&v.heightmaps,
-		a::play_to_client_packet_map_chunk_heightmaps::serialize,
-		b::play_to_client_packet_map_chunk_heightmaps::deserialize,
-	)
-}
-
-pub fn late_heightmaps_down_1_21_5(
-	v: &b::play_to_client_packet_map_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<a::play_to_client_packet_map_chunk_heightmaps::Ty> {
-	super::util::recode(
-		&v.heightmaps,
-		b::play_to_client_packet_map_chunk_heightmaps::serialize,
-		a::play_to_client_packet_map_chunk_heightmaps::deserialize,
-	)
-}
-
 const HANGING: &[&str] = &["item_frame", "glow_item_frame", "painting"];
 
-pub fn late_meta_entity_up_1_21_6(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
+pub fn late_meta_entity(
+	entity: &mut i32,
+	from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_5, p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_meta_entity_down_1_21_5(
-	p: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_6, p.entity_id);
-	Ok(p.entity_id)
+) -> Result<()> {
+	shared::meta_entity(cx, from, *entity);
+	Ok(())
 }
 
 pub fn late_meta_key_up_1_21_6(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {

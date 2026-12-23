@@ -44,7 +44,7 @@ namespace(play) {
 	namespace(toClient) {
 		updated(SlotDisplay) {
 			updated(smithing_trim) {
-				converted(pattern, up: custom(late_trim_pattern_up_1_21_5), down: empty);
+				converted(pattern, up: (id: 0), down: empty);
 			};
 		};
 
@@ -150,11 +150,12 @@ namespace(play) {
 		updated(packet_player_info, up: custom(late_player_info_up_1_21_5), down: custom(late_player_info_down_1_21_4));
 
 		updated(packet_entity_effect) {
-			converted(flags, up: custom(late_effect_flags_up_1_21_5));
+			converted(flags, up: match(varint(./effectId)) { 8 => match(bool(./flags / 8 % 2 == 0)) { true => ./flags + 8; false => ./flags; }; _ => ./flags; });
 		};
 
 		updated(packet_login) {
-			converted(entityId, up: custom(late_login_up_1_21_5), down: custom(late_login_down_1_21_4));
+			converted(entityId, up: custom(late_login_up_1_21_5));
+			hooked(entityId, down: custom(late_player));
 		};
 
 		updated(packet_window_items) {

@@ -334,26 +334,6 @@ pub fn late_spawn_position_up_1_21_9(
 	)])
 }
 
-pub fn late_spawn_position_down_1_21_8(
-	p: b::respawn_data::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::SpawnPosition(
-		a::play_to_client_packet_spawn_position::Ty {
-			location: p.global_pos.location,
-			angle: p.yaw,
-		},
-	)])
-}
-
-pub fn late_meta_entity_up_1_21_9(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_8, p.entity_id);
-	Ok(p.entity_id)
-}
-
 pub fn late_meta_entity_down_1_21_8(
 	p: &b::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,

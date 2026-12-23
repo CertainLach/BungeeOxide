@@ -72,25 +72,25 @@ updated(command_node) {
 		updated(v2) {
 			updated(properties) {
 				removed(brigadier_string, up: custom(late_parser_string_up_26_4));
-				removed(minecraft_resource_key, up: custom(late_parser_resource_key_up_26_4));
-				removed(minecraft_resource_or_tag_key, up: custom(late_parser_resource_or_tag_key_up_26_4));
-				added(minecraft_word, down: custom(late_parser_word_down_26_3));
-				added(minecraft_quoted_string, down: custom(late_parser_quoted_down_26_3));
-				added(minecraft_greedy_string, down: custom(late_parser_greedy_down_26_3));
-				added(minecraft_pattern, down: custom(late_parser_pattern_down_26_3));
-				converted(minecraft_context_float_provider, up: custom(late_parser_float_provider_up_26_4), down: custom(late_parser_float_provider_down_26_3));
-				converted(minecraft_context_int_provider, up: custom(late_parser_int_provider_up_26_4), down: custom(late_parser_int_provider_down_26_3));
-				converted(minecraft_loot_modifier, up: custom(late_parser_loot_modifier_up_26_4), down: custom(late_parser_loot_modifier_down_26_3));
-				converted(minecraft_loot_predicate, up: custom(late_parser_loot_predicate_up_26_4), down: custom(late_parser_loot_predicate_down_26_3));
-				converted(minecraft_loot_table, up: custom(late_parser_loot_table_up_26_4), down: custom(late_parser_loot_table_down_26_3));
-				converted(minecraft_slot_source, up: custom(late_parser_slot_source_up_26_4), down: custom(late_parser_slot_source_down_26_3));
-				converted(minecraft_score_holder, up: custom(late_parser_score_holder_up_26_4), down: custom(late_parser_score_holder_down_26_3));
-				converted(minecraft_time, up: custom(late_parser_time_up_26_4), down: custom(late_parser_time_down_26_3));
+				removed(minecraft_resource_key, up: (minecraft_resource: self));
+				removed(minecraft_resource_or_tag_key, up: (minecraft_resource_or_tag: self));
+				added(minecraft_word, down: (brigadier_string: SINGLE_WORD));
+				added(minecraft_quoted_string, down: (brigadier_string: QUOTABLE_PHRASE));
+				added(minecraft_greedy_string, down: (brigadier_string: GREEDY_PHRASE));
+				added(minecraft_pattern, down: (brigadier_string: QUOTABLE_PHRASE));
+				converted(minecraft_context_float_provider, up: 6, down: ());
+				converted(minecraft_context_int_provider, up: 6, down: ());
+				converted(minecraft_loot_modifier, up: 4, down: ());
+				converted(minecraft_loot_predicate, up: 3, down: ());
+				converted(minecraft_loot_table, up: 2, down: ());
+				converted(minecraft_slot_source, up: 5, down: ());
+				converted(minecraft_score_holder, up: ./allowMultiple != 0, down: (unused: 0, allowMultiple: match(self) { true => 1; false => 0; }));
+				converted(minecraft_time, up: (flags: (unused: 0, max_present: 0, min_present: 1), min: (v1: self), max: (default: 0)), down: match(./min) { (v1: $m) => ./$m; _ => -2147483648; });
 				converted(minecraft_vec2, up: true, down: ());
 				converted(minecraft_vec3, up: true, down: ());
 			};
 			updated(suggestionType) {
-				updated(v1, up: custom(late_suggestion_up_26_4), down: custom(late_suggestion_down_26_3));
+				updated(v1, up: match(self) { "minecraft:available_sounds" => available_sounds; "available_sounds" => available_sounds; "minecraft:summonable_entities" => summonable_entities; "summonable_entities" => summonable_entities; "minecraft:post_effects" => post_effects; "post_effects" => post_effects; _ => ask_server; }, down: match(self) { available_sounds => "minecraft:available_sounds"; summonable_entities => "minecraft:summonable_entities"; post_effects => "minecraft:post_effects"; _ => "minecraft:ask_server"; });
 			};
 		};
 	};
@@ -177,7 +177,7 @@ namespace(play) {
 		};
 
 		updated(packet_login) {
-			converted(entityId, up: custom(late_login_entity_up_26_4), down: custom(late_login_entity_down_26_3));
+			hooked(entityId, up: custom(late_player), down: custom(late_player));
 		};
 
 		updated(packet_spawn_entity) {
@@ -190,7 +190,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(late_meta_entity_up_26_4), down: custom(late_meta_entity_down_26_3));
+			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_open_window) {

@@ -135,10 +135,14 @@ namespace(play) {
 		};
 
 		updated(packet_map_chunk) {
-			converted(heightmaps, up: custom(late_heightmaps_up_1_21_6), down: custom(late_heightmaps_down_1_21_5));
+			updated(heightmaps) {
+				updated(items) {
+					converted(type, up: match(./type) { 0 => world_surface_wg; 1 => world_surface; 2 => ocean_floor_wg; 3 => ocean_floor; 4 => motion_blocking; 5 => motion_blocking_no_leaves; $v => (default: ./$v); }, down: varint(./type));
+				};
+			};
 		};
 
-		updated(packet_recipe_book_settings, up: custom(late_recipe_settings_up_1_21_6), down: custom(late_recipe_settings_down_1_21_5));
+		updated(packet_recipe_book_settings, up: (crafting: (open: ./craftingGuiOpen, filtering: ./craftingFilteringCraftable), furnace: (open: ./smeltingGuiOpen, filtering: ./smeltingFilteringCraftable), blast: (open: ./blastGuiOpen, filtering: ./blastFilteringCraftable), smoker: (open: ./smokerGuiOpen, filtering: ./smokerFilteringCraftable)), down: (craftingGuiOpen: ./crafting/open, craftingFilteringCraftable: ./crafting/filtering, smeltingGuiOpen: ./furnace/open, smeltingFilteringCraftable: ./furnace/filtering, blastGuiOpen: ./blast/open, blastFilteringCraftable: ./blast/filtering, smokerGuiOpen: ./smoker/open, smokerFilteringCraftable: ./smoker/filtering));
 
 		updated(packet_teams, up: custom(late_teams_up_1_21_6), down: custom(late_teams_down_1_21_5));
 
@@ -155,7 +159,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(late_meta_entity_up_1_21_6), down: custom(late_meta_entity_down_1_21_5));
+			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_login) {

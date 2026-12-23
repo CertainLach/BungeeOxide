@@ -66,20 +66,15 @@ substitutes! {
 
 const CUBES: &[&str] = &["slime", "magma_cube"];
 
-pub fn late_meta_entity_up_26_2(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
+pub fn late_fake_meta_entity_up_26_2(
+	entity: &mut i32,
+	from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V26_1, p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_meta_entity_down_26_1(
-	p: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V26_2, p.entity_id);
-	Ok(p.entity_id)
+) -> Result<()> {
+	*entity = fake(cx, *entity);
+	shared::meta_entity(cx, from, *entity);
+	Ok(())
 }
 
 pub fn late_meta_key_up_26_2(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
@@ -282,15 +277,6 @@ pub fn late_meta_target_up_26_2(
 		v
 	};
 	Ok(b::entity_metadata_entry_value::Ty::OptionalUnsignedInt(v))
-}
-
-pub fn late_spectate_up_26_2(
-	target: i32,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_server_packet::Ty>> {
-	Ok(vec![b::play_to_server_packet::Ty::SpectatorAction(
-		target + 1,
-	)])
 }
 
 pub fn late_spectator_action_down_26_1(

@@ -95,7 +95,7 @@ namespace(play) {
 			converted(set_title_subtitle, down: custom(late_subtitle_down_1_21_8));
 			converted(kick_disconnect, down: custom(late_kick_down_1_21_8));
 			converted(server_links, down: custom(late_links_down_1_21_8));
-			converted(spawn_position, up: custom(late_spawn_position_up_1_21_9), down: custom(late_spawn_position_down_1_21_8));
+			converted(spawn_position, up: custom(late_spawn_position_up_1_21_9), down: (location: ./globalPos/location, angle: ./yaw));
 			converted(statistics, up: custom(late_statistics_up_1_21_9), down: custom(late_statistics_down_1_21_8));
 			converted(tags, up: custom(late_play_tags_up_1_21_9), down: custom(late_play_tags_down_1_21_8));
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_8));
@@ -212,7 +212,8 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(late_meta_entity_up_1_21_9), down: custom(late_meta_entity_down_1_21_8));
+			converted(entityId, down: custom(late_meta_entity_down_1_21_8));
+			hooked(entityId, up: custom(late_meta_entity));
 		};
 
 		updated(packet_initialize_world_border) {

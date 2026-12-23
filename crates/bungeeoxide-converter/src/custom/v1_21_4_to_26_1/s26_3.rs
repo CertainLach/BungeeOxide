@@ -4,7 +4,7 @@ use super::rules::{blocks, entities, items, statistics, tags};
 use super::shared;
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
-use super::util::{decode, recode};
+use super::util::decode;
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v26_2 as a, v26_3 as b};
@@ -50,28 +50,6 @@ tags!(b => a, Version::V26_3 => Version::V26_2, TAG_RENAMES_DOWN, { config: late
 
 untrusted_step!(late_untrusted_up_26_3: a => b, Version::V26_2 => Version::V26_3, slots::late_to_slot_26_2, slots::late_to_untrusted_26_3);
 untrusted_step!(late_untrusted_down_26_2: b => a, Version::V26_3 => Version::V26_2, slots::late_to_slot_26_3, slots::late_to_untrusted_26_2);
-
-pub fn late_swing_animation_up_26_3(
-	v: a::slot_component_swing_animation::Ty,
-	_cx: &mut Session,
-) -> Result<b::slot_component::Ty> {
-	Ok(b::slot_component::Ty::AttackAnimation(recode(
-		&v,
-		a::slot_component_swing_animation::serialize,
-		b::slot_component_attack_animation::deserialize,
-	)?))
-}
-
-pub fn late_attack_animation_down_26_2(
-	v: b::slot_component_attack_animation::Ty,
-	_cx: &mut Session,
-) -> Result<a::slot_component::Ty> {
-	Ok(a::slot_component::Ty::SwingAnimation(recode(
-		&v,
-		b::slot_component_attack_animation::serialize,
-		a::slot_component_swing_animation::deserialize,
-	)?))
-}
 
 fn pot(id: i32) -> Option<b::item_stack_template::Ty> {
 	let item = remap::item(Version::V26_2, Version::V26_3, id).ok()?;
@@ -174,26 +152,6 @@ pub fn late_display_tag_down_26_2(
 				.map(|id| a::play_to_client_slot_display::Ty::Item(ItemId(id)))
 				.collect(),
 		),
-	})
-}
-
-pub fn late_previous_gamemode_up_26_3(
-	v: &a::play_to_client_spawn_info::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(match v.previous_gamemode {
-		mode @ 0..=3 => mode as i32 + 1,
-		_ => 0,
-	})
-}
-
-pub fn late_previous_gamemode_down_26_2(
-	v: &b::play_to_client_spawn_info::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(match v.previous_gamemode {
-		mode @ 1..=4 => (mode - 1) as u8,
-		_ => 255,
 	})
 }
 
@@ -380,52 +338,31 @@ pub fn sherds_down(nbt: &mut Payload) {
 	nbt.put("sherds", Payload::List(bungeeoxide_nbt::List::of(ids)));
 }
 
-pub fn late_block_entity_up_26_3(
+pub fn late_block_entity(
 	nbt: &mut Option<Tag>,
-	_from: Version,
-	_to: Version,
+	from: Version,
+	to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	match nbt {
+		Some(tag) => late_item_block_entity(tag, from, to, cx),
+		None => Ok(()),
+	}
+}
+
+pub fn late_item_block_entity(
+	tag: &mut Tag,
+	from: Version,
+	to: Version,
 	_cx: &mut Session,
 ) -> Result<()> {
-	if let Some(tag) = nbt {
-		sherds_up(&mut tag.value);
+	match from < to {
+		true => sherds_up(&mut tag.value),
+		false => sherds_down(&mut tag.value),
 	}
 	Ok(())
 }
 
-pub fn late_block_entity_down_26_2(
-	nbt: &mut Option<Tag>,
-	_from: Version,
-	_to: Version,
-	_cx: &mut Session,
-) -> Result<()> {
-	if let Some(tag) = nbt {
-		sherds_down(&mut tag.value);
-	}
-	Ok(())
-}
-
-pub fn late_item_block_entity_up_26_3(
-	tag: &mut Tag,
-	_from: Version,
-	_to: Version,
-	_cx: &mut Session,
-) -> Result<()> {
-	sherds_up(&mut tag.value);
-	Ok(())
-}
-
-pub fn late_item_block_entity_down_26_2(
-	tag: &mut Tag,
-	_from: Version,
-	_to: Version,
-	_cx: &mut Session,
-) -> Result<()> {
-	sherds_down(&mut tag.value);
-	Ok(())
-}
-
-const MAP_DECORATION_TYPES_26_2: i32 = 35;
-const TARGET_X: i32 = 4;
 const NEW_MAP_DECORATIONS: &[&str] = &[
 	"abandoned_camp",
 	"ancient_city",
@@ -433,18 +370,6 @@ const NEW_MAP_DECORATIONS: &[&str] = &[
 	"mineshaft",
 	"ocean_ruin_warm",
 ];
-
-pub fn late_map_icon_down_26_2(
-	kind: &mut i32,
-	_from: Version,
-	_to: Version,
-	_cx: &mut Session,
-) -> Result<()> {
-	if *kind >= MAP_DECORATION_TYPES_26_2 {
-		*kind = TARGET_X;
-	}
-	Ok(())
-}
 
 pub fn late_map_decorations_down_26_2(
 	tag: &mut Tag,
@@ -545,23 +470,6 @@ pub fn late_animation_up_26_3(
 		5 => animate(2),
 		_ => Vec::new(),
 	})
-}
-
-pub fn late_animation_down_26_2(
-	v: b::play_to_client_packet_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::Animation(
-		a::play_to_client_packet_animation::Ty {
-			entity_id: v.entity_id,
-			animation: match v.animation {
-				0 => 2,
-				1 => 4,
-				2 => 5,
-				other => other,
-			},
-		},
-	)])
 }
 
 pub fn late_swing_down_26_2(
@@ -694,28 +602,6 @@ pub fn late_move_look_down_26_2(
 	Ok(out)
 }
 
-pub fn late_sync_position_up_26_3(
-	v: a::play_to_client_packet_sync_entity_position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	Ok(vec![b::play_to_client_packet::Ty::SyncEntityPosition(
-		b::play_to_client_packet_sync_entity_position::Ty {
-			entity_id: v.entity_id,
-			anon: b::play_to_client_packet_sync_entity_position_anon::Ty::Stepped(vec![
-				b::play_to_client_packet_sync_entity_position_anon_stepped_items::Ty {
-					x: v.x,
-					y: v.y,
-					z: v.z,
-					tick_offset: STEP_TICKS,
-				},
-			]),
-			yaw: v.yaw,
-			pitch: v.pitch,
-			on_ground: v.on_ground,
-		},
-	)])
-}
-
 pub fn late_sync_position_down_26_2(
 	v: b::play_to_client_packet_sync_entity_position::Ty,
 	_cx: &mut Session,
@@ -811,15 +697,6 @@ pub fn late_arm_animation_up_26_3(
 		}
 		_ => Vec::new(),
 	})
-}
-
-pub fn late_punch_down_26_2(
-	_v: (),
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	Ok(vec![a::play_to_server_packet::Ty::ArmAnimation(
-		a::play_to_server_packet_arm_animation::Ty::MainHand,
-	)])
 }
 
 #[derive(Default)]

@@ -70,11 +70,11 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(late_meta_entity_up_1_21_11), down: custom(late_meta_entity_down_1_21_9));
+			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_update_time) {
-			converted(age, up: custom(late_game_time_up_1_21_11), down: custom(late_game_time_down_1_21_9));
+			hooked(age, up: custom(late_game_time), down: custom(late_game_time));
 		};
 
 		updated(packet_initialize_world_border) {

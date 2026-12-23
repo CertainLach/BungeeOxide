@@ -61,12 +61,9 @@ pub fn late_lerp_speed_down_1_21_9(
 #[derive(Default)]
 struct GameTime(i64);
 
-pub fn late_game_time_up_1_21_11(
-	v: &a::play_to_client_packet_update_time::Ty,
-	cx: &mut Session,
-) -> Result<i64> {
-	cx.state::<GameTime>().0 = v.age;
-	Ok(v.age)
+pub fn late_game_time(age: &mut i64, _from: Version, _to: Version, cx: &mut Session) -> Result<()> {
+	cx.state::<GameTime>().0 = *age;
+	Ok(())
 }
 
 pub fn late_tick_end_down_1_21_9(
@@ -85,22 +82,6 @@ pub fn late_dig_status_down_1_21_9(
 		7 => Err(Error::Dropped),
 		s => Ok(s),
 	}
-}
-
-pub fn late_meta_entity_up_1_21_11(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_9, p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_meta_entity_down_1_21_9(
-	p: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_11, p.entity_id);
-	Ok(p.entity_id)
 }
 
 pub fn late_meta_key_up_1_21_11(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
@@ -557,14 +538,6 @@ pub fn late_finish_configuration_up_1_21_11(
 		p,
 	));
 	Ok(out)
-}
-
-pub fn late_game_time_down_1_21_9(
-	v: &b::play_to_client_packet_update_time::Ty,
-	cx: &mut Session,
-) -> Result<i64> {
-	cx.state::<GameTime>().0 = v.age;
-	Ok(v.age)
 }
 
 fn color(p: &Payload) -> Payload {

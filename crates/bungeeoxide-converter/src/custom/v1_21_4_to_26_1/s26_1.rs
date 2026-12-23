@@ -395,23 +395,6 @@ pub fn late_bypassed_down_1_21_11(
 	Ok(v.bypassed_by.clone().and_then(|s| set_tag(s).ok()))
 }
 
-pub fn late_update_time_up_26_1(
-	v: &a::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet_update_time_clock_updates_items::Ty>> {
-	let rate = if v.tick_day_time { 1.0 } else { 0.0 };
-	Ok((0..2)
-		.map(
-			|id| b::play_to_client_packet_update_time_clock_updates_items::Ty {
-				id,
-				total_ticks: v.time,
-				partial_tick: 0.0,
-				rate,
-			},
-		)
-		.collect())
-}
-
 pub fn late_day_time_down_1_21_11(
 	v: &b::play_to_client_packet_update_time::Ty,
 	_cx: &mut Session,
@@ -432,49 +415,11 @@ pub fn late_tick_day_time_down_1_21_11(
 		.is_some_and(|c| c.rate != 0.0))
 }
 
-pub fn late_open_book_up_26_1(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	Ok(vec![b::play_to_client_packet::Ty::OpenBook(recode(
-		&v,
-		crate::pds_native::pds_varint::serialize,
-		b::play_to_client_packet_open_book::deserialize,
-	)?)])
-}
-
-pub fn late_open_book_down_1_21_11(
-	v: b::play_to_client_packet_open_book::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::OpenBook(recode(
-		&v,
-		b::play_to_client_packet_open_book::serialize,
-		crate::pds_native::pds_varint::deserialize,
-	)?)])
-}
-
 fn age_locked(cx: &mut Session) -> Option<u8> {
 	let entity = meta(cx).entity.as_deref()?;
 	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity)?;
 	let at = keys.iter().position(|k| *k == "age_locked")?;
 	u8::try_from(at).ok()
-}
-
-pub fn late_meta_entity_up_26_1(
-	p: &a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_11, p.entity_id);
-	Ok(p.entity_id)
-}
-
-pub fn late_meta_entity_down_1_21_11(
-	p: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::meta_entity(cx, Version::V26_1, p.entity_id);
-	Ok(p.entity_id)
 }
 
 pub fn late_meta_key_up_26_1(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
@@ -498,19 +443,6 @@ pub fn late_meta_key_down_1_21_11(
 		Some(removed) if e.key > removed => Ok(e.key - 1),
 		_ => Ok(e.key),
 	}
-}
-
-pub fn late_attack_down_1_21_11(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	Ok(vec![a::play_to_server_packet::Ty::UseEntity(
-		a::play_to_server_packet_use_entity::Ty {
-			target: v,
-			mouse: a::play_to_server_packet_use_entity_mouse::Ty::Default(1),
-			sneaking: false,
-		},
-	)])
 }
 
 pub fn late_use_entity_down_1_21_11(
@@ -580,72 +512,6 @@ pub fn late_client_command_down_1_21_11(
 		&v,
 		b::play_to_server_packet_client_command::serialize,
 		a::play_to_server_packet_client_command::deserialize,
-	)?)])
-}
-
-pub fn late_arm_animation_down_1_21_11(
-	v: b::play_to_server_packet_arm_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_server_packet::Ty>> {
-	Ok(vec![a::play_to_server_packet::Ty::ArmAnimation(recode(
-		&v,
-		b::play_to_server_packet_arm_animation::serialize,
-		crate::pds_native::pds_varint::deserialize,
-	)?)])
-}
-
-pub fn late_block_place_hand_down_1_21_11(
-	v: &b::play_to_server_packet_block_place::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	recode(
-		&v.hand,
-		b::play_to_server_packet_block_place_hand::serialize,
-		crate::pds_native::pds_varint::deserialize,
-	)
-}
-
-pub fn late_use_item_hand_down_1_21_11(
-	v: &b::play_to_server_packet_use_item::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	recode(
-		&v.hand,
-		b::play_to_server_packet_use_item_hand::serialize,
-		crate::pds_native::pds_varint::deserialize,
-	)
-}
-
-pub fn late_block_place_hand_up_26_1(
-	v: &a::play_to_server_packet_block_place::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_server_packet_block_place_hand::Ty> {
-	recode(
-		&v.hand,
-		crate::pds_native::pds_varint::serialize,
-		b::play_to_server_packet_block_place_hand::deserialize,
-	)
-}
-
-pub fn late_use_item_hand_up_26_1(
-	v: &a::play_to_server_packet_use_item::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_server_packet_use_item_hand::Ty> {
-	recode(
-		&v.hand,
-		crate::pds_native::pds_varint::serialize,
-		b::play_to_server_packet_use_item_hand::deserialize,
-	)
-}
-
-pub fn late_arm_animation_up_26_1(
-	v: i32,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_server_packet::Ty>> {
-	Ok(vec![b::play_to_server_packet::Ty::ArmAnimation(recode(
-		&v,
-		crate::pds_native::pds_varint::serialize,
-		b::play_to_server_packet_arm_animation::deserialize,
 	)?)])
 }
 

@@ -238,8 +238,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(late_fake_entity_up_26_2));
-			converted(entityId, up: custom(late_meta_entity_up_26_2), down: custom(late_meta_entity_down_26_1));
+			hooked(entityId, up: custom(late_fake_meta_entity_up_26_2), down: custom(late_meta_entity));
 		};
 
 		updated(packet_multi_block_change) {
@@ -274,7 +273,7 @@ namespace(play) {
 namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
-			removed(spectate_entity, up: custom(late_spectate_up_26_2));
+			removed(spectate_entity, up: (spectator_action: self + 1));
 			added(spectator_action, down: custom(late_spectator_action_down_26_1));
 			hooked(attack, down: custom(late_real_entity_down_26_1));
 		};

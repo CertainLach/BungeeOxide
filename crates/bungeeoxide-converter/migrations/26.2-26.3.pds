@@ -29,9 +29,9 @@ updated(Particle) {
 };
 
 updated(SlotComponent) {
-	added(attack_animation, down: custom(late_attack_animation_down_26_2));
+	added(attack_animation, down: (swing_animation: (type: match(./type) { none => none; whack => whack; stab => stab; _ => (default: varint(./type)); }, duration: ./duration)));
 	added(interact_animation, down: drop);
-	removed(swing_animation, up: custom(late_swing_animation_up_26_3));
+	removed(swing_animation, up: (attack_animation: (type: match(./type) { none => none; whack => whack; stab => stab; _ => (default: varint(./type)); }, duration: ./duration)));
 	removed(map_color, up: drop);
 	added(block_transformer, down: drop);
 	added(brewing_fuel, down: drop);
@@ -47,7 +47,7 @@ updated(SlotComponent) {
 	converted(pot_decorations, up: custom(late_pots_up_26_3), down: custom(late_pots_down_26_2));
 	hooked(map_decorations, down: custom(late_map_decorations_down_26_2));
 	updated(block_entity_data) {
-		hooked(data, up: custom(late_item_block_entity_up_26_3), down: custom(late_item_block_entity_down_26_2));
+		hooked(data, up: custom(late_item_block_entity), down: custom(late_item_block_entity));
 	};
 	updated(equippable) {
 		converted(allowedEntities, up: custom(late_equip_entities_up_26_3), down: custom(late_equip_entities_down_26_2));
@@ -81,7 +81,7 @@ updated(SlotComponentType) {
 };
 
 updated(chunkBlockEntity) {
-	hooked(nbtData, up: custom(late_block_entity_up_26_3), down: custom(late_block_entity_down_26_2));
+	hooked(nbtData, up: custom(late_block_entity), down: custom(late_block_entity));
 };
 
 updated(command_node) {
@@ -123,17 +123,17 @@ namespace(play) {
 		};
 
 		updated(SpawnInfo) {
-			converted(previousGamemode, up: custom(late_previous_gamemode_up_26_3), down: custom(late_previous_gamemode_down_26_2));
+			converted(previousGamemode, up: match(bool(./previousGamemode <= 3)) { true => varint(./previousGamemode) + 1; false => 0; }, down: match(./previousGamemode) { 1 => 0; 2 => 1; 3 => 2; 4 => 3; _ => 255; });
 		};
 
 		updated(packet) {
 			added(add_transient_block, down: drop);
 			added(post_effects, down: drop);
 			added(swing_animation, down: custom(late_swing_down_26_2));
-			converted(animation, up: custom(late_animation_up_26_3), down: custom(late_animation_down_26_2));
+			converted(animation, up: custom(late_animation_up_26_3), down: (entityId: ./entityId, animation: match(./animation) { 0 => 2; 1 => 4; 2 => 5; $v => ./$v; }));
 			converted(rel_entity_move, up: custom(late_rel_move_up_26_3), down: custom(late_rel_move_down_26_2));
 			converted(entity_move_look, up: custom(late_move_look_up_26_3), down: custom(late_move_look_down_26_2));
-			converted(sync_entity_position, up: custom(late_sync_position_up_26_3), down: custom(late_sync_position_down_26_2));
+			converted(sync_entity_position, up: (entityId: ./entityId, ANON: (stepped: [(x: ./x, y: ./y, z: ./z, tickOffset: 3)]), yaw: ./yaw, pitch: ./pitch, onGround: ./onGround), down: custom(late_sync_position_down_26_2));
 			converted(world_event, up: custom(late_world_event_up_26_3), down: custom(late_world_event_down_26_2));
 			converted(statistics, up: custom(late_statistics_up_26_3), down: custom(late_statistics_down_26_2));
 			converted(tags, up: custom(late_play_tags_up_26_3), down: custom(late_play_tags_down_26_2));
@@ -164,14 +164,14 @@ namespace(play) {
 		};
 
 		updated(packet_tile_entity_data) {
-			hooked(nbtData, up: custom(late_block_entity_up_26_3), down: custom(late_block_entity_down_26_2));
+			hooked(nbtData, up: custom(late_block_entity), down: custom(late_block_entity));
 		};
 
 		updated(packet_map) {
 			updated(icons) {
 				updated(value) {
 					updated(items) {
-						hooked(type, down: custom(late_map_icon_down_26_2));
+						converted(type, down: match(bool(./type >= 35)) { true => 4; false => ./type; });
 					};
 				};
 			};
@@ -240,7 +240,7 @@ namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
 			removed(arm_animation, up: custom(late_arm_animation_up_26_3));
-			added(punch, down: custom(late_punch_down_26_2));
+			added(punch, down: (arm_animation: main_hand));
 			converted(teleport_confirm, up: custom(late_teleport_confirm_up_26_3), down: custom(late_teleport_confirm_down_26_2));
 			converted(position_look, up: custom(late_position_look_up_26_3));
 			converted(position, up: custom(late_position_up_26_3));
