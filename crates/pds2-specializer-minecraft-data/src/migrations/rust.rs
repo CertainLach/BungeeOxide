@@ -16,6 +16,8 @@ use pds2_core::specializer::expr::Elaborator;
 use pds2_core::specializer::{Direction, Scalar, VALUE, specialization_use};
 use pds2_specializer_protodef::{container, union};
 
+use crate::chunks;
+
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
 use super::{Dir, MigrationsData};
 use crate::registries::{IdLists, Ids, variant};
@@ -991,7 +993,10 @@ impl<'a> Gen<'a> {
 				if a == b
 					&& matches!(
 						a,
-						"array" | "terminated" | "entityMetadataLoop" | "topBitSetTerminatedArray"
+						"array"
+							| "terminated" | "entityMetadataLoop"
+							| "topBitSetTerminatedArray"
+							| "chunkSections"
 					) =>
 			{
 				self.same_counts(from, to, at)?;
@@ -1072,6 +1077,26 @@ impl<'a> Gen<'a> {
 						})
 					}
 				}
+			}
+			(Some(a), Some(b)) if a == b && chunks::PALETTED.contains(&a) => {
+				let sizes = [from, to].map(|id| native(self.types, id).map(chunks::entries));
+				let [Some(Ok(a)), Some(Ok(b))] = sizes else {
+					return None;
+				};
+				if a != b {
+					self.error(format!(
+						"{at}: {a} entries became {b}, they can't be converted automatically, add a rule"
+					));
+					return None;
+				}
+				let nested = rules.and_then(|r| r.updated.get("items"));
+				let (ef, et) = (self.element(from)?, self.element(to)?);
+				Some(wrap(
+					match self.convert(step, dir, ef, et, nested, false, &format!("{at}/items")) {
+						Conv::Identity => quote!(v),
+						Conv::Call(f) => quote!(v.try_map(|x| $f(x, cx))?),
+					},
+				))
 			}
 			(Some("option"), Some("option")) => {
 				let (ef, et) = (self.element(from)?, self.element(to)?);
@@ -1909,7 +1934,6 @@ pub fn generate(
 	let (types, reg) = (ctx.types(), ctx.reg());
 	let migrations = &data.steps;
 	let every = data.every.as_ref();
-	let virtual_packets = data.virtual_packets;
 	let protocols: Vec<(i32, usize)> = data
 		.versions
 		.iter()
@@ -2405,11 +2429,11 @@ pub fn generate(
 	};
 	let decode_in = match input_bounds.is_empty() {
 		true => quote!(Packet::decode(root, at, &bytes)?),
-		false => quote!(Packet::read(root, at, &mut cx.input(&bytes))?),
+		false => quote!(Packet::read(root, at, &mut cx.input(at, &bytes))?),
 	};
 	let encode_in = match output_bounds.is_empty() {
 		true => quote!(packet.encode()?),
-		false => quote!(packet.encode_to(cx.output())?),
+		false => quote!(packet.encode_to(cx.output(to))?),
 	};
 	let file: rust::Tokens = quote! {
 		pub const VERSIONS: &[&str] = $versions_list;
@@ -2627,7 +2651,6 @@ pub fn generate(
 		pub enum Carrier {
 			Wire(Vec<u8>),
 			Packet(Packet),
-			$(if virtual_packets => Virtual(crate::custom::Virtual),)
 		}
 
 		impl<T: Into<Packet>> From<T> for Carrier {
@@ -2643,15 +2666,7 @@ pub fn generate(
 			data: &[u8],
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-			$(if virtual_packets {
-				let packets = match crate::custom::virtual_start(root, from, to, data, cx)? {
-					Some(carried) => carried,
-					None => vec![Carrier::Wire(data.to_vec())],
-				};
-			} else {
-				let packets = vec![Carrier::Wire(data.to_vec())];
-			})
-			carry(root, from, to, packets, cx)
+			carry(root, from, to, vec![Carrier::Wire(data.to_vec())], cx)
 		}
 
 		pub fn carry(
@@ -2673,18 +2688,8 @@ pub fn generate(
 						}
 						Carrier::Wire(bytes) => $decode_in,
 						Carrier::Packet(packet) => packet,
-						$(if virtual_packets {
-							Carrier::Virtual(model) => {
-								out.extend(crate::custom::virtual_step(root, at, next, model, cx)?);
-								continue;
-							}
-						})
 					};
-					$(if virtual_packets {
-						out.extend(crate::custom::virtual_packet(root, at, next, packet, cx)?);
-					} else {
-						out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
-					})
+					out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
 				}
 				packets = out;
 				at = next;
@@ -2694,11 +2699,6 @@ pub fn generate(
 				match p {
 					Carrier::Wire(bytes) => wire.push(bytes),
 					Carrier::Packet(packet) => wire.push($encode_in),
-					$(if virtual_packets {
-						Carrier::Virtual(model) => {
-							wire.extend(crate::custom::virtual_finish(root, to, model, cx)?)
-						}
-					})
 				}
 			}
 			Ok(wire)

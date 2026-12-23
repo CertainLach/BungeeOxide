@@ -39,7 +39,6 @@ pub struct MigrationsData {
 	pub versions: Vec<Version>,
 	pub steps: Vec<Option<Migration>>,
 	pub every: Option<Migration>,
-	pub virtual_packets: bool,
 	pub base: BTreeMap<String, String>,
 }
 

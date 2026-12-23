@@ -1,0 +1,276 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"{}\\n=== chunk_section_states ===\\n{}\\n=== chunk_section_biomes ===\\n{}\\n=== packet_column ===\\n{}\\n=== packet_map_chunk ===\\n{}\",\n&convert[convert.find(\"pub fn up_v1_2\").unwrap()..],\nfile(\"chunk_section_states\"), file(\"chunk_section_biomes\"),\nfile(\"play/to_client/packet_column\"),\nfile(\"play/to_client/packet_map_chunk\"),)"
+---
+pub fn up_v1_2_v1_BlockState_2(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V1, Version::V2, cx)? as ::mc::Varint))
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_column_1(
+	v: ::mc::v1::play::to_client::PacketColumn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketColumn> {
+	Ok(v.try_map(|x| up_v1_2_v1_BlockState_2(x, cx))?)
+}
+
+pub fn up_v1_2_v2_ChunkSection_states_5(
+	v: ::mc::v1::ChunkSectionStates,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::ChunkSectionStates> {
+	Ok(v.try_map(|x| up_v1_2_v1_BlockState_2(x, cx))?)
+}
+
+pub fn up_v1_2_v2_ChunkSection_biomes_6(
+	v: ::mc::v1::ChunkSectionBiomes,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::ChunkSectionBiomes> {
+	Ok(v)
+}
+
+pub fn up_v1_2_v2_ChunkSection_4(
+	v: ::mc::v1::ChunkSection,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::ChunkSection> {
+	let ::mc::v1::ChunkSection {
+		block_count,
+		states,
+		biomes,
+		..
+	} = v;
+	Ok(::mc::v2::ChunkSection {
+		block_count,
+		states: up_v1_2_v2_ChunkSection_states_5(states, cx)?,
+		biomes: up_v1_2_v2_ChunkSection_biomes_6(biomes, cx)?,
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_map_chunk_3(
+	v: ::mc::v1::play::to_client::PacketMapChunk,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMapChunk> {
+	v.into_iter()
+		.filter_map(|x| match up_v1_2_v2_ChunkSection_4(x, cx) {
+			Err(crate::pds::convert::Error::Dropped) => None,
+			r => Some(r),
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_0(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Column(p) => {
+			vec![::mc::v2::play::to_client::Packet::Column(up_v1_2_v2_play_toClient_packet_column_1(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::MapChunk(p) => {
+			vec![::mc::v2::play::to_client::Packet::MapChunk(up_v1_2_v2_play_toClient_packet_map_chunk_3(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_BlockState_9(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V2, Version::V1, cx)? as ::mc::Varint))
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_column_8(
+	v: ::mc::v2::play::to_client::PacketColumn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketColumn> {
+	Ok(v.try_map(|x| down_v1_2_v1_BlockState_9(x, cx))?)
+}
+
+pub fn down_v1_2_v1_ChunkSection_states_12(
+	v: ::mc::v2::ChunkSectionStates,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ChunkSectionStates> {
+	Ok(v.try_map(|x| down_v1_2_v1_BlockState_9(x, cx))?)
+}
+
+pub fn down_v1_2_v1_ChunkSection_biomes_13(
+	v: ::mc::v2::ChunkSectionBiomes,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ChunkSectionBiomes> {
+	Ok(v)
+}
+
+pub fn down_v1_2_v1_ChunkSection_11(
+	v: ::mc::v2::ChunkSection,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ChunkSection> {
+	let ::mc::v2::ChunkSection {
+		block_count,
+		states,
+		biomes,
+		..
+	} = v;
+	Ok(::mc::v1::ChunkSection {
+		block_count,
+		states: down_v1_2_v1_ChunkSection_states_12(states, cx)?,
+		biomes: down_v1_2_v1_ChunkSection_biomes_13(biomes, cx)?,
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_map_chunk_10(
+	v: ::mc::v2::play::to_client::PacketMapChunk,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketMapChunk> {
+	v.into_iter()
+		.filter_map(|x| match down_v1_2_v1_ChunkSection_11(x, cx) {
+			Err(crate::pds::convert::Error::Dropped) => None,
+			r => Some(r),
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_7(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Column(p) => {
+			vec![::mc::v1::play::to_client::Packet::Column(down_v1_2_v1_play_toClient_packet_column_8(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::MapChunk(p) => vec![
+			::mc::v1::play::to_client::Packet::MapChunk(
+				down_v1_2_v1_play_toClient_packet_map_chunk_10(p, cx)?,
+			),
+		],
+	})
+}
+
+=== chunk_section_states ===
+use crate::pds::{Input, Output};
+
+pub type Ty = crate::pds_native::Paletted<super::BlockState>;
+
+pub const LAYOUT: crate::pds_native::PaletteLayout = crate::pds_native::PaletteLayout {
+	entries: 4096,
+	bits: 14,
+	min: 4,
+	format: crate::pds_native::PaletteFormat::Single,
+};
+
+pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::mc_root::BytesResult<()> {
+	let layout = LAYOUT;
+	Ok(_0.write(layout, |v| v.0 as u32, output)?)
+}
+
+pub fn deserialize_bytes(input: &mut Input) -> ::mc_root::BytesResult<Ty> {
+	Ok(crate::pds_native::Paletted::read(LAYOUT, |id| super::BlockState(id as ::mc_root::Varint), input)?)
+}
+
+pub fn size_of_bytes(_0: &Ty) -> usize {
+	_0.size(LAYOUT, |v| v.0 as u32)
+}
+
+pub use self::{
+	deserialize_bytes as deserialize, serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};
+
+=== chunk_section_biomes ===
+use crate::pds::{Input, Output};
+
+pub type Ty = crate::pds_native::Paletted<super::BiomeId>;
+
+pub const LAYOUT: crate::pds_native::PaletteLayout = crate::pds_native::PaletteLayout {
+	entries: 64,
+	bits: 0,
+	min: 1,
+	format: crate::pds_native::PaletteFormat::Single,
+};
+
+pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::mc_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	let layout = LAYOUT.synced(output.sink());
+	Ok(_0.write(layout, |v| v.0 as u32, output)?)
+}
+
+pub fn deserialize_bytes(input: &mut Input) -> ::mc_root::BytesResult<Ty> {
+	Ok(crate::pds_native::Paletted::read(LAYOUT, |id| super::BiomeId(id as ::mc_root::Varint), input)?)
+}
+
+pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	_0.size(LAYOUT.synced(context), |v| v.0 as u32)
+}
+
+pub use self::{
+	deserialize_bytes as deserialize, serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};
+
+=== packet_column ===
+use crate::pds::{Input, Output};
+
+pub type Ty = crate::pds_native::ChunkColumn<super::super::super::BlockState>;
+
+pub const LAYOUT: crate::pds_native::PaletteLayout = crate::pds_native::PaletteLayout {
+	entries: 4096,
+	bits: 14,
+	min: 4,
+	format: crate::pds_native::PaletteFormat::Counted,
+};
+
+pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::mc_root::BytesResult<()> {
+	let layout = LAYOUT;
+	Ok(_0.write(layout, |v| v.0 as u32, output)?)
+}
+
+pub fn deserialize_bytes(input: &mut Input) -> ::mc_root::BytesResult<Ty> {
+	Ok(crate::pds_native::ChunkColumn::read(LAYOUT, |id| super::super::super::BlockState(id as ::mc_root::Varint), input)?)
+}
+
+pub fn size_of_bytes(_0: &Ty) -> usize {
+	_0.size(LAYOUT, |v| v.0 as u32)
+}
+
+pub use self::{
+	deserialize_bytes as deserialize, serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};
+
+=== packet_map_chunk ===
+use crate::pds::{Backing, Input, Output, plain, plain_output};
+
+pub type Ty = Vec<super::super::super::ChunkSection>;
+
+pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::mc_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	let start = output.len();
+	for e in _0 {
+		super::super::super::chunk_section::serialize_bytes(e, output)?;
+	}
+	let mut count = Output::new();
+	plain_output(::mc_root::varint::serialize_bytes)(&((output.len() - start) as _), &mut count)?;
+	output.insert(start, count.as_slice());
+	Ok(())
+}
+
+pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::mc_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
+	let count = plain(::mc_root::varint::deserialize_bytes)(input)?;
+	let mut sections = crate::pds_native::Sections::new(input.take(count as usize)?, true);
+	let mut out = Vec::new();
+	while let Some(input) = sections.next() {
+		out.push(plain(super::super::super::chunk_section::deserialize_bytes)(input)?);
+	}
+	Ok(out)
+}
+
+pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	let mut n = 0;
+	for e in _0 {
+		n += super::super::super::chunk_section::size_of_bytes(e, context);
+	}
+	n + ::mc_root::varint::size_of_bytes(&(n as _))
+}
+
+pub use self::{
+	deserialize_bytes as deserialize, serialize_bytes as serialize,
+	size_of_bytes as size_of,
+};

@@ -139,7 +139,6 @@ pub fn lower(
 	ensure!(attributes.is_empty(), "migrations take no attributes");
 	ensure!(chain.is_empty(), "migrations take no `=> type`");
 	let Item { args, block, .. } = item;
-	let virtual_packets = args.named::<Option<bool>>("virtual")?.unwrap_or(false);
 	args.verify_unused()?;
 
 	let mut versions: Vec<Version> = Vec::new();
@@ -224,7 +223,6 @@ pub fn lower(
 			versions,
 			steps,
 			every,
-			virtual_packets,
 			base,
 		}),
 		paths: Vec::new(),

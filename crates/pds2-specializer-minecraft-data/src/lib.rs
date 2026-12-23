@@ -2,6 +2,7 @@ use pds2_core::specializer::{Facets, Registry, TsDefault};
 use pds2_specializer_bytes::Bytes;
 use pds2_specializer_protodef::UpgradeRegistry;
 
+mod chunks;
 pub mod migrations;
 pub mod named;
 pub mod registries;
@@ -14,6 +15,8 @@ use top_bit_set::TopBitSetTerminatedArray;
 use upgraders::{AnonOptionalNbt, AnonymousNbt, EntityMetadataLoop, LpVec3, Opaque, UUID};
 
 fn register_facets(reg: &mut Facets) {
+	chunks::register(reg);
+
 	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
 
 	reg.register_struct_lowering("topBitSetTerminatedArray", TopBitSetTerminatedArray);

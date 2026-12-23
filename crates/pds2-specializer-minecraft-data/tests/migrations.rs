@@ -546,6 +546,59 @@ fn required_context_comes_from_the_session() {
 }
 
 #[test]
+fn chunks_convert_their_palettes() {
+	let version = |v: &str, protocol: i32, padded: bool, format: &str, cells: u32, bits: u32| {
+		format!(
+			r#"package({v}) {{
+	@!protocol [{protocol}]
+	import("specializer:bytes", i16be as i16, varint);
+	import("specializer:minecraft_data", biomeContainer, chunkColumn, chunkSections, palettedContainer);
+	import("specializer:protodef", container, union);
+	output() {{ repr(rust::default) {{ codec(bytes) {{ namespace(play::toClient); }}; }}; }};
+	def(BlockState) {{ nominal; }} => varint;
+	def(BiomeId) {{ nominal; }} => varint;
+	def(ChunkSection) => container {{
+		field(blockCount) => i16;
+		field(states) => palettedContainer(entries: 4096, bits: {bits}, format: "{format}") => BlockState;
+		field(biomes) => biomeContainer(entries: {cells}, format: "{format}") => BiomeId;
+	}};
+	namespace(play) {{
+		namespace(toClient) {{
+			def(packet) => union(Tag: varint) {{
+				variant(column, match: 0) => chunkColumn(bits: 14, format: "counted") => BlockState;
+				variant(map_chunk, match: 1) => chunkSections(Count: varint, padded: {padded}) => ChunkSection;
+			}};
+		}};
+	}};
+}};
+"#
+		)
+	};
+	let schema = |cells: u32, rule: &str| {
+		format!(
+			"@!deduplicate true\n{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {rule} }}; every {{ updated(BlockState, up: custom(block_state), down: custom(block_state)); }}; }}; }};\n",
+			version("v1", 1, true, "single", 64, 14),
+			version("v2", 2, false, "bare", cells, 15),
+		)
+	};
+	let out = compile(&schema(64, "")).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	let file = |name: &str| &out[&PathBuf::from(format!("mc-v1/src/{name}.rs"))];
+	insta::assert_snapshot!(format!(
+		"{}\n=== chunk_section_states ===\n{}\n=== chunk_section_biomes ===\n{}\n=== packet_column ===\n{}\n=== packet_map_chunk ===\n{}",
+		&convert[convert.find("pub fn up_v1_2").unwrap()..],
+		file("chunk_section_states"),
+		file("chunk_section_biomes"),
+		file("play/to_client/packet_column"),
+		file("play/to_client/packet_map_chunk"),
+	));
+	let e = format!("{:#}", compile(&schema(4096, "")).unwrap_err());
+	assert!(e.contains("64 entries became 4096"), "{e}");
+	let rule = "updated(ChunkSection) { updated(biomes, up: custom(finer), down: custom(coarser)); };";
+	compile(&schema(4096, rule)).unwrap();
+}
+
+#[test]
 fn every_step_overrides_the_rule_of_a_field_type() {
 	let version = |v: &str, protocol: i32| {
 		format!(

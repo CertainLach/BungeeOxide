@@ -346,8 +346,7 @@ pub fn convert(
 	data: &[u8],
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-	let packets = vec![Carrier::Wire(data.to_vec())];
-	carry(root, from, to, packets, cx)
+	carry(root, from, to, vec![Carrier::Wire(data.to_vec())], cx)
 }
 
 pub fn carry(

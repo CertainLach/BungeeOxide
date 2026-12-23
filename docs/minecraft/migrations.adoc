@@ -76,7 +76,7 @@ package(v1_9) {
 };
 
 package(convert) {
-    migrations(virtual: true) {
+    migrations {
         version(v1_8, name: "1.8");
         version(v1_9, name: "1.9") {
             include("migrations/1.8-1.9.pds");
@@ -322,16 +322,34 @@ converts into it and back. `step` does one step. `convert::inspect(root, version
 bytes)` decodes bytes as a version's packet and names it.
 
 When natives of the packets require something of their input or output, `convert`
-takes both from the session: `Session::input(&self, bytes)` returns the `Input` and
-`Session::output(&self)` the `Output` with what they require. `Packet::read` and
+takes both from the session: `Session::input(&self, version, bytes)` returns the `Input` and
+`Session::output(&self, version)` the `Output` with what they require. `Packet::read` and
 `encode_to` accept such ones too, while `decode`, `encode` and `inspect` have only
 the bytes, so `&[u8]` and `()` have to meet the requirements as well.
 
-`migrations(virtual: true)` lets custom code carry packets through the steps as
-models of its own: `convert` asks `crate::custom::virtual_start` whether to take a
-packet over, advances such models with `virtual_step` and encodes them with
-`virtual_finish` at the target version. `virtual_packet` does the steps of all
-other packets, usually with `step`, and may return models or bytes instead.
+Chunks convert with the same rules. `palettedContainer`, `biomeContainer`,
+`chunkColumn` and `chunkSections` of `specializer:minecraft_data` keep the palette
+in memory, so a step maps its entries and not the blocks, and the arguments telling how
+the bytes look may differ between versions without a rule:
+
+[source,pds]
+----
+def(ChunkSection) => container {
+    field(blockCount) => i16;
+    field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
+    field(biomes) => biomeContainer(entries: 64, format: "single") => BiomeId;
+};
+def(packet_map_chunk) => container {
+    field(chunkData) => chunkSections(Count: varint, padded: true) => ChunkSection;
+};
+----
+
+`bits` is the width of a value written without a palette. That of a biome follows the
+registry of the server, which `crate::pds_native::ChunkContext` tells the output, like
+the number of sections of a dimension to the input of `padded` ones, which servers
+fill up with zeros. A `chunkColumn` is the form up to 1.14: sections with light inside
+and the biomes after them. The runtime code is `crate::pds_native`'s `Paletted`,
+`ChunkColumn`, `Sections` and `PaletteLayout`; only the Rust generator has them.
 
 Ids are converted with the tables described in <<Registries>>.
 Tables are built once per version pair and read without locks.

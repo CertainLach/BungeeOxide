@@ -51,3 +51,36 @@ def(registryEntryHolder) {
 def(registryEntryHolderSet) {
 	names_target;
 } => minecraft_data_registryEntryHolderSet(Id: varint);
+
+@specializer palettedContainer
+def_native(palettedContainer) {
+	argument(entries);
+	argument(bits);
+	argument(format);
+	type(Value);
+	body;
+};
+
+@specializer biomeContainer
+def_native(biomeContainer) {
+	argument(entries);
+	argument(format);
+	type(Value);
+	body;
+};
+
+@specializer chunkSections
+def_native(chunkSections) {
+	argument(padded);
+	type(Count);
+	type(Value);
+	body;
+};
+
+@specializer chunkColumn
+def_native(chunkColumn) {
+	argument(bits);
+	argument(format);
+	type(Value);
+	body;
+};
