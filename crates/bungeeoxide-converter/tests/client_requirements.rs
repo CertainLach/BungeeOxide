@@ -1,6 +1,6 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_8, v1_9, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2,
-	v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
+	Root, Version, convert, v1_8, v1_9, v1_11, v1_12, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2,
+	v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, registry};
@@ -173,6 +173,35 @@ fn spawners_name_an_entity_the_client_can_create() {
 		let nbt = &p.nbt_data.as_ref().unwrap().value;
 		assert_eq!(nbt.field("EntityId").and_then(|e| e.as_str()), Some(old));
 	}
+}
+
+#[test]
+fn texts_are_objects_before_1_12() {
+	use bungeeoxide_nbt::Entry;
+	use v1_12::play_to_client_packet::Ty as P12;
+	use v1_12::play_to_client_packet_tile_entity_data as data;
+	let sign = Entry::new("", vec![Entry::new("Text1", "\"\"")]);
+	let mut cx = Session::new();
+	let mut down = |p: P12| {
+		run!(PlayToClient, v1_12 V1_12 => v1_11 V1_11, play_to_client_packet, p, &mut cx).remove(0)
+	};
+	let v1_11::play_to_client_packet::Ty::TileEntityData(p) = down(P12::TileEntityData(data::Ty {
+		location: v1_12::position::Ty { x: 5, z: -6, y: 70 },
+		action: 9,
+		nbt_data: Some(sign),
+	})) else {
+		panic!()
+	};
+	let text = p.nbt_data.as_ref().unwrap().value.field("Text1").cloned();
+	assert_eq!(text, Some("{\"text\":\"\"}".into()));
+	assert_eq!(
+		down(P12::KickDisconnect("\"bye\"".to_owned())),
+		v1_11::play_to_client_packet::Ty::KickDisconnect("{\"text\":\"bye\"}".to_owned())
+	);
+	assert_eq!(
+		down(P12::KickDisconnect("[\"bye\"]".to_owned())),
+		v1_11::play_to_client_packet::Ty::KickDisconnect("[\"bye\"]".to_owned())
+	);
 }
 
 fn registry_id(version: Version, name: &str) -> i32 {

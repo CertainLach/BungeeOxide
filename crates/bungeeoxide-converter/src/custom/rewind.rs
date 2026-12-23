@@ -981,8 +981,37 @@ pub fn legacy_down_entity_metadata_1_11(
 	)])
 }
 
-pub fn legacy_without_keybinds(json: String, _cx: &mut Session) -> Result<String> {
-	Ok(super::v1_7_to_1_8::text::without_keybinds(&json))
+pub fn legacy_text_1_11(json: String, _cx: &mut Session) -> Result<String> {
+	Ok(match json.trim_start().starts_with('"') {
+		true => format!("{{\"text\":{json}}}"),
+		false => json,
+	})
+}
+
+pub fn legacy_without_keybinds(json: String, cx: &mut Session) -> Result<String> {
+	legacy_text_1_11(super::v1_7_to_1_8::text::without_keybinds(&json), cx)
+}
+
+pub fn legacy_signs_1_11<T>(
+	blocks: &mut T,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()>
+where
+	for<'a> &'a mut T: IntoIterator<Item = &'a mut bungeeoxide_nbt::Entry>,
+{
+	use bungeeoxide_nbt::Payload;
+	for sign in blocks {
+		for e in sign.value.as_compound_mut().into_iter().flatten() {
+			if let ("Text1" | "Text2" | "Text3" | "Text4", Payload::String(json)) =
+				(e.name.as_str(), &mut e.value)
+			{
+				*json = legacy_text_1_11(std::mem::take(json), cx)?;
+			}
+		}
+	}
+	Ok(())
 }
 
 pub fn legacy_down_keep_alive_1_12_1(id: i64, cx: &mut Session) -> Result<Vec<C121>> {
