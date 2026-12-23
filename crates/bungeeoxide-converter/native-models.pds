@@ -1,14 +1,22 @@
-import("specializer:bytes", i16be as i16, i8, u16be as u16, u8, varint);
+import("specializer:bytes", i16be as i16, i8, u8, varint);
 
-import("specializer:protodef", array, buffer, container);
+import("specializer:protodef", array, buffer, container, option);
 
 def(End) => u8;
 
 def(Uuid) => array(count: 16) => u8;
 
-def(ClassicString) => array(count: 64) => u8;
+def(ClassicChar) => option => varint;
 
-def(Utf16) => array(Count: i16) => u16;
+def(ClassicString) => array(count: 64) => ClassicChar;
+
+def(Utf16Unit) => container {
+	field(high) => varint;
+
+	field(low) => varint;
+};
+
+def(Utf16) => array(Count: i16) => Utf16Unit;
 
 def(Gzip) => buffer(Count: i16);
 

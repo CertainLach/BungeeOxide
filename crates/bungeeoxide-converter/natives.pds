@@ -1,7 +1,21 @@
+import("./native-models.pds", ClassicString, End, Gzip, LinearDelta, LpVec3, NbtSlot, NoSlot, PlainSlot, ScaledLpVec3, SteppedEntityDelta, SteppedVecDelta, Utf16, Uuid, ZeroVec3);
+
+import("../bungeeoxide-nbt/types.pds", Entry, Tag);
+
 @view take
 def_native(nbt) {
 	repr(rust::default) {
 		layout(size: 56, niche: true);
+
+		codec(bytes) {
+			least(3);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(Entry);
+		};
 	};
 };
 
@@ -9,6 +23,18 @@ def_native(nbt) {
 def_native(optionalNbt) {
 	repr(rust::default) {
 		layout(size: 56, niche: true);
+
+		codec(bytes) {
+			least(1);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(End);
+
+			reads(Entry);
+		};
 	};
 };
 
@@ -16,6 +42,16 @@ def_native(optionalNbt) {
 def_native(anonymousNbt) {
 	repr(rust::default) {
 		layout(size: 32, niche: true);
+
+		codec(bytes) {
+			least(1);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(Tag);
+		};
 	};
 };
 
@@ -23,24 +59,70 @@ def_native(anonymousNbt) {
 def_native(anonOptionalNbt) {
 	repr(rust::default) {
 		layout(size: 32, niche: true);
+
+		codec(bytes) {
+			least(1);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(End);
+
+			reads(Tag);
+		};
 	};
 };
 
 def_native(compressedNbt) {
 	repr(rust::default) {
 		layout(size: 24, niche: true);
+
+		codec(bytes) {
+			least(2);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(Gzip);
+		};
 	};
 };
 
 def_native(UUID) {
 	repr(rust::default) {
 		layout(size: 16, align: 16);
+
+		codec(bytes) {
+			least(16);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(Uuid);
+		};
 	};
 };
 
 def_native(legacySlot) {
 	repr(rust::default) {
 		layout(size: 32, niche: true);
+
+		codec(bytes) {
+			least(2);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(NoSlot);
+
+			reads(PlainSlot);
+
+			reads(NbtSlot);
+		};
 	};
 };
 
@@ -48,18 +130,56 @@ def_native(legacySlot) {
 def_native(lpVec3) {
 	repr(rust::default) {
 		layout(size: 24, niche: true);
+
+		codec(bytes) {
+			least(1);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(ZeroVec3);
+
+			reads(LpVec3);
+
+			reads(ScaledLpVec3);
+		};
 	};
 };
 
 def_native(entityDelta) {
 	repr(rust::default) {
 		layout(size: 32, niche: true);
+
+		codec(bytes) {
+			least(1);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(LinearDelta);
+
+			reads(SteppedEntityDelta);
+		};
 	};
 };
 
 def_native(vecDelta) {
 	repr(rust::default) {
 		layout(size: 40, niche: true);
+
+		codec(bytes) {
+			least(2);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(LinearDelta);
+
+			reads(SteppedVecDelta);
+		};
 	};
 };
 
@@ -103,5 +223,32 @@ def_native(restBuffer) {
 def_native(string16) {
 	repr(rust::default) {
 		layout(size: 24, niche: true);
+
+		codec(bytes) {
+			least(2);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(Utf16);
+		};
+	};
+};
+
+@scalar string
+def_native(classicString) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+
+		codec(bytes) {
+			least(64);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(ClassicString);
+		};
 	};
 };

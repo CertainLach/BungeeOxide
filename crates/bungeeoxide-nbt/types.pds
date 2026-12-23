@@ -4,7 +4,24 @@ import("specializer:generic", terminated);
 
 import("specializer:protodef", array, container, union);
 
-@view borrow def_native(string);
+import("./native-models.pds", ModifiedUtf8);
+
+@view borrow
+def_native(string) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+
+		codec(bytes) {
+			least(2);
+		};
+	};
+
+	repr(lean::model) {
+		codec(work) {
+			reads(ModifiedUtf8);
+		};
+	};
+};
 
 def(Payload) {
 	argument(type);

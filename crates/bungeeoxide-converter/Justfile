@@ -23,6 +23,7 @@ work:
 		nix shell nixpkgs#lean4 --command lean "$model"
 		grep -oE 'steps ≤ [0-9]+ \* len \+ [0-9]+' "$model" | sort | uniq -c
 		grep -A3 '^structure Unjustified' "$model"
+		head -n 60 "${model%Model.lean}Memory.txt"
 	done
 
 update:

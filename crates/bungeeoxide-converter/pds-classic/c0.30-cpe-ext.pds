@@ -14,8 +14,6 @@ def(blockPosition) => container {
 	field(z) => u16;
 };
 
-@scalar string def_native(classicString);
-
 def(levelChunk) => container {
 	virtual_field(length, value: i16(./data/@size)) => i16;
 

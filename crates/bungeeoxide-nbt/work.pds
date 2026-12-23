@@ -1,12 +1,14 @@
 include("nbt.pds");
 
-import("./native-models.pds", ModifiedUtf8);
-
 output(work) {
 	repr(lean::model) {
 		codec(work) {
-			native(string) => ModifiedUtf8;
+			def(Tag);
 
+			def(Entry);
+		};
+
+		codec(memory) {
 			def(Tag);
 
 			def(Entry);

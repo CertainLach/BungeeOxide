@@ -15,5 +15,11 @@ output(work) {
 
 			def(play::toServer::packet);
 		};
+
+		codec(memory) {
+			def(play::toClient::packet);
+
+			def(play::toServer::packet);
+		};
 	};
 };
