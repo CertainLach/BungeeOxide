@@ -1,9 +1,10 @@
 use bungeeoxide_converter::generated::convert::{
 	Root, Version, convert, v1_8, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2,
-	v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3,
+	v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, registry};
+use bungeeoxide_nbt::Tag;
 
 fn encode<T, E: std::fmt::Debug>(
 	v: &T,
@@ -238,6 +239,37 @@ fn argument_types_a_client_lacks_are_replaced() {
 		parsers!(v1_16_2 V1_16_2 => v1_16_1 V1_16_1, "minecraft:angle" P16::MinecraftAngle),
 		["brigadier:string"]
 	);
+}
+
+#[test]
+fn appended_biome_attributes_are_plain_before_26_3() {
+	use bungeeoxide_nbt::Entry;
+	use v26_2::configuration_to_client_packet::Ty as P2;
+	use v26_3::configuration_to_client_packet::Ty as P3;
+	use v26_3::configuration_to_client_packet_registry_data as packet;
+	use v26_3::configuration_to_client_packet_registry_data_entries_items as entry;
+	let particles = vec![Entry::new("probability", 0.5f32)];
+	let appended = vec![
+		Entry::new("modifier", "append"),
+		Entry::new("argument", particles.clone()),
+	];
+	let attribute = |value| vec![Entry::new("minecraft:visual/ambient_particles", value)];
+	let biome = P3::RegistryData(packet::Ty {
+		id: "minecraft:worldgen/biome".to_owned(),
+		entries: vec![entry::Ty {
+			key: "minecraft:plains".to_owned(),
+			value: Some(Tag::new(vec![Entry::new(
+				"attributes",
+				attribute(appended),
+			)])),
+		}],
+	});
+	let out = run!(ConfigurationToClient, v26_3 V26_3 => v26_2 V26_2, configuration_to_client_packet, biome, &mut Session::new());
+	let [P2::RegistryData(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let expected = Tag::new(vec![Entry::new("attributes", attribute(particles))]);
+	assert_eq!(p.entries[0].value, Some(expected));
 }
 
 fn vanilla(version: Version, id: &str) -> &'static registry::synced::Vanilla {

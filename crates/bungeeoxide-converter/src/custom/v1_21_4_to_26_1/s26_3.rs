@@ -1161,6 +1161,20 @@ pub fn late_finish_configuration_up_26_3(
 	Ok(out)
 }
 
+fn appended_attributes(tag: &mut Payload) {
+	use bungeeoxide_nbt::CompoundExt;
+	let attributes = tag
+		.as_compound_mut()
+		.and_then(|c| c.compound_mut("attributes"));
+	for attribute in attributes.into_iter().flatten() {
+		if attribute.value.field("modifier").and_then(Payload::as_str) == Some("append") {
+			if let Some(argument) = attribute.value.take("argument") {
+				attribute.value = argument;
+			}
+		}
+	}
+}
+
 pub fn late_registry_data_down_26_2(
 	mut p: b::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
@@ -1170,6 +1184,9 @@ pub fn late_registry_data_down_26_2(
 	let id = short(&p.id).to_owned();
 	if ADDED.contains(&id.as_str()) {
 		return Ok(Vec::new());
+	}
+	for registry in ["worldgen/biome", "dimension_type"] {
+		shared::registry_entries(&mut p, registry, |_, tag| appended_attributes(tag));
 	}
 	shared::registry_entries(&mut p, "trim_material", |key, tag| {
 		if let Some(Payload::String(palette)) = tag.take("palette_id") {
