@@ -2,7 +2,11 @@ namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			updated(declare_recipes) {
-				updated(items, down: custom(village_recipe_1_14_1));
+				updated(items) {
+					updated(data) {
+						converted(minecraft_crafting_special_repairitem, down: drop);
+					};
+				};
 			};
 		};
 

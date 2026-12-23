@@ -22,10 +22,10 @@ namespace(play) {
 			converted(spawn_entity_living, up: custom(village_spawn_entity_living_1_14), down: custom(village_spawn_entity_living_1_13_2));
 			converted(named_entity_spawn, up: custom(village_named_entity_spawn_1_14), down: custom(village_named_entity_spawn_1_13_2));
 			converted(entity_metadata, up: custom(village_entity_metadata_1_14), down: custom(village_entity_metadata_1_13_2));
-			converted(entity_destroy, up: custom(village_entity_destroy_1_14), down: custom(village_entity_destroy_1_13_2));
+			hooked(entity_destroy, up: custom(village_entity_destroy_1_14), down: custom(village_entity_destroy_1_14));
 			added(entity_sound_effect, down: custom(village_entity_sound_effect_1_13_2));
 			added(open_book, down: custom(village_open_book_1_13_2));
-			added(open_horse_window, down: custom(village_open_horse_window_1_13_2));
+			added(open_horse_window, down: (open_window: (windowId: ./windowId, inventoryType: "EntityHorse", windowTitle: "{\"translate\":\"entity.minecraft.horse\"}", slotCount: u8(./nbSlots), entityId: (EntityHorse: ./entityId))));
 			added(trade_list, down: custom(village_trade_list_1_13_2));
 			added(update_light, down: custom(village_update_light_1_13_2));
 			added(update_view_distance, down: drop);
@@ -38,7 +38,7 @@ namespace(play) {
 			};
 		};
 
-		updated(packet_difficulty, up: custom(village_difficulty_1_14), down: custom(village_difficulty_1_13_2));
+		updated(packet_difficulty, up: (difficulty: match(self) { peaceful => peaceful; easy => easy; normal => normal; hard => hard; _ => (default: u8(self)); }, difficultyLocked: false), down: custom(village_difficulty_1_13_2));
 		updated(packet_tags, up: custom(village_tags_1_14), down: custom(village_tags_1_13_2));
 		updated(packet_world_particles, up: custom(village_world_particles_1_14), down: custom(village_world_particles_1_13_2));
 		updated(packet_explosion, up: custom(village_explosion_1_14), down: custom(village_explosion_1_13_2));

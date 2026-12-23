@@ -5,7 +5,7 @@ namespace(play) {
 		updated(packet) {
 			converted(multi_block_change, up: custom(nether_multi_block_change_up_1_16_2), down: custom(nether_multi_block_change_1_16_1));
 			converted(statistics, up: custom(nether_statistics_up_1_16_2), down: custom(nether_statistics_1_16_1));
-			converted(held_item_slot, up: custom(nether_client_held_item_slot_up_1_16_2), down: custom(nether_client_held_item_slot_1_16_1));
+			hooked(held_item_slot, up: custom(nether_client_held_item_slot), down: custom(nether_client_held_item_slot));
 			converted(spawn_entity, up: custom(nether_spawn_entity_up_1_16_2), down: custom(nether_spawn_entity_1_16_1));
 		};
 
@@ -31,9 +31,9 @@ namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
 			removed(crafting_book_data, up: custom(nether_crafting_book_data_up_1_16_2));
-			added(displayed_recipe, down: custom(nether_displayed_recipe_1_16_1));
-			added(recipe_book, down: custom(nether_recipe_book_1_16_1));
-			converted(held_item_slot, up: custom(nether_server_held_item_slot_up_1_16_2), down: custom(nether_server_held_item_slot_1_16_1));
+			added(displayed_recipe, down: (crafting_book_data: (v0: self)));
+			added(recipe_book, down: (crafting_book_data: (v1: (craftingBookOpen: ./bookId == 0 && ./bookOpen, craftingFilter: ./filterActive, smeltingBookOpen: ./bookId == 1 && ./bookOpen, smeltingFilter: ./filterActive, blastingBookOpen: ./bookId == 2 && ./bookOpen, blastingFilter: ./filterActive, smokingBookOpen: ./bookId == 3 && ./bookOpen, smokingFilter: ./filterActive))));
+			hooked(held_item_slot, up: custom(nether_server_held_item_slot), down: custom(nether_server_held_item_slot));
 		};
 
 		updated(packet_edit_book, up: custom(nether_edit_book_up_1_16_2), down: custom(nether_edit_book_1_16_1));

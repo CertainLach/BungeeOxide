@@ -456,36 +456,24 @@ pub fn nether_tags_1_16_1(v: Tags, _cx: &mut Session) -> Result<Tags> {
 #[derive(Default)]
 struct Held(i16);
 
-pub fn nether_client_held_item_slot_up_1_16_2(
-	slot: i8,
+pub fn nether_client_held_item_slot(
+	slot: &mut i8,
+	_from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	cx.state::<Held>().0 = slot as i16;
-	Ok(vec![new::play_to_client_packet::Ty::HeldItemSlot(slot)])
+) -> Result<()> {
+	cx.state::<Held>().0 = *slot as i16;
+	Ok(())
 }
 
-pub fn nether_client_held_item_slot_1_16_1(
-	slot: i8,
+pub fn nether_server_held_item_slot(
+	slot: &mut i16,
+	_from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	cx.state::<Held>().0 = slot as i16;
-	Ok(vec![old::play_to_client_packet::Ty::HeldItemSlot(slot)])
-}
-
-pub fn nether_server_held_item_slot_up_1_16_2(
-	slot: i16,
-	cx: &mut Session,
-) -> Result<Vec<new::play_to_server_packet::Ty>> {
-	cx.state::<Held>().0 = slot;
-	Ok(vec![new::play_to_server_packet::Ty::HeldItemSlot(slot)])
-}
-
-pub fn nether_server_held_item_slot_1_16_1(
-	slot: i16,
-	cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	cx.state::<Held>().0 = slot;
-	Ok(vec![old::play_to_server_packet::Ty::HeldItemSlot(slot)])
+) -> Result<()> {
+	cx.state::<Held>().0 = *slot;
+	Ok(())
 }
 
 type EditBook = t16::play_to_server_packet_edit_book::Ty;
@@ -535,34 +523,4 @@ pub fn nether_crafting_book_data_up_1_16_2(
 		.collect(),
 		D::Default(_) => vec![],
 	})
-}
-
-pub fn nether_displayed_recipe_1_16_1(
-	recipe: String,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	Ok(vec![old::play_to_server_packet::Ty::CraftingBookData(
-		old::play_to_server_packet_crafting_book_data::Ty::V0(recipe),
-	)])
-}
-
-pub fn nether_recipe_book_1_16_1(
-	p: new::play_to_server_packet_recipe_book::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	let open = |i| p.book_id == i && p.book_open;
-	Ok(vec![old::play_to_server_packet::Ty::CraftingBookData(
-		old::play_to_server_packet_crafting_book_data::Ty::V1(
-			old::play_to_server_packet_crafting_book_data_v1::Ty {
-				crafting_book_open: open(0),
-				crafting_filter: p.filter_active,
-				smelting_book_open: open(1),
-				smelting_filter: p.filter_active,
-				blasting_book_open: open(2),
-				blasting_filter: p.filter_active,
-				smoking_book_open: open(3),
-				smoking_filter: p.filter_active,
-			},
-		),
-	)])
 }

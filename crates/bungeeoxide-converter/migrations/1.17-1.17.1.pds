@@ -3,7 +3,12 @@ namespace(play) {
 		updated(packet) {
 			removed(destroy_entity, up: custom(nether_destroy_entity_1_17_1));
 			added(entity_destroy, down: custom(nether_entity_destroy_1_17));
-			converted(window_items, up: custom(nether_window_items_1_17_1), down: custom(nether_window_items_1_17));
+			converted(window_items, down: custom(nether_window_items_1_17));
+		};
+
+		updated(packet_window_items) {
+			added(stateId, up: 0);
+			added(carriedItem, up: false);
 		};
 
 		updated(packet_set_slot, up: (windowId: ./windowId, stateId: 0, slot: ./slot, item: ./item), down: custom(nether_set_slot_1_17));

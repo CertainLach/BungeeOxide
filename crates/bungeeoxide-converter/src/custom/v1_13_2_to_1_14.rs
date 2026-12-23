@@ -1201,16 +1201,6 @@ fn difficulty_packet_14(d: u8) -> Client14 {
 	})
 }
 
-pub fn village_difficulty_1_14(
-	d: v1_13_2::play_to_client_packet_difficulty::Ty,
-	_cx: &mut Session,
-) -> Result<v1_14::play_to_client_packet_difficulty::Ty> {
-	Ok(v1_14::play_to_client_packet_difficulty::Ty {
-		difficulty: difficulty_14(v1_13_2::play_to_client_packet_difficulty::virtual_tag(&d)),
-		difficulty_locked: false,
-	})
-}
-
 pub fn village_difficulty_1_13_2(
 	d: v1_14::play_to_client_packet_difficulty::Ty,
 	cx: &mut Session,
@@ -1928,14 +1918,14 @@ fn forget_all(ids: &[i32], cx: &mut Session) {
 	}
 }
 
-pub fn village_entity_destroy_1_14(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client14>> {
-	forget_all(&ids, cx);
-	Ok(vec![Client14::EntityDestroy(ids)])
-}
-
-pub fn village_entity_destroy_1_13_2(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client13>> {
-	forget_all(&ids, cx);
-	Ok(vec![Client13::EntityDestroy(ids)])
+pub fn village_entity_destroy_1_14(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	forget_all(ids, cx);
+	Ok(())
 }
 
 pub fn village_bed_1_14(
@@ -2086,23 +2076,6 @@ pub fn village_open_window_1_13_2(
 			inventory_type: kind.to_owned(),
 			window_title: window_title_1_13_2(p.inventory_type, p.window_title, fallback),
 			slot_count: slots,
-		},
-	)])
-}
-
-pub fn village_open_horse_window_1_13_2(
-	p: v1_14::play_to_client_packet_open_horse_window::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client13>> {
-	Ok(vec![Client13::OpenWindow(
-		v1_13_2::play_to_client_packet_open_window::Ty {
-			window_id: p.window_id,
-			inventory_type: "EntityHorse".to_owned(),
-			window_title: "{\"translate\":\"entity.minecraft.horse\"}".to_owned(),
-			slot_count: p.nb_slots as u8,
-			entity_id: v1_13_2::play_to_client_packet_open_window_entity_id::Ty::EntityHorse(
-				p.entity_id,
-			),
 		},
 	)])
 }

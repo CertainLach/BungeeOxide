@@ -8,28 +8,28 @@ namespace(play) {
 			converted(position, up: custom(nether_player_position_1_17), down: custom(nether_player_position_1_16_2));
 			converted(spawn_entity, up: custom(nether_spawn_entity_1_17), down: custom(nether_spawn_entity_1_16_2));
 			converted(statistics, up: custom(nether_statistics_1_17), down: custom(nether_statistics_1_16_2));
-			converted(unload_chunk, up: custom(nether_unload_chunk_1_17), down: custom(nether_unload_chunk_1_16_2));
+			converted(unload_chunk, down: custom(nether_unload_chunk_1_16_2));
 			converted(respawn, up: custom(nether_respawn_1_17), down: custom(nether_respawn_1_16_2));
 			removed(title, up: custom(nether_title_1_17));
-			added(action_bar, down: custom(nether_action_bar_1_16_2));
-			added(clear_titles, down: custom(nether_clear_titles_1_16_2));
-			added(set_title_subtitle, down: custom(nether_set_title_subtitle_1_16_2));
-			added(set_title_text, down: custom(nether_set_title_text_1_16_2));
-			added(set_title_time, down: custom(nether_set_title_time_1_16_2));
+			added(action_bar, down: (title: (v2: self)));
+			added(clear_titles, down: (title: (default: match(self) { true => 5; false => 4; })));
+			added(set_title_subtitle, down: (title: (v1: self)));
+			added(set_title_text, down: (title: (v0: self)));
+			added(set_title_time, down: (title: (v3: (fadeIn: ./fadeIn, stay: ./stay, fadeOut: ./fadeOut))));
 			removed(combat_event, up: custom(nether_combat_event_1_17));
-			added(death_combat_event, down: custom(nether_death_combat_event_1_16_2));
-			added(end_combat_event, down: custom(nether_end_combat_event_1_16_2));
-			added(enter_combat_event, down: custom(nether_enter_combat_event_1_16_2));
+			added(death_combat_event, down: (combat_event: (v2: (playerId: ./playerId, entityId: ./entityId, message: ./message))));
+			added(end_combat_event, down: (combat_event: (v1: (duration: ./duration, entityId: ./entityId))));
+			added(enter_combat_event, down: (combat_event: (default: 0)));
 			removed(entity, up: drop);
 			removed(entity_destroy, up: custom(nether_entity_destroy_1_17));
 			added(destroy_entity, down: custom(nether_destroy_entity_1_16_2));
 			removed(world_border, up: custom(nether_world_border_1_17));
-			added(initialize_world_border, down: custom(nether_initialize_world_border_1_16_2));
-			added(world_border_center, down: custom(nether_world_border_center_1_16_2));
-			added(world_border_lerp_size, down: custom(nether_world_border_lerp_size_1_16_2));
-			added(world_border_size, down: custom(nether_world_border_size_1_16_2));
-			added(world_border_warning_delay, down: custom(nether_world_border_warning_delay_1_16_2));
-			added(world_border_warning_reach, down: custom(nether_world_border_warning_reach_1_16_2));
+			added(initialize_world_border, down: (world_border: (v3: (x: ./x, z: ./z, old_radius: ./oldDiameter, new_radius: ./newDiameter, speed: ./speed, portalBoundary: ./portalTeleportBoundary, warning_time: ./warningTime, warning_blocks: ./warningBlocks))));
+			added(world_border_center, down: (world_border: (v2: (x: ./x, z: ./z))));
+			added(world_border_lerp_size, down: (world_border: (v1: (old_radius: ./oldDiameter, new_radius: ./newDiameter, speed: ./speed))));
+			added(world_border_size, down: (world_border: (v0: self)));
+			added(world_border_warning_delay, down: (world_border: (v4: self)));
+			added(world_border_warning_reach, down: (world_border: (v5: self)));
 			removed(transaction, up: custom(nether_transaction_1_17));
 			added(ping, down: custom(nether_ping_1_16_2));
 			added(sculk_vibration_signal, down: drop);
@@ -89,7 +89,7 @@ namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
 			added(pong, down: custom(nether_pong_1_16_2));
-			converted(teleport_confirm, up: custom(nether_teleport_confirm_1_17), down: custom(nether_teleport_confirm_1_16_2));
+			converted(teleport_confirm, up: custom(nether_teleport_confirm_1_17));
 			removed(transaction, up: custom(nether_server_transaction_1_17));
 		};
 
@@ -97,7 +97,11 @@ namespace(play) {
 			added(disableTextFiltering, up: false);
 		};
 
-		updated(packet_window_click, up: custom(nether_window_click_1_17), down: custom(nether_window_click_1_16_2));
+		updated(packet_window_click, down: custom(nether_window_click_1_16_2)) {
+			removed(action);
+			added(changedSlots, up: []);
+			renamed(item, to: cursorItem);
+		};
 		updated(packet_position, up: custom(nether_server_position_1_17), down: self);
 		updated(packet_position_look, up: custom(nether_position_look_1_17), down: self);
 		updated(packet_vehicle_move, up: custom(nether_vehicle_move_1_17), down: self);

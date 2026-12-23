@@ -34,20 +34,6 @@ pub fn nether_set_slot_1_17(
 	})
 }
 
-pub fn nether_window_items_1_17_1(
-	v: old::play_to_client_packet_window_items::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(vec![new::play_to_client_packet::Ty::WindowItems(
-		new::play_to_client_packet_window_items::Ty {
-			window_id: v.window_id,
-			state_id: 0,
-			items: v.items,
-			carried_item: Slot::False,
-		},
-	)])
-}
-
 pub fn nether_window_items_1_17(
 	v: new::play_to_client_packet_window_items::Ty,
 	cx: &mut Session,

@@ -425,28 +425,14 @@ pub fn nether_named_entity_spawn_1_16(
 	Ok(p)
 }
 
-pub fn nether_named_entity_spawn_1_15_2(
-	p: new::play_to_client_packet_named_entity_spawn::Ty,
+pub fn nether_entity_destroy(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<new::play_to_client_packet_named_entity_spawn::Ty> {
-	player(cx, TO, p.entity_id);
-	Ok(p)
-}
-
-pub fn nether_entity_destroy_1_16(
-	p: Vec<i32>,
-	cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	untrack(cx, &p);
-	Ok(vec![new::play_to_client_packet::Ty::EntityDestroy(p)])
-}
-
-pub fn nether_entity_destroy_1_15_2(
-	p: Vec<i32>,
-	cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	untrack(cx, &p);
-	Ok(vec![old::play_to_client_packet::Ty::EntityDestroy(p)])
+) -> Result<()> {
+	untrack(cx, ids);
+	Ok(())
 }
 
 pub fn nether_statistics_1_16(
@@ -537,25 +523,6 @@ fn respawn_15(
 		gamemode: v.gamemode,
 		level_type: level_type(v.is_flat),
 	})
-}
-
-pub fn nether_respawn_1_16(
-	v: old::play_to_client_packet_respawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	let name = dimension_name(v.dimension).to_owned();
-	Ok(vec![new::play_to_client_packet::Ty::Respawn(
-		new::play_to_client_packet_respawn::Ty {
-			dimension: name.clone(),
-			world_name: name,
-			hashed_seed: v.hashed_seed,
-			gamemode: v.gamemode,
-			previous_gamemode: 255,
-			is_debug: false,
-			is_flat: v.level_type == "flat",
-			copy_metadata: true,
-		},
-	)])
 }
 
 pub fn nether_respawn_1_15_2(
@@ -794,13 +761,6 @@ pub fn nether_tags_1_15_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
 
 type OpenWindow = new::play_to_client_packet_open_window::Ty;
 
-pub fn nether_open_window_1_16(mut v: OpenWindow, _cx: &mut Session) -> Result<OpenWindow> {
-	if v.inventory_type >= 20 {
-		v.inventory_type += 1;
-	}
-	Ok(v)
-}
-
 pub fn nether_open_window_1_15_2(mut v: OpenWindow, _cx: &mut Session) -> Result<OpenWindow> {
 	v.window_title = text::legacy(&v.window_title);
 	match v.inventory_type {
@@ -923,13 +883,6 @@ pub fn nether_abilities_1_15_2(
 	})
 }
 
-pub fn nether_kick_disconnect_1_16(
-	reason: String,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(vec![new::play_to_client_packet::Ty::KickDisconnect(reason)])
-}
-
 pub fn nether_kick_disconnect_1_15_2(
 	reason: String,
 	_cx: &mut Session,
@@ -937,13 +890,6 @@ pub fn nether_kick_disconnect_1_15_2(
 	Ok(vec![old::play_to_client_packet::Ty::KickDisconnect(
 		text::legacy(&reason),
 	)])
-}
-
-pub fn nether_login_disconnect_1_16(
-	reason: String,
-	_cx: &mut Session,
-) -> Result<Vec<new::login_to_client_packet::Ty>> {
-	Ok(vec![new::login_to_client_packet::Ty::Disconnect(reason)])
 }
 
 pub fn nether_login_disconnect_1_15_2(

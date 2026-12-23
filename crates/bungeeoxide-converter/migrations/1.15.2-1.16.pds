@@ -3,7 +3,7 @@ updated(slot, up: custom(nether_slot_1_16), down: custom(nether_slot_1_15_2));
 namespace(login) {
 	namespace(toClient) {
 		updated(packet) {
-			converted(disconnect, up: custom(nether_login_disconnect_1_16), down: custom(nether_login_disconnect_1_15_2));
+			converted(disconnect, down: custom(nether_login_disconnect_1_15_2));
 		};
 
 		updated(packet_success) {
@@ -17,11 +17,11 @@ namespace(play) {
 		updated(packet) {
 			removed(spawn_entity_weather, up: custom(nether_spawn_entity_weather_1_16));
 			converted(entity_equipment, up: custom(nether_entity_equipment_1_16), down: custom(nether_entity_equipment_1_15_2));
-			converted(entity_destroy, up: custom(nether_entity_destroy_1_16), down: custom(nether_entity_destroy_1_15_2));
+			hooked(entity_destroy, up: custom(nether_entity_destroy), down: custom(nether_entity_destroy));
 			converted(statistics, up: custom(nether_statistics_1_16), down: custom(nether_statistics_1_15_2));
 			converted(spawn_entity, up: custom(nether_spawn_entity_1_16), down: custom(nether_spawn_entity_1_15_2));
-			converted(respawn, up: custom(nether_respawn_1_16), down: custom(nether_respawn_1_15_2));
-			converted(kick_disconnect, up: custom(nether_kick_disconnect_1_16), down: custom(nether_kick_disconnect_1_15_2));
+			converted(respawn, up: (dimension: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, worldName: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, hashedSeed: ./hashedSeed, gamemode: ./gamemode, previousGamemode: 255, isDebug: false, isFlat: match(./levelType) { "flat" => true; _ => false; }, copyMetadata: true), down: custom(nether_respawn_1_15_2));
+			converted(kick_disconnect, down: custom(nether_kick_disconnect_1_15_2));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {
@@ -52,10 +52,12 @@ namespace(play) {
 		updated(packet_world_particles, up: custom(nether_world_particles_1_16), down: custom(nether_world_particles_1_15_2));
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_16), down: custom(nether_entity_metadata_1_15_2));
 		updated(packet_spawn_entity_living, up: custom(nether_spawn_entity_living_1_16), down: custom(nether_spawn_entity_living_1_15_2));
-		updated(packet_named_entity_spawn, up: custom(nether_named_entity_spawn_1_16), down: custom(nether_named_entity_spawn_1_15_2));
+		updated(packet_named_entity_spawn, up: custom(nether_named_entity_spawn_1_16), down: custom(nether_named_entity_spawn_1_16));
 		updated(packet_world_event, up: custom(nether_world_event_1_16), down: custom(nether_world_event_1_15_2));
 		updated(packet_tags, up: custom(nether_tags_1_16), down: custom(nether_tags_1_15_2));
-		updated(packet_open_window, up: custom(nether_open_window_1_16), down: custom(nether_open_window_1_15_2));
+		updated(packet_open_window, down: custom(nether_open_window_1_15_2)) {
+			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; });
+		};
 		updated(packet_craft_progress_bar, up: custom(nether_craft_progress_bar_1_16), down: custom(nether_craft_progress_bar_1_15_2));
 		updated(packet_entity_update_attributes, up: custom(nether_entity_update_attributes_1_16), down: custom(nether_entity_update_attributes_1_15_2));
 		updated(packet_tile_entity_data, up: custom(nether_tile_entity_data_1_16), down: custom(nether_tile_entity_data_1_15_2));

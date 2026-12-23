@@ -22,8 +22,6 @@ type Slot = v1_14::slot::Ty;
 type M14 = v1_14::entity_metadata_item::Ty;
 type E14 = v1_14::entity_metadata_items::Ty;
 type P14 = v1_14::particle_data::Ty;
-type Recipe = v1_14::play_to_client_packet_declare_recipes_items::Ty;
-
 const OLD: Version = Version::V1_14_4;
 const NEW: Version = Version::V1_15;
 const CUSTOM_STATISTICS: i32 = 69;
@@ -131,22 +129,14 @@ pub fn village_trader_metadata_1_14(
 	))])
 }
 
-pub fn village_trader_destroy_1_14_1(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client141>> {
-	forget_traders(&ids, cx);
-	Ok(vec![Client141::EntityDestroy(ids)])
-}
-
-pub fn village_trader_destroy_1_14(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client14>> {
-	forget_traders(&ids, cx);
-	Ok(vec![Client14::EntityDestroy(ids)])
-}
-
-pub fn village_recipe_1_14_1(r: Recipe, _cx: &mut Session) -> Result<Recipe> {
-	use v1_14::play_to_client_packet_declare_recipes_items_data::Ty as Data;
-	match r.data {
-		Data::MinecraftCraftingSpecialRepairitem => Err(Error::Dropped),
-		_ => Ok(r),
-	}
+pub fn village_trader_destroy(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	forget_traders(ids, cx);
+	Ok(())
 }
 
 pub fn village_digging_ack_1_14_3(
@@ -455,14 +445,14 @@ fn forget(ids: &[i32], cx: &mut Session) {
 	}
 }
 
-pub fn village_entity_destroy_1_15(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client15>> {
-	forget(&ids, cx);
-	Ok(vec![Client15::EntityDestroy(ids)])
-}
-
-pub fn village_entity_destroy_1_14_4(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client144>> {
-	forget(&ids, cx);
-	Ok(vec![Client144::EntityDestroy(ids)])
+pub fn village_entity_destroy_1_15(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	forget(ids, cx);
+	Ok(())
 }
 
 fn reset(cx: &mut Session, self_id: Option<i32>) {

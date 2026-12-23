@@ -287,13 +287,6 @@ pub fn nether_update_light_1_16_2(
 	Ok(tall::shift_light(v, tall_state(cx)))
 }
 
-pub fn nether_unload_chunk_1_17(
-	p: old::play_to_client_packet_unload_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<NewRoot>> {
-	Ok(vec![NewRoot::UnloadChunk(p)])
-}
-
 pub fn nether_unload_chunk_1_16_2(
 	p: old::play_to_client_packet_unload_chunk::Ty,
 	cx: &mut Session,
@@ -401,13 +394,6 @@ pub fn nether_teleport_confirm_1_17(
 		return Ok(vec![]);
 	}
 	Ok(vec![new::play_to_server_packet::Ty::TeleportConfirm(id)])
-}
-
-pub fn nether_teleport_confirm_1_16_2(
-	id: i32,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_server_packet::Ty>> {
-	Ok(vec![old::play_to_server_packet::Ty::TeleportConfirm(id)])
 }
 
 pub fn nether_spawn_entity_1_17(p: SpawnObject, cx: &mut Session) -> Result<Vec<NewRoot>> {
@@ -1065,43 +1051,6 @@ pub fn nether_title_1_17(
 	}])
 }
 
-pub fn nether_set_title_text_1_16_2(text: String, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Title(
-		old::play_to_client_packet_title::Ty::V0(text),
-	)])
-}
-
-pub fn nether_set_title_subtitle_1_16_2(text: String, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Title(
-		old::play_to_client_packet_title::Ty::V1(text),
-	)])
-}
-
-pub fn nether_action_bar_1_16_2(text: String, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Title(
-		old::play_to_client_packet_title::Ty::V2(text),
-	)])
-}
-
-pub fn nether_set_title_time_1_16_2(
-	t: new::play_to_client_packet_set_title_time::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Title(
-		old::play_to_client_packet_title::Ty::V3(old::play_to_client_packet_title_v3::Ty {
-			fade_in: t.fade_in,
-			stay: t.stay,
-			fade_out: t.fade_out,
-		}),
-	)])
-}
-
-pub fn nether_clear_titles_1_16_2(reset: bool, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::Title(
-		old::play_to_client_packet_title::Ty::Default(if reset { 5 } else { 4 }),
-	)])
-}
-
 pub fn nether_combat_event_1_17(
 	p: old::play_to_client_packet_combat_event::Ty,
 	_cx: &mut Session,
@@ -1122,44 +1071,6 @@ pub fn nether_combat_event_1_17(
 		}
 		C::Default(_) => return Ok(vec![]),
 	}])
-}
-
-pub fn nether_enter_combat_event_1_16_2(
-	_p: new::play_to_client_packet_enter_combat_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::CombatEvent(
-		old::play_to_client_packet_combat_event::Ty::Default(0),
-	)])
-}
-
-pub fn nether_end_combat_event_1_16_2(
-	e: new::play_to_client_packet_end_combat_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::CombatEvent(
-		old::play_to_client_packet_combat_event::Ty::V1(
-			old::play_to_client_packet_combat_event_v1::Ty {
-				duration: e.duration,
-				entity_id: e.entity_id,
-			},
-		),
-	)])
-}
-
-pub fn nether_death_combat_event_1_16_2(
-	e: new::play_to_client_packet_death_combat_event::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::CombatEvent(
-		old::play_to_client_packet_combat_event::Ty::V2(
-			old::play_to_client_packet_combat_event_v2::Ty {
-				player_id: e.player_id,
-				entity_id: e.entity_id,
-				message: e.message,
-			},
-		),
-	)])
 }
 
 pub fn nether_world_border_1_17(
@@ -1198,62 +1109,6 @@ pub fn nether_world_border_1_17(
 		W::V5(b) => NewRoot::WorldBorderWarningReach(b),
 		W::Default(_) => return Ok(vec![]),
 	}])
-}
-
-fn border(w: old::play_to_client_packet_world_border::Ty) -> Result<Vec<OldRoot>> {
-	Ok(vec![OldRoot::WorldBorder(w)])
-}
-
-pub fn nether_world_border_size_1_16_2(size: f64, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V0(size))
-}
-
-pub fn nether_world_border_lerp_size_1_16_2(
-	l: new::play_to_client_packet_world_border_lerp_size::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V1(
-		old::play_to_client_packet_world_border_v1::Ty {
-			old_radius: l.old_diameter,
-			new_radius: l.new_diameter,
-			speed: l.speed,
-		},
-	))
-}
-
-pub fn nether_world_border_center_1_16_2(
-	c: new::play_to_client_packet_world_border_center::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V2(
-		old::play_to_client_packet_world_border_v2::Ty { x: c.x, z: c.z },
-	))
-}
-
-pub fn nether_initialize_world_border_1_16_2(
-	i: new::play_to_client_packet_initialize_world_border::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V3(
-		old::play_to_client_packet_world_border_v3::Ty {
-			x: i.x,
-			z: i.z,
-			old_radius: i.old_diameter,
-			new_radius: i.new_diameter,
-			speed: i.speed,
-			portal_boundary: i.portal_teleport_boundary,
-			warning_time: i.warning_time,
-			warning_blocks: i.warning_blocks,
-		},
-	))
-}
-
-pub fn nether_world_border_warning_delay_1_16_2(t: i32, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V4(t))
-}
-
-pub fn nether_world_border_warning_reach_1_16_2(b: i32, _cx: &mut Session) -> Result<Vec<OldRoot>> {
-	border(old::play_to_client_packet_world_border::Ty::V5(b))
 }
 
 const PING_ACK: i32 = 1 << 30;
@@ -1307,20 +1162,6 @@ pub fn nether_server_transaction_1_17(
 		return Ok(vec![]);
 	}
 	Ok(vec![new::play_to_server_packet::Ty::Pong(p.action as i32)])
-}
-
-pub fn nether_window_click_1_17(
-	v: old::play_to_server_packet_window_click::Ty,
-	_cx: &mut Session,
-) -> Result<new::play_to_server_packet_window_click::Ty> {
-	Ok(new::play_to_server_packet_window_click::Ty {
-		window_id: v.window_id,
-		slot: v.slot,
-		mouse_button: v.mouse_button,
-		mode: v.mode,
-		changed_slots: vec![],
-		cursor_item: slot_up(v.item),
-	})
 }
 
 pub fn nether_window_click_1_16_2(
