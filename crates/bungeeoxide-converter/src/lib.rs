@@ -28,6 +28,8 @@ pub use generated::convert::{
 
 pub const STACK_BUDGET: usize = 512 << 10;
 
+pub const THREAD_STACK: usize = 8 << 20;
+
 pub fn convert(
 	root: Root,
 	from: Version,

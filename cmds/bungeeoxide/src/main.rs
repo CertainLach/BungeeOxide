@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bungeeoxide::{Config, serve, users};
-use bungeeoxide_converter::Version;
+use bungeeoxide_converter::{THREAD_STACK, Version};
 use clap::Parser;
 use tokio::net::TcpListener;
 
@@ -41,8 +41,15 @@ struct Opts {
 	users: Option<PathBuf>,
 }
 
-#[tokio::main]
-async fn main() -> anyhow::Result<()> {
+fn main() -> anyhow::Result<()> {
+	tokio::runtime::Builder::new_multi_thread()
+		.enable_all()
+		.thread_stack_size(THREAD_STACK)
+		.build()?
+		.block_on(run())
+}
+
+async fn run() -> anyhow::Result<()> {
 	tracing_subscriber::fmt().without_time().init();
 	let opts = Opts::parse();
 	let workspace = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/minecraft-languages");
