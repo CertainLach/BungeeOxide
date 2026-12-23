@@ -67,6 +67,16 @@ impl Range {
 	}
 }
 
+impl Range {
+	fn overlaps(&self, other: &Self) -> bool {
+		let starts_in = |a: &Self, b: &Self| match (&a.from, &b.until) {
+			(Some(from), Some(until)) => from <= until,
+			_ => true,
+		};
+		starts_in(self, other) && starts_in(other, self)
+	}
+}
+
 struct Named {
 	name: Ident,
 	range: Range,
@@ -77,6 +87,37 @@ struct Payload {
 	value: Value,
 	range: Range,
 	unions: Vec<Pattern>,
+}
+
+struct Replaced {
+	types: Vec<Value>,
+	range: Range,
+	paths: Vec<Pattern>,
+}
+
+struct Def {
+	name: Ident,
+	range: Range,
+	statement: Statement,
+}
+
+impl Def {
+	fn parse(mut statement: Statement) -> Result<Self> {
+		let Some(Value::Item(head)) = statement.items.first_mut() else {
+			bail!("not a `def`");
+		};
+		let name: Ident = head.args.arg(0, "type name")?;
+		known_args(&head.args, &["from", "until"]).with_context(|| format!("{name:?}"))?;
+		let range = Range::parse(&head.args).with_context(|| format!("{name:?}"))?;
+		head.args = ItemArgs::builder()
+			.arg(Value::new_simple_item(name.clone()))
+			.build();
+		Ok(Self {
+			name,
+			range,
+			statement,
+		})
+	}
 }
 
 enum Source {
@@ -97,7 +138,8 @@ pub struct NamedTypes {
 	named: Vec<Named>,
 	joins: Vec<Join>,
 	payloads: Vec<Payload>,
-	structs: Vec<Statement>,
+	replaced: Vec<Replaced>,
+	defs: Vec<Def>,
 	imports: Vec<Statement>,
 }
 
@@ -207,12 +249,13 @@ impl NamedTypes {
 			named: Vec::new(),
 			joins: Vec::new(),
 			payloads: Vec::new(),
-			structs: Vec::new(),
+			replaced: Vec::new(),
+			defs: Vec::new(),
 			imports: Vec::new(),
 		};
 		for s in ast::parse(text)?.statements {
 			if defined(&s).is_some() {
-				out.structs.push(s);
+				out.defs.push(Def::parse(s)?);
 				continue;
 			}
 			if is_import(&s) {
@@ -229,6 +272,16 @@ impl NamedTypes {
 					value: value.clone(),
 					range: Range::parse(&head.args)?,
 					unions: paths(&Ident::new("default"), &values)?,
+				});
+				continue;
+			}
+			if head.head_name() == Some("field") {
+				known_args(&head.args, &["from", "until"])?;
+				ensure!(!values.is_empty(), "expected `field(\"path\", ...) => type;`");
+				out.replaced.push(Replaced {
+					paths: paths(&Ident::new("field"), &[Value::List(head.args.positional().to_vec())])?,
+					types: values,
+					range: Range::parse(&head.args)?,
 				});
 				continue;
 			}
@@ -266,12 +319,21 @@ impl NamedTypes {
 					});
 				}
 				_ => bail!(
-					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];`, `default(payload) => [\"path\", ...];` or a `def`"
+					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];`, `default(payload) => [\"path\", ...];`, `field(\"path\", ...) => type;` or a `def`"
 				),
 			}
 		}
 		for join in &out.joins {
 			out.members(join)?;
+		}
+		for (i, def) in out.defs.iter().enumerate() {
+			ensure!(
+				out.defs[..i]
+					.iter()
+					.all(|d| d.name != def.name || !d.range.overlaps(&def.range)),
+				"{:?} has two `def`s for one version",
+				def.name
+			);
 		}
 		Ok(out)
 	}
@@ -282,9 +344,10 @@ impl NamedTypes {
 			return Ok(None);
 		}
 		let def = self
-			.structs
+			.defs
 			.iter()
-			.find(|s| defined(s) == Some(name.as_str()))
+			.find(|d| d.name == *name)
+			.map(|d| &d.statement)
 			.with_context(|| {
 				format!("join of {name:?} needs its `def` or `type` in the same file")
 			})?;
@@ -321,6 +384,7 @@ impl NamedTypes {
 			.chain(joined)
 			.map(|(name, p)| (name.as_str(), p))
 			.chain(self.payloads.iter().flat_map(|d| d.unions.iter().map(|p| ("default", p))))
+			.chain(self.replaced.iter().flat_map(|d| d.paths.iter().map(|p| ("field", p))))
 			.filter(|(_, p)| !p.used.get())
 			.map(|(name, p)| format!("{name}: {}", p.text))
 	}
@@ -337,6 +401,8 @@ impl NamedTypes {
 				encodings.insert(Ident::new(name), (encoding.to_owned(), true));
 			}
 		}
+		let mut used = BTreeSet::new();
+		self.replace(&version, schema, &mut used)?;
 		let mut joined = BTreeSet::new();
 		self.join(
 			&version,
@@ -354,7 +420,7 @@ impl NamedTypes {
 		)?;
 		for name in &joined {
 			ensure!(
-				encodings.contains_key(name) || self.structs.iter().any(|s| defined(s) == Some(name.as_str())),
+				encodings.contains_key(name) || self.def(&version, name).is_some(),
 				"{name:?} is joined, but no field of this version gives its encoding"
 			);
 		}
@@ -363,45 +429,93 @@ impl NamedTypes {
 			.iter()
 			.position(|s| defined(s).is_some())
 			.unwrap_or(schema.statements.len());
-		let missing = |name: &str| !schema.statements.iter().any(|s| defined(s) == Some(name));
-		let structs = self.structs.iter().filter(|s| {
-			defined(s).is_some_and(|n| joined.contains(&Ident::new(n)) && missing(n))
-		});
-		let mut seen = BTreeSet::new();
-		let types = self
-			.named
-			.iter()
-			.filter_map(|n| {
-				let (encoding, defined) = encodings.get(&n.name)?;
-				(!defined && seen.insert(&n.name)).then_some((&n.name, encoding))
-			})
-			.map(|(name, encoding)| self.definition(name, encoding))
-			.collect::<Result<Vec<_>>>()?;
-		let added = structs.cloned().chain(types).collect::<Vec<_>>();
-		let import = self.named.iter().any(|n| {
-			let given = |s: &Statement| defined(s) == Some(n.name.as_str());
-			added.iter().any(given) && self.structs.iter().any(given)
-		});
-		schema.statements.splice(at..at, added);
-		if import {
-			let last = schema.statements.iter().rposition(is_import);
-			let at = last.map_or(0, |at| at + 1);
-			schema.statements.splice(at..at, self.imports.iter().cloned());
+		let missing = |name: &Ident| {
+			!schema
+				.statements
+				.iter()
+				.any(|s| defined(s) == Some(name.as_str()))
+		};
+		let mut added: Vec<(&Ident, Statement)> = Vec::new();
+		for def in self.defs.iter().filter(|d| d.range.holds(&version)) {
+			if joined.contains(&def.name) && missing(&def.name) {
+				added.push((&def.name, def.statement.clone()));
+			}
+		}
+		for n in &self.named {
+			if let Some((encoding, false)) = encodings.get(&n.name)
+				&& added.iter().all(|(name, _)| *name != &n.name)
+			{
+				added.push((&n.name, self.definition(&version, &n.name, encoding)?));
+			}
+		}
+		for (_, s) in &added {
+			mentioned(s, &mut used);
+		}
+		loop {
+			let next = self.defs.iter().find(|d| {
+				d.range.holds(&version)
+					&& used.contains(&d.name)
+					&& missing(&d.name)
+					&& added.iter().all(|(name, _)| *name != &d.name)
+			});
+			let Some(def) = next else {
+				break;
+			};
+			mentioned(&def.statement, &mut used);
+			added.push((&def.name, def.statement.clone()));
+		}
+		schema
+			.statements
+			.splice(at..at, added.into_iter().map(|(_, s)| s));
+		for import in &self.imports {
+			bring(import, &used, schema)?;
 		}
 		Ok(())
 	}
 
-	fn definition(&self, name: &Ident, encoding: &str) -> Result<Statement> {
-		let mut given = self.structs.iter();
-		let Some(def) = given.find(|s| defined(s) == Some(name.as_str())) else {
+	fn def(&self, version: &Release, name: &Ident) -> Option<&Def> {
+		self.defs
+			.iter()
+			.find(|d| d.name == *name && d.range.holds(version))
+	}
+
+	fn replace(
+		&self,
+		version: &Release,
+		schema: &mut Block,
+		used: &mut BTreeSet<Ident>,
+	) -> Result<()> {
+		visit(schema, &mut Vec::new(), &mut Vec::new(), &mut |s, path| {
+			let mut rules = self
+				.replaced
+				.iter()
+				.filter(|r| r.range.holds(version))
+				.filter(|r| r.paths.iter().filter(|p| p.matches(path)).count() > 0);
+			let Some(rule) = rules.next() else {
+				return Ok(());
+			};
+			ensure!(
+				rules.next().is_none(),
+				"{} is given two types",
+				path.join("/")
+			);
+			s.items.truncate(1);
+			s.items.extend(rule.types.iter().cloned());
+			mentioned(s, used);
+			Ok(())
+		})
+	}
+
+	fn definition(&self, version: &Release, name: &Ident, encoding: &str) -> Result<Statement> {
+		let Some(def) = self.def(version, name) else {
 			return Ok(definition(name, encoding));
 		};
-		let own = def.items.last().and_then(plain);
+		let own = def.statement.items.last().and_then(plain);
 		ensure!(
 			own == Some(encoding),
 			"the `def` of {name:?} is not over {encoding}, which its fields are"
 		);
-		Ok(def.clone())
+		Ok(def.statement.clone())
 	}
 
 	fn join(
@@ -639,6 +753,97 @@ impl NamedTypes {
 	}
 }
 
+fn mentioned(s: &Statement, names: &mut BTreeSet<Ident>) {
+	for value in &s.items {
+		mentioned_in(value, names);
+	}
+}
+
+fn mentioned_in(value: &Value, names: &mut BTreeSet<Ident>) {
+	match value {
+		Value::Item(item) => {
+			names.extend(item.head_name().map(Ident::new));
+			for (_, value) in item.args.ordered() {
+				mentioned_in(value, names);
+			}
+			for s in &item.block.statements {
+				mentioned(s, names);
+			}
+		}
+		Value::List(values) | Value::Concat(values) => {
+			for value in values {
+				mentioned_in(value, names);
+			}
+		}
+		Value::Record(fields) | Value::PartialRecord(fields) => {
+			for (_, value) in fields {
+				mentioned_in(value, names);
+			}
+		}
+		Value::FunctionCall(name, args) => {
+			names.insert(name.clone());
+			for (_, value) in args.ordered() {
+				mentioned_in(value, names);
+			}
+		}
+		Value::Binary(_, a, b) => {
+			mentioned_in(a, names);
+			mentioned_in(b, names);
+		}
+		Value::At(_, value) => mentioned_in(value, names),
+		_ => {}
+	}
+}
+
+fn bring(import: &Statement, used: &BTreeSet<Ident>, schema: &mut Block) -> Result<()> {
+	let args = |s: &Statement| -> Option<(String, Vec<Value>)> {
+		let (module, names) = s.head()?.args.positional().split_first()?;
+		Some((module.string()?.to_owned(), names.to_vec()))
+	};
+	let (module, names) = args(import).context("expected `import(\"module\", name, ...);`")?;
+	let known: Vec<Value> = schema
+		.statements
+		.iter()
+		.filter(|s| is_import(s))
+		.filter_map(args)
+		.filter(|(m, _)| *m == module)
+		.flat_map(|(_, names)| names)
+		.collect();
+	let missing: Vec<Value> = names
+		.into_iter()
+		.filter(|n| plain(n).is_none_or(|n| used.contains(&Ident::new(n))))
+		.filter(|n| known.iter().all(|k| format!("{k:?}") != format!("{n:?}")))
+		.collect();
+	if missing.is_empty() {
+		return Ok(());
+	}
+	let own = schema
+		.statements
+		.iter_mut()
+		.find(|s| is_import(s) && args(s).is_some_and(|(m, _)| m == module));
+	if let Some(Value::Item(head)) = own.and_then(|s| s.items.first_mut()) {
+		head.args = head
+			.args
+			.positional()
+			.iter()
+			.cloned()
+			.chain(missing)
+			.fold(ItemArgs::builder(), |args, v| args.arg(v))
+			.build();
+		return Ok(());
+	}
+	let args = missing.into_iter().fold(
+		ItemArgs::builder().arg(Value::new_string(module)),
+		|args, v| args.arg(v),
+	);
+	let last = schema.statements.iter().rposition(is_import);
+	schema.statements.insert(
+		last.map_or(0, |at| at + 1),
+		Statement::simple(Item::simple_builder("import").argsb(args).build_values()),
+	);
+	Ok(())
+}
+
 fn fill(union: &mut Value, payload: &Value) -> Result<()> {
 	let Value::Item(union) = union else {
 		bail!("not a union");
@@ -812,6 +1017,50 @@ type(ItemId) => [
 		let other = types("def(GridSize) => assert(assertion: ./$value <= 10) => u8;");
 		let e = apply(&other, schema).unwrap_err();
 		assert!(e.to_string().contains("not over varint"), "{e}");
+	}
+
+	#[test]
+	fn a_field_gets_another_type() {
+		let types = NamedTypes::parse(
+			r#"
+import("specializer:minecraft_data", chunkColumn, chunkSections, palettedContainer);
+def(Biome) { nominal; } => varint;
+def(Section, until: "1.17") => container { field(states) => palettedContainer(bits: 14) => State; };
+def(Section, from: "1.18") => container { field(states) => palettedContainer(bits: 15) => State; field(biome) => Biome; };
+type(State) => ["packet_block/type"];
+field("packet_chunk/data", until: "1.14") => chunkColumn(bits: 14) => State;
+field("packet_chunk/data", from: "1.15") => chunkSections(Count: varint) => Section;
+"#,
+		)
+		.unwrap();
+		let apply = |version: &str, text: &str| {
+			let mut schema = ast::parse(text).unwrap();
+			types.apply(version, &mut schema).unwrap();
+			ast::format(&schema)
+		};
+		let schema = |import: &str, data: &str| {
+			format!(
+				"{import} def(packet_block) => container {{ field(type) => varint; }};
+				def(packet_chunk) => container {{ field(x) => i32; field(data) => {data}; }};"
+			)
+		};
+		let imported = "import(\"specializer:minecraft_data\", entityMetadataLoop);";
+		let out = [
+			apply("1.14", &schema(imported, "buffer(Count: varint)")),
+			apply("1.17", &schema("", "ByteArray")),
+			apply("1.18", &schema(imported, "ByteArray")),
+		];
+		insta::assert_snapshot!(out.join("\n---\n"));
+		for (version, once) in ["1.14", "1.17", "1.18"].into_iter().zip(&out) {
+			assert_eq!(&apply(version, once), once);
+		}
+		assert_eq!(types.unused().count(), 0);
+		let error = |text: &str| NamedTypes::parse(text).err().unwrap().to_string();
+		assert!(error("def(A, until: \"1.9\") => u8; def(A, from: \"1.9\") => u16;").contains("two `def`s"));
+		let two = NamedTypes::parse("field(\"a/x\") => u8; field(\"a/*\") => u16;").unwrap();
+		let mut schema = ast::parse("def(a) => container { field(x) => i8; };").unwrap();
+		let e = two.apply("1.9", &mut schema).unwrap_err();
+		assert!(e.to_string().contains("a/x is given two types"), "{e}");
 	}
 
 	#[test]

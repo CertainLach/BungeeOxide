@@ -1,0 +1,77 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: "out.join(\"\\n---\\n\")"
+---
+import("specializer:minecraft_data", entityMetadataLoop, chunkColumn);
+
+def(State) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(packet_block) => container {
+	field(type) => State;
+};
+
+def(packet_chunk) => container {
+	field(x) => i32;
+
+	field(data) => chunkColumn(bits: 14) => State;
+};
+
+---
+import("specializer:minecraft_data", chunkSections, palettedContainer);
+
+def(State) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(Section) => container {
+	field(states) => palettedContainer(bits: 14) => State;
+};
+
+def(packet_block) => container {
+	field(type) => State;
+};
+
+def(packet_chunk) => container {
+	field(x) => i32;
+
+	field(data) => chunkSections(Count: varint) => Section;
+};
+
+---
+import("specializer:minecraft_data", entityMetadataLoop, chunkSections, palettedContainer);
+
+def(State) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(Section) => container {
+	field(states) => palettedContainer(bits: 15) => State;
+
+	field(biome) => Biome;
+};
+
+def(Biome) {
+	nominal;
+}
+=> varint;
+
+def(packet_block) => container {
+	field(type) => State;
+};
+
+def(packet_chunk) => container {
+	field(x) => i32;
+
+	field(data) => chunkSections(Count: varint) => Section;
+};

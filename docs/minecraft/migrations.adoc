@@ -61,6 +61,23 @@ default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 ];
 ----
 
+`field` gives the fields at its paths a type, whatever they had before. The `def`s it
+needs come from the same file, for the versions their own `from` and `until` name, and so
+do the `import`s, of which a schema gets the names it uses:
+
+[source,pds]
+----
+import("specializer:minecraft_data", chunkSections, palettedContainer);
+
+def(ChunkSection, from: "1.16", until: "1.17.1") => container {
+    field(blockCount) => i16;
+    field(states) => palettedContainer(entries: 4096, bits: 15, format: "packed") => BlockState;
+};
+
+field("play::toClient::packet_map_chunk/chunkData", from: "1.16", until: "1.17.1")
+    => chunkSections(Count: varint, padded: false) => ChunkSection;
+----
+
 [source,pds]
 ----
 @!deduplicate true
@@ -263,10 +280,7 @@ several blocks; they are merged. Custom functions get `&mut crate::Session`:
 `cx.state::<T>()` keeps per-module state across packets, and `cx.send(root,
 version, packet)` queues a decoded packet for the other direction (a serverbound
 conversion answering the client, for example), which the caller converts from
-that version and delivers. `cx.send_model(root, version, model)` queues a
-carried model the same way; once the caller has given the session its versions
-with `set_versions(server, client)`, `take_outgoing` converts such models
-straight to that version, otherwise it encodes them where they were queued.
+that version and delivers.
 
 [cols="1,3"]
 |===
