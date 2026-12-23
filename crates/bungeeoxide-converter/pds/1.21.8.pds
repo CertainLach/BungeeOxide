@@ -77,6 +77,13 @@ def(AttributeId) {
 }
 => varint;
 
+def(BlockEntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ArmorTrimMaterial) => container {
 	field(assetBase) => string;
 
@@ -1340,7 +1347,7 @@ def(chunkBlockEntity) => container {
 
 	field(y) => i16;
 
-	field(type) => varint;
+	field(type) => BlockEntityType;
 
 	field(nbtData) => anonOptionalNbt;
 };
@@ -3906,7 +3913,7 @@ namespace(play) {
 		def(packet_tile_entity_data) => container {
 			field(location) => position;
 
-			field(action) => varint;
+			field(action) => BlockEntityType;
 
 			field(nbtData) => anonOptionalNbt;
 		};

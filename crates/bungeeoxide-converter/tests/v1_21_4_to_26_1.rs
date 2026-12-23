@@ -4,6 +4,7 @@ use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEntityType;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_8, v1_12_2, v1_21_4 as a, v1_21_5, v1_21_8, v1_21_9, v1_21_11, v26_1 as z,
 };
@@ -863,7 +864,7 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 2 },
 				y: 64,
-				r#type: 7,
+				r#type: BlockEntityType(7),
 				nbt_data: Some(tag(sign)),
 			}],
 			sky_light_mask: vec![],

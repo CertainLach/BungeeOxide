@@ -196,7 +196,7 @@ pub fn caves_tile_entity_nbt_down_1_17_1(
 ) -> Result<Option<Entry>> {
 	let mut tag = src.nbt_data.clone();
 	if let (
-		8,
+		BlockEntityType(8),
 		Some(Entry {
 			value: Payload::Compound(c),
 			..
@@ -214,7 +214,7 @@ fn block_entity_1_18(mut tag: Entry) -> Option<BlockEntity18> {
 		.field("id")
 		.and_then(Payload::as_str)?
 		.trim_start_matches("minecraft:");
-	let ty = block_entity_types(NEW).iter().position(|n| *n == id)? as i32;
+	let ty = RegistryKey::BlockEntityType.id_of(NEW, id)?;
 	let (bx, by, bz) = (
 		c.field("x").and_then(Payload::as_i64)?,
 		c.field("y").and_then(Payload::as_i64)?,
@@ -229,13 +229,13 @@ fn block_entity_1_18(mut tag: Entry) -> Option<BlockEntity18> {
 			z: (bz & 15) as u8,
 		},
 		y: by as i16,
-		r#type: ty,
+		r#type: BlockEntityType(ty),
 		nbt_data: Some(tag),
 	})
 }
 
 fn block_entity_down_1_17_1(x: i32, z: i32, be: BlockEntity18) -> Option<Entry> {
-	let id = *block_entity_types(NEW).get(be.r#type as usize)?;
+	let id = RegistryKey::BlockEntityType.name_of(NEW, be.r#type.0)?;
 	let mut c = match be.nbt_data.map(|e| e.value) {
 		Some(Payload::Compound(c)) => c,
 		_ => Vec::new(),
@@ -370,16 +370,15 @@ const TILE_ACTIONS: [(u8, &str); 13] = [
 pub fn caves_tile_entity_action_1_18(
 	src: &v1_17_1::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
-) -> Result<i32> {
+) -> Result<BlockEntityType> {
 	let name = TILE_ACTIONS
 		.iter()
 		.find(|(a, _)| *a == src.action)
 		.ok_or(Error::Dropped)?
 		.1;
-	block_entity_types(NEW)
-		.iter()
-		.position(|n| *n == name)
-		.map(|i| i as i32)
+	RegistryKey::BlockEntityType
+		.id_of(NEW, name)
+		.map(BlockEntityType)
 		.ok_or(Error::Dropped)
 }
 
@@ -387,9 +386,8 @@ pub fn caves_tile_entity_action_down_1_17_1(
 	src: &v1_18::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<u8> {
-	let name = block_entity_types(NEW)
-		.get(src.action as usize)
-		.copied()
+	let name = RegistryKey::BlockEntityType
+		.name_of(NEW, src.action.0)
 		.ok_or(Error::Dropped)?;
 	TILE_ACTIONS
 		.iter()

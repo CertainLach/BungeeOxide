@@ -4,6 +4,7 @@ use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEntityType;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, v1_21_5, v26_1 as x, v26_2 as y, v26_3 as z,
 };
@@ -1537,7 +1538,7 @@ fn pot_sherds_become_sides_and_back() {
 	let mut cx = Session::new();
 	let tile = |nbt: Payload| y::play_to_client_packet_tile_entity_data::Ty {
 		location: y::position::Ty { x: 1, z: 2, y: 3 },
-		action: 0,
+		action: BlockEntityType(0),
 		nbt_data: Some(Tag::new(nbt)),
 	};
 	let pot = sherd_list(&[
@@ -1583,7 +1584,7 @@ fn pot_sherds_become_sides_and_back() {
 				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "decorated_pot")),
 				components: vec![y::slot_component::Ty::BlockEntityData(
 					y::slot_component_block_entity_data::Ty {
-						r#type: 0,
+						r#type: BlockEntityType(0),
 						data: Tag::new(nbt),
 					},
 				)],

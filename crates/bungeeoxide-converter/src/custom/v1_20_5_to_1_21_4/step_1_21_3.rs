@@ -22,7 +22,6 @@ type RecipeA = a::play_to_client_packet_declare_recipes_items::Ty;
 type RecipeDataA = a::play_to_client_packet_declare_recipes_items_data::Ty;
 type Display = b::play_to_client_slot_display::Ty;
 
-const CREAKING_HEART: i32 = 10;
 const BOAT_WOODS: &[&str] = &[
 	"oak", "spruce", "birch", "jungle", "acacia", "cherry", "dark_oak", "mangrove", "bamboo",
 ];
@@ -822,7 +821,9 @@ pub fn tricky_map_chunk_1_21_3(
 ) -> Result<Vec<ClientB>> {
 	p.chunk_data = chunk(FROM, TO, &p.chunk_data)?;
 	for e in &mut p.block_entities {
-		e.r#type = block_entity_up(e.r#type);
+		e.r#type.0 = RegistryKey::BlockEntityType
+			.remap_id(FROM, TO, e.r#type.0)
+			.unwrap_or(e.r#type.0);
 	}
 	let (x, z) = (p.x, p.z);
 	if !tricky_resend_1_21_3(cx, x, z) {
@@ -866,46 +867,6 @@ pub fn tricky_respawn_1_21_3(
 ) -> Result<u8> {
 	cx.state::<Chunks>().loaded.clear();
 	Ok(src.copy_metadata)
-}
-
-fn block_entity_up(id: i32) -> i32 {
-	if id >= CREAKING_HEART { id + 1 } else { id }
-}
-
-fn block_entity_down(id: i32) -> Result<i32> {
-	match id {
-		CREAKING_HEART => Err(Error::Dropped),
-		id if id > CREAKING_HEART => Ok(id - 1),
-		id => Ok(id),
-	}
-}
-
-pub fn tricky_block_entity_1_21_3(
-	src: &a::chunk_block_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_entity_up(src.r#type))
-}
-
-pub fn tricky_block_entity_down_1_21_1(
-	src: &b::chunk_block_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_down(src.r#type)
-}
-
-pub fn tricky_tile_entity_1_21_3(
-	src: &a::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_entity_up(src.action))
-}
-
-pub fn tricky_tile_entity_down_1_21_1(
-	src: &b::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_down(src.action)
 }
 
 pub fn tricky_world_event_1_21_3(

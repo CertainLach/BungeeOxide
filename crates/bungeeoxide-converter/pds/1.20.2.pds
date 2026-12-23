@@ -72,6 +72,13 @@ def(EffectId) {
 
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
+def(BlockEntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ByteArray) => buffer(Count: varint);
 
 def(ItemSoundEvent) => container {
@@ -111,7 +118,7 @@ def(chunkBlockEntity) => container {
 
 	field(y) => i16;
 
-	field(type) => varint;
+	field(type) => BlockEntityType;
 
 	field(nbtData) => anonOptionalNbt;
 };
@@ -2394,7 +2401,7 @@ namespace(play) {
 		def(packet_tile_entity_data) => container {
 			field(location) => position;
 
-			field(action) => varint;
+			field(action) => BlockEntityType;
 
 			field(nbtData) => anonOptionalNbt;
 		};

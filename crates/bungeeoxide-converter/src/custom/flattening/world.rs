@@ -333,7 +333,7 @@ pub fn flattening_window_property_1_12_2(
 	})
 }
 
-const PAINTINGS: [&str; 26] = [
+pub(crate) const PAINTINGS: [&str; 26] = [
 	"Kebab",
 	"Aztec",
 	"Alban",

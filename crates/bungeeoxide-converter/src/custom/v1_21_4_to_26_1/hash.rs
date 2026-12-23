@@ -1,4 +1,5 @@
 use super::util::{decode, write_varint};
+use crate::custom::ids::DYES;
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as b};
 use crate::registry::session::Registries;
 use bungeeoxide_nbt::Payload;
@@ -126,25 +127,6 @@ impl Keys<'_> {
 		self.0.name(V, registry, id).map(key_str)
 	}
 }
-
-const DYES: &[&str] = &[
-	"white",
-	"orange",
-	"magenta",
-	"light_blue",
-	"yellow",
-	"lime",
-	"pink",
-	"gray",
-	"light_gray",
-	"cyan",
-	"purple",
-	"blue",
-	"brown",
-	"green",
-	"red",
-	"black",
-];
 
 const VILLAGER_TYPES: &[&str] = &[
 	"desert", "jungle", "plains", "savanna", "snow", "swamp", "taiga",

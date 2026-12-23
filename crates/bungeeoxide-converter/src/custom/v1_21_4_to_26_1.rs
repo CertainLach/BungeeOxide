@@ -9,7 +9,7 @@ mod shared;
 mod slots;
 mod tags;
 mod text;
-mod util;
+pub(super) mod util;
 mod world;
 
 mod s1_21_11;

@@ -62,57 +62,6 @@ pub fn caves_particle_down_1_18_2(
 	)
 }
 
-pub(super) const PARSERS_1_19: [&str; 48] = [
-	"brigadier:bool",
-	"brigadier:float",
-	"brigadier:double",
-	"brigadier:integer",
-	"brigadier:long",
-	"brigadier:string",
-	"minecraft:entity",
-	"minecraft:game_profile",
-	"minecraft:block_pos",
-	"minecraft:column_pos",
-	"minecraft:vec3",
-	"minecraft:vec2",
-	"minecraft:block_state",
-	"minecraft:block_predicate",
-	"minecraft:item_stack",
-	"minecraft:item_predicate",
-	"minecraft:color",
-	"minecraft:component",
-	"minecraft:message",
-	"minecraft:nbt_compound_tag",
-	"minecraft:nbt_tag",
-	"minecraft:nbt_path",
-	"minecraft:objective",
-	"minecraft:objective_criteria",
-	"minecraft:operation",
-	"minecraft:particle",
-	"minecraft:angle",
-	"minecraft:rotation",
-	"minecraft:scoreboard_slot",
-	"minecraft:score_holder",
-	"minecraft:swizzle",
-	"minecraft:team",
-	"minecraft:item_slot",
-	"minecraft:resource_location",
-	"minecraft:mob_effect",
-	"minecraft:function",
-	"minecraft:entity_anchor",
-	"minecraft:int_range",
-	"minecraft:float_range",
-	"minecraft:item_enchantment",
-	"minecraft:entity_summon",
-	"minecraft:dimension",
-	"minecraft:time",
-	"minecraft:resource_or_tag",
-	"minecraft:resource",
-	"minecraft:template_mirror",
-	"minecraft:template_rotation",
-	"minecraft:uuid",
-];
-
 pub(super) fn greedy_string() -> (&'static str, Vec<u8>) {
 	("brigadier:string", vec![2])
 }
@@ -124,11 +73,16 @@ fn parser_down(src: &v1_19::command_node_extra_node_data_v2::Ty) -> Result<(Stri
 	)?;
 	let mut at = 0;
 	let id = read_varint(&bytes, &mut at)?;
-	let (name, payload) = match PARSERS_1_19.get(id as usize) {
-		Some(name) if !name.starts_with("minecraft:template_") => (*name, bytes[at..].to_vec()),
-		_ => greedy_string(),
-	};
-	Ok((name.to_owned(), payload))
+	Ok(match RegistryKey::CommandArgumentType.name_of(NEW, id) {
+		Some(name) if name.starts_with("brigadier:") => (name.to_owned(), bytes[at..].to_vec()),
+		Some(name) if !name.starts_with("template_") => {
+			(format!("minecraft:{name}"), bytes[at..].to_vec())
+		}
+		_ => {
+			let (name, payload) = greedy_string();
+			(name.to_owned(), payload)
+		}
+	})
 }
 
 pub fn caves_parser_down_1_18_2(
@@ -155,19 +109,18 @@ pub fn caves_parser_properties_1_19(
 	src: &v1_18_2::command_node_extra_node_data_v2::Ty,
 	_cx: &mut Session,
 ) -> Result<v1_19::command_node_extra_node_data_v2_properties::Ty> {
-	let payload = encode(
-		&src.properties,
-		v1_18_2::command_node_extra_node_data_v2_properties::serialize,
-	)?;
-	let (name, payload) = match PARSERS_1_19.contains(&src.parser.as_str()) {
-		true => (src.parser.as_str(), payload),
-		false => greedy_string(),
+	let (id, payload) = match RegistryKey::CommandArgumentType.id_of(NEW, &src.parser) {
+		Some(id) => (
+			id,
+			encode(
+				&src.properties,
+				v1_18_2::command_node_extra_node_data_v2_properties::serialize,
+			)?,
+		),
+		None => (5, greedy_string().1),
 	};
 	let mut out = Vec::new();
-	write_varint(
-		&mut out,
-		PARSERS_1_19.iter().position(|p| *p == name).unwrap_or(5) as i32,
-	);
+	write_varint(&mut out, id);
 	out.extend(payload);
 	decode(
 		&out,
@@ -695,15 +648,8 @@ pub fn caves_map_chunk_down_1_18_2(
 	cx: &mut Session,
 ) -> Result<v1_18_2::play_to_client_packet_map_chunk::Ty> {
 	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), NEW, OLD)?;
-	p.block_entities = caves_chunk_entities_1_18_2(p.block_entities);
+	block_entities(NEW, OLD, &mut p.block_entities);
 	Ok(p)
-}
-
-pub fn caves_chunk_entities_1_18_2(
-	mut list: Vec<v1_19::chunk_block_entity::Ty>,
-) -> Vec<v1_19::chunk_block_entity::Ty> {
-	list.retain(|b| block_entity_type(NEW, OLD, b.r#type).is_some());
-	list
 }
 
 pub(super) fn minecart_block(

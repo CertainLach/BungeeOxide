@@ -1,3 +1,4 @@
+use crate::custom::ids::DYES;
 use crate::custom::ids::{BlockId, BlockState, LegacyBlock, packed_block, split_block};
 use crate::generated::convert::v1_7::legacy_block_id::LegacyBlockId;
 use std::collections::HashMap;
@@ -6,7 +7,7 @@ use std::sync::OnceLock;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use super::blocks::{
-	DYES, FLAT, OLD, block_of_legacy, earlier_states, later_states, legacy_of_block, new_states,
+	FLAT, OLD, block_of_legacy, earlier_states, later_states, legacy_of_block, new_states,
 	raw_of_state, state_of_raw,
 };
 use super::connect::{self, Columns, block_name, prop};

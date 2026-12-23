@@ -4,6 +4,7 @@ use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEntityType;
 use bungeeoxide_converter::generated::convert::{Root, Version, convert, v1_17_1, v1_18};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, Payload};
@@ -178,7 +179,10 @@ mod s1_18 {
 		assert_eq!(c.sky_light.len(), 2);
 		assert_eq!(c.block_light, vec![vec![0x11; 2048]]);
 		let be = &c.block_entities[0];
-		assert_eq!((be.anon.x, be.anon.z, be.y, be.r#type), (3, 5, 20, 1));
+		assert_eq!(
+			(be.anon.x, be.anon.z, be.y, be.r#type),
+			(3, 5, 20, BlockEntityType(1))
+		);
 		let d = &c.chunk_data;
 		let mut at = 0;
 		for s in 0..16 {
@@ -1040,7 +1044,7 @@ mod chain {
 		let [new::Ty::TileEntityData(t)] = out.as_slice() else {
 			panic!("{out:?}")
 		};
-		assert_eq!(t.action, 9);
+		assert_eq!(t.action, BlockEntityType(9));
 		let data = compound_of(&t.nbt_data.as_ref().unwrap().value);
 		let entity = compound_of(find(compound_of(find(data, "SpawnData")), "entity"));
 		assert_eq!(

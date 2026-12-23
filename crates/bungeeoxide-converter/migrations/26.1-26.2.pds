@@ -462,3 +462,8 @@ registry(block) {
 	added(sulfur_stairs, down: sandstone_stairs);
 	added(sulfur_wall, down: sandstone_wall);
 };
+
+registry(block_entity_type) {
+	added(potent_sulfur, down: drop);
+	removed(bed, up: drop);
+};

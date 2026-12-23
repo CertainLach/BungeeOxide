@@ -6,7 +6,7 @@ use super::text;
 use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
-use crate::custom::ids::EntityType;
+use crate::custom::ids::{BlockEntityType, EntityType};
 use crate::generated::convert::{RegistryKey, Version, v1_21_8 as a, v1_21_9 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
@@ -84,98 +84,6 @@ pub fn late_matchers_down_1_21_8(
 	})
 }
 
-const BLOCK_ENTITIES: &[&str] = &[
-	"furnace",
-	"chest",
-	"trapped_chest",
-	"ender_chest",
-	"jukebox",
-	"dispenser",
-	"dropper",
-	"sign",
-	"hanging_sign",
-	"mob_spawner",
-	"creaking_heart",
-	"piston",
-	"brewing_stand",
-	"enchanting_table",
-	"end_portal",
-	"beacon",
-	"skull",
-	"daylight_detector",
-	"hopper",
-	"comparator",
-	"banner",
-	"structure_block",
-	"end_gateway",
-	"command_block",
-	"shulker_box",
-	"bed",
-	"conduit",
-	"barrel",
-	"smoker",
-	"blast_furnace",
-	"lectern",
-	"bell",
-	"jigsaw",
-	"campfire",
-	"beehive",
-	"sculk_sensor",
-	"calibrated_sculk_sensor",
-	"sculk_catalyst",
-	"sculk_shrieker",
-	"chiseled_bookshelf",
-	"shelf",
-	"brushable_block",
-	"decorated_pot",
-	"crafter",
-	"trial_spawner",
-	"vault",
-	"test_block",
-	"test_instance_block",
-	"copper_golem_statue",
-];
-
-fn block_entity_up(v: i32) -> i32 {
-	if v >= 40 { v + 1 } else { v }
-}
-
-fn block_entity_down(v: i32) -> Result<i32> {
-	match v {
-		40 | 48.. => Err(Error::Dropped),
-		v if v > 40 => Ok(v - 1),
-		v => Ok(v),
-	}
-}
-
-pub fn late_chunk_block_entity_up_1_21_9(
-	v: &a::chunk_block_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_entity_up(v.r#type))
-}
-
-pub fn late_chunk_block_entity_down_1_21_8(
-	v: &b::chunk_block_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_down(v.r#type)
-}
-
-pub fn late_tile_entity_up_1_21_9(
-	v: &a::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(block_entity_up(v.action))
-}
-
-pub fn late_tile_entity_down_1_21_8(
-	v: &b::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_down(v.action)
-}
-
 fn tag_id(tag: &bungeeoxide_nbt::Tag) -> Option<&str> {
 	let id = tag.value.field("id").and_then(Payload::as_str)?;
 	Some(id.strip_prefix("minecraft:").unwrap_or(id))
@@ -222,9 +130,14 @@ pub fn late_block_entity_data_up_1_21_9(
 	_cx: &mut Session,
 ) -> Result<b::slot_component::Ty> {
 	let name = tag_id(&v).unwrap_or("furnace");
-	let r#type = BLOCK_ENTITIES.iter().position(|n| *n == name).unwrap_or(0) as i32;
+	let r#type = RegistryKey::BlockEntityType
+		.id_of(Version::V1_21_9, name)
+		.unwrap_or(0);
 	Ok(b::slot_component::Ty::BlockEntityData(
-		b::slot_component_block_entity_data::Ty { r#type, data: v },
+		b::slot_component_block_entity_data::Ty {
+			r#type: BlockEntityType(r#type),
+			data: v,
+		},
 	))
 }
 
@@ -233,7 +146,7 @@ pub fn late_block_entity_data_down_1_21_8(
 	_cx: &mut Session,
 ) -> Result<a::slot_component::Ty> {
 	Ok(a::slot_component::Ty::BlockEntityData(
-		match BLOCK_ENTITIES.get(v.r#type.max(0) as usize) {
+		match RegistryKey::BlockEntityType.name_of(Version::V1_21_9, v.r#type.0.max(0)) {
 			Some(name) => with_id(v.data, name),
 			None => v.data,
 		},

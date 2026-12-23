@@ -386,3 +386,7 @@ registry(block) {
 	added(heavy_core, down: wither_skeleton_skull);
 	added(vault, down: spawner);
 };
+
+registry(block_entity_type) {
+	added(vault, down: drop);
+};

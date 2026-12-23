@@ -147,3 +147,8 @@ registry(block) {
 	added(suspicious_gravel, down: gravel);
 	converted(torchflower_crop(age: 2), up: torchflower);
 };
+
+registry(block_entity_type) {
+	added(calibrated_sculk_sensor, down: drop);
+	renamed(suspicious_sand, to: brushable_block);
+};

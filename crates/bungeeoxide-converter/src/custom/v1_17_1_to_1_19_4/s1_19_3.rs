@@ -593,35 +593,12 @@ pub fn caves_section_records_down_1_19_2(
 	Ok(section_records(NEW, OLD, &src.records))
 }
 
-pub(super) fn block_entities<T>(
-	from: V,
-	to: V,
-	list: Vec<T>,
-	ty: impl Fn(&mut T) -> &mut i32,
-) -> Vec<T> {
-	list.into_iter()
-		.filter_map(|mut b| {
-			let t = ty(&mut b);
-			*t = block_entity_type(from, to, *t)?;
-			Some(b)
-		})
-		.collect()
-}
-
-pub fn caves_chunk_entities(
-	from: V,
-	to: V,
-	list: Vec<v1_19_3::chunk_block_entity::Ty>,
-) -> Vec<v1_19_3::chunk_block_entity::Ty> {
-	block_entities(from, to, list, |b| &mut b.r#type)
-}
-
 pub fn caves_map_chunk_1_19_3(
 	mut p: v1_19_2::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_map_chunk::Ty> {
 	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), OLD, NEW)?;
-	p.block_entities = block_entities(OLD, NEW, p.block_entities, |b| &mut b.r#type);
+	block_entities(OLD, NEW, &mut p.block_entities);
 	Ok(p)
 }
 
@@ -630,22 +607,8 @@ pub fn caves_map_chunk_down_1_19_2(
 	cx: &mut Session,
 ) -> Result<v1_19_2::play_to_client_packet_map_chunk::Ty> {
 	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), NEW, OLD)?;
-	p.block_entities = block_entities(NEW, OLD, p.block_entities, |b| &mut b.r#type);
+	block_entities(NEW, OLD, &mut p.block_entities);
 	Ok(p)
-}
-
-pub fn caves_tile_entity_action_1_19_3(
-	src: &v1_19_2::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_type(OLD, NEW, src.action).ok_or(Error::Dropped)
-}
-
-pub fn caves_tile_entity_action_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_tile_entity_data::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	block_entity_type(NEW, OLD, src.action).ok_or(Error::Dropped)
 }
 
 pub(super) fn spawn(

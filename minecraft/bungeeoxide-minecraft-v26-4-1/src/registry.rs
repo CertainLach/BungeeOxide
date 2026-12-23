@@ -186,6 +186,22 @@ pub use ::bungeeoxide_minecraft_v26_4::registry::SOUND_EVENT;
 
 pub use ::bungeeoxide_minecraft_v26_2::registry::ATTRIBUTE;
 
+pub use ::bungeeoxide_minecraft_v26_2::registry::BLOCK_ENTITY_TYPE;
+
+pub static GAME_RULE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
+	names: &[
+		27, 28, 36, 1162, 1163, 1432, 1431, 1732, 1752, 1785, 2840, 2881, 2922, 2925, 2972, 2977,
+		3038, 3205, 3414, 3437, 3526, 3538, 3542, 3625, 3626, 3627, 3628, 3630, 3631, 3793, 3795,
+		3796, 3936, 4185, 4187, 4188, 4189, 4343, 4381, 4398, 4425, 4518, 4540, 4593, 4615, 4616,
+		4730, 4722, 4723, 4724, 4725, 4727, 4728, 4734, 4749, 4961, 4962, 5022, 5091,
+	],
+	ids: &[
+		0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+		25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48,
+		49, 50, 51, 52, 46, 53, 54, 55, 56, 57, 58,
+	],
+};
+
 pub static WORLDGEN_BIOME_CONTENTS: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_21_11::registry::WORLDGEN_BIOME_BADLANDS),
 	(1, &::bungeeoxide_minecraft_v1_21_11::registry::WORLDGEN_BIOME_BAMBOO_JUNGLE),

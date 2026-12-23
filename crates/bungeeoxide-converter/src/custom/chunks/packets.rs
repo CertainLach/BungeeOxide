@@ -10,6 +10,7 @@ use super::formats::{
 	encode_8, encode_9, encode_14, encode_16, encode_18, inflate, size_7, size_8,
 };
 use super::model::{Biomes, BlockEntity, CELLS, Column, HeightKind, Heightmap, Light, Nibbles};
+use crate::custom::ids::BlockEntityType;
 use crate::generated::convert::{
 	Root, inspect, v1_7, v1_8, v1_9, v1_9_4, v1_14, v1_15, v1_16, v1_16_2, v1_17, v1_18, v1_20,
 	v1_20_2, v1_21_5, v1_21_6, v26_3,
@@ -183,7 +184,7 @@ pub(super) fn entities_18(cx: i32, cz: i32, list: Vec<E18>) -> Vec<BlockEntity> 
 			x: cx * 16 + b.anon.x as i32,
 			y: b.y as i32,
 			z: cz * 16 + b.anon.z as i32,
-			kind: Some(b.r#type),
+			kind: Some(b.r#type.0),
 			name: b
 				.nbt_data
 				.as_ref()
@@ -201,7 +202,7 @@ pub(super) fn list_18(list: &[BlockEntity]) -> Vec<E18> {
 				z: (b.z & 15) as u8,
 			},
 			y: b.y as i16,
-			r#type: b.kind.unwrap_or(0),
+			r#type: BlockEntityType(b.kind.unwrap_or(0)),
 			nbt_data: b.nbt.clone().map(|t| t.named(b.name.clone())),
 		})
 		.collect()
@@ -213,7 +214,7 @@ pub(super) fn entities_202(cx: i32, cz: i32, list: Vec<E202>) -> Vec<BlockEntity
 			x: cx * 16 + b.anon.x as i32,
 			y: b.y as i32,
 			z: cz * 16 + b.anon.z as i32,
-			kind: Some(b.r#type),
+			kind: Some(b.r#type.0),
 			name: String::new(),
 			nbt: b.nbt_data,
 		})
@@ -228,7 +229,7 @@ pub(super) fn list_202(list: &[BlockEntity]) -> Vec<E202> {
 				z: (b.z & 15) as u8,
 			},
 			y: b.y as i16,
-			r#type: b.kind.unwrap_or(0),
+			r#type: BlockEntityType(b.kind.unwrap_or(0)),
 			nbt_data: b.nbt.clone(),
 		})
 		.collect()

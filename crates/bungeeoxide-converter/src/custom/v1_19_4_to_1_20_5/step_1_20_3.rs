@@ -604,6 +604,8 @@ arm!(
 	new::play_to_client_packet_map_chunk::Ty,
 	|mut p, _cx| {
 		p.chunk_data = chunk_data(NEW, OLD, &p.chunk_data)?;
+		p.block_entities
+			.retain(|b| common::has_block_entity(NEW, OLD, b.r#type));
 		p
 	}
 );

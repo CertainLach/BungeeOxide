@@ -329,3 +329,8 @@ registry(block) {
 	converted(creaking_heart(active: false), up: creaking_heart(creaking_heart_state: dormant));
 	converted(creaking_heart(creaking_heart_state: awake), down: creaking_heart(active: true));
 };
+
+registry(block_entity_type) {
+	added(test_block, down: drop);
+	added(test_instance_block, down: drop);
+};

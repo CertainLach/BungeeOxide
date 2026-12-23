@@ -205,22 +205,3 @@ pub(super) fn biome_valid(id: u8) -> bool {
 		.name_of(FLAT, id.into())
 		.is_some()
 }
-
-pub(super) const DYES: [&str; 16] = [
-	"white",
-	"orange",
-	"magenta",
-	"light_blue",
-	"yellow",
-	"lime",
-	"pink",
-	"gray",
-	"light_gray",
-	"cyan",
-	"purple",
-	"blue",
-	"brown",
-	"green",
-	"red",
-	"black",
-];

@@ -143,6 +143,8 @@ pub static ENCHANTMENT_DATA: &[(u16, &Nbt)] = &[(19, &::bungeeoxide_minecraft_v1
 
 pub use ::bungeeoxide_minecraft_v1_19::registry::ENCHANTMENT;
 
+pub use ::bungeeoxide_minecraft_v1_19::registry::BLOCK_ENTITY_TYPE;
+
 pub static CHAT_TYPE_CHAT: Nbt = Nbt::Compound(&[
 	("chat", Nbt::Compound(&[
 		("translation_key", Nbt::String("chat.type.text")),
@@ -241,7 +243,7 @@ pub static CHAT_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 ];
 
 pub static CHAT_TYPE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
-	names: &[1323, 4490, 3771, 3772, 4834, 4835, 1732],
+	names: &[1339, 4572, 3831, 3832, 4932, 4933, 1756],
 	ids: &[0, 6, 2, 3, 1, 4, 5],
 };
 

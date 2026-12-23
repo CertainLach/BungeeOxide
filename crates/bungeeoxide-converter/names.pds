@@ -130,6 +130,12 @@ type(AttributeId, from: "1.20.5") => [
 	"play::toClient::packet_entity_update_attributes/properties/items/key",
 ];
 
+type(BlockEntityType, from: "1.18") => [
+	"chunkBlockEntity/type",
+	"play::toClient::packet_tile_entity_data/action",
+	"SlotComponent/block_entity_data/type",
+];
+
 default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 	"entityMetadataItem",
 	"entityMetadataEntry/value",

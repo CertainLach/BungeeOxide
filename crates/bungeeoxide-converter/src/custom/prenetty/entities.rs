@@ -1,46 +1,19 @@
 use super::c::meta_1_3_2;
 use super::d::kind;
 use super::{Kind, OldMetaItem, older, state, text};
+use crate::custom::PAINTINGS;
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3, v1_3_2, v1_4_2, v1_5_2, v1_6_4, v1_7};
 use crate::pds::convert::Result;
 use crate::session::Session;
-
-const ARTS: [&str; 25] = [
-	"Kebab",
-	"Aztec",
-	"Alban",
-	"Aztec2",
-	"Bomb",
-	"Plant",
-	"Wasteland",
-	"Pool",
-	"Courbet",
-	"Sea",
-	"Sunset",
-	"Creebet",
-	"Wanderer",
-	"Graham",
-	"Match",
-	"Bust",
-	"Stage",
-	"Void",
-	"SkullAndRoses",
-	"Fighters",
-	"Pointer",
-	"Pigscene",
-	"BurningSkull",
-	"Skeleton",
-	"DonkeyKong",
-];
 
 pub fn prenetty_painting_title_1_3_2(
 	p: &v1_4_2::play_to_client_packet_spawn_entity_painting::Ty,
 	_cx: &mut Session,
 ) -> Result<String> {
 	Ok(match p.title.as_str() {
-		t if ARTS.contains(&t) => t,
 		"Wither" => "SkullAndRoses",
+		t if PAINTINGS.contains(&t) => t,
 		_ => "Kebab",
 	}
 	.to_owned())

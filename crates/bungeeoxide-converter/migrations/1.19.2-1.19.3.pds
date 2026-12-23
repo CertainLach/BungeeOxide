@@ -118,10 +118,6 @@ namespace(play) {
 
 		updated(packet_spawn_entity, up: custom(caves_spawn_entity_1_19_3), down: custom(caves_spawn_entity_down_1_19_2));
 
-		updated(packet_tile_entity_data) {
-			converted(action, up: custom(caves_tile_entity_action_1_19_3), down: custom(caves_tile_entity_action_down_1_19_2));
-		};
-
 		updated(packet_world_particles, up: custom(caves_world_particles_1_19_3), down: custom(caves_world_particles_down_1_19_2));
 
 		updated(packet_world_event) {
@@ -313,4 +309,9 @@ registry(block) {
 	added(warped_hanging_sign, down: warped_sign);
 	added(warped_wall_hanging_sign, down: warped_wall_sign);
 	converted(instrument, down: (zombie: harp, skeleton: harp, creeper: harp, dragon: harp, wither_skeleton: harp, piglin: harp, custom_head: harp));
+};
+
+registry(block_entity_type) {
+	added(chiseled_bookshelf, down: drop);
+	added(hanging_sign, down: sign);
 };

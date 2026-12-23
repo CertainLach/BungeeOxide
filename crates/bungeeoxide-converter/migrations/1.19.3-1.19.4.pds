@@ -245,3 +245,8 @@ registry(block) {
 	added(torchflower, down: red_tulip);
 	added(torchflower_crop, down: melon_stem);
 };
+
+registry(block_entity_type) {
+	added(decorated_pot, down: drop);
+	added(suspicious_sand, down: drop);
+};

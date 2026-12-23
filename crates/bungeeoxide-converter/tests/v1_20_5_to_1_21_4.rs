@@ -5,6 +5,7 @@ use bungeeoxide_converter::generated::convert::v1_13::block_id::BlockId;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
+use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEntityType;
 use bungeeoxide_converter::generated::convert::v1_18_2::effect_id::EffectId;
 use bungeeoxide_converter::generated::convert::v1_20_5::attribute_id::AttributeId;
 use bungeeoxide_converter::generated::convert::{
@@ -558,7 +559,7 @@ fn chunks_keep_block_states() {
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 2 },
 				y: 64,
-				r#type: 1,
+				r#type: BlockEntityType(1),
 				nbt_data: None,
 			}],
 			sky_light_mask: vec![],
@@ -573,7 +574,7 @@ fn chunks_keep_block_states() {
 	let [Q::MapChunk(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(c.block_entities[0].r#type, 1);
+	assert_eq!(c.block_entities[0].r#type, BlockEntityType(1));
 	let d = &c.chunk_data;
 	let mut at = 3;
 	let n = d[at] as usize;
@@ -882,7 +883,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 1 },
 				y: 0,
-				r#type: 7,
+				r#type: BlockEntityType(7),
 				nbt_data: None,
 			}],
 			sky_light_mask: vec![],
@@ -1028,7 +1029,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 		}),
 		P::TileEntityData(a::play_to_client_packet_tile_entity_data::Ty {
 			location: pos(1, 0, 1),
-			action: 7,
+			action: BlockEntityType(7),
 			nbt_data: Some(tag(vec![])),
 		}),
 		P::SetPassengers(a::play_to_client_packet_set_passengers::Ty {

@@ -27,6 +27,7 @@ mod pds_native {
 	};
 }
 
+pub mod block_entity_type;
 pub mod chunk_block_entity;
 pub mod chunk_block_entity_anon;
 pub mod chunk_block_entity_array_inline_varint;
@@ -47,6 +48,7 @@ pub mod play;
 pub mod registry;
 pub mod status;
 
+pub use self::block_entity_type::BlockEntityType;
 pub use self::block_id::Ty as BlockId;
 pub use self::block_state::Ty as BlockState;
 pub use self::byte_array::Ty as ByteArray;

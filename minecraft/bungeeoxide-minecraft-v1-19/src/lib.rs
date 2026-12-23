@@ -74,6 +74,7 @@ pub mod play;
 pub mod registry;
 pub mod status;
 
+pub use self::block_entity_type::Ty as BlockEntityType;
 pub use self::block_id::Ty as BlockId;
 pub use self::block_state::Ty as BlockState;
 pub use self::byte_array::Ty as ByteArray;
@@ -147,5 +148,6 @@ pub use ::bungeeoxide_minecraft_v1_14::entity_type;
 pub use ::bungeeoxide_minecraft_v1_14::minecraft_smelting_format;
 pub use ::bungeeoxide_minecraft_v1_14::position;
 pub use ::bungeeoxide_minecraft_v1_14::tags_value_array_inline_varint as tags;
+pub use ::bungeeoxide_minecraft_v1_18::block_entity_type;
 pub use ::bungeeoxide_minecraft_v1_18::chunk_block_entity;
 pub use ::bungeeoxide_minecraft_v1_18_2::effect_id;

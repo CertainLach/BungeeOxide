@@ -52,6 +52,25 @@ pub fn retag<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	decode(&out, de).map(Some)
 }
 
+pub fn arms<T, E: std::fmt::Debug>(
+	de: impl Fn(&mut Input) -> crate::pds::Result<T, E>,
+	name: fn(&T) -> &'static str,
+) -> Vec<&'static str> {
+	(0..)
+		.map_while(|tag| {
+			let mut bytes = Vec::new();
+			write_varint(&mut bytes, tag);
+			bytes.resize(bytes.len() + 64, 0);
+			de(&mut Input::new(&bytes)).ok().map(|v| name(&v))
+		})
+		.take_while(|name| *name != "default")
+		.collect()
+}
+
+pub fn tag(types: &[&str], name: &str) -> Option<i32> {
+	types.iter().position(|n| *n == name).map(|i| i as i32)
+}
+
 pub fn read_varint(data: &[u8], at: &mut usize) -> Result<i32> {
 	let mut v: u32 = 0;
 	for shift in (0..35).step_by(7) {

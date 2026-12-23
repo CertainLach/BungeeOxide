@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub struct ChunkBlockEntity<'i> {
 	pub anon: super::super::ChunkBlockEntityAnon,
 	pub y: ::bungeeoxide_minecraft_root::I16,
-	pub r#type: ::bungeeoxide_minecraft_root::Varint,
+	pub r#type: ::bungeeoxide_minecraft_v1_18::BlockEntityType,
 	pub nbt_data: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
 }
 
@@ -31,7 +31,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ChunkBlockEntity) -> Ty<'i> {
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
 	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
 	Ok(())
 }
@@ -40,7 +40,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(4)?;
 	let f_ANON = super::super::chunk_block_entity_anon::deserialize_bytes(input)?;
 	let f_y = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_type = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
 	let f_nbtData =
 		::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -54,7 +54,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	super::super::chunk_block_entity_anon::size_of_bytes(&_0.anon)
 		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.nbt_data)
 }
 

@@ -28,6 +28,9 @@ export const LISTS: List[] = [
 	{ name: "enchantment", kind: "enchantments", until: "1.20.5" },
 	{ name: "worldgen/biome", kind: "biomes", until: "1.16.1" },
 	{ name: "attribute", kind: "attributes", from: "1.20.5" },
+	{ name: "block_entity_type", kind: "block_entities", from: "1.18" },
+	{ name: "command_argument_type", kind: "parsers", from: "1.19", until: "1.19" },
+	{ name: "game_rule", kind: "game_rules", from: "26.4.1" },
 ];
 
 const DATA = ["entity_type", "particle_type", "enchantment", "item", "object", "attribute"];

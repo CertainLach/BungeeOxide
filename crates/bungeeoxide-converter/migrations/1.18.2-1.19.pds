@@ -365,3 +365,8 @@ registry(block) {
 	added(stripped_mangrove_wood, down: stripped_acacia_wood);
 	added(verdant_froglight, down: sea_lantern);
 };
+
+registry(block_entity_type) {
+	added(sculk_catalyst, down: drop);
+	added(sculk_shrieker, down: drop);
+};

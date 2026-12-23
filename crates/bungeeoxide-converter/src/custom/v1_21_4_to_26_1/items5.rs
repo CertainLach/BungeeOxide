@@ -1,9 +1,8 @@
 use super::remap;
 use super::text;
-use super::util::{decode, recode, retag, write_varint};
+use super::util::{arms, recode, retag, tag};
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
-use crate::pds::Input;
 use crate::pds::convert::{Error, Result};
 use b::slot_component_type::Ty as Hidden;
 use bungeeoxide_nbt::{Payload, Tag};
@@ -244,24 +243,6 @@ static NEW_TYPES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
 		b::slot_component_type::name,
 	)
 });
-
-fn arms<T, E: std::fmt::Debug>(
-	de: impl Fn(&mut Input) -> crate::pds::Result<T, E>,
-	name: fn(&T) -> &'static str,
-) -> Vec<&'static str> {
-	(0..)
-		.map_while(|tag| {
-			let mut bytes = Vec::new();
-			write_varint(&mut bytes, tag);
-			decode(&bytes, &de).ok().map(|v| name(&v))
-		})
-		.take_while(|name| *name != "default")
-		.collect()
-}
-
-fn tag(types: &[&str], name: &str) -> Option<i32> {
-	types.iter().position(|n| *n == name).map(|i| i as i32)
-}
 
 fn component_up(c: &a::slot_component::Ty) -> Result<Option<b::slot_component::Ty>> {
 	retag(

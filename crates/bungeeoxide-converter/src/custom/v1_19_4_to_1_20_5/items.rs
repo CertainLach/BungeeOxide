@@ -1,6 +1,6 @@
 use super::common::{decode, effect_name};
 use super::text;
-use crate::custom::ids::{AttributeId, EffectId, ItemId, PotionId};
+use crate::custom::ids::{AttributeId, DYES, EffectId, ItemId, PotionId};
 use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_20_2 as legacy, v1_20_5 as new};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
@@ -1042,22 +1042,3 @@ pub fn block_entity_1_20_5(kind: &str, c: &mut Vec<Entry>) {
 		_ => {}
 	}
 }
-
-pub const DYES: &[&str] = &[
-	"white",
-	"orange",
-	"magenta",
-	"light_blue",
-	"yellow",
-	"lime",
-	"pink",
-	"gray",
-	"light_gray",
-	"cyan",
-	"purple",
-	"blue",
-	"brown",
-	"green",
-	"red",
-	"black",
-];

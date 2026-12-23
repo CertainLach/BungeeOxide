@@ -9,10 +9,6 @@ updated(ItemBlockPredicate) {
 
 updated(packet_common_add_resource_pack, down: custom(late_resource_pack_down_1_21_8));
 
-updated(chunkBlockEntity) {
-	converted(type, up: custom(late_chunk_block_entity_up_1_21_9), down: custom(late_chunk_block_entity_down_1_21_8));
-};
-
 updated(Particle) {
 	added(copper_fire_flame, down: soul_fire_flame);
 	converted(dragon_breath, up: 1.0, down: ());
@@ -218,10 +214,6 @@ namespace(play) {
 
 		updated(packet_entity_metadata) {
 			converted(entityId, up: custom(late_meta_entity_up_1_21_9), down: custom(late_meta_entity_down_1_21_8));
-		};
-
-		updated(packet_tile_entity_data) {
-			converted(action, up: custom(late_tile_entity_up_1_21_9), down: custom(late_tile_entity_down_1_21_8));
 		};
 
 		updated(packet_initialize_world_border) {
@@ -478,4 +470,9 @@ registry(block) {
 	added(weathered_copper_lantern, down: soul_lantern);
 	added(weathered_lightning_rod, down: lightning_rod);
 	renamed(chain, to: iron_chain);
+};
+
+registry(block_entity_type) {
+	added(copper_golem_statue, down: drop);
+	added(shelf, down: drop);
 };

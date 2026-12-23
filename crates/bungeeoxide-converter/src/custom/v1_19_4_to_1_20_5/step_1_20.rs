@@ -355,18 +355,6 @@ pub fn trails_feature_flags_1_20_to_1_19_4(
 	Ok(vec![ClientOld::FeatureFlags(p)])
 }
 
-pub(super) fn block_entity_type(from: Version, to: Version, t: i32) -> Option<i32> {
-	match (from, to) {
-		(OLD, NEW) => Some(if t >= 35 { t + 1 } else { t }),
-		(NEW, OLD) => match t {
-			35 => None,
-			t if t > 35 => Some(t - 1),
-			t => Some(t),
-		},
-		_ => Some(t),
-	}
-}
-
 fn empty_line() -> Payload {
 	Payload::String(r#"{"text":""}"#.to_owned())
 }
@@ -426,38 +414,31 @@ pub(super) fn sign_1_20_to_1_19_4(c: &mut Vec<Entry>) {
 	}
 }
 
-fn block_entity_nbt(from: Version, to: Version, kind: i32, nbt: &mut Option<Entry>) {
+pub fn trails_block_entity_nbt_1_20(kind: i32, nbt: &mut Option<Entry>, up: bool) {
+	let sign = matches!(
+		RegistryKey::BlockEntityType.name_of(OLD, kind),
+		Some("sign" | "hanging_sign")
+	);
 	if let Some(Entry {
 		value: Payload::Compound(c),
 		..
 	}) = nbt
+		&& sign
 	{
-		match (from, to, kind) {
-			(OLD, NEW, 7 | 8) => sign_1_19_4_to_1_20(c),
-			(NEW, OLD, 7 | 8) => sign_1_20_to_1_19_4(c),
-			_ => {}
+		match up {
+			true => sign_1_19_4_to_1_20(c),
+			false => sign_1_20_to_1_19_4(c),
 		}
 	}
 }
 
-pub fn trails_chunk_entities_1_20(
-	list: Vec<new::chunk_block_entity::Ty>,
-	up: bool,
-) -> Vec<new::chunk_block_entity::Ty> {
+fn block_entities(up: bool, list: &mut Vec<new::chunk_block_entity::Ty>) {
 	let (from, to) = if up { (OLD, NEW) } else { (NEW, OLD) };
-	list.into_iter()
-		.filter_map(|mut b| {
-			let kind = block_entity_type(from, to, b.r#type)?;
-			block_entity_nbt(
-				from,
-				to,
-				if up { b.r#type.min(kind) } else { b.r#type },
-				&mut b.nbt_data,
-			);
-			b.r#type = kind;
-			Some(b)
-		})
-		.collect()
+	list.retain_mut(|b| {
+		trails_block_entity_nbt_1_20(b.r#type.0, &mut b.nbt_data, up);
+		let id = RegistryKey::BlockEntityType.remap_id(from, to, b.r#type.0);
+		id.map(|id| b.r#type.0 = id).is_some()
+	});
 }
 
 fn map_chunk(
@@ -475,7 +456,8 @@ fn map_chunk(
 		biomes: None,
 	};
 	let chunk_data = super::chunk::sections(&p.chunk_data, &remap, from, known)?;
-	let block_entities = trails_chunk_entities_1_20(p.block_entities, (from, to) == (OLD, NEW));
+	let mut block_entities = p.block_entities;
+	self::block_entities((from, to) == (OLD, NEW), &mut block_entities);
 	Ok(new::play_to_client_packet_map_chunk::Ty {
 		x: p.x,
 		z: p.z,
@@ -521,7 +503,8 @@ pub fn trails_map_chunk_1_20_to_1_19_4(
 		NEW,
 		crate::custom::caves_known_sections(cx),
 	)?;
-	let block_entities = trails_chunk_entities_1_20(p.block_entities, false);
+	let mut block_entities = p.block_entities;
+	self::block_entities(false, &mut block_entities);
 	Ok(vec![ClientOld::MapChunk(
 		old::play_to_client_packet_map_chunk::Ty {
 			x: p.x,
@@ -594,8 +577,10 @@ pub fn trails_tile_entity_data_1_19_4_to_1_20(
 	mut p: old::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client>> {
-	block_entity_nbt(OLD, NEW, p.action, &mut p.nbt_data);
-	p.action = block_entity_type(OLD, NEW, p.action).ok_or(Error::Dropped)?;
+	trails_block_entity_nbt_1_20(p.action.0, &mut p.nbt_data, true);
+	p.action.0 = RegistryKey::BlockEntityType
+		.remap_id(OLD, NEW, p.action.0)
+		.ok_or(Error::Dropped)?;
 	Ok(vec![Client::TileEntityData(p)])
 }
 
@@ -603,8 +588,10 @@ pub fn trails_tile_entity_data_1_20_to_1_19_4(
 	mut p: new::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	block_entity_nbt(NEW, OLD, p.action, &mut p.nbt_data);
-	p.action = block_entity_type(NEW, OLD, p.action).ok_or(Error::Dropped)?;
+	trails_block_entity_nbt_1_20(p.action.0, &mut p.nbt_data, false);
+	p.action.0 = RegistryKey::BlockEntityType
+		.remap_id(NEW, OLD, p.action.0)
+		.ok_or(Error::Dropped)?;
 	Ok(vec![ClientOld::TileEntityData(p)])
 }
 

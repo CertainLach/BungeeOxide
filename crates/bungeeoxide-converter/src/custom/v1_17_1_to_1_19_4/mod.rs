@@ -3,8 +3,8 @@ use std::collections::{HashMap, HashSet};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
 use super::chat_types;
-use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1};
+use crate::custom::ids::{BlockEntityType, ItemId};
+use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1, v1_18};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -548,72 +548,11 @@ fn put_registry(codec: &mut Entry, version: V, name: &str) -> Result<()> {
 	Ok(())
 }
 
-fn block_entity_types(version: V) -> Vec<&'static str> {
-	let mut v = vec![
-		"furnace",
-		"chest",
-		"trapped_chest",
-		"ender_chest",
-		"jukebox",
-		"dispenser",
-		"dropper",
-		"sign",
-		"mob_spawner",
-		"piston",
-		"brewing_stand",
-		"enchanting_table",
-		"end_portal",
-		"beacon",
-		"skull",
-		"daylight_detector",
-		"hopper",
-		"comparator",
-		"banner",
-		"structure_block",
-		"end_gateway",
-		"command_block",
-		"shulker_box",
-		"bed",
-		"conduit",
-		"barrel",
-		"smoker",
-		"blast_furnace",
-		"lectern",
-		"bell",
-		"jigsaw",
-		"campfire",
-		"beehive",
-		"sculk_sensor",
-	];
-	if version >= V::V1_19 {
-		v.extend(["sculk_catalyst", "sculk_shrieker"]);
-	}
-	if version >= V::V1_19_3 {
-		v.insert(8, "hanging_sign");
-		v.push("chiseled_bookshelf");
-	}
-	if version >= V::V1_19_4 {
-		v.extend(["suspicious_sand", "decorated_pot"]);
-	}
-	v
-}
-
-fn block_entity_fallback(name: &str) -> &str {
-	match name {
-		"hanging_sign" => "sign",
-		"chiseled_bookshelf" | "decorated_pot" | "suspicious_sand" => "",
-		other => other,
-	}
-}
-
-fn block_entity_type(from: V, to: V, id: i32) -> Option<i32> {
-	let name = *block_entity_types(from).get(id as usize)?;
-	let types = block_entity_types(to);
-	types
-		.iter()
-		.position(|n| *n == name)
-		.or_else(|| types.iter().position(|n| *n == block_entity_fallback(name)))
-		.map(|i| i as i32)
+fn block_entities(from: V, to: V, list: &mut Vec<v1_18::chunk_block_entity::Ty>) {
+	list.retain_mut(|b| {
+		let id = RegistryKey::BlockEntityType.remap_id(from, to, b.r#type.0);
+		id.map(|id| b.r#type.0 = id).is_some()
+	});
 }
 
 fn chat_text(text: &str) -> String {

@@ -74,10 +74,6 @@ updated(ItemBlockPredicate) {
 
 updated(ItemSoundHolder, up: custom(tricky_sound_1_21_3), down: custom(tricky_sound_down_1_21_1));
 
-updated(chunkBlockEntity) {
-	converted(type, up: custom(tricky_block_entity_1_21_3), down: custom(tricky_block_entity_down_1_21_1));
-};
-
 updated(entityMetadataEntry) {
 	converted(key, up: custom(tricky_meta_key_1_21_3), down: custom(tricky_meta_key_down_1_21_1));
 	updated(value) {
@@ -218,10 +214,6 @@ namespace(play) {
 		};
 
 		updated(packet_unload_chunk, up: custom(tricky_unload_chunk_1_21_3));
-
-		updated(packet_tile_entity_data) {
-			converted(action, up: custom(tricky_tile_entity_1_21_3), down: custom(tricky_tile_entity_down_1_21_1));
-		};
 
 		updated(packet_world_event) {
 			converted(data, up: custom(tricky_world_event_1_21_3), down: custom(tricky_world_event_down_1_21_1));
@@ -418,4 +410,8 @@ registry(block) {
 	added(potted_pale_oak_sapling, down: potted_birch_sapling);
 	added(stripped_pale_oak_log, down: stripped_birch_log);
 	added(stripped_pale_oak_wood, down: stripped_birch_wood);
+};
+
+registry(block_entity_type) {
+	added(creaking_heart, down: drop);
 };

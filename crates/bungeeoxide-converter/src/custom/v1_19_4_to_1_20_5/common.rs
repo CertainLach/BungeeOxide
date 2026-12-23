@@ -1,5 +1,5 @@
 use crate::Session;
-use crate::custom::ids::ItemId;
+use crate::custom::ids::{BlockEntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -316,4 +316,10 @@ pub fn meta_key(
 pub fn effect_name(version: Version, id: i32) -> Option<String> {
 	let name = RegistryKey::MobEffect.name_of(version, id)?;
 	Some(format!("minecraft:{name}"))
+}
+
+pub fn has_block_entity(from: Version, to: Version, ty: BlockEntityType) -> bool {
+	RegistryKey::BlockEntityType
+		.remap_id(from, to, ty.0)
+		.is_some()
 }

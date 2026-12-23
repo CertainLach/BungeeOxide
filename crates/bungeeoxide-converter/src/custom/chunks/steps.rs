@@ -11,8 +11,10 @@ use super::packets::{
 use super::tables::{settle, step_table};
 use crate::Session;
 use crate::custom as m;
-use crate::generated::convert::{Carrier, Version, v1_17, v1_20_2, v1_21_3};
+use crate::generated::convert::{Carrier, RegistryKey, Version, v1_17, v1_20_2, v1_21_3};
 use crate::pds::convert::{Error, Result};
+
+use bungeeoxide_nbt::Tag;
 
 type Modern = v1_20_2::chunk_block_entity::Ty;
 
@@ -230,20 +232,12 @@ fn entities(a: Version, b: Version, col: &mut Column, cx: &mut Session) -> Resul
 			col.entities =
 				named_entities(m::caves_block_entities_1_17_1(x, z, list_18(&col.entities)))
 		}
-		(Version::V1_19, Version::V1_18_2) => {
-			col.entities = entities_18(x, z, m::caves_chunk_entities_1_18_2(list_18(&col.entities)))
-		}
-		(Version::V1_19_2, Version::V1_19_3)
-		| (Version::V1_19_3, Version::V1_19_2)
-		| (Version::V1_19_4, Version::V1_19_3) => {
-			col.entities = entities_18(x, z, m::caves_chunk_entities(a, b, list_18(&col.entities)));
-		}
 		(Version::V1_19_4, Version::V1_20) | (Version::V1_20, Version::V1_19_4) => {
-			col.entities = entities_18(
-				x,
-				z,
-				m::trails_chunk_entities_1_20(list_18(&col.entities), up),
-			)
+			for e in col.entities.iter_mut() {
+				let mut nbt = e.nbt.take().map(|t| t.named(e.name.clone()));
+				m::trails_block_entity_nbt_1_20(e.kind.unwrap_or(0), &mut nbt, up);
+				e.nbt = nbt.map(Tag::from);
+			}
 		}
 		(Version::V1_20, Version::V1_20_2) | (Version::V1_20_2, Version::V1_20) => {
 			col.entities.iter_mut().for_each(|e| e.name.clear())
@@ -253,23 +247,11 @@ fn entities(a: Version, b: Version, col: &mut Column, cx: &mut Session) -> Resul
 				m::trails_chunk_entity_nbt_1_20_5(e.kind.unwrap_or(0), &mut e.nbt, up);
 			}
 		}
-		(Version::V1_21_1, Version::V1_21_3) => each_modern(col, cx, |e, t, cx| {
-			Ok(e.kind = Some(m::tricky_block_entity_1_21_3(t, cx)?))
-		})?,
-		(Version::V1_21_3, Version::V1_21_1) => each_modern(col, cx, |e, t, cx| {
-			Ok(e.kind = Some(m::tricky_block_entity_down_1_21_1(t, cx)?))
-		})?,
 		(Version::V1_21_4, Version::V1_21_5) => each_modern(col, cx, |e, t, cx| {
 			Ok(e.nbt = m::late_chunk_block_entity_up_1_21_5(t, cx)?)
 		})?,
 		(Version::V1_21_5, Version::V1_21_4) => each_modern(col, cx, |e, t, cx| {
 			Ok(e.nbt = m::late_chunk_block_entity_down_1_21_4(t, cx)?)
-		})?,
-		(Version::V1_21_8, Version::V1_21_9) => each_modern(col, cx, |e, t, cx| {
-			Ok(e.kind = Some(m::late_chunk_block_entity_up_1_21_9(t, cx)?))
-		})?,
-		(Version::V1_21_9, Version::V1_21_8) => each_modern(col, cx, |e, t, cx| {
-			Ok(e.kind = Some(m::late_chunk_block_entity_down_1_21_8(t, cx)?))
 		})?,
 		(Version::V26_2, Version::V26_3) | (Version::V26_3, Version::V26_2) => {
 			for nbt in col.entities.iter_mut().filter_map(|e| e.nbt.as_mut()) {
@@ -280,6 +262,12 @@ fn entities(a: Version, b: Version, col: &mut Column, cx: &mut Session) -> Resul
 			}
 		}
 		_ => {}
+	}
+	if a.min(b) >= Version::V1_18 {
+		col.entities.retain_mut(|e| {
+			e.kind = RegistryKey::BlockEntityType.remap_id(a, b, e.kind.unwrap_or(0));
+			e.kind.is_some()
+		});
 	}
 	Ok(())
 }

@@ -407,3 +407,8 @@ registry(block) {
 	added(weathered_copper_trapdoor, down: iron_trapdoor);
 	renamed(grass, to: short_grass);
 };
+
+registry(block_entity_type) {
+	added(crafter, down: drop);
+	added(trial_spawner, down: drop);
+};

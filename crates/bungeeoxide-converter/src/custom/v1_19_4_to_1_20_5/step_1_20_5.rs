@@ -4,12 +4,15 @@ use super::common::{
 use super::items::{self, non_empty, to_components, to_legacy};
 use super::step_1_20::{object_data, record, tag_entries, world_event_data};
 use crate::Session;
+use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
+use crate::custom::v1_21_4_to_26_1::util::{arms, tag};
 use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
+use std::sync::LazyLock;
 
 const OLD: Version = Version::V1_20_3;
 const NEW: Version = Version::V1_20_5;
@@ -1204,11 +1207,7 @@ pub fn trails_world_particles_1_20_5_to_1_20_3(
 }
 
 fn block_entity_name(kind: i32) -> Option<&'static str> {
-	match kind {
-		15 => Some("skull"),
-		19 => Some("banner"),
-		_ => None,
-	}
+	RegistryKey::BlockEntityType.name_of(NEW, kind)
 }
 
 pub fn trails_chunk_entity_nbt_1_20_5(kind: i32, nbt: &mut Option<Tag>, up: bool) {
@@ -1272,7 +1271,7 @@ arm!(
 	|mut p, _cx| {
 		p.chunk_data = chunk_data(OLD, NEW, &p.chunk_data)?;
 		for b in &mut p.block_entities {
-			block_entity_up(b.r#type, &mut b.nbt_data);
+			block_entity_up(b.r#type.0, &mut b.nbt_data);
 		}
 		p
 	}
@@ -1285,8 +1284,10 @@ arm!(
 	new::play_to_client_packet_map_chunk::Ty,
 	|mut p, _cx| {
 		p.chunk_data = chunk_data(NEW, OLD, &p.chunk_data)?;
+		p.block_entities
+			.retain(|b| common::has_block_entity(NEW, OLD, b.r#type));
 		for b in &mut p.block_entities {
-			block_entity_down(b.r#type, &mut b.nbt_data);
+			block_entity_down(b.r#type.0, &mut b.nbt_data);
 		}
 		p
 	}
@@ -1298,7 +1299,7 @@ arm!(
 	TileEntityData,
 	old::play_to_client_packet_tile_entity_data::Ty,
 	|mut p, _cx| {
-		block_entity_up(p.action, &mut p.nbt_data);
+		block_entity_up(p.action.0, &mut p.nbt_data);
 		if p.nbt_data.is_none() {
 			p.nbt_data = Some(Tag::new(Payload::Compound(vec![])));
 		}
@@ -1312,7 +1313,10 @@ arm!(
 	TileEntityData,
 	new::play_to_client_packet_tile_entity_data::Ty,
 	|mut p, _cx| {
-		block_entity_down(p.action, &mut p.nbt_data);
+		if !common::has_block_entity(NEW, OLD, p.action) {
+			return Err(Error::Dropped);
+		}
+		block_entity_down(p.action.0, &mut p.nbt_data);
 		p
 	}
 );
@@ -1372,33 +1376,6 @@ arm!(
 object_data!(trails_object_data_1_20_3_to_1_20_5, old, OLD, NEW);
 object_data!(trails_object_data_1_20_5_to_1_20_3, new, NEW, OLD);
 
-const RECIPE_TYPES: &[&str] = &[
-	"crafting_shaped",
-	"crafting_shapeless",
-	"crafting_special_armordye",
-	"crafting_special_bookcloning",
-	"crafting_special_mapcloning",
-	"crafting_special_mapextending",
-	"crafting_special_firework_rocket",
-	"crafting_special_firework_star",
-	"crafting_special_firework_star_fade",
-	"crafting_special_tippedarrow",
-	"crafting_special_bannerduplicate",
-	"crafting_special_banneraddpattern",
-	"crafting_special_shielddecoration",
-	"crafting_special_shulkerboxcoloring",
-	"crafting_special_suspiciousstew",
-	"crafting_special_repairitem",
-	"smelting",
-	"blasting",
-	"smoking",
-	"campfire_cooking",
-	"stonecutting",
-	"smithing_transform",
-	"smithing_trim",
-	"crafting_decorated_pot",
-];
-
 fn up_list(v: Vec<old::slot::Ty>) -> Vec<Slot> {
 	v.into_iter()
 		.map(to_components)
@@ -1432,12 +1409,20 @@ fn smelting_down(s: new::minecraft_smelting_format::Ty) -> old::minecraft_smelti
 	}
 }
 
+static RECIPES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
+	arms(
+		new::play_to_client_packet_declare_recipes_items_data::deserialize,
+		new::play_to_client_packet_declare_recipes_items_data::name,
+	)
+});
+
 fn recipe_up(
 	r: old::play_to_client_packet_declare_recipes_items::Ty,
 ) -> Result<Option<new::play_to_client_packet_declare_recipes_items::Ty>> {
 	use new::play_to_client_packet_declare_recipes_items_data::Ty as N;
 	use old::play_to_client_packet_declare_recipes_items_data::Ty as O;
-	let Some(id) = RECIPE_TYPES.iter().position(|t| *t == strip(&r.r#type)) else {
+	let name = old::play_to_client_packet_declare_recipes_items_data::name(&r.data);
+	let Some(id) = tag(&RECIPES, name) else {
 		return Ok(None);
 	};
 	let data = match r.data {
@@ -1479,7 +1464,7 @@ fn recipe_up(
 		O::Default(_) => return Ok(None),
 		simple => {
 			let mut b = Vec::new();
-			varint(&mut b, id as i32);
+			varint(&mut b, id);
 			b.extend(encode(&simple, old::play_to_client_packet_declare_recipes_items_data::serialize)?);
 			decode(&b, |i| new::play_to_client_packet_declare_recipes_items_data::deserialize(i))?
 		}
@@ -1499,9 +1484,9 @@ fn recipe_down(
 		&r.data,
 		new::play_to_client_packet_declare_recipes_items_data::serialize,
 	)?;
-	let (id, payload) = read_varint(&bytes)?;
-	let Some(kind) = RECIPE_TYPES
-		.get(id as usize)
+	let (_, payload) = read_varint(&bytes)?;
+	let Some(kind) = new::play_to_client_packet_declare_recipes_items_data::name(&r.data)
+		.strip_prefix("minecraft_")
 		.map(|t| format!("minecraft:{t}"))
 	else {
 		return Ok(None);
@@ -1687,7 +1672,7 @@ fn swag(entity: i32, item: &Slot) -> Result<ClientOld> {
 		Slot::Default(_, d) => RegistryKey::Item
 			.name_of(NEW, d.item_id.0)
 			.and_then(|n| n.strip_suffix("_carpet"))
-			.and_then(|c| items::DYES.iter().position(|d| *d == c))
+			.and_then(|c| DYES.iter().position(|d| *d == c))
 			.map_or(-1, |i| i as i32),
 		_ => -1,
 	};

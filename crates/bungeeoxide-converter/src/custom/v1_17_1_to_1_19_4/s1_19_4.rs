@@ -1,7 +1,7 @@
 use super::chunk;
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::s1_19::{dropped_keys, minecart_block, section_records, world_event, world_particles};
-use super::s1_19_3::{block_entities, spawn};
+use super::s1_19_3::spawn;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
 
@@ -414,7 +414,7 @@ pub fn caves_map_chunk_down_1_19_3(
 	cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_map_chunk::Ty> {
 	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), NEW, OLD)?;
-	p.block_entities = block_entities(NEW, OLD, p.block_entities, |b| &mut b.r#type);
+	block_entities(NEW, OLD, &mut p.block_entities);
 	Ok(p)
 }
 

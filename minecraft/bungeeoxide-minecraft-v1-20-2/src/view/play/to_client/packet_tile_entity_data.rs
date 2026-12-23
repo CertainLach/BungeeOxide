@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketTileEntityData<'i> {
 	pub location: ::bungeeoxide_minecraft_v1_14::Position,
-	pub action: ::bungeeoxide_minecraft_root::Varint,
+	pub action: ::bungeeoxide_minecraft_v1_18::BlockEntityType,
 	pub nbt_data: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
 }
 
@@ -27,7 +27,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.action, output)?;
+	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.action, output)?;
 	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
 	Ok(())
 }
@@ -35,7 +35,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
 	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_action = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
 	let f_nbtData =
 		::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -47,7 +47,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.action)
+		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&_0.action)
 		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.nbt_data)
 }
 
