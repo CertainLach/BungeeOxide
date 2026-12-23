@@ -7275,9 +7275,7 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(1, 1, 35),
 			(2, 2, 15),
 			(3, 3, 68),
-			(5, 5, 67),
 			(6, 6, 62),
-			(7, 7, 51),
 			(9, 9, 55),
 			(10, 10, 47),
 			(11, 11, 6),
@@ -66845,13 +66843,19 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_658(
 			),
 		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SpawnPosition(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SpawnPosition(p)]
+			return crate::custom::spawn_position_1_9(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateHealth(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateHealth(p)]
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Respawn(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Respawn(p)]
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.push(::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Respawn(_0.clone()));
+				items.extend(crate::custom::last_spawn_position_1_9(_0.clone(), cx)?);
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Position(p) => vec![
 			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Position(

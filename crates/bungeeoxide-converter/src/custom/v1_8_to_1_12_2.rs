@@ -159,6 +159,22 @@ pub fn painting_uuid_1_9(
 	Ok(uuid_of(src.entity_id))
 }
 
+#[derive(Default)]
+struct Spawn(Option<v1_9::position::Ty>);
+
+pub fn spawn_position_1_9(p: v1_8::position::Ty, cx: &mut Session) -> Result<Vec<Client9>> {
+	cx.state::<Spawn>().0 = Some(p.clone());
+	Ok(vec![Client9::SpawnPosition(p)])
+}
+
+pub fn last_spawn_position_1_9(
+	_p: v1_8::play_to_client_packet_respawn::Ty,
+	cx: &mut Session,
+) -> Result<Vec<Client9>> {
+	let spawn = cx.state::<Spawn>().0.clone();
+	Ok(spawn.map(Client9::SpawnPosition).into_iter().collect())
+}
+
 pub fn teleport_id_1_9(
 	_src: &v1_8::play_to_client_packet_position::Ty,
 	cx: &mut Session,

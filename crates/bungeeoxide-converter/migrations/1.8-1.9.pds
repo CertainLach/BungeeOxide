@@ -2,6 +2,8 @@ namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			converted(map_chunk, up: custom(map_chunk_1_9), down: custom(legacy_down_map_chunk_1_8));
+			converted(respawn, up: [converted(self), custom(last_spawn_position_1_9)]);
+			converted(spawn_position, up: custom(spawn_position_1_9));
 			removed(map_chunk_bulk, up: custom(map_chunk_bulk_1_9));
 			converted(attach_entity, up: custom(attach_entity_1_9), down: (entityId: ./entityId, vehicleId: ./vehicleId, leash: true));
 			removed(update_entity_nbt, up: drop);
