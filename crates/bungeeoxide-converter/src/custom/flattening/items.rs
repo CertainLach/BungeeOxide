@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
@@ -163,6 +163,20 @@ fn enchantments_down(list: &mut Payload) -> Vec<Vec<Entry>> {
 	unknown
 }
 
+#[derive(Default)]
+struct Names {
+	list: Vec<String>,
+	seen: HashSet<String>,
+}
+
+impl Names {
+	fn push(&mut self, name: String) {
+		if self.seen.insert(name.clone()) {
+			self.list.push(name);
+		}
+	}
+}
+
 fn predicates_up(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 	let Some(list) = tag.field(key).cloned() else {
 		return;
@@ -172,7 +186,7 @@ fn predicates_up(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 		return;
 	}
 	tag.put(backup, list.clone());
-	let mut out: Vec<String> = Vec::new();
+	let mut out = Names::default();
 	for old in nbtx::strings(&list) {
 		let name = strip(&old).to_ascii_lowercase();
 		let id = name
@@ -185,14 +199,11 @@ fn predicates_up(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 		};
 		for meta in 0..16 {
 			if let Some(block) = block_name(state_of_raw(id << 4 | meta)) {
-				let n = format!("minecraft:{block}");
-				if !out.contains(&n) {
-					out.push(n);
-				}
+				out.push(format!("minecraft:{block}"));
 			}
 		}
 	}
-	tag.put(key, ListItems::String(out));
+	tag.put(key, ListItems::String(out.list));
 }
 
 fn predicates_down(tag: &mut Vec<Entry>, key: &str, backup: &str) {
@@ -204,17 +215,15 @@ fn predicates_down(tag: &mut Vec<Entry>, key: &str, backup: &str) {
 		return;
 	}
 	tag.put(backup, list.clone());
-	let mut out: Vec<String> = Vec::new();
+	let mut out = Names::default();
 	for name in nbtx::strings(&list) {
 		let old = RegistryKey::Block
 			.id_of(super::blocks::FLAT, &name)
 			.and_then(|id| RegistryKey::Block.name_of(OLD, legacy_of_block(id)))
 			.map_or_else(|| name.clone(), |old| format!("minecraft:{old}"));
-		if !out.contains(&old) {
-			out.push(old);
-		}
+		out.push(old);
 	}
-	tag.put(key, ListItems::String(out));
+	tag.put(key, ListItems::String(out.list));
 }
 
 fn name_up(tag: &mut Vec<Entry>) {
@@ -708,4 +717,49 @@ pub fn flattening_trader_slots_1_13_1(
 			c::slot::serialize,
 		)
 	})
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	fn converted(convert: fn(&mut Vec<Entry>, &str, &str), names: &[&str]) -> Vec<String> {
+		let names = names.iter().map(|n| (*n).to_owned()).collect();
+		let mut tag = Vec::new();
+		tag.put("CanPlaceOn", ListItems::String(names));
+		convert(&mut tag, "CanPlaceOn", PLACE);
+		nbtx::strings(tag.field("CanPlaceOn").unwrap())
+	}
+
+	#[test]
+	fn block_predicates_are_listed_once() {
+		assert_eq!(
+			converted(predicates_up, &["planks", "Mod:x", "5", "mod:x", "stone"])[..8],
+			[
+				"minecraft:oak_planks",
+				"minecraft:spruce_planks",
+				"minecraft:birch_planks",
+				"minecraft:jungle_planks",
+				"minecraft:acacia_planks",
+				"minecraft:dark_oak_planks",
+				"mod:x",
+				"minecraft:stone",
+			]
+		);
+		assert_eq!(
+			converted(
+				predicates_down,
+				&["oak_planks", "mod:x", "birch_planks", "mod:x", "stone"]
+			),
+			["minecraft:planks", "mod:x", "minecraft:stone"]
+		);
+	}
+
+	#[test]
+	fn a_packet_full_of_block_predicates_converts() {
+		let names: Vec<String> = (0..200_000).map(|i| format!("m:{i}")).collect();
+		let names: Vec<&str> = names.iter().map(String::as_str).collect();
+		assert_eq!(converted(predicates_up, &names), names);
+		assert_eq!(converted(predicates_down, &names), names);
+	}
 }
