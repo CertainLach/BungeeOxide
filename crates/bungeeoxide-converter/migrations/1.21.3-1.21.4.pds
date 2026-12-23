@@ -14,12 +14,8 @@ updated(SlotComponent) {
 	converted(custom_model_data, up: (floats: [f32(self)], flags: [], strings: [], colors: []), down: custom(tricky_custom_model_data_down_1_21_3));
 };
 
-updated(entityMetadataEntry) {
-	converted(key, up: custom(tricky_meta_key_up_1_21_4), down: custom(tricky_meta_key_down_1_21_3));
-	updated(value) {
-		converted(int, up: custom(tricky_meta_int_up_1_21_4), down: custom(tricky_meta_int_down_1_21_3));
-		converted(string, up: custom(tricky_meta_string_up_1_21_4));
-	};
+metadata(salmon) {
+	converted(type, up: match(self) { "small" => 0; "large" => 2; _ => 1; }, down: match(self) { 0 => "small"; 2 => "large"; _ => "medium"; });
 };
 
 namespace(configuration) {
@@ -64,10 +60,6 @@ namespace(play) {
 
 		updated(packet_world_particles) {
 			added(alwaysShow, up: false);
-		};
-
-		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(tricky_meta_entity), down: custom(tricky_meta_entity));
 		};
 
 		updated(packet_login, down: custom(tricky_login_down_1_21_3));

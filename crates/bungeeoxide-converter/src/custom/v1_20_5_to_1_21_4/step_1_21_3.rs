@@ -18,7 +18,6 @@ type ComponentB = b::slot_component::Ty;
 type ParticleA = a::particle::Ty;
 type ParticleB = b::particle::Ty;
 type MetaA = a::entity_metadata_entry_value::Ty;
-type MetaB = b::entity_metadata_entry_value::Ty;
 type Flags = b::play_to_server_movement_flags::Ty;
 type RecipeA = a::play_to_client_packet_declare_recipes_items::Ty;
 type RecipeDataA = a::play_to_client_packet_declare_recipes_items_data::Ty;
@@ -161,10 +160,6 @@ fn item_up(id: i32) -> i32 {
 
 fn item_down(id: i32) -> i32 {
 	item(TO, FROM, id)
-}
-
-fn state_up(id: i32) -> i32 {
-	state(FROM, TO, id)
 }
 
 fn state_down(id: i32) -> i32 {
@@ -539,68 +534,8 @@ fn rgb(c: i32) -> (f32, f32, f32) {
 	(ch(16), ch(8), ch(0))
 }
 
-pub fn tricky_meta_entity(
-	entity: &mut i32,
-	from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	metadata_of(cx, from, *entity);
-	Ok(())
-}
-
 fn boat(ty: &str) -> bool {
 	ty.ends_with("boat") || ty.ends_with("raft")
-}
-
-fn ageable_water(ty: &str) -> bool {
-	matches!(ty, "squid" | "glow_squid" | "dolphin")
-}
-
-fn arrow(ty: &str) -> bool {
-	matches!(ty, "arrow" | "spectral_arrow" | "trident")
-}
-
-pub fn tricky_meta_key_1_21_3(src: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	let key = src.key;
-	match metadata_key(cx, FROM, key) {
-		Some(t) if boat(t) && key == 11 => Err(Error::Dropped),
-		Some(t) if boat(t) && key > 11 => Ok(key - 1),
-		Some(t) if ageable_water(t) && key >= 16 => Ok(key + 1),
-		Some(t) if arrow(t) && key >= 10 => Ok(key + 1),
-		_ => Ok(key),
-	}
-}
-
-pub fn tricky_meta_key_down_1_21_1(
-	src: &b::entity_metadata_entry::Ty,
-	cx: &mut Session,
-) -> Result<u8> {
-	let key = src.key;
-	match metadata_key(cx, TO, key) {
-		Some(t) if boat(t) && key >= 11 => Ok(key + 1),
-		Some(t) if ageable_water(t) && key == 16 => Err(Error::Dropped),
-		Some(t) if ageable_water(t) && key > 16 => Ok(key - 1),
-		Some(t) if arrow(t) && key == 10 => Err(Error::Dropped),
-		Some(t) if arrow(t) && key > 10 => Ok(key - 1),
-		Some("creaking" | "creaking_transient") if key >= 16 => Err(Error::Dropped),
-		Some("salmon") if key == 17 => Err(Error::Dropped),
-		_ => Ok(key),
-	}
-}
-
-pub fn tricky_meta_int_1_21_3(v: i32, cx: &mut Session) -> Result<MetaB> {
-	Ok(MetaB::Int(match current_entry(cx, FROM) {
-		(ty, 11) if is_minecart(ty) => state_up(v),
-		_ => v,
-	}))
-}
-
-pub fn tricky_meta_int_down_1_21_1(v: i32, cx: &mut Session) -> Result<MetaA> {
-	Ok(MetaA::Int(match current_entry(cx, TO) {
-		(ty, 11) if is_minecart(ty) => state_down(v),
-		_ => v,
-	}))
 }
 
 pub fn tricky_spawn_entity_down_1_21_1(

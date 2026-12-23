@@ -5,13 +5,18 @@ use super::util::{encode, recode};
 use super::{hash, text};
 use crate::Session;
 use crate::custom::ids::{BlockState, EntityType, ItemId};
-use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
-use crate::pds::convert::{Error, Result, unconvertible};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, RegistryKey, Version, metadata_name, v1_21_4 as a, v1_21_5 as b,
+};
+use crate::pds::convert::{Result, unconvertible};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
 use std::collections::HashMap;
 
 const OLD: Version = Version::V1_21_4;
 const NEW: Version = Version::V1_21_5;
+
+type MetaA = a::entity_metadata_entry_value::Ty;
+type MetaB = b::entity_metadata_entry_value::Ty;
 
 pub fn late_slot_up_1_21_5(v: a::slot::Ty, _cx: &mut Session) -> Result<b::slot::Ty> {
 	slot_up(v)
@@ -628,91 +633,6 @@ const HORSES: &[&str] = &[
 	"skeleton_horse",
 	"zombie_horse",
 ];
-const MINECARTS: &[&str] = &[
-	"minecart",
-	"chest_minecart",
-	"hopper_minecart",
-	"furnace_minecart",
-	"tnt_minecart",
-	"spawner_minecart",
-	"command_block_minecart",
-];
-
-fn particle_up(p: a::particle::Ty) -> Result<b::particle::Ty> {
-	use a::particle::Ty as A;
-	use b::particle::Ty as B;
-	let state = |s: BlockState| remap::state(OLD, NEW, s.0).map(BlockState);
-	Ok(match p {
-		A::Block(s) => B::Block(state(s)?),
-		A::BlockMarker(s) => B::BlockMarker(state(s)?),
-		A::FallingDust(s) => B::FallingDust(state(s)?),
-		A::DustPillar(s) => B::DustPillar(state(s)?),
-		A::BlockCrumble(s) => B::BlockCrumble(state(s)?),
-		A::Item(s) => B::Item(slot_up(s)?),
-		other => super::util::retag(
-			RegistryKey::ParticleType.remap_id(OLD, NEW, a::particle::virtual_tag(&other)),
-			&other,
-			a::particle::serialize,
-			b::particle::deserialize,
-		)?
-		.ok_or(Error::Dropped)?,
-	})
-}
-
-fn value_up(v: a::entity_metadata_entry_value::Ty) -> Result<b::entity_metadata_entry_value::Ty> {
-	use a::entity_metadata_entry_value::Ty as A;
-	use b::entity_metadata_entry_value::Ty as B;
-	Ok(match v {
-		A::Byte(x) => B::Byte(x),
-		A::Int(x) => B::Int(x),
-		A::Long(x) => B::Long(x),
-		A::Float(x) => B::Float(x),
-		A::String(x) => B::String(x),
-		A::Component(x) => B::Component(text::up(x)),
-		A::OptionalComponent(x) => B::OptionalComponent(x.map(text::up)),
-		A::ItemStack(x) => B::ItemStack(slot_up(x)?),
-		A::Boolean(x) => B::Boolean(x),
-		A::Rotations(x) => B::Rotations(b::entity_metadata_entry_value_rotations::Ty {
-			pitch: x.pitch,
-			yaw: x.yaw,
-			roll: x.roll,
-		}),
-		A::BlockPos(x) => B::BlockPos(x),
-		A::OptionalBlockPos(x) => B::OptionalBlockPos(x),
-		A::Direction(x) => B::Direction(x),
-		A::OptionalUuid(x) => B::OptionalUuid(x),
-		A::BlockState(x) => B::BlockState(BlockState(remap::state(OLD, NEW, x.0)?)),
-		A::OptionalBlockState(x) => B::OptionalBlockState(BlockState(remap::state(OLD, NEW, x.0)?)),
-		A::CompoundTag(x) => B::CompoundTag(x),
-		A::Particle(x) => B::Particle(particle_up(x)?),
-		A::Particles(x) => B::Particles(x.into_iter().map(particle_up).collect::<Result<_>>()?),
-		A::VillagerData(x) => B::VillagerData(b::entity_metadata_entry_value_villager_data::Ty {
-			villager_type: x.villager_type,
-			villager_profession: x.villager_profession,
-			level: x.level,
-		}),
-		A::OptionalUnsignedInt(x) => B::OptionalUnsignedInt(x),
-		A::Pose(x) => B::Pose(x),
-		A::CatVariant(x) => B::CatVariant(x),
-		A::WolfVariant(x) => B::WolfVariant(match x {
-			a::entity_metadata_entry_value_wolf_variant::Ty::Id(id) => id,
-			a::entity_metadata_entry_value_wolf_variant::Ty::Inline(_) => 0,
-		}),
-		A::FrogVariant(x) => B::FrogVariant(x),
-		A::OptionalGlobalPos(None) => B::OptionalGlobalPos(None),
-		A::OptionalGlobalPos(Some(_)) => return Err(Error::Dropped),
-		A::PaintingVariant(x) => B::PaintingVariant(recode(
-			&x,
-			a::entity_metadata_entry_value_painting_variant::serialize,
-			b::entity_metadata_entry_value_painting_variant::deserialize,
-		)?),
-		A::SnifferState(x) => B::SnifferState(x),
-		A::ArmadilloState(x) => B::ArmadilloState(x),
-		A::Vector3(x) => B::Vector3(x),
-		A::Quaternion(x) => B::Quaternion(x),
-		A::Default(..) => return Err(Error::Dropped),
-	})
-}
 
 fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
 	let item = match RegistryKey::Item.id_of(NEW, "saddle") {
@@ -732,71 +652,6 @@ fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
 			b::play_to_client_packet_entity_equipment_equipments_items::Ty { slot: 7, item },
 		],
 	})
-}
-
-pub fn late_metadata_up_1_21_5(
-	p: a::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let kind = cx.entity(OLD, p.entity_id);
-	let mut extra = Vec::new();
-	let mut out = Vec::new();
-	for e in p.metadata {
-		use a::entity_metadata_entry_value::Ty as A;
-		let mut key = e.key;
-		let value = match (kind, key, e.value) {
-			(k, 11, A::Int(state)) if MINECARTS.contains(&k) => {
-				match remap::state(OLD, NEW, state)? {
-					0 => continue,
-					s => b::entity_metadata_entry_value::Ty::OptionalBlockState(BlockState(s)),
-				}
-			}
-			(k, 13, _) if MINECARTS.contains(&k) => continue,
-			(k, 14 | 15, v) if MINECARTS.contains(&k) => {
-				key -= 1;
-				value_up(v)?
-			}
-			("mooshroom", 17, A::String(s)) => {
-				b::entity_metadata_entry_value::Ty::Int(if s == "red" { 0 } else { 1 })
-			}
-			("pig", 17, A::Boolean(on)) | ("strider", 19, A::Boolean(on)) => {
-				extra.push(saddle(p.entity_id, on));
-				continue;
-			}
-			("pig", 18, v) => {
-				key = 17;
-				value_up(v)?
-			}
-			(k, 17, A::Byte(flags)) if HORSES.contains(&k) => {
-				extra.push(saddle(p.entity_id, flags & 0x04 != 0));
-				b::entity_metadata_entry_value::Ty::Byte(flags)
-			}
-			("dolphin", 17, _) => continue,
-			("dolphin", 18 | 19, v) => {
-				key -= 1;
-				value_up(v)?
-			}
-			("turtle", 17 | 20 | 21 | 22, _) => continue,
-			("turtle", 18 | 19, v) => {
-				key -= 1;
-				value_up(v)?
-			}
-			(_, _, v) => match value_up(v) {
-				Ok(v) => v,
-				Err(Error::Dropped) => continue,
-				Err(e) => return Err(e),
-			},
-		};
-		out.push(b::entity_metadata_entry::Ty { key, value });
-	}
-	let mut packets = vec![b::play_to_client_packet::Ty::EntityMetadata(
-		b::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: out,
-		},
-	)];
-	packets.extend(extra);
-	Ok(packets)
 }
 
 fn hashed(s: &a::slot::Ty, cx: &mut Session) -> Result<Option<b::hashed_slot::Ty>> {
@@ -943,90 +798,95 @@ fn static_variant(cx: &mut Session, registry: &str, names: &[&str], id: i32, fal
 		.map_or(fallback, |i| i as i32)
 }
 
-fn particle_down(p: b::particle::Ty) -> Result<a::particle::Ty> {
-	use a::particle::Ty as A;
-	use b::particle::Ty as B;
-	let state = |s: BlockState| remap::state(NEW, OLD, s.0).map(BlockState);
-	Ok(match p {
-		B::Block(s) => A::Block(state(s)?),
-		B::BlockMarker(s) => A::BlockMarker(state(s)?),
-		B::FallingDust(s) => A::FallingDust(state(s)?),
-		B::DustPillar(s) => A::DustPillar(state(s)?),
-		B::BlockCrumble(s) => A::BlockCrumble(state(s)?),
-		B::Item(s) => A::Item(slot_down(s)?),
-		other => super::util::retag(
-			RegistryKey::ParticleType.remap_id(NEW, OLD, b::particle::virtual_tag(&other)),
-			&other,
-			b::particle::serialize,
-			a::particle::deserialize,
-		)?
-		.ok_or(Error::Dropped)?,
-	})
+pub fn late_wolf_variant_up_1_21_5(
+	v: a::entity_metadata_entry_value_wolf_variant::Ty,
+	_cx: &mut Session,
+) -> Result<MetaB> {
+	use a::entity_metadata_entry_value_wolf_variant::Ty as Holder;
+	Ok(MetaB::WolfVariant(match v {
+		Holder::Id(id) => id,
+		Holder::Inline(_) => 0,
+	}))
 }
 
-fn value_down(
-	v: b::entity_metadata_entry_value::Ty,
+pub fn late_cat_variant_down_1_21_4(v: i32, cx: &mut Session) -> Result<MetaA> {
+	Ok(MetaA::CatVariant(static_variant(
+		cx,
+		"cat_variant",
+		CATS,
+		v,
+		1,
+	)))
+}
+
+pub fn late_frog_variant_down_1_21_4(v: i32, cx: &mut Session) -> Result<MetaA> {
+	Ok(MetaA::FrogVariant(static_variant(
+		cx,
+		"frog_variant",
+		FROGS,
+		v,
+		0,
+	)))
+}
+
+fn named(of: &MetadataOf, version: Version, key: u8, name: MetadataKey) -> bool {
+	metadata_name(version, of.from, key) == Some(name)
+}
+
+pub fn late_saddles_up_1_21_5(
+	p: &a::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
-) -> Result<a::entity_metadata_entry_value::Ty> {
-	use a::entity_metadata_entry_value::Ty as A;
-	use b::entity_metadata_entry_value::Ty as B;
-	Ok(match v {
-		B::Byte(x) => A::Byte(x),
-		B::Int(x) => A::Int(x),
-		B::Long(x) => A::Long(x),
-		B::Float(x) => A::Float(x),
-		B::String(x) => A::String(x),
-		B::Component(x) => A::Component(text::down(x)),
-		B::OptionalComponent(x) => A::OptionalComponent(x.map(text::down)),
-		B::ItemStack(x) => A::ItemStack(slot_down(x)?),
-		B::Boolean(x) => A::Boolean(x),
-		B::Rotations(x) => A::Rotations(a::entity_metadata_entry_value_rotations::Ty {
-			pitch: x.pitch,
-			yaw: x.yaw,
-			roll: x.roll,
-		}),
-		B::BlockPos(x) => A::BlockPos(x),
-		B::OptionalBlockPos(x) => A::OptionalBlockPos(x),
-		B::Direction(x) => A::Direction(x),
-		B::OptionalUuid(x) => A::OptionalUuid(x),
-		B::BlockState(x) => A::BlockState(BlockState(remap::state(NEW, OLD, x.0)?)),
-		B::OptionalBlockState(x) => A::OptionalBlockState(BlockState(remap::state(NEW, OLD, x.0)?)),
-		B::CompoundTag(x) => A::CompoundTag(x),
-		B::Particle(x) => A::Particle(particle_down(x)?),
-		B::Particles(x) => A::Particles(
-			x.into_iter()
-				.filter_map(|p| particle_down(p).ok())
-				.collect(),
-		),
-		B::VillagerData(x) => A::VillagerData(a::entity_metadata_entry_value_villager_data::Ty {
-			villager_type: x.villager_type,
-			villager_profession: x.villager_profession,
-			level: x.level,
-		}),
-		B::OptionalUnsignedInt(x) => A::OptionalUnsignedInt(x),
-		B::Pose(x) => A::Pose(x),
-		B::CatVariant(x) => A::CatVariant(static_variant(cx, "cat_variant", CATS, x, 1)),
-		B::FrogVariant(x) => A::FrogVariant(static_variant(cx, "frog_variant", FROGS, x, 0)),
-		B::WolfVariant(x) => A::WolfVariant(a::entity_metadata_entry_value_wolf_variant::Ty::Id(x)),
-		B::OptionalGlobalPos(None) => A::OptionalGlobalPos(None),
-		B::PaintingVariant(x) => A::PaintingVariant(recode(
-			&x,
-			b::entity_metadata_entry_value_painting_variant::serialize,
-			a::entity_metadata_entry_value_painting_variant::deserialize,
-		)?),
-		B::SnifferState(x) => A::SnifferState(x),
-		B::ArmadilloState(x) => A::ArmadilloState(x),
-		B::Vector3(x) => A::Vector3(x),
-		B::Quaternion(x) => A::Quaternion(x),
-		B::OptionalGlobalPos(Some(_))
-		| B::CowVariant(_)
-		| B::WolfSoundVariant(_)
-		| B::PigVariant(_)
-		| B::ChickenVariant(_)
-		| B::Default(..) => {
-			return Err(Error::Dropped);
+) -> Result<Vec<b::play_to_client_packet::Ty>> {
+	let Some(entity) = cx.known.entities.get(p.entity_id, OLD) else {
+		return Ok(vec![]);
+	};
+	let horse = HORSES.contains(&entity.name());
+	let on =
+		p.metadata
+			.iter()
+			.filter_map(|e| match (metadata_name(OLD, entity, e.key)?, &e.value) {
+				(MetadataKey::Saddle, MetaA::Boolean(on)) => Some(*on),
+				(MetadataKey::Flags, MetaA::Byte(flags)) if horse => Some(flags & 4 != 0),
+				_ => None,
+			});
+	Ok(on.map(|on| saddle(p.entity_id, on)).collect())
+}
+
+pub fn late_horse_flags_down_1_21_4(
+	entries: &[b::entity_metadata_entry::Ty],
+	of: &MetadataOf,
+	cx: &mut Session,
+) -> Result<Vec<a::entity_metadata_entry::Ty>> {
+	let mut out = Vec::new();
+	for e in entries {
+		if let (true, MetaB::Byte(flags)) = (named(of, NEW, e.key, MetadataKey::Flags), &e.value) {
+			let horse = cx.state::<Horses>().0.entry(of.key).or_default();
+			horse.0 = *flags;
+			let flags = if horse.1 { flags | 4 } else { *flags };
+			of.push(&mut out, OLD, MetadataKey::Flags, MetaA::Byte(flags));
 		}
-	})
+	}
+	Ok(out)
+}
+
+pub fn late_cart_display_down_1_21_4(
+	entries: &[b::entity_metadata_entry::Ty],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<a::entity_metadata_entry::Ty>> {
+	let mut out = Vec::new();
+	for e in entries {
+		let shown = named(of, NEW, e.key, MetadataKey::CustomDisplayBlock);
+		if let (true, MetaB::OptionalBlockState(BlockState(1..))) = (shown, &e.value) {
+			of.push(
+				&mut out,
+				OLD,
+				MetadataKey::CustomDisplay,
+				MetaA::Boolean(true),
+			);
+		}
+	}
+	Ok(out)
 }
 
 #[derive(Default)]
@@ -1038,65 +898,6 @@ pub(super) fn forget(cx: &mut Session, id: i32) {
 
 fn entry(key: u8, value: a::entity_metadata_entry_value::Ty) -> a::entity_metadata_entry::Ty {
 	a::entity_metadata_entry::Ty { key, value }
-}
-
-pub fn late_metadata_down_1_21_4(
-	p: b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	use a::entity_metadata_entry_value::Ty as A;
-	use b::entity_metadata_entry_value::Ty as B;
-	let kind = cx.entity(NEW, p.entity_id);
-	let mut out = Vec::new();
-	for e in p.metadata {
-		let mut key = e.key;
-		let v = match (kind, key, e.value) {
-			(k, 11, B::OptionalBlockState(BlockState(s))) if MINECARTS.contains(&k) => {
-				if s != 0 {
-					out.push(entry(11, A::Int(remap::state(NEW, OLD, s)?)));
-					out.push(entry(13, A::Boolean(true)));
-				}
-				continue;
-			}
-			(k, 13 | 14, v) if MINECARTS.contains(&k) => {
-				key += 1;
-				v
-			}
-			("mooshroom", 17, B::Int(t)) => {
-				out.push(entry(
-					17,
-					A::String(if t == 0 { "red" } else { "brown" }.to_owned()),
-				));
-				continue;
-			}
-			(k, 17, B::Byte(flags)) if HORSES.contains(&k) => {
-				let horse = cx.state::<Horses>().0.entry(p.entity_id).or_default();
-				horse.0 = flags;
-				out.push(entry(
-					17,
-					A::Byte(if horse.1 { flags | 0x04 } else { flags }),
-				));
-				continue;
-			}
-			("pig", 17, v) | ("dolphin", 17 | 18, v) | ("turtle", 17 | 18, v) => {
-				key += 1;
-				v
-			}
-			("experience_orb", 8, _) => continue,
-			(_, _, v) => v,
-		};
-		match value_down(v, cx) {
-			Ok(value) => out.push(entry(key, value)),
-			Err(Error::Dropped) => {}
-			Err(e) => return Err(e),
-		}
-	}
-	Ok(vec![a::play_to_client_packet::Ty::EntityMetadata(
-		a::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: out,
-		},
-	)])
 }
 
 pub fn late_equipment_down_1_21_4(

@@ -300,34 +300,6 @@ fn carry<A: TryFrom<Packet, Error = Error>, T>(
 	out.into_iter().find_map(pick).ok_or(Error::Dropped)
 }
 
-#[derive(Default)]
-struct Tracker {
-	entity: HashMap<Version, i32>,
-	key: HashMap<Version, u8>,
-}
-
-fn metadata_of(cx: &mut Session, version: Version, entity: i32) {
-	cx.state::<Tracker>().entity.insert(version, entity);
-}
-
-fn metadata_key(cx: &mut Session, version: Version, key: u8) -> Option<&'static str> {
-	let t = cx.state::<Tracker>();
-	t.key.insert(version, key);
-	let entity = *t.entity.get(&version)?;
-	Some(cx.entity(version, entity))
-}
-
-fn current_entry(cx: &mut Session, version: Version) -> (Option<&'static str>, u8) {
-	let t = cx.state::<Tracker>();
-	let key = t.key.get(&version).copied().unwrap_or(u8::MAX);
-	let entity = t.entity.get(&version).copied();
-	(entity.map(|e| cx.entity(version, e)), key)
-}
-
-fn is_minecart(ty: Option<&str>) -> bool {
-	ty.is_some_and(|t| t.ends_with("minecart"))
-}
-
 fn to_angle(v: f32) -> i8 {
 	(v * 256.0 / 360.0).floor() as i32 as i8
 }

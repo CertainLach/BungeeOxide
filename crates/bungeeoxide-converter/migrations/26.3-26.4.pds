@@ -79,10 +79,6 @@ updated(command_node) {
 	};
 };
 
-updated(entityMetadataEntry) {
-	converted(key, up: custom(late_meta_key_up_26_4), down: custom(late_meta_key_down_26_3));
-};
-
 updated(packet_common_transfer) {
 	added(properties, up: []);
 };
@@ -183,10 +179,6 @@ namespace(play) {
 
 		updated(packet_entity_head_rotation) {
 			converted(headYaw, up: custom(late_head_yaw_up_26_4));
-		};
-
-		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_explosion) {

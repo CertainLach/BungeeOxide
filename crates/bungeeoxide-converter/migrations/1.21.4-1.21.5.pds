@@ -14,6 +14,34 @@ updated(Particle) {
 	added(tinted_leaves, down: drop);
 };
 
+updated(entityMetadataEntry) {
+	updated(value) {
+		converted(cat_variant, down: custom(late_cat_variant_down_1_21_4));
+		added(chicken_variant, down: drop);
+		updated(component, up: custom(late_text_up_1_21_5), down: custom(late_text_down_1_21_4));
+		added(cow_variant, down: drop);
+		converted(frog_variant, down: custom(late_frog_variant_down_1_21_4));
+		updated(optional_component) {
+			updated(value, up: custom(late_text_up_1_21_5), down: custom(late_text_down_1_21_4));
+		};
+		converted(optional_global_pos, up: match(self) { none => none; _ => drop; }, down: match(self) { none => none; _ => drop; });
+		added(pig_variant, down: drop);
+		added(wolf_sound_variant, down: drop);
+		converted(wolf_variant, up: custom(late_wolf_variant_up_1_21_5), down: (id: self));
+	};
+};
+
+metadata(abstract_horse, down: custom(late_horse_flags_down_1_21_4)) {
+	converted(flags, down: drop);
+};
+metadata(abstract_minecart, down: custom(late_cart_display_down_1_21_4)) {
+	renamed(display_block, to: custom_display_block);
+	converted(custom_display_block, up: match(self) { 0 => drop; _ => converted(BlockState(self)); }, down: match(varint(self)) { 0 => drop; _ => converted(BlockState(self)); });
+};
+metadata(mooshroom) {
+	converted(type, up: match(self) { "red" => 0; _ => 1; }, down: match(self) { 0 => "red"; _ => "brown"; });
+};
+
 updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
@@ -44,7 +72,7 @@ namespace(play) {
 		updated(packet) {
 			removed(spawn_entity_experience_orb, up: custom(late_experience_orb_up_1_21_5));
 			added(test_instance_block_status, down: drop);
-			converted(entity_metadata, up: custom(late_metadata_up_1_21_5), down: custom(late_metadata_down_1_21_4));
+			converted(entity_metadata, up: [converted(self), custom(late_saddles_up_1_21_5)]);
 			converted(entity_equipment, down: custom(late_equipment_down_1_21_4));
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_4));
 			converted(entity_status, up: custom(late_entity_status_up_1_21_5));

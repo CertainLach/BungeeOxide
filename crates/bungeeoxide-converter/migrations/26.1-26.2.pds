@@ -44,11 +44,11 @@ updated(SlotComponentType) {
 	added(sulfur_cube_content, down: drop);
 };
 
-updated(entityMetadataEntry) {
-	converted(key, up: custom(late_meta_key_up_26_2), down: custom(late_meta_key_down_26_1));
-	updated(value) {
-		converted(optional_unsigned_int, up: custom(late_meta_target_up_26_2));
-	};
+metadata(firework_rocket) {
+	converted(attached_to_target, up: custom(late_fake_target_up_26_2));
+};
+metadata(frog) {
+	converted(tongue_target, up: custom(late_fake_target_up_26_2));
 };
 
 namespace(login) {
@@ -219,7 +219,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(late_fake_meta_entity_up_26_2), down: custom(late_meta_entity));
+			hooked(entityId, up: custom(late_fake_entity_up_26_2));
 		};
 
 	};

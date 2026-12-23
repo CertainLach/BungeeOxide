@@ -5,7 +5,7 @@ use super::text;
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as a, v1_21_6 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use bungeeoxide_nbt::Payload;
 
 pub fn late_registry_data_up_1_21_6(
@@ -39,39 +39,6 @@ pub fn late_shearing_sound_up_1_21_6(
 
 same_bytes!(late_teams_up_1_21_6: a::play_to_client_packet_teams => b::play_to_client_packet_teams);
 same_bytes!(late_teams_down_1_21_5: b::play_to_client_packet_teams => a::play_to_client_packet_teams);
-
-const HANGING: &[&str] = &["item_frame", "glow_item_frame", "painting"];
-
-pub fn late_meta_entity(
-	entity: &mut i32,
-	from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	shared::meta_entity(cx, from, *entity);
-	Ok(())
-}
-
-pub fn late_meta_key_up_1_21_6(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	Ok(if e.key >= 8 && shared::is(cx, HANGING) {
-		e.key + 1
-	} else {
-		e.key
-	})
-}
-
-pub fn late_meta_key_down_1_21_5(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	if let Some(key) = shared::fallback_key(cx, Version::V1_21_6, Version::V1_21_5, e.key) {
-		return key;
-	}
-	if !shared::is(cx, HANGING) || e.key < 8 {
-		return Ok(e.key);
-	}
-	match e.key {
-		8 => Err(Error::Dropped),
-		k => Ok(k - 1),
-	}
-}
 
 #[derive(Default)]
 struct Sneak {

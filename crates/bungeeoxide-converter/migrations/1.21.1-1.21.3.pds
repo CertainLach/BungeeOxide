@@ -64,13 +64,6 @@ updated(SlotComponentType) {
 	added(use_remainder, down: drop);
 };
 
-updated(entityMetadataEntry) {
-	converted(key, up: custom(tricky_meta_key_1_21_3), down: custom(tricky_meta_key_down_1_21_1));
-	updated(value) {
-		converted(int, up: custom(tricky_meta_int_1_21_3), down: custom(tricky_meta_int_down_1_21_1));
-	};
-};
-
 namespace(configuration) {
 	namespace(toClient) {
 		updated(packet) {
@@ -184,10 +177,6 @@ namespace(play) {
 		updated(packet_update_time) {
 			added(tickDayTime, up: ./time >= 0);
 			converted(time, up: match(bool(./time < 0)) { true => 0 - ./time; false => ./time; }, down: match(./tickDayTime) { true => ./time; false => match(./time) { 0 => -1; $t => 0 - ./$t; }; });
-		};
-
-		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(tricky_meta_entity), down: custom(tricky_meta_entity));
 		};
 
 		updated(packet_respawn) {

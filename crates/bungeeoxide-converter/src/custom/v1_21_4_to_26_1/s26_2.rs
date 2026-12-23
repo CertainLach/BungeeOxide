@@ -1,9 +1,9 @@
-use super::shared::{self, meta};
+use super::shared;
 use super::slots::{self, untrusted_step};
 use super::{registries, remap};
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Version, missing_tags, v26_1 as a, v26_2 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
 
@@ -29,42 +29,6 @@ substitutes! {
 	late_particle_noxious_gas_cloud_down_26_1(_p) => LargeSmoke;
 	late_particle_sulfur_bubbles_down_26_1(_p) => Bubble;
 	late_particle_sulfur_cube_goo_down_26_1(_p) => ItemSlime;
-}
-
-const CUBES: &[&str] = &["slime", "magma_cube"];
-
-pub fn late_fake_meta_entity_up_26_2(
-	entity: &mut i32,
-	from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	*entity = fake(cx, *entity);
-	shared::meta_entity(cx, from, *entity);
-	Ok(())
-}
-
-pub fn late_meta_key_up_26_2(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta(cx).key = e.key;
-	Ok(if e.key >= 16 && shared::is(cx, CUBES) {
-		e.key + 2
-	} else {
-		e.key
-	})
-}
-
-pub fn late_meta_key_down_26_1(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	if let Some(key) = shared::fallback_key(cx, Version::V26_2, Version::V26_1, e.key) {
-		return key;
-	}
-	meta(cx).key = e.key;
-	if e.key < 16 || !shared::is(cx, CUBES) {
-		return Ok(e.key);
-	}
-	match e.key {
-		16 | 17 => Err(Error::Dropped),
-		k => Ok(k - 2),
-	}
 }
 
 #[derive(Default)]
@@ -186,29 +150,11 @@ pub fn late_object_data_up_26_2(
 	Ok(if projectile { fake(cx, data) } else { data })
 }
 
-const ENTITY_TARGETS: &[(&str, &str)] = &[
-	("frog", "tongue_target"),
-	("firework_rocket", "attached_to_target"),
-];
-
-fn targets_entity(cx: &mut Session) -> bool {
-	let entity = meta(cx).entity;
-	let key = meta(cx).key as usize;
-	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity);
-	keys.and_then(|keys| keys.get(key).copied())
-		.is_some_and(|field| ENTITY_TARGETS.contains(&(entity, field)))
-}
-
-pub fn late_meta_target_up_26_2(
-	v: i32,
-	cx: &mut Session,
-) -> Result<b::entity_metadata_entry_value::Ty> {
-	let v = if v == 1 && targets_entity(cx) {
-		fake_id(cx) + 1
-	} else {
-		v
-	};
-	Ok(b::entity_metadata_entry_value::Ty::OptionalUnsignedInt(v))
+pub fn late_fake_target_up_26_2(target: &i32, cx: &mut Session) -> Result<i32> {
+	Ok(match *target {
+		1 => fake_id(cx) + 1,
+		target => target,
+	})
 }
 
 pub fn late_spectator_action_down_26_1(

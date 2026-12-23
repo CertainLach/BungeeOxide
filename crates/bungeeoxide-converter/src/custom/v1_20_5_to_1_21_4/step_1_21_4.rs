@@ -12,8 +12,6 @@ type ClientC = c::play_to_client_packet::Ty;
 type ServerC = c::play_to_server_packet::Ty;
 type ComponentB = b::slot_component::Ty;
 type ComponentC = c::slot_component::Ty;
-type MetaB = b::entity_metadata_entry_value::Ty;
-type MetaC = c::entity_metadata_entry_value::Ty;
 type DisplayB = b::play_to_client_slot_display::Ty;
 type DisplayC = c::play_to_client_slot_display::Ty;
 
@@ -128,14 +126,6 @@ fn item_up(id: i32) -> i32 {
 
 fn item_down(id: i32) -> i32 {
 	item(TO, FROM, id)
-}
-
-fn state_up(id: i32) -> i32 {
-	state(FROM, TO, id)
-}
-
-fn state_down(id: i32) -> i32 {
-	state(TO, FROM, id)
 }
 
 fn trim_model_index(key: &str) -> f32 {
@@ -325,59 +315,6 @@ pub fn tricky_slot_display_up_1_21_4(d: DisplayB, cx: &mut Session) -> Result<Di
 
 pub fn tricky_slot_display_down_1_21_3(d: DisplayC, cx: &mut Session) -> Result<DisplayB> {
 	slot_display_down(d, cx)
-}
-
-pub fn tricky_meta_key_up_1_21_4(
-	src: &b::entity_metadata_entry::Ty,
-	cx: &mut Session,
-) -> Result<u8> {
-	let key = src.key;
-	Ok(match metadata_key(cx, FROM, key) {
-		Some("creaking" | "creaking_transient") if key >= 18 => key + 1,
-		_ => key,
-	})
-}
-
-pub fn tricky_meta_key_down_1_21_3(
-	src: &c::entity_metadata_entry::Ty,
-	cx: &mut Session,
-) -> Result<u8> {
-	let key = src.key;
-	match metadata_key(cx, TO, key) {
-		Some("creaking") if key >= 18 => Err(Error::Dropped),
-		_ => Ok(key),
-	}
-}
-
-const SALMON_SIZES: &[&str] = &["small", "medium", "large"];
-
-pub fn tricky_meta_string_up_1_21_4(v: String, cx: &mut Session) -> Result<MetaC> {
-	Ok(match current_entry(cx, FROM) {
-		(Some("salmon"), 17) => {
-			MetaC::Int(SALMON_SIZES.iter().position(|s| *s == v).unwrap_or(1) as i32)
-		}
-		_ => MetaC::String(v),
-	})
-}
-
-pub fn tricky_meta_int_up_1_21_4(v: i32, cx: &mut Session) -> Result<MetaC> {
-	Ok(MetaC::Int(match current_entry(cx, FROM) {
-		(ty, 11) if is_minecart(ty) => state_up(v),
-		_ => v,
-	}))
-}
-
-pub fn tricky_meta_int_down_1_21_3(v: i32, cx: &mut Session) -> Result<MetaB> {
-	Ok(match current_entry(cx, TO) {
-		(Some("salmon"), 17) => MetaB::String(
-			SALMON_SIZES
-				.get(v as usize)
-				.unwrap_or(&"medium")
-				.to_string(),
-		),
-		(ty, 11) if is_minecart(ty) => MetaB::Int(state_down(v)),
-		_ => MetaB::Int(v),
-	})
 }
 
 pub fn tricky_window_items_up_1_21_4(

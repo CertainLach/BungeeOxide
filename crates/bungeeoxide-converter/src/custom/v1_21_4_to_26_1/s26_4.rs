@@ -1,6 +1,6 @@
 use super::registries;
 use super::remap;
-use super::shared::{self, meta};
+use super::shared;
 use super::slots::{self, untrusted_step};
 use super::util::{lp_vec3, read_lp_vec3};
 use crate::Session;
@@ -92,34 +92,6 @@ pub fn late_shearing_sound_down_26_3(
 	_cx: &mut Session,
 ) -> Result<a::item_sound_holder::Ty> {
 	Ok(sound_down(&v.shearing_sound))
-}
-
-fn meta_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Result<u8> {
-	if let Some(mapped) = shared::fallback_key(cx, from, to, key) {
-		return mapped;
-	}
-	meta(cx).key = key;
-	let name = meta(cx).entity;
-	let keys = |v: Version| RegistryKey::EntityType.metadata_keys(v, name);
-	let (Some(source), Some(target)) = (keys(from), keys(to)) else {
-		return Ok(key);
-	};
-	let Some(field) = source.get(key as usize) else {
-		return Ok(key);
-	};
-	target
-		.iter()
-		.position(|k| k == field)
-		.map(|i| i as u8)
-		.ok_or(Error::Dropped)
-}
-
-pub fn late_meta_key_up_26_4(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta_key(cx, OLD, NEW, e.key)
-}
-
-pub fn late_meta_key_down_26_3(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta_key(cx, NEW, OLD, e.key)
 }
 
 const JUKEBOX_MENU: i32 = 8;

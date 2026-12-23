@@ -1,5 +1,5 @@
 use super::registries;
-use super::shared::{self, meta};
+use super::shared;
 use super::slots::{self, untrusted_step};
 use crate::Session;
 use crate::generated::convert::{Version, missing_tags, v1_21_9 as a, v1_21_11 as b};
@@ -26,79 +26,16 @@ pub fn late_tick_end_down_1_21_9(
 	Ok(vec![a::play_to_server_packet::Ty::TickEnd(v)])
 }
 
-pub fn late_meta_key_up_1_21_11(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta(cx).key = e.key;
-	Ok(e.key)
+pub fn late_anger_up_1_21_11(left: &i32, cx: &mut Session) -> Result<i64> {
+	Ok(match *left {
+		1.. => cx.state::<GameTime>().0 + *left as i64,
+		_ => 0,
+	})
 }
 
-pub fn late_meta_key_down_1_21_9(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	if let Some(key) = shared::fallback_key(cx, Version::V1_21_11, Version::V1_21_9, e.key) {
-		return key;
-	}
-	meta(cx).key = e.key;
-	Ok(e.key)
-}
-
-fn anger(cx: &mut Session) -> bool {
-	let key = meta(cx).key;
-	(key == 21 && shared::is(cx, &["wolf"])) || (key == 18 && shared::is(cx, &["bee"]))
-}
-
-fn main_hand(cx: &mut Session) -> bool {
-	meta(cx).key == 15 && shared::is(cx, &["player", "mannequin"])
-}
-
-pub fn late_meta_int_up_1_21_11(
-	v: i32,
-	cx: &mut Session,
-) -> Result<b::entity_metadata_entry_value::Ty> {
-	if !anger(cx) {
-		return Ok(b::entity_metadata_entry_value::Ty::Int(v));
-	}
-	let end = if v > 0 {
-		cx.state::<GameTime>().0 + v as i64
-	} else {
-		0
-	};
-	Ok(b::entity_metadata_entry_value::Ty::Long(end))
-}
-
-pub fn late_meta_long_down_1_21_9(
-	v: i64,
-	cx: &mut Session,
-) -> Result<a::entity_metadata_entry_value::Ty> {
-	if !anger(cx) {
-		return Ok(a::entity_metadata_entry_value::Ty::Long(v));
-	}
-	let left = (v - cx.state::<GameTime>().0).clamp(0, i32::MAX as i64);
-	Ok(a::entity_metadata_entry_value::Ty::Int(left as i32))
-}
-
-pub fn late_meta_byte_up_1_21_11(
-	v: i8,
-	cx: &mut Session,
-) -> Result<b::entity_metadata_entry_value::Ty> {
-	use b::entity_metadata_entry_value_humanoid_arm::Ty as Arm;
-	if !main_hand(cx) {
-		return Ok(b::entity_metadata_entry_value::Ty::Byte(v));
-	}
-	Ok(b::entity_metadata_entry_value::Ty::HumanoidArm(if v == 0 {
-		Arm::Left
-	} else {
-		Arm::Right
-	}))
-}
-
-pub fn late_meta_arm_down_1_21_9(
-	v: b::entity_metadata_entry_value_humanoid_arm::Ty,
-	_cx: &mut Session,
-) -> Result<a::entity_metadata_entry_value::Ty> {
-	use b::entity_metadata_entry_value_humanoid_arm::Ty as Arm;
-	Ok(a::entity_metadata_entry_value::Ty::Byte(match v {
-		Arm::Left => 0,
-		Arm::Right => 1,
-		Arm::Default(t) => t as i8,
-	}))
+pub fn late_anger_down_1_21_9(end: &i64, cx: &mut Session) -> Result<i32> {
+	let left = end - cx.state::<GameTime>().0;
+	Ok(left.clamp(0, i32::MAX as i64) as i32)
 }
 
 fn attribute(attributes: &mut Payload, key: &str, value: Payload) {

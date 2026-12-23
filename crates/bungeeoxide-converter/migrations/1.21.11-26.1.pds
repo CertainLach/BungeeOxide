@@ -69,7 +69,6 @@ updated(SlotComponentType) {
 };
 
 updated(entityMetadataEntry) {
-	converted(key, up: custom(late_meta_key_up_26_1), down: custom(late_meta_key_down_1_21_11));
 	updated(value) {
 		added(cat_sound_variant, down: drop);
 		added(chicken_sound_variant, down: drop);
@@ -121,10 +120,6 @@ namespace(play) {
 			added(clockUpdates, up: [(id: 0, totalTicks: varlong(./time), partialTick: 0.0, rate: match(./tickDayTime) { true => 1.0; false => 0.0; }), (id: 1, totalTicks: varlong(./time), partialTick: 0.0, rate: match(./tickDayTime) { true => 1.0; false => 0.0; })]);
 			removed(tickDayTime, down: custom(late_tick_day_time_down_1_21_11));
 			removed(time, down: custom(late_day_time_down_1_21_11));
-		};
-
-		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 	};

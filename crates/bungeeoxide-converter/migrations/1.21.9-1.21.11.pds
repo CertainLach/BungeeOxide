@@ -40,14 +40,18 @@ updated(SlotComponentType) {
 	added(zombie_nautilus_variant, down: drop);
 };
 
+metadata(avatar) {
+	converted(player_main_hand, up: match(self) { 0 => left; _ => right; }, down: match(self) { left => 0; _ => 1; });
+};
+metadata(bee, wolf) {
+	renamed(remaining_anger_time, to: anger_end_time);
+	converted(anger_end_time, up: custom(late_anger_up_1_21_11), down: custom(late_anger_down_1_21_9));
+};
+
 updated(entityMetadataEntry) {
-	converted(key, up: custom(late_meta_key_up_1_21_11), down: custom(late_meta_key_down_1_21_9));
 	updated(value) {
-		added(humanoid_arm, down: custom(late_meta_arm_down_1_21_9));
+		added(humanoid_arm, down: drop);
 		added(zombie_nautilus_variant, down: drop);
-		converted(int, up: custom(late_meta_int_up_1_21_11));
-		converted(long, down: custom(late_meta_long_down_1_21_9));
-		converted(byte, up: custom(late_meta_byte_up_1_21_11));
 	};
 };
 
@@ -70,10 +74,6 @@ namespace(play) {
 					converted(statisticId, up: statistic(match(bool(./statisticId >= 22)) { true => ./statisticId + 1; false => ./statisticId; }), down: statistic(match(./statisticId) { 22 => drop; _ => match(bool(./statisticId > 22)) { true => ./statisticId - 1; false => ./statisticId; }; }));
 				};
 			};
-		};
-
-		updated(packet_entity_metadata) {
-			hooked(entityId, up: custom(late_meta_entity), down: custom(late_meta_entity));
 		};
 
 		updated(packet_update_time) {

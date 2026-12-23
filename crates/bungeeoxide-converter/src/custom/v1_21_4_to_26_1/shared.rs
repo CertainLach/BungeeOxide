@@ -1,42 +1,9 @@
 use crate::Session;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
-use crate::generated::convert::{RegistryKey, Root, Version};
+use crate::generated::convert::{Root, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::Payload;
-
-#[derive(Default)]
-pub struct Meta {
-	pub entity: &'static str,
-	pub key: u8,
-}
-
-pub fn meta(cx: &mut Session) -> &mut Meta {
-	cx.state::<Meta>()
-}
-
-pub fn meta_entity(cx: &mut Session, version: Version, id: i32) {
-	meta(cx).entity = cx.entity(version, id);
-}
-
-pub fn fallback_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Option<Result<u8>> {
-	let name = meta(cx).entity;
-	let entity = RegistryKey::EntityType;
-	entity.list(from)?.id(name)?;
-	if entity.list(to)?.id(name).is_some() {
-		return None;
-	}
-	let mapped = entity.translate(from, to, name).and_then(|target| {
-		let field = *entity.metadata_keys(from, name)?.get(key as usize)?;
-		let keys = entity.metadata_keys(to, target)?;
-		keys.iter().position(|k| *k == field)
-	});
-	Some(mapped.map(|i| i as u8).ok_or(Error::Dropped))
-}
-
-pub fn is(cx: &mut Session, names: &[&str]) -> bool {
-	names.contains(&meta(cx).entity)
-}
 
 use crate::custom::nested;
 use crate::generated::convert::Packet;

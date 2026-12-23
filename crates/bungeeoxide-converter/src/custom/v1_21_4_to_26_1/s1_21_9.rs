@@ -1,5 +1,5 @@
 use super::remap;
-use super::shared::{self, meta};
+use super::shared;
 use super::slots::{self, untrusted_step};
 use super::text;
 use super::util::{lp_vec3, read_lp_vec3};
@@ -251,74 +251,27 @@ pub fn late_meta_entity_down_1_21_8(
 	p: &b::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<i32> {
-	shared::meta_entity(cx, Version::V1_21_9, p.entity_id);
 	mannequin_metadata(p, cx)?;
 	Ok(p.entity_id)
 }
 
-pub fn late_meta_key_up_1_21_9(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta(cx).key = e.key;
-	Ok(match (shared::is(cx, &["player"]), e.key) {
-		(true, 15) => 17,
-		(true, 16) => 18,
-		(true, 17) => 16,
-		(true, 18) => 15,
-		(_, k) => k,
-	})
-}
-
-pub fn late_meta_key_down_1_21_8(e: &b::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	if let Some(key) = shared::fallback_key(cx, Version::V1_21_9, Version::V1_21_8, e.key) {
-		return key;
-	}
-	meta(cx).key = e.key;
-	Ok(match (shared::is(cx, &["player", "mannequin"]), e.key) {
-		(true, 15) => 18,
-		(true, 16) => 17,
-		(true, 17) => 15,
-		(true, 18) => 16,
-		(_, k) => k,
-	})
-}
-
-fn is_shoulder(cx: &mut Session) -> bool {
-	shared::is(cx, &["player"]) && matches!(meta(cx).key, 19 | 20)
-}
-
-pub fn late_meta_compound_up_1_21_9(
-	v: bungeeoxide_nbt::Tag,
-	cx: &mut Session,
-) -> Result<b::entity_metadata_entry_value::Ty> {
-	if !is_shoulder(cx) {
-		return Err(Error::Dropped);
-	}
+pub fn late_shoulder_up_1_21_9(v: &Tag, _cx: &mut Session) -> Result<i32> {
 	let variant = v
 		.value
 		.field("Variant")
 		.and_then(Payload::as_i64)
 		.filter(|_| v.value.field("id").and_then(Payload::as_str).is_some());
-	Ok(b::entity_metadata_entry_value::Ty::OptionalUnsignedInt(
-		variant.map_or(0, |v| v as i32 + 1),
-	))
+	Ok(variant.map_or(0, |v| v as i32 + 1))
 }
 
-pub fn late_meta_unsigned_down_1_21_8(
-	v: i32,
-	cx: &mut Session,
-) -> Result<a::entity_metadata_entry_value::Ty> {
-	if !is_shoulder(cx) {
-		return Ok(a::entity_metadata_entry_value::Ty::OptionalUnsignedInt(v));
-	}
-	let tag = match v {
+pub fn late_shoulder_down_1_21_8(v: &i32, _cx: &mut Session) -> Result<Tag> {
+	Ok(Tag::new(match v {
 		0 => Payload::Compound(vec![]),
 		v => Payload::Compound(vec![
 			Entry::new("id", Payload::from("minecraft:parrot")),
 			Entry::new("Variant", Payload::Int(v - 1)),
 		]),
-	};
-	Ok(a::entity_metadata_entry_value::Ty::CompoundTag(Tag::new(
-		tag,
-	)))
+	}))
 }
 
 pub fn late_bee_type_up_1_21_9(

@@ -147,3 +147,19 @@ every(from: "1.13") {
 		};
 	};
 };
+
+every(from: "1.20.5") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet_entity_metadata) {
+				converted(metadata, both: metadata(entities(./entityId)));
+			};
+		};
+	};
+};
+
+every(from: "1.20.5", until: "1.21.4") {
+	metadata(abstract_minecart) {
+		converted(display_block, both: converted(BlockState(self)));
+	};
+};

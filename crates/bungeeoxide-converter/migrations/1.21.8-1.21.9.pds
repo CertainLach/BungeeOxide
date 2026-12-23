@@ -31,14 +31,19 @@ updated(SlotComponent) {
 	};
 };
 
+metadata(player) {
+	renamed(shoulder_left, to: shoulder_parrot_left);
+	renamed(shoulder_right, to: shoulder_parrot_right);
+	converted(shoulder_parrot_left, up: custom(late_shoulder_up_1_21_9), down: custom(late_shoulder_down_1_21_8));
+	converted(shoulder_parrot_right, up: custom(late_shoulder_up_1_21_9), down: custom(late_shoulder_down_1_21_8));
+};
+
 updated(entityMetadataEntry) {
-	converted(key, up: custom(late_meta_key_up_1_21_9), down: custom(late_meta_key_down_1_21_8));
 	updated(value) {
-		removed(compound_tag, up: custom(late_meta_compound_up_1_21_9));
+		removed(compound_tag, up: drop);
 		added(copper_golem_state, down: drop);
 		added(resolvable_profile, down: drop);
 		added(weathering_copper_golem_state, down: drop);
-		converted(optional_unsigned_int, down: custom(late_meta_unsigned_down_1_21_8));
 	};
 };
 
@@ -147,7 +152,6 @@ namespace(play) {
 
 		updated(packet_entity_metadata) {
 			converted(entityId, down: custom(late_meta_entity_down_1_21_8));
-			hooked(entityId, up: custom(late_meta_entity));
 		};
 
 		updated(packet_initialize_world_border) {

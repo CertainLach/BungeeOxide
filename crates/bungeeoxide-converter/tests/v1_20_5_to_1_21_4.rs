@@ -1852,6 +1852,20 @@ fn registries_rebuilt_from_server_going_down() {
 
 	use a::play_to_client_packet::Ty as A;
 	use d::play_to_client_packet::Ty as C;
+	let spawned = C::SpawnEntity(d::play_to_client_packet_spawn_entity::Ty {
+		entity_id: 5,
+		object_uuid: 5,
+		r#type: EntityType(id(Version::V1_21_4, RegistryKey::EntityType, "painting")),
+		x: 0.0,
+		y: 70.0,
+		z: 0.0,
+		pitch: 0,
+		yaw: 0,
+		head_pitch: 0,
+		object_data: 2,
+		velocity: d::vec3i16::Ty { x: 0, y: 0, z: 0 },
+	});
+	client_down(&spawned, &mut cx);
 	let painting = C::EntityMetadata(d::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 5,
 		metadata: vec![d::entity_metadata_entry::Ty {

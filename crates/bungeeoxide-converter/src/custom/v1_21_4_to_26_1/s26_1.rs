@@ -1,5 +1,5 @@
 use super::registries;
-use super::shared::{self, meta};
+use super::shared;
 use super::slots::{self, untrusted_step};
 use super::util::{read_lp_vec3, recode};
 use crate::Session;
@@ -364,36 +364,6 @@ pub fn late_tick_day_time_down_1_21_11(
 	cx: &mut Session,
 ) -> Result<bool> {
 	Ok(day_clock(v, cx).rate != 0.0)
-}
-
-fn age_locked(cx: &mut Session) -> Option<u8> {
-	let entity = meta(cx).entity;
-	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity)?;
-	let at = keys.iter().position(|k| *k == "age_locked")?;
-	u8::try_from(at).ok()
-}
-
-pub fn late_meta_key_up_26_1(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
-	meta(cx).key = e.key;
-	Ok(match age_locked(cx) {
-		Some(added) if e.key >= added => e.key + 1,
-		_ => e.key,
-	})
-}
-
-pub fn late_meta_key_down_1_21_11(
-	e: &b::entity_metadata_entry::Ty,
-	cx: &mut Session,
-) -> Result<u8> {
-	if let Some(key) = shared::fallback_key(cx, Version::V26_1, Version::V1_21_11, e.key) {
-		return key;
-	}
-	meta(cx).key = e.key;
-	match age_locked(cx) {
-		Some(removed) if e.key == removed => Err(Error::Dropped),
-		Some(removed) if e.key > removed => Ok(e.key - 1),
-		_ => Ok(e.key),
-	}
 }
 
 pub fn late_use_entity_down_1_21_11(
@@ -803,24 +773,4 @@ pub fn late_registry_data_down_1_21_11(
 	}
 	shared::registry_entries(&mut p, &id, |key, tag| convert_entry_down(&id, key, tag));
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(p)])
-}
-
-#[cfg(test)]
-mod tests {
-	use super::*;
-
-	#[test]
-	fn age_locked_is_left_out_for_every_mob_that_has_it() {
-		let mut cx = Session::new();
-		for (entity, dropped) in [("tadpole", true), ("cow", true), ("zombie", false)] {
-			meta(&mut cx).entity = entity;
-			let mut down = |key| {
-				let value = b::entity_metadata_entry_value::Ty::Boolean(true);
-				let entry = b::entity_metadata_entry::Ty { key, value };
-				late_meta_key_down_1_21_11(&entry, &mut cx).ok()
-			};
-			assert_eq!(down(16), Some(16), "{entity}");
-			assert_eq!(down(17), (!dropped).then_some(17), "{entity}");
-		}
-	}
 }
