@@ -8,7 +8,7 @@ namespace(play) {
 			converted(named_entity_spawn, up: custom(prenetty_named_entity_spawn_1_6_1), down: custom(prenetty_named_entity_spawn_1_5_2));
 			converted(spawn_entity, up: custom(prenetty_spawn_entity_1_6_1), down: custom(prenetty_spawn_entity_1_5_2));
 			converted(login, up: custom(prenetty_login_1_6_1), down: custom(prenetty_login_1_5_2));
-			converted(attach_entity, up: custom(prenetty_attach_entity_1_6_1), down: custom(prenetty_attach_entity_1_5_2));
+			converted(attach_entity, up: custom(prenetty_attach_entity_1_6_1), down: match(./leash) { true => drop; false => converted(self); });
 			converted(custom_payload, up: custom(prenetty_custom_payload_1_6_1), down: custom(prenetty_custom_payload_1_5_2));
 			converted(map_chunk, down: custom(prenetty_map_chunk_1_5_2_down));
 			converted(map_chunk_bulk, down: custom(prenetty_map_chunk_bulk_1_5_2_down));
@@ -23,6 +23,10 @@ namespace(play) {
 			converted(walkingSpeed, up: f32(./walkingSpeed) / 255.0, down: i8(./walkingSpeed * 255.0));
 		};
 
+		updated(packet_attach_entity) {
+			added(leash);
+		};
+
 		updated(packet_open_window) {
 			added(entityId, up: (default: ./inventoryType));
 			removed(inventoryType, down: u8(./entityId));
@@ -33,14 +37,14 @@ namespace(play) {
 		};
 
 		updated(packet_update_health) {
-			converted(health, up: f32(./health), down: custom(prenetty_health_1_5_2));
+			converted(health, up: f32(./health), down: match(bool(./health > 0.0)) { true => max(i16(round(./health)), 1); false => 0; });
 		};
 	};
 
 	namespace(toServer) {
 		updated(packet) {
 			added(steer_vehicle, down: custom(prenetty_steer_vehicle_1_5_2));
-			converted(entity_action, down: custom(prenetty_entity_action_1_5_2));
+			converted(entity_action, down: match(bool(./actionId > 5)) { true => drop; false => converted(self); });
 		};
 
 		updated(packet_abilities) {

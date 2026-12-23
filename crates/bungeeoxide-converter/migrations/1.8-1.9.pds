@@ -102,7 +102,7 @@ namespace(play) {
 			converted(y, up: f64(./y) / 32.0);
 			converted(z, up: f64(./z) / 32.0);
 			added(objectData, up: i32(./velocity));
-			converted(velocity, up: custom(object_velocity_1_9));
+			converted(velocity, up: match(./velocity) { (default: $v) => ./$v; _ => (x: 0, y: 0, z: 0); });
 		};
 
 		updated(packet_spawn_entity_experience_orb) {
@@ -132,12 +132,12 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(arm_animation, up: custom(legacy_up_arm_animation_1_9), down: custom(arm_animation_1_8));
+			converted(arm_animation, up: custom(legacy_up_arm_animation_1_9), down: match(self) { 0 => (arm_animation: ()); _ => drop; });
 			added(teleport_confirm, down: drop);
 			added(use_item, down: custom(use_item_1_8));
 			added(steer_boat, down: drop);
 			added(vehicle_move, down: drop);
-			converted(block_place, up: custom(legacy_up_block_place_1_9));
+			converted(block_place, up: match(./direction) { -1 => (use_item: 0); _ => (block_place: (location: ./location, direction: varint(./direction), hand: 0, cursorX: ./cursorX, cursorY: ./cursorY, cursorZ: ./cursorZ)); });
 			converted(flying, up: custom(legacy_up_flying_1_9));
 			converted(position, up: custom(legacy_up_position_1_9));
 			converted(look, up: custom(legacy_up_look_1_9));

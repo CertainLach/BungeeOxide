@@ -17,8 +17,8 @@ namespace(play) {
 			converted(kick_disconnect, up: custom(prenetty_kick_1_7), down: custom(prenetty_kick_1_6_4));
 			converted(login, up: custom(prenetty_login_1_7), down: custom(prenetty_login_1_6_4));
 			converted(position, up: custom(prenetty_position_1_7), down: custom(prenetty_position_1_6_4));
-			converted(animation, up: custom(prenetty_animation_1_7), down: custom(prenetty_animation_1_6_4));
-			converted(bed, up: custom(prenetty_bed_1_7), down: custom(prenetty_bed_1_6_4));
+			converted(animation, up: match(./animation) { [0, 4] => drop; [1, 2, 3] => (entityId: varint(./entityId), animation: ./animation - 1); _ => (entityId: varint(./entityId), animation: ./animation - 2); }, down: custom(prenetty_animation_1_6_4));
+			converted(bed, up: match(./action) { 0 => converted(self); _ => drop; }, down: custom(prenetty_bed_1_6_4));
 			converted(collect, down: custom(prenetty_collect_1_6_4));
 			converted(named_entity_spawn, up: custom(prenetty_named_entity_spawn_1_7), down: custom(prenetty_named_entity_spawn_1_6_4));
 			converted(map_chunk, down: custom(prenetty_map_chunk_1_6_4_down));
@@ -26,17 +26,6 @@ namespace(play) {
 			converted(world_event, down: custom(prenetty_world_event_1_6_4_down));
 			converted(spawn_entity, down: custom(prenetty_spawn_entity_1_6_4));
 			converted(named_sound_effect, up: custom(prenetty_sound_1_7), down: custom(prenetty_sound_1_6_4));
-			converted(respawn, up: custom(prenetty_respawn_1_7), down: custom(prenetty_respawn_1_6_4));
-			converted(open_window, up: custom(prenetty_open_window_1_7), down: custom(prenetty_open_window_1_6_4));
-			converted(player_info, up: custom(prenetty_player_info_1_7), down: custom(prenetty_player_info_1_6_4));
-			converted(scoreboard_objective, up: custom(prenetty_scoreboard_objective_1_7), down: custom(prenetty_scoreboard_objective_1_6_4));
-			converted(scoreboard_display_objective, up: custom(prenetty_scoreboard_display_objective_1_7), down: custom(prenetty_scoreboard_display_objective_1_6_4));
-			converted(scoreboard_score, up: custom(prenetty_scoreboard_score_1_7), down: custom(prenetty_scoreboard_score_1_6_4));
-			converted(scoreboard_team, up: custom(prenetty_scoreboard_team_1_7), down: custom(prenetty_scoreboard_team_1_6_4));
-			converted(spawn_entity_painting, up: custom(prenetty_spawn_entity_painting_1_7), down: custom(prenetty_spawn_entity_painting_1_6_4));
-			converted(update_sign, up: custom(prenetty_update_sign_1_7), down: custom(prenetty_update_sign_1_6_4));
-			converted(custom_payload, up: custom(prenetty_custom_payload_1_7), down: custom(prenetty_custom_payload_1_6_4));
-			converted(update_attributes, up: custom(prenetty_update_attributes_1_7), down: custom(prenetty_update_attributes_1_6_4));
 		};
 
 		updated(packet_block_break_animation) {
@@ -60,6 +49,22 @@ namespace(play) {
 		updated(packet_map) {
 			converted(itemDamage);
 			removed(itemType, down: 358);
+		};
+
+		updated(packet_open_window) {
+			converted(windowTitle, down: custom(prenetty_window_title_1_6_4));
+		};
+
+		updated(packet_respawn) {
+			removed(worldHeight, down: 256);
+		};
+
+		updated(packet_bed) {
+			removed(action);
+		};
+
+		updated(packet_spawn_entity_painting) {
+			converted(entityId);
 		};
 
 		updated(packet_spawn_entity) {
@@ -91,16 +96,14 @@ namespace(play) {
 			removed(login, up: drop);
 			removed(respawn, up: drop);
 			removed(set_protocol, up: drop);
-			converted(client_command, up: custom(prenetty_client_command_1_7), down: custom(prenetty_client_command_1_6_4));
-			converted(settings, up: custom(prenetty_settings_1_7), down: custom(prenetty_settings_1_6_4));
+			converted(client_command, up: match(self) { perform_respawn => (client_command: perform_respawn); _ => drop; }, down: custom(prenetty_client_command_1_6_4));
+			converted(settings, up: (settings: (locale: converted(./locale), viewDistance: match(./viewDistance) { 0 => 16; 1 => 8; 2 => 4; _ => 2; }, chatFlags: i8(u8(./chatFlags) % 8), chatColors: u8(./chatFlags) / 8 % 2 != 0, difficulty: ./difficulty, showCape: ./showCape)), down: custom(prenetty_settings_1_6_4));
 			converted(use_entity, up: (target: ./target, mouse: (default: ./mouse)), down: custom(prenetty_use_entity_1_6_4));
 			converted(position, up: custom(prenetty_move_1_7), down: custom(prenetty_move_1_6_4));
 			converted(look, up: custom(prenetty_look_server_1_7), down: custom(prenetty_look_server_1_6_4));
 			converted(position_look, up: custom(prenetty_move_look_1_7), down: custom(prenetty_move_look_1_6_4));
-			converted(chat, up: custom(prenetty_chat_server_1_7), down: custom(prenetty_chat_server_1_6_4));
-			converted(tab_complete, up: custom(prenetty_tab_complete_server_1_7), down: custom(prenetty_tab_complete_server_1_6_4));
-			converted(update_sign, up: custom(prenetty_update_sign_server_1_7), down: custom(prenetty_update_sign_server_1_6_4));
-			converted(custom_payload, up: custom(prenetty_custom_payload_server_1_7), down: custom(prenetty_custom_payload_server_1_6_4));
+			converted(chat, down: custom(prenetty_chat_server_1_6_4));
+			converted(tab_complete, down: custom(prenetty_tab_complete_server_1_6_4));
 		};
 		updated(packet_entity_action) {
 			converted(actionId, up: match(./actionId) { 1 => start_sneaking; 2 => stop_sneaking; 3 => stop_sleeping; 4 => start_sprinting; 5 => stop_sprinting; 6 => start_riding_jump; 7 => open_inventory; $v => (default: ./$v); }, down: i8(./actionId));

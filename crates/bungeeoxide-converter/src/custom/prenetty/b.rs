@@ -12,7 +12,6 @@ use crate::session::Session;
 
 type Client125 = v1_2_5::play_to_client_packet::Ty;
 type Client132 = v1_3_2::play_to_client_packet::Ty;
-type Server125 = v1_2_5::play_to_server_packet::Ty;
 type Server132 = v1_3_2::play_to_server_packet::Ty;
 type Object125 = v1_2_5::play_to_client_packet_spawn_entity_object_data::Ty;
 
@@ -283,10 +282,6 @@ pub fn prenetty_entity_equipment_1_2_5(
 			item,
 		},
 	)])
-}
-
-pub fn prenetty_entity_destroy_1_2_5(ids: Vec<i32>, _cx: &mut Session) -> Result<Vec<Client125>> {
-	Ok(ids.into_iter().map(Client125::EntityDestroy).collect())
 }
 
 fn track_column(cx: &mut Session, x: i32, z: i32, data: Option<(&[u8], Shape)>) {
@@ -598,47 +593,6 @@ pub fn prenetty_world_event_1_2_5(
 	Ok(vec![Client125::WorldEvent(p)])
 }
 
-pub fn prenetty_abilities_1_3_2(
-	p: v1_2_5::play_to_client_packet_abilities::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client132>> {
-	Ok(vec![Client132::Abilities(flags_up(
-		p.invulnerable,
-		p.flying,
-		p.can_fly,
-		p.instant_build,
-	))])
-}
-
-pub fn prenetty_abilities_server_1_3_2(
-	p: v1_2_5::play_to_server_packet_abilities::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server132>> {
-	let a = flags_up(p.invulnerable, p.flying, p.can_fly, p.instant_build);
-	Ok(vec![Server132::Abilities(
-		v1_3_2::play_to_server_packet_abilities::Ty {
-			flags: a.flags,
-			flying_speed: a.flying_speed,
-			walking_speed: a.walking_speed,
-		},
-	)])
-}
-
-fn flags_up(
-	invulnerable: bool,
-	flying: bool,
-	can_fly: bool,
-	creative: bool,
-) -> v1_3_2::play_to_client_packet_abilities::Ty {
-	let flags =
-		invulnerable as i8 | (flying as i8) << 1 | (can_fly as i8) << 2 | (creative as i8) << 3;
-	v1_3_2::play_to_client_packet_abilities::Ty {
-		flags,
-		flying_speed: (0.05f32 * 255.0) as i8,
-		walking_speed: (0.1f32 * 255.0) as i8,
-	}
-}
-
 fn spawner_nbt(x: i32, y: i32, z: i32, entity: &str) -> Entry {
 	Entry::new(
 		"",
@@ -736,47 +690,6 @@ pub fn prenetty_set_protocol_1_3_2(
 	)])
 }
 
-pub fn prenetty_set_protocol_1_2_5(
-	p: v1_3_2::play_to_server_packet_set_protocol::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server125>> {
-	Ok(vec![Server125::SetProtocol(
-		v1_2_5::play_to_server_packet_set_protocol::Ty {
-			username_and_host: format!("{};{}:{}", p.username, p.server_host, p.server_port),
-		},
-	)])
-}
-
-pub fn prenetty_client_command_1_2_5(
-	p: v1_3_2::play_to_server_packet_client_command::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server125>> {
-	if !matches!(
-		p,
-		v1_3_2::play_to_server_packet_client_command::Ty::PerformRespawn
-	) {
-		return Ok(vec![]);
-	}
-	Ok(vec![Server125::Respawn(
-		v1_2_5::play_to_server_packet_respawn::Ty {
-			dimension: 0,
-			difficulty: 0,
-			gamemode: 0,
-			world_height: 0,
-			level_type: String::new(),
-		},
-	)])
-}
-
-pub fn prenetty_respawn_server_1_3_2(
-	_p: v1_2_5::play_to_server_packet_respawn::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server132>> {
-	Ok(vec![Server132::ClientCommand(
-		v1_3_2::play_to_server_packet_client_command::Ty::PerformRespawn,
-	)])
-}
-
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -829,11 +742,5 @@ mod tests {
 			),
 			("Notch", "example.com", 25566)
 		);
-		let Server125::SetProtocol(back) =
-			super::super::one(prenetty_set_protocol_1_2_5(hs, &mut cx).unwrap())
-		else {
-			panic!()
-		};
-		assert_eq!(back.username_and_host, "Notch;example.com:25566");
 	}
 }

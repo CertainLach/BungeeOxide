@@ -542,25 +542,6 @@ pub fn legacy_up_arm_animation_1_9(
 	Ok(vec![])
 }
 
-pub fn legacy_up_block_place_1_9(
-	p: v1_8::play_to_server_packet_block_place::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<S9>> {
-	if p.direction == -1 {
-		return Ok(vec![S9::UseItem(0)]);
-	}
-	Ok(vec![S9::BlockPlace(
-		v1_9::play_to_server_packet_block_place::Ty {
-			location: p.location,
-			direction: p.direction as i32,
-			hand: 0,
-			cursor_x: p.cursor_x,
-			cursor_y: p.cursor_y,
-			cursor_z: p.cursor_z,
-		},
-	)])
-}
-
 pub fn legacy_up_update_sign_1_9(
 	p: v1_8::play_to_server_packet_update_sign::Ty,
 	_cx: &mut Session,

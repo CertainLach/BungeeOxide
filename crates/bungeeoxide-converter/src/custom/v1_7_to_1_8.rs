@@ -130,10 +130,6 @@ fn take(input: &Input, n: usize) -> Option<Vec<u8>> {
 	(0..n).map(|_| input.read().ok()).collect()
 }
 
-fn clamp16(v: i32) -> i16 {
-	v.clamp(i16::MIN as i32, i16::MAX as i32) as i16
-}
-
 pub fn legacy_position_from_ibi_1_8(v: v1_7::position_ibi::Ty, _cx: &mut Session) -> Result<Pos8> {
 	let y = if (v.x, v.y, v.z) == (-1, 255, -1) {
 		-1
@@ -236,13 +232,6 @@ pub fn legacy_map_chunk_bulk_1_8(
 	_cx: &mut Session,
 ) -> Result<Vec<Client8>> {
 	Ok(vec![Client8::MapChunkBulk(chunk::bulk_1_8(p)?)])
-}
-
-pub fn records_length_1_7(
-	src: &v1_8::play_to_client_packet_multi_block_change::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.records.len() as i32 * 4)
 }
 
 pub fn world_event_1_7(
@@ -1584,18 +1573,6 @@ pub fn custom_payload_server_1_7(
 	)])
 }
 
-pub fn legacy_arm_animation_1_8(
-	p: v1_7::play_to_server_packet_arm_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server8>> {
-	Ok(match p.animation {
-		1 => vec![Server8::ArmAnimation(
-			v1_8::play_to_server_packet_arm_animation::Ty {},
-		)],
-		_ => vec![],
-	})
-}
-
 pub fn legacy_window_click_1_8(
 	p: v1_7::play_to_server_packet_window_click::Ty,
 	cx: &mut Session,
@@ -1638,25 +1615,4 @@ pub fn window_click_1_7(
 			item: item::down(p.item)?,
 		},
 	)])
-}
-
-pub fn effect_duration_1_7(
-	src: &v1_8::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i16> {
-	Ok(clamp16(src.duration))
-}
-
-pub fn experience_level_1_7(
-	src: &v1_8::play_to_client_packet_experience::Ty,
-	_cx: &mut Session,
-) -> Result<i16> {
-	Ok(clamp16(src.level))
-}
-
-pub fn experience_total_1_7(
-	src: &v1_8::play_to_client_packet_experience::Ty,
-	_cx: &mut Session,
-) -> Result<i16> {
-	Ok(clamp16(src.total_experience))
 }

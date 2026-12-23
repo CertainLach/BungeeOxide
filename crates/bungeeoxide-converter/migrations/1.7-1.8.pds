@@ -58,7 +58,7 @@ namespace(play) {
 		};
 
 		updated(packet_multi_block_change) {
-			removed(dataLength, down: custom(records_length_1_7));
+			removed(dataLength, down: i32(size(./records)) * 4);
 		};
 
 		updated(packet_bed) {
@@ -84,7 +84,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_effect) {
-			converted(duration, down: custom(effect_duration_1_7));
+			converted(duration, down: i16(clamp(./duration, -32768, 32767)));
 			converted(entityId);
 			added(hideParticles, up: false);
 		};
@@ -125,8 +125,8 @@ namespace(play) {
 		};
 
 		updated(packet_experience) {
-			converted(level, down: custom(experience_level_1_7));
-			converted(totalExperience, down: custom(experience_total_1_7));
+			converted(level, down: i16(clamp(./level, -32768, 32767)));
+			converted(totalExperience, down: i16(clamp(./totalExperience, -32768, 32767)));
 		};
 
 		updated(packet_update_health) {
@@ -163,7 +163,7 @@ namespace(play) {
 			added(resource_pack_receive, down: drop);
 			added(spectate, down: drop);
 			updated(tab_complete, up: (text: self, block: none), down: ./text);
-			converted(arm_animation, up: custom(legacy_arm_animation_1_8), down: (entityId: 0, animation: 1));
+			converted(arm_animation, up: match(./animation) { 1 => (arm_animation: ()); _ => drop; }, down: (entityId: 0, animation: 1));
 			converted(flying, up: custom(legacy_flying_1_8));
 			converted(look, up: custom(legacy_look_1_8));
 			converted(position, up: custom(legacy_position_server_1_8));

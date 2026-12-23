@@ -1,6 +1,5 @@
 use super::blocks::{block_earlier, block_later, item_earlier, item_later};
 use super::entities::forget_later;
-use super::items::slot_earlier;
 use super::text::legacy_title;
 use crate::generated::convert::{Version, v1_13 as b, v1_13_1 as c};
 use crate::pds::convert::Result;
@@ -159,37 +158,4 @@ pub fn flattening_dimension_change(
 ) -> Result<()> {
 	dimension_change(cx, *dimension);
 	Ok(())
-}
-
-pub fn flattening_edit_book_hand_1_13(
-	p: c::play_to_server_packet_edit_book::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_server_packet::Ty>> {
-	if p.hand == 1 {
-		return Ok(vec![]);
-	}
-	Ok(vec![b::play_to_server_packet::Ty::EditBook(
-		b::play_to_server_packet_edit_book::Ty {
-			new_book: slot_earlier(p.new_book),
-			signing: p.signing,
-		},
-	)])
-}
-
-pub fn flattening_command_slash_1_13_1(
-	src: &b::play_to_server_packet_tab_complete::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(if src.text.starts_with('/') {
-		src.text.clone()
-	} else {
-		format!("/{}", src.text)
-	})
-}
-
-pub fn flattening_command_slash_1_13(
-	src: &c::play_to_server_packet_tab_complete::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(src.text.strip_prefix('/').unwrap_or(&src.text).to_owned())
 }

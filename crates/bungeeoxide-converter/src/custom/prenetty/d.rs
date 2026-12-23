@@ -305,21 +305,6 @@ pub fn prenetty_attach_entity_1_6_1(
 	)])
 }
 
-pub fn prenetty_attach_entity_1_5_2(
-	p: v1_6_1::play_to_client_packet_attach_entity::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client152>> {
-	if p.leash {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client152::AttachEntity(
-		v1_5_2::play_to_client_packet_attach_entity::Ty {
-			entity_id: p.entity_id,
-			vehicle_id: p.vehicle_id,
-		},
-	)])
-}
-
 pub fn prenetty_custom_payload_1_6_1(
 	mut p: v1_5_2::play_to_client_packet_custom_payload::Ty,
 	_cx: &mut Session,
@@ -367,21 +352,6 @@ pub fn prenetty_steer_vehicle_1_5_2(
 	}
 }
 
-pub fn prenetty_entity_action_1_5_2(
-	p: v1_6_1::play_to_server_packet_entity_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server152>> {
-	if p.action_id > 5 {
-		return Ok(vec![]);
-	}
-	Ok(vec![Server152::EntityAction(
-		v1_5_2::play_to_server_packet_entity_action::Ty {
-			entity_id: p.entity_id,
-			action_id: p.action_id,
-		},
-	)])
-}
-
 pub fn prenetty_block_place_1_6_1(
 	p: v1_6_2::play_to_server_packet_block_place::Ty,
 	cx: &mut Session,
@@ -408,16 +378,4 @@ pub fn prenetty_block_place_1_6_1(
 		cx.send(Root::PlayToClient, Version::V1_6_2, packet)?;
 	}
 	Ok(vec![v1_6_1::play_to_server_packet::Ty::BlockPlace(p)])
-}
-
-pub fn prenetty_health_1_5_2(
-	src: &v1_6_1::play_to_client_packet_update_health::Ty,
-	_cx: &mut Session,
-) -> Result<i16> {
-	let health = src.health;
-	Ok(if health.is_nan() || health <= 0.0 {
-		0
-	} else {
-		(health.round() as i16).max(1)
-	})
 }

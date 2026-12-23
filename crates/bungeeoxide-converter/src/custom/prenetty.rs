@@ -5,7 +5,6 @@ mod chunk;
 mod d;
 mod e;
 mod entities;
-mod f;
 mod heights;
 mod ids;
 mod tables;
@@ -27,7 +26,6 @@ pub use c::*;
 pub use d::*;
 pub use e::*;
 pub use entities::*;
-pub use f::*;
 pub use heights::*;
 
 type LegacySlot = pds_legacySlot::Ty;

@@ -10,8 +10,6 @@ use crate::session::Session;
 type Client164 = v1_6_4::play_to_client_packet::Ty;
 type Client17 = v1_7::play_to_client_packet::Ty;
 type Server164 = v1_6_4::play_to_server_packet::Ty;
-type Server17 = v1_7::play_to_server_packet::Ty;
-
 const TO: Version = Version::V1_6_4;
 const EYES: f64 = 1.6200000047683716;
 
@@ -47,16 +45,8 @@ fn sound(table: &[(&str, &str)], name: &str, up: bool) -> Option<String> {
 		.map(|(old, new)| if up { new } else { old }.to_string())
 }
 
-pub fn prenetty_chat_server_1_7(message: String, _cx: &mut Session) -> Result<Vec<Server17>> {
-	Ok(vec![Server17::Chat(message)])
-}
-
 pub fn prenetty_chat_server_1_6_4(message: String, _cx: &mut Session) -> Result<Vec<Server164>> {
 	Ok(vec![Server164::Chat(text::truncate(&message, 100))])
-}
-
-pub fn prenetty_tab_complete_server_1_7(text: String, _cx: &mut Session) -> Result<Vec<Server17>> {
-	Ok(vec![Server17::TabComplete(text)])
 }
 
 pub fn prenetty_tab_complete_server_1_6_4(
@@ -414,34 +404,11 @@ pub fn prenetty_statistics_1_6_4(
 	Ok(out)
 }
 
-fn animation_up(a: u8) -> Option<u8> {
-	match a {
-		0 | 4 => None,
-		1..=3 => Some(a - 1),
-		a => Some(a.wrapping_sub(2)),
-	}
-}
-
 fn animation_down(a: u8) -> u8 {
 	match a {
 		0..=2 => a + 1,
 		a => a.wrapping_add(2),
 	}
-}
-
-pub fn prenetty_animation_1_7(
-	p: v1_6_4::play_to_client_packet_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client17>> {
-	let Some(animation) = animation_up(p.animation) else {
-		return Ok(vec![]);
-	};
-	Ok(vec![Client17::Animation(
-		v1_7::play_to_client_packet_animation::Ty {
-			entity_id: p.entity_id,
-			animation,
-		},
-	)])
 }
 
 pub fn prenetty_animation_1_6_4(
@@ -458,19 +425,6 @@ pub fn prenetty_animation_1_6_4(
 			animation,
 		},
 	)])
-}
-
-pub fn prenetty_bed_1_7(
-	p: v1_6_4::play_to_client_packet_bed::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client17>> {
-	if p.action != 0 {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client17::Bed(v1_7::play_to_client_packet_bed::Ty {
-		entity_id: p.entity_id,
-		location: p.location,
-	})])
 }
 
 pub fn prenetty_bed_1_6_4(
@@ -709,19 +663,6 @@ pub fn prenetty_particle_1_6_4(
 	Ok(particle(&p.particle_name, false))
 }
 
-pub fn prenetty_client_command_1_7(
-	p: v1_6_4::play_to_server_packet_client_command::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server17>> {
-	use v1_6_4::play_to_server_packet_client_command::Ty as C;
-	match p {
-		C::PerformRespawn => Ok(vec![Server17::ClientCommand(
-			v1_7::play_to_server_packet_client_command::Ty::PerformRespawn,
-		)]),
-		_ => Ok(vec![]),
-	}
-}
-
 pub fn prenetty_client_command_1_6_4(
 	p: v1_7::play_to_server_packet_client_command::Ty,
 	cx: &mut Session,
@@ -751,28 +692,6 @@ pub fn prenetty_client_command_1_6_4(
 		}
 		_ => Ok(vec![]),
 	}
-}
-
-pub fn prenetty_settings_1_7(
-	p: v1_6_4::play_to_server_packet_settings::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server17>> {
-	let view = match p.view_distance {
-		0 => 16,
-		1 => 8,
-		2 => 4,
-		_ => 2,
-	};
-	Ok(vec![Server17::Settings(
-		v1_7::play_to_server_packet_settings::Ty {
-			locale: p.locale,
-			view_distance: view,
-			chat_flags: p.chat_flags & 7,
-			chat_colors: p.chat_flags & 8 != 0,
-			difficulty: p.difficulty,
-			show_cape: p.show_cape,
-		},
-	)])
 }
 
 pub fn prenetty_settings_1_6_4(
@@ -813,6 +732,13 @@ pub fn prenetty_use_entity_1_6_4(
 	)])
 }
 
+pub fn prenetty_window_title_1_6_4(
+	src: &v1_7::play_to_client_packet_open_window::Ty,
+	_cx: &mut Session,
+) -> Result<String> {
+	Ok(text::truncate(&src.window_title, 32))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -844,8 +770,17 @@ mod tests {
 
 	#[test]
 	fn animations_and_particles_are_renumbered() {
-		for a in [1, 2, 3, 5, 6, 7, 104, 105] {
-			assert_eq!(animation_down(animation_up(a).unwrap()), a);
+		for (new, old) in [
+			(0, 1),
+			(1, 2),
+			(2, 3),
+			(3, 5),
+			(4, 6),
+			(5, 7),
+			(102, 104),
+			(103, 105),
+		] {
+			assert_eq!(animation_down(new), old);
 		}
 		assert_eq!(particle("tilecrack_1_0", true), "blockcrack_1_0");
 		assert_eq!(particle("blockcrack_95_3", false), "tilecrack_20_0");

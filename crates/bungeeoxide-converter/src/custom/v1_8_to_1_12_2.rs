@@ -1,5 +1,5 @@
 use super::sections::LegacyState;
-use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11};
+use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::session::{Kind, Session};
 use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, Paletted, SectionLight};
@@ -158,18 +158,6 @@ pub fn painting_uuid_1_9(
 ) -> Result<u128> {
 	cx.spawned(src.entity_id, Kind::Object(83));
 	Ok(uuid_of(src.entity_id))
-}
-
-pub fn object_velocity_1_9(
-	src: &v1_8::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
-) -> Result<v1_9::vec3i16::Ty> {
-	Ok(match &src.velocity {
-		v1_8::play_to_client_packet_spawn_entity_velocity::Ty::Default(_, v) => v.clone(),
-		v1_8::play_to_client_packet_spawn_entity_velocity::Ty::V0 => {
-			v1_9::vec3i16::Ty { x: 0, y: 0, z: 0 }
-		}
-	})
 }
 
 pub fn teleport_id_1_9(
@@ -379,52 +367,6 @@ pub fn metadata_1_9_4(
 	_cx: &mut Session,
 ) -> Result<v1_9::entity_metadata::Ty> {
 	Ok(shift_keys(v, false))
-}
-
-pub fn title_1_11(
-	v: v1_10::play_to_client_packet_title::Ty,
-	_cx: &mut Session,
-) -> Result<v1_11::play_to_client_packet_title::Ty> {
-	use v1_10::play_to_client_packet_title::Ty as Old;
-	use v1_11::play_to_client_packet_title::Ty as New;
-	Ok(match v {
-		Old::V0(s) => New::V0(s),
-		Old::V1(s) => New::V1(s),
-		Old::V2(t) => New::V3(v1_11::play_to_client_packet_title_v3::Ty {
-			fade_in: t.fade_in,
-			stay: t.stay,
-			fade_out: t.fade_out,
-		}),
-		Old::Default(tag) => New::Default(tag + 1),
-	})
-}
-
-pub fn title_1_10(
-	v: v1_11::play_to_client_packet_title::Ty,
-	_cx: &mut Session,
-) -> Result<v1_10::play_to_client_packet_title::Ty> {
-	use v1_10::play_to_client_packet_title::Ty as Old;
-	use v1_11::play_to_client_packet_title::Ty as New;
-	Ok(match v {
-		New::V0(s) => Old::V0(s),
-		New::V1(s) => Old::V1(s),
-		New::V2(_) => return Err(Error::Dropped),
-		New::V3(t) => Old::V2(v1_10::play_to_client_packet_title_v2::Ty {
-			fade_in: t.fade_in,
-			stay: t.stay,
-			fade_out: t.fade_out,
-		}),
-		New::Default(tag) => Old::Default(tag - 1),
-	})
-}
-
-pub fn arm_animation_1_8(hand: i32, _cx: &mut Session) -> Result<Vec<Server8>> {
-	Ok(match hand {
-		0 => vec![Server8::ArmAnimation(
-			v1_8::play_to_server_packet_arm_animation::Ty {},
-		)],
-		_ => vec![],
-	})
 }
 
 pub fn use_item_1_8(hand: i32, _cx: &mut Session) -> Result<Vec<Server8>> {

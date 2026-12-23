@@ -62,7 +62,7 @@ namespace(play) {
 namespace(play) {
 	namespace(toServer) {
 		updated(packet) {
-			converted(edit_book, down: custom(flattening_edit_book_hand_1_13));
+			converted(edit_book, down: match(./hand) { 1 => drop; _ => converted(self); });
 		};
 
 		updated(packet_edit_book) {
@@ -70,7 +70,7 @@ namespace(play) {
 		};
 
 		updated(packet_tab_complete) {
-			converted(text, up: custom(flattening_command_slash_1_13_1), down: custom(flattening_command_slash_1_13));
+			converted(text, up: "/" .. strip(./text, "/"), down: strip(./text, "/"));
 		};
 	};
 };

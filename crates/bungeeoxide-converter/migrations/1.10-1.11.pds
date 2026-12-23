@@ -20,7 +20,7 @@ namespace(play) {
 			converted(type);
 		};
 
-		updated(packet_title, up: custom(title_1_11), down: custom(title_1_10));
+		updated(packet_title, up: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => (v3: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t + 1); }, down: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => drop; (v3: $t) => (v2: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t - 1); });
 	};
 
 	namespace(toServer) {
