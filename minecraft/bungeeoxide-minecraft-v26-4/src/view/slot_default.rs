@@ -5,8 +5,8 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotDefault<'i> {
 	pub item_id: ::bungeeoxide_minecraft_v1_13::ItemId,
-	pub added_component_count: ::bungeeoxide_minecraft_root::Varint,
-	pub removed_component_count: ::bungeeoxide_minecraft_root::Varint,
+	// addedComponentCount - virtual field
+	// removedComponentCount - virtual field
 	pub components: super::SlotComponentArraySized<'i>,
 	pub remove_components: super::super::SlotComponentTypeArraySized,
 }
@@ -14,8 +14,6 @@ pub struct SlotDefault<'i> {
 pub fn view<'i>(_0: &'i super::super::SlotDefault) -> Ty<'i> {
 	Ty {
 		item_id: ::core::clone::Clone::clone(&_0.item_id),
-		added_component_count: ::core::clone::Clone::clone(&_0.added_component_count),
-		removed_component_count: ::core::clone::Clone::clone(&_0.removed_component_count),
 		components: super::slot_component_array_sized::view(&_0.components),
 		remove_components: ::core::clone::Clone::clone(&_0.remove_components),
 	}
@@ -24,8 +22,6 @@ pub fn view<'i>(_0: &'i super::super::SlotDefault) -> Ty<'i> {
 pub fn into_view<'i>(_0: &'i mut super::super::SlotDefault) -> Ty<'i> {
 	Ty {
 		item_id: ::core::clone::Clone::clone(&mut _0.item_id),
-		added_component_count: ::core::clone::Clone::clone(&mut _0.added_component_count),
-		removed_component_count: ::core::clone::Clone::clone(&mut _0.removed_component_count),
 		components: super::slot_component_array_sized::into_view(&mut _0.components),
 		remove_components: ::core::mem::take(&mut _0.remove_components),
 	}
@@ -33,14 +29,15 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotDefault) -> Ty<'i> {
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.added_component_count, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.removed_component_count, output)?;
-	super::slot_component_array_sized::check_count(&_0.components, &_0.added_component_count)?;
-	super::slot_component_array_sized::serialize_bytes(&_0.components, output)?;
-	super::super::slot_component_type_array_sized::check_count(
-		&_0.remove_components,
-		&_0.removed_component_count,
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+		&super::slot_component_array_sized::virtual_size(&_0.components),
+		output,
 	)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+		&super::super::slot_component_type_array_sized::virtual_size(&_0.remove_components),
+		output,
+	)?;
+	super::slot_component_array_sized::serialize_bytes(&_0.components, output)?;
 	super::super::slot_component_type_array_sized::serialize_bytes(&_0.remove_components, output)?;
 	Ok(())
 }
@@ -62,10 +59,16 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			count: &f_removedComponentCount,
 		},
 	)?;
+	debug_assert!(
+		f_addedComponentCount == super::slot_component_array_sized::virtual_size(&f_components),
+		"virtual field addedComponentCount does not match its value source",
+	);
+	debug_assert!(
+		f_removedComponentCount == super::super::slot_component_type_array_sized::virtual_size(&f_removeComponents),
+		"virtual field removedComponentCount does not match its value source",
+	);
 	Ok(Ty {
 		item_id: f_itemId,
-		added_component_count: f_addedComponentCount,
-		removed_component_count: f_removedComponentCount,
 		components: f_components,
 		remove_components: f_removeComponents,
 	})
@@ -73,8 +76,12 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.added_component_count)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.removed_component_count)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+			&super::slot_component_array_sized::virtual_size(&_0.components),
+		)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+			&super::super::slot_component_type_array_sized::virtual_size(&_0.remove_components),
+		)
 		+ super::slot_component_array_sized::size_of_bytes(&_0.components)
 		+ super::super::slot_component_type_array_sized::size_of_bytes(&_0.remove_components)
 }

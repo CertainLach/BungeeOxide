@@ -18,8 +18,6 @@ macro_rules! untrusted {
 						count,
 						$v::slot_default::Ty {
 							item_id: d.item_id,
-							added_component_count: components.len() as i32,
-							removed_component_count: d.remove_components.len() as i32,
 							components,
 							remove_components: d.remove_components,
 						},
@@ -55,8 +53,6 @@ macro_rules! untrusted {
 							count,
 							$v::untrusted_slot_anon_default::Ty {
 								item_id: d.item_id,
-								added_component_count: components.len() as i32,
-								removed_component_count: d.remove_components.len() as i32,
 								components,
 								remove_components: d.remove_components,
 							},
@@ -111,8 +107,6 @@ macro_rules! exact_matchers {
 				1,
 				$a::slot_default::Ty {
 					item_id: crate::custom::ids::ItemId(item_id),
-					added_component_count: v.len() as i32,
-					removed_component_count: 0,
 					components: v.to_vec(),
 					remove_components: Vec::new(),
 				},

@@ -34,6 +34,24 @@ pub fn recode<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	decode(&encode(a, ser)?, de)
 }
 
+pub fn retag<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
+	tag: Option<i32>,
+	v: &A,
+	ser: impl Fn(&A, &mut Output) -> crate::pds::Result<(), E>,
+	de: impl Fn(&mut Input) -> crate::pds::Result<B, F>,
+) -> Result<Option<B>> {
+	let Some(tag) = tag else {
+		return Ok(None);
+	};
+	let bytes = encode(v, ser)?;
+	let mut at = 0;
+	read_varint(&bytes, &mut at)?;
+	let mut out = Vec::with_capacity(bytes.len());
+	write_varint(&mut out, tag);
+	out.extend_from_slice(&bytes[at..]);
+	decode(&out, de).map(Some)
+}
+
 pub fn read_varint(data: &[u8], at: &mut usize) -> Result<i32> {
 	let mut v: u32 = 0;
 	for shift in (0..35).step_by(7) {

@@ -155,18 +155,4 @@ macro_rules! tags {
 	};
 }
 
-macro_rules! hidden {
-	($a:ident, $from:path => $to:path, $name:ident) => {
-		pub fn $name(
-			v: &$a::slot_component_tooltip_display::Ty,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<i32>> {
-			Ok(v.hidden_components
-				.iter()
-				.filter_map(|id| super::components::remap($from, $to, *id))
-				.collect())
-		}
-	};
-}
-
-pub(crate) use {blocks, entities, hidden, items, statistics, tags};
+pub(crate) use {blocks, entities, items, statistics, tags};

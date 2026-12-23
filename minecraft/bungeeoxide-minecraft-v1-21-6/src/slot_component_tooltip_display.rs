@@ -5,12 +5,12 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentTooltipDisplay {
 	pub hide_tooltip: ::bungeeoxide_minecraft_root::Bool,
-	pub hidden_components: Vec<::bungeeoxide_minecraft_root::Varint>,
+	pub hidden_components: Vec<::bungeeoxide_minecraft_v1_21_5::SlotComponentType>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.hide_tooltip, output)?;
-	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(
+	::bungeeoxide_minecraft_v1_21_5::slot_component_type_array_inline_varint::serialize_bytes(
 		&_0.hidden_components,
 		output,
 	)?;
@@ -20,8 +20,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
 	let f_hideTooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_hiddenComponents =
-		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
+	let f_hiddenComponents = ::bungeeoxide_minecraft_v1_21_5::slot_component_type_array_inline_varint::deserialize_bytes(
+		input,
+	)?;
 	Ok(Ty {
 		hide_tooltip: f_hideTooltip,
 		hidden_components: f_hiddenComponents,
@@ -30,7 +31,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.hide_tooltip)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.hidden_components)
+		+ ::bungeeoxide_minecraft_v1_21_5::slot_component_type_array_inline_varint::size_of_bytes(
+			&_0.hidden_components,
+		)
 }
 
 pub use self::{

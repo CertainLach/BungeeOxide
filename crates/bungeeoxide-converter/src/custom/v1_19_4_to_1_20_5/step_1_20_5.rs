@@ -274,8 +274,6 @@ fn carpet(entity: i32, color: i32) -> Client {
 				1,
 				new::slot_default::Ty {
 					item_id: ItemId(id as i32),
-					added_component_count: 0,
-					removed_component_count: 0,
 					components: vec![],
 					remove_components: vec![],
 				},
@@ -1107,7 +1105,6 @@ fn cost(s: Slot) -> Option<new::play_to_client_packet_trade_list_trades_items_in
 		new::play_to_client_packet_trade_list_trades_items_input_item1::Ty {
 			item_id: d.item_id,
 			item_count: count as i32,
-			added_component_count: components.len() as i32,
 			components,
 		},
 	)
@@ -1128,7 +1125,6 @@ pub fn trails_trade_input_2_1_20_3_to_1_20_5(
 		new::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty {
 			item_id: c.item_id,
 			item_count: c.item_count,
-			added_component_count: c.added_component_count,
 			components: c.components,
 		}
 	}))
@@ -1139,8 +1135,6 @@ fn from_cost(item_id: i32, count: i32, components: Vec<new::slot_component::Ty>)
 		count as i8,
 		new::slot_default::Ty {
 			item_id: ItemId(item_id),
-			added_component_count: components.len() as i32,
-			removed_component_count: 0,
 			components,
 			remove_components: vec![],
 		},

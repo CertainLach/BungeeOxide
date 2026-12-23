@@ -1,15 +1,3 @@
-updated(Slot) {
-	updated(default) {
-		converted(addedComponentCount, down: custom(late_added_count_down_26_3));
-		converted(removedComponentCount, down: custom(late_removed_count_down_26_3));
-	};
-};
-
-updated(ItemStackTemplate) {
-	converted(addedComponentCount, down: custom(late_template_added_down_26_3));
-	converted(removedComponentCount, down: custom(late_template_removed_down_26_3));
-};
-
 updated(UntrustedSlot, up: custom(late_untrusted_up_26_4), down: custom(late_untrusted_down_26_3));
 
 updated(ItemSoundHolder, up: custom(late_sound_up_26_4), down: custom(late_sound_down_26_3));
@@ -46,7 +34,6 @@ updated(SlotComponent) {
 	converted(repairable, up: custom(late_repairable_up_26_4), down: custom(late_repairable_down_26_3));
 	updated(tooltip_display) {
 		added(splitLines, up: true);
-		converted(hiddenComponents, up: custom(late_hidden_up_26_4), down: custom(late_hidden_down_26_3));
 	};
 };
 

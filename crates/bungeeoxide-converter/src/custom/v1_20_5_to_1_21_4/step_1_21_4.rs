@@ -121,7 +121,6 @@ fn blocking(slot: &mut c::slot::Ty) {
 			makes_particles: false,
 			effects: vec![],
 		}));
-	s.added_component_count = s.components.len() as i32;
 }
 
 fn item_up(id: i32) -> i32 {
@@ -318,31 +317,6 @@ pub fn tricky_play_tags_down_1_21_3(
 		tags_down(&g.tag_type, &mut g.tags);
 	}
 	Ok(vec![ClientB::Tags(p)])
-}
-
-fn kept_down(c: &ComponentC) -> bool {
-	!matches!(c, ComponentC::CustomModelData(d) if d.floats.is_empty())
-}
-
-pub fn tricky_added_components_down_1_21_3(
-	src: &c::slot_default::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
-}
-
-pub fn tricky_trade_components_down_1_21_3(
-	src: &c::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
-}
-
-pub fn tricky_trade_components2_down_1_21_3(
-	src: &c::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
 }
 
 pub fn tricky_custom_model_data_up_1_21_4(v: i32, _cx: &mut Session) -> Result<ComponentC> {

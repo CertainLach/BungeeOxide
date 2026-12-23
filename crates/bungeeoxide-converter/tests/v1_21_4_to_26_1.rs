@@ -99,8 +99,6 @@ fn item(
 		count,
 		a::slot_default::Ty {
 			item_id: ItemId(id(version, RegistryKey::Item, name)),
-			added_component_count: components.len() as i32,
-			removed_component_count: 0,
 			components,
 			remove_components: vec![],
 		},
@@ -421,7 +419,6 @@ fn hidden_tooltips_become_tooltip_display() {
 		d.item_id,
 		ItemId(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword"))
 	);
-	assert_eq!(d.added_component_count as usize, d.components.len());
 	let display = d
 		.components
 		.iter()
@@ -431,8 +428,16 @@ fn hidden_tooltips_become_tooltip_display() {
 		})
 		.unwrap();
 	assert!(!display.hide_tooltip);
-	assert!(display.hidden_components.contains(&10));
-	assert!(display.hidden_components.contains(&66));
+	assert!(
+		display
+			.hidden_components
+			.contains(&v1_21_5::slot_component_type::Ty::Enchantments)
+	);
+	assert!(
+		display
+			.hidden_components
+			.contains(&v1_21_5::slot_component_type::Ty::Container)
+	);
 	let name = d
 		.components
 		.iter()
@@ -539,8 +544,6 @@ fn creative_items_are_decoded_down() {
 			2,
 			z::untrusted_slot_anon_default::Ty {
 				item_id: ItemId(id(Version::V26_1, RegistryKey::Item, "golden_dandelion")),
-				added_component_count: 1,
-				removed_component_count: 0,
 				components: vec![z::untrusted_slot_component::Ty {
 					r#type: ty,
 					data: data.into_inner(),
@@ -1347,14 +1350,15 @@ fn clicks_reuse_components_the_server_sent() {
 	let hidden =
 		v1_21_5::slot_component::Ty::TooltipDisplay(v1_21_5::slot_component_tooltip_display::Ty {
 			hide_tooltip: false,
-			hidden_components: vec![10, 3],
+			hidden_components: vec![
+				v1_21_5::slot_component_type::Ty::Enchantments,
+				v1_21_5::slot_component_type::Ty::Damage,
+			],
 		});
 	let sent = v1_21_5::slot::Ty::Default(
 		1,
 		v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword")),
-			added_component_count: 2,
-			removed_component_count: 0,
 			components: vec![enchantments, hidden],
 			remove_components: vec![],
 		},
@@ -1512,8 +1516,6 @@ fn saddles_and_orbs_reach_old_clients() {
 		1,
 		v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "saddle")),
-			added_component_count: 0,
-			removed_component_count: 0,
 			components: vec![],
 			remove_components: vec![],
 		},

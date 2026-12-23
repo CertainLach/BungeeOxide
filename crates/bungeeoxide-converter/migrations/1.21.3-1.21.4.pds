@@ -10,12 +10,6 @@ updated(Particle) {
 	};
 };
 
-updated(Slot) {
-	updated(default) {
-		converted(addedComponentCount, down: custom(tricky_added_components_down_1_21_3));
-	};
-};
-
 updated(SlotComponent) {
 	converted(custom_model_data, up: custom(tricky_custom_model_data_up_1_21_4), down: custom(tricky_custom_model_data_down_1_21_3));
 	converted(repairable, up: custom(tricky_repairable_up_1_21_4), down: custom(tricky_repairable_down_1_21_3));
@@ -89,21 +83,6 @@ namespace(play) {
 
 		updated(packet_world_particles) {
 			added(alwaysShow, up: false);
-		};
-
-		updated(packet_trade_list) {
-			updated(trades) {
-				updated(items) {
-					updated(inputItem1) {
-						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_21_3));
-					};
-					updated(inputItem2) {
-						updated(value) {
-							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_21_3));
-						};
-					};
-				};
-			};
 		};
 
 		updated(packet_declare_recipes) {

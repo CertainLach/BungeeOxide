@@ -87,8 +87,6 @@ fn item_a(name: &str, components: Vec<a::slot_component::Ty>) -> a::slot::Ty {
 		1,
 		a::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, name)),
-			added_component_count: components.len() as i32,
-			removed_component_count: 0,
 			components,
 			remove_components: vec![],
 		},
@@ -409,7 +407,7 @@ fn items_and_components() {
 		matches!(s.components.as_slice(), [d::slot_component::Ty::DamageResistant(t)] if t == "minecraft:is_fire"),
 		"{s:?}"
 	);
-	assert_eq!(s.added_component_count, 1);
+	assert_eq!(s.components.len(), 1);
 
 	let out = up(
 		&P::SetSlot(a::play_to_client_packet_set_slot::Ty {
@@ -439,8 +437,6 @@ fn creative_items_go_down() {
 			3,
 			d::slot_default::Ty {
 				item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
-				added_component_count: 2,
-				removed_component_count: 0,
 				components: vec![
 					d::slot_component::Ty::MaxStackSize(16),
 					d::slot_component::Ty::Glider,
@@ -473,7 +469,7 @@ fn creative_items_go_down() {
 			ItemId(id(Version::V1_20_5, RegistryKey::Item, old)),
 			"{new}"
 		);
-		assert_eq!(s.added_component_count, 1);
+		assert_eq!(s.components.len(), 1);
 		assert!(matches!(
 			s.components.as_slice(),
 			[a::slot_component::Ty::MaxStackSize(16)]
@@ -1039,8 +1035,6 @@ fn write_dumps() {
 		1,
 		d::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, "pale_oak_log")),
-			added_component_count: 1,
-			removed_component_count: 0,
 			components: vec![d::slot_component::Ty::ItemModel(
 				"minecraft:stone".to_owned(),
 			)],
@@ -1593,8 +1587,6 @@ fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 		1,
 		d::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
-			added_component_count: components.len() as i32,
-			removed_component_count: 0,
 			components,
 			remove_components: vec![],
 		},
@@ -2160,10 +2152,7 @@ fn food_and_sword_blocking() {
 		panic!("{out:?}")
 	};
 	let components = |slot: &d::slot::Ty| match slot {
-		d::slot::Ty::Default(_, s) => {
-			assert_eq!(s.added_component_count as usize, s.components.len());
-			s.components.clone()
-		}
+		d::slot::Ty::Default(_, s) => s.components.clone(),
 		_ => vec![],
 	};
 	let food = components(&w.items[0]);
@@ -2226,7 +2215,6 @@ fn food_and_sword_blocking() {
 	let a::slot::Ty::Default(_, item) = &s.item else {
 		panic!()
 	};
-	assert_eq!(item.added_component_count as usize, item.components.len());
 	let [a::slot_component::Ty::Food(f)] = item.components.as_slice() else {
 		panic!("{item:?}")
 	};

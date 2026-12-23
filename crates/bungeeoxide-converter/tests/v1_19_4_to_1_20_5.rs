@@ -403,7 +403,6 @@ fn items_become_components() {
 			.name(item.item_id.0 as u32),
 		Some("diamond_sword")
 	);
-	assert_eq!(item.added_component_count as usize, item.components.len());
 	use v1_20_5::slot_component::Ty as C;
 	let has = |f: &dyn Fn(&C) -> bool| item.components.iter().any(f);
 	assert!(has(&|c| matches!(c, C::CustomName(_))));
@@ -429,8 +428,6 @@ fn items_become_components() {
 			3,
 			v1_20_5::slot_default::Ty {
 				item_id: item.item_id,
-				added_component_count: components.len() as i32,
-				removed_component_count: 0,
 				components,
 				remove_components: vec![],
 			},
@@ -694,8 +691,6 @@ fn commands_and_clicks_reach_1_19_4() {
 				64,
 				v1_20_5::slot_default::Ty {
 					item_id: ItemId(stone),
-					added_component_count: 0,
-					removed_component_count: 0,
 					components: vec![],
 					remove_components: vec![],
 				},
@@ -1122,8 +1117,6 @@ fn llama_carpet_becomes_swag() {
 		1,
 		v1_20_5::slot_default::Ty {
 			item_id: ItemId(carpet),
-			added_component_count: 0,
-			removed_component_count: 0,
 			components: vec![],
 			remove_components: vec![],
 		},

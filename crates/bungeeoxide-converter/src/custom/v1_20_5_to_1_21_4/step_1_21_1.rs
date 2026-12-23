@@ -468,42 +468,6 @@ pub fn tricky_play_tags_down_1_20_5(mut p: PlayTags, _cx: &mut Session) -> Resul
 	Ok(vec![ClientA::Tags(p)])
 }
 
-fn kept(c: &b::slot_component::Ty) -> bool {
-	!matches!(c, b::slot_component::Ty::JukeboxPlayable(_))
-}
-
-pub fn tricky_added_components_down_1_20_5(
-	src: &b::slot_default::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept(c)).count() as i32)
-}
-
-pub fn tricky_removed_components_down_1_20_5(
-	src: &b::slot_default::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src
-		.remove_components
-		.iter()
-		.filter(|c| !matches!(c, b::slot_component_type::Ty::JukeboxPlayable))
-		.count() as i32)
-}
-
-pub fn tricky_trade_components_down_1_20_5(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept(c)).count() as i32)
-}
-
-pub fn tricky_trade_components2_down_1_20_5(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src.components.iter().filter(|c| kept(c)).count() as i32)
-}
-
 pub fn tricky_enchantment_1_21_1(
 	src: &a::slot_component_enchantments_enchantments_items::Ty,
 	cx: &mut Session,

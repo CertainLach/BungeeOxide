@@ -12,8 +12,7 @@ updated(Particle) {
 
 updated(Slot) {
 	updated(default) {
-		converted(addedComponentCount, down: custom(tricky_added_components_down_1_21_1));
-		converted(removedComponentCount, down: custom(tricky_removed_components_down_1_21_1));
+		converted(itemId, down: custom(tricky_slot_item_down_1_21_1));
 	};
 };
 
@@ -208,11 +207,11 @@ namespace(play) {
 			updated(trades) {
 				updated(items) {
 					updated(inputItem1) {
-						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_21_1));
+						converted(itemId, down: custom(tricky_trade_item_down_1_21_1));
 					};
 					updated(inputItem2) {
 						updated(value) {
-							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_21_1));
+							converted(itemId, down: custom(tricky_trade_item2_down_1_21_1));
 						};
 					};
 				};

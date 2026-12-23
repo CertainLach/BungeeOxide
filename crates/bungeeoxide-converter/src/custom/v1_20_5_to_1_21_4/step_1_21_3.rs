@@ -248,7 +248,6 @@ fn split_food(source: &a::slot::Ty, target: &mut b::slot::Ty, cx: &mut Session) 
 		let remainder = slot_up(food.using_converts_to.clone(), cx)?;
 		t.components.push(ComponentB::UseRemainder(remainder));
 	}
-	t.added_component_count = t.components.len() as i32;
 	Ok(())
 }
 
@@ -434,74 +433,21 @@ pub fn tricky_play_tags_down_1_21_1(
 	Ok(vec![ClientA::Tags(p)])
 }
 
-fn kept_down(c: &ComponentB) -> bool {
-	use ComponentB as C;
-	match c {
-		C::DamageResistant(t) => strip(t) == "is_fire",
-		C::Consumable(_)
-		| C::UseRemainder(_)
-		| C::UseCooldown(_)
-		| C::Enchantable(_)
-		| C::Equippable(_)
-		| C::Repairable(_)
-		| C::Glider
-		| C::TooltipStyle(_)
-		| C::DeathProtection(_)
-		| C::ItemModel(_) => false,
-		_ => true,
-	}
+macro_rules! stashing {
+	($($name:ident: $ty:ident;)*) => {
+		$(
+			pub fn $name(src: &b::$ty::Ty, cx: &mut Session) -> Result<ItemId> {
+				stash_food(cx, &src.components);
+				Ok(ItemId(item_down(src.item_id.0)))
+			}
+		)*
+	};
 }
 
-fn kept_type_down(c: &b::slot_component_type::Ty) -> bool {
-	use b::slot_component_type::Ty as C;
-	!matches!(
-		c,
-		C::Consumable
-			| C::UseRemainder
-			| C::UseCooldown
-			| C::Enchantable
-			| C::Equippable
-			| C::Repairable
-			| C::Glider
-			| C::TooltipStyle
-			| C::DeathProtection
-			| C::ItemModel
-	)
-}
-
-pub fn tricky_added_components_down_1_21_1(
-	src: &b::slot_default::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	stash_food(cx, &src.components);
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
-}
-
-pub fn tricky_removed_components_down_1_21_1(
-	src: &b::slot_default::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(src
-		.remove_components
-		.iter()
-		.filter(|c| kept_type_down(c))
-		.count() as i32)
-}
-
-pub fn tricky_trade_components_down_1_21_1(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item1::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	stash_food(cx, &src.components);
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
-}
-
-pub fn tricky_trade_components2_down_1_21_1(
-	src: &b::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	stash_food(cx, &src.components);
-	Ok(src.components.iter().filter(|c| kept_down(c)).count() as i32)
+stashing! {
+	tricky_slot_item_down_1_21_1: slot_default;
+	tricky_trade_item_down_1_21_1: play_to_client_packet_trade_list_trades_items_input_item1;
+	tricky_trade_item2_down_1_21_1: play_to_client_packet_trade_list_trades_items_input_item2_items;
 }
 
 pub fn tricky_fire_resistant_1_21_3(_: (), _cx: &mut Session) -> Result<ComponentB> {
@@ -1587,8 +1533,6 @@ fn plain(item: i32, count: i32) -> a::slot::Ty {
 		count,
 		a::slot_default::Ty {
 			item_id: ItemId(item),
-			added_component_count: 0,
-			removed_component_count: 0,
 			components: vec![],
 			remove_components: vec![],
 		},

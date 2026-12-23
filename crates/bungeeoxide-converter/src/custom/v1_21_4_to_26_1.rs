@@ -1,5 +1,4 @@
 mod chunk;
-mod components;
 mod hash;
 mod ids;
 mod items5;

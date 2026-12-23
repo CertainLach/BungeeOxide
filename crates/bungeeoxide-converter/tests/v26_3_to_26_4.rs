@@ -417,8 +417,6 @@ fn cursor(item: &str, components: Vec<b::slot_component::Ty>) -> b::play_to_clie
 		1,
 		b::slot_default::Ty {
 			item_id: ItemId(id(NEW, RegistryKey::Item, item)),
-			added_component_count: components.len() as i32,
-			removed_component_count: 0,
 			components,
 			remove_components: vec![],
 		},
@@ -465,7 +463,7 @@ fn dispense_behavior_is_dropped_with_its_count() {
 		panic!("{out:?}")
 	};
 	assert_eq!(d.components, vec![a::slot_component::Ty::MaxStackSize(16)]);
-	assert_eq!(d.added_component_count, 1);
+	assert_eq!(d.components.len(), 1);
 }
 
 #[test]
@@ -1120,7 +1118,7 @@ fn tooltip_display_splits_lines_by_default() {
 			b::slot_component_tooltip_display::Ty {
 				hide_tooltip: false,
 				split_lines: false,
-				hidden_components: vec![1],
+				hidden_components: vec![b::slot_component_type::Ty::MaxStackSize],
 			},
 		)],
 	);
@@ -1133,7 +1131,10 @@ fn tooltip_display_splits_lines_by_default() {
 		panic!("{d:?}")
 	};
 	assert!(!t.hide_tooltip);
-	assert_eq!(t.hidden_components, vec![1]);
+	assert_eq!(
+		t.hidden_components,
+		vec![a::slot_component_type::Ty::MaxStackSize]
+	);
 	let back = up(&out[0], &mut cx);
 	let [b::play_to_client_packet::Ty::SetCursorItem(b::slot::Ty::Default(_, d))] = back.as_slice()
 	else {
@@ -1143,7 +1144,10 @@ fn tooltip_display_splits_lines_by_default() {
 		panic!("{d:?}")
 	};
 	assert!(t.split_lines);
-	assert_eq!(t.hidden_components, vec![1]);
+	assert_eq!(
+		t.hidden_components,
+		vec![b::slot_component_type::Ty::MaxStackSize]
+	);
 }
 
 #[test]

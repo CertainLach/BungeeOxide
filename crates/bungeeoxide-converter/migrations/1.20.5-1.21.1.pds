@@ -1,10 +1,3 @@
-updated(Slot) {
-	updated(default) {
-		converted(addedComponentCount, down: custom(tricky_added_components_down_1_20_5));
-		converted(removedComponentCount, down: custom(tricky_removed_components_down_1_20_5));
-	};
-};
-
 updated(SlotComponent) {
 	added(jukebox_playable, down: drop);
 	updated(enchantments) {
@@ -138,20 +131,6 @@ namespace(play) {
 			converted(value, up: custom(tricky_window_property_1_21_1), down: custom(tricky_window_property_down_1_20_5));
 		};
 
-		updated(packet_trade_list) {
-			updated(trades) {
-				updated(items) {
-					updated(inputItem1) {
-						converted(addedComponentCount, down: custom(tricky_trade_components_down_1_20_5));
-					};
-					updated(inputItem2) {
-						updated(value) {
-							converted(addedComponentCount, down: custom(tricky_trade_components2_down_1_20_5));
-						};
-					};
-				};
-			};
-		};
 	};
 };
 

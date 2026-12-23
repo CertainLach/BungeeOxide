@@ -123,3 +123,8 @@ type(GridSize, until: "1.21.1") => [
 	"play::toClient::packet_declare_recipes/items/data/*/gridWidth",
 	"play::toClient::packet_declare_recipes/items/data/*/gridHeight",
 ];
+
+default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
+	"entityMetadataItem",
+	"entityMetadataEntry/value",
+];

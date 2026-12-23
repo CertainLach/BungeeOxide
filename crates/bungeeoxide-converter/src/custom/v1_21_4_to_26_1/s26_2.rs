@@ -1,11 +1,9 @@
-use super::components;
 use super::registries;
 use super::remap::{self, remaps};
-use super::rules::{blocks, entities, hidden, items, statistics, tags};
+use super::rules::{blocks, entities, items, statistics, tags};
 use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
-use super::util::{encode, read_varint};
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Version, v26_1 as a, v26_2 as b};
 use crate::pds::convert::{Error, Result};
@@ -41,9 +39,6 @@ statistics!(b => a, Version::V26_2 => Version::V26_1 { late_statistics_down_26_1
 
 tags!(a => b, Version::V26_1 => Version::V26_2, &[], { config: config_tags_up_26_2, play: late_play_tags_up_26_2 });
 tags!(b => a, Version::V26_2 => Version::V26_1, &[], { config: late_config_tags_down_26_1, play: late_play_tags_down_26_1 });
-
-hidden!(a, Version::V26_1 => Version::V26_2, late_hidden_up_26_2);
-hidden!(b, Version::V26_2 => Version::V26_1, late_hidden_down_26_1);
 
 untrusted_step!(late_untrusted_up_26_2: a => b, Version::V26_1 => Version::V26_2, slots::late_to_slot_26_1, slots::late_to_untrusted_26_2);
 untrusted_step!(late_untrusted_down_26_1: b => a, Version::V26_2 => Version::V26_1, slots::late_to_slot_26_2, slots::late_to_untrusted_26_1);
@@ -87,42 +82,6 @@ pub fn late_matchers_down_26_1(
 			})
 			.collect(),
 	})
-}
-
-fn surviving<T, E: std::fmt::Debug>(
-	items: &[T],
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-) -> Result<i32> {
-	let mut n = 0;
-	for c in items {
-		let bytes = encode(c, &ser)?;
-		let mut at = 0;
-		let id = read_varint(&bytes, &mut at)?;
-		n += components::remap(Version::V26_2, Version::V26_1, id).is_some() as i32;
-	}
-	Ok(n)
-}
-
-pub fn late_added_count_down_26_1(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	surviving(&v.components, b::slot_component::serialize)
-}
-
-pub fn late_removed_count_down_26_1(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	surviving(&v.remove_components, b::slot_component_type::serialize)
-}
-
-pub fn late_template_added_down_26_1(
-	v: &b::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	surviving(&v.components, b::slot_component::serialize)
-}
-
-pub fn late_template_removed_down_26_1(
-	v: &b::item_stack_template::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	surviving(&v.remove_components, b::slot_component_type::serialize)
 }
 
 macro_rules! substitutes {

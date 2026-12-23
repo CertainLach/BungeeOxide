@@ -1,11 +1,10 @@
-use super::components;
 use super::registries;
 use super::remap::{self, remaps};
 use super::rules::{blocks, entities, items, statistics, tags};
 use super::shared;
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
-use super::util::{decode, encode, read_varint, recode};
+use super::util::{decode, recode};
 use crate::Session;
 use crate::custom::chunks::bits::{bitset_bytes, bitset_longs};
 use crate::custom::ids::ItemId;
@@ -94,73 +93,6 @@ pub fn late_matchers_down_26_2(
 	})
 }
 
-fn component(from: Version, to: Version, id: i32) -> Option<i32> {
-	let name = match components::name(from, id)? {
-		"swing_animation" if to == Version::V26_3 => "attack_animation",
-		"attack_animation" if to == Version::V26_2 => "swing_animation",
-		name => name,
-	};
-	components::id(to, name)
-}
-
-fn surviving<T, E: std::fmt::Debug>(
-	from: Version,
-	to: Version,
-	items: &[T],
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-) -> Result<i32> {
-	let mut n = 0;
-	for c in items {
-		let bytes = encode(c, &ser)?;
-		let mut at = 0;
-		n += component(from, to, read_varint(&bytes, &mut at)?).is_some() as i32;
-	}
-	Ok(n)
-}
-
-macro_rules! counts {
-	($from:path => $to:path { $($name:ident: $ty:ty, $field:ident, $ser:path;)* }) => {
-		$(
-			pub fn $name(v: &$ty, _cx: &mut Session) -> Result<i32> {
-				surviving($from, $to, &v.$field, $ser)
-			}
-		)*
-	};
-}
-
-counts!(Version::V26_2 => Version::V26_3 {
-	late_added_count_up_26_3: a::slot_default::Ty, components, a::slot_component::serialize;
-	late_removed_count_up_26_3: a::slot_default::Ty, remove_components, a::slot_component_type::serialize;
-	late_template_added_up_26_3: a::item_stack_template::Ty, components, a::slot_component::serialize;
-	late_template_removed_up_26_3: a::item_stack_template::Ty, remove_components, a::slot_component_type::serialize;
-});
-counts!(Version::V26_3 => Version::V26_2 {
-	late_added_count_down_26_2: b::slot_default::Ty, components, b::slot_component::serialize;
-	late_removed_count_down_26_2: b::slot_default::Ty, remove_components, b::slot_component_type::serialize;
-	late_template_added_down_26_2: b::item_stack_template::Ty, components, b::slot_component::serialize;
-	late_template_removed_down_26_2: b::item_stack_template::Ty, remove_components, b::slot_component_type::serialize;
-});
-
-pub fn late_hidden_up_26_3(
-	v: &a::slot_component_tooltip_display::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(v.hidden_components
-		.iter()
-		.filter_map(|id| component(Version::V26_2, Version::V26_3, *id))
-		.collect())
-}
-
-pub fn late_hidden_down_26_2(
-	v: &b::slot_component_tooltip_display::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<i32>> {
-	Ok(v.hidden_components
-		.iter()
-		.filter_map(|id| component(Version::V26_3, Version::V26_2, *id))
-		.collect())
-}
-
 pub fn late_swing_animation_up_26_3(
 	v: a::slot_component_swing_animation::Ty,
 	_cx: &mut Session,
@@ -188,8 +120,6 @@ fn pot(id: i32) -> Option<b::item_stack_template::Ty> {
 	Some(b::item_stack_template::Ty {
 		item_id: ItemId(item),
 		item_count: 1,
-		added_component_count: 0,
-		removed_component_count: 0,
 		components: Vec::new(),
 		remove_components: Vec::new(),
 	})

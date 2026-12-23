@@ -1,0 +1,21 @@
+[
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/tooltip_display/1/1",
+		"value": {
+			"name": "hiddenComponents",
+			"type": [
+				"array",
+				{
+					"countType": "varint",
+					"type": "varint"
+				}
+			]
+		}
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/tooltip_display/1/1/type/1/type",
+		"value": "SlotComponentType"
+	}
+]

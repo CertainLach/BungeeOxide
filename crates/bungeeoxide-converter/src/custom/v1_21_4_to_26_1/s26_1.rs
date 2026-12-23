@@ -1,10 +1,9 @@
-use super::components;
 use super::registries;
 use super::remap::{self, remaps};
-use super::rules::{blocks, hidden, items, statistics};
+use super::rules::{blocks, items, statistics};
 use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
-use super::util::{encode, read_lp_vec3, read_varint, recode};
+use super::util::{read_lp_vec3, recode};
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1 as b};
@@ -61,9 +60,6 @@ pub fn late_matchers_up_26_1(
 	})
 }
 
-hidden!(a, Version::V1_21_11 => Version::V26_1, late_hidden_up_26_1);
-hidden!(b, Version::V26_1 => Version::V1_21_11, late_hidden_down_1_21_11);
-
 pub fn late_matchers_down_1_21_11(
 	v: &b::item_block_predicate::Ty,
 	cx: &mut Session,
@@ -83,48 +79,6 @@ pub fn late_matchers_down_1_21_11(
 	})
 }
 
-fn survives_down(c: &b::slot_component::Ty) -> Result<bool> {
-	use b::slot_component::Ty as C;
-	if matches!(
-		c,
-		C::ProvidesBannerPatterns(b::id_set::Ty::Ids(_))
-			| C::DamageResistant(b::id_set::Ty::Ids(_))
-	) {
-		return Ok(false);
-	}
-	let bytes = encode(c, b::slot_component::serialize)?;
-	let mut at = 0;
-	Ok(components::remap(
-		Version::V26_1,
-		Version::V1_21_11,
-		read_varint(&bytes, &mut at)?,
-	)
-	.is_some())
-}
-
-pub fn late_added_count_down_1_21_11(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	let mut n = 0;
-	for c in &v.components {
-		n += survives_down(c)? as i32;
-	}
-	Ok(n)
-}
-
-pub fn late_removed_count_down_1_21_11(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	let mut n = 0;
-	for c in &v.remove_components {
-		let bytes = encode(c, b::slot_component_type::serialize)?;
-		let mut at = 0;
-		n += components::remap(
-			Version::V26_1,
-			Version::V1_21_11,
-			read_varint(&bytes, &mut at)?,
-		)
-		.is_some() as i32;
-	}
-	Ok(n)
-}
-
 fn key_index(cx: &mut Session, registry: &str, key: &str) -> Option<i32> {
 	let key = if key.contains(':') {
 		key.to_owned()
@@ -136,38 +90,6 @@ fn key_index(cx: &mut Session, registry: &str, key: &str) -> Option<i32> {
 		.registries
 		.get(&format!("minecraft:{registry}"))?;
 	keys.iter().position(|k| *k == key).map(|i| i as i32)
-}
-
-fn survives_up(c: &a::slot_component::Ty, cx: &mut Session) -> Result<bool> {
-	use a::slot_component::Ty as C;
-	let known =
-		|cx: &mut Session, registry: &str, key: &str| key_index(cx, registry, key).is_some();
-	Ok(match c {
-		C::UseRemainder(a::slot::Ty::V0) => false,
-		C::DamageType(a::slot_component_damage_type::Ty::False(k)) => known(cx, "damage_type", k),
-		C::ChickenVariant(a::slot_component_chicken_variant::Ty::False(k)) => {
-			known(cx, "chicken_variant", k)
-		}
-		C::ZombieNautilusVariant(a::slot_component_zombie_nautilus_variant::Ty::False(k)) => {
-			known(cx, "zombie_nautilus_variant", k)
-		}
-		C::JukeboxPlayable(a::slot_component_jukebox_playable::Ty::False(k)) => {
-			known(cx, "jukebox_song", k)
-		}
-		C::Instrument(a::slot_component_instrument::Ty::False(k)) => known(cx, "instrument", k),
-		C::ProvidesTrimMaterial(a::slot_component_provides_trim_material::Ty::False(k)) => {
-			known(cx, "trim_material", k)
-		}
-		_ => true,
-	})
-}
-
-pub fn late_added_count_up_26_1(v: &a::slot_default::Ty, cx: &mut Session) -> Result<i32> {
-	let mut n = 0;
-	for c in &v.components {
-		n += survives_up(c, cx)? as i32;
-	}
-	Ok(n)
 }
 
 fn slot_up(s: a::slot::Ty, cx: &mut Session) -> Result<b::slot::Ty> {
@@ -204,8 +126,6 @@ fn template(s: b::slot::Ty) -> Option<b::item_stack_template::Ty> {
 		b::slot::Ty::Default(count, d) => Some(b::item_stack_template::Ty {
 			item_id: d.item_id,
 			item_count: count,
-			added_component_count: d.components.len() as i32,
-			removed_component_count: d.remove_components.len() as i32,
 			components: d.components,
 			remove_components: d.remove_components,
 		}),
@@ -217,8 +137,6 @@ fn untemplate(t: b::item_stack_template::Ty) -> b::slot::Ty {
 		t.item_count,
 		b::slot_default::Ty {
 			item_id: t.item_id,
-			added_component_count: t.components.len() as i32,
-			removed_component_count: t.remove_components.len() as i32,
 			components: t.components,
 			remove_components: t.remove_components,
 		},
@@ -362,8 +280,6 @@ pub fn late_icon_up_26_1(
 					.unwrap_or(1),
 			),
 			item_count: 1,
-			added_component_count: 0,
-			removed_component_count: 0,
 			components: Vec::new(),
 			remove_components: Vec::new(),
 		}),

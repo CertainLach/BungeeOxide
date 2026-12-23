@@ -48,7 +48,6 @@ synced-registries datapack version *flags:
 	deno run --allow-read={{datapack}},registries --allow-write=registries ../../scripts/synced-registries.ts {{datapack}} {{version}} registries {{flags}}
 
 names:
-	deno run --allow-read=pds --allow-write=pds ../../scripts/metadata-extension.ts pds/*.pds
 	{{pds2}} minecraft-data name names.pds pds/*.pds
 
 via-sounds refs:

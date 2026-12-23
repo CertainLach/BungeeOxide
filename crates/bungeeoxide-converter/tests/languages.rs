@@ -333,8 +333,6 @@ fn sword(name: Value) -> z::play_to_client_packet::Ty {
 		1,
 		z::slot_default::Ty {
 			item_id: ItemId(id),
-			added_component_count: 1,
-			removed_component_count: 0,
 			components: vec![z::slot_component::Ty::CustomName(text(name))],
 			remove_components: vec![],
 		},

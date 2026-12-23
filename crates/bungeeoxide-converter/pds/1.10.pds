@@ -17,6 +17,24 @@ import(
 	union,
 );
 
+def(LegacyItem) {
+	derive(Copy, Eq, Hash);
+}
+=> container {
+	field(id) => i16;
+
+	field(damage) => i16;
+};
+
+def(LegacyBlock) {
+	derive(Copy, Eq, Hash);
+}
+=> container {
+	field(id) => u16;
+
+	field(metadata) => u8;
+};
+
 def(LegacyItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -31,23 +49,12 @@ def(LegacyBlockId) {
 }
 => varint;
 
-def(LegacyBlock) {
+def(SoundId) {
 	derive(Copy, Eq, Hash);
+
+	nominal;
 }
-=> container {
-	field(id) => u16;
-
-	field(metadata) => u8;
-};
-
-def(LegacyItem) {
-	derive(Copy, Eq, Hash);
-}
-=> container {
-	field(id) => i16;
-
-	field(damage) => i16;
-};
+=> varint;
 
 def(EffectId) {
 	derive(Copy, Eq, Hash);
@@ -55,13 +62,6 @@ def(EffectId) {
 	nominal;
 }
 => i8;
-
-def(SoundId) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
 
 def(ByteArray) => buffer(Count: varint);
 
@@ -1668,31 +1668,5 @@ namespace(status) {
 		def(packet_ping) => i64;
 
 		def(packet_ping_start) => container;
-	};
-};
-
-def_native(ExtensionError) {
-	error;
-};
-
-def_native(metadataExtension) {
-	argument(type) => varint;
-
-	throws(ExtensionError);
-
-	repr(rust::default) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
-	};
-
-	repr(rust::view) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
 	};
 };

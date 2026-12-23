@@ -1,40 +1,40 @@
-use super::components;
 use super::remap;
 use super::text;
-use super::util::recode;
+use super::util::{decode, recode, retag, write_varint};
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
+use crate::pds::Input;
 use crate::pds::convert::{Error, Result};
+use b::slot_component_type::Ty as Hidden;
 use bungeeoxide_nbt::{Payload, Tag};
+use std::sync::LazyLock;
 
 const OLD: Version = Version::V1_21_4;
 const NEW: Version = Version::V1_21_5;
 
-const HIDE_ADDITIONAL: &[&str] = &[
-	"banner_patterns",
-	"bees",
-	"block_entity_data",
-	"block_state",
-	"bundle_contents",
-	"charged_projectiles",
-	"container",
-	"container_loot",
-	"firework_explosion",
-	"fireworks",
-	"instrument",
-	"map_id",
-	"painting_variant",
-	"pot_decorations",
-	"potion_contents",
-	"tropical_fish_pattern",
-	"written_book_content",
+const HIDE_ADDITIONAL: &[Hidden] = &[
+	Hidden::BannerPatterns,
+	Hidden::Bees,
+	Hidden::BlockEntityData,
+	Hidden::BlockState,
+	Hidden::BundleContents,
+	Hidden::ChargedProjectiles,
+	Hidden::Container,
+	Hidden::ContainerLoot,
+	Hidden::FireworkExplosion,
+	Hidden::Fireworks,
+	Hidden::Instrument,
+	Hidden::MapId,
+	Hidden::PaintingVariant,
+	Hidden::PotDecorations,
+	Hidden::PotionContents,
+	Hidden::TropicalFishPattern,
+	Hidden::WrittenBookContent,
 ];
 
-fn hide(hidden: &mut Vec<i32>, name: &str) {
-	if let Some(id) = components::id(NEW, name) {
-		if !hidden.contains(&id) {
-			hidden.push(id);
-		}
+fn hide(hidden: &mut Vec<Hidden>, name: Hidden) {
+	if !hidden.contains(&name) {
+		hidden.push(name);
 	}
 }
 
@@ -232,36 +232,67 @@ fn blocks_attacks() -> b::slot_component::Ty {
 	})
 }
 
-fn retag_up(c: &a::slot_component::Ty) -> Result<Option<b::slot_component::Ty>> {
-	components::retag(
-		|t| components::remap(OLD, NEW, t),
+static OLD_TYPES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
+	arms(
+		a::slot_component_type::deserialize,
+		a::slot_component_type::name,
+	)
+});
+static NEW_TYPES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
+	arms(
+		b::slot_component_type::deserialize,
+		b::slot_component_type::name,
+	)
+});
+
+fn arms<T, E: std::fmt::Debug>(
+	de: impl Fn(&mut Input) -> crate::pds::Result<T, E>,
+	name: fn(&T) -> &'static str,
+) -> Vec<&'static str> {
+	(0..)
+		.map_while(|tag| {
+			let mut bytes = Vec::new();
+			write_varint(&mut bytes, tag);
+			decode(&bytes, &de).ok().map(|v| name(&v))
+		})
+		.take_while(|name| *name != "default")
+		.collect()
+}
+
+fn tag(types: &[&str], name: &str) -> Option<i32> {
+	types.iter().position(|n| *n == name).map(|i| i as i32)
+}
+
+fn component_up(c: &a::slot_component::Ty) -> Result<Option<b::slot_component::Ty>> {
+	retag(
+		tag(&NEW_TYPES, a::slot_component::name(c)),
 		c,
 		a::slot_component::serialize,
 		b::slot_component::deserialize,
 	)
 }
 
-fn retag_down(c: &b::slot_component::Ty) -> Result<Option<a::slot_component::Ty>> {
-	components::retag(
-		|t| components::remap(NEW, OLD, t),
+fn component_down(c: &b::slot_component::Ty) -> Result<Option<a::slot_component::Ty>> {
+	retag(
+		tag(&OLD_TYPES, b::slot_component::name(c)),
 		c,
 		b::slot_component::serialize,
 		a::slot_component::deserialize,
 	)
 }
 
-fn type_up(t: &a::slot_component_type::Ty) -> Result<Option<b::slot_component_type::Ty>> {
-	components::retag(
-		|t| components::remap(OLD, NEW, t),
+fn type_up(t: &a::slot_component_type::Ty) -> Result<Option<Hidden>> {
+	retag(
+		tag(&NEW_TYPES, a::slot_component_type::name(t)),
 		t,
 		a::slot_component_type::serialize,
 		b::slot_component_type::deserialize,
 	)
 }
 
-fn type_down(t: &b::slot_component_type::Ty) -> Result<Option<a::slot_component_type::Ty>> {
-	components::retag(
-		|t| components::remap(NEW, OLD, t),
+fn type_down(t: &Hidden) -> Result<Option<a::slot_component_type::Ty>> {
+	retag(
+		tag(&OLD_TYPES, b::slot_component_type::name(t)),
 		t,
 		b::slot_component_type::serialize,
 		a::slot_component_type::deserialize,
@@ -295,7 +326,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::HideAdditionalTooltip => {
 				for name in HIDE_ADDITIONAL {
-					hide(&mut hidden, name);
+					hide(&mut hidden, name.clone());
 				}
 				continue;
 			}
@@ -309,13 +340,13 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			),
 			A::Unbreakable(show) => {
 				if !show {
-					hide(&mut hidden, "unbreakable");
+					hide(&mut hidden, Hidden::Unbreakable);
 				}
 				B::Unbreakable
 			}
 			A::Enchantments(e) => {
 				if !e.show_tooltip {
-					hide(&mut hidden, "enchantments");
+					hide(&mut hidden, Hidden::Enchantments);
 				}
 				B::Enchantments(
 					e.enchantments
@@ -329,7 +360,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::StoredEnchantments(e) => {
 				if !e.show_in_tooltip {
-					hide(&mut hidden, "stored_enchantments");
+					hide(&mut hidden, Hidden::StoredEnchantments);
 				}
 				B::StoredEnchantments(
 					e.enchantments
@@ -343,19 +374,19 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::CanPlaceOn(p) => {
 				if !p.show_tooltip {
-					hide(&mut hidden, "can_place_on");
+					hide(&mut hidden, Hidden::CanPlaceOn);
 				}
 				B::CanPlaceOn(predicates_up(p.predicates)?)
 			}
 			A::CanBreak(p) => {
 				if !p.show_tooltip {
-					hide(&mut hidden, "can_break");
+					hide(&mut hidden, Hidden::CanBreak);
 				}
 				B::CanBreak(predicates_up(p.predicates)?)
 			}
 			A::AttributeModifiers(m) => {
 				if !m.show_tooltip {
-					hide(&mut hidden, "attribute_modifiers");
+					hide(&mut hidden, Hidden::AttributeModifiers);
 				}
 				B::AttributeModifiers(recode(
 					&m.attributes,
@@ -365,13 +396,13 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::DyedColor(c) => {
 				if !c.show_tooltip {
-					hide(&mut hidden, "dyed_color");
+					hide(&mut hidden, Hidden::DyedColor);
 				}
 				B::DyedColor(c.color)
 			}
 			A::Trim(t) => {
 				if !t.show_in_tooltip {
-					hide(&mut hidden, "trim");
+					hide(&mut hidden, Hidden::Trim);
 				}
 				B::Trim(b::slot_component_trim::Ty {
 					material: material_up(t.material),
@@ -380,7 +411,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::JukeboxPlayable(j) => {
 				if !j.show_in_tooltip {
-					hide(&mut hidden, "jukebox_playable");
+					hide(&mut hidden, Hidden::JukeboxPlayable);
 				}
 				let song: b::slot_component_jukebox_playable::Ty = recode(
 					&j.song,
@@ -486,7 +517,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 				}
 				B::WrittenBookContent(w)
 			}
-			other => match retag_up(&other)? {
+			other => match component_up(&other)? {
 				Some(c) => c,
 				None => continue,
 			},
@@ -509,8 +540,6 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 		count,
 		b::slot_default::Ty {
 			item_id: ItemId(item_id),
-			added_component_count: out.len() as i32,
-			removed_component_count: removes.len() as i32,
 			components: out,
 			remove_components: removes,
 		},
@@ -531,10 +560,10 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 		b::slot_component::Ty::TooltipDisplay(t) => Some(t.clone()),
 		_ => None,
 	});
-	let shown = |name: &str| {
-		display.as_ref().is_none_or(|t| {
-			components::id(NEW, name).is_none_or(|id| !t.hidden_components.contains(&id))
-		})
+	let shown = |name: Hidden| {
+		display
+			.as_ref()
+			.is_none_or(|t| !t.hidden_components.contains(&name))
 	};
 	let mut out = Vec::with_capacity(d.components.len());
 	let mut bucket: Option<(i32, i32, i32)> = None;
@@ -546,18 +575,16 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				if t.hide_tooltip {
 					out.push(A::HideTooltip);
 				}
-				let all = HIDE_ADDITIONAL
-					.iter()
-					.filter(|n| components::id(OLD, n).is_some())
-					.all(|n| {
-						components::id(NEW, n).is_some_and(|id| t.hidden_components.contains(&id))
-					});
+				let mut all = true;
+				for n in HIDE_ADDITIONAL {
+					all &= t.hidden_components.contains(n) || type_down(n)?.is_none();
+				}
 				if all {
 					out.push(A::HideAdditionalTooltip);
 				}
 				continue;
 			}
-			B::Unbreakable => A::Unbreakable(shown("unbreakable")),
+			B::Unbreakable => A::Unbreakable(shown(Hidden::Unbreakable)),
 			B::CustomName(t) => A::CustomName(text::down(t)),
 			B::ItemName(t) => A::ItemName(text::down(t)),
 			B::Lore(lines) => A::Lore(lines.into_iter().map(|l| Some(text::down(l))).collect()),
@@ -581,7 +608,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 						level: x.level,
 					})
 					.collect(),
-				show_tooltip: shown("enchantments"),
+				show_tooltip: shown(Hidden::Enchantments),
 			}),
 			B::StoredEnchantments(e) => {
 				A::StoredEnchantments(a::slot_component_stored_enchantments::Ty {
@@ -594,12 +621,12 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 							},
 						)
 						.collect(),
-					show_in_tooltip: shown("stored_enchantments"),
+					show_in_tooltip: shown(Hidden::StoredEnchantments),
 				})
 			}
-			B::CanPlaceOn(p) => A::CanPlaceOn(predicates_down(p, shown("can_place_on"))),
+			B::CanPlaceOn(p) => A::CanPlaceOn(predicates_down(p, shown(Hidden::CanPlaceOn))),
 			B::CanBreak(p) => {
-				let p = predicates_down(p, shown("can_break"));
+				let p = predicates_down(p, shown(Hidden::CanBreak));
 				A::CanBreak(a::slot_component_can_break::Ty {
 					predicates: p.predicates,
 					show_tooltip: p.show_tooltip,
@@ -619,17 +646,17 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 					.collect();
 				A::AttributeModifiers(a::slot_component_attribute_modifiers::Ty {
 					attributes,
-					show_tooltip: shown("attribute_modifiers"),
+					show_tooltip: shown(Hidden::AttributeModifiers),
 				})
 			}
 			B::DyedColor(color) => A::DyedColor(a::slot_component_dyed_color::Ty {
 				color,
-				show_tooltip: shown("dyed_color"),
+				show_tooltip: shown(Hidden::DyedColor),
 			}),
 			B::Trim(t) => A::Trim(a::slot_component_trim::Ty {
 				material: material_down(t.material),
 				pattern: pattern_down(t.pattern),
-				show_in_tooltip: shown("trim"),
+				show_in_tooltip: shown(Hidden::Trim),
 			}),
 			B::JukeboxPlayable(j) => {
 				let j = match j {
@@ -650,7 +677,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 						b::slot_component_jukebox_playable::serialize,
 						a::slot_component_jukebox_playable_song::deserialize,
 					)?,
-					show_in_tooltip: shown("jukebox_playable"),
+					show_in_tooltip: shown(Hidden::JukeboxPlayable),
 				})
 			}
 			B::Instrument(b::slot_component_instrument::Ty::True(i)) => A::Instrument(match i {
@@ -731,7 +758,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				bucket.get_or_insert((0, 0, 0)).2 = c;
 				continue;
 			}
-			other => match retag_down(&other)? {
+			other => match component_down(&other)? {
 				Some(c) => c,
 				None => continue,
 			},
@@ -761,8 +788,6 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 		count,
 		a::slot_default::Ty {
 			item_id: ItemId(item_id),
-			added_component_count: out.len() as i32,
-			removed_component_count: removes.len() as i32,
 			components: out,
 			remove_components: removes,
 		},
@@ -774,8 +799,6 @@ pub fn components_up(v: Vec<a::slot_component::Ty>) -> Result<Vec<b::slot_compon
 		1,
 		a::slot_default::Ty {
 			item_id: ItemId(0),
-			added_component_count: v.len() as i32,
-			removed_component_count: 0,
 			components: v,
 			remove_components: Vec::new(),
 		},
@@ -790,8 +813,6 @@ pub fn components_down(v: Vec<b::slot_component::Ty>) -> Result<Vec<a::slot_comp
 		1,
 		b::slot_default::Ty {
 			item_id: ItemId(0),
-			added_component_count: v.len() as i32,
-			removed_component_count: 0,
 			components: v,
 			remove_components: Vec::new(),
 		},

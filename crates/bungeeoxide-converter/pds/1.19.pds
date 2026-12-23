@@ -39,30 +39,7 @@ import(
 
 import("specializer:generic", assert);
 
-def(GridSize) => assert(assertion: ./$value <= 10) => varint;
-
-def(EffectId) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(SoundId) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(EntityType) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(BlockId) {
+def(ItemId) {
 	derive(Copy, Eq, Hash);
 
 	nominal;
@@ -76,12 +53,35 @@ def(BlockState) {
 }
 => varint;
 
-def(ItemId) {
+def(BlockId) {
 	derive(Copy, Eq, Hash);
 
 	nominal;
 }
 => varint;
+
+def(EntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(SoundId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(ByteArray) => buffer(Count: varint);
 
@@ -2821,31 +2821,5 @@ namespace(status) {
 		def(packet_ping) => i64;
 
 		def(packet_ping_start) => container;
-	};
-};
-
-def_native(ExtensionError) {
-	error;
-};
-
-def_native(metadataExtension) {
-	argument(type) => varint;
-
-	throws(ExtensionError);
-
-	repr(rust::default) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
-	};
-
-	repr(rust::view) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
 	};
 };

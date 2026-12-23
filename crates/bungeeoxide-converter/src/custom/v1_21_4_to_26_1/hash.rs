@@ -1,4 +1,3 @@
-use super::components;
 use super::util::{decode, write_varint};
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as b};
 use crate::registry::session::Registries;
@@ -451,24 +450,26 @@ fn filterable(raw: H, filtered: Option<H>) -> H {
 	map(vec![("raw", Some(raw)), ("filtered", filtered)])
 }
 
+fn type_name(t: &b::slot_component_type::Ty) -> Option<&'static str> {
+	match t {
+		b::slot_component_type::Ty::Default(_) => None,
+		t => Some(b::slot_component_type::name(t)),
+	}
+}
+
 fn stack(s: &b::slot::Ty, keys: &Keys) -> Option<Option<H>> {
 	let b::slot::Ty::Default(count, d) = s else {
 		return Some(None);
 	};
 	let mut patch = Vec::new();
 	for c in &d.components {
-		let tag = b::slot_component::virtual_tag(c);
 		patch.push((
-			format!("minecraft:{}", components::name(V, tag)?),
+			format!("minecraft:{}", b::slot_component::name(c)),
 			component(c, keys)?,
 		));
 	}
 	for r in &d.remove_components {
-		let tag = b::slot_component_type::virtual_tag(r);
-		patch.push((
-			format!("!minecraft:{}", components::name(V, tag)?),
-			H::Map(Vec::new()),
-		));
+		patch.push((format!("!minecraft:{}", type_name(r)?), H::Map(Vec::new())));
 	}
 	Some(Some(map(vec![
 		("id", Some(name(RegistryKey::Item, d.item_id.0)?)),
@@ -576,9 +577,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 			("hide_tooltip", unless(t.hide_tooltip, false, H::Bool)),
 			(
 				"hidden_components",
-				non_empty(&t.hidden_components, |id| {
-					Some(key(components::name(V, *id)?))
-				})?,
+				non_empty(&t.hidden_components, |id| Some(key(type_name(id)?)))?,
 			),
 		]),
 		C::Food(f) => map(vec![

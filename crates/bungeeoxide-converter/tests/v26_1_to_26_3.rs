@@ -302,8 +302,6 @@ fn item_ids_follow_names_across_inserted_items() {
 			1,
 			y::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, item)),
-				added_component_count: 0,
-				removed_component_count: 0,
 				components: vec![],
 				remove_components: vec![],
 			},
@@ -353,8 +351,6 @@ fn cursor_26_2(components: Vec<y::slot_component::Ty>) -> y::play_to_client_pack
 		1,
 		y::slot_default::Ty {
 			item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "diamond_sword")),
-			added_component_count: components.len() as i32,
-			removed_component_count: 1,
 			components,
 			remove_components: vec![y::slot_component_type::Ty::SwingAnimation],
 		},
@@ -448,8 +444,6 @@ fn new_components_are_dropped_with_their_count() {
 	let content = y::slot_component::Ty::SulfurCubeContent(y::item_stack_template::Ty {
 		item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "tnt")),
 		item_count: 1,
-		added_component_count: 0,
-		removed_component_count: 0,
 		components: vec![],
 		remove_components: vec![],
 	});
@@ -468,7 +462,7 @@ fn new_components_are_dropped_with_their_count() {
 		panic!("{out:?}")
 	};
 	assert_eq!(d.components, vec![x::slot_component::Ty::MaxStackSize(16)]);
-	assert_eq!(d.added_component_count, 1);
+	assert_eq!(d.components.len(), 1);
 }
 
 #[test]
@@ -695,8 +689,6 @@ fn exact_matchers_carry_the_right_component_ids() {
 		1,
 		v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "stone")),
-			added_component_count: 1,
-			removed_component_count: 0,
 			components: vec![v1_21_5::slot_component::Ty::CanPlaceOn(vec![predicate])],
 			remove_components: vec![],
 		},
@@ -1262,8 +1254,6 @@ fn new_map_decorations_become_target_x() {
 			1,
 			z::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_3, RegistryKey::Item, "filled_map")),
-				added_component_count: 1,
-				removed_component_count: 0,
 				components: vec![z::slot_component::Ty::MapDecorations(decorations)],
 				remove_components: vec![],
 			},
@@ -1591,8 +1581,6 @@ fn pot_sherds_become_sides_and_back() {
 			1,
 			y::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "decorated_pot")),
-				added_component_count: 1,
-				removed_component_count: 0,
 				components: vec![y::slot_component::Ty::BlockEntityData(
 					y::slot_component_block_entity_data::Ty {
 						r#type: 0,

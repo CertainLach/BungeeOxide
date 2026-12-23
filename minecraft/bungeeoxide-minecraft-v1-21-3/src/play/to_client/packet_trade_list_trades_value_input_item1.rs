@@ -6,17 +6,16 @@ use crate::pds::{Input, Output};
 pub struct PacketTradeListTradesValueInputItem1 {
 	pub item_id: ::bungeeoxide_minecraft_v1_13::ItemId,
 	pub item_count: ::bungeeoxide_minecraft_root::Varint,
-	pub added_component_count: ::bungeeoxide_minecraft_root::Varint,
+	// addedComponentCount - virtual field
 	pub components: Vec<super::super::super::SlotComponent>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.added_component_count, output)?;
-	super::super::super::slot_component_array_sized::check_count(
-		&_0.components,
-		&_0.added_component_count,
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+		&super::super::super::slot_component_array_sized::virtual_size(&_0.components),
+		output,
 	)?;
 	super::super::super::slot_component_array_sized::serialize_bytes(&_0.components, output)?;
 	Ok(())
@@ -33,10 +32,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			count: &f_addedComponentCount,
 		},
 	)?;
+	debug_assert!(
+		f_addedComponentCount == super::super::super::slot_component_array_sized::virtual_size(&f_components),
+		"virtual field addedComponentCount does not match its value source",
+	);
 	Ok(Ty {
 		item_id: f_itemId,
 		item_count: f_itemCount,
-		added_component_count: f_addedComponentCount,
 		components: f_components,
 	})
 }
@@ -44,7 +46,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.added_component_count)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+			&super::super::super::slot_component_array_sized::virtual_size(&_0.components),
+		)
 		+ super::super::super::slot_component_array_sized::size_of_bytes(&_0.components)
 }
 

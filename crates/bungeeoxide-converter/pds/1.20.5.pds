@@ -50,30 +50,7 @@ import(
 
 import("specializer:generic", assert);
 
-def(PotionId) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(GridSize) => assert(assertion: ./$value <= 10) => varint;
-
-def(EffectId) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(EntityType) {
-	derive(Copy, Eq, Hash);
-
-	nominal;
-}
-=> varint;
-
-def(BlockId) {
+def(ItemId) {
 	derive(Copy, Eq, Hash);
 
 	nominal;
@@ -87,12 +64,35 @@ def(BlockState) {
 }
 => varint;
 
-def(ItemId) {
+def(BlockId) {
 	derive(Copy, Eq, Hash);
 
 	nominal;
 }
 => varint;
+
+def(EntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(EffectId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(PotionId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(ArmorTrimMaterial) => container {
 	field(assetName) => string;
@@ -528,9 +528,9 @@ def(Slot) => union(Tag: i8) {
 	default => container {
 		field(itemId) => ItemId;
 
-		field(addedComponentCount) => varint;
+		virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
 
-		field(removedComponentCount) => varint;
+		virtual_field(removedComponentCount, value: varint(./removeComponents/@size)) => varint;
 
 		field(components) => array(count: ../addedComponentCount) => SlotComponent;
 
@@ -3300,7 +3300,7 @@ namespace(play) {
 
 					field(itemCount) => varint;
 
-					field(addedComponentCount) => varint;
+					virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
 
 					field(components) => array(count: ../addedComponentCount) => SlotComponent;
 				};
@@ -3312,7 +3312,7 @@ namespace(play) {
 
 					field(itemCount) => varint;
 
-					field(addedComponentCount) => varint;
+					virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
 
 					field(components) => array(count: ../addedComponentCount) => SlotComponent;
 				};
@@ -4084,31 +4084,5 @@ namespace(status) {
 		def(packet_ping) => i64;
 
 		def(packet_ping_start) => container;
-	};
-};
-
-def_native(ExtensionError) {
-	error;
-};
-
-def_native(metadataExtension) {
-	argument(type) => varint;
-
-	throws(ExtensionError);
-
-	repr(rust::default) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
-	};
-
-	repr(rust::view) {
-		codec(bytes) {
-			input(
-				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",
-			);
-		};
 	};
 };

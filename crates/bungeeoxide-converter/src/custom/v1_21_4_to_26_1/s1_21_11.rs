@@ -1,11 +1,9 @@
-use super::components;
 use super::registries;
 use super::remap::{self, remaps};
-use super::rules::{entities, hidden, items, statistics, tags};
+use super::rules::{entities, items, statistics, tags};
 use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
-use super::util::{encode, read_varint};
 use crate::Session;
 use crate::generated::convert::{Version, v1_21_9 as a, v1_21_11 as b};
 use crate::pds::convert::{Error, Result};
@@ -60,9 +58,6 @@ pub fn late_matchers_up_1_21_11(
 	})
 }
 
-hidden!(a, Version::V1_21_9 => Version::V1_21_11, late_hidden_up_1_21_11);
-hidden!(b, Version::V1_21_11 => Version::V1_21_9, late_hidden_down_1_21_9);
-
 pub fn late_matchers_down_1_21_9(
 	v: &b::item_block_predicate::Ty,
 	cx: &mut Session,
@@ -82,36 +77,6 @@ pub fn late_matchers_down_1_21_9(
 		exact_matchers,
 		partial_matchers,
 	})
-}
-
-fn late_known_in_1_21_9<T, E: std::fmt::Debug>(
-	v: &T,
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-) -> Result<bool> {
-	let bytes = encode(v, ser)?;
-	let mut at = 0;
-	Ok(components::remap(
-		Version::V1_21_11,
-		Version::V1_21_9,
-		read_varint(&bytes, &mut at)?,
-	)
-	.is_some())
-}
-
-pub fn late_added_count_down_1_21_9(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	let mut n = 0;
-	for c in &v.components {
-		n += late_known_in_1_21_9(c, b::slot_component::serialize)? as i32;
-	}
-	Ok(n)
-}
-
-pub fn late_removed_count_down_1_21_9(v: &b::slot_default::Ty, _cx: &mut Session) -> Result<i32> {
-	let mut n = 0;
-	for c in &v.remove_components {
-		n += late_known_in_1_21_9(c, b::slot_component_type::serialize)? as i32;
-	}
-	Ok(n)
 }
 
 pub fn late_border_speed_down_1_21_9(

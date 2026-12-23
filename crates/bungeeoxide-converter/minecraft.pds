@@ -1,6 +1,8 @@
 @!doc "Minecraft protocol types of versions 1.0.1 to 26.4.1"
 @!deduplicate true
 
+include("natives.pds");
+
 package(v1_0_1) {
 	@!doc "Minecraft 1.0.1 protocol types"
 

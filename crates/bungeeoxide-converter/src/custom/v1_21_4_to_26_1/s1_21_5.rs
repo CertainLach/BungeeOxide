@@ -115,7 +115,6 @@ pub fn late_trade_input1_down_1_21_4(
 		a::play_to_client_packet_trade_list_trades_items_input_item1::Ty {
 			item_id: ItemId(remap::item(NEW, OLD, i.item_id.0)?),
 			item_count: i.item_count,
-			added_component_count: components.len() as i32,
 			components,
 		},
 	)
@@ -133,7 +132,6 @@ pub fn late_trade_input2_down_1_21_4(
 				a::play_to_client_packet_trade_list_trades_items_input_item2_items::Ty {
 					item_id: ItemId(remap::item(NEW, OLD, i.item_id.0)?),
 					item_count: i.item_count,
-					added_component_count: components.len() as i32,
 					components,
 				},
 			)
@@ -937,11 +935,7 @@ fn component_types(s: &a::slot::Ty) -> Vec<i32> {
 	let mut types: Vec<i32> = d
 		.components
 		.iter()
-		.filter_map(|c| {
-			let bytes = encode(c, b::slot_component::serialize).ok()?;
-			let mut at = 0;
-			super::util::read_varint(&bytes, &mut at).ok()
-		})
+		.map(b::slot_component::virtual_tag)
 		.collect();
 	types.sort();
 	types
@@ -953,11 +947,7 @@ fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::T
 	let mut wanted: Vec<i32> = h
 		.components
 		.iter()
-		.filter_map(|c| {
-			let bytes = encode(&c.r#type, b::slot_component_type::serialize).ok()?;
-			let mut at = 0;
-			super::util::read_varint(&bytes, &mut at).ok()
-		})
+		.map(|c| b::slot_component_type::virtual_tag(&c.r#type))
 		.collect();
 	wanted.sort();
 	let window_slots = inv.windows.get(&window);
@@ -987,8 +977,6 @@ fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::T
 			h.item_count,
 			a::slot_default::Ty {
 				item_id: ItemId(id),
-				added_component_count: 0,
-				removed_component_count: 0,
 				components: Vec::new(),
 				remove_components: Vec::new(),
 			},
@@ -1164,8 +1152,8 @@ fn particle_up(p: a::particle::Ty) -> Result<b::particle::Ty> {
 		A::DustPillar(s) => B::DustPillar(state(s)?),
 		A::BlockCrumble(s) => B::BlockCrumble(state(s)?),
 		A::Item(s) => B::Item(slot_up(s)?),
-		other => super::components::retag(
-			|t| RegistryKey::ParticleType.remap_id(OLD, NEW, t),
+		other => super::util::retag(
+			RegistryKey::ParticleType.remap_id(OLD, NEW, a::particle::virtual_tag(&other)),
 			&other,
 			a::particle::serialize,
 			b::particle::deserialize,
@@ -1235,8 +1223,6 @@ fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
 			1,
 			b::slot_default::Ty {
 				item_id: ItemId(id),
-				added_component_count: 0,
-				removed_component_count: 0,
 				components: Vec::new(),
 				remove_components: Vec::new(),
 			},
@@ -1485,8 +1471,8 @@ fn particle_down(p: b::particle::Ty) -> Result<a::particle::Ty> {
 		B::DustPillar(s) => A::DustPillar(state(s)?),
 		B::BlockCrumble(s) => A::BlockCrumble(state(s)?),
 		B::Item(s) => A::Item(slot_down(s)?),
-		other => super::components::retag(
-			|t| RegistryKey::ParticleType.remap_id(NEW, OLD, t),
+		other => super::util::retag(
+			RegistryKey::ParticleType.remap_id(NEW, OLD, b::particle::virtual_tag(&other)),
 			&other,
 			b::particle::serialize,
 			a::particle::deserialize,

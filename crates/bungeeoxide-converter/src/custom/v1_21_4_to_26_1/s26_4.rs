@@ -1,10 +1,10 @@
 use super::registries;
 use super::remap::{self, remaps};
-use super::rules::{blocks, entities, hidden, items, statistics};
+use super::rules::{blocks, entities, items, statistics};
 use super::shared::{self, meta};
 use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
-use super::util::{encode, lp_vec3, read_lp_vec3, read_varint};
+use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
 use crate::custom::ids::{BlockState, ItemId};
@@ -45,9 +45,6 @@ entities!(b => a, Version::V26_4 => Version::V26_3 { object: late_object_data_do
 
 statistics!(a => b, Version::V26_3 => Version::V26_4 { late_statistics_up_26_4 });
 statistics!(b => a, Version::V26_4 => Version::V26_3 { late_statistics_down_26_3 });
-
-hidden!(a, Version::V26_3 => Version::V26_4, late_hidden_up_26_4);
-hidden!(b, Version::V26_4 => Version::V26_3, late_hidden_down_26_3);
 
 untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
 untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
@@ -93,36 +90,6 @@ pub fn late_matchers_down_26_3(
 	})
 }
 
-fn surviving<T, E: std::fmt::Debug>(
-	items: &[T],
-	ser: impl Fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-) -> Result<i32> {
-	let mut n = 0;
-	for c in items {
-		let bytes = encode(c, &ser)?;
-		let mut at = 0;
-		n += super::components::remap(NEW, OLD, read_varint(&bytes, &mut at)?).is_some() as i32;
-	}
-	Ok(n)
-}
-
-macro_rules! counts {
-	($($name:ident: $ty:ty, $field:ident, $ser:path;)*) => {
-		$(
-			pub fn $name(v: &$ty, _cx: &mut Session) -> Result<i32> {
-				surviving(&v.$field, $ser)
-			}
-		)*
-	};
-}
-
-counts! {
-	late_added_count_down_26_3: b::slot_default::Ty, components, b::slot_component::serialize;
-	late_removed_count_down_26_3: b::slot_default::Ty, remove_components, b::slot_component_type::serialize;
-	late_template_added_down_26_3: b::item_stack_template::Ty, components, b::slot_component::serialize;
-	late_template_removed_down_26_3: b::item_stack_template::Ty, remove_components, b::slot_component_type::serialize;
-}
-
 pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
 	let snowball = RegistryKey::Item
 		.id_of(NEW, "snowball")
@@ -130,8 +97,6 @@ pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::pa
 	Ok(b::particle::Ty::Item(b::item_stack_template::Ty {
 		item_id: ItemId(snowball),
 		item_count: 1,
-		added_component_count: 0,
-		removed_component_count: 0,
 		components: Vec::new(),
 		remove_components: Vec::new(),
 	}))

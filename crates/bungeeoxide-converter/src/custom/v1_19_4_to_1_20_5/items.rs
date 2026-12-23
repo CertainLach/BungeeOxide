@@ -643,8 +643,6 @@ pub fn to_components(v: Old) -> New {
 		s.item_count,
 		new::slot_default::Ty {
 			item_id: ItemId(id),
-			added_component_count: added.len() as i32,
-			removed_component_count: 0,
 			components: added,
 			remove_components: vec![],
 		},
@@ -657,8 +655,6 @@ pub fn non_empty(v: Old) -> New {
 			1,
 			new::slot_default::Ty {
 				item_id: ItemId(1),
-				added_component_count: 0,
-				removed_component_count: 0,
 				components: vec![],
 				remove_components: vec![],
 			},
