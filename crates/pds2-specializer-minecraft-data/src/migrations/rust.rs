@@ -1860,6 +1860,14 @@ pub fn generate(
 	let mut dispatch = Vec::new();
 	let mut arms = Vec::new();
 	let mut root_names = BTreeSet::new();
+	let mut unchanged = Vec::new();
+	let mut packets: BTreeMap<TypeId, String> = BTreeMap::new();
+	for (tag, version) in tags.iter().zip(&variant_names) {
+		for (root, id) in roots_of(tag) {
+			let variant = root_variant(root.trim_end_matches("::packet"));
+			packets.entry(id).or_insert_with(|| format!("{variant}{version}"));
+		}
+	}
 	for (i, rules) in migrations.iter().enumerate() {
 		let Some(rules) = rules else { continue };
 		let mut merged = rules.rules.clone();
@@ -1892,73 +1900,29 @@ pub fn generate(
 				(Dir::Up, *ta, *tb, i, i + 1),
 				(Dir::Down, *tb, *ta, i + 1, i),
 			] {
-				let (fm, tm) = (g.names.ty(from), g.names.ty(to));
-				let (fd, ts) = (
-					g.names.item(from, "deserialize"),
-					g.names.item(to, "serialize"),
-				);
-				let body = if from == to && !g.dirty(&step, dir, from) {
-					quote!(Ok(vec![data.to_vec()]))
-				} else {
-					let Conv::Call(f) = g.convert(&step, dir, from, to, None, true, root) else {
-						unreachable!("roots always get a function");
-					};
-					let write = layout::chain(
-						quote!($ts(p, &mut o)),
-						vec![
-							quote!(.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?),
-						],
-						quote!(;),
-					);
-					let read = layout::chain(
-						layout::call_at(
-							fd,
-							vec![quote!(&mut crate::pds::Input::new(data))],
-							2 * layout::TAB,
-						),
-						vec![
-							quote!(.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))?),
-						],
-						quote!(;),
-					);
-					let read = layout::assign(quote!(let v: $fm), read, 1, quote!());
-					let converted = quote! {
-						match $f(v, cx) {
-							Err(crate::pds::convert::Error::Dropped) => return Ok(vec![]),
-							out => out?,
-						}
-					};
-					let converted =
-						layout::assign(quote!(let out: Vec<$tm>), converted, 1, quote!(;));
-					quote! {
-						$read
-						$converted
-						out.iter()
-							.map(|p| {
-								let mut o = crate::pds::Output::new();
-								$write
-								Ok(o.into_inner())
-							})
-							.collect()
-					}
+				let (vf, vt) = (&variant_names[fi], &variant_names[ti]);
+				let at = quote!((Root::$(&variant), Version::$vf, Version::$vt));
+				if from == to && !g.dirty(&step, dir, from) {
+					unchanged.push(at);
+					continue;
+				}
+				let Conv::Call(f) = g.convert(&step, dir, from, to, None, true, root) else {
+					unreachable!("roots always get a function");
 				};
 				let arm = format!("step_{}_{fi}_{ti}", variant.to_lowercase());
-				let (vf, vt) = (&variant_names[fi], &variant_names[ti]);
-				dispatch.push(layout::arm(
-					quote!((Root::$(&variant), Version::$vf, Version::$vt)),
-					vec![],
-					quote!($(&arm)(data, cx)),
-					2,
-				));
+				dispatch.push(layout::arm(at, vec![], quote!($(&arm)(packet, cx)), 2));
 				let signature = layout::signature(
 					quote!(fn $(&arm)),
-					vec![quote!(data: &[u8]), quote!(cx: &mut crate::Session)],
-					quote!($[' ']-> crate::pds::convert::Result<Vec<Vec<u8>>>),
+					vec![quote!(packet: Packet), quote!(cx: &mut crate::Session)],
+					quote!($[' ']-> crate::pds::convert::Result<Vec<Packet>>),
 					0,
 				);
 				arms.push(quote! {
 					$signature {
-						$body
+						let Packet::$(&packets[&from])(v) = packet else {
+							return misplaced();
+						};
+						stepped($f(v, cx), Packet::$(&packets[&to]))
 					}
 				});
 			}
@@ -1991,7 +1955,7 @@ pub fn generate(
 		.iter()
 		.map(|r| root_variant(r.trim_end_matches("::packet")))
 		.collect();
-	let mut inspect = Vec::new();
+	let mut reads = Vec::new();
 	let mut names = Vec::new();
 	for (i, tag) in tags.iter().enumerate() {
 		for (root, id) in roots_of(tag) {
@@ -2034,44 +1998,76 @@ pub fn generate(
 					}
 				});
 			}
-			let de = g.names.item(id, "deserialize");
-			let name = match native(types, id).and_then(union::view) {
-				Some(_) => quote!($(g.names.item(id, "name"))(&p).to_owned();),
-				None => layout::chain(
-					quote!(format!("{p:?}")),
-					vec![
-						quote!(.split(|c| c == '(' || c == ' ')),
-						quote!(.next()),
-						quote!(.unwrap_or_default()),
-						quote!(.to_owned()),
-					],
-					quote!(;),
-				),
-			};
-			let arm = format!("inspect_{}_{i}", variant.to_lowercase());
-			inspect.push(layout::arm(
+			reads.push(layout::arm(
 				quote!((Root::$(&variant), Version::$(&variant_names[i]))),
 				vec![],
-				quote!($(&arm)(data)),
+				layout::call_at(
+					quote!(decoded),
+					vec![
+						quote!($(g.names.item(id, "deserialize"))(input)),
+						quote!(Packet::$(&packets[&id])),
+					],
+					3 * layout::TAB,
+				),
 				2,
 			));
-			arms.push(quote! {
-				fn $(&arm)(data: &[u8]) -> std::result::Result<String, String> {
-					let mut input = crate::pds::Input::new(data);
-					$(layout::chain_at(
-						quote!(let p = $de(&mut input)),
-						vec![quote!(.map_err(|e| format!("{e:?}"))?)],
-						quote!(;),
-						layout::TAB,
-					))
-					let name = $name
-					match input.remaining() {
-						0 => Ok(name),
-						n => Err(format!("{n} bytes left after {name}")),
+		}
+	}
+	packets.retain(|id, _| {
+		tags.iter().any(|tag| {
+			let mut roots = roots_of(tag).into_iter();
+			roots.any(|(root, at)| at == *id && root_names.contains(&root))
+		})
+	});
+	let mut packet_types: Vec<(&TypeId, &String)> = packets.iter().collect();
+	packet_types.sort_by_key(|(_, name)| *name);
+	let mut variants_of_packet = Vec::new();
+	let mut writes = Vec::new();
+	let mut names_of_packet = Vec::new();
+	let mut conversions = Vec::new();
+	let unnamed = packets
+		.keys()
+		.any(|id| native(types, *id).and_then(union::view).is_none());
+	for (id, variant) in packet_types {
+		let ty = g.names.ty(*id);
+		variants_of_packet.push(quote!($variant($(&ty)),));
+		writes.push(layout::arm(
+			quote!(Packet::$variant(p)),
+			vec![],
+			layout::call_at(
+				quote!(encoded),
+				vec![quote!($(g.names.item(*id, "serialize"))(p, &mut out))],
+				3 * layout::TAB,
+			),
+			2,
+		));
+		names_of_packet.push(layout::arm(
+			quote!(Packet::$variant(p)),
+			vec![],
+			match native(types, *id).and_then(union::view) {
+				Some(_) => quote!($(g.names.item(*id, "name"))(p).to_owned()),
+				None => quote!(debug_name(p)),
+			},
+			2,
+		));
+		conversions.push(quote! {
+			impl From<$(&ty)> for Packet {
+				fn from(packet: $(&ty)) -> Self {
+					Packet::$variant(packet)
+				}
+			}
+
+			impl TryFrom<Packet> for $(&ty) {
+				type Error = crate::pds::convert::Error;
+
+				fn try_from(packet: Packet) -> crate::pds::convert::Result<Self> {
+					match packet {
+						Packet::$variant(packet) => Ok(packet),
+						_ => misplaced(),
 					}
 				}
-			});
-		}
+			}
+		});
 	}
 	let aliased: BTreeSet<usize> = migrations
 		.iter()
@@ -2135,6 +2131,20 @@ pub fn generate(
 			.map(|m| quote!($(if m.is_some() { true } else { false })))
 			.collect(),
 	);
+	let unchanged_list = match unchanged.is_empty() {
+		true => quote!(false),
+		false => {
+			let mut out = rust::Tokens::new();
+			out.append("matches!(");
+			out.indent();
+			out.append("(root, from, to),");
+			out.push();
+			out.append(layout::binary(unchanged, "|", 0, quote!(,)));
+			out.unindent();
+			out.append(")");
+			out
+		}
+	};
 	let to_client = {
 		let pats: Vec<rust::Tokens> = variants
 			.iter()
@@ -2271,15 +2281,95 @@ pub fn generate(
 			}
 		}
 
+		pub enum Packet $(layout::block(variants_of_packet))
+
+		impl Packet {
+			pub fn read(
+				root: Root,
+				version: Version,
+				input: &mut crate::pds::Input,
+			) -> crate::pds::convert::Result<Packet> {
+				match (root, version) {
+					$(for r in reads join($['\r']) => $r)
+					_ => crate::pds::convert::unconvertible(format!("{root:?} does not exist in {version}")),
+				}
+			}
+
+			pub fn decode(
+				root: Root,
+				version: Version,
+				data: &[u8],
+			) -> crate::pds::convert::Result<Packet> {
+				Packet::read(root, version, &mut crate::pds::Input::new(data))
+			}
+
+			pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
+				let mut out = crate::pds::Output::new();
+				match self {
+					$(for w in writes join($['\r']) => $w)
+				}?;
+				Ok(out.into_inner())
+			}
+
+			pub fn name(&self) -> String {
+				match self {
+					$(for n in names_of_packet join($['\r']) => $n)
+				}
+			}
+		}
+
+		$(for c in conversions join($['\n']) => $c)
+
+		$(if unnamed {
+			fn debug_name(packet: &impl fmt::Debug) -> String {
+				let text = format!("{packet:?}");
+				text.split(['(', ' ']).next().unwrap_or_default().to_owned()
+			}
+		})
+
+		fn decoded<T, E: fmt::Debug>(
+			packet: std::result::Result<T, E>,
+			wrap: fn(T) -> Packet,
+		) -> crate::pds::convert::Result<Packet> {
+			packet
+				.map(wrap)
+				.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))
+		}
+
+		fn encoded<E: fmt::Debug>(
+			done: std::result::Result<(), E>,
+		) -> crate::pds::convert::Result<()> {
+			done.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))
+		}
+
+		fn stepped<T>(
+			packets: crate::pds::convert::Result<Vec<T>>,
+			wrap: fn(T) -> Packet,
+		) -> crate::pds::convert::Result<Vec<Packet>> {
+			match packets {
+				Err(crate::pds::convert::Error::Dropped) => Ok(vec![]),
+				packets => Ok(packets?.into_iter().map(wrap).collect()),
+			}
+		}
+
+		fn misplaced<T>() -> crate::pds::convert::Result<T> {
+			crate::pds::convert::unconvertible("a packet of another version")
+		}
+
+		pub fn unchanged(root: Root, from: Version, to: Version) -> bool {
+			$unchanged_list
+		}
+
 		pub fn step(
 			root: Root,
 			from: Version,
 			to: Version,
-			data: &[u8],
+			packet: Packet,
 			cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+		) -> crate::pds::convert::Result<Vec<Packet>> {
 			match (root, from, to) {
 				$(for d in dispatch join($['\r']) => $d)
+				_ if unchanged(root, from, to) => Ok(vec![packet]),
 				_ => crate::pds::convert::unconvertible(format!("no step {from} -> {to} for {root:?}")),
 			}
 		}
@@ -2293,9 +2383,13 @@ pub fn generate(
 		}
 
 		pub fn inspect(root: Root, version: Version, data: &[u8]) -> std::result::Result<String, String> {
-			match (root, version) {
-				$(for i in inspect join($['\r']) => $i)
-				_ => Err(format!("{root:?} does not exist in {version}")),
+			let mut input = crate::pds::Input::new(data);
+			let name = Packet::read(root, version, &mut input)
+				.map_err(|e| e.to_string())?
+				.name();
+			match input.remaining() {
+				0 => Ok(name),
+				n => Err(format!("{n} bytes left after {name}")),
 			}
 		}
 
@@ -2304,90 +2398,85 @@ pub fn generate(
 				.expect("a version between two versions")
 		}
 
-		$(if virtual_packets {
-			pub enum Carrier {
-				Wire(Vec<u8>),
-				Virtual(crate::custom::Virtual),
-			}
+		pub enum Carrier {
+			Wire(Vec<u8>),
+			Packet(Packet),
+			$(if virtual_packets => Virtual(crate::custom::Virtual),)
+		}
 
-			pub fn convert(
-				root: Root,
-				from: Version,
-				to: Version,
-				data: &[u8],
-				cx: &mut crate::Session,
-			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+		impl<T: Into<Packet>> From<T> for Carrier {
+			fn from(packet: T) -> Self {
+				Carrier::Packet(packet.into())
+			}
+		}
+
+		pub fn convert(
+			root: Root,
+			from: Version,
+			to: Version,
+			data: &[u8],
+			cx: &mut crate::Session,
+		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+			$(if virtual_packets {
 				let packets = match crate::custom::virtual_start(root, from, to, data, cx)? {
 					Some(carried) => carried,
 					None => vec![Carrier::Wire(data.to_vec())],
 				};
-				carry(root, from, to, packets, cx)
-			}
+			} else {
+				let packets = vec![Carrier::Wire(data.to_vec())];
+			})
+			carry(root, from, to, packets, cx)
+		}
 
-			pub fn carry(
-				root: Root,
-				from: Version,
-				to: Version,
-				mut packets: Vec<Carrier>,
-				cx: &mut crate::Session,
-			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-				let mut at = from;
-				while at != to {
-					let next = toward(at, to);
-					let mut out = Vec::new();
-					for p in packets {
-						match p {
-							Carrier::Wire(bytes) => {
-								match crate::custom::virtual_wire(root, at, next, &bytes, cx)? {
-									Some(carried) => out.extend(carried),
-									None => out.extend(
-										step(root, at, next, &bytes, cx)?
-											.into_iter()
-											.map(Carrier::Wire),
-									),
-								}
-							}
-							Carrier::Virtual(model) => {
-								out.extend(crate::custom::virtual_step(root, at, next, model, cx)?)
-							}
-						}
-					}
-					packets = out;
-					at = next;
-				}
-				let mut wire = Vec::new();
+		pub fn carry(
+			root: Root,
+			from: Version,
+			to: Version,
+			mut packets: Vec<Carrier>,
+			cx: &mut crate::Session,
+		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+			let mut at = from;
+			while at != to {
+				let next = toward(at, to);
+				let mut out = Vec::new();
 				for p in packets {
-					match p {
-						Carrier::Wire(bytes) => wire.push(bytes),
+					let packet = match p {
+						Carrier::Wire(bytes) if unchanged(root, at, next) => {
+							out.push(Carrier::Wire(bytes));
+							continue;
+						}
+						Carrier::Wire(bytes) => Packet::decode(root, at, &bytes)?,
+						Carrier::Packet(packet) => packet,
+						$(if virtual_packets {
+							Carrier::Virtual(model) => {
+								out.extend(crate::custom::virtual_step(root, at, next, model, cx)?);
+								continue;
+							}
+						})
+					};
+					$(if virtual_packets {
+						out.extend(crate::custom::virtual_packet(root, at, next, packet, cx)?);
+					} else {
+						out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
+					})
+				}
+				packets = out;
+				at = next;
+			}
+			let mut wire = Vec::new();
+			for p in packets {
+				match p {
+					Carrier::Wire(bytes) => wire.push(bytes),
+					Carrier::Packet(packet) => wire.push(packet.encode()?),
+					$(if virtual_packets {
 						Carrier::Virtual(model) => {
 							wire.extend(crate::custom::virtual_finish(root, to, model, cx)?)
 						}
-					}
+					})
 				}
-				Ok(wire)
 			}
-		} else {
-			pub fn convert(
-				root: Root,
-				from: Version,
-				to: Version,
-				data: &[u8],
-				cx: &mut crate::Session,
-			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-				let mut packets = vec![data.to_vec()];
-				let mut at = from;
-				while at != to {
-					let next = toward(at, to);
-					let mut out = Vec::new();
-					for p in &packets {
-						out.extend(step(root, at, next, p, cx)?);
-					}
-					packets = out;
-					at = next;
-				}
-				Ok(packets)
-			}
-		})
+			Ok(wire)
+		}
 
 		$(for m in version_mods join($['\n']) => $m)
 

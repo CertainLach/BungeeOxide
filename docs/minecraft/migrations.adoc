@@ -209,7 +209,7 @@ through untouched otherwise, so a byte buffer whose format changed or ids that
 were renumbered need such a rule. A file may update the same definition in
 several blocks; they are merged. Custom functions get `&mut crate::Session`:
 `cx.state::<T>()` keeps per-module state across packets, and `cx.send(root,
-version, bytes)` queues a packet for the other direction (a serverbound
+version, packet)` queues a decoded packet for the other direction (a serverbound
 conversion answering the client, for example), which the caller converts from
 that version and delivers. `cx.send_model(root, version, model)` queues a
 carried model the same way; once the caller has given the session its versions
@@ -260,19 +260,22 @@ The crate's `Justfile` drives the work:
 |===
 
 `pds2 compile ... --check` reports missing and unused rules without writing
-anything. `migrations(virtual: true)` lets custom code carry packets through
-the steps as decoded models instead of bytes: `convert` asks
-`crate::custom::virtual_start` whether to take a packet over, advances such
-models with `virtual_step` and encodes them once with `virtual_finish` at the
-target version. Before a step converts bytes, `virtual_wire` may take them over
-and return models or bytes in their place. `convert::inspect(root, version,
+anything.
+
+Steps pass decoded packets on: `convert` decodes the bytes once, before the first
+step that changes the packet, and encodes them once, at the target version. Bytes
+no step changes are never decoded. `convert::Packet` holds a packet of any version
+and root; `decode`, `encode` and `name` work on it, and every packet type
+converts into it and back. `step` does one step. `convert::inspect(root, version,
 bytes)` decodes bytes as a version's packet and names it.
 
-`src/registry` reads minecraft-data registries kept in `data/` (written by
-`just update`): block states, items, entities, particles, sounds and the
-vanilla join game / registry codec. `remap_state` and `remap_name` move ids
-between versions by name, with renames listed in `registry/renames.rs`;
-`legacy_block` and `legacy_item` translate pre-1.13 `id:meta` pairs.
+`migrations(virtual: true)` lets custom code carry packets through the steps as
+models of its own: `convert` asks `crate::custom::virtual_start` whether to take a
+packet over, advances such models with `virtual_step` and encodes them with
+`virtual_finish` at the target version. `virtual_packet` does the steps of all
+other packets, usually with `step`, and may return models or bytes instead.
+
+Ids are converted with the tables described in <<Registries>>.
 Tables are built once per version pair and read without locks.
 
 `languages` reads the cache of `just languages` lazily, on the first text that
