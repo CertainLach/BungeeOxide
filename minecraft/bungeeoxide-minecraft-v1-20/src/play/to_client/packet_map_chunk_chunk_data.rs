@@ -17,7 +17,7 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	let count = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
-	let mut sections = crate::pds_native::Sections::new(input.take(count as usize)?, false);
+	let mut sections = crate::pds_native::Sections::new(input.take(count as usize)?, true);
 	let mut out = Vec::new();
 	while let Some(input) = sections.next()? {
 		out.push(plain(::bungeeoxide_minecraft_v1_18::chunk_section::deserialize_bytes)(input)?);

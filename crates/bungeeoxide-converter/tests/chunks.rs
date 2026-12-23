@@ -748,7 +748,7 @@ fn tall_worlds_every_target() {
 }
 
 macro_rules! vanilla_login {
-	($m:ident, $version:expr_2021) => {{
+	($m:ident, $version:expr_2021 $(, $zero:ident)*) => {{
 		use bungeeoxide_converter::generated::convert::$m as m;
 		let login = m::play_to_client_packet::Ty::Login(m::play_to_client_packet_login::Ty {
 			entity_id: 1,
@@ -771,6 +771,7 @@ macro_rules! vanilla_login {
 			is_debug: false,
 			is_flat: false,
 			death: None,
+			$($zero: 0,)*
 		});
 		let mut o = bungeeoxide_converter::pds::Output::new();
 		m::play_to_client_packet::serialize(&login, &mut o).unwrap();
@@ -800,6 +801,11 @@ fn padded_server_chunks_convert() {
 			Version::V1_19_4,
 			vanilla_login!(v1_19_4, Version::V1_19_4),
 			"1.19.4-map_chunk.bin.gz",
+		),
+		(
+			Version::V1_20,
+			vanilla_login!(v1_20, Version::V1_20, portal_cooldown),
+			"1.20.1-map_chunk.bin.gz",
 		),
 	] {
 		let chunk = captured(chunk);

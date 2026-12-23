@@ -199,8 +199,8 @@ field("play::toClient::packet_map_chunk/chunkData", from: "1.9", until: "1.12.2"
 field("play::toClient::packet_map_chunk/chunkData", from: "1.13", until: "1.13.2") => chunkColumn(bits: 14, format: "spanning") => BlockState;
 field("play::toClient::packet_map_chunk/chunkData", from: "1.14", until: "1.14.4") => chunkColumn(bits: 14, format: "counted") => BlockState;
 field("play::toClient::packet_map_chunk/chunkData", from: "1.15", until: "1.17.1") => chunkSections(Count: varint, padded: false) => ChunkSection;
-field("play::toClient::packet_map_chunk/chunkData", from: "1.18", until: "1.19.4") => chunkSections(Count: varint, padded: true) => ChunkSection;
-field("play::toClient::packet_map_chunk/chunkData", from: "1.20") => chunkSections(Count: varint, padded: false) => ChunkSection;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.18", until: "1.20") => chunkSections(Count: varint, padded: true) => ChunkSection;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.20.2") => chunkSections(Count: varint, padded: false) => ChunkSection;
 field("play::toClient::packet_chunk_biomes/items/data", from: "1.19.4") => chunkSections(Count: varint, padded: false) => ChunkBiomes;
 
 def(ComponentCount) => assert(assertion: ./$value <= 256) => varint;

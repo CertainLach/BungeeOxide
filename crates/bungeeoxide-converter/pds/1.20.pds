@@ -1792,7 +1792,7 @@ namespace(play) {
 
 			field(heightmaps) => nbt;
 
-			field(chunkData) => chunkSections(Count: varint, padded: false) => ChunkSection;
+			field(chunkData) => chunkSections(Count: varint, padded: true) => ChunkSection;
 
 			field(blockEntities) => array(Count: varint) => chunkBlockEntity;
 

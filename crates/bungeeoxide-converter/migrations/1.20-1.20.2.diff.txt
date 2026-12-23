@@ -59,8 +59,9 @@
     +doLimitedCrafting: field() => bool;
     -dimensionCodec: field() => nbt;
     fields reordered
-~ play::toClient::packet_map_chunk [FieldsRetypedScalar]
+~ play::toClient::packet_map_chunk [FieldsRetypedScalar, FieldsRetypedNested]
     ~heightmaps: field() => nbt; -> field() => anonymousNbt;
+    ~chunkData: nested change
 ~ play::toClient::packet_nbt_query_response [FieldsRetypedScalar]
     ~nbt: field() => optionalNbt; -> field() => anonOptionalNbt;
 ~ play::toClient::packet_respawn [FieldsReordered]
