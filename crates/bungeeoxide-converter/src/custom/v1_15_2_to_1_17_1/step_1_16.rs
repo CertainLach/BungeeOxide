@@ -296,16 +296,6 @@ pub fn nether_chat_1_16(
 	})
 }
 
-pub fn nether_chat_1_15_2(
-	v: new::play_to_client_packet_chat::Ty,
-	_cx: &mut Session,
-) -> Result<old::play_to_client_packet_chat::Ty> {
-	Ok(old::play_to_client_packet_chat::Ty {
-		message: text::legacy(&v.message),
-		position: v.position,
-	})
-}
-
 pub fn nether_spawn_entity_weather_1_16(
 	p: old::play_to_client_packet_spawn_entity_weather::Ty,
 	cx: &mut Session,
@@ -690,18 +680,6 @@ pub fn nether_tags_1_15_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
 	Ok(all_tags(v, TO, FROM, &[], &[]))
 }
 
-type OpenWindow = new::play_to_client_packet_open_window::Ty;
-
-pub fn nether_open_window_1_15_2(mut v: OpenWindow, _cx: &mut Session) -> Result<OpenWindow> {
-	v.window_title = text::legacy(&v.window_title);
-	match v.inventory_type {
-		20 => v.inventory_type = 7,
-		t if t > 20 => v.inventory_type -= 1,
-		_ => {}
-	}
-	Ok(v)
-}
-
 type ContainerData = new::play_to_client_packet_craft_progress_bar::Ty;
 
 fn enchantment_hint(mut v: ContainerData, from: Version, to: Version) -> ContainerData {
@@ -767,13 +745,13 @@ pub fn nether_entity_update_attributes_1_15_2(
 
 type TileEntity = new::play_to_client_packet_tile_entity_data::Ty;
 
-pub fn nether_tile_entity_data_1_16(mut v: TileEntity, _cx: &mut Session) -> Result<TileEntity> {
-	v.nbt_data = v.nbt_data.map(|e| block_entity(e, true));
-	Ok(v)
-}
-
-pub fn nether_tile_entity_data_1_15_2(mut v: TileEntity, _cx: &mut Session) -> Result<TileEntity> {
-	v.nbt_data = v.nbt_data.map(|e| block_entity(e, false));
+pub fn nether_tile_entity_data(
+	mut v: TileEntity,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<TileEntity> {
+	v.nbt_data = v.nbt_data.map(|e| block_entity(e, from < to));
 	Ok(v)
 }
 
@@ -814,156 +792,35 @@ pub fn nether_abilities_1_15_2(
 	})
 }
 
-pub fn nether_kick_disconnect_1_15_2(
-	reason: String,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	Ok(vec![old::play_to_client_packet::Ty::KickDisconnect(
-		text::legacy(&reason),
-	)])
-}
-
-pub fn nether_login_disconnect_1_15_2(
-	reason: String,
-	_cx: &mut Session,
-) -> Result<Vec<old::login_to_client_packet::Ty>> {
-	Ok(vec![old::login_to_client_packet::Ty::Disconnect(
-		text::legacy(&reason),
-	)])
-}
-
-type Title = new::play_to_client_packet_title::Ty;
-
-pub fn nether_title_1_15_2(v: Title, _cx: &mut Session) -> Result<Title> {
-	Ok(match v {
-		Title::V0(t) => Title::V0(text::legacy(&t)),
-		Title::V1(t) => Title::V1(text::legacy(&t)),
-		Title::V2(t) => Title::V2(text::legacy(&t)),
-		v => v,
-	})
-}
-
-type Header = new::play_to_client_packet_playerlist_header::Ty;
-
-pub fn nether_playerlist_header_1_15_2(v: Header, _cx: &mut Session) -> Result<Header> {
-	Ok(Header {
-		header: text::legacy(&v.header),
-		footer: text::legacy(&v.footer),
-	})
-}
-
-type BossBar = new::play_to_client_packet_boss_bar::Ty;
-
-pub fn nether_boss_bar_1_15_2(mut v: BossBar, _cx: &mut Session) -> Result<BossBar> {
-	use new::play_to_client_packet_boss_bar_action::Ty as A;
-	match &mut v.action {
-		A::V0(add) => add.title = text::legacy(&add.title),
-		A::V3(title) => *title = text::legacy(title),
-		_ => {}
-	}
-	Ok(v)
-}
-
-type Combat = new::play_to_client_packet_combat_event::Ty;
-
-pub fn nether_combat_event_1_15_2(mut v: Combat, _cx: &mut Session) -> Result<Combat> {
-	if let Combat::V2(death) = &mut v {
-		death.message = text::legacy(&death.message);
-	}
-	Ok(v)
-}
-
-type Objective = new::play_to_client_packet_scoreboard_objective::Ty;
-
-pub fn nether_scoreboard_objective_1_15_2(
-	mut v: Objective,
-	_cx: &mut Session,
-) -> Result<Objective> {
-	use new::play_to_client_packet_scoreboard_objective_action::Ty as A;
-	match &mut v.action {
-		A::V0(a) => a.display_text = text::legacy(&a.display_text),
-		A::V2(a) => a.display_text = text::legacy(&a.display_text),
-		_ => {}
-	}
-	Ok(v)
-}
-
-type Teams = new::play_to_client_packet_teams::Ty;
-
-pub fn nether_teams_1_15_2(mut v: Teams, _cx: &mut Session) -> Result<Teams> {
-	use new::play_to_client_packet_teams_mode::Ty as M;
-	match &mut v.mode {
-		M::V0(t) => {
-			(t.name, t.prefix, t.suffix) = (
-				text::legacy(&t.name),
-				text::legacy(&t.prefix),
-				text::legacy(&t.suffix),
-			)
-		}
-		M::V2(t) => {
-			(t.name, t.prefix, t.suffix) = (
-				text::legacy(&t.name),
-				text::legacy(&t.prefix),
-				text::legacy(&t.suffix),
-			)
-		}
-		_ => {}
-	}
-	Ok(v)
-}
-
-type PlayerInfo = new::play_to_client_packet_player_info::Ty;
-
-pub fn nether_player_info_1_15_2(mut v: PlayerInfo, _cx: &mut Session) -> Result<PlayerInfo> {
-	use new::play_to_client_packet_player_info_data_items_anon::Ty as A;
-	for d in &mut v.data {
-		match &mut d.anon {
-			A::AddPlayer(p) => p.display_name = text::legacy_opt(p.display_name.take()),
-			A::UpdateDisplayName(name) => *name = text::legacy_opt(name.take()),
-			_ => {}
-		}
-	}
-	Ok(v)
-}
-
 const MAP_COLORS_1_15_2: [u8; 28] = [
 	113, 114, 114, 112, 152, 83, 83, 155, 143, 115, 115, 143, 127, 127, 127, 95, 127, 127, 124, 95,
 	187, 155, 184, 187, 127, 124, 125, 127,
 ];
 
-type Map = new::play_to_client_packet_map::Ty;
-
-pub fn nether_map_1_15_2(mut v: Map, _cx: &mut Session) -> Result<Map> {
-	for icon in &mut v.icons {
-		icon.display_name = text::legacy_opt(icon.display_name.take());
-	}
-	if let new::play_to_client_packet_map_columns::Ty::Default(_, c) = &mut v.columns {
-		for b in &mut c.data {
-			if let Some(m) = (*b as usize)
-				.checked_sub(208)
-				.and_then(|i| MAP_COLORS_1_15_2.get(i))
-			{
-				*b = *m;
-			}
+pub fn nether_map_colors_1_15_2(
+	data: &mut Vec<u8>,
+	_from: Version,
+	_to: Version,
+	_cx: &mut Session,
+) -> Result<()> {
+	for b in data {
+		if let Some(m) = (*b as usize)
+			.checked_sub(208)
+			.and_then(|i| MAP_COLORS_1_15_2.get(i))
+		{
+			*b = *m;
 		}
 	}
-	Ok(v)
+	Ok(())
 }
 
-type Commands = new::play_to_client_packet_declare_commands::Ty;
-
-pub fn nether_declare_commands_1_15_2(mut v: Commands, _cx: &mut Session) -> Result<Commands> {
-	use new::command_node_extra_node_data::Ty as E;
-	use new::command_node_extra_node_data_v2_properties::Ty as Props;
-	for node in &mut v.nodes {
-		if let E::V2(arg) = &mut node.extra_node_data {
-			if matches!(arg.properties, Props::MinecraftUuid) {
-				arg.parser = "brigadier:string".to_owned();
-				arg.properties = Props::BrigadierString(new::command_node_extra_node_data_v2_properties_brigadier_string::Ty::SingleWord);
-			}
-		}
-	}
-	Ok(v)
+pub fn nether_text_down(
+	text: String,
+	_from: Version,
+	_to: Version,
+	_cx: &mut Session,
+) -> Result<String> {
+	Ok(text::legacy(&text))
 }
 
 type EntityAction = old::play_to_server_packet_entity_action::Ty;

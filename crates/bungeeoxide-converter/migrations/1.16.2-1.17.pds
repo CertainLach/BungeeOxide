@@ -72,7 +72,18 @@ namespace(play) {
 
 		updated(packet_login, up: custom(nether_login_1_17), down: custom(nether_login_1_16_2));
 
-		updated(packet_map, up: custom(nether_map_1_17), down: custom(nether_map_1_16_2));
+		updated(packet_map) {
+			removed(trackingPosition, down: true);
+			converted(icons, up: custom(nether_map_icons_1_17), down: custom(nether_map_icons_1_16_2));
+			updated(columns) {
+				updated(default) {
+					converted(rows);
+					converted(x);
+					converted(y);
+					hooked(data, down: custom(nether_map_colors_1_16_2));
+				};
+			};
+		};
 
 		updated(packet_resource_pack_send) {
 			added(forced, up: false);
@@ -124,8 +135,9 @@ namespace(play) {
 			added(disableTextFiltering, up: false);
 		};
 
-		updated(packet_window_click, down: custom(nether_window_click_1_16_2)) {
-			removed(action);
+		updated(packet_window_click) {
+			removed(action, down: 0);
+			converted(cursorItem, down: match(./mode) { [1, 5] => false; _ => converted(./cursorItem); });
 			added(changedSlots, up: []);
 			renamed(item, to: cursorItem);
 		};

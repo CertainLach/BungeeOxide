@@ -1,11 +1,16 @@
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			converted(parser, down: match(./parser) { "minecraft:uuid" => "brigadier:string"; $v => ./$v; });
+			converted(properties, down: match(./parser) { "minecraft:uuid" => (brigadier_string: SINGLE_WORD); _ => ./properties; });
+		};
+	};
+};
+
 updated(slot, up: custom(nether_slot_1_16), down: custom(nether_slot_1_15_2));
 
 namespace(login) {
 	namespace(toClient) {
-		updated(packet) {
-			converted(disconnect, down: custom(nether_login_disconnect_1_15_2));
-		};
-
 		updated(packet_success) {
 			updated(uuid, up: custom(nether_uuid_1_16), down: custom(nether_uuid_1_15_2));
 		};
@@ -25,7 +30,6 @@ namespace(play) {
 			hooked(entity_destroy, up: custom(nether_entity_destroy), down: custom(nether_entity_destroy));
 			converted(spawn_entity, up: custom(nether_spawn_entity_1_16), down: custom(nether_spawn_entity_1_15_2));
 			converted(respawn, up: (dimension: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, worldName: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, hashedSeed: ./hashedSeed, gamemode: ./gamemode, previousGamemode: 255, isDebug: false, isFlat: match(./levelType) { "flat" => true; _ => false; }, copyMetadata: true), down: custom(nether_respawn_1_15_2));
-			converted(kick_disconnect, down: custom(nether_kick_disconnect_1_15_2));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {
@@ -35,16 +39,16 @@ namespace(play) {
 			};
 		};
 
-		updated(packet_chat, up: custom(nether_chat_1_16), down: custom(nether_chat_1_15_2));
-		updated(packet_title, up: self, down: custom(nether_title_1_15_2));
-		updated(packet_playerlist_header, up: self, down: custom(nether_playerlist_header_1_15_2));
-		updated(packet_boss_bar, up: self, down: custom(nether_boss_bar_1_15_2));
-		updated(packet_combat_event, up: self, down: custom(nether_combat_event_1_15_2));
-		updated(packet_scoreboard_objective, up: self, down: custom(nether_scoreboard_objective_1_15_2));
-		updated(packet_teams, up: self, down: custom(nether_teams_1_15_2));
-		updated(packet_player_info, up: self, down: custom(nether_player_info_1_15_2));
-		updated(packet_map, up: self, down: custom(nether_map_1_15_2));
-		updated(packet_declare_commands, up: self, down: custom(nether_declare_commands_1_15_2));
+		updated(packet_chat, up: custom(nether_chat_1_16)) {
+			added(sender);
+		};
+		updated(packet_map) {
+			updated(columns) {
+				updated(default) {
+					hooked(data, down: custom(nether_map_colors_1_15_2));
+				};
+			};
+		};
 
 		updated(packet_login, up: custom(nether_login_1_16), down: custom(nether_login_1_15_2));
 		updated(packet_map_chunk, up: custom(nether_map_chunk_1_16), down: custom(nether_map_chunk_1_15_2));
@@ -58,12 +62,12 @@ namespace(play) {
 		updated(packet_spawn_entity_living, both: custom(nether_spawn_entity_living));
 		updated(packet_named_entity_spawn, up: custom(nether_named_entity_spawn_1_16), down: custom(nether_named_entity_spawn_1_16));
 		updated(packet_tags, up: custom(nether_tags_1_16), down: custom(nether_tags_1_15_2));
-		updated(packet_open_window, down: custom(nether_open_window_1_15_2)) {
-			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; });
+		updated(packet_open_window) {
+			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: match(bool(./inventoryType > 20)) { true => ./inventoryType - 1; false => match(./inventoryType) { 20 => 7; $v => ./$v; }; });
 		};
 		updated(packet_craft_progress_bar, up: custom(nether_craft_progress_bar_1_16), down: custom(nether_craft_progress_bar_1_15_2));
 		updated(packet_entity_update_attributes, up: custom(nether_entity_update_attributes_1_16), down: custom(nether_entity_update_attributes_1_15_2));
-		updated(packet_tile_entity_data, up: custom(nether_tile_entity_data_1_16), down: custom(nether_tile_entity_data_1_15_2));
+		updated(packet_tile_entity_data, both: custom(nether_tile_entity_data));
 		updated(packet_abilities, up: custom(nether_abilities_1_16), down: self);
 	};
 

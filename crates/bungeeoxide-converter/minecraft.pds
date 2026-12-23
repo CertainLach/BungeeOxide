@@ -872,6 +872,9 @@ package(convert) {
 		every(until: "1.2.5") {
 			include("migrations/slots.pds");
 		};
+		every(from: "1.15.2", until: "1.16") {
+			include("migrations/text-1.16.pds");
+		};
 		every {
 			include("migrations/every.pds");
 		};

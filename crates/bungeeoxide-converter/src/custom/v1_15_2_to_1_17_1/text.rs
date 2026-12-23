@@ -142,10 +142,6 @@ pub(super) fn legacy(text: &str) -> String {
 	}
 }
 
-pub(super) fn legacy_opt(text: Option<String>) -> Option<String> {
-	text.map(|t| legacy(&t))
-}
-
 #[cfg(test)]
 mod tests {
 	use super::*;

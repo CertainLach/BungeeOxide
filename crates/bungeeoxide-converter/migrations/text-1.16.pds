@@ -1,0 +1,92 @@
+namespace(login) {
+	namespace(toClient) {
+		updated(packet) {
+			updated(disconnect, down: custom(nether_text_down));
+		};
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		updated(packet) {
+			updated(kick_disconnect, down: custom(nether_text_down));
+		};
+		updated(packet_chat) {
+			updated(message, down: custom(nether_text_down));
+		};
+		updated(packet_open_window) {
+			updated(windowTitle, down: custom(nether_text_down));
+		};
+		updated(packet_title) {
+			updated(v0, down: custom(nether_text_down));
+			updated(v1, down: custom(nether_text_down));
+			updated(v2, down: custom(nether_text_down));
+		};
+		updated(packet_playerlist_header) {
+			updated(header, down: custom(nether_text_down));
+			updated(footer, down: custom(nether_text_down));
+		};
+		updated(packet_boss_bar) {
+			updated(action) {
+				updated(v0) {
+					updated(title, down: custom(nether_text_down));
+				};
+				updated(v3, down: custom(nether_text_down));
+			};
+		};
+		updated(packet_combat_event) {
+			updated(v2) {
+				updated(message, down: custom(nether_text_down));
+			};
+		};
+		updated(packet_scoreboard_objective) {
+			updated(action) {
+				updated(v0) {
+					updated(displayText, down: custom(nether_text_down));
+				};
+				updated(v2) {
+					updated(displayText, down: custom(nether_text_down));
+				};
+			};
+		};
+		updated(packet_teams) {
+			updated(mode) {
+				updated(v0) {
+					updated(name, down: custom(nether_text_down));
+					updated(prefix, down: custom(nether_text_down));
+					updated(suffix, down: custom(nether_text_down));
+				};
+				updated(v2) {
+					updated(name, down: custom(nether_text_down));
+					updated(prefix, down: custom(nether_text_down));
+					updated(suffix, down: custom(nether_text_down));
+				};
+			};
+		};
+		updated(packet_player_info) {
+			updated(data) {
+				updated(items) {
+					updated(ANON) {
+						updated(add_player) {
+							updated(displayName) {
+								updated(value, down: custom(nether_text_down));
+							};
+						};
+						updated(update_display_name) {
+							updated(value, down: custom(nether_text_down));
+						};
+					};
+				};
+			};
+		};
+		updated(packet_map) {
+			updated(icons) {
+				updated(items) {
+					updated(displayName) {
+						updated(value, down: custom(nether_text_down));
+					};
+				};
+			};
+		};
+	};
+};

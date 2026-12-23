@@ -9,7 +9,6 @@ use super::*;
 use crate::custom::chunks::{BlockEntity, dimension_height};
 use crate::custom::sections::{ids, light_arrays, present, remap, remapped_16};
 use crate::custom::window::{Emit, Teleport as Move};
-use crate::generated::convert::Carrier;
 use crate::generated::convert::{v1_16_2 as old, v1_17 as new};
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -925,108 +924,53 @@ pub fn nether_spawn_position_1_16_2(
 	Ok(Pos { y: y as i16, ..p })
 }
 
-pub fn nether_map_1_17(
-	v: old::play_to_client_packet_map::Ty,
-	_cx: &mut Session,
-) -> Result<new::play_to_client_packet_map::Ty> {
-	use new::play_to_client_packet_map_columns::Ty as C;
-	Ok(new::play_to_client_packet_map::Ty {
-		item_damage: v.item_damage,
-		scale: v.scale,
-		locked: v.locked,
-		icons: (!v.icons.is_empty()).then(|| {
-			v.icons
-				.into_iter()
-				.map(|i| new::play_to_client_packet_map_icons_items_items::Ty {
-					r#type: i.r#type,
-					x: i.x,
-					z: i.z,
-					direction: i.direction,
-					display_name: i.display_name,
-				})
-				.collect()
-		}),
-		columns: match v.columns {
-			old::play_to_client_packet_map_columns::Ty::Default(tag, c) => C::Default(
-				tag as u8,
-				new::play_to_client_packet_map_columns_default::Ty {
-					rows: c.rows as u8,
-					x: c.x as u8,
-					y: c.y as u8,
-					data: c.data,
-				},
-			),
-			old::play_to_client_packet_map_columns::Ty::V0 => C::V0,
-		},
-	})
-}
-
 const MAP_COLORS_1_16_2: [u8; 12] = [85, 27, 45, 84, 144, 145, 146, 147, 127, 226, 124, 227];
 
-pub fn nether_map_1_16_2(
-	v: new::play_to_client_packet_map::Ty,
+pub fn nether_map_icons_1_17(
+	v: &old::play_to_client_packet_map::Ty,
 	_cx: &mut Session,
-) -> Result<old::play_to_client_packet_map::Ty> {
-	use old::play_to_client_packet_map_columns::Ty as C;
-	Ok(old::play_to_client_packet_map::Ty {
-		item_damage: v.item_damage,
-		scale: v.scale,
-		tracking_position: true,
-		locked: v.locked,
-		icons: v
-			.icons
-			.unwrap_or_default()
-			.into_iter()
-			.map(|i| old::play_to_client_packet_map_icons_items::Ty {
-				r#type: i.r#type,
-				x: i.x,
-				z: i.z,
-				direction: i.direction,
-				display_name: i.display_name,
-			})
-			.collect(),
-		columns: match v.columns {
-			new::play_to_client_packet_map_columns::Ty::Default(tag, c) => {
-				let data = c
-					.data
-					.into_iter()
-					.map(|b| {
-						(b as usize)
-							.checked_sub(236)
-							.and_then(|i| MAP_COLORS_1_16_2.get(i))
-							.copied()
-							.unwrap_or(b)
-					})
-					.collect();
-				C::Default(
-					tag as i8,
-					old::play_to_client_packet_map_columns_default::Ty {
-						rows: c.rows as i8,
-						x: c.x as i8,
-						y: c.y as i8,
-						data,
-					},
-				)
-			}
-			new::play_to_client_packet_map_columns::Ty::V0 => C::V0,
-		},
-	})
+) -> Result<Option<Vec<new::play_to_client_packet_map_icons_items_items::Ty>>> {
+	let icon = |i: &old::play_to_client_packet_map_icons_items::Ty| {
+		new::play_to_client_packet_map_icons_items_items::Ty {
+			r#type: i.r#type,
+			x: i.x,
+			z: i.z,
+			direction: i.direction,
+			display_name: i.display_name.clone(),
+		}
+	};
+	Ok((!v.icons.is_empty()).then(|| v.icons.iter().map(icon).collect()))
 }
 
-pub fn nether_window_click_1_16_2(
-	v: new::play_to_server_packet_window_click::Ty,
+pub fn nether_map_icons_1_16_2(
+	v: &new::play_to_client_packet_map::Ty,
 	_cx: &mut Session,
-) -> Result<old::play_to_server_packet_window_click::Ty> {
-	Ok(old::play_to_server_packet_window_click::Ty {
-		window_id: v.window_id,
-		slot: v.slot,
-		mouse_button: v.mouse_button,
-		action: 0,
-		mode: v.mode,
-		item: if matches!(v.mode, 1 | 5) {
-			Slot::False
-		} else {
-			slot_down(v.cursor_item)
-		},
-	})
+) -> Result<Vec<old::play_to_client_packet_map_icons_items::Ty>> {
+	let icon = |i: &new::play_to_client_packet_map_icons_items_items::Ty| {
+		old::play_to_client_packet_map_icons_items::Ty {
+			r#type: i.r#type,
+			x: i.x,
+			z: i.z,
+			direction: i.direction,
+			display_name: i.display_name.clone(),
+		}
+	};
+	Ok(v.icons.iter().flatten().map(icon).collect())
+}
+
+pub fn nether_map_colors_1_16_2(
+	data: &mut Vec<u8>,
+	_from: Version,
+	_to: Version,
+	_cx: &mut Session,
+) -> Result<()> {
+	for b in data {
+		if let Some(m) = (*b as usize)
+			.checked_sub(236)
+			.and_then(|i| MAP_COLORS_1_16_2.get(i))
+		{
+			*b = *m;
+		}
+	}
+	Ok(())
 }
