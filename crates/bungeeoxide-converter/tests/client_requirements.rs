@@ -78,6 +78,33 @@ fn clients_of_1_16_get_every_tag_from_servers_without_tags() {
 }
 
 #[test]
+fn biomes_newer_than_1_15_are_replaced() {
+	use v1_16::play_to_client_packet_map_chunk as chunk;
+	use v1_16::play_to_client_packet_map_chunk_biomes::Ty as Biomes;
+	let mut biomes = [8; 1024];
+	biomes[0] = 171;
+	biomes[1] = 9999;
+	let chunk = v1_16::play_to_client_packet::Ty::MapChunk(chunk::Ty {
+		x: 0,
+		z: 0,
+		ignore_old_data: false,
+		bit_map: 0,
+		heightmaps: bungeeoxide_nbt::Entry::new("", bungeeoxide_nbt::Payload::Compound(vec![])),
+		biomes: Biomes::True(biomes.into()),
+		chunk_data: vec![],
+		block_entities: vec![],
+	});
+	let out = run!(PlayToClient, v1_16 V1_16 => v1_15_2 V1_15_2, play_to_client_packet, chunk, &mut Session::new());
+	let [v1_15_2::play_to_client_packet::Ty::MapChunk(c)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let v1_15_2::play_to_client_packet_map_chunk_biomes::Ty::True(b) = &c.biomes else {
+		panic!()
+	};
+	assert_eq!((b[0], b[1], b[2]), (8, 1, 8));
+}
+
+#[test]
 fn attributes_newer_than_1_15_are_left_out() {
 	use v1_16::play_to_client_packet_entity_update_attributes as packet;
 	use v1_16::play_to_client_packet_entity_update_attributes_properties_items as property;

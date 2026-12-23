@@ -551,7 +551,14 @@ pub fn nether_map_chunk_1_15_2(
 		bit_map: v.bit_map,
 		heightmaps,
 		biomes: match v.biomes {
-			new::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b),
+			new::play_to_client_packet_map_chunk_biomes::Ty::True(mut b) => {
+				for id in b.iter_mut() {
+					*id = RegistryKey::WorldgenBiome
+						.remap_id(TO, FROM, *id)
+						.unwrap_or(1);
+				}
+				B::True(b)
+			}
 			new::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
 		chunk_data: v
