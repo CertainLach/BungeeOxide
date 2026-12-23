@@ -2,7 +2,7 @@ use super::registries;
 use super::remap::{self, remaps};
 use super::rules::{blocks, items, statistics};
 use super::shared::{self, meta};
-use super::slots::{self, exact_matchers, untrusted_step};
+use super::slots::{self, untrusted_step};
 use super::util::{read_lp_vec3, recode};
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -37,47 +37,6 @@ statistics!(b => a, Version::V26_1 => Version::V1_21_11 { late_statistics_down_1
 
 untrusted_step!(late_untrusted_up_26_1: a => b, Version::V1_21_11 => Version::V26_1, slots::late_to_slot_1_21_11, slots::late_to_untrusted_26_1);
 untrusted_step!(late_untrusted_down_1_21_11: b => a, Version::V26_1 => Version::V1_21_11, slots::late_to_slot_26_1, slots::late_to_untrusted_1_21_11);
-
-exact_matchers!(exact_up: a => b, Version::V1_21_11 => Version::V26_1);
-exact_matchers!(exact_down: b => a, Version::V26_1 => Version::V1_21_11);
-
-pub fn late_matchers_up_26_1(
-	v: &a::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<b::data_component_matchers::Ty> {
-	Ok(b::data_component_matchers::Ty {
-		exact_matchers: exact_up(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| b::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
-
-pub fn late_matchers_down_1_21_11(
-	v: &b::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<a::data_component_matchers::Ty> {
-	Ok(a::data_component_matchers::Ty {
-		exact_matchers: exact_down(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| a::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
 
 fn key_index(cx: &mut Session, registry: &str, key: &str) -> Option<i32> {
 	let key = if key.contains(':') {

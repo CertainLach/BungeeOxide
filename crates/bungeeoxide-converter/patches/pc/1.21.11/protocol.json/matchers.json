@@ -1,0 +1,32 @@
+[
+	{
+		"op": "test",
+		"path": "/types/DataComponentMatchers/1/1/type/1/type/1/0",
+		"value": {
+			"name": "isPredicateType",
+			"type": "bool"
+		}
+	},
+	{
+		"op": "test",
+		"path": "/types/DataComponentMatchers/1/1/type/1/type/1/1",
+		"value": {
+			"name": "type",
+			"type": "varint"
+		}
+	},
+	{
+		"op": "replace",
+		"path": "/types/DataComponentMatchers/1/1/type/1/type/1/1/type",
+		"value": [
+			"switch",
+			{
+				"compareTo": "isPredicateType",
+				"fields": {
+					"true": "varint",
+					"false": "SlotComponentType"
+				}
+			}
+		]
+	}
+]

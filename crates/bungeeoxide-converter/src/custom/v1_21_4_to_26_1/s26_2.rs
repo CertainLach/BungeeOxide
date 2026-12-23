@@ -2,7 +2,7 @@ use super::registries;
 use super::remap::{self, remaps};
 use super::rules::{blocks, entities, items, statistics, tags};
 use super::shared::{self, meta};
-use super::slots::{self, exact_matchers, untrusted_step};
+use super::slots::{self, untrusted_step};
 use super::tags::Derived;
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Version, v26_1 as a, v26_2 as b};
@@ -42,47 +42,6 @@ tags!(b => a, Version::V26_2 => Version::V26_1, &[], { config: late_config_tags_
 
 untrusted_step!(late_untrusted_up_26_2: a => b, Version::V26_1 => Version::V26_2, slots::late_to_slot_26_1, slots::late_to_untrusted_26_2);
 untrusted_step!(late_untrusted_down_26_1: b => a, Version::V26_2 => Version::V26_1, slots::late_to_slot_26_2, slots::late_to_untrusted_26_1);
-
-exact_matchers!(exact_up: a => b, Version::V26_1 => Version::V26_2);
-exact_matchers!(exact_down: b => a, Version::V26_2 => Version::V26_1);
-
-pub fn late_matchers_up_26_2(
-	v: &a::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<b::data_component_matchers::Ty> {
-	Ok(b::data_component_matchers::Ty {
-		exact_matchers: exact_up(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| b::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
-
-pub fn late_matchers_down_26_1(
-	v: &b::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<a::data_component_matchers::Ty> {
-	Ok(a::data_component_matchers::Ty {
-		exact_matchers: exact_down(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| a::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
 
 macro_rules! substitutes {
 	($($name:ident($($p:ident)?) => $arm:ident;)*) => {

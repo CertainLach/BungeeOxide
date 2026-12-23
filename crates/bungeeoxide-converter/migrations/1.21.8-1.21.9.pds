@@ -4,7 +4,6 @@ updated(ItemSoundHolder, up: custom(late_sound_up_1_21_9), down: custom(late_sou
 
 updated(ItemBlockPredicate) {
 	converted(blockSet, up: custom(late_predicate_up_1_21_9), down: custom(late_predicate_down_1_21_8));
-	converted(components, up: custom(late_matchers_up_1_21_9), down: custom(late_matchers_down_1_21_8));
 };
 
 updated(packet_common_add_resource_pack, down: custom(late_resource_pack_down_1_21_8));

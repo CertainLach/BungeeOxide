@@ -2,7 +2,7 @@ use super::registries;
 use super::remap::{self, remaps};
 use super::rules::{entities, items, statistics, tags};
 use super::shared::{self, meta};
-use super::slots::{self, exact_matchers, untrusted_step};
+use super::slots::{self, untrusted_step};
 use super::tags::Derived;
 use crate::Session;
 use crate::generated::convert::{Version, v1_21_9 as a, v1_21_11 as b};
@@ -34,49 +34,14 @@ tags!(b => a, Version::V1_21_11 => Version::V1_21_9, &[], { config: late_config_
 untrusted_step!(late_untrusted_up_1_21_11: a => b, Version::V1_21_9 => Version::V1_21_11, slots::late_to_slot_1_21_9, slots::late_to_untrusted_1_21_11);
 untrusted_step!(late_untrusted_down_1_21_9: b => a, Version::V1_21_11 => Version::V1_21_9, slots::late_to_slot_1_21_11, slots::late_to_untrusted_1_21_9);
 
-exact_matchers!(exact_up: a => b, Version::V1_21_9 => Version::V1_21_11);
-exact_matchers!(exact_down: b => a, Version::V1_21_11 => Version::V1_21_9);
-
-pub fn late_matchers_up_1_21_11(
-	v: &a::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<b::data_component_matchers::Ty> {
-	let exact_matchers = exact_up(&v.components.exact_matchers, cx)?;
-	let partial_matchers = v
-		.components
-		.partial_matchers
-		.iter()
-		.map(|p| b::data_component_matchers_partial_matchers_items::Ty {
-			is_predicate_type: true,
-			r#type: p.r#type,
-			predicate: p.predicate.clone(),
-		})
-		.collect();
-	Ok(b::data_component_matchers::Ty {
-		exact_matchers,
-		partial_matchers,
-	})
-}
-
-pub fn late_matchers_down_1_21_9(
-	v: &b::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<a::data_component_matchers::Ty> {
-	let exact_matchers = exact_down(&v.components.exact_matchers, cx)?;
-	let partial_matchers = v
-		.components
-		.partial_matchers
-		.iter()
-		.filter(|p| p.is_predicate_type)
-		.map(|p| a::data_component_matchers_partial_matchers_items::Ty {
-			r#type: p.r#type,
-			predicate: p.predicate.clone(),
-		})
-		.collect();
-	Ok(a::data_component_matchers::Ty {
-		exact_matchers,
-		partial_matchers,
-	})
+pub fn late_matcher_type_down_1_21_9(
+	v: &b::data_component_matchers_partial_matchers_items::Ty,
+	_cx: &mut Session,
+) -> Result<i32> {
+	match v.r#type {
+		b::data_component_matchers_partial_matchers_items_type::Ty::True(id) => Ok(id),
+		b::data_component_matchers_partial_matchers_items_type::Ty::False(_) => Err(Error::Dropped),
+	}
 }
 
 pub fn late_border_speed_down_1_21_9(

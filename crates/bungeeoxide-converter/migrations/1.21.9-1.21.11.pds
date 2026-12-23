@@ -2,8 +2,12 @@ updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_11), down: custom(late_
 
 updated(ItemSoundHolder, up: custom(late_sound_up_1_21_11), down: custom(late_sound_down_1_21_9));
 
-updated(ItemBlockPredicate) {
-	converted(components, up: custom(late_matchers_up_1_21_11), down: custom(late_matchers_down_1_21_9));
+updated(DataComponentMatchers) {
+	updated(partialMatchers) {
+		updated(items) {
+			converted(type, up: (true: ./type), down: custom(late_matcher_type_down_1_21_9));
+		};
+	};
 };
 
 updated(SlotComponent) {

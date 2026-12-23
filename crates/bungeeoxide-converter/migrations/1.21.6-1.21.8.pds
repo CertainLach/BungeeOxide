@@ -2,10 +2,6 @@ updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_8), down: custom(late_u
 
 updated(ItemSoundHolder, up: custom(late_sound_up_1_21_8), down: custom(late_sound_down_1_21_6));
 
-updated(ItemBlockPredicate) {
-	converted(components, up: custom(late_matchers_up_1_21_8), down: custom(late_matchers_down_1_21_6));
-};
-
 updated(SlotComponent) {
 	converted(repairable, up: custom(late_repairable_up_1_21_8), down: custom(late_repairable_down_1_21_6));
 };

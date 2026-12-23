@@ -2,7 +2,7 @@ use super::registries;
 use super::remap::{self, remaps};
 use super::rules::{blocks, entities, items, statistics};
 use super::shared::{self, meta};
-use super::slots::{self, exact_matchers, untrusted_step};
+use super::slots::{self, untrusted_step};
 use super::tags::Derived;
 use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
@@ -48,47 +48,6 @@ statistics!(b => a, Version::V26_4 => Version::V26_3 { late_statistics_down_26_3
 
 untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
 untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
-
-exact_matchers!(exact_up: a => b, Version::V26_3 => Version::V26_4);
-exact_matchers!(exact_down: b => a, Version::V26_4 => Version::V26_3);
-
-pub fn late_matchers_up_26_4(
-	v: &a::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<b::data_component_matchers::Ty> {
-	Ok(b::data_component_matchers::Ty {
-		exact_matchers: exact_up(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| b::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
-
-pub fn late_matchers_down_26_3(
-	v: &b::item_block_predicate::Ty,
-	cx: &mut Session,
-) -> Result<a::data_component_matchers::Ty> {
-	Ok(a::data_component_matchers::Ty {
-		exact_matchers: exact_down(&v.components.exact_matchers, cx)?,
-		partial_matchers: v
-			.components
-			.partial_matchers
-			.iter()
-			.map(|p| a::data_component_matchers_partial_matchers_items::Ty {
-				is_predicate_type: p.is_predicate_type,
-				r#type: p.r#type,
-				predicate: p.predicate.clone(),
-			})
-			.collect(),
-	})
-}
 
 pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::particle::Ty> {
 	let snowball = RegistryKey::Item

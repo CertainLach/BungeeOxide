@@ -203,9 +203,11 @@ def(DataComponentMatchers) => container {
 	field(exactMatchers) => ExactComponentMatcher;
 
 	field(partialMatchers) => array(Count: varint) => container {
-		field(isPredicateType) => bool;
+		field(type) => union(Tag: bool) {
+			variant(false, match: false) => SlotComponentType;
 
-		field(type) => varint;
+			variant(true, match: true) => varint;
+		};
 
 		field(predicate) => anonymousNbt;
 	};

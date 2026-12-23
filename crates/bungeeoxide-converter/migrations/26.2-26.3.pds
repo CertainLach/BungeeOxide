@@ -4,7 +4,6 @@ updated(ItemSoundHolder, up: custom(late_sound_up_26_3), down: custom(late_sound
 
 updated(ItemBlockPredicate) {
 	converted(blockSet, up: custom(late_predicate_up_26_3), down: custom(late_predicate_down_26_2));
-	converted(components, up: custom(late_matchers_up_26_3), down: custom(late_matchers_down_26_2));
 };
 
 updated(ArmorTrimMaterial) {

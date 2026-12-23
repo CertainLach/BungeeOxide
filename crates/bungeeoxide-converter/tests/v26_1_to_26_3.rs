@@ -673,6 +673,70 @@ fn dig_status_skips_the_new_direction_action() {
 }
 
 #[test]
+fn matchers_name_components_of_the_other_version() {
+	use y::data_component_matchers_partial_matchers_items_type::Ty as Old;
+	use y::slot_component_type::Ty as T;
+	use z::data_component_matchers_partial_matchers_items_type::Ty as New;
+	use z::slot_component_type::Ty as U;
+	let matcher = |r#type| y::data_component_matchers_partial_matchers_items::Ty {
+		r#type,
+		predicate: Tag::new(Payload::Compound(vec![])),
+	};
+	let predicate = y::item_block_predicate::Ty {
+		block_set: None,
+		properties: None,
+		nbt: None,
+		components: y::data_component_matchers::Ty {
+			exact_matchers: vec![],
+			partial_matchers: vec![
+				matcher(Old::False(T::CatCollar)),
+				matcher(Old::True(3)),
+				matcher(Old::False(T::MapColor)),
+				matcher(Old::False(T::SwingAnimation)),
+			],
+		},
+	};
+	let slot = y::slot::Ty::Default(
+		1,
+		y::slot_default::Ty {
+			item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "stone")),
+			components: vec![y::slot_component::Ty::CanPlaceOn(vec![predicate])],
+			remove_components: vec![],
+		},
+	);
+	let out = run(
+		Root::PlayToClient,
+		Version::V26_2,
+		Version::V26_3,
+		&y::play_to_client_packet::Ty::SetCursorItem(slot),
+		y::play_to_client_packet::serialize,
+		|input| z::play_to_client_packet::deserialize(input),
+		&mut Session::new(),
+	);
+	let [z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(_, d))] = out.as_slice()
+	else {
+		panic!("{out:?}")
+	};
+	let [z::slot_component::Ty::CanPlaceOn(predicates)] = d.components.as_slice() else {
+		panic!("{d:?}")
+	};
+	let types: Vec<_> = predicates[0]
+		.components
+		.partial_matchers
+		.iter()
+		.map(|m| m.r#type.clone())
+		.collect();
+	assert_eq!(
+		types,
+		[
+			New::False(U::CatCollar),
+			New::True(3),
+			New::False(U::AttackAnimation)
+		]
+	);
+}
+
+#[test]
 fn exact_matchers_carry_the_right_component_ids() {
 	let mut cx = Session::new();
 	let predicate = v1_21_5::item_block_predicate::Ty {

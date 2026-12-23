@@ -4,14 +4,12 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct DataComponentMatchersPartialMatchersValue<'i> {
-	pub is_predicate_type: ::bungeeoxide_minecraft_root::Bool,
-	pub r#type: ::bungeeoxide_minecraft_root::Varint,
+	pub r#type: super::super::DataComponentMatchersPartialMatchersValueType,
 	pub predicate: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::DataComponentMatchersPartialMatchersValue) -> Ty<'i> {
 	Ty {
-		is_predicate_type: ::core::clone::Clone::clone(&_0.is_predicate_type),
 		r#type: ::core::clone::Clone::clone(&_0.r#type),
 		predicate: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.predicate),
 	}
@@ -19,34 +17,34 @@ pub fn view<'i>(_0: &'i super::super::DataComponentMatchersPartialMatchersValue)
 
 pub fn into_view<'i>(_0: &'i mut super::super::DataComponentMatchersPartialMatchersValue) -> Ty<'i> {
 	Ty {
-		is_predicate_type: ::core::clone::Clone::clone(&mut _0.is_predicate_type),
 		r#type: ::core::clone::Clone::clone(&mut _0.r#type),
 		predicate: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.predicate),
 	}
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_predicate_type, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+	super::super::data_component_matchers_partial_matchers_value_type::serialize_bytes(
+		&_0.r#type,
+		output,
+	)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.predicate, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(2)?;
-	let f_isPredicateType = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	input.expect(1)?;
+	let f_type = super::super::data_component_matchers_partial_matchers_value_type::deserialize_bytes(
+		input,
+	)?;
 	let f_predicate = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		is_predicate_type: f_isPredicateType,
 		r#type: f_type,
 		predicate: f_predicate,
 	})
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_predicate_type)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+	super::super::data_component_matchers_partial_matchers_value_type::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.predicate)
 }
 
