@@ -631,6 +631,32 @@ fn mobs_split_in_1_11_keep_their_type_and_metadata() {
 }
 
 #[test]
+fn brushable_blocks_have_no_empty_item_from_1_20_5() {
+	use bungeeoxide_nbt::Entry;
+	use v1_20_3::play_to_client_packet::Ty as P3;
+	use v1_20_5::play_to_client_packet::Ty as P5;
+	let convert = |id: &str| {
+		let item = vec![Entry::new("id", id), Entry::new("Count", 1i8)];
+		let tag = Tag::new(vec![Entry::new("item", item)]);
+		let update = P3::TileEntityData(v1_20_3::play_to_client_packet_tile_entity_data::Ty {
+			location: v1_20_3::position::Ty { x: 5, z: -6, y: 70 },
+			action: v1_18::block_entity_type::BlockEntityType(registry_id(
+				Version::V1_20_3,
+				"brushable_block",
+			)),
+			nbt_data: Some(tag),
+		});
+		let out = run!(PlayToClient, v1_20_3 V1_20_3 => v1_20_5 V1_20_5, play_to_client_packet, update, &mut Session::new());
+		let [P5::TileEntityData(p)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		format!("{:?}", p.nbt_data)
+	};
+	assert!(convert("minecraft:diamond").contains("diamond"));
+	assert!(!convert("minecraft:air").contains("item"));
+}
+
+#[test]
 fn potions_have_no_name_before_1_21_2() {
 	macro_rules! ends {
 		($module:ident) => {{

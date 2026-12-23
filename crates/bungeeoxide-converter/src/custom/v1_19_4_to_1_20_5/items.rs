@@ -1040,6 +1040,10 @@ pub fn block_entity_1_20_5(kind: &str, c: &mut Vec<Entry>) {
 			}
 			c.take("Base");
 		}
+		"brushable_block" => c.retain(|e| {
+			let id = e.value.field("id").and_then(Payload::as_str);
+			e.name != "item" || id.is_none_or(|id| strip(id) != "air")
+		}),
 		_ => {}
 	}
 }
