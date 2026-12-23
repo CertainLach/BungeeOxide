@@ -1,6 +1,7 @@
 mod carried;
 mod chat_types;
 pub mod chunks;
+pub(crate) mod copies;
 mod flattening;
 pub mod ids;
 mod json;

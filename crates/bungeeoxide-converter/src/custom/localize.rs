@@ -1,7 +1,9 @@
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag};
 use serde_json::{Map, Value};
+use std::collections::HashSet;
 
 use crate::Session;
+use crate::custom::copies;
 use crate::generated::convert::Version;
 use crate::languages::{self, Languages, Piece, pieces};
 use crate::pds::convert::Result;
@@ -135,7 +137,7 @@ pub fn localize<T: Text>(
 ) -> Result<()> {
 	if value.mentions() {
 		if let Some(languages) = languages::get() {
-			value.rewrite(&Target::new(languages, to));
+			copies::scope(|| value.rewrite(&Target::new(languages, to)));
 		}
 	}
 	Ok(())
@@ -149,7 +151,7 @@ pub fn localize_nbt<T: Data>(
 ) -> Result<()> {
 	if value.mentions() {
 		if let Some(languages) = languages::get() {
-			value.rewrite(&Target::new(languages, to));
+			copies::scope(|| value.rewrite(&Target::new(languages, to)));
 		}
 	}
 	Ok(())
@@ -171,7 +173,7 @@ pub fn localize_status(
 		return Ok(());
 	};
 	if let Some(description) = status.get_mut("description") {
-		if json(description, &Target::new(languages, to)) {
+		if copies::scope(|| json(description, &Target::new(languages, to))) {
 			*value = status.to_string();
 		}
 	}
@@ -221,6 +223,15 @@ pub fn json(value: &mut Value, target: &Target) -> bool {
 	}
 }
 
+fn json_size(value: &Value) -> usize {
+	1 + match value {
+		Value::String(s) => s.len(),
+		Value::Array(items) => items.iter().map(json_size).sum(),
+		Value::Object(map) => map.iter().map(|(k, v)| k.len() + json_size(v)).sum(),
+		_ => 0,
+	}
+}
+
 fn literal_json(map: &mut Map<String, Value>, pattern: &str) {
 	let args = match map.remove("with") {
 		Some(Value::Array(args)) => args,
@@ -230,7 +241,15 @@ fn literal_json(map: &mut Map<String, Value>, pattern: &str) {
 	map.remove("translate");
 	map.remove("fallback");
 	let mut parts: Vec<Value> = Vec::new();
+	let mut used = HashSet::new();
 	for piece in pieces(pattern) {
+		if let Piece::Arg(i) = piece
+			&& let Some(arg) = args.get(i)
+			&& !used.insert(i)
+			&& !copies::take_sized(|| json_size(arg))
+		{
+			continue;
+		}
 		let part = match piece {
 			Piece::Text(t) => Value::String(t.to_owned()),
 			Piece::Arg(i) => match args.get(i) {
@@ -383,6 +402,31 @@ fn plain_text(c: &mut [Entry]) -> Option<&mut String> {
 	}
 }
 
+fn nbt_size(p: &Payload) -> usize {
+	fn entries(c: &[Entry]) -> usize {
+		c.iter()
+			.map(|e| 1 + e.name.len() + nbt_size(&e.value))
+			.sum()
+	}
+	fn list(l: &List) -> usize {
+		1 + match &l.items {
+			ListItems::Compound(cs) => cs.iter().map(|c| 1 + entries(c)).sum(),
+			ListItems::List(ls) => ls.iter().map(list).sum(),
+			ListItems::String(ss) => ss.iter().map(|s| 1 + s.len()).sum(),
+			_ => l.values().len() * 8,
+		}
+	}
+	1 + match p {
+		Payload::String(s) => s.len(),
+		Payload::Compound(c) => entries(c),
+		Payload::List(l) => list(l),
+		Payload::ByteArray(v) => v.len(),
+		Payload::IntArray(v) => v.len() * 4,
+		Payload::LongArray(v) => v.len() * 8,
+		_ => 0,
+	}
+}
+
 fn literal_nbt(entries: &mut Vec<Entry>, pattern: &str) {
 	let args = match entries.take("with") {
 		Some(Payload::List(l)) => l.into_values(),
@@ -392,7 +436,15 @@ fn literal_nbt(entries: &mut Vec<Entry>, pattern: &str) {
 	entries.take("translate");
 	entries.take("fallback");
 	let mut parts: Vec<Vec<Entry>> = Vec::new();
+	let mut used = HashSet::new();
 	for piece in pieces(pattern) {
+		if let Piece::Arg(i) = piece
+			&& let Some(arg) = args.get(i)
+			&& !used.insert(i)
+			&& !copies::take_sized(|| nbt_size(arg))
+		{
+			continue;
+		}
 		let mut part = match piece {
 			Piece::Text(t) => plain(t.to_owned()),
 			Piece::Arg(i) => match args.get(i) {
@@ -582,5 +634,25 @@ mod tests {
 			serde_json::from_str::<Value>(name).unwrap(),
 			json!({"text": "b, then a", "italic": false})
 		);
+	}
+
+	#[test]
+	fn repeated_arguments_are_cut_off() {
+		let l = languages();
+		let target = Target::new(&l, Version::V1_12_2);
+		let sizes = |levels: usize| {
+			let mut value: Value = serde_json::from_str(&copies::nested(levels)).unwrap();
+			let mut tag = Tag::new(bungeeoxide_nbt::json::to_nbt(&value));
+			assert!(copies::scope(|| json(&mut value, &target)));
+			assert!(copies::scope(|| nbt(&mut tag.value, &target)));
+			(json_size(&value), nbt_size(&tag.value))
+		};
+		let full = 8 << 12;
+		let (json, nbt) = sizes(6);
+		assert!(json >= full && nbt >= full, "{json} {nbt}");
+		for levels in [10, 16, 30] {
+			let (json, nbt) = sizes(levels);
+			assert!(json < 600_000 && nbt < 600_000, "{levels}: {json} {nbt}");
+		}
 	}
 }

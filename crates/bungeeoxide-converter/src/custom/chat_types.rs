@@ -26,6 +26,8 @@ impl Parameter {
 	}
 }
 
+const MAX_PARAMETERS: usize = 16;
+
 #[derive(Clone, PartialEq)]
 pub struct Decoration {
 	pub key: String,
@@ -68,6 +70,7 @@ impl Decoration {
 	) -> Vec<T> {
 		self.parameters
 			.iter()
+			.take(MAX_PARAMETERS)
 			.map(|p| match p {
 				Parameter::Sender => sender,
 				Parameter::Target => target.unwrap_or(empty),

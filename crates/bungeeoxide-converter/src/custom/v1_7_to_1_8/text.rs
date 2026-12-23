@@ -1,3 +1,5 @@
+use crate::custom::copies;
+use std::collections::HashSet;
 use std::fmt::Write;
 
 use crate::custom::json::{Json, parse};
@@ -123,11 +125,16 @@ fn style_of(j: &Json, parent: Style) -> Style {
 struct Legacy {
 	out: String,
 	current: Style,
+	copying: bool,
 }
 
 impl Legacy {
+	fn affords(&self, size: usize) -> bool {
+		!self.copying || copies::take(size)
+	}
+
 	fn emit(&mut self, text: &str, style: Style) {
-		if text.is_empty() {
+		if text.is_empty() || !self.affords(text.len()) {
 			return;
 		}
 		if style != self.current {
@@ -171,12 +178,19 @@ impl Legacy {
 			}
 			return;
 		};
+		if !self.affords(template.len()) {
+			return;
+		}
+		let mut used = HashSet::new();
 		for piece in crate::languages::pieces(template) {
 			match piece {
 				crate::languages::Piece::Text(t) => self.emit(t, style),
 				crate::languages::Piece::Arg(i) => {
 					if let Some(a) = args.get(i) {
+						let copying = self.copying;
+						self.copying |= !used.insert(i);
 						self.walk(a, style, depth + 1);
+						self.copying = copying;
 					}
 				}
 			}
@@ -184,7 +198,7 @@ impl Legacy {
 	}
 
 	fn walk(&mut self, j: &Json, parent: Style, depth: usize) {
-		if depth > 32 {
+		if depth > 32 || !self.affords(1) {
 			return;
 		}
 		match j {
@@ -236,7 +250,7 @@ impl Legacy {
 
 pub(super) fn json_to_legacy(j: &Json) -> String {
 	let mut l = Legacy::default();
-	l.walk(j, Style::default(), 0);
+	copies::scope(|| l.walk(j, Style::default(), 0));
 	l.out
 }
 
@@ -413,5 +427,16 @@ mod tests {
 			parse(&escaped),
 			Some(Json::Str("\u{1f600}\u{fffd}".to_owned()))
 		);
+	}
+
+	#[test]
+	fn repeated_arguments_are_cut_off() {
+		use crate::custom::copies::nested;
+		assert_eq!(to_legacy(&nested(6)), "AAAAAAAA".repeat(4096));
+		for levels in [10, 16, 30] {
+			let text = to_legacy(&nested(levels));
+			assert!(text.starts_with("AAAAAAAA"), "{levels}");
+			assert!(text.len() < 300_000, "{levels}: {}", text.len());
+		}
 	}
 }

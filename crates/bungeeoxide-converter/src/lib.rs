@@ -37,7 +37,7 @@ pub fn convert(
 	cx: &mut Session,
 ) -> pds::convert::Result<Vec<Vec<u8>>> {
 	pds::stack::budget(STACK_BUDGET, || {
-		generated::convert::convert(root, from, to, data, cx)
+		custom::copies::scope(|| generated::convert::convert(root, from, to, data, cx))
 	})
 }
 

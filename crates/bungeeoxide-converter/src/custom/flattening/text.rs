@@ -1,4 +1,6 @@
+use crate::custom::copies;
 use crate::custom::json::{Json, parse};
+use std::collections::HashSet;
 
 const COLORS: [&str; 16] = [
 	"black",
@@ -125,7 +127,28 @@ pub(super) fn legacy_to_json(s: &str, item: bool) -> String {
 	out
 }
 
-fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
+#[derive(Default)]
+struct Flat {
+	parts: Vec<(Style, String)>,
+	copying: bool,
+}
+
+impl Flat {
+	fn affords(&self, size: usize) -> bool {
+		!self.copying || copies::take(size)
+	}
+
+	fn push(&mut self, (style, text): (Style, String)) {
+		if self.affords(text.len()) {
+			self.parts.push((style, text));
+		}
+	}
+}
+
+fn flatten(c: &Json, parent: &Style, out: &mut Flat) {
+	if !out.affords(1) {
+		return;
+	}
 	match c {
 		Json::Str(s) => out.push((parent.clone(), s.clone())),
 		Json::Num(n) => {
@@ -156,7 +179,9 @@ fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 				_ => None,
 			};
 			match pattern {
+				Some(pattern) if !out.affords(pattern.len()) => {}
 				Some(pattern) => {
+					let mut used = HashSet::new();
 					let args = match c.get("with") {
 						Some(Json::Arr(args)) => args.as_slice(),
 						_ => &[],
@@ -168,7 +193,10 @@ fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 							}
 							crate::languages::Piece::Arg(i) => {
 								if let Some(a) = args.get(i) {
+									let copying = out.copying;
+									out.copying |= !used.insert(i);
 									flatten(a, &style, out);
+									out.copying = copying;
 								}
 							}
 						}
@@ -211,11 +239,11 @@ pub(super) fn json_to_legacy(s: &str) -> String {
 	let Some(json) = parse(s) else {
 		return s.to_owned();
 	};
-	let mut parts = Vec::new();
-	flatten(&json, &Style::default(), &mut parts);
+	let mut flat = Flat::default();
+	copies::scope(|| flatten(&json, &Style::default(), &mut flat));
 	let mut out = String::new();
 	let mut current = Style::default();
-	for (style, text) in parts {
+	for (style, text) in flat.parts {
 		if text.is_empty() {
 			continue;
 		}
@@ -361,5 +389,16 @@ mod tests {
 			"{\"text\":\"Red\",\"color\":\"red\",\"italic\":false}"
 		);
 		assert_eq!(json_to_legacy("{\"text\":\"a\\\"b\\u00e9\"}"), "a\"b\u{e9}");
+	}
+
+	#[test]
+	fn repeated_arguments_are_cut_off() {
+		use crate::custom::copies::nested;
+		assert_eq!(json_to_legacy(&nested(6)), "AAAAAAAA".repeat(4096));
+		for levels in [10, 16, 30] {
+			let text = json_to_legacy(&nested(levels));
+			assert!(text.starts_with("AAAAAAAA"), "{levels}");
+			assert!(text.len() < 300_000, "{levels}: {}", text.len());
+		}
 	}
 }

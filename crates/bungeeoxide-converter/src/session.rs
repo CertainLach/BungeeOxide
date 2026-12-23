@@ -125,6 +125,10 @@ impl Session {
 	}
 
 	pub fn take_outgoing(&mut self) -> Vec<Outgoing> {
+		crate::custom::copies::scope(|| self.deliver_outgoing())
+	}
+
+	fn deliver_outgoing(&mut self) -> Vec<Outgoing> {
 		let mut out = Vec::new();
 		for q in std::mem::take(&mut self.outgoing) {
 			match q.payload {
