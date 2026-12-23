@@ -407,6 +407,9 @@ impl ValueModel for RegistryEntryHolderSet {
 }
 
 impl CodecLowering for RegistryEntryHolderSet {
+	fn reserves(&self) -> bool {
+		true
+	}
 	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
 		let varint = cx.specialization_use("Id")?.target;
 		let (_, body_ty) = cx

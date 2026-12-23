@@ -11,7 +11,7 @@ use pds2_core::specializer::{
 	AstHir,
 	CodecCx, Direction, Embed, Facets, FunctionCodegen, NativeCx, NativeLayout, RustCx,
 	RustDefault, RustRepr, RustShared, RustView, RustWireCodec, SlotVisitor, StructCodegen, VALUE,
-	WorkModel, WorkShape,
+	Element, WorkModel, WorkShape,
 };
 use pds2_specializer_bytes::Bytes;
 
@@ -76,6 +76,9 @@ fn value_slot(native: &mir::NativeType, v: &mut dyn SlotVisitor) {
 	}
 }
 
+const ID: u64 = 4;
+const SECTION: u64 = 112;
+
 fn varint_work() -> WorkShape {
 	WorkShape::Seq(vec![WorkShape::Read(1), WorkShape::Read(1).many()])
 }
@@ -89,25 +92,50 @@ fn format(native: &mir::NativeType) -> Result<&str> {
 
 fn paletted_work(native: &mir::NativeType) -> Result<WorkShape> {
 	let entries = u64::from(entries(native)?);
-	let bare = format(native)? == "bare";
+	let format = format(native)?;
+	let bare = format == "bare";
 	let words = entries.div_ceil(64);
-	let single = WorkShape::Seq(vec![varint_work(), WorkShape::Take.optional()]);
-	let palette = WorkShape::Seq(vec![varint_work(), WorkShape::Steps(1)]).many();
-	let count = match bare {
-		true => WorkShape::Skip,
-		false => varint_work(),
-	};
-	let packed = WorkShape::Seq(vec![
-		WorkShape::Seq(vec![varint_work(), palette]).optional(),
-		count,
-		WorkShape::Read(8 * words),
-		WorkShape::Steps(words + 2 * entries),
-		WorkShape::Read(8).many(),
+	let indirect = if entries == 64 { 3 } else { 8 };
+	let single = WorkShape::Seq(vec![
+		varint_work(),
+		WorkShape::Alloc(ID),
+		WorkShape::Take.optional(),
 	]);
-	Ok(WorkShape::Seq(vec![
-		WorkShape::Read(1),
-		WorkShape::Any(vec![single, packed, WorkShape::Fail]),
-	]))
+	let palette = WorkShape::Seq(vec![
+		varint_work(),
+		WorkShape::Steps(1),
+	]);
+	let palette = palette.collect(Element::Bytes(2 * ID));
+	let packed = |bits: u64, unpacked: Vec<WorkShape>| {
+		let words = bits * words;
+		WorkShape::Seq(vec![
+			WorkShape::Seq(vec![varint_work(), palette.clone()]).optional(),
+			match bare {
+				true => WorkShape::Skip,
+				false => varint_work(),
+			},
+			WorkShape::Read(8 * words),
+			WorkShape::Alloc(8 * words),
+			WorkShape::Steps(words + 2 * entries),
+			WorkShape::Seq(unpacked),
+			WorkShape::Read(8).many(),
+			WorkShape::Take,
+		])
+	};
+	let indices = WorkShape::Alloc(2 * entries);
+	let distinct = WorkShape::Grow {
+		count: entries,
+		size: ID,
+	};
+	let mut arms = vec![
+		packed(1, vec![indices.clone()]),
+		packed(indirect + 1, vec![indices, distinct.clone(), distinct]),
+		WorkShape::Fail,
+	];
+	if bare || format == "single" {
+		arms.push(single);
+	}
+	Ok(WorkShape::Seq(vec![WorkShape::Read(1), WorkShape::Any(arms)]))
 }
 
 impl WorkModel for Paletted {
@@ -115,29 +143,36 @@ impl WorkModel for Paletted {
 		if self.ty == "Paletted" {
 			return paletted_work(native);
 		}
-		let light = WorkShape::Seq(vec![
-			WorkShape::Read(2048),
-			WorkShape::Read(2048).optional(),
-		]);
+		let nibbles = WorkShape::Seq(vec![WorkShape::Read(2048), WorkShape::Alloc(2048)]);
+		let light = WorkShape::Seq(vec![nibbles.clone(), nibbles.optional()]);
 		let section = WorkShape::Seq(vec![
 			WorkShape::Read(2).optional(),
 			paletted_work(native)?,
 			light.optional(),
 		]);
-		let numbers = WorkShape::Seq(vec![WorkShape::Read(1024), WorkShape::Steps(256)]);
-		let bytes = WorkShape::Seq(vec![WorkShape::Read(256), WorkShape::Steps(256)]);
+		let numbers = WorkShape::Seq(vec![
+			WorkShape::Read(1024),
+			WorkShape::Steps(256),
+			WorkShape::Alloc(1024),
+		]);
+		let bytes = WorkShape::Seq(vec![
+			WorkShape::Read(256),
+			WorkShape::Steps(256),
+			WorkShape::Alloc(1024),
+		]);
 		let biomes = WorkShape::Any(vec![WorkShape::Skip, numbers, bytes, WorkShape::Fail]);
-		let column = WorkShape::Seq(vec![section.many(), biomes]);
+		let column = WorkShape::Seq(vec![section.collect(Element::Bytes(SECTION)), biomes]);
 		Ok(WorkShape::Seq(vec![varint_work(), column.twice()]))
 	}
 }
 
 impl WorkModel for Sections {
 	fn decode(&self, native: &mir::NativeType) -> Result<WorkShape> {
-		let section = WorkShape::Type(use_of(native, VALUE)?.target);
+		let value = use_of(native, VALUE)?.target;
+		let sections = WorkShape::Type(value).collect(Element::Type(value));
 		Ok(WorkShape::Seq(vec![
 			WorkShape::Type(use_of(native, "Count")?.target),
-			section.many().sub(),
+			sections.sub(),
 		]))
 	}
 }
