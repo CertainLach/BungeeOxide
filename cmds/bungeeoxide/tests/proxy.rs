@@ -354,3 +354,81 @@ async fn other_versions_are_turned_away() -> Result<()> {
 	assert!(reason.contains("not protocol 3"), "{reason}");
 	Ok(())
 }
+
+#[tokio::test]
+async fn the_status_is_answered_once() -> Result<()> {
+	let (proxy, _) = start_proxy_with(mock_server("a", 0).await).await;
+	let mut conn = connect(proxy, 1).await?;
+	let ask = encode(
+		&status_s::Ty::PingStart(status_to_server_packet_ping_start::Ty {}),
+		status_s::serialize,
+	)?;
+	conn.send(ask.clone()).await?;
+	next(&mut conn).await?;
+	conn.send(ask).await?;
+	assert!(next(&mut conn).await.is_err());
+	Ok(())
+}
+
+async fn login_after(early: usize) -> Result<bool> {
+	let listener = TcpListener::bind("127.0.0.1:0").await?;
+	let target = listener.local_addr()?;
+	let server = tokio::spawn(async move {
+		let (stream, _) = listener.accept().await?;
+		let mut conn = Framed::new(stream, Codec::default());
+		next(&mut conn).await?;
+		next(&mut conn).await?;
+		conn.send(encode(&login_c::Ty::Compress(64), login_c::serialize)?)
+			.await?;
+		conn.codec_mut().threshold = Some(64);
+		let success = login_to_client_packet_success::Ty {
+			uuid: bungeeoxide_authlib::offline_uuid("tester"),
+			username: "tester".to_owned(),
+		};
+		conn.send(encode(&login_c::Ty::Success(success), login_c::serialize)?)
+			.await?;
+		let chat = play_c::Ty::Chat(play_to_client_packet_chat::Ty {
+			message: " ".repeat(1 << 20),
+			position: 0,
+		});
+		let chat = encode(&chat, play_c::serialize)?;
+		for _ in 0..early {
+			conn.send(chat.clone()).await?;
+		}
+		let join = play_c::Ty::Login(play_to_client_packet_login::Ty {
+			entity_id: 7,
+			game_mode: 1,
+			dimension: 0,
+			difficulty: 2,
+			max_players: 20,
+			level_type: "flat".to_owned(),
+			reduced_debug_info: false,
+		});
+		conn.send(encode(&join, play_c::serialize)?).await?;
+		while next(&mut conn).await.is_ok() {}
+		anyhow::Ok(())
+	});
+	let mut conn = connect(start_proxy(target).await, 2).await?;
+	conn.send(encode(
+		&login_s::Ty::LoginStart("tester".to_owned()),
+		login_s::serialize,
+	)?)
+	.await?;
+	next(&mut conn).await?;
+	conn.codec_mut().threshold = Some(32);
+	next(&mut conn).await?;
+	let joined = match next(&mut conn).await {
+		Ok(data) => matches!(decode(&data, play_c::deserialize)?, play_c::Ty::Login(_)),
+		Err(_) => false,
+	};
+	drop(conn);
+	let _ = server.await?;
+	Ok(joined)
+}
+
+#[tokio::test]
+async fn servers_may_not_flood_before_the_join_game_packet() -> Result<()> {
+	assert!(login_after(7).await?);
+	assert!(!login_after(8).await?);
+	Ok(())
+}

@@ -55,6 +55,10 @@ const READ_TIMEOUT: Duration = Duration::from_secs(30);
 
 const ACCEPT_RETRY: Duration = Duration::from_secs(1);
 
+const MAX_EARLY: usize = codec::MAX_PACKET;
+
+const MAX_CONFIGURATION: usize = 8 * codec::MAX_PACKET;
+
 const TRANSFERS_DISABLED: &str = "multiplayer.disconnect.transfers_disabled";
 
 pub struct Config {
@@ -312,6 +316,7 @@ pub struct Proxy {
 	cx: Session,
 	online: online::Online,
 	trail: Vec<String>,
+	configuration_limit: usize,
 }
 
 impl Proxy {
@@ -334,7 +339,20 @@ impl Proxy {
 			cx,
 			online,
 			trail: Vec::new(),
+			configuration_limit: MAX_CONFIGURATION,
 		}
+	}
+
+	fn count_configuration(&self, received: &mut usize, data: &[u8]) -> Result<()> {
+		*received += data.len();
+		if *received > self.configuration_limit {
+			bail!(
+				"{} sent more than {} bytes of configuration",
+				self.target,
+				self.configuration_limit
+			);
+		}
+		Ok(())
 	}
 
 	async fn read_server(&mut self, root: Root) -> Result<Vec<u8>> {
@@ -660,8 +678,10 @@ impl Proxy {
 			)
 			.await?;
 		}
+		let mut received = 0;
 		loop {
 			let data = self.read_server(Root::ConfigurationToClient).await?;
+			self.count_configuration(&mut received, &data)?;
 			let data = match self.catch(Root::ConfigurationToClient, data).await? {
 				Caught::Pass(data) => data,
 				Caught::Done => continue,
@@ -697,10 +717,13 @@ impl Proxy {
 
 	async fn relay_configuration(&mut self) -> Result<Option<String>> {
 		let (mut server_done, mut client_done) = (false, false);
+		let mut received = 0;
 		while !(server_done && client_done) {
 			tokio::select! {
 				data = next(self.server.as_mut().expect("connected")), if !server_done => {
-					let data = match self.catch(Root::ConfigurationToClient, data?).await? {
+					let data = data?;
+					self.count_configuration(&mut received, &data)?;
+					let data = match self.catch(Root::ConfigurationToClient, data).await? {
 						Caught::Pass(data) => data,
 						Caught::Done => continue,
 						Caught::Transfer(target) => return Ok(Some(target)),
@@ -750,10 +773,18 @@ impl Proxy {
 
 	async fn await_join(&mut self) -> Result<(Vec<u8>, Vec<Vec<u8>>)> {
 		let mut early = Vec::new();
+		let mut bytes = 0;
 		loop {
 			let data = self.read_server(Root::PlayToClient).await?;
 			if packet_name(Root::PlayToClient, self.sv, &data) == Some("login") {
 				return Ok((data, early));
+			}
+			bytes += data.len();
+			if bytes > MAX_EARLY {
+				bail!(
+					"{} sent {bytes} bytes before the join game packet",
+					self.target
+				);
 			}
 			early.push(data);
 		}
@@ -1005,9 +1036,12 @@ impl Player {
 }
 
 async fn status(mut client: Conn, config: &Config, protocol: i32) -> Result<()> {
+	let mut answered = false;
 	loop {
 		match decode(&next(&mut client).await?, status_s::deserialize)? {
+			status_s::Ty::PingStart(_) if answered => bail!("asked for the status twice"),
 			status_s::Ty::PingStart(_) => {
+				answered = true;
 				let upstream = status::upstream(config).await;
 				let info = status::netty_reply(config, upstream.as_deref(), protocol)?;
 				client
@@ -1196,6 +1230,57 @@ async fn relay(mut p: Proxy, username: &str, allow_goto: bool) -> Result<()> {
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	async fn pair() -> Result<(Conn, Conn)> {
+		let listener = TcpListener::bind("127.0.0.1:0").await?;
+		let ours = TcpStream::connect(listener.local_addr()?).await?;
+		let (theirs, _) = listener.accept().await?;
+		let framed = |stream| Framed::new(stream, Codec::default());
+		Ok((framed(ours), framed(theirs)))
+	}
+
+	async fn phase(p: &mut Proxy, client: &mut Conn, server: &mut Conn, size: usize) -> Result<()> {
+		let payload = v1_20_2::configuration_to_client_packet::Ty::CustomPayload(
+			v1_20_2::configuration_to_client_packet_custom_payload::Ty {
+				channel: "a:b".to_owned(),
+				data: vec![0; size],
+			},
+		);
+		let to_client = v1_20_2::configuration_to_client_packet::serialize;
+		server.send(encode(&payload, to_client)?).await?;
+		let finish = v1_20_2::configuration_to_client_packet::Ty::FinishConfiguration(
+			v1_20_2::configuration_to_client_packet_finish_configuration::Ty {},
+		);
+		server.send(encode(&finish, to_client)?).await?;
+		let finish = v1_20_2::configuration_to_server_packet::Ty::FinishConfiguration(
+			v1_20_2::configuration_to_server_packet_finish_configuration::Ty {},
+		);
+		client
+			.send(encode(
+				&finish,
+				v1_20_2::configuration_to_server_packet::serialize,
+			)?)
+			.await?;
+		p.configure(true, "tester").await
+	}
+
+	#[tokio::test]
+	async fn each_configuration_phase_has_its_own_limit() -> Result<()> {
+		let version = Version::V1_20_2;
+		let (ours, mut client) = pair().await?;
+		let online = online::Online::default();
+		let mut p = Proxy::new(ours, version, version, "backend", online);
+		let (ours, mut server) = pair().await?;
+		p.server = Some(ours);
+		p.configuration_limit = 1000;
+		phase(&mut p, &mut client, &mut server, 900).await?;
+		phase(&mut p, &mut client, &mut server, 900).await?;
+		let e = phase(&mut p, &mut client, &mut server, 1000)
+			.await
+			.unwrap_err();
+		assert!(e.to_string().contains("more than 1000 bytes"), "{e}");
+		Ok(())
+	}
 
 	fn world(dimension: i32, name: &str) -> play_to_client_spawn_info::Ty {
 		play_to_client_spawn_info::Ty {

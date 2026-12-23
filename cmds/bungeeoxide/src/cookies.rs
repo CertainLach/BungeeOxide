@@ -2,9 +2,12 @@ use std::collections::HashMap;
 
 pub const MAX_PAYLOAD: usize = 5120;
 
+pub const MAX_STORED: usize = 1024 * MAX_PAYLOAD;
+
 #[derive(Default)]
 pub struct Jar {
 	cookies: HashMap<String, Vec<u8>>,
+	stored: usize,
 }
 
 pub fn identifier(key: &str) -> Option<String> {
@@ -32,6 +35,16 @@ impl Jar {
 				value.len()
 			));
 		}
+		let size = |value: &Vec<u8>| id.len() + value.len();
+		let old = self.cookies.get(&id).map_or(0, size);
+		let stored = self.stored - old + size(&value);
+		if stored > MAX_STORED {
+			return Err(format!(
+				"no room for {id}, {} cookies are stored",
+				self.len()
+			));
+		}
+		self.stored = stored;
 		self.cookies.insert(id, value);
 		Ok(())
 	}
@@ -65,6 +78,17 @@ mod tests {
 		assert_eq!(identifier("Upper:a"), None);
 		assert_eq!(identifier("a/b:c"), None);
 		assert_eq!(identifier("a:"), None);
+	}
+
+	#[test]
+	fn the_jar_has_a_bottom() {
+		let mut jar = Jar::default();
+		let refused =
+			(0..2000).find(|i| jar.store(&format!("c{i}"), vec![0; MAX_PAYLOAD]).is_err());
+		assert!(matches!(refused, Some(1000..1024)), "{refused:?}");
+		jar.store("c0", vec![1; MAX_PAYLOAD]).unwrap();
+		jar.store("c0", vec![]).unwrap();
+		jar.store("new", vec![0; MAX_PAYLOAD / 2]).unwrap();
 	}
 
 	#[test]
