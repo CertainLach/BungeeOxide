@@ -58,7 +58,7 @@
 ~ play::toClient::packet_declare_recipes [Other]
 = play::toClient::packet_entity_metadata (references changed)
 ~ play::toClient::packet_entity_sound_effect [FieldsAdded, FieldsRemoved, FieldsRetypedScalar]
-    +soundEvent: field() => union(Tag: varint) { variant(v0, match: 0) => container { field(resource) => string; field(range) => option => f32; }; default => void; };
+    +soundEvent: field() => ItemSoundHolder;
     -soundId: field() => SoundId;
     ~soundCategory: field() => varint; -> field() => soundSource;
 ~ play::toClient::packet_explosion [FieldsRetypedScalar]

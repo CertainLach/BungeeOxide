@@ -1,4 +1,7 @@
++ EffectSet
++ EntitySet
 + ItemConsumeEffect
++ ItemSet
 + play::toClient::RecipeDisplay
 + play::toClient::SlotDisplay
 + play::toClient::packet_move_minecart

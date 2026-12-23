@@ -67,10 +67,6 @@ import(
 
 import("specializer:generic", assert);
 
-def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
-	field(name) => string;
-};
-
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -146,6 +142,10 @@ def(ChunkSection) => container {
 	field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
 
 	field(biomes) => ChunkBiomes;
+};
+
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
+	field(name) => string;
 };
 
 def(ArmorTrimMaterial) => container {

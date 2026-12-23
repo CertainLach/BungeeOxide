@@ -68,22 +68,6 @@ import(
 
 import("specializer:generic", assert);
 
-def(ItemSet) => registryEntryHolderSet(Id: ItemId) {
-	field(name) => string;
-};
-
-def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
-	field(name) => string;
-};
-
-def(EntitySet) => registryEntryHolderSet(Id: EntityType) {
-	field(name) => string;
-};
-
-def(EffectSet) => registryEntryHolderSet(Id: EffectId) {
-	field(name) => string;
-};
-
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -159,6 +143,22 @@ def(ChunkSection) => container {
 	field(states) => palettedContainer(entries: 4096, bits: 16, format: "bare") => BlockState;
 
 	field(biomes) => ChunkBiomes;
+};
+
+def(ItemSet) => registryEntryHolderSet(Id: ItemId) {
+	field(name) => string;
+};
+
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) {
+	field(name) => string;
+};
+
+def(EntitySet) => registryEntryHolderSet(Id: EntityType) {
+	field(name) => string;
+};
+
+def(EffectSet) => registryEntryHolderSet(Id: EffectId) {
+	field(name) => string;
 };
 
 def(ArmorTrimMaterial) => container {
