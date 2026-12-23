@@ -341,10 +341,27 @@ change in a direction where every entry keeps its number, as when a version only
 entries after the ones before it. Numbers no version lists and unions whose tag is not
 at the start are decoded.
 
-One more kind of packet may pass, after a test: `convert::tested(root, from, to)`
-lists as `(old, new, tests)` those whose encoding needs an `output(...)` context, which
-belongs to a version. They pass if `Session::same_output(&self, from, to)` says that the
-outputs of both versions write the same bytes.
+Two more kinds of packets may pass, after a test: `convert::tested(root, from, to)`
+lists them as `(old, new, tests)`, `tests` being a bit for each of the tests below.
+
+* The encoding needs an `output(...)` context, which belongs to a version. The packet
+  passes if `Session::same_output(&self, from, to)` says that the outputs of both
+  versions write the same bytes.
+* Hooks of `every` are all that would touch the packet, and each names a test of the
+  bytes: `hook(f, when: bytes(test));` in `every` says that `custom(f)` changes nothing
+  unless `custom::test(&[u8]) -> bool` is true. The test gets the packet after its
+  number and runs once per packet, however many steps ask for it. It may be true too
+  often, but never false for a value the hook would change:
+
+[source,pds]
+----
+every {
+    hook(localize, when: bytes(names_translation));
+    namespace(play) { namespace(toClient) { updated(packet) {
+        updated(system_chat) { hooked(content, down: custom(localize)); };
+    }; }; };
+};
+----
 
 Bytes passed on are not checked: a malformed packet that no step changes arrives
 as it came, and so do bytes left after a packet and numbers encoded longer than

@@ -375,6 +375,8 @@ pub struct Wire<'a> {
 	body: usize,
 	written: Option<(usize, i64)>,
 	number: i64,
+	asked: u32,
+	needed: u32,
 }
 
 impl<'a> Wire<'a> {
@@ -387,7 +389,13 @@ impl<'a> Wire<'a> {
 			body: input.offset(),
 			written,
 			number: written.map_or(0, |(_, number)| number),
+			asked: 0,
+			needed: 0,
 		}
+	}
+
+	fn needs(&mut self, tests: u32, from: Version, to: Version, cx: &crate::Session) -> bool {
+		tests & self.needed != 0
 	}
 
 	fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
@@ -411,7 +419,7 @@ impl<'a> Wire<'a> {
 			return false;
 		};
 		let (_, new, tests) = tested[at];
-		if !(tests == 0) {
+		if self.needs(tests, from, to, cx) {
 			return false;
 		}
 		self.number = new;

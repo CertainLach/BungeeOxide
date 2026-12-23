@@ -16,8 +16,8 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 
 pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u32)] {
 	match (root, from, to) {
-		(Root::PlayToClient, Version::V1, Version::V2) => &[(5, 6, 1)],
-		(Root::PlayToClient, Version::V2, Version::V1) => &[(6, 5, 1)],
+		(Root::PlayToClient, Version::V1, Version::V2) => &[(5, 6, 1), (10, 11, 2)],
+		(Root::PlayToClient, Version::V2, Version::V1) => &[(6, 5, 1), (11, 10, 2)],
 		_ => &[],
 	}
 }
@@ -54,6 +54,8 @@ pub struct Wire<'a> {
 	body: usize,
 	written: Option<(usize, i64)>,
 	number: i64,
+	asked: u32,
+	needed: u32,
 }
 
 impl<'a> Wire<'a> {
@@ -66,7 +68,20 @@ impl<'a> Wire<'a> {
 			body: input.offset(),
 			written,
 			number: written.map_or(0, |(_, number)| number),
+			asked: 0,
+			needed: 0,
 		}
+	}
+
+	fn needs(&mut self, tests: u32, from: Version, to: Version, cx: &crate::Session) -> bool {
+		if tests & 1 != 0 && !cx.same_output(from, to) {
+			return true;
+		}
+		if tests & !self.asked & 2 != 0 {
+			self.asked |= 2;
+			self.needed |= if crate::custom::mentions(&self.data[self.body..]) { 2 } else { 0 };
+		}
+		tests & self.needed != 0
 	}
 
 	fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
@@ -90,7 +105,7 @@ impl<'a> Wire<'a> {
 			return false;
 		};
 		let (_, new, tests) = tested[at];
-		if !(tests & 1 == 0 || cx.same_output(from, to)) {
+		if self.needs(tests, from, to, cx) {
 			return false;
 		}
 		self.number = new;

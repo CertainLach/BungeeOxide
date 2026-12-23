@@ -575,6 +575,7 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 		}; }; };
 	"#;
 	let every = r#"every {
+		hook(translate, when: bytes(mentions));
 		namespace(play) { namespace(toClient) { updated(packet) {
 			hooked(said, up: custom(translate), down: custom(translate));
 		}; }; };

@@ -95,6 +95,15 @@ pub struct Rules {
 }
 
 impl Rules {
+	pub(super) fn hooks(&self, out: &mut BTreeSet<String>) {
+		let given = self.hooked.values().flat_map(|c| [&c.up, &c.down]).flatten();
+		out.extend(given.filter_map(|a| match a {
+			Action::Custom(f) => Some(f.clone()),
+			_ => None,
+		}));
+		self.updated.values().for_each(|r| r.hooks(out));
+	}
+
 	pub(super) fn applies(&self, dir: Dir) -> bool {
 		self.own || self.whole.every && self.whole.get(dir).is_some()
 	}
@@ -294,6 +303,7 @@ pub struct Migration {
 	pub rules: BTreeMap<String, Rules>,
 	pub registries: BTreeMap<String, RegistryRules>,
 	pub all: BTreeSet<String>,
+	pub needs: BTreeMap<String, String>,
 }
 
 fn named<'v>(op: &'v Item, key: &str, at: &str) -> Result<&'v Value> {
@@ -475,11 +485,41 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 		rules,
 		registries,
 		all,
+		needs: BTreeMap::new(),
 	})
 }
 
+fn need(op: &Item, needs: &mut BTreeMap<String, String>) -> Result<()> {
+	let name = first_name(op)?;
+	let at = format!("hook({name})");
+	let Value::Item(test) = named(op, "when", &at)? else {
+		bail!("{at}: `when` is `bytes(...)`");
+	};
+	ensure!(
+		test.name.item.as_str() == "bytes" && op.block.is_empty(),
+		"{at}: `when` is `bytes(...)`"
+	);
+	let test = first_name(test).with_context(|| at.clone())?;
+	ensure!(needs.insert(name, test).is_none(), "{at} is given twice");
+	Ok(())
+}
+
 pub fn parse_every(block: &Block) -> Result<Migration> {
-	let mut m = parse_migration(block)?;
+	let mut needs = BTreeMap::new();
+	let mut rules = block.clone();
+	let mut failed = Ok(());
+	rules.statements.retain(|s| match s.head() {
+		Some(op) if op.head_name() == Some("hook") => {
+			if failed.is_ok() {
+				failed = need(op, &mut needs);
+			}
+			false
+		}
+		_ => true,
+	});
+	failed?;
+	let mut m = parse_migration(&rules)?;
+	m.needs = needs;
 	ensure!(
 		m.registries.is_empty(),
 		"entries of a registry change in one step, not in every one"

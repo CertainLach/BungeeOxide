@@ -116,6 +116,8 @@ struct Gen<'a> {
 	used: RefCell<BTreeSet<String>>,
 	dirty: RefCell<BTreeMap<(usize, Dir, TypeId), bool>>,
 	passed: RefCell<BTreeMap<(usize, Dir, TypeId, TypeId), Passed>>,
+	needs: &'a BTreeMap<String, String>,
+	tests: Vec<String>,
 	counter: Cell<usize>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
@@ -253,26 +255,41 @@ impl<'a> Gen<'a> {
 		false
 	}
 
-	fn untouched(&self, dir: Dir, r: &Rules) -> bool {
-		!r.changes(dir)
-			&& r.hooked.values().all(|c| c.get(dir).is_none())
-			&& r.updated.values().all(|u| self.untouched(dir, u))
+	fn hooks_need(&self, dir: Dir, r: &Rules) -> Option<u32> {
+		if r.changes(dir) {
+			return None;
+		}
+		let mut out = 0;
+		for action in r.hooked.values().filter_map(|c| c.get(dir)) {
+			let Action::Custom(f) = action else {
+				return None;
+			};
+			let test = self.needs.get(f)?;
+			let bit = self.tests.iter().position(|t| t == test)?;
+			out |= CONTEXT << (bit + 1);
+		}
+		for nested in r.updated.values() {
+			out |= self.hooks_need(dir, nested)?;
+		}
+		Some(out)
 	}
 
 	fn passes(&self, step: &Step, dir: Dir, id: TypeId) -> Option<u32> {
 		let id = self.resolve(id);
 		let mut seen = BTreeSet::from([id]);
 		let mut open = vec![id];
+		let mut out = 0;
 		while let Some(at) = open.pop() {
-			let rules = self.base_name(at).and_then(|b| step.rules.get(b));
-			if rules.is_some_and(|r| !self.untouched(dir, r)) {
-				return None;
+			if let Some(r) = self.base_name(at).and_then(|b| step.rules.get(b)) {
+				out |= self.hooks_need(dir, r)?;
 			}
 			let children = self.children(at).into_iter().map(|c| self.resolve(c));
 			open.extend(children.filter(|c| seen.insert(*c)));
 		}
-		let needs = !self.names.requirements(id, Direction::Output).is_empty();
-		Some(if needs { CONTEXT } else { 0 })
+		if !self.names.requirements(id, Direction::Output).is_empty() {
+			out |= CONTEXT;
+		}
+		Some(out)
 	}
 
 	fn leaf(&self, id: TypeId) -> bool {
@@ -1712,9 +1729,15 @@ impl<'a> Gen<'a> {
 				continue;
 			}
 			let (new_tag, tname, tty) = target.expect("checked above");
-			let hooked = |name: &str| {
-				r.hooked.get(name).is_some_and(|c| c.get(dir).is_some())
-					|| r.updated.get(name).is_some_and(|u| !self.untouched(dir, u))
+			let hooked = |name: &str| -> Option<u32> {
+				let mut own = Rules::default();
+				if let Some(c) = r.hooked.get(name) {
+					own.hooked.insert(name.to_owned(), c.clone());
+				}
+				if let Some(u) = r.updated.get(name) {
+					own.updated.insert(name.to_owned(), u.clone());
+				}
+				self.hooks_need(dir, &own)
 			};
 			let pass = |same: bool| {
 				let (union::ArmMatch::Const(mir::Value::Signed(old)), union::ArmMatch::Const(mir::Value::Signed(new))) =
@@ -1725,19 +1748,19 @@ impl<'a> Gen<'a> {
 				let (Ok(old), Ok(new)) = (i64::try_from(*old), i64::try_from(*new)) else {
 					return;
 				};
-				if !root || !same || hooked(n) || hooked(&newer) || old != new && !ty.args.is_empty() {
+				if !root || !same || old != new && !ty.args.is_empty() {
 					return;
 				}
 				let tests = match void(ty.target) {
 					true => Some(0),
 					false => self.passes(step, dir, ty.target),
 				};
-				let Some(tests) = tests else {
+				let (Some(own), Some(renamed), Some(tests)) = (hooked(n), hooked(&newer), tests) else {
 					return;
 				};
 				let mut passed = self.passed.borrow_mut();
 				let passed = passed.entry((step.index, dir, from, to)).or_default();
-				match tests {
+				match own | renamed | tests {
 					0 => passed.always.push((old, new)),
 					tests => passed.tested.push((old, new, tests)),
 				}
@@ -2023,6 +2046,8 @@ pub fn generate(
 	let (types, reg) = (ctx.types(), ctx.reg());
 	let migrations = &data.steps;
 	let every = data.every.as_ref();
+	let none = BTreeMap::new();
+	let needs = every.map_or(&none, |e| &e.needs);
 	let protocols: Vec<(i32, usize)> = data
 		.versions
 		.iter()
@@ -2095,6 +2120,8 @@ pub fn generate(
 		used: RefCell::default(),
 		dirty: RefCell::default(),
 		passed: RefCell::default(),
+		needs,
+		tests: needs.values().cloned().collect::<BTreeSet<_>>().into_iter().collect(),
 		counter: Cell::new(0),
 		version_variants: variant_names.clone(),
 		id_lists: IdLists::new(data, ctx)?,
@@ -2225,6 +2252,13 @@ pub fn generate(
 			.collect::<Vec<_>>()
 	}) {
 		g.error(format!("every step: rule {u} is not used"));
+	}
+	let mut hooks = BTreeSet::new();
+	for m in migrations.iter().flatten().chain(every) {
+		m.rules.values().for_each(|r| r.hooks(&mut hooks));
+	}
+	for name in needs.keys().filter(|n| !hooks.contains(*n)) {
+		g.error(format!("every step: hook({name}): nothing is `hooked` with custom({name})"));
 	}
 	let errors = g.errors.borrow();
 	if !errors.is_empty() {
@@ -2580,8 +2614,27 @@ pub fn generate(
 		false => quote!(packet.encode_to(cx.output(to))?),
 	};
 	let context = match output_bounds.is_empty() {
-		true => quote!(tests == 0),
-		false => quote!(tests & $CONTEXT == 0 || cx.same_output(from, to)),
+		true => quote!(),
+		false => quote! {
+			if tests & $CONTEXT != 0 && !cx.same_output(from, to) {
+				return true;
+			}
+		},
+	};
+	let asks = g.tests.iter().enumerate().map(|(i, test)| {
+		let bit = CONTEXT << (i + 1);
+		let test = g.custom(test);
+		quote! {
+			if tests & !self.asked & $bit != 0 {
+				self.asked |= $bit;
+				self.needed |= if $test(&self.data[self.body..]) { $bit } else { 0 };
+			}
+		}
+	});
+	let needs_body = quote! {
+		$context
+		$(for a in asks join($['\r']) => $a)
+		tests & self.needed != 0
 	};
 	let file: rust::Tokens = quote! {
 		pub const VERSIONS: &[&str] = $versions_list;
@@ -2839,6 +2892,8 @@ pub fn generate(
 			body: usize,
 			written: Option<(usize, i64)>,
 			number: i64,
+			asked: u32,
+			needed: u32,
 		}
 
 		impl<'a> Wire<'a> {
@@ -2851,7 +2906,13 @@ pub fn generate(
 					body: input.offset(),
 					written,
 					number: written.map_or(0, |(_, number)| number),
+					asked: 0,
+					needed: 0,
 				}
+			}
+
+			fn needs(&mut self, tests: u32, from: Version, to: Version, cx: &crate::Session) -> bool {
+				$needs_body
 			}
 
 			fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
@@ -2875,7 +2936,7 @@ pub fn generate(
 					return false;
 				};
 				let (_, new, tests) = tested[at];
-				if !($context) {
+				if self.needs(tests, from, to, cx) {
 					return false;
 				}
 				self.number = new;
