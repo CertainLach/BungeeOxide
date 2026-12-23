@@ -6,7 +6,7 @@ use super::step_1_16_2::section_y;
 use super::tag_data::NEW_TAGS_1_17;
 use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
-use crate::custom::chunks::BlockEntity;
+use crate::custom::chunks::{BlockEntity, dimension_height};
 use crate::custom::sections::{ids, light_arrays, present, remap, remapped_16};
 use crate::custom::window::{Emit, Teleport as Move};
 use crate::generated::convert::Carrier;
@@ -84,9 +84,9 @@ fn add_height(e: &mut [Entry]) -> Vec<Entry> {
 	c
 }
 
-fn strip_height(c: &mut Vec<Entry>) -> (i32, i32) {
-	let min_y = c.take("min_y").and_then(|p| p.as_i64()).unwrap_or(0) as i32;
-	let height = c.take("height").and_then(|p| p.as_i64()).unwrap_or(256) as i32;
+fn strip_height(c: &mut Vec<Entry>) -> (i64, i64) {
+	let min_y = c.take("min_y").and_then(|p| p.as_i64()).unwrap_or(0);
+	let height = c.take("height").and_then(|p| p.as_i64()).unwrap_or(256);
 	if let Some(mut h) = c.field_mut("logical_height") {
 		if let P::Int(h) = &mut *h {
 			*h = (*h).min(256);
@@ -120,11 +120,12 @@ fn dimension_up(mut d: Entry) -> Entry {
 	d
 }
 
-fn dimension_down(mut d: Entry, cx: &mut Session) -> Entry {
+fn dimension_down(mut d: Entry, cx: &mut Session) -> Result<Entry> {
 	let (min_y, height) = d.value.as_compound_mut().map_or((0, 256), strip_height);
+	let (min_y, height) = dimension_height(min_y, height)?;
 	let window = tall::window_for(cx);
 	tall_state(cx).reset(min_y, height, window);
-	d
+	Ok(d)
 }
 
 pub fn nether_login_1_17(
@@ -163,7 +164,7 @@ pub fn nether_login_1_16_2(
 		previous_game_mode: v.previous_game_mode as u8,
 		world_names: v.world_names,
 		dimension_codec: codec_down(v.dimension_codec),
-		dimension: dimension_down(v.dimension, cx),
+		dimension: dimension_down(v.dimension, cx)?,
 		world_name: v.world_name,
 		hashed_seed: v.hashed_seed,
 		max_players: v.max_players,
@@ -190,7 +191,7 @@ pub fn nether_respawn_1_16_2(mut v: Respawn, cx: &mut Session) -> Result<Vec<Old
 			OldRoot::UnloadChunk(old::play_to_client_packet_unload_chunk::Ty { chunk_x, chunk_z })
 		})
 		.collect();
-	v.dimension = dimension_down(v.dimension, cx);
+	v.dimension = dimension_down(v.dimension, cx)?;
 	out.push(OldRoot::Respawn(v));
 	Ok(out)
 }
@@ -256,7 +257,7 @@ pub fn nether_map_chunk_1_16_2(
 	p: new::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<OldRoot>> {
-	Ok(tall::shift_chunk(p, tall_state(cx)))
+	tall::shift_chunk(p, tall_state(cx))
 }
 
 pub fn nether_update_light_1_17(

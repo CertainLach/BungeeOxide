@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use bungeeoxide_nbt::Payload;
 
 use super::chunks::{
-	BLOCKS, Biomes, BlockEntity, Column, Heightmap, Light, NIBBLES, Nibbles, Section,
+	BLOCKS, Biomes, BlockEntity, Column, Heightmap, Light, NIBBLES, Nibbles, Packed, Section,
 };
 use crate::generated::convert::Version;
 
@@ -11,6 +11,8 @@ const LAYER: usize = 256;
 const LIGHT: usize = 18;
 const RELATIVE: i8 = 0x1f;
 const UNANSWERED: u32 = 100;
+const VIEW_DISTANCE: usize = 32;
+pub(crate) const MAX_COLUMNS: usize = (2 * (VIEW_DISTANCE + 3) + 1).pow(2);
 pub(crate) const SYNTHETIC: i32 = 0x4e00_0000;
 
 pub(crate) trait Dialect: 'static {
@@ -66,7 +68,7 @@ pub(crate) enum Emit<P> {
 }
 
 struct Cached {
-	sections: Vec<Option<Section>>,
+	sections: Vec<Option<Packed>>,
 	heightmaps: Vec<Heightmap>,
 	biomes: Biomes,
 	entities: Vec<BlockEntity>,
@@ -481,6 +483,9 @@ impl<D: Dialect> Window<D> {
 		if !self.tall() {
 			return None;
 		}
+		if self.columns.len() >= MAX_COLUMNS && !self.columns.contains_key(&(x, z)) {
+			return None;
+		}
 		let n = self.sections() + 2;
 		let c = self.columns.entry((x, z)).or_default();
 		c.sky.resize(n, Nibbles::Missing);
@@ -517,7 +522,9 @@ impl<D: Dialect> Window<D> {
 		}
 		col.sections.resize(self.sections(), None);
 		let cached = Cached {
-			sections: col.sections,
+			sections: (col.sections.iter())
+				.map(|s| s.as_ref().map(|s| Packed::new(s)))
+				.collect(),
 			heightmaps: col.heightmaps,
 			biomes: col.biomes,
 			entities: col.entities,
@@ -548,7 +555,7 @@ impl<D: Dialect> Window<D> {
 		if let Some(Some(cached)) = self.columns.get_mut(&(x, z)).map(|s| s.chunk.as_mut()) {
 			for (i, s) in col.sections.into_iter().enumerate() {
 				if let (Some(s), Some(slot)) = (s, cached.sections.get_mut(i)) {
-					*slot = Some(s);
+					*slot = Some(Packed::new(&s));
 				}
 			}
 			let wanted: Vec<usize> = (0..n)
@@ -604,7 +611,7 @@ impl<D: Dialect> Window<D> {
 			.ok()
 			.and_then(|s| cached.sections.get(s))
 		{
-			Some(Some(s)) => s[index(x, y, z)],
+			Some(Some(s)) => s.get(index(x, y, z)),
 			_ => D::air(),
 		}
 	}
@@ -624,7 +631,8 @@ impl<D: Dialect> Window<D> {
 		else {
 			return;
 		};
-		slot.get_or_insert_with(|| vec![D::air(); BLOCKS])[index(x, y, z)] = state;
+		slot.get_or_insert_with(|| Packed::filled(D::air()))
+			.set(index(x, y, z), state);
 	}
 
 	fn floor_state(&self, cached: &Cached, x: i32, z: i32) -> u32 {
@@ -671,7 +679,10 @@ impl<D: Dialect> Window<D> {
 			self.set_block(x, y, z, state);
 		}
 		let mut shown: BTreeMap<(i32, i32, i32), u32> = BTreeMap::new();
-		for &(x, y, z, state) in changes {
+		let last: BTreeMap<(i32, i32, i32), u32> = (changes.iter())
+			.map(|&(x, y, z, state)| ((y, x, z), state))
+			.collect();
+		for ((y, x, z), state) in last {
 			if let Some((cy, state)) = self.visible(x, y, z, state) {
 				shown.insert((cy, x, z), state);
 			}
@@ -709,7 +720,7 @@ impl<D: Dialect> Window<D> {
 		let (s0, n) = (self.first_section(), self.shown_sections());
 		let air = D::air();
 		let mut window: Vec<Option<Section>> = (0..n)
-			.map(|k| cached.sections.get(s0 + k).cloned().flatten())
+			.map(|k| Some(cached.sections.get(s0 + k)?.as_ref()?.states()))
 			.collect();
 		let mut floor = [false; LAYER];
 		if self.floored() {

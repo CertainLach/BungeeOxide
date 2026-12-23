@@ -1,10 +1,10 @@
-use std::io::{Read, Write};
+use std::io::Write;
 
 use flate2::Compression;
-use flate2::read::ZlibDecoder;
 use flate2::write::ZlibEncoder;
 
 use super::item::state_1_7;
+use crate::custom::zlib::{inflate_bulk, inflate_column};
 use crate::generated::convert::{v1_7, v1_8};
 use crate::pds::convert::{Error, Result, unconvertible};
 
@@ -17,14 +17,6 @@ fn deflate(data: &[u8]) -> Result<Vec<u8>> {
 	z.write_all(data)
 		.map_err(|e| Error::Encoding(e.to_string()))?;
 	z.finish().map_err(|e| Error::Encoding(e.to_string()))
-}
-
-fn inflate(data: &[u8]) -> Result<Vec<u8>> {
-	let mut out = Vec::new();
-	ZlibDecoder::new(data)
-		.read_to_end(&mut out)
-		.map_err(|e| Error::Encoding(e.to_string()))?;
-	Ok(out)
 }
 
 fn size_1_8(bitmap: u16, sky: bool, full: bool) -> usize {
@@ -169,7 +161,7 @@ pub(super) fn bulk_1_7(
 pub(super) fn single_1_8(
 	p: v1_7::play_to_client_packet_map_chunk::Ty,
 ) -> Result<v1_8::play_to_client_packet_map_chunk::Ty> {
-	let data = inflate(&p.compressed_chunk_data)?;
+	let data = inflate_column(&p.compressed_chunk_data)?;
 	let sky = data.len() == size_1_7(p.bit_map, p.add_bit_map, true, p.ground_up);
 	let mut chunk_data = Vec::new();
 	column_1_8(
@@ -192,7 +184,7 @@ pub(super) fn single_1_8(
 pub(super) fn bulk_1_8(
 	p: v1_7::play_to_client_packet_map_chunk_bulk::Ty,
 ) -> Result<v1_8::play_to_client_packet_map_chunk_bulk::Ty> {
-	let raw = inflate(&p.compressed_chunk_data)?;
+	let raw = inflate_bulk(&p.compressed_chunk_data, p.meta.len())?;
 	let mut data = Vec::new();
 	let mut at = 0;
 	let mut meta = Vec::with_capacity(p.meta.len());
@@ -263,7 +255,7 @@ mod tests {
 			(old.x, old.z, old.ground_up, old.bit_map, old.add_bit_map),
 			(3, -7, true, bitmap, 0)
 		);
-		let raw = inflate(&old.compressed_chunk_data).unwrap();
+		let raw = inflate_column(&old.compressed_chunk_data).unwrap();
 		assert_eq!(raw.len(), size_1_7(bitmap, 0, true, true));
 		assert_eq!(raw[BLOCKS + 5], (state(1, 5) >> 4) as u8);
 		assert_eq!(raw[3 * BLOCKS + 2] & 15, (state(0, 4) & 15) as u8);
@@ -291,7 +283,7 @@ mod tests {
 			data: [data.clone(), data].concat(),
 		};
 		let old = bulk_1_7(bulk).unwrap();
-		let raw = inflate(&old.compressed_chunk_data).unwrap();
+		let raw = inflate_bulk(&old.compressed_chunk_data, 2).unwrap();
 		let size = size_1_7(1, 0, true, true);
 		assert_eq!(raw.len(), 2 * size);
 		assert_eq!((raw[0], raw[1], raw[size + 1]), (89, 1, 1));
@@ -313,7 +305,7 @@ mod tests {
 		};
 		let old = single_1_7(p).unwrap();
 		assert_eq!(
-			inflate(&old.compressed_chunk_data).unwrap(),
+			inflate_column(&old.compressed_chunk_data).unwrap(),
 			vec![0; BIOMES]
 		);
 		assert_eq!(single_1_8(old).unwrap().chunk_data, vec![0; BIOMES]);

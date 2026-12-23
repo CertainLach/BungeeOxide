@@ -3,6 +3,7 @@ use std::sync::OnceLock;
 
 use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
+use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -1409,11 +1410,12 @@ pub fn village_update_light_1_13_2(
 	p: v1_14::play_to_client_packet_update_light::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let entry = cx
-		.state::<State14>()
-		.light
-		.entry((p.chunk_x, p.chunk_z))
-		.or_default();
+	let light = &mut cx.state::<State14>().light;
+	let at = (p.chunk_x, p.chunk_z);
+	if light.len() >= MAX_COLUMNS && !light.contains_key(&at) {
+		return unconvertible("light for more chunks than a client can see");
+	}
+	let entry = light.entry(at).or_default();
 	entry.sky.resize(18, None);
 	entry.block.resize(18, None);
 	let mut data = Input::new(&p.data);
@@ -1427,7 +1429,7 @@ pub fn village_update_light_1_13_2(
 	] {
 		for (i, a) in arrays.iter_mut().enumerate() {
 			if empty & 1 << i != 0 {
-				*a = Some(vec![0; 2048]);
+				*a = Some(Vec::new());
 			}
 		}
 		for (i, light) in light_arrays(&mut data, mask)? {
@@ -1453,14 +1455,13 @@ pub fn village_map_chunk_1_13_2(
 ) -> Result<Vec<Client13>> {
 	let st = cx.state::<State14>();
 	let light = st.light.remove(&(p.x, p.z)).unwrap_or_default();
-	let array = |arrays: &[Option<Vec<u8>>], y: usize, fill: u8| {
-		arrays
-			.get(y + 1)
-			.cloned()
-			.flatten()
-			.filter(|a| a.len() == 2048)
-			.unwrap_or_else(|| vec![fill; 2048])
-	};
+	let array =
+		|arrays: &[Option<Vec<u8>>], y: usize, fill: u8| match arrays.get(y + 1).cloned().flatten()
+		{
+			None => vec![fill; 2048],
+			Some(a) if a.is_empty() => vec![0; 2048],
+			Some(a) => a,
+		};
 	let sections = present(p.bit_map, p.chunk_data.sections.len())?
 		.zip(p.chunk_data.sections)
 		.map(|(y, s)| ColumnSection {

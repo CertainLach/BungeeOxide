@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use super::blocks::{FLAT, new_blocks, new_states};
+use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::RegistryKey;
 
 const PROFILES: &[(&[(u8, u8)], &[(u16, u16)])] = &[
@@ -891,6 +892,9 @@ impl Columns {
 	}
 
 	pub fn load(&mut self, cx: i32, cz: i32, index: usize, states: &[u32]) {
+		if self.map.len() >= MAX_COLUMNS && !self.map.contains_key(&(cx, cz)) {
+			return;
+		}
 		let column = self.map.entry((cx, cz)).or_insert_with(|| vec![None; 16]);
 		column[index] = Some(states.iter().map(|s| *s as u16).collect());
 	}

@@ -1,10 +1,10 @@
 use crate::generated::convert::Version;
-use std::io::{Read, Write};
+use std::io::Write;
 
 use flate2::Compression;
-use flate2::read::ZlibDecoder;
 use flate2::write::ZlibEncoder;
 
+pub(super) use crate::custom::zlib::{inflate_bulk, inflate_column};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry;
 
@@ -13,14 +13,6 @@ pub const HALF: usize = 2048;
 pub const BIOMES: usize = 256;
 const OLD_HEIGHT: usize = 128;
 const OLD_COLUMN: usize = 16 * 16 * OLD_HEIGHT;
-
-pub fn inflate(data: &[u8]) -> Result<Vec<u8>> {
-	let mut out = Vec::new();
-	ZlibDecoder::new(data)
-		.read_to_end(&mut out)
-		.map_err(|e| Error::Encoding(format!("bad chunk data: {e}")))?;
-	Ok(out)
-}
 
 pub fn deflate(data: &[u8]) -> Result<Vec<u8>> {
 	let mut z = ZlibEncoder::new(
@@ -281,8 +273,11 @@ pub fn from_old(old: &Old, sky: bool) -> Result<Cuboid> {
 		old.size_y as usize + 1,
 		old.size_z as usize + 1,
 	);
+	if sx > 16 || sy > OLD_HEIGHT || sz > 16 {
+		return unconvertible(format!("1.1 chunk data of {sx}x{sy}x{sz} blocks"));
+	}
 	let volume = sx * sy * sz;
-	let raw = inflate(&old.data)?;
+	let raw = crate::custom::zlib::inflate(&old.data, volume * 5 / 2)?;
 	if raw.len() < volume * 5 / 2 {
 		return unconvertible(format!(
 			"1.1 chunk data is {} bytes, expected {}",

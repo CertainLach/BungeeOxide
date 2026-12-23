@@ -295,7 +295,7 @@ pub fn prenetty_entity_destroy_1_2_5(ids: Vec<i32>, _cx: &mut Session) -> Result
 
 fn track_column(cx: &mut Session, x: i32, z: i32, data: Option<(&[u8], Shape)>) {
 	let events = &mut state(cx).events;
-	events.retain(|pos, _| (pos.0 >> 4, pos.2 >> 4) != (x, z));
+	events.unload(x, z);
 	let Some((raw, shape)) = data else { return };
 	for (k, s) in (0..16).filter(|s| shape.bitmap & 1 << s != 0).enumerate() {
 		let base = k * chunk::BLOCKS;
@@ -320,7 +320,7 @@ fn track_block(cx: &mut Session, pos: (i32, i32, i32), id: u16) {
 	if id < 256 && EVENT_BLOCKS.contains(&(id as u8)) {
 		events.insert(pos, id);
 	} else {
-		events.remove(&pos);
+		events.remove(pos);
 	}
 }
 
@@ -361,7 +361,7 @@ pub fn prenetty_map_chunk_1_3_2(
 			},
 		)]);
 	}
-	let raw = chunk::inflate(&p.compressed_chunk_data)?;
+	let raw = chunk::inflate_column(&p.compressed_chunk_data)?;
 	let shape = Shape {
 		bitmap: p.bit_map,
 		add: p.add_bit_map,
@@ -373,9 +373,7 @@ pub fn prenetty_map_chunk_1_3_2(
 	} else {
 		let events = &mut state(cx).events;
 		let (x, z) = (p.x, p.z);
-		events.retain(|pos, _| {
-			(pos.0 >> 4, pos.2 >> 4) != (x, z) || p.bit_map & 1 << (pos.1 >> 4) == 0
-		});
+		events.retain((x, z), |pos| p.bit_map & 1 << (pos.1 >> 4 & 15) == 0);
 		for (k, s) in (0..16).filter(|s| p.bit_map & 1 << s != 0).enumerate() {
 			let base = k * chunk::BLOCKS;
 			if let Some(blocks) = raw.get(base..base + chunk::BLOCKS) {
@@ -444,7 +442,7 @@ pub fn prenetty_map_chunk_1_2_5(
 	if p.ground_up && p.bit_map == 0 {
 		return Ok(column_1_2_5(p.x, p.z, true, 0, 0, vec![]));
 	}
-	let raw = chunk::inflate(&p.compressed_chunk_data)?;
+	let raw = chunk::inflate_column(&p.compressed_chunk_data)?;
 	let mut shape = Shape {
 		bitmap: p.bit_map,
 		add: p.add_bit_map,
@@ -470,7 +468,7 @@ pub fn prenetty_map_chunk_bulk_1_2_5(
 	p: v1_3_2::play_to_client_packet_map_chunk_bulk::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client125>> {
-	let raw = chunk::inflate(&p.compressed_chunk_data)?;
+	let raw = chunk::inflate_bulk(&p.compressed_chunk_data, p.meta.len())?;
 	let columns: Vec<_> = p
 		.meta
 		.iter()
@@ -536,7 +534,7 @@ pub fn prenetty_block_action_1_3_2(
 	let pos = (p.location.x, p.location.y as i32, p.location.z);
 	let block = state(cx)
 		.events
-		.get(&pos)
+		.get(pos)
 		.copied()
 		.unwrap_or(if p.byte1 == 1 && p.byte2 > 5 { 54 } else { 25 });
 	Ok(vec![Client132::BlockAction(

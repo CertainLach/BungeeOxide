@@ -199,7 +199,7 @@ pub fn prenetty_map_chunk_1_1(
 			return Ok(out);
 		}
 	}
-	let raw = chunk::inflate(&p.compressed_chunk_data)?;
+	let raw = chunk::inflate_column(&p.compressed_chunk_data)?;
 	let mut shape = Shape {
 		bitmap: p.bit_map,
 		add: p.add_bit_map,

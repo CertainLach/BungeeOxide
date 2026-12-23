@@ -48,7 +48,7 @@ pub(super) fn remap_single(
 	if !ids::block_changes(to) || bitmap == 0 {
 		return Ok(data.to_vec());
 	}
-	let mut raw = chunk::inflate(data)?;
+	let mut raw = chunk::inflate_column(data)?;
 	let mut shape = Shape {
 		bitmap,
 		add,
@@ -71,7 +71,7 @@ pub(super) fn remap_bulk(
 	if !ids::block_changes(to) {
 		return Ok(data.to_vec());
 	}
-	let raw = chunk::inflate(data)?;
+	let raw = chunk::inflate_bulk(data, columns.len())?;
 	let mut out = Vec::with_capacity(raw.len());
 	for (_, _, bitmap, add, mut column) in chunk::split(&raw, columns, sky)? {
 		chunk::remap(
@@ -623,7 +623,7 @@ pub fn prenetty_map_chunk_bulk_1_4_5(
 	let data = if p.sky_light_sent {
 		p.compressed_chunk_data
 	} else {
-		let raw = chunk::inflate(&p.compressed_chunk_data)?;
+		let raw = chunk::inflate_bulk(&p.compressed_chunk_data, p.meta.len())?;
 		let columns: Vec<_> = p
 			.meta
 			.iter()

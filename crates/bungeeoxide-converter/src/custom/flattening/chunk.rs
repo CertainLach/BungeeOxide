@@ -1,7 +1,8 @@
 use crate::custom::ids::DYES;
 use crate::custom::ids::{BlockId, BlockState, LegacyBlock, packed_block, split_block};
+use crate::custom::tracked::TrackedBlocks;
 use crate::generated::convert::v1_7::legacy_block_id::LegacyBlockId;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
@@ -203,27 +204,26 @@ struct Stored {
 
 #[derive(Default)]
 pub(super) struct World {
-	stored: HashMap<(i32, i32), HashMap<(i32, i32, i32), Stored>>,
+	stored: TrackedBlocks<Stored>,
 	columns: Columns,
 }
 
 impl World {
 	pub fn clear(&mut self) {
-		self.stored.clear();
+		self.stored = TrackedBlocks::default();
 		self.columns.clear();
 	}
 
-	fn check(&mut self, (x, y, z): (i32, i32, i32), state: u32) -> u32 {
-		let chunk = self.stored.entry((x >> 4, z >> 4)).or_default();
-		if let Some(s) = chunk.get(&(x, y, z)).copied() {
+	fn check(&mut self, pos: (i32, i32, i32), state: u32) -> u32 {
+		if let Some(s) = self.stored.get(pos).copied() {
 			if s.original == state {
 				return s.replaced.unwrap_or(state);
 			}
-			chunk.remove(&(x, y, z));
+			self.stored.remove(pos);
 		}
 		if special(state) != Special::None {
-			chunk.insert(
-				(x, y, z),
+			self.stored.insert(
+				pos,
 				Stored {
 					original: state,
 					replaced: None,
@@ -249,12 +249,12 @@ fn flatten(
 	let world = cx.state::<World>();
 	let key = (x, z);
 	if full {
-		world.stored.remove(&key);
+		world.stored.unload(x, z);
 	}
-	let stored = world.stored.entry(key).or_default();
+	let stored = &mut world.stored;
 	for section in sections.iter_mut() {
 		let y0 = section.index as i32 * 16;
-		stored.retain(|(_, y, _), _| *y < y0 || *y >= y0 + 16);
+		stored.retain(key, |(_, y, _)| y < y0 || y >= y0 + 16);
 		for (i, s) in section.states.iter_mut().enumerate() {
 			*s = state_of_raw(*s);
 			if special(*s) != Special::None {
@@ -453,7 +453,8 @@ impl World {
 		for pos in positions {
 			connect::update_around(&mut self.columns, *pos, &mut updates);
 		}
-		updates.retain(|(p, _)| !positions.contains(p));
+		let changed: HashSet<_> = positions.iter().collect();
+		updates.retain(|(p, _)| !changed.contains(p));
 		changes(updates)
 	}
 }
@@ -497,7 +498,7 @@ pub fn flattening_unload_chunk_1_13(
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
 	let world = cx.state::<World>();
-	world.stored.remove(&(p.chunk_x, p.chunk_z));
+	world.stored.unload(p.chunk_x, p.chunk_z);
 	world.columns.unload(p.chunk_x, p.chunk_z);
 	Ok(vec![Client13::UnloadChunk(p)])
 }
@@ -522,12 +523,12 @@ pub fn flattening_block_change_1_13(
 
 #[derive(Default)]
 pub(super) struct Backwards {
-	blocks: HashMap<(i32, i32, i32), u32>,
+	blocks: TrackedBlocks<u32>,
 }
 
 impl Backwards {
 	pub fn clear(&mut self) {
-		self.blocks.clear();
+		self.blocks = TrackedBlocks::default();
 	}
 
 	fn store(&mut self, pos: (i32, i32, i32), state: u32) {
@@ -544,7 +545,7 @@ impl Backwards {
 		if keep {
 			self.blocks.insert(pos, state);
 		} else {
-			self.blocks.remove(&pos);
+			self.blocks.remove(pos);
 		}
 	}
 }
@@ -617,9 +618,7 @@ pub fn flattening_unload_chunk_1_12_2(
 	p: b::play_to_client_packet_unload_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client12>> {
-	cx.state::<Backwards>()
-		.blocks
-		.retain(|(x, _, z), _| (x >> 4, z >> 4) != (p.chunk_x, p.chunk_z));
+	cx.state::<Backwards>().blocks.unload(p.chunk_x, p.chunk_z);
 	Ok(vec![Client12::UnloadChunk(p)])
 }
 
@@ -643,7 +642,7 @@ pub fn flattening_tile_entity_data_1_12_2(
 	let state = cx
 		.state::<Backwards>()
 		.blocks
-		.get(&position(&p.location))
+		.get(position(&p.location))
 		.copied();
 	let name = state.and_then(block_name).unwrap_or_default();
 	let color = DYES.iter().position(|c| {
@@ -885,7 +884,7 @@ pub fn flattening_block_action_1_12_2(
 	let state = cx
 		.state::<Backwards>()
 		.blocks
-		.get(&position(&p.location))
+		.get(position(&p.location))
 		.copied();
 	let (byte1, byte2) = match state.filter(|s| block_name(*s) == Some("note_block")) {
 		Some(s) => (
@@ -916,10 +915,7 @@ pub fn flattening_tile_entity_data_1_13(
 	let pos = position(&p.location);
 	let world = cx.state::<World>();
 	let mut out = Vec::new();
-	let stored = world
-		.stored
-		.get_mut(&(pos.0 >> 4, pos.2 >> 4))
-		.and_then(|c| c.get_mut(&pos));
+	let stored = world.stored.get_mut(pos);
 	if let Some(stored) = stored {
 		if let Some(new) = replacement(stored.original, &tag) {
 			stored.replaced = Some(new);

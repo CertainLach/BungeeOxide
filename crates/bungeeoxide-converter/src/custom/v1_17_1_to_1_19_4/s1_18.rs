@@ -8,6 +8,7 @@ type Chunk17 = v1_17_1::play_to_client_packet_map_chunk::Ty;
 type Chunk18 = v1_18::play_to_client_packet_map_chunk::Ty;
 type BlockEntity18 = v1_18::chunk_block_entity::Ty;
 
+const PENDING_LIGHT: usize = 64;
 const OLD: V = V::V1_17_1;
 const NEW: V = V::V1_18;
 
@@ -135,7 +136,7 @@ pub fn caves_unload_chunk_1_18(
 pub fn caves_update_light_1_18(p: Light, cx: &mut Session) -> Result<Vec<Client18>> {
 	let w = world(cx);
 	let at = (p.chunk_x, p.chunk_z);
-	if w.loaded.contains(&at) {
+	if w.loaded.contains(&at) || w.light.len() >= PENDING_LIGHT {
 		return Ok(vec![Client18::UpdateLight(p)]);
 	}
 	w.light.insert(at, p);

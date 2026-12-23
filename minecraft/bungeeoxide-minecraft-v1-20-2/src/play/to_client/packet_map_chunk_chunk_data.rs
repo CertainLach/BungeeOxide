@@ -19,7 +19,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 	let count = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
 	let mut sections = crate::pds_native::Sections::new(input.take(count as usize)?, false);
 	let mut out = Vec::new();
-	while let Some(input) = sections.next() {
+	while let Some(input) = sections.next()? {
 		out.push(plain(::bungeeoxide_minecraft_v1_18::chunk_section::deserialize_bytes)(input)?);
 	}
 	Ok(out)

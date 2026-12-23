@@ -1,7 +1,7 @@
 use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{Entry, Payload};
-use bungeeoxide_pds_natives::{bits_for, pack, pds_varint, unpack};
+use bungeeoxide_pds_natives::{MAX_SECTIONS, bits_for, pack, pds_varint, unpack};
 
 use super::meta::Pos;
 use crate::custom::chunks::{Biomes, BlockEntity, Column, Heightmap, Light, Nibbles};
@@ -10,7 +10,7 @@ use crate::custom::sections::{self, Section16, ids, signed, states};
 use crate::custom::window::{Dialect, Emit, Window};
 use crate::generated::convert::{RegistryKey, Root, Version, v1_16_2, v1_17};
 use crate::pds::Output;
-use crate::pds::convert::Result;
+use crate::pds::convert::{Result, unconvertible};
 use crate::registry::changed_states;
 use crate::session::Session;
 
@@ -100,7 +100,11 @@ fn shown(mask: &[i64], i: usize) -> bool {
 	mask.get(i / 64).is_some_and(|w| w >> (i % 64) & 1 != 0)
 }
 
-fn column(p: NewChunk) -> Column {
+fn column(p: NewChunk) -> Result<Column> {
+	let height = p.biomes.len() / 64;
+	if height > MAX_SECTIONS {
+		return unconvertible(format!("a chunk of {height} sections"));
+	}
 	let table = changed_states(NEW, OLD);
 	let state = |s: BlockState| match table {
 		Some(t) => BlockState(t.get(s.0 as usize).map_or(Modern::air(), |s| *s) as i32),
@@ -111,11 +115,11 @@ fn column(p: NewChunk) -> Column {
 		let e = c.iter().find(|e| e.name == k);
 		e.and_then(|e| e.value.as_i64()).unwrap_or(0) as i32
 	};
-	Column {
+	Ok(Column {
 		x: p.x,
 		z: p.z,
 		full: true,
-		sections: (0..p.biomes.len() / 64)
+		sections: (0..height)
 			.map(|y| shown(&p.bit_map, y).then(|| read.next()).flatten())
 			.map(|s| s.map(|s| ids(&s.states.map(state))))
 			.collect(),
@@ -140,7 +144,7 @@ fn column(p: NewChunk) -> Column {
 				BlockEntity { x, y, z, nbt }
 			})
 			.collect(),
-	}
+	})
 }
 
 fn map_chunk(col: Column) -> OldChunk {
@@ -180,7 +184,7 @@ fn map_chunk(col: Column) -> OldChunk {
 
 fn arrays(mask: &[i64], empty: &[i64], data: Vec<Vec<u8>>) -> Vec<Nibbles> {
 	let mut data = data.into_iter();
-	(0..mask.len().max(empty.len()) * 64)
+	(0..(mask.len().max(empty.len()) * 64).min(MAX_SECTIONS + 2))
 		.map(|i| match (shown(mask, i), shown(empty, i)) {
 			(true, _) => data.next().map_or(Nibbles::Missing, Nibbles::Data),
 			(_, true) => Nibbles::Empty,
@@ -286,9 +290,12 @@ fn packets(e: Emit<Painting>, view: i32) -> Vec<Out> {
 	}
 }
 
-pub(super) fn shift_chunk(p: NewChunk, t: &mut Tall) -> Vec<Out> {
-	let col = t.column(column(p));
-	typed_emits(col.map(Emit::Column).into_iter().collect(), t.view())
+pub(super) fn shift_chunk(p: NewChunk, t: &mut Tall) -> Result<Vec<Out>> {
+	let col = t.column(column(p)?);
+	Ok(typed_emits(
+		col.map(Emit::Column).into_iter().collect(),
+		t.view(),
+	))
 }
 
 pub(super) fn shift_light(p: NewLight, t: &mut Tall) -> OldLight {

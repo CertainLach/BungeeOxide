@@ -133,9 +133,7 @@ pub fn late_biomes_up_26_4(
 	cells: v26_3::chunk_biomes::Ty,
 	_cx: &mut Session,
 ) -> Result<v26_4::chunk_biomes::Ty> {
-	Ok(cells.sample(BLOCKS, |cells, i| {
-		cells.index((i >> 10) << 4 | (i >> 6 & 3) << 2 | (i >> 2 & 3))
-	}))
+	Ok(cells.expand())
 }
 
 pub fn late_biomes_down_26_3(
@@ -174,12 +172,12 @@ pub(crate) fn remapped(from: Version, to: Version, sections: Vec<Section18>) -> 
 }
 
 pub(crate) fn present(mask: i32, sections: usize) -> Result<impl Iterator<Item = usize>> {
-	if mask.count_ones() as usize != sections {
+	if mask as u32 >> 16 != 0 || mask.count_ones() as usize != sections {
 		return unconvertible(format!(
 			"a chunk has {sections} sections for the mask {mask:#x}"
 		));
 	}
-	Ok((0..32).filter(move |y| mask as u32 & 1 << y != 0))
+	Ok((0..16).filter(move |y| mask & 1 << y != 0))
 }
 
 pub(crate) fn ids(states: &States) -> Vec<u32> {
@@ -200,7 +198,10 @@ pub(crate) fn light_arrays(input: &mut Input, mask: i32) -> Result<Vec<(usize, V
 		.filter(|i| mask as u32 & 1 << i != 0)
 		.map(|i| {
 			let n = pds_varint::deserialize(input).map_err(encoding)?;
-			let bytes = input.u8_slice(n.max(0) as usize).map_err(encoding)?;
+			if n != 2048 {
+				return unconvertible(format!("a light array of {n} bytes"));
+			}
+			let bytes = input.u8_slice(2048).map_err(encoding)?;
 			Ok((i, bytes.to_vec()))
 		})
 		.collect()

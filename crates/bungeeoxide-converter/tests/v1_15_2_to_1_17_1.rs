@@ -2528,3 +2528,30 @@ fn particles_fall_back_for_older_clients() {
 		matches!(&w.data, v1_16_2::particle_data::Ty::V14(d) if (d.red, d.green, d.scale) == (1.0, 0.5, 2.0))
 	);
 }
+
+#[test]
+fn dimensions_are_no_taller_than_vanilla_allows() {
+	for (min_y, height, valid) in [
+		(-64, 384, true),
+		(-2032, 4064, true),
+		(-2032, 4080, false),
+		(0, 1 << 30, false),
+		(0, 0, false),
+		(0, -16, false),
+		(1 << 30, 256, false),
+		(8, 256, false),
+	] {
+		let mut cx = Session::new();
+		let login = login_17(min_y, height, &mut Session::new());
+		let mut o = Output::new();
+		v1_17::play_to_client_packet::serialize(&login, &mut o).unwrap();
+		let out = convert(
+			Root::PlayToClient,
+			Version::V1_17,
+			Version::V1_16_2,
+			&o.into_inner(),
+			&mut cx,
+		);
+		assert_eq!(out.is_ok(), valid, "{min_y} {height}");
+	}
+}

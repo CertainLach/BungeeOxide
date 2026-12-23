@@ -9,6 +9,7 @@ mod prenetty;
 mod rewind;
 pub(crate) mod sections;
 mod sound_refs;
+mod tracked;
 mod v1_13_2_to_1_14;
 mod v1_14_to_1_15_2;
 mod v1_15_2_to_1_17_1;
@@ -19,6 +20,7 @@ mod v1_21_4_to_26_1;
 mod v1_7_to_1_8;
 mod v1_8_to_1_12_2;
 mod window;
+mod zlib;
 
 use crate::Session;
 use crate::generated::convert::{Packet, RegistryKey, Root, Version, step};

@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
 use super::chat_types;
+use crate::custom::chunks::dimension_height;
 use crate::custom::ids::{BlockEntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1, v1_18};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -91,8 +92,7 @@ impl World {
 			c.field("min_y").and_then(Payload::as_i64),
 			c.field("height").and_then(Payload::as_i64),
 		) {
-			self.min_y = min_y as i32;
-			self.height = height as i32;
+			(self.min_y, self.height) = dimension_height(min_y, height).unwrap_or_default();
 		}
 	}
 

@@ -80,12 +80,14 @@ pub fn bits_for(n: usize) -> u32 {
 }
 
 const MAX_ID: u32 = 1 << 20;
+pub const MAX_SECTIONS: usize = 254;
+const COLUMN_SECTIONS: usize = 16;
 
 thread_local! {
 	static SLOTS: RefCell<(u32, Vec<(u32, u16)>)> = const { RefCell::new((0, Vec::new())) };
 }
 
-fn distinct(ids: impl ExactSizeIterator<Item = u32>) -> (Vec<u32>, Vec<u16>) {
+pub fn distinct(ids: impl ExactSizeIterator<Item = u32>) -> (Vec<u32>, Vec<u16>) {
 	SLOTS.with(|slots| {
 		let (generation, table) = &mut *slots.borrow_mut();
 		*generation = generation.wrapping_add(1);
@@ -211,7 +213,19 @@ impl<T> Paletted<T> {
 		&self.palette
 	}
 	pub fn index(&self, at: usize) -> u16 {
+		let at = match self.indices.len() {
+			CELLS if self.entries != CELLS as u16 => {
+				(at >> 10) << 4 | (at >> 6 & 3) << 2 | (at >> 2 & 3)
+			}
+			_ => at,
+		};
 		self.indices.get(at).copied().unwrap_or(0)
+	}
+	pub fn expand(self) -> Self {
+		Self {
+			entries: BLOCKS,
+			..self
+		}
 	}
 	pub fn sample(self, entries: u16, index: impl Fn(&Self, usize) -> u16) -> Self {
 		let indices = match self.palette.len() {
@@ -249,7 +263,9 @@ impl<T> Paletted<T> {
 		match picked.iter().all(|p| *p == picked[0]) {
 			true if picked[0] => self.len(),
 			true => 0,
-			false => self.indices.iter().filter(|i| picked[**i as usize]).count(),
+			false => (0..self.len())
+				.filter(|i| picked[self.index(*i) as usize])
+				.count(),
 		}
 	}
 
@@ -302,7 +318,7 @@ impl<T> Paletted<T> {
 				n
 			}
 		};
-		if layout.spanning() && longs < layout.longs(storage) {
+		if longs < layout.longs(storage) {
 			return Err(InvalidLength {}.into());
 		}
 		let longs: Vec<u64> = input.read_be_vec(longs)?;
@@ -388,41 +404,47 @@ impl<T> Paletted<T> {
 
 pub struct Sections<'i, B: Backing<'i>> {
 	input: Input<'i, B>,
-	padded: bool,
+	padding: Option<usize>,
 	read: usize,
 	single: usize,
 }
 
 impl<'i, B: Backing<'i, Slice = &'i [u8]> + ChunkContext> Sections<'i, B> {
 	pub fn new(input: Input<'i, B>, padded: bool) -> Self {
+		let last = || input.backing().bytes().iter().rposition(|b| *b != 0);
 		Self {
+			padding: padded.then(|| last().map_or(0, |at| at + 1)),
 			input,
-			padded,
 			read: 0,
 			single: 0,
 		}
 	}
-	pub fn next(&mut self) -> Option<&mut Input<'i, B>> {
+	pub fn next(&mut self) -> Result<Option<&mut Input<'i, B>>> {
 		let backing = self.input.backing();
 		let rest = &backing.bytes()[self.input.offset()..];
 		if rest.is_empty() {
-			return None;
+			return Ok(None);
 		}
-		if self.padded && rest.iter().all(|b| *b == 0) {
+		if self.padding.is_some_and(|at| self.input.offset() >= at) {
 			let complete = match backing.sections() {
 				Some(n) => self.read >= n,
 				None => rest.len() == self.single,
 			};
 			if complete {
-				return None;
+				return Ok(None);
 			}
+		}
+		if self.read == MAX_SECTIONS {
+			return Err(InvalidLength {}.into());
 		}
 		self.single += usize::from(rest.get(2) == Some(&0));
 		self.read += 1;
-		Some(&mut self.input)
+		Ok(Some(&mut self.input))
 	}
 }
 
+const CELLS: usize = 64;
+const BLOCKS: u16 = 4096;
 const LIGHT: usize = 2048;
 const BIOMES: usize = 256;
 
@@ -483,6 +505,9 @@ impl<T> ChunkColumn<T> {
 		let size = if bytes { BIOMES } else { BIOMES * 4 };
 		let mut sections = Vec::new();
 		while input.remaining() > size {
+			if sections.len() == COLUMN_SECTIONS {
+				return Err(InvalidLength {}.into());
+			}
 			let counted = layout.format == PaletteFormat::Counted;
 			let count = if counted {
 				i16::from_be_bytes(input.exact()?)
@@ -550,5 +575,73 @@ impl<T> ChunkColumn<T> {
 			Ok(()) => output.len(),
 			Err(_) => 0,
 		}
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn containers_need_all_their_longs() {
+		for format in [
+			PaletteFormat::Listed,
+			PaletteFormat::Spanning,
+			PaletteFormat::Counted,
+			PaletteFormat::Packed,
+			PaletteFormat::Single,
+			PaletteFormat::Bare,
+		] {
+			let layout = PaletteLayout {
+				entries: 4096,
+				bits: 15,
+				min: 4,
+				format,
+			};
+			for bits in [4u8, 15] {
+				let mut data = vec![bits];
+				if bits == 4 || format == PaletteFormat::Listed {
+					data.extend([1, 7]);
+				}
+				if format != PaletteFormat::Bare {
+					data.push(0);
+				}
+				let read = Paletted::read(layout, |s| s, &mut Input::new(&data));
+				assert!(read.is_err(), "{format:?} {bits}");
+			}
+		}
+	}
+
+	#[test]
+	fn zeros_before_the_last_section_are_no_padding() {
+		let empty = [0u8; 8];
+		let last = [0, 0, 0, 0, 0, 0, 1, 0];
+		let read = |data: &[u8]| {
+			let mut sections = Sections::new(Input::new(data), true);
+			let padding = sections.padding;
+			let mut n = 0;
+			while let Some(input) = sections.next().unwrap() {
+				input.u8_slice(8).unwrap();
+				n += 1;
+			}
+			(n, padding)
+		};
+		let data = [empty.repeat(200), last.to_vec()].concat();
+		assert_eq!(read(&data), (201, Some(1607)));
+		let padded = [last.repeat(24), vec![0; 24]].concat();
+		assert_eq!(read(&padded), (24, Some(191)));
+		assert_eq!(read(&[]), (0, Some(0)));
+	}
+
+	#[test]
+	fn block_biomes_of_cells_take_no_block_storage() {
+		let cells = Paletted::from_ids(0..64, |b| b);
+		let blocks = cells.expand();
+		assert_eq!((blocks.len(), blocks.indices.len()), (4096, 64));
+		assert_eq!(blocks.count(|b| *b == 63), 64);
+		assert_eq!(
+			(*blocks.get(4095), *blocks.get(3), *blocks.get(4)),
+			(63, 0, 1)
+		);
 	}
 }

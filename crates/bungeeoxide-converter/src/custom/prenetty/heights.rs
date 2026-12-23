@@ -1,9 +1,10 @@
-use std::collections::{HashMap, VecDeque};
+use std::collections::VecDeque;
 
 use super::chunk::{self, Shape};
 use super::older_block;
 use crate::custom::chunks::{BLOCKS, Biomes, Column, Light, NIBBLES, Nibbles};
 use crate::custom::ids::{LegacyBlock, packed_block, split_block};
+use crate::custom::tracked::TrackedBlocks;
 use crate::custom::window::{Dialect, Emit, Teleport, Window};
 use crate::generated::convert::{Root, Version, v1_1, v1_2_3};
 use crate::pds::convert::Result;
@@ -43,7 +44,7 @@ struct Heights {
 	sent: VecDeque<(i32, f64, f64, f64)>,
 	client: (f64, f64, f64),
 	look: (f32, f32),
-	signs: HashMap<(i32, i32, i32), Sign>,
+	signs: TrackedBlocks<Sign>,
 }
 
 fn heights(cx: &mut Session) -> &mut Heights {
@@ -204,8 +205,8 @@ fn signs_in(st: &Heights, x: i32, z: i32) -> Vec<Client11> {
 	let view = st.w.view();
 	let mut signs: Vec<&Sign> = st
 		.signs
-		.iter()
-		.filter(|((sx, sy, sz), _)| sx >> 4 == x && sz >> 4 == z && st.w.inside(*sy))
+		.chunk(x, z)
+		.filter(|((_, y, _), _)| st.w.inside(*y))
 		.map(|(_, s)| s)
 		.collect();
 	signs.sort_by_key(|s| (s.location.x, s.location.y, s.location.z));
@@ -303,11 +304,10 @@ pub(super) fn map_chunk(
 	let st = heights(cx);
 	if p.ground_up && p.bit_map == 0 {
 		st.w.unload(p.x, p.z);
-		st.signs
-			.retain(|(x, _, z), _| (x >> 4, z >> 4) != (p.x, p.z));
+		st.signs.unload(p.x, p.z);
 		return Ok(None);
 	}
-	let raw = chunk::inflate(&p.compressed_chunk_data)?;
+	let raw = chunk::inflate_column(&p.compressed_chunk_data)?;
 	let mut shape = Shape {
 		bitmap: p.bit_map,
 		add: p.add_bit_map,
@@ -650,8 +650,7 @@ pub fn prenetty_pre_chunk_1_1(
 	let st = heights(cx);
 	if st.active && !p.mode {
 		st.w.unload(p.x, p.z);
-		st.signs
-			.retain(|(x, _, z), _| (x >> 4, z >> 4) != (p.x, p.z));
+		st.signs.unload(p.x, p.z);
 	}
 	Ok(vec![Client11::PreChunk(p)])
 }

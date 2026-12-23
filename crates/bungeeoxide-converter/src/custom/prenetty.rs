@@ -15,6 +15,7 @@ use crate::generated::convert::Version;
 use std::collections::{HashMap, HashSet};
 
 use crate::custom::ids::{LegacyBlock, LegacyItem, LegacyItemId};
+use crate::custom::tracked::TrackedBlocks;
 use crate::generated::convert::{v1_0_1, v1_4_2, v1_6_4};
 use crate::pds_native::pds_legacySlot;
 use crate::registry;
@@ -65,7 +66,7 @@ struct State {
 	vehicle: Option<i32>,
 	sneaking: bool,
 	pending: HashMap<i32, Pending>,
-	events: HashMap<(i32, i32, i32), u16>,
+	events: TrackedBlocks<u16>,
 }
 
 fn state(cx: &mut Session) -> &mut State {
