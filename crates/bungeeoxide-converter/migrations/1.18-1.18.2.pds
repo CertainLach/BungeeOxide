@@ -10,7 +10,6 @@ updated(command_node) {
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			converted(tags, up: custom(caves_tags_1_18_2));
 		};
 
 		updated(packet_login) {

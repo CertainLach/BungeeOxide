@@ -393,48 +393,6 @@ pub fn tricky_feature_flags_down_1_21_1(p: Vec<String>, _cx: &mut Session) -> Re
 	))])
 }
 
-pub fn tricky_config_tags_1_21_3(
-	mut p: Vec<a::configuration_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<ConfigB>> {
-	for g in &mut p {
-		remap_tags(FROM, TO, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ConfigB::Tags(p)])
-}
-
-pub fn tricky_config_tags_down_1_21_1(
-	mut p: Vec<a::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<ConfigA>> {
-	for g in &mut p {
-		store_item_tags(cx, TO, &g.tag_type, &g.tags);
-		remap_tags(TO, FROM, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ConfigA::Tags(p)])
-}
-
-pub fn tricky_play_tags_1_21_3(
-	mut p: Vec<a::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<ClientB>> {
-	for g in &mut p {
-		remap_tags(FROM, TO, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ClientB::Tags(p)])
-}
-
-pub fn tricky_play_tags_down_1_21_1(
-	mut p: Vec<a::play_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<ClientA>> {
-	for g in &mut p {
-		store_item_tags(cx, TO, &g.tag_type, &g.tags);
-		remap_tags(TO, FROM, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ClientA::Tags(p)])
-}
-
 macro_rules! stashing {
 	($($name:ident: $ty:ident;)*) => {
 		$(
@@ -1261,7 +1219,7 @@ fn add_items(d: &Display, out: &mut Vec<a::slot::Ty>, cx: &mut Session) -> Resul
 			out.push(slot_down(s.clone(), cx)?);
 		}
 		Display::Tag(t) => {
-			let items = item_tag(cx, TO, t);
+			let items = item_tag(cx, t);
 			spend(items.len(), cx)?;
 			out.extend(items.into_iter().map(|i| plain(item_down(i), 1)));
 		}
@@ -1444,7 +1402,7 @@ pub fn tricky_declare_recipes_down_1_21_1(
 	for (i, r) in p.stone_cutter_recipes.into_iter().enumerate() {
 		let input: Vec<i32> = match r.input {
 			b::item_set::Ty::Ids(ids) => ids.into_iter().map(|id| id.0).collect(),
-			b::item_set::Ty::Named(tag) => item_tag(cx, TO, &tag),
+			b::item_set::Ty::Named(tag) => item_tag(cx, &tag),
 		};
 		spend(input.len(), cx)?;
 		let Some(result) = display_result(&r.slot_display, cx)? else {

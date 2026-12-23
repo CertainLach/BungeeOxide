@@ -12,17 +12,6 @@ use bungeeoxide_nbt::Payload;
 entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, });
 entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, });
 
-pub(super) const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
-	"block",
-	"plays_ambient_desert_block_sounds",
-	"triggers_ambient_desert_dry_vegetation_block_sounds",
-)];
-pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
-	"block",
-	"triggers_ambient_desert_dry_vegetation_block_sounds",
-	"plays_ambient_desert_block_sounds",
-)];
-
 pub fn late_registry_data_up_1_21_6(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,

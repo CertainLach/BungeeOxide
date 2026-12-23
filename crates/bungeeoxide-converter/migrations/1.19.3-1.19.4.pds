@@ -22,7 +22,6 @@ namespace(play) {
 			converted(entity_status, up: custom(caves_entity_status_up_1_19_4));
 			converted(animation, up: match(./animation) { 1 => (hurt_animation: (entityId: ./entityId, yaw: 0.0)); _ => converted(self); });
 			converted(position, up: custom(caves_position_up_1_19_4));
-			converted(tags, up: custom(caves_tags_up_1_19_4), down: custom(caves_tags_down_1_19_3));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {

@@ -2,7 +2,7 @@ use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
 use super::step_1_20::{object_data, spawn_data};
 use crate::Session;
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{Registry, RegistryKey, Root, Version};
+use crate::generated::convert::{RegistryKey, Root, TagGroup, Version, tag_groups, vanilla_tags};
 use crate::generated::convert::{v1_20 as old, v1_20_2 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
@@ -348,16 +348,8 @@ pub fn trails_login_1_20_2_to_1_20(
 		features.unwrap_or_else(|| vec!["minecraft:vanilla".to_owned()]),
 	));
 	if let Some(tags) = tags {
-		let tags = tags
-			.into_iter()
-			.map(|t| old::play_to_client_packet_tags_items::Ty {
-				tag_type: t.tag_type,
-				tags: t.tags,
-			})
-			.collect();
-		out.push(ClientOld::Tags(super::step_1_20::remap_tags(
-			NEW, OLD, tags,
-		)));
+		let tags = tags.into_iter().map(TagGroup::parts);
+		out.push(ClientOld::Tags(tag_groups(tags, NEW, OLD, true, cx)));
 	}
 	for (channel, data) in payloads {
 		out.push(ClientOld::CustomPayload(
@@ -537,110 +529,6 @@ pub fn trails_login_uuid_1_20_to_1_20_2(
 		.unwrap_or_else(|| common::offline_uuid(&src.username)))
 }
 
-const CLIMBABLE: &[&str] = &[
-	"ladder",
-	"vine",
-	"scaffolding",
-	"weeping_vines",
-	"weeping_vines_plant",
-	"twisting_vines",
-	"twisting_vines_plant",
-	"cave_vines",
-	"cave_vines_plant",
-];
-
-fn block_tag(
-	name: &str,
-	pick: impl Fn(&str) -> bool,
-) -> new::configuration_to_client_packet_tags_items_tags_items::Ty {
-	let blocks = RegistryKey::Block.list(NEW);
-	let entries = blocks
-		.into_iter()
-		.flat_map(Registry::iter)
-		.filter(|(_, name)| pick(name))
-		.map(|(id, _)| id as i32)
-		.collect();
-	new::configuration_to_client_packet_tags_items_tags_items::Ty {
-		tag_name: format!("minecraft:{name}"),
-		entries,
-	}
-}
-
-fn data_tags(registry: &str) -> Vec<(String, Vec<String>)> {
-	let text = include_str!("../../../data/1.20.2/tags.json");
-	let json: serde_json::Value = serde_json::from_str(text).unwrap_or_default();
-	let Some(tags) = json[registry].as_object() else {
-		return vec![];
-	};
-	tags.iter()
-		.map(|(name, list)| {
-			(
-				name.clone(),
-				list.as_array()
-					.map(|a| {
-						a.iter()
-							.filter_map(|v| v.as_str().map(str::to_owned))
-							.collect()
-					})
-					.unwrap_or_default(),
-			)
-		})
-		.collect()
-}
-
-fn physics_tags() -> Vec<new::configuration_to_client_packet_tags_items::Ty> {
-	use new::configuration_to_client_packet_tags_items::Ty as Registry;
-	use new::configuration_to_client_packet_tags_items_tags_items::Ty as T;
-	let mut blocks = vec![
-		block_tag("climbable", |n| CLIMBABLE.contains(&n)),
-		block_tag("trapdoors", |n| n.ends_with("_trapdoor")),
-		block_tag("fences", |n| n.ends_with("_fence")),
-		block_tag("walls", |n| n.ends_with("_wall")),
-		block_tag("fence_gates", |n| n.ends_with("_fence_gate")),
-		block_tag("infiniburn_overworld", |n| {
-			matches!(n, "netherrack" | "magma_block")
-		}),
-		block_tag("infiniburn_nether", |n| {
-			matches!(n, "netherrack" | "magma_block")
-		}),
-		block_tag("infiniburn_end", |n| {
-			matches!(n, "netherrack" | "magma_block" | "bedrock")
-		}),
-	];
-	for (name, members) in data_tags("block") {
-		blocks.push(block_tag(&name, |n| members.iter().any(|m| m == n)));
-	}
-	vec![
-		Registry {
-			tag_type: "minecraft:fluid".to_owned(),
-			tags: vec![
-				T {
-					tag_name: "minecraft:water".to_owned(),
-					entries: vec![2, 1],
-				},
-				T {
-					tag_name: "minecraft:lava".to_owned(),
-					entries: vec![4, 3],
-				},
-			],
-		},
-		Registry {
-			tag_type: "minecraft:block".to_owned(),
-			tags: blocks,
-		},
-		Registry {
-			tag_type: "minecraft:worldgen/biome".to_owned(),
-			tags: ["is_badlands", "is_jungle", "is_savanna"]
-				.iter()
-				.map(|n| T {
-					tag_name: format!("minecraft:{n}"),
-					entries: vec![],
-				})
-				.collect(),
-		},
-	]
-}
-
 pub fn configuration_capture_1_20_2(cx: &mut Session, packet: &[u8]) -> Result<Vec<Vec<u8>>> {
 	use new::configuration_to_client_packet::Ty as P;
 	use new::configuration_to_server_packet::Ty as R;
@@ -687,10 +575,18 @@ pub fn configuration_1_20_2(cx: &mut Session) -> Result<Vec<Vec<u8>>> {
 		Some(c) => c,
 		None => super::codec::vanilla(NEW)?,
 	};
+	let tags = RegistryKey::ALL
+		.iter()
+		.map(|key| new::configuration_to_client_packet_tags_items::Ty {
+			tag_type: format!("minecraft:{}", key.name()),
+			tags: vanilla_tags(*key, NEW, cx),
+		})
+		.filter(|registry| !registry.tags.is_empty())
+		.collect();
 	[
 		P::RegistryData(codec),
 		P::FeatureFlags(vec!["minecraft:vanilla".to_owned()]),
-		P::Tags(physics_tags()),
+		P::Tags(tags),
 		P::FinishConfiguration(new::configuration_to_client_packet_finish_configuration::Ty {}),
 	]
 	.iter()

@@ -6,7 +6,6 @@ mod flattening;
 pub mod ids;
 mod json;
 pub mod localize;
-mod new_tags;
 mod parsers;
 mod prenetty;
 mod rewind;

@@ -22,8 +22,8 @@ namespace(configuration) {
 			added(store_cookie, down: drop);
 			added(transfer, down: drop);
 			converted(registry_data, up: custom(trails_registry_data_1_20_3_to_1_20_5), down: custom(trails_registry_data_1_20_5_to_1_20_3));
-			converted(finish_configuration, down: custom(trails_finish_configuration_1_20_5_to_1_20_3));
-			converted(tags, up: custom(trails_config_tags_1_20_3_to_1_20_5), down: custom(trails_config_tags_1_20_5_to_1_20_3));
+			converted(finish_configuration, down: [custom(trails_pending_registries_1_20_3), converted(self)]);
+			converted(tags, down: [custom(trails_pending_registries_1_20_3), converted(self)]);
 		};
 	};
 
@@ -74,7 +74,6 @@ namespace(play) {
 			converted(world_particles, up: custom(trails_world_particles_1_20_3_to_1_20_5), down: custom(trails_world_particles_1_20_5_to_1_20_3));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_20_3_to_1_20_5), down: custom(trails_tile_entity_data_1_20_5_to_1_20_3));
 			converted(entity_equipment, up: custom(trails_entity_equipment_1_20_3_to_1_20_5), down: custom(trails_entity_equipment_1_20_5_to_1_20_3));
-			converted(tags, up: custom(trails_tags_1_20_3_to_1_20_5), down: custom(trails_tags_1_20_5_to_1_20_3));
 			updated(action_bar, both: custom(trails_text_1_20_5));
 			updated(kick_disconnect, both: custom(trails_text_1_20_5));
 			updated(set_title_subtitle, both: custom(trails_text_1_20_5));

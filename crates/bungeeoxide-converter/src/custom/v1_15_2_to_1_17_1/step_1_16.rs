@@ -3,7 +3,6 @@ use ::bungeeoxide_nbt::json::{format_uuid, parse_uuid};
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 
 use super::meta::{self, Meta, Slot};
-use super::tag_data::NEW_TAGS_1_16;
 use super::*;
 use crate::custom::sections::{Section15, Section16, longs, remap, signed};
 use crate::generated::convert::{v1_15_2 as old, v1_16 as new};
@@ -687,14 +686,6 @@ pub fn nether_entity_metadata_1_15_2(
 		entity_id: v.entity_id,
 		metadata: meta::encode_15(items),
 	})
-}
-
-pub fn nether_tags_1_16(v: Tags, _cx: &mut Session) -> Result<Tags> {
-	Ok(all_tags(v, FROM, TO, NEW_TAGS_1_16, &[]))
-}
-
-pub fn nether_tags_1_15_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
-	Ok(all_tags(v, TO, FROM, &[], &[]))
 }
 
 type ContainerData = new::play_to_client_packet_craft_progress_bar::Ty;

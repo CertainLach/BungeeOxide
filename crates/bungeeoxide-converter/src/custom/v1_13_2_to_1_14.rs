@@ -3,7 +3,6 @@ use std::sync::OnceLock;
 
 use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
-use crate::custom::new_tags;
 use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -2131,54 +2130,6 @@ pub fn village_select_trade_1_13_2(slot: i32, cx: &mut Session) -> Result<Vec<Se
 			})),
 		}),
 	])
-}
-
-type Tags13 = Vec<v1_13_2::play_to_client_packet_tags_block_tags_items::Ty>;
-type Tags14 = Vec<v1_14::play_to_client_packet_tags_block_tags_items::Ty>;
-
-fn tags_up(tags: Tags13, f: impl Fn(i32) -> Option<i32>) -> Tags14 {
-	tags.into_iter()
-		.map(|t| v1_14::play_to_client_packet_tags_block_tags_items::Ty {
-			tag_name: t.tag_name,
-			entries: t.entries.into_iter().filter_map(&f).collect(),
-		})
-		.collect()
-}
-
-fn tags_down(tags: Tags14, f: impl Fn(i32) -> Option<i32>) -> Tags13 {
-	tags.into_iter()
-		.map(
-			|t| v1_13_2::play_to_client_packet_tags_block_tags_items::Ty {
-				tag_name: t.tag_name,
-				entries: t.entries.into_iter().filter_map(&f).collect(),
-			},
-		)
-		.collect()
-}
-
-pub fn village_tags_1_14(
-	p: v1_13_2::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<v1_14::play_to_client_packet_tags::Ty> {
-	let mut tags = v1_14::play_to_client_packet_tags::Ty {
-		block_tags: tags_up(p.block_tags, |id| RegistryKey::Block.remap_id(OLD, NEW, id)),
-		item_tags: tags_up(p.item_tags, |id| RegistryKey::Item.remap_id(OLD, NEW, id)),
-		fluid_tags: tags_up(p.fluid_tags, Some),
-		entity_tags: Vec::new(),
-	};
-	new_tags::add(&mut tags, NEW, new_tags::NEW_TAGS_1_14);
-	Ok(tags)
-}
-
-pub fn village_tags_1_13_2(
-	p: v1_14::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<v1_13_2::play_to_client_packet_tags::Ty> {
-	Ok(v1_13_2::play_to_client_packet_tags::Ty {
-		block_tags: tags_down(p.block_tags, |id| RegistryKey::Block.remap_id(NEW, OLD, id)),
-		item_tags: tags_down(p.item_tags, |id| RegistryKey::Item.remap_id(NEW, OLD, id)),
-		fluid_tags: tags_down(p.fluid_tags, Some),
-	})
 }
 
 type Statistic = v1_13_2::play_to_client_packet_statistics_items::Ty;

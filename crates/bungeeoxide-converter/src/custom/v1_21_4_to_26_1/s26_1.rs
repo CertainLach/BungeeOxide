@@ -1,13 +1,13 @@
 use super::registries;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
-use super::tags::Derived;
 use super::util::{read_lp_vec3, recode};
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1 as b};
+use crate::generated::convert::{
+	RegistryKey, Root, Version, missing_tags, v1_21_11 as a, v26_1 as b,
+};
 use crate::pds::convert::{Error, Result};
-use crate::registry::session::Registries;
 use bungeeoxide_nbt::{CompoundVecExt, Entry, Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
@@ -675,285 +675,12 @@ pub fn late_registry_data_up_26_1(
 	)])
 }
 
-const DAMAGE_TAGS: &[&str] = &[
-	"damages_helmet",
-	"bypasses_armor",
-	"bypasses_shield",
-	"bypasses_invulnerability",
-	"bypasses_cooldown",
-	"bypasses_effects",
-	"bypasses_resistance",
-	"bypasses_enchantments",
-	"is_fire",
-	"is_projectile",
-	"witch_resistant_to",
-	"is_explosion",
-	"is_fall",
-	"is_drowning",
-	"is_freezing",
-	"is_lightning",
-	"no_anger",
-	"no_impact",
-	"always_most_significant_fall",
-	"wither_immune_to",
-	"ignites_armor_stands",
-	"burns_armor_stands",
-	"avoids_guardian_thorns",
-	"always_triggers_silverfish",
-	"always_hurts_ender_dragons",
-	"no_knockback",
-	"always_kills_armor_stands",
-	"can_break_armor_stand",
-	"bypasses_wolf_armor",
-	"is_player_attack",
-	"burn_from_stepping",
-	"panic_causes",
-	"panic_environmental_causes",
-	"mace_smash",
-];
-
-const BANNER_TAGS: &[&str] = &[
-	"no_item_required",
-	"pattern_item/flower",
-	"pattern_item/creeper",
-	"pattern_item/skull",
-	"pattern_item/mojang",
-	"pattern_item/globe",
-	"pattern_item/piglin",
-	"pattern_item/flow",
-	"pattern_item/guster",
-	"pattern_item/field_masoned",
-	"pattern_item/bordure_indented",
-];
-
-pub(super) const TAG_RENAMES: &[(&str, &str, &str)] = &[
-	(
-		"block",
-		"dry_vegetation_may_place_on",
-		"supports_dry_vegetation",
-	),
-	("block", "bamboo_plantable_on", "supports_bamboo"),
-	(
-		"block",
-		"small_dripleaf_placeable",
-		"supports_small_dripleaf",
-	),
-	("block", "big_dripleaf_placeable", "supports_big_dripleaf"),
-	(
-		"block",
-		"mushroom_grow_block",
-		"overrides_mushroom_light_requirement",
-	),
-	(
-		"block",
-		"snow_layer_can_survive_on",
-		"support_override_snow_layer",
-	),
-	(
-		"block",
-		"snow_layer_cannot_survive_on",
-		"cannot_support_snow_layer",
-	),
-];
-
-pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[
-	(
-		"block",
-		"supports_dry_vegetation",
-		"dry_vegetation_may_place_on",
-	),
-	("block", "supports_bamboo", "bamboo_plantable_on"),
-	(
-		"block",
-		"supports_small_dripleaf",
-		"small_dripleaf_placeable",
-	),
-	("block", "supports_big_dripleaf", "big_dripleaf_placeable"),
-	(
-		"block",
-		"overrides_mushroom_light_requirement",
-		"mushroom_grow_block",
-	),
-	(
-		"block",
-		"support_override_snow_layer",
-		"snow_layer_can_survive_on",
-	),
-	(
-		"block",
-		"cannot_support_snow_layer",
-		"snow_layer_cannot_survive_on",
-	),
-];
-
-const COMPONENT_TAGS: &[Derived] = &[
-	("entity_type", "can_equip_harness", &["happy_ghast"]),
-	(
-		"entity_type",
-		"can_equip_saddle",
-		&[
-			"horse",
-			"skeleton_horse",
-			"zombie_horse",
-			"donkey",
-			"mule",
-			"pig",
-			"strider",
-			"camel",
-			"camel_husk",
-			"nautilus",
-			"zombie_nautilus",
-		],
-	),
-	(
-		"entity_type",
-		"can_wear_horse_armor",
-		&["horse", "zombie_horse"],
-	),
-	(
-		"entity_type",
-		"can_wear_nautilus_armor",
-		&["nautilus", "zombie_nautilus"],
-	),
-	("item", "copper_tool_materials", &["copper_ingot"]),
-	("item", "diamond_tool_materials", &["diamond"]),
-	("item", "gold_tool_materials", &["gold_ingot"]),
-	("item", "iron_tool_materials", &["iron_ingot"]),
-	("item", "netherite_tool_materials", &["netherite_ingot"]),
-	(
-		"item",
-		"stone_tool_materials",
-		&["cobblestone", "blackstone", "cobbled_deepslate"],
-	),
-	("item", "wooden_tool_materials", &["#minecraft:planks"]),
-	("item", "repairs_chain_armor", &["iron_ingot"]),
-	("item", "repairs_copper_armor", &["copper_ingot"]),
-	("item", "repairs_diamond_armor", &["diamond"]),
-	("item", "repairs_gold_armor", &["gold_ingot"]),
-	("item", "repairs_iron_armor", &["iron_ingot"]),
-	("item", "repairs_leather_armor", &["leather"]),
-	("item", "repairs_netherite_armor", &["netherite_ingot"]),
-	("item", "repairs_turtle_helmet", &["turtle_scute"]),
-	("item", "repairs_wolf_armor", &["armadillo_scute"]),
-	(
-		"block",
-		"incorrect_for_copper_tool",
-		&[
-			"#minecraft:needs_diamond_tool",
-			"#minecraft:needs_iron_tool",
-		],
-	),
-	("block", "incorrect_for_diamond_tool", &[]),
-	(
-		"block",
-		"incorrect_for_gold_tool",
-		&[
-			"#minecraft:needs_diamond_tool",
-			"#minecraft:needs_iron_tool",
-			"#minecraft:needs_stone_tool",
-		],
-	),
-	(
-		"block",
-		"incorrect_for_iron_tool",
-		&["#minecraft:needs_diamond_tool"],
-	),
-	("block", "incorrect_for_netherite_tool", &[]),
-	(
-		"block",
-		"incorrect_for_stone_tool",
-		&[
-			"#minecraft:needs_diamond_tool",
-			"#minecraft:needs_iron_tool",
-		],
-	),
-	(
-		"block",
-		"incorrect_for_wooden_tool",
-		&[
-			"#minecraft:needs_diamond_tool",
-			"#minecraft:needs_iron_tool",
-			"#minecraft:needs_stone_tool",
-		],
-	),
-	("block", "leaves", &[]),
-	("block", "wool", &[]),
-	("block", "mineable/axe", &[]),
-	("block", "mineable/hoe", &[]),
-	("block", "mineable/pickaxe", &[]),
-	("block", "mineable/shovel", &[]),
-	(
-		"block",
-		"sword_efficient",
-		&[
-			"#minecraft:leaves",
-			"vine",
-			"glow_lichen",
-			"pumpkin",
-			"carved_pumpkin",
-			"jack_o_lantern",
-			"melon",
-			"cocoa",
-			"big_dripleaf",
-			"big_dripleaf_stem",
-			"chorus_plant",
-			"chorus_flower",
-		],
-	),
-	(
-		"block",
-		"sword_instantly_mines",
-		&["bamboo", "bamboo_sapling"],
-	),
-];
-
-fn required_tags(
-	registries: &Registries,
-	v: &mut Vec<b::configuration_to_client_packet_tags_items::Ty>,
-) {
-	super::tags::derive(registries, Version::V26_1, v, COMPONENT_TAGS);
-	for (registry, names) in [
-		("minecraft:damage_type", DAMAGE_TAGS),
-		("minecraft:banner_pattern", BANNER_TAGS),
-	] {
-		let at = match v.iter().position(|r| {
-			r.tag_type == registry || r.tag_type == registry.trim_start_matches("minecraft:")
-		}) {
-			Some(at) => at,
-			None => {
-				v.push(b::configuration_to_client_packet_tags_items::Ty {
-					tag_type: registry.to_owned(),
-					tags: Vec::new(),
-				});
-				v.len() - 1
-			}
-		};
-		for name in names {
-			let full = format!("minecraft:{name}");
-			if !v[at]
-				.tags
-				.iter()
-				.any(|t| t.tag_name == full || t.tag_name == *name)
-			{
-				v[at].tags.push(
-					b::configuration_to_client_packet_tags_items_tags_items::Ty {
-						tag_name: full,
-						entries: Vec::new(),
-					},
-				);
-			}
-		}
-	}
-}
-
-pub fn late_config_tags_up_26_1(
-	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
+pub fn late_tags_seen_26_1<T>(
+	_p: T,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
-	let mut v = super::tags::config(Version::V1_21_11, Version::V26_1, TAG_RENAMES, v);
-	required_tags(&cx.registries, &mut v);
-	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
+	Ok(Vec::new())
 }
 
 pub fn late_finish_configuration_up_26_1(
@@ -973,8 +700,7 @@ pub fn late_finish_configuration_up_26_1(
 		));
 	}
 	if !config.tags {
-		let mut tags = Vec::new();
-		required_tags(&cx.registries, &mut tags);
+		let tags = missing_tags(Version::V1_21_11, Version::V26_1, cx);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

@@ -76,7 +76,7 @@ namespace(configuration) {
 		updated(packet) {
 			converted(registry_data, up: custom(tricky_registry_data_1_21_3), down: custom(tricky_registry_data_down_1_21_1));
 			converted(finish_configuration, up: custom(tricky_finish_configuration_1_21_3));
-			converted(tags, up: custom(tricky_config_tags_1_21_3), down: custom(tricky_config_tags_down_1_21_1));
+			converted(tags, down: [custom(tricky_item_tags_1_21_3), converted(self)]);
 			converted(feature_flags, up: for(self) { ["bundle", "minecraft:bundle"] => drop; $flag => ./$flag; }, down: custom(tricky_feature_flags_down_1_21_1));
 		};
 	};
@@ -122,7 +122,7 @@ namespace(play) {
 			converted(update_time, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
 			converted(keep_alive, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
 			converted(open_window, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
-			converted(tags, up: custom(tricky_play_tags_1_21_3), down: custom(tricky_play_tags_down_1_21_1));
+			converted(tags, down: [custom(tricky_item_tags_1_21_3), converted(self)]);
 			converted(set_slot, up: custom(tricky_set_slot_1_21_3), down: custom(tricky_set_slot_down_1_21_1));
 			converted(window_items, up: custom(tricky_window_items_1_21_3), down: custom(tricky_window_items_down_1_21_1));
 			converted(entity_teleport, up: (sync_entity_position: (entityId: ./entityId, x: ./x, y: ./y, z: ./z, dx: 0.0, dy: 0.0, dz: 0.0, yaw: f32(./yaw) * 360.0 / 256.0, pitch: f32(./pitch) * 360.0 / 256.0, onGround: ./onGround)), down: custom(tricky_teleport_down_1_21_1));

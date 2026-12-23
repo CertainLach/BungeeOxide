@@ -2,7 +2,7 @@ use super::common::{
 	self, BLOCK_PARTICLES, block_state, decode, encode, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::{object_data, tag_entries};
+use super::step_1_20::object_data;
 use crate::Session;
 use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
@@ -680,70 +680,15 @@ pub fn trails_registry_data_1_20_5_to_1_20_3(
 	Ok(vec![])
 }
 
-fn pending_registries(cx: &mut Session) -> Vec<ConfigOld> {
+pub fn trails_pending_registries_1_20_3<T>(_p: T, cx: &mut Session) -> Result<Vec<ConfigOld>> {
 	let pending = std::mem::take(&mut common::state(cx).pending);
-	match pending.is_empty() {
+	Ok(match pending.is_empty() {
 		true => Vec::new(),
 		false => vec![ConfigOld::RegistryData(Tag::new(Payload::Compound(
 			pending,
 		)))],
-	}
+	})
 }
-
-pub fn trails_finish_configuration_1_20_5_to_1_20_3(
-	p: new::configuration_to_client_packet_finish_configuration::Ty,
-	cx: &mut Session,
-) -> Result<Vec<ConfigOld>> {
-	let mut out = pending_registries(cx);
-	out.push(ConfigOld::FinishConfiguration(p));
-	Ok(out)
-}
-
-fn config_tags(
-	from: Version,
-	to: Version,
-	mut tags: Vec<old::configuration_to_client_packet_tags_items::Ty>,
-) -> Vec<old::configuration_to_client_packet_tags_items::Ty> {
-	for registry in &mut tags {
-		for t in &mut registry.tags {
-			t.entries = tag_entries(&registry.tag_type, from, to, std::mem::take(&mut t.entries));
-		}
-	}
-	tags
-}
-
-arm!(
-	trails_config_tags_1_20_3_to_1_20_5,
-	Config,
-	Tags,
-	Vec<old::configuration_to_client_packet_tags_items::Ty>,
-	|p, _cx| config_tags(OLD, NEW, p)
-);
-
-pub fn trails_config_tags_1_20_5_to_1_20_3(
-	p: Vec<new::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<ConfigOld>> {
-	let mut out = pending_registries(cx);
-	out.push(ConfigOld::Tags(config_tags(NEW, OLD, p)));
-	Ok(out)
-}
-
-arm!(
-	trails_tags_1_20_3_to_1_20_5,
-	Client,
-	Tags,
-	Vec<old::play_to_client_packet_tags_items::Ty>,
-	|p, _cx| super::step_1_20::remap_tags(OLD, NEW, p)
-);
-
-arm!(
-	trails_tags_1_20_5_to_1_20_3,
-	ClientOld,
-	Tags,
-	Vec<new::play_to_client_packet_tags_items::Ty>,
-	|p, _cx| super::step_1_20::remap_tags(NEW, OLD, p)
-);
 
 fn gamemode(g: u8) -> Result<new::play_to_client_spawn_info_gamemode::Ty> {
 	decode(&[g], |i| {

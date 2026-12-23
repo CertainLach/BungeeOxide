@@ -10,48 +10,6 @@ struct Later {
 	dimension: i32,
 }
 
-fn retag(
-	p: b::play_to_client_packet_tags::Ty,
-	block: fn(i32) -> i32,
-	item: fn(i32) -> Option<i32>,
-) -> b::play_to_client_packet_tags::Ty {
-	let blocks = |tags: Vec<b::play_to_client_packet_tags_block_tags_items::Ty>| {
-		tags.into_iter()
-			.map(|mut t| {
-				t.entries = t.entries.into_iter().map(block).collect();
-				t
-			})
-			.collect()
-	};
-	let items = |tags: Vec<b::play_to_client_packet_tags_block_tags_items::Ty>| {
-		tags.into_iter()
-			.map(|mut t| {
-				t.entries = t.entries.into_iter().filter_map(item).collect();
-				t
-			})
-			.collect()
-	};
-	b::play_to_client_packet_tags::Ty {
-		block_tags: blocks(p.block_tags),
-		item_tags: items(p.item_tags),
-		fluid_tags: p.fluid_tags,
-	}
-}
-
-pub fn flattening_tag_ids_1_13_1(
-	p: b::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<c::play_to_client_packet_tags::Ty> {
-	Ok(retag(p, block_later, item_later))
-}
-
-pub fn flattening_tag_ids_1_13(
-	p: c::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_tags::Ty> {
-	Ok(retag(p, block_earlier, item_earlier))
-}
-
 pub fn flattening_window_title_1_13(
 	src: &c::play_to_client_packet_open_window::Ty,
 	_cx: &mut Session,

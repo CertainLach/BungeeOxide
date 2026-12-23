@@ -16,7 +16,6 @@ namespace(play) {
 		};
 
 		updated(packet_world_particles, up: custom(village_world_particles_1_15), down: custom(village_world_particles_1_14_4));
-		updated(packet_tags, up: custom(village_tags_1_15), down: custom(village_tags_1_14_4));
 
 	};
 };

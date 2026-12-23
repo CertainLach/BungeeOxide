@@ -4,7 +4,6 @@ use super::s1_19_3::spawn;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
 
-type Client193 = v1_19_3::play_to_client_packet::Ty;
 type Client194 = v1_19_4::play_to_client_packet::Ty;
 
 const OLD: V = V::V1_19_3;
@@ -302,18 +301,4 @@ pub fn caves_spawn_entity_down_1_19_3(
 	cx: &mut Session,
 ) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
 	spawn(NEW, OLD, p, cx)
-}
-
-pub fn caves_tags_up_1_19_4(p: Tags, _cx: &mut Session) -> Result<Vec<Client194>> {
-	Ok(vec![Client194::Tags(tags(
-		OLD,
-		NEW,
-		p,
-		&[],
-		super::new_tags::NEW_1_19_4,
-	))])
-}
-
-pub fn caves_tags_down_1_19_3(p: Tags, _cx: &mut Session) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::Tags(tags(NEW, OLD, p, &[], &[]))])
 }

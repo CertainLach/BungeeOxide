@@ -9,12 +9,6 @@ const source = await Source.open(mcdata, commit, patches, await readPins(pinFile
 const dataPaths = ((await source.json("dataPaths.json")) as { pc: Record<string, Record<string, string>> }).pc;
 const releases = (await Deno.readTextFile(`${mcdata}/releases.tsv`)).trim().split("\n").map((l) => l.split("\t")[0]);
 
-for (const folder of new Set(releases.flatMap((version) => dataPaths[version]?.tags ?? []))) {
-	const target = `${out}/${folder.replace(/^pc\//, "")}`;
-	await Deno.mkdir(target, { recursive: true });
-	await Deno.writeTextFile(`${target}/tags.json`, JSON.stringify(await source.json(`${folder}/tags.json`)) + "\n");
-}
-
 type Protocol = { minecraftVersion: string; dataVersion?: number };
 const protocols = (await source.json("pc/common/protocolVersions.json")) as Protocol[];
 const dataVersions = releases.flatMap((version) => {

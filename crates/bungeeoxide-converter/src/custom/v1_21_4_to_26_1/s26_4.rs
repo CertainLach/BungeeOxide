@@ -3,16 +3,13 @@ use super::remap;
 use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
-use super::tags::Derived;
 use super::util::{lp_vec3, read_lp_vec3};
 use super::world;
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
-use crate::generated::convert::{RegistryKey, Root, Version, v26_3 as a, v26_4 as b};
+use crate::generated::convert::{RegistryKey, Root, Version, missing_tags, v26_3 as a, v26_4 as b};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::{pds_entityDelta, pds_vecDelta};
-use crate::registry::session::Registries;
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
@@ -401,200 +398,6 @@ pub fn late_sync_position_up_26_4(
 	)])
 }
 
-const WATER: [i32; 2] = [2, 1];
-const LAVA: [i32; 2] = [4, 3];
-
-fn fluid(registry: &str) -> bool {
-	registry.strip_prefix("minecraft:").unwrap_or(registry) == "fluid"
-}
-
-fn fluids_up(tags: Vec<tag::Ty>) -> Vec<tag::Ty> {
-	tags.into_iter()
-		.map(|t| {
-			let mut entries = Vec::new();
-			let mut seen = std::collections::HashSet::new();
-			for id in t.entries {
-				let id = match id {
-					1 | 2 => 1,
-					3 | 4 => 2,
-					other => other,
-				};
-				if seen.insert(id) {
-					entries.push(id);
-				}
-			}
-			tag::Ty {
-				tag_name: t.tag_name,
-				entries,
-			}
-		})
-		.collect()
-}
-
-fn fluids_down(tags: Vec<tag::Ty>) -> Vec<tag::Ty> {
-	tags.into_iter()
-		.map(|t| tag::Ty {
-			tag_name: t.tag_name,
-			entries: t
-				.entries
-				.into_iter()
-				.flat_map(|id| match id {
-					1 => WATER.to_vec(),
-					2 => LAVA.to_vec(),
-					other => vec![other],
-				})
-				.collect(),
-		})
-		.collect()
-}
-
-const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
-	"entity_type",
-	"freeze_immune_entity_types",
-	"immune_to_freezing",
-)];
-const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
-	"entity_type",
-	"immune_to_freezing",
-	"freeze_immune_entity_types",
-)];
-
-const JUKEBOX_CONTAINERS: &[&str] = &[
-	"chest",
-	"trapped_chest",
-	"copper_chest",
-	"exposed_copper_chest",
-	"weathered_copper_chest",
-	"oxidized_copper_chest",
-	"waxed_copper_chest",
-	"waxed_exposed_copper_chest",
-	"waxed_weathered_copper_chest",
-	"waxed_oxidized_copper_chest",
-];
-
-const DERIVED_UP: &[Derived] = &[
-	(
-		"entity_type",
-		"immune_to_poison",
-		&[
-			"#minecraft:ignores_poison_and_regen",
-			"nautilus",
-			"zombie_nautilus",
-			"spider",
-			"cave_spider",
-		],
-	),
-	(
-		"entity_type",
-		"immune_to_regeneration",
-		&["#minecraft:ignores_poison_and_regen"],
-	),
-	(
-		"entity_type",
-		"immune_to_wither",
-		&["wither", "wither_skeleton"],
-	),
-	("entity_type", "immune_to_weakness", &["parched"]),
-	(
-		"entity_type",
-		"does_not_break_brittle_ice",
-		&["frostbite", "stray"],
-	),
-	("fluid", "swimmable", &["#minecraft:water"]),
-	("item", "sulfur_cube_archetype/cold", &["blue_ice"]),
-	("item", "sheep_wool_dyes", &["#minecraft:dyes"]),
-	(
-		"item",
-		"knocks_back_players_even_with_zero_damage",
-		&["snowball"],
-	),
-	("item", "jukebox_containers", JUKEBOX_CONTAINERS),
-	("block", "jukebox_containers", JUKEBOX_CONTAINERS),
-	(
-		"block",
-		"face_occluding_ice_blocks",
-		&["ice", "brittle_ice", "frosted_ice"],
-	),
-	(
-		"block",
-		"triggers_ambient_ice_crystal_sounds",
-		&["packed_ice"],
-	),
-	("block", "triggers_ambient_ice_block_sounds", &["ice"]),
-	("block", "melts_icicle_above", &["magma_block"]),
-];
-
-const DERIVED_DOWN: &[Derived] = &[(
-	"entity_type",
-	"ignores_poison_and_regen",
-	&["#minecraft:immune_to_regeneration"],
-)];
-
-fn derive_play(
-	registries: &Registries,
-	to: Version,
-	v: Vec<a::play_to_client_packet_tags_items::Ty>,
-	derived: &[Derived],
-) -> Vec<a::play_to_client_packet_tags_items::Ty> {
-	let mut config = v
-		.into_iter()
-		.map(|r| a::configuration_to_client_packet_tags_items::Ty {
-			tag_type: r.tag_type,
-			tags: r.tags,
-		})
-		.collect();
-	super::tags::derive(registries, to, &mut config, derived);
-	config
-		.into_iter()
-		.map(|r| a::play_to_client_packet_tags_items::Ty {
-			tag_type: r.tag_type,
-			tags: r.tags,
-		})
-		.collect()
-}
-
-pub fn late_play_tags_up_26_4(
-	v: Vec<a::play_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let v = super::tags::play(OLD, NEW, TAG_RENAMES_UP, v)
-		.into_iter()
-		.map(|mut r| {
-			if fluid(&r.tag_type) {
-				r.tags = fluids_up(r.tags);
-			}
-			r
-		})
-		.collect();
-	Ok(vec![b::play_to_client_packet::Ty::Tags(derive_play(
-		&cx.registries,
-		NEW,
-		v,
-		DERIVED_UP,
-	))])
-}
-
-pub fn late_play_tags_down_26_3(
-	v: Vec<b::play_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let v = super::tags::play(NEW, OLD, TAG_RENAMES_DOWN, v)
-		.into_iter()
-		.map(|mut r| {
-			if fluid(&r.tag_type) {
-				r.tags = fluids_down(r.tags);
-			}
-			r
-		})
-		.collect();
-	Ok(vec![a::play_to_client_packet::Ty::Tags(derive_play(
-		&cx.registries,
-		OLD,
-		v,
-		DERIVED_DOWN,
-	))])
-}
-
 const REQUIRED: &[(&str, &[&str])] = &[
 	("jukebox_song", &["flurry"]),
 	("block_transformer", &["honeycomb"]),
@@ -739,39 +542,12 @@ pub fn late_registry_data_down_26_3(
 	)])
 }
 
-pub fn late_config_tags_up_26_4(
-	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
+pub fn late_tags_seen_26_4<T>(
+	_p: T,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
-	let mut v: Vec<_> = super::tags::config(OLD, NEW, TAG_RENAMES_UP, v)
-		.into_iter()
-		.map(|mut r| {
-			if fluid(&r.tag_type) {
-				r.tags = fluids_up(r.tags);
-			}
-			r
-		})
-		.collect();
-	super::tags::derive(&cx.registries, NEW, &mut v, DERIVED_UP);
-	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
-}
-
-pub fn late_config_tags_down_26_3(
-	v: Vec<b::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	let mut v: Vec<_> = super::tags::config(NEW, OLD, TAG_RENAMES_DOWN, v)
-		.into_iter()
-		.map(|mut r| {
-			if fluid(&r.tag_type) {
-				r.tags = fluids_down(r.tags);
-			}
-			r
-		})
-		.collect();
-	super::tags::derive(&cx.registries, OLD, &mut v, DERIVED_DOWN);
-	Ok(vec![a::configuration_to_client_packet::Ty::Tags(v)])
+	Ok(Vec::new())
 }
 
 pub fn late_finish_configuration_up_26_4(
@@ -790,26 +566,11 @@ pub fn late_finish_configuration_up_26_4(
 		));
 	}
 	if !config.tags {
-		let mut tags = Vec::new();
-		super::tags::derive(&cx.registries, NEW, &mut tags, DERIVED_UP);
+		let tags = missing_tags(OLD, NEW, cx);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(
 		p,
 	));
 	Ok(out)
-}
-
-#[cfg(test)]
-mod tests {
-	use super::*;
-
-	#[test]
-	fn fluid_tags_list_a_fluid_once() {
-		let tag = tag::Ty {
-			tag_name: "minecraft:all".to_owned(),
-			entries: vec![4, 2, 1, 0, 3, 9, 9],
-		};
-		assert_eq!(fluids_up(vec![tag])[0].entries, [2, 1, 0, 9]);
-	}
 }

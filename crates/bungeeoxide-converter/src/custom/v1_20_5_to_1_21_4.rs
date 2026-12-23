@@ -6,7 +6,7 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Paylo
 use super::chat_types::{ChatType, Decoration, Parameter};
 use super::localize::localize;
 use crate::Session;
-use crate::generated::convert::{RegistryKey, Root, Version, v1_21_1};
+use crate::generated::convert::{RegistryKey, Root, TagGroup, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
 use crate::registry::{self, synced::vanilla};
 
@@ -20,7 +20,6 @@ pub use step_1_21_4::*;
 
 type RegistryData = v1_21_1::configuration_to_client_packet_registry_data::Ty;
 type RegistryEntry = v1_21_1::configuration_to_client_packet_registry_data_entries_items::Ty;
-type TagList = v1_21_1::configuration_to_client_packet_tags_items_tags_items::Ty;
 type SoundHolder = v1_21_1::item_sound_holder::Ty;
 type Fix = fn(&str, &mut Tag);
 
@@ -53,50 +52,26 @@ fn sound(from: Version, to: Version, holder: SoundHolder) -> SoundHolder {
 	}
 }
 
-fn remap_tags(from: Version, to: Version, registry: &str, tags: &mut [TagList]) {
-	let map = |id: i32| match strip(registry) {
-		"item" => RegistryKey::Item.remap_id(from, to, id),
-		"block" => RegistryKey::Block.remap_id(from, to, id),
-		"entity_type" => RegistryKey::EntityType.remap_id(from, to, id),
-		_ => Some(id),
-	};
-	for tag in tags {
-		tag.entries = std::mem::take(&mut tag.entries)
-			.into_iter()
-			.filter_map(map)
-			.collect();
-	}
-}
+#[derive(Default)]
+struct ItemTags(HashMap<String, Vec<i32>>);
 
-fn ensure_tags(tags: &mut Vec<TagList>, wanted: &[(&str, Vec<i32>)]) {
-	for (name, entries) in wanted {
-		if !tags.iter().any(|t| strip(&t.tag_name) == *name) {
-			tags.push(TagList {
-				tag_name: format!("minecraft:{name}"),
-				entries: entries.clone(),
-			});
+pub fn tricky_item_tags_1_21_3<G: TagGroup + Clone, P>(
+	groups: &[G],
+	cx: &mut Session,
+) -> Result<Vec<P>> {
+	for (registry, tags) in groups.iter().cloned().map(G::parts) {
+		if strip(&registry) == "item" {
+			let tags = tags.into_iter().map(crate::generated::convert::Tag::parts);
+			cx.state::<ItemTags>().0 = tags.map(|(n, e)| (strip(&n).to_owned(), e)).collect();
 		}
 	}
+	Ok(Vec::new())
 }
 
-#[derive(Default)]
-struct ItemTags(HashMap<Version, HashMap<String, Vec<i32>>>);
-
-fn store_item_tags(cx: &mut Session, version: Version, registry: &str, tags: &[TagList]) {
-	if strip(registry) != "item" {
-		return;
-	}
-	let tags = (tags.iter())
-		.map(|t| (strip(&t.tag_name).to_owned(), t.entries.clone()))
-		.collect();
-	cx.state::<ItemTags>().0.insert(version, tags);
-}
-
-fn item_tag(cx: &mut Session, version: Version, name: &str) -> Vec<i32> {
+fn item_tag(cx: &mut Session, name: &str) -> Vec<i32> {
 	cx.state::<ItemTags>()
 		.0
-		.get(&version)
-		.and_then(|t| t.get(strip(name.trim_start_matches('#'))))
+		.get(strip(name.trim_start_matches('#')))
 		.cloned()
 		.unwrap_or_default()
 }

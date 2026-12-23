@@ -1,5 +1,5 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, varint};
-use super::step_1_20::{object_data, remap_tags, tag_entries};
+use super::step_1_20::object_data;
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -493,48 +493,3 @@ arm!(
 
 object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
 object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);
-
-arm!(
-	trails_tags_1_20_2_to_1_20_3,
-	Client,
-	Tags,
-	Vec<old::play_to_client_packet_tags_items::Ty>,
-	|p, _cx| remap_tags(OLD, NEW, p)
-);
-
-arm!(
-	trails_tags_1_20_3_to_1_20_2,
-	ClientOld,
-	Tags,
-	Vec<new::play_to_client_packet_tags_items::Ty>,
-	|p, _cx| remap_tags(NEW, OLD, p)
-);
-
-fn config_tags(
-	from: Version,
-	to: Version,
-	mut tags: Vec<old::configuration_to_client_packet_tags_items::Ty>,
-) -> Vec<old::configuration_to_client_packet_tags_items::Ty> {
-	for registry in &mut tags {
-		for t in &mut registry.tags {
-			t.entries = tag_entries(&registry.tag_type, from, to, std::mem::take(&mut t.entries));
-		}
-	}
-	tags
-}
-
-arm!(
-	trails_config_tags_1_20_2_to_1_20_3,
-	Config,
-	Tags,
-	Vec<old::configuration_to_client_packet_tags_items::Ty>,
-	|p, _cx| config_tags(OLD, NEW, p)
-);
-
-arm!(
-	trails_config_tags_1_20_3_to_1_20_2,
-	ConfigOld,
-	Tags,
-	Vec<new::configuration_to_client_packet_tags_items::Ty>,
-	|p, _cx| config_tags(NEW, OLD, p)
-);

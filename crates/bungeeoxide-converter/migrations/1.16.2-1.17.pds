@@ -59,7 +59,6 @@ namespace(play) {
 			added(ping, down: match(bool(self == i32(i16(self)))) { true => (transaction: (windowId: 0, action: i16(self), accepted: false)); false => drop; });
 			added(sculk_vibration_signal, down: drop);
 			updated(spawn_position, up: custom(nether_spawn_position_1_17), down: custom(nether_spawn_position_1_16_2));
-			updated(tags, up: custom(nether_tags_1_17), down: custom(nether_tags_1_16_2));
 		};
 
 		updated(packet_entity_update_attributes) {

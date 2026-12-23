@@ -1,5 +1,4 @@
 use crate::custom::ids::EntityType;
-use crate::custom::new_tags;
 use std::collections::{HashMap, HashSet};
 
 use super::sections::{Section15, remap};
@@ -648,48 +647,6 @@ pub fn village_world_particles_1_14_4(
 		particles: p.particles,
 		data,
 	})
-}
-
-fn retag(
-	tags: &mut [v1_14::play_to_client_packet_tags_block_tags_items::Ty],
-	f: impl Fn(i32) -> Option<i32>,
-) {
-	for t in tags {
-		t.entries = t.entries.iter().filter_map(|id| f(*id)).collect();
-	}
-}
-
-fn tags(
-	mut p: v1_14::play_to_client_packet_tags::Ty,
-	from: Version,
-	to: Version,
-) -> v1_14::play_to_client_packet_tags::Ty {
-	retag(&mut p.block_tags, |id| {
-		RegistryKey::Block.remap_id(from, to, id)
-	});
-	retag(&mut p.item_tags, |id| {
-		RegistryKey::Item.remap_id(from, to, id)
-	});
-	retag(&mut p.entity_tags, |id| {
-		RegistryKey::EntityType.remap_id(from, to, id)
-	});
-	p
-}
-
-pub fn village_tags_1_15(
-	p: v1_14_4::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<v1_15::play_to_client_packet_tags::Ty> {
-	let mut p = tags(p, OLD, NEW);
-	new_tags::add(&mut p, NEW, new_tags::NEW_TAGS_1_15);
-	Ok(p)
-}
-
-pub fn village_tags_1_14_4(
-	p: v1_15::play_to_client_packet_tags::Ty,
-	_cx: &mut Session,
-) -> Result<v1_14_4::play_to_client_packet_tags::Ty> {
-	Ok(tags(p, NEW, OLD))
 }
 
 pub fn village_slot(v: Slot, from: Version, to: Version, _cx: &mut Session) -> Result<Slot> {

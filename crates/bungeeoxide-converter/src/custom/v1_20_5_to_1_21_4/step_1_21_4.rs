@@ -251,57 +251,6 @@ pub fn tricky_feature_flags_down_1_21_3(p: Vec<String>, _cx: &mut Session) -> Re
 	))])
 }
 
-fn tags_down(registry: &str, tags: &mut Vec<TagList>) {
-	remap_tags(TO, FROM, registry, tags);
-	match strip(registry) {
-		"item" => ensure_tags(tags, &[("tall_flowers", vec![]), ("flowers", vec![])]),
-		"block" => ensure_tags(tags, &[("tall_flowers", vec![])]),
-		_ => {}
-	}
-}
-
-pub fn tricky_config_tags_up_1_21_4(
-	mut p: Vec<b::configuration_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<ConfigC>> {
-	for g in &mut p {
-		remap_tags(FROM, TO, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ConfigC::Tags(p)])
-}
-
-pub fn tricky_config_tags_down_1_21_3(
-	mut p: Vec<b::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<ConfigB>> {
-	for g in &mut p {
-		store_item_tags(cx, TO, &g.tag_type, &g.tags);
-		tags_down(&g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ConfigB::Tags(p)])
-}
-
-pub fn tricky_play_tags_up_1_21_4(
-	mut p: Vec<b::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<ClientC>> {
-	for g in &mut p {
-		remap_tags(FROM, TO, &g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ClientC::Tags(p)])
-}
-
-pub fn tricky_play_tags_down_1_21_3(
-	mut p: Vec<b::play_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<ClientB>> {
-	for g in &mut p {
-		store_item_tags(cx, TO, &g.tag_type, &g.tags);
-		tags_down(&g.tag_type, &mut g.tags);
-	}
-	Ok(vec![ClientB::Tags(p)])
-}
-
 pub fn tricky_custom_model_data_down_1_21_3(
 	v: c::slot_component_custom_model_data::Ty,
 	_cx: &mut Session,

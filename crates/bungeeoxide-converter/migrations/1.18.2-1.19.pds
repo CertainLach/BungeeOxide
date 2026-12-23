@@ -48,7 +48,6 @@ namespace(play) {
 			converted(keep_alive, up: custom(caves_keep_alive_1_19));
 			converted(entity_destroy, up: custom(caves_entity_destroy_1_19));
 			converted(entity_metadata, down: custom(caves_entity_metadata_down_1_18_2));
-			converted(tags, up: custom(caves_tags_1_19), down: custom(caves_tags_down_1_18_2));
 		};
 
 		updated(packet_login) {
@@ -399,4 +398,13 @@ registry(block) {
 registry(block_entity_type) {
 	added(sculk_catalyst, down: drop);
 	added(sculk_shrieker, down: drop);
+};
+
+tags(block) {
+	renamed(carpets, to: wool_carpets);
+	renamed(polar_bears_spawnable_on_in_frozen_ocean, to: polar_bears_spawnable_on_alternate);
+};
+
+tags(item) {
+	renamed(carpets, to: wool_carpets);
 };

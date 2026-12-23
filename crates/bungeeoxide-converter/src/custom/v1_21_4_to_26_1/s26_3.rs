@@ -3,11 +3,10 @@ use super::remap;
 use super::rules::entities;
 use super::shared;
 use super::slots::{self, untrusted_step};
-use super::tags::Derived;
 
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Version, v26_2 as a, v26_3 as b};
+use crate::generated::convert::{RegistryKey, Version, missing_tags, v26_2 as a, v26_3 as b};
 use crate::pds::convert::Result;
 use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
 use bungeeoxide_nbt::{Payload, Tag};
@@ -15,11 +14,6 @@ use std::collections::HashSet;
 
 entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, });
 entities!(b => a, Version::V26_3 => Version::V26_2 { object: late_object_data_down_26_2, });
-
-pub(super) const TAG_RENAMES_UP: &[(&str, &str, &str)] =
-	&[("block", "convertable_to_mud", "convertible_to_mud")];
-pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] =
-	&[("block", "convertible_to_mud", "convertable_to_mud")];
 
 untrusted_step!(late_untrusted_up_26_3: a => b, Version::V26_2 => Version::V26_3, slots::late_to_slot_26_2, slots::late_to_untrusted_26_3);
 untrusted_step!(late_untrusted_down_26_2: b => a, Version::V26_3 => Version::V26_2, slots::late_to_slot_26_3, slots::late_to_untrusted_26_2);
@@ -1070,42 +1064,10 @@ fn enchantments(
 	Ok(())
 }
 
-const LIGHTNING_RODS: &[&str] = &[
-	"minecraft:lightning_rod",
-	"minecraft:exposed_lightning_rod",
-	"minecraft:weathered_lightning_rod",
-	"minecraft:oxidized_lightning_rod",
-	"minecraft:waxed_lightning_rod",
-	"minecraft:waxed_exposed_lightning_rod",
-	"minecraft:waxed_weathered_lightning_rod",
-	"minecraft:waxed_oxidized_lightning_rod",
-];
-
-const DERIVED: &[Derived] = &[
-	(
-		"item",
-		"enchantable/melee_weapon",
-		&["#minecraft:swords", "#minecraft:spears"],
-	),
-	("item", "enchantable/sweeping", &["#minecraft:swords"]),
-	("block", "lightning_rods", LIGHTNING_RODS),
-	("item", "lightning_rods", LIGHTNING_RODS),
-];
-
 #[derive(Default)]
 struct Config {
 	registries: HashSet<String>,
 	tags: bool,
-}
-
-pub fn late_config_tags_up_26_3(
-	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	cx.state::<Config>().tags = true;
-	let mut v = super::tags::config(Version::V26_2, Version::V26_3, TAG_RENAMES_UP, v);
-	super::tags::derive(&cx.registries, Version::V26_3, &mut v, DERIVED);
-	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
 pub fn late_registry_data_up_26_3(
@@ -1135,6 +1097,14 @@ pub fn late_registry_data_up_26_3(
 	)])
 }
 
+pub fn late_tags_seen_26_3<T>(
+	_p: T,
+	cx: &mut Session,
+) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
+	cx.state::<Config>().tags = true;
+	Ok(Vec::new())
+}
+
 pub fn late_finish_configuration_up_26_3(
 	p: a::configuration_to_client_packet_finish_configuration::Ty,
 	cx: &mut Session,
@@ -1151,8 +1121,7 @@ pub fn late_finish_configuration_up_26_3(
 		));
 	}
 	if !config.tags {
-		let mut tags = Vec::new();
-		super::tags::derive(&cx.registries, Version::V26_3, &mut tags, DERIVED);
+		let tags = missing_tags(Version::V26_2, Version::V26_3, cx);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

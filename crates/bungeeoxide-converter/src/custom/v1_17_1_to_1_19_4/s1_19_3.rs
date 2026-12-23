@@ -546,17 +546,3 @@ pub fn caves_removed_event_1_19_3(
 		},
 	)])
 }
-
-pub fn caves_tags_1_19_3(p: Tags, _cx: &mut Session) -> Result<Vec<Client193>> {
-	Ok(vec![Client193::Tags(tags(
-		OLD,
-		NEW,
-		p,
-		&[],
-		super::new_tags::NEW_1_19_3,
-	))])
-}
-
-pub fn caves_tags_down_1_19_2(p: Tags, _cx: &mut Session) -> Result<Vec<Client192>> {
-	Ok(vec![Client192::Tags(tags(NEW, OLD, p, &[], &[]))])
-}

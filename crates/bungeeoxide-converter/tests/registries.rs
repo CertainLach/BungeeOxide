@@ -412,7 +412,8 @@ fn check_timelines(to: Version, packets: &[Vec<u8>]) {
 	assert_eq!(
 		named,
 		[
-			("minecraft:universal", vec![villagers]),
+			("minecraft:in_end", vec![villagers]),
+			("minecraft:in_nether", vec![villagers]),
 			(
 				"minecraft:in_overworld",
 				vec![
@@ -422,8 +423,7 @@ fn check_timelines(to: Version, packets: &[Vec<u8>]) {
 					"minecraft:early_game"
 				]
 			),
-			("minecraft:in_nether", vec![villagers]),
-			("minecraft:in_end", vec![villagers]),
+			("minecraft:universal", vec![villagers]),
 		]
 	);
 }

@@ -19,7 +19,6 @@ namespace(configuration) {
 			added(remove_resource_pack, down: drop);
 			removed(resource_pack_send, up: custom(trails_config_resource_pack_send_1_20_2_to_1_20_3));
 			updated(disconnect, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
-			converted(tags, up: custom(trails_config_tags_1_20_2_to_1_20_3), down: custom(trails_config_tags_1_20_3_to_1_20_2));
 		};
 	};
 
@@ -45,7 +44,6 @@ namespace(play) {
 			converted(respawn, up: [converted(self), (game_state_change: (reason: level_chunks_load_start, gameMode: 0.0))]);
 			converted(open_window, up: custom(trails_open_window_1_20_2_to_1_20_3), down: custom(trails_open_window_1_20_3_to_1_20_2));
 			converted(world_particles, up: custom(trails_world_particles_1_20_2_to_1_20_3), down: custom(trails_world_particles_1_20_3_to_1_20_2));
-			converted(tags, up: custom(trails_tags_1_20_2_to_1_20_3), down: custom(trails_tags_1_20_3_to_1_20_2));
 			updated(action_bar, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(kick_disconnect, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(set_title_subtitle, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));

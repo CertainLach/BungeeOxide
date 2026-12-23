@@ -8553,7 +8553,7 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(60, 60, 63),
 			(62, 62, 65),
 			(64, 94, 67),
-			(96, 104, 99),
+			(96, 103, 99),
 		],
 		(Root::PlayToClient, Version::V1_19_2, Version::V1_19) => &[
 			(0, 6, 0),
@@ -8582,7 +8582,6 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(94, 97, 91),
 			(100, 102, 97),
 			(104, 105, 101),
-			(107, 107, 104),
 		],
 		(Root::PlayToServer, Version::V1_19, Version::V1_19_2) => &[(0, 2, 0), (5, 49, 6)],
 		(Root::PlayToServer, Version::V1_19_2, Version::V1_19) => {
@@ -8821,7 +8820,6 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(99, 101, 102),
 			(103, 104, 106),
 			(106, 106, 109),
-			(110, 110, 112),
 		],
 		(Root::PlayToClient, Version::V1_20_2, Version::V1_20) => &[
 			(0, 0, 0),
@@ -8854,7 +8852,6 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(102, 102, 99),
 			(106, 107, 103),
 			(109, 109, 106),
-			(112, 112, 110),
 		],
 		(Root::PlayToServer, Version::V1_20, Version::V1_20_2) => &[
 			(0, 6, 0),
@@ -10124,9 +10121,13 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(58, 68, 58),
 		],
 		(Root::StatusToClient, Version::V26_4, Version::V26_3) => &[(1, 1, 1)],
-		(Root::ConfigurationToClient, Version::V26_4_1, Version::V26_4) => {
-			&[(0, 1, 0), (3, 8, 3), (10, 18, 10), (20, 21, 20)]
-		}
+		(Root::ConfigurationToClient, Version::V26_4_1, Version::V26_4) => &[
+			(0, 1, 0),
+			(3, 8, 3),
+			(10, 13, 10),
+			(15, 18, 15),
+			(20, 21, 20),
+		],
 		(Root::LoginToClient, Version::V26_4_1, Version::V26_4) => &[(1, 6, 1)],
 		(Root::PlayToClient, Version::V26_4_1, Version::V26_4) => &[
 			(0, 6, 0),
@@ -10153,7 +10154,8 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(116, 116, 116),
 			(118, 124, 118),
 			(127, 133, 127),
-			(135, 143, 135),
+			(135, 137, 135),
+			(139, 143, 139),
 		],
 		(Root::PlayToServer, Version::V26_4, Version::V26_4_1) => &[(0, 57, 0), (59, 68, 59)],
 		(Root::PlayToServer, Version::V26_4_1, Version::V26_4) => &[(0, 57, 0), (59, 68, 59)],
@@ -85073,7 +85075,31 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags> {
-	crate::custom::flattening_tag_ids_1_13_1(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_13,
+				Version::V1_13_1,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_13,
+				Version::V1_13_1,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_13,
+				Version::V1_13_1,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_window_items(
@@ -86652,7 +86678,31 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags> {
-	crate::custom::flattening_tag_ids_1_13(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_13_1,
+				Version::V1_13,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_13_1,
+				Version::V1_13,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_13_1,
+				Version::V1_13,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_window_items(
@@ -91441,7 +91491,38 @@ pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::village_tags_1_14(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_13_2,
+				Version::V1_14,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_13_2,
+				Version::V1_14,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_13_2,
+				Version::V1_14,
+				cx,
+			),
+			entity_tags: converted_tags(
+				Vec::<::bungeeoxide_minecraft::v1_14::TagsValue>::new(),
+				RegistryKey::EntityType,
+				Version::V1_13_2,
+				Version::V1_14,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet_tile_entity_data(
@@ -93610,7 +93691,31 @@ pub fn down_v1_13_2_1_14_v1_13_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags> {
-	crate::custom::village_tags_1_13_2(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_13::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_14,
+				Version::V1_13_2,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_14,
+				Version::V1_13_2,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_14,
+				Version::V1_13_2,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_13_2_1_14_v1_13_play_toServer_packet_crafting_book_data(
@@ -100666,7 +100771,38 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::village_tags_1_15(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_14_4,
+				Version::V1_15,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_14_4,
+				Version::V1_15,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_14_4,
+				Version::V1_15,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_14_4,
+				Version::V1_15,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_world_event(
@@ -102688,7 +102824,38 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::village_tags_1_14_4(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_15,
+				Version::V1_14_4,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_15,
+				Version::V1_14_4,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_15,
+				Version::V1_14_4,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_15,
+				Version::V1_14_4,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_world_event(
@@ -106927,7 +107094,38 @@ pub fn up_v1_15_2_1_16_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::nether_tags_1_16(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_15_2,
+				Version::V1_16,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_15_2,
+				Version::V1_16,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_15_2,
+				Version::V1_16,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_15_2,
+				Version::V1_16,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn up_v1_15_2_1_16_v1_14_play_toClient_packet_tile_entity_data(
@@ -109674,7 +109872,38 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::nether_tags_1_15_2(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_16,
+				Version::V1_15_2,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_16,
+				Version::V1_15_2,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_16,
+				Version::V1_15_2,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_16,
+				Version::V1_15_2,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_tile_entity_data(
@@ -112903,7 +113132,38 @@ pub fn up_v1_16_1_1_16_2_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::nether_tags_up_1_16_2(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_16_1,
+				Version::V1_16_2,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_16_1,
+				Version::V1_16_2,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_16_1,
+				Version::V1_16_2,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_16_1,
+				Version::V1_16_2,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn up_v1_16_1_1_16_2_v1_14_play_toClient_packet_world_event(
@@ -114657,7 +114917,38 @@ pub fn down_v1_16_1_1_16_2_v1_14_play_toClient_packet_tags(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::nether_tags_1_16_1(v, cx)
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				v.block_tags,
+				RegistryKey::Block,
+				Version::V1_16_2,
+				Version::V1_16_1,
+				cx,
+			),
+			item_tags: converted_tags(
+				v.item_tags,
+				RegistryKey::Item,
+				Version::V1_16_2,
+				Version::V1_16_1,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				v.fluid_tags,
+				RegistryKey::Fluid,
+				Version::V1_16_2,
+				Version::V1_16_1,
+				cx,
+			),
+			entity_tags: converted_tags(
+				v.entity_tags,
+				RegistryKey::EntityType,
+				Version::V1_16_2,
+				Version::V1_16_1,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_16_1_1_16_2_v1_14_play_toClient_packet_world_event(
@@ -115900,15 +116191,6 @@ pub fn up_v1_16_2_1_17_play_toClient_packet_statistics_items(
 			value,
 		},
 	)
-}
-
-pub fn up_v1_16_2_1_17_play_toClient_packet_tags(
-	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
-> {
-	crate::custom::nether_tags_1_17(v, cx)
 }
 
 pub fn up_v1_16_2_1_17_v1_10_play_toClient_packet_named_sound_effect(
@@ -117500,7 +117782,7 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet(
 		],
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Tags(p) => vec![
 			::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Tags(
-				up_v1_16_2_1_17_play_toClient_packet_tags(p, cx)?,
+				up_v1_16_2_1_17_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
 			),
 		],
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Default(t) => {
@@ -117624,6 +117906,21 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_resource_pack_send(
 			prompt_message: __f_promptMessage,
 		},
 	)
+}
+
+pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = [
+		("minecraft:block".to_owned(), v.block_tags),
+		("minecraft:item".to_owned(), v.item_tags),
+		("minecraft:fluid".to_owned(), v.fluid_tags),
+		("minecraft:entity_type".to_owned(), v.entity_tags),
+	].into_iter();
+	Ok(tag_groups(groups, Version::V1_16_2, Version::V1_17, true, cx))
 }
 
 pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_update_light(
@@ -118147,13 +118444,6 @@ pub fn down_v1_16_2_1_17_play_toClient_packet_statistics_items(
 			value,
 		},
 	)
-}
-
-pub fn down_v1_16_2_1_17_play_toClient_packet_tags(
-	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
-	crate::custom::nether_tags_1_16_2(v, cx)
 }
 
 pub fn down_v1_16_2_1_17_v1_10_play_toClient_packet_named_sound_effect(
@@ -118834,6 +119124,49 @@ pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_spawn_entity_painting(
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntityPainting,
 > {
 	crate::custom::nether_spawn_entity_painting_1_16_2(v, cx)
+}
+
+pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_tags(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags> {
+	let mut v = v;
+	let mut taken = |registry: &str| {
+		let named = v.iter_mut().rfind(|g| bare(&g.tag_type) == registry);
+		named.map(|g| std::mem::take(&mut g.tags)).unwrap_or_default()
+	};
+	Ok(
+		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTags {
+			block_tags: converted_tags(
+				taken(RegistryKey::Block.name()),
+				RegistryKey::Block,
+				Version::V1_17,
+				Version::V1_16_2,
+				cx,
+			),
+			item_tags: converted_tags(
+				taken(RegistryKey::Item.name()),
+				RegistryKey::Item,
+				Version::V1_17,
+				Version::V1_16_2,
+				cx,
+			),
+			fluid_tags: converted_tags(
+				taken(RegistryKey::Fluid.name()),
+				RegistryKey::Fluid,
+				Version::V1_17,
+				Version::V1_16_2,
+				cx,
+			),
+			entity_tags: converted_tags(
+				taken(RegistryKey::EntityType.name()),
+				RegistryKey::EntityType,
+				Version::V1_17,
+				Version::V1_16_2,
+				cx,
+			),
+		},
+	)
 }
 
 pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_tile_entity_data(
@@ -119646,7 +119979,7 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 		],
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Tags(p) => vec![
 			::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Tags(
-				down_v1_16_2_1_17_play_toClient_packet_tags(p, cx)?,
+				down_v1_16_2_1_17_v1_14_play_toClient_packet_tags(p, cx)?,
 			),
 		],
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Default(t) => {
@@ -123519,6 +123852,16 @@ pub fn up_v1_17_1_1_18_v1_17_1_play_toServer_packet_window_click_changedSlots_Va
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn up_v1_17_1_1_18_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_17_1, Version::V1_18, true, cx))
+}
+
 pub fn up_v1_17_1_1_18_v1_18_entityMetadata(
 	v: Vec<::bungeeoxide_minecraft::v1_17::EntityMetadataValue>,
 	cx: &mut crate::Session,
@@ -124000,9 +124343,11 @@ pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet(
 				up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_1_18(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Tags(
+				up_v1_17_1_1_18_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Default(t)]
 		}
@@ -125727,9 +126072,11 @@ pub fn down_v1_17_1_1_18_v1_17_1_play_toClient_packet(
 				down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_down_1_17_1(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Tags(
+				down_v1_17_1_1_18_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Default(t)]
 		}
@@ -126216,6 +126563,16 @@ pub fn down_v1_17_1_1_18_v1_17_play_toClient_packet_login(
 	)
 }
 
+pub fn down_v1_17_1_1_18_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_18, Version::V1_17_1, true, cx))
+}
+
 pub fn down_v1_17_1_1_18_v1_17_play_toClient_packet_world_particles(
 	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketWorldParticles,
 	cx: &mut crate::Session,
@@ -126425,6 +126782,16 @@ pub fn up_v1_18_1_18_2_v1_16_2_play_toClient_packet_respawn(
 			copy_metadata,
 		},
 	)
+}
+
+pub fn up_v1_18_1_18_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_18, Version::V1_18_2, true, cx))
 }
 
 pub fn up_v1_18_1_18_2_v1_18_2_EffectId(
@@ -126758,9 +127125,11 @@ pub fn up_v1_18_1_18_2_v1_18_2_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::DeclareRecipes(p) => {
 			vec![::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::DeclareRecipes(p)]
 		}
-		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_1_18_2(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Tags(
+				up_v1_18_1_18_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Default(t)]
 		}
@@ -129608,6 +129977,16 @@ pub fn up_v1_18_2_1_19_v1_17_1_play_toServer_packet_window_click_changedSlots_Va
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn up_v1_18_2_1_19_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_18_2, Version::V1_19, true, cx))
+}
+
 pub fn up_v1_18_2_1_19_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -130270,9 +130649,11 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet(
 				up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_1_19(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(
+				up_v1_18_2_1_19_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Default(t)]
 		}
@@ -132075,6 +132456,16 @@ pub fn down_v1_18_2_1_19_v1_17_1_play_toServer_packet_window_click_changedSlots_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn down_v1_18_2_1_19_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19, Version::V1_18_2, true, cx))
+}
+
 pub fn down_v1_18_2_1_19_v1_18_2_EffectId(
 	v: ::bungeeoxide_minecraft::v1_18_2::EffectId,
 	cx: &mut crate::Session,
@@ -132575,9 +132966,11 @@ pub fn down_v1_18_2_1_19_v1_18_2_play_toClient_packet(
 				down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_down_1_18_2(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Tags(
+				down_v1_18_2_1_19_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Default(t)]
 		}
@@ -133086,6 +133479,16 @@ pub fn down_v1_18_2_1_19_v1_9_SoundId(
 	Ok(::bungeeoxide_minecraft::v1_9::SoundId(id as ::bungeeoxide_minecraft::Varint))
 }
 
+pub fn up_v1_19_1_19_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19, Version::V1_19_2, true, cx))
+}
+
 pub fn up_v1_19_1_19_2_v1_19_2_login_toServer_packet(
 	v: ::bungeeoxide_minecraft::v1_19::login::to_server::Packet,
 	cx: &mut crate::Session,
@@ -133489,9 +133892,11 @@ pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::DeclareRecipes(p) => {
 			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::DeclareRecipes(p)]
 		}
-		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(
+				up_v1_19_1_19_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Default(t)]
 		}
@@ -134680,6 +135085,16 @@ pub fn down_v1_19_1_19_2_v1_17_1_play_toServer_packet_window_click_changedSlots_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn down_v1_19_1_19_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_2, Version::V1_19, true, cx))
+}
+
 pub fn down_v1_19_1_19_2_v1_18_play_toClient_packet_multi_block_change(
 	v: ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
 	cx: &mut crate::Session,
@@ -135345,9 +135760,11 @@ pub fn down_v1_19_1_19_2_v1_19_play_toClient_packet(
 				down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Tags(
+				down_v1_19_1_19_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Default(t)]
 		}
@@ -136951,6 +137368,16 @@ pub fn up_v1_19_2_1_19_3_v1_17_1_play_toServer_packet_window_click_changedSlots_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn up_v1_19_2_1_19_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_2, Version::V1_19_3, true, cx))
+}
+
 pub fn up_v1_19_2_1_19_3_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -138150,9 +138577,11 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet(
 				up_v1_19_2_1_19_3_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_1_19_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(
+				up_v1_19_2_1_19_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Default(t)]
 		}
@@ -139759,6 +140188,16 @@ pub fn down_v1_19_2_1_19_3_v1_17_play_toClient_packet_explosion_affectedBlockOff
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn down_v1_19_2_1_19_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_3, Version::V1_19_2, true, cx))
+}
+
 pub fn down_v1_19_2_1_19_3_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -140488,9 +140927,11 @@ pub fn down_v1_19_2_1_19_3_v1_19_2_play_toClient_packet(
 				down_v1_19_2_1_19_3_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_down_1_19_2(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Tags(
+				down_v1_19_2_1_19_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Default(t)]
 		}
@@ -142509,6 +142950,16 @@ pub fn up_v1_19_3_1_19_4_v1_17_1_play_toServer_packet_window_click_changedSlots_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn up_v1_19_3_1_19_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_3, Version::V1_19_4, true, cx))
+}
+
 pub fn up_v1_19_3_1_19_4_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -143626,9 +144077,11 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet(
 				up_v1_19_3_1_19_4_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_up_1_19_4(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(
+				up_v1_19_3_1_19_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Default(t)]
 		}
@@ -145186,6 +145639,16 @@ pub fn down_v1_19_3_1_19_4_v1_17_play_toClient_packet_position(
 	)
 }
 
+pub fn down_v1_19_3_1_19_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_4, Version::V1_19_3, true, cx))
+}
+
 pub fn down_v1_19_3_1_19_4_v1_17_play_toClient_packet_world_border_lerp_size(
 	v: ::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketWorldBorderLerpSize,
 	cx: &mut crate::Session,
@@ -146592,9 +147055,11 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet(
 				down_v1_19_3_1_19_4_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(p) => {
-			return crate::custom::caves_tags_down_1_19_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Tags(
+				down_v1_19_3_1_19_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Default(t)]
 		}
@@ -147772,6 +148237,16 @@ pub fn up_v1_19_4_1_20_v1_17_1_play_toServer_packet_window_click_changedSlots_Va
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn up_v1_19_4_1_20_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_19_4, Version::V1_20, true, cx))
+}
+
 pub fn up_v1_19_4_1_20_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -148455,9 +148930,11 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet(
 				up_v1_19_4_1_20_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_19_4_to_1_20(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(
+				up_v1_19_4_1_20_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Default(t)]
 		}
@@ -150243,6 +150720,16 @@ pub fn down_v1_19_4_1_20_v1_17_play_toClient_packet_death_combat_event(
 	)
 }
 
+pub fn down_v1_19_4_1_20_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20, Version::V1_19_4, true, cx))
+}
+
 pub fn down_v1_19_4_1_20_v1_17_play_toClient_packet_update_light(
 	v: ::bungeeoxide_minecraft::v1_20::play::to_client::PacketUpdateLight,
 	cx: &mut crate::Session,
@@ -151147,9 +151634,11 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet(
 				down_v1_19_4_1_20_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_20_to_1_19_4(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Tags(
+				down_v1_19_4_1_20_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Default(t)]
 		}
@@ -151872,6 +152361,16 @@ pub fn up_v1_20_1_20_2_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_20_1_20_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20, Version::V1_20_2, true, cx))
+}
+
 pub fn up_v1_20_1_20_2_v1_18_2_EffectId(
 	v: ::bungeeoxide_minecraft::v1_18_2::EffectId,
 	cx: &mut crate::Session,
@@ -152592,9 +153091,11 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet(
 				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(
+				up_v1_20_1_20_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Default(t)]
 		}
@@ -154283,6 +154784,16 @@ pub fn down_v1_20_1_20_2_v1_17_1_play_toServer_packet_window_click_changedSlots_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn down_v1_20_1_20_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_2, Version::V1_20, false, cx))
+}
+
 pub fn down_v1_20_1_20_2_v1_18_2_EffectId(
 	v: ::bungeeoxide_minecraft::v1_18_2::EffectId,
 	cx: &mut crate::Session,
@@ -155212,9 +155723,11 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet(
 				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Tags(
+				down_v1_20_1_20_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Default(t)]
 		}
@@ -157380,6 +157893,16 @@ pub fn up_v1_20_2_1_20_3_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_20_2_1_20_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_2, Version::V1_20_3, false, cx))
+}
+
 pub fn up_v1_20_2_1_20_3_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -157522,6 +158045,16 @@ pub fn up_v1_20_2_1_20_3_v1_19_play_toClient_packet_spawn_entity(
 			velocity,
 		},
 	)
+}
+
+pub fn up_v1_20_2_1_20_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_2, Version::V1_20_3, true, cx))
 }
 
 pub fn up_v1_20_2_1_20_3_v1_20_2_ingredient_array_inline_varint(
@@ -158402,9 +158935,11 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::FeatureFlags(p) => {
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
-		::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_config_tags_1_20_2_to_1_20_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(
+				up_v1_20_2_1_20_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Default(t)]
 		}
@@ -158871,9 +159406,11 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet(
 				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_20_2_to_1_20_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(
+				up_v1_20_2_1_20_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Default(t)]
 		}
@@ -161503,6 +162040,16 @@ pub fn down_v1_20_2_1_20_3_v1_17_play_toClient_packet_map_columns_default(
 	)
 }
 
+pub fn down_v1_20_2_1_20_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_3, Version::V1_20_2, false, cx))
+}
+
 pub fn down_v1_20_2_1_20_3_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -162577,13 +163124,25 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FeatureFlags(p) => {
 			vec![::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::FeatureFlags(p)]
 		}
-		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_config_tags_1_20_3_to_1_20_2(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::Tags(
+				down_v1_20_2_1_20_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_2::configuration::to_client::Packet::Default(t)]
 		}
 	})
+}
+
+pub fn down_v1_20_2_1_20_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_3, Version::V1_20_2, true, cx))
 }
 
 pub fn down_v1_20_2_1_20_3_v1_20_2_configuration_toServer_packet(
@@ -163335,9 +163894,11 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet(
 				)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_20_3_to_1_20_2(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Tags(
+				down_v1_20_2_1_20_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Default(t)]
 		}
@@ -165493,6 +166054,16 @@ pub fn up_v1_20_3_1_20_5_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_20_3_1_20_5_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_3, Version::V1_20_5, false, cx))
+}
+
 pub fn up_v1_20_3_1_20_5_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -165639,6 +166210,16 @@ pub fn up_v1_20_3_1_20_5_v1_20_2_chunkBlockEntity_array_inline_varint(
 			},
 		)
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn up_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_3, Version::V1_20_5, true, cx))
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_2_play_toClient_packet_map_chunk(
@@ -166352,9 +166933,11 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FeatureFlags(p) => {
 			vec![::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::FeatureFlags(p)]
 		}
-		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_config_tags_1_20_3_to_1_20_5(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(
+				up_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Default(t)]
 		}
@@ -167053,9 +167636,11 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::DeclareRecipes(p) => {
 			return crate::custom::trails_declare_recipes_1_20_3_to_1_20_5(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_20_3_to_1_20_5(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(
+				up_v1_20_3_1_20_5_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Default(t) => {
 			vec![::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Default(t)]
 		}
@@ -168990,6 +169575,16 @@ pub fn down_v1_20_3_1_20_5_v1_17_play_toClient_packet_entity_update_attributes(
 	)
 }
 
+pub fn down_v1_20_3_1_20_5_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_5, Version::V1_20_3, false, cx))
+}
+
 pub fn down_v1_20_3_1_20_5_v1_18_2_EffectId(
 	v: ::bungeeoxide_minecraft::v1_18_2::EffectId,
 	cx: &mut crate::Session,
@@ -169450,6 +170045,16 @@ pub fn down_v1_20_3_1_20_5_v1_20_2_chunkBlockEntity_array_inline_varint(
 			},
 		)
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn down_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_5, Version::V1_20_3, true, cx))
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_2_configuration_toServer_packet_settings_from_packet_common_settings(
@@ -170206,7 +170811,15 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Disconnect(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::FinishConfiguration(p) => {
-			return crate::custom::trails_finish_configuration_1_20_5_to_1_20_3(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::trails_pending_registries_1_20_3(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FinishConfiguration(
+					_0.clone(),
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::KeepAlive(p) => {
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::KeepAlive(p)]
@@ -170243,7 +170856,15 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_config_tags_1_20_5_to_1_20_3(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::trails_pending_registries_1_20_3(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(
+					down_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			return crate::custom::trails_select_known_packs_1_20_5_to_1_20_3(p, cx);
@@ -170943,9 +171564,11 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::DeclareRecipes(p) => {
 			return crate::custom::trails_declare_recipes_1_20_5_to_1_20_3(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(p) => {
-			return crate::custom::trails_tags_1_20_5_to_1_20_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Tags(
+				down_v1_20_3_1_20_5_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::SetProjectilePower(p) => {
 			return Ok(vec![]);
 		}
@@ -172238,6 +172861,16 @@ pub fn up_v1_20_5_1_21_1_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_20_5_1_21_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_5, Version::V1_21_1, false, cx))
+}
+
 pub fn up_v1_20_5_1_21_1_v1_19_3_ItemSoundHolder(
 	v: ::bungeeoxide_minecraft::v1_19_3::ItemSoundHolder,
 	cx: &mut crate::Session,
@@ -172328,6 +172961,16 @@ pub fn up_v1_20_5_1_21_1_v1_19_play_toClient_packet_spawn_entity(
 			velocity,
 		},
 	)
+}
+
+pub fn up_v1_20_5_1_21_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_20_5, Version::V1_21_1, true, cx))
 }
 
 pub fn up_v1_20_5_1_21_1_v1_20_3_play_toClient_packet_game_state_change(
@@ -173930,9 +174573,11 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_configuration_toClient_packet(
 				}),
 			]
 		}
-		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_1_21_1(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
+				up_v1_20_5_1_21_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -174471,9 +175116,11 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet(
 				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_array_inline_varint(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_1_21_1(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(
+				up_v1_20_5_1_21_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::SetProjectilePower(p) => vec![
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetProjectilePower(
 				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_set_projectile_power(p, cx)?,
@@ -176443,6 +177090,16 @@ pub fn down_v1_20_5_1_21_1_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn down_v1_20_5_1_21_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_1, Version::V1_20_5, false, cx))
+}
+
 pub fn down_v1_20_5_1_21_1_v1_19_3_ItemSoundHolder(
 	v: ::bungeeoxide_minecraft::v1_19_3::ItemSoundHolder,
 	cx: &mut crate::Session,
@@ -176513,6 +177170,16 @@ pub fn down_v1_20_5_1_21_1_v1_19_play_toServer_packet_use_item(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketUseItem> {
 	let ::bungeeoxide_minecraft::v1_21_1::play::to_server::PacketUseItem { hand, sequence, .. } = v;
 	Ok(::bungeeoxide_minecraft::v1_19::play::to_server::PacketUseItem { hand, sequence })
+}
+
+pub fn down_v1_20_5_1_21_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_1, Version::V1_20_5, true, cx))
 }
 
 pub fn down_v1_20_5_1_21_1_v1_20_3_play_toClient_packet_game_state_change(
@@ -178083,9 +178750,11 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags(p) => {
 			return crate::custom::tricky_feature_flags_down_1_20_5(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_down_1_20_5(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(
+				down_v1_20_5_1_21_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -178857,9 +179526,11 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet(
 				)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_down_1_20_5(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Tags(
+				down_v1_20_5_1_21_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetProjectilePower(p) => vec![
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::SetProjectilePower(
 				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_set_projectile_power(p, cx)?,
@@ -180806,6 +181477,16 @@ pub fn up_v1_21_1_1_21_3_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_1, Version::V1_21_3, false, cx))
+}
+
 pub fn up_v1_21_1_1_21_3_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -180965,6 +181646,16 @@ pub fn up_v1_21_1_1_21_3_v1_19_play_toClient_packet_spawn_entity(
 			velocity,
 		},
 	)
+}
+
+pub fn up_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_1, Version::V1_21_3, true, cx))
 }
 
 pub fn up_v1_21_1_1_21_3_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -181208,9 +181899,11 @@ pub fn up_v1_21_1_1_21_3_v1_21_1_configuration_toClient_packet(
 				}),
 			]
 		}
-		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_1_21_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
+				up_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -183535,9 +184228,11 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::DeclareRecipes(p) => {
 			return crate::custom::tricky_declare_recipes_1_21_3(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_1_21_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(
+				up_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -185233,6 +185928,16 @@ pub fn down_v1_21_1_1_21_3_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn down_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_3, Version::V1_21_1, false, cx))
+}
+
 pub fn down_v1_21_1_1_21_3_v1_18_BlockEntityType(
 	v: ::bungeeoxide_minecraft::v1_18::BlockEntityType,
 	cx: &mut crate::Session,
@@ -185385,6 +186090,16 @@ pub fn down_v1_21_1_1_21_3_v1_20_2_chunkBlockEntity_array_inline_varint(
 			},
 		)
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn down_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_3, Version::V1_21_1, true, cx))
 }
 
 pub fn down_v1_21_1_1_21_3_v1_20_2_play_toClient_packet_map_chunk(
@@ -187806,7 +188521,15 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_configuration_toClient_packet(
 			return crate::custom::tricky_feature_flags_down_1_21_1(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_down_1_21_1(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::tricky_item_tags_1_21_3(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
+					down_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -188581,7 +189304,15 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			return crate::custom::tricky_declare_recipes_down_1_21_1(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_down_1_21_1(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::tricky_item_tags_1_21_3(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(
+					down_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetProjectilePower(p)]
@@ -189903,6 +190634,16 @@ pub fn up_v1_21_3_1_21_4_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v1_21_3_1_21_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_3, Version::V1_21_4, false, cx))
+}
+
 pub fn up_v1_21_3_1_21_4_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -190018,6 +190759,16 @@ pub fn up_v1_21_3_1_21_4_v1_19_play_toClient_packet_spawn_entity(
 			velocity,
 		},
 	)
+}
+
+pub fn up_v1_21_3_1_21_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_3, Version::V1_21_4, true, cx))
 }
 
 pub fn up_v1_21_3_1_21_4_v1_20_2_play_toClient_packet_map_chunk(
@@ -190288,9 +191039,11 @@ pub fn up_v1_21_3_1_21_4_v1_21_1_configuration_toClient_packet(
 				}),
 			]
 		}
-		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_up_1_21_4(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
+				up_v1_21_3_1_21_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -192873,9 +193626,11 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_play_toClient_packet(
 				up_v1_21_3_1_21_4_v1_21_4_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_up_1_21_4(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::Tags(
+				up_v1_21_3_1_21_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -194551,6 +195306,16 @@ pub fn down_v1_21_3_1_21_4_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn down_v1_21_3_1_21_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_4, Version::V1_21_3, false, cx))
+}
+
 pub fn down_v1_21_3_1_21_4_v1_18_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkSection,
 	cx: &mut crate::Session,
@@ -194666,6 +195431,16 @@ pub fn down_v1_21_3_1_21_4_v1_19_play_toClient_packet_spawn_entity(
 			velocity,
 		},
 	)
+}
+
+pub fn down_v1_21_3_1_21_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_4, Version::V1_21_3, true, cx))
 }
 
 pub fn down_v1_21_3_1_21_4_v1_20_2_play_toClient_packet_map_chunk(
@@ -194918,9 +195693,11 @@ pub fn down_v1_21_3_1_21_4_v1_21_1_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags(p) => {
 			return crate::custom::tricky_feature_flags_down_1_21_3(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_config_tags_down_1_21_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
+				down_v1_21_3_1_21_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -197729,9 +198506,11 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_play_toClient_packet(
 				down_v1_21_3_1_21_4_v1_21_3_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::Tags(p) => {
-			return crate::custom::tricky_play_tags_down_1_21_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(
+				down_v1_21_3_1_21_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -200699,7 +201478,8 @@ pub fn up_v1_21_4_1_21_5_v1_17_play_toClient_packet_tags_Value_array_inline_vari
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_4, Version::V1_21_5, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_4, Version::V1_21_5, false, cx))
 }
 
 pub fn up_v1_21_4_1_21_5_v1_17_play_toClient_packet_world_border_lerp_size(
@@ -200853,7 +201633,8 @@ pub fn up_v1_21_4_1_21_5_v1_20_2_configuration_toClient_packet_tags_Value_array_
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_4, Version::V1_21_5, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_4, Version::V1_21_5, true, cx))
 }
 
 pub fn up_v1_21_4_1_21_5_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -205767,7 +206548,8 @@ pub fn down_v1_21_4_1_21_5_v1_17_play_toClient_packet_tags_Value_array_inline_va
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_5, Version::V1_21_4, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_5, Version::V1_21_4, false, cx))
 }
 
 pub fn down_v1_21_4_1_21_5_v1_18_BlockEntityType(
@@ -206034,7 +206816,8 @@ pub fn down_v1_21_4_1_21_5_v1_20_2_configuration_toClient_packet_tags_Value_arra
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_5, Version::V1_21_4, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_5, Version::V1_21_4, true, cx))
 }
 
 pub fn down_v1_21_4_1_21_5_v1_20_2_play_toClient_packet_map_chunk(
@@ -210138,7 +210921,8 @@ pub fn up_v1_21_5_1_21_6_v1_17_play_toClient_packet_tags_Value_array_inline_vari
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_5, Version::V1_21_6, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_5, Version::V1_21_6, false, cx))
 }
 
 pub fn up_v1_21_5_1_21_6_v1_19_3_ItemSoundHolder(
@@ -210222,7 +211006,8 @@ pub fn up_v1_21_5_1_21_6_v1_20_2_configuration_toClient_packet_tags_Value_array_
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_5, Version::V1_21_6, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_5, Version::V1_21_6, true, cx))
 }
 
 pub fn up_v1_21_5_1_21_6_v1_20_5_AttributeId(
@@ -217080,7 +217865,8 @@ pub fn down_v1_21_5_1_21_6_v1_17_play_toClient_packet_tags_Value_array_inline_va
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_6, Version::V1_21_5, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_6, Version::V1_21_5, false, cx))
 }
 
 pub fn down_v1_21_5_1_21_6_v1_19_3_ItemSoundHolder(
@@ -217201,7 +217987,8 @@ pub fn down_v1_21_5_1_21_6_v1_20_2_configuration_toClient_packet_tags_Value_arra
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_6, Version::V1_21_5, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_6, Version::V1_21_5, true, cx))
 }
 
 pub fn down_v1_21_5_1_21_6_v1_20_3_play_toClient_packet_boss_bar(
@@ -222975,7 +223762,8 @@ pub fn up_v1_21_6_1_21_8_v1_17_play_toClient_packet_tags_Value_array_inline_vari
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_6, Version::V1_21_8, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_6, Version::V1_21_8, false, cx))
 }
 
 pub fn up_v1_21_6_1_21_8_v1_19_3_ItemSoundHolder(
@@ -223022,7 +223810,8 @@ pub fn up_v1_21_6_1_21_8_v1_20_2_configuration_toClient_packet_tags_Value_array_
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_6, Version::V1_21_8, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_6, Version::V1_21_8, true, cx))
 }
 
 pub fn up_v1_21_6_1_21_8_v1_21_1_JukeboxSongData(
@@ -226173,7 +226962,8 @@ pub fn down_v1_21_6_1_21_8_v1_17_play_toClient_packet_tags_Value_array_inline_va
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_8, Version::V1_21_6, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_8, Version::V1_21_6, false, cx))
 }
 
 pub fn down_v1_21_6_1_21_8_v1_19_3_ItemSoundHolder(
@@ -226220,7 +227010,8 @@ pub fn down_v1_21_6_1_21_8_v1_20_2_configuration_toClient_packet_tags_Value_arra
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_8, Version::V1_21_6, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_8, Version::V1_21_6, true, cx))
 }
 
 pub fn down_v1_21_6_1_21_8_v1_21_1_JukeboxSongData(
@@ -230054,7 +230845,8 @@ pub fn up_v1_21_8_1_21_9_v1_17_play_toClient_packet_tags_Value_array_inline_vari
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_8, Version::V1_21_9, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_8, Version::V1_21_9, false, cx))
 }
 
 pub fn up_v1_21_8_1_21_9_v1_17_play_toClient_packet_world_border_center(
@@ -230159,7 +230951,8 @@ pub fn up_v1_21_8_1_21_9_v1_20_2_configuration_toClient_packet_tags_Value_array_
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_8, Version::V1_21_9, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_8, Version::V1_21_9, true, cx))
 }
 
 pub fn up_v1_21_8_1_21_9_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -236721,7 +237514,8 @@ pub fn down_v1_21_8_1_21_9_v1_17_play_toClient_packet_tags_Value_array_inline_va
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_9, Version::V1_21_8, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_9, Version::V1_21_8, false, cx))
 }
 
 pub fn down_v1_21_8_1_21_9_v1_17_play_toClient_packet_world_border_center(
@@ -236873,7 +237667,8 @@ pub fn down_v1_21_8_1_21_9_v1_20_2_configuration_toClient_packet_tags_Value_arra
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_9, Version::V1_21_8, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_9, Version::V1_21_8, true, cx))
 }
 
 pub fn down_v1_21_8_1_21_9_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -242939,7 +243734,8 @@ pub fn up_v1_21_9_1_21_11_v1_17_play_toClient_packet_tags_Value_array_inline_var
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_9, Version::V1_21_11, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_9, Version::V1_21_11, false, cx))
 }
 
 pub fn up_v1_21_9_1_21_11_v1_17_play_toClient_packet_world_border_lerp_size(
@@ -243017,6 +243813,16 @@ pub fn up_v1_21_9_1_21_11_v1_19_play_toServer_packet_block_dig(
 			sequence,
 		},
 	)
+}
+
+pub fn up_v1_21_9_1_21_11_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_9, Version::V1_21_11, true, cx))
 }
 
 pub fn up_v1_21_9_1_21_11_v1_21_11_DataComponentMatchers(
@@ -247655,7 +248461,15 @@ pub fn up_v1_21_9_1_21_11_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_up_1_21_11(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::late_added_registries_1_21_11(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
+					up_v1_21_9_1_21_11_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -248293,7 +249107,8 @@ pub fn down_v1_21_9_1_21_11_v1_17_play_toClient_packet_tags_Value_array_inline_v
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_11, Version::V1_21_9, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_11, Version::V1_21_9, false, cx))
 }
 
 pub fn down_v1_21_9_1_21_11_v1_17_play_toClient_packet_world_border_lerp_size(
@@ -248447,7 +249262,8 @@ pub fn down_v1_21_9_1_21_11_v1_20_2_configuration_toClient_packet_tags_Value_arr
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V1_21_11, Version::V1_21_9, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_11, Version::V1_21_9, true, cx))
 }
 
 pub fn down_v1_21_9_1_21_11_v1_20_5_ItemPotionEffect(
@@ -254409,7 +255225,8 @@ pub fn up_v1_21_11_26_1_v1_17_play_toClient_packet_tags_Value_array_inline_varin
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V1_21_11, Version::V26_1, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_11, Version::V26_1, false, cx))
 }
 
 pub fn up_v1_21_11_26_1_v1_19_3_ItemSoundHolder(
@@ -254448,6 +255265,16 @@ pub fn up_v1_21_11_26_1_v1_19_3_ItemSoundHolder_option(
 		Err(crate::pds::convert::Error::Dropped) => None,
 		r => r?,
 	})
+}
+
+pub fn up_v1_21_11_26_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V1_21_11, Version::V26_1, true, cx))
 }
 
 pub fn up_v1_21_11_26_1_v1_20_5_BlockSet(
@@ -254753,7 +255580,15 @@ pub fn up_v1_21_11_26_1_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_up_26_1(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::late_tags_seen_26_1(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
+					up_v1_21_11_26_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -261025,7 +261860,8 @@ pub fn down_v1_21_11_26_1_v1_17_play_toClient_packet_tags_Value_array_inline_var
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V26_1, Version::V1_21_11, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_1, Version::V1_21_11, false, cx))
 }
 
 pub fn down_v1_21_11_26_1_v1_19_3_ItemSoundHolder(
@@ -261072,7 +261908,8 @@ pub fn down_v1_21_11_26_1_v1_20_2_configuration_toClient_packet_tags_Value_array
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V26_1, Version::V1_21_11, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_1, Version::V1_21_11, true, cx))
 }
 
 pub fn down_v1_21_11_26_1_v1_20_5_BlockSet(
@@ -267869,7 +268706,8 @@ pub fn up_v26_1_26_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V26_1, Version::V26_2, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_1, Version::V26_2, false, cx))
 }
 
 pub fn up_v26_1_26_2_v1_18_2_play_toClient_packet_remove_entity_effect(
@@ -268021,6 +268859,16 @@ pub fn up_v26_1_26_2_v1_20_2_chunkBlockEntity_array_inline_varint(
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn up_v26_1_26_2_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_1, Version::V26_2, true, cx))
 }
 
 pub fn up_v26_1_26_2_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -268634,7 +269482,15 @@ pub fn up_v26_1_26_2_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_up_26_2(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::late_tags_seen_26_2(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
+					up_v26_1_26_2_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -274919,7 +275775,8 @@ pub fn down_v26_1_26_2_v1_17_play_toClient_packet_tags_Value_array_inline_varint
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V26_2, Version::V26_1, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_2, Version::V26_1, false, cx))
 }
 
 pub fn down_v26_1_26_2_v1_18_2_play_toClient_packet_remove_entity_effect(
@@ -275114,7 +275971,8 @@ pub fn down_v26_1_26_2_v1_20_2_configuration_toClient_packet_tags_Value_array_in
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V26_2, Version::V26_1, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_2, Version::V26_1, true, cx))
 }
 
 pub fn down_v26_1_26_2_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -282226,7 +283084,8 @@ pub fn up_v26_2_26_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V26_2, Version::V26_3, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_2, Version::V26_3, false, cx))
 }
 
 pub fn up_v26_2_26_3_v1_19_3_ItemSoundHolder(
@@ -282317,6 +283176,16 @@ pub fn up_v26_2_26_3_v1_20_2_chunkBlockEntity_array_inline_varint(
 			r => Some(r),
 		})
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn up_v26_2_26_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_2, Version::V26_3, true, cx))
 }
 
 pub fn up_v26_2_26_3_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -286016,7 +286885,15 @@ pub fn up_v26_2_26_3_v26_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_up_26_3(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::late_tags_seen_26_3(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::Tags(
+					up_v26_2_26_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -289388,7 +290265,8 @@ pub fn down_v26_2_26_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_play_tags(v, Version::V26_3, Version::V26_2, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_3, Version::V26_2, false, cx))
 }
 
 pub fn down_v26_2_26_3_v1_19_3_ItemSoundHolder(
@@ -289490,7 +290368,8 @@ pub fn down_v26_2_26_3_v1_20_2_configuration_toClient_packet_tags_Value_array_in
 ) -> crate::pds::convert::Result<
 	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
 > {
-	crate::custom::late_config_tags(v, Version::V26_3, Version::V26_2, cx)
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_3, Version::V26_2, true, cx))
 }
 
 pub fn down_v26_2_26_3_v1_20_2_play_toClient_packet_tile_entity_data(
@@ -296721,6 +297600,16 @@ pub fn up_v26_3_26_4_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn up_v26_3_26_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_3, Version::V26_4, false, cx))
+}
+
 pub fn up_v26_3_26_4_v1_19_3_ItemSoundHolder(
 	v: ::bungeeoxide_minecraft::v1_19_3::ItemSoundHolder,
 	cx: &mut crate::Session,
@@ -296780,6 +297669,16 @@ pub fn up_v26_3_26_4_v1_19_play_toServer_packet_block_dig(
 			sequence,
 		},
 	)
+}
+
+pub fn up_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_3, Version::V26_4, true, cx))
 }
 
 pub fn up_v26_3_26_4_v1_20_3_play_toClient_packet_open_window(
@@ -301032,7 +301931,15 @@ pub fn up_v26_3_26_4_v26_4_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_up_26_4(p, cx);
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::late_tags_seen_26_4(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(
+					up_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::SelectKnownPacks(p)]
@@ -302361,9 +303268,11 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_packet(
 				up_v26_3_26_4_v26_4_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Tags(p) => {
-			return crate::custom::late_play_tags_up_26_4(p, cx);
-		}
+		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(
+				up_v26_3_26_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -304649,6 +305558,16 @@ pub fn down_v26_3_26_4_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn down_v26_3_26_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_4, Version::V26_3, false, cx))
+}
+
 pub fn down_v26_3_26_4_v1_18_2_EffectId(
 	v: ::bungeeoxide_minecraft::v1_18_2::EffectId,
 	cx: &mut crate::Session,
@@ -304772,6 +305691,16 @@ pub fn down_v26_3_26_4_v1_19_play_toServer_packet_set_beacon_effect(
 			secondary_effect: down_v26_3_26_4_v1_18_2_EffectId_option(secondary_effect, cx)?,
 		},
 	)
+}
+
+pub fn down_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_4, Version::V26_3, true, cx))
 }
 
 pub fn down_v26_3_26_4_v1_20_3_play_toClient_packet_open_window(
@@ -309372,9 +310301,11 @@ pub fn down_v26_3_26_4_v26_3_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::FeatureFlags(p) => {
 			vec![::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
-		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(p) => {
-			return crate::custom::late_config_tags_down_26_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::Tags(
+				down_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -310765,9 +311696,11 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet(
 				down_v26_3_26_4_v26_3_play_toClient_packet_declare_recipes(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(p) => {
-			return crate::custom::late_play_tags_down_26_3(p, cx);
-		}
+		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Tags(
+				down_v26_3_26_4_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -312539,6 +313472,26 @@ pub fn down_v26_4_26_4_1_play_toServer_packet_set_game_rule_items(
 	})
 }
 
+pub fn down_v26_4_26_4_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_4_1, Version::V26_4, false, cx))
+}
+
+pub fn down_v26_4_26_4_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue>,
+> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V26_4_1, Version::V26_4, true, cx))
+}
+
 pub fn down_v26_4_26_4_1_v1_7_status_toClient_packet(
 	v: ::bungeeoxide_minecraft::v1_7::status::to_client::Packet,
 	cx: &mut crate::Session,
@@ -312674,9 +313627,11 @@ pub fn down_v26_4_26_4_1_v26_4_configuration_toClient_packet(
 		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::FeatureFlags(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::FeatureFlags(p)]
 		}
-		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(
+				down_v26_4_26_4_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::SelectKnownPacks(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::SelectKnownPacks(p)]
 		}
@@ -313508,9 +314463,11 @@ pub fn down_v26_4_26_4_1_v26_4_play_toClient_packet(
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::DeclareRecipes(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::play::to_client::Packet::DeclareRecipes(p)]
 		}
-		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(p) => {
-			vec![::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(p)]
-		}
+		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(p) => vec![
+			::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Tags(
+				down_v26_4_26_4_1_v1_17_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SetProjectilePower(p) => {
 			vec![::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SetProjectilePower(p)]
 		}
@@ -313958,6 +314915,8617 @@ pub fn down_v26_4_26_4_1_v26_4_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v26_4::play::to_server::Packet::Default(t)]
 		}
 	})
+}
+
+impl Tag for ::bungeeoxide_minecraft::v1_13::play::to_client::TagsValue {
+	fn new(name: String, list: Vec<i32>) -> Self {
+		::bungeeoxide_minecraft::v1_13::play::to_client::TagsValue { tag_name: name, entries: list }
+	}
+
+	fn parts(self) -> (String, Vec<i32>) {
+		(self.tag_name, self.entries)
+	}
+}
+
+impl Tag for ::bungeeoxide_minecraft::v1_14::TagsValue {
+	fn new(name: String, list: Vec<i32>) -> Self {
+		::bungeeoxide_minecraft::v1_14::TagsValue { tag_name: name, entries: list }
+	}
+
+	fn parts(self) -> (String, Vec<i32>) {
+		(self.tag_name, self.entries)
+	}
+}
+
+impl TagGroup for ::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue {
+	type Tag = ::bungeeoxide_minecraft::v1_14::TagsValue;
+
+	fn new(name: String, list: Vec<::bungeeoxide_minecraft::v1_14::TagsValue>) -> Self {
+		::bungeeoxide_minecraft::v1_17::play::to_client::PacketTagsValue { tag_type: name, tags: list }
+	}
+
+	fn parts(self) -> (String, Vec<::bungeeoxide_minecraft::v1_14::TagsValue>) {
+		(self.tag_type, self.tags)
+	}
+}
+
+impl TagGroup for ::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue {
+	type Tag = ::bungeeoxide_minecraft::v1_14::TagsValue;
+
+	fn new(name: String, list: Vec<::bungeeoxide_minecraft::v1_14::TagsValue>) -> Self {
+		::bungeeoxide_minecraft::v1_20_2::configuration::to_client::PacketTagsValue { tag_type: name, tags: list }
+	}
+
+	fn parts(self) -> (String, Vec<::bungeeoxide_minecraft::v1_14::TagsValue>) {
+		(self.tag_type, self.tags)
+	}
+}
+
+static TAG_ENTRIES: &[&str] = &[
+	"#acacia_logs",
+	"#accepts_iron_golem_gift",
+	"#air",
+	"#all_hanging_signs",
+	"#all_signs",
+	"#animals_spawnable_on",
+	"#anvil",
+	"#aquatic",
+	"#arrows",
+	"#arthropod",
+	"#axes",
+	"#badlands_terracotta",
+	"#bamboo_blocks",
+	"#banners",
+	"#bars",
+	"#base_stone_nether",
+	"#base_stone_overworld",
+	"#beds",
+	"#beehives",
+	"#birch_logs",
+	"#blocks_motion",
+	"#blocks_motion_no_leaves",
+	"#buttons",
+	"#bypasses_armor",
+	"#bypasses_invulnerability",
+	"#candle_cakes",
+	"#candles",
+	"#cauldrons",
+	"#cave_vines",
+	"#ceiling_hanging_signs",
+	"#chains",
+	"#cherry_logs",
+	"#chest_armor",
+	"#chest_boats",
+	"#climbable",
+	"#coal_ores",
+	"#concrete",
+	"#concrete_powder",
+	"#concrete_powders",
+	"#concrete_slabs",
+	"#concrete_stairs",
+	"#copper",
+	"#copper_chests",
+	"#copper_golem_statues",
+	"#copper_ores",
+	"#coral_blocks",
+	"#coral_plants",
+	"#corals",
+	"#creeper_drop_music_discs",
+	"#crimson_stems",
+	"#crops",
+	"#dangerous_for_teleportation",
+	"#dark_oak_logs",
+	"#decorated_pot_sherds",
+	"#deepslate_ore_replaceables",
+	"#default_spawns",
+	"#diamond_ores",
+	"#dirt",
+	"#dirt_like",
+	"#doors",
+	"#dyes",
+	"#emerald_ores",
+	"#enchantable/chest_armor",
+	"#enchantable/durability",
+	"#enchantable/foot_armor",
+	"#enchantable/head_armor",
+	"#enchantable/leg_armor",
+	"#enchantable/melee_weapon",
+	"#enchantable/sharp_weapon",
+	"#enchantable/sword",
+	"#features_cannot_replace",
+	"#fence_gates",
+	"#fences",
+	"#fire",
+	"#fishes",
+	"#flower_pots",
+	"#flowers",
+	"#foot_armor",
+	"#glazed_terracotta",
+	"#gold_ores",
+	"#grass_blocks",
+	"#happy_ghast_food",
+	"#harnesses",
+	"#head_armor",
+	"#height_specific_ore_replaceables",
+	"#hoes",
+	"#ice",
+	"#ice_cave_ore_replaceables",
+	"#illager",
+	"#infiniburn_overworld",
+	"#iron_ores",
+	"#is_badlands",
+	"#is_beach",
+	"#is_cave",
+	"#is_deep_ocean",
+	"#is_end",
+	"#is_explosion",
+	"#is_forest",
+	"#is_hill",
+	"#is_jungle",
+	"#is_mountain",
+	"#is_nether",
+	"#is_ocean",
+	"#is_overworld",
+	"#is_player_attack",
+	"#is_river",
+	"#is_savanna",
+	"#is_taiga",
+	"#jungle_logs",
+	"#lanterns",
+	"#lapis_ores",
+	"#leaves",
+	"#leg_armor",
+	"#lightning_rods",
+	"#logs",
+	"#logs_that_burn",
+	"#lush_ground_replaceable",
+	"#mangrove_logs",
+	"#meat",
+	"#moss_blocks",
+	"#moss_replaceable",
+	"#mud",
+	"#nautilus_bucket_food",
+	"#needs_diamond_tool",
+	"#needs_iron_tool",
+	"#needs_stone_tool",
+	"#non_treasure",
+	"#nylium",
+	"#oak_logs",
+	"#ores",
+	"#overworld_natural_logs",
+	"#pale_oak_logs",
+	"#panda_food",
+	"#panic_environmental_causes",
+	"#pickaxes",
+	"#planks",
+	"#poplar_logs",
+	"#pressure_plates",
+	"#rails",
+	"#redstone_ores",
+	"#regular_goat_horns",
+	"#replaceable",
+	"#sand",
+	"#saplings",
+	"#screaming_goat_horns",
+	"#sculk_replaceable",
+	"#shovels",
+	"#shrieker_can_listen",
+	"#shulker_boxes",
+	"#signs",
+	"#skeletons",
+	"#skulls",
+	"#slabs",
+	"#small_dripleaf_placeable",
+	"#small_flowers",
+	"#snow",
+	"#spears",
+	"#speleothems",
+	"#spruce_logs",
+	"#stairs",
+	"#standing_signs",
+	"#stone_bricks",
+	"#stone_buttons",
+	"#stone_ore_replaceables",
+	"#stone_pressure_plates",
+	"#strider_food",
+	"#substrate_overworld",
+	"#sulfur_cube_archetype/bouncy",
+	"#sulfur_cube_archetype/cold",
+	"#sulfur_cube_archetype/explosive",
+	"#sulfur_cube_archetype/fast_flat",
+	"#sulfur_cube_archetype/fast_sliding",
+	"#sulfur_cube_archetype/high_resistance",
+	"#sulfur_cube_archetype/hot",
+	"#sulfur_cube_archetype/light",
+	"#sulfur_cube_archetype/regular",
+	"#sulfur_cube_archetype/slow_bouncy",
+	"#sulfur_cube_archetype/slow_flat",
+	"#sulfur_cube_archetype/slow_sliding",
+	"#sulfur_cube_archetype/sticky",
+	"#supports_crops",
+	"#supports_small_dripleaf",
+	"#supports_stem_crops",
+	"#supports_stem_fruit",
+	"#supports_vegetation",
+	"#supports_warped_fungus",
+	"#supports_warped_roots",
+	"#swords",
+	"#tall_flowers",
+	"#terracotta",
+	"#tools",
+	"#trapdoors",
+	"#treasure",
+	"#undead",
+	"#universal",
+	"#villager_plantable_seeds",
+	"#wall_corals",
+	"#wall_hanging_signs",
+	"#wall_signs",
+	"#walls",
+	"#warped_stems",
+	"#wart_blocks",
+	"#water",
+	"#wooden_buttons",
+	"#wooden_doors",
+	"#wooden_fences",
+	"#wooden_pressure_plates",
+	"#wooden_shelves",
+	"#wooden_slabs",
+	"#wooden_stairs",
+	"#wooden_trapdoors",
+	"#wool",
+	"#wool_carpets",
+	"#wool_slabs",
+	"#wool_stairs",
+	"#zombies",
+	"abandoned_camp_map",
+	"acacia_boat",
+	"acacia_button",
+	"acacia_chest_boat",
+	"acacia_door",
+	"acacia_fence",
+	"acacia_fence_gate",
+	"acacia_hanging_sign",
+	"acacia_leaves",
+	"acacia_log",
+	"acacia_planks",
+	"acacia_pressure_plate",
+	"acacia_sapling",
+	"acacia_shelf",
+	"acacia_sign",
+	"acacia_slab",
+	"acacia_stairs",
+	"acacia_trapdoor",
+	"acacia_wall_hanging_sign",
+	"acacia_wall_sign",
+	"acacia_wood",
+	"activator_rail",
+	"admire_goat_horn",
+	"air",
+	"alban",
+	"all_black",
+	"allay",
+	"allium",
+	"amethyst_block",
+	"amethyst_cluster",
+	"amethyst_shard",
+	"ancient_debris",
+	"andesite",
+	"andesite_slab",
+	"andesite_stairs",
+	"andesite_wall",
+	"angler_pottery_sherd",
+	"anvil",
+	"apple",
+	"aqua_affinity",
+	"archer_pottery_sherd",
+	"armadillo",
+	"armadillo_scute",
+	"armor_stand",
+	"arms_up_pottery_sherd",
+	"arrow",
+	"attached_melon_stem",
+	"attached_pumpkin_stem",
+	"axolotl",
+	"azalea",
+	"azalea_leaves",
+	"aztec",
+	"aztec2",
+	"azure_bluet",
+	"backyard",
+	"bad_respawn_point",
+	"badlands",
+	"bamboo",
+	"bamboo_block",
+	"bamboo_button",
+	"bamboo_chest_raft",
+	"bamboo_door",
+	"bamboo_fence",
+	"bamboo_fence_gate",
+	"bamboo_hanging_sign",
+	"bamboo_jungle",
+	"bamboo_mosaic",
+	"bamboo_mosaic_slab",
+	"bamboo_mosaic_stairs",
+	"bamboo_planks",
+	"bamboo_pressure_plate",
+	"bamboo_raft",
+	"bamboo_sapling",
+	"bamboo_shelf",
+	"bamboo_sign",
+	"bamboo_slab",
+	"bamboo_stairs",
+	"bamboo_trapdoor",
+	"bamboo_wall_hanging_sign",
+	"bamboo_wall_sign",
+	"bamboo_wood",
+	"bane_of_arthropods",
+	"baroque",
+	"barrel",
+	"barrier",
+	"basalt",
+	"basalt_deltas",
+	"bat",
+	"beach",
+	"beacon",
+	"bedrock",
+	"bee",
+	"bee_nest",
+	"beef",
+	"beehive",
+	"beetroot",
+	"beetroot_seeds",
+	"beetroots",
+	"bell",
+	"big_dripleaf",
+	"big_dripleaf_stem",
+	"binding_curse",
+	"birch_boat",
+	"birch_button",
+	"birch_chest_boat",
+	"birch_door",
+	"birch_fence",
+	"birch_fence_gate",
+	"birch_forest",
+	"birch_hanging_sign",
+	"birch_leaves",
+	"birch_log",
+	"birch_planks",
+	"birch_pressure_plate",
+	"birch_sapling",
+	"birch_shelf",
+	"birch_sign",
+	"birch_slab",
+	"birch_stairs",
+	"birch_trapdoor",
+	"birch_wall_hanging_sign",
+	"birch_wall_sign",
+	"birch_wood",
+	"black",
+	"black_banner",
+	"black_bed",
+	"black_bundle",
+	"black_candle",
+	"black_candle_cake",
+	"black_carpet",
+	"black_concrete",
+	"black_concrete_powder",
+	"black_concrete_slab",
+	"black_concrete_stairs",
+	"black_cushion",
+	"black_dye",
+	"black_glazed_terracotta",
+	"black_harness",
+	"black_shulker_box",
+	"black_stained_glass",
+	"black_stained_glass_pane",
+	"black_terracotta",
+	"black_wall_banner",
+	"black_wool",
+	"black_wool_slab",
+	"black_wool_stairs",
+	"blackstone",
+	"blackstone_slab",
+	"blackstone_stairs",
+	"blackstone_wall",
+	"blade_pottery_sherd",
+	"blast_furnace",
+	"blast_protection",
+	"blaze",
+	"blaze_powder",
+	"block_activate",
+	"block_attach",
+	"block_change",
+	"block_close",
+	"block_deactivate",
+	"block_destroy",
+	"block_detach",
+	"block_open",
+	"block_place",
+	"block_press",
+	"block_switch",
+	"block_unpress",
+	"block_unswitch",
+	"blue_banner",
+	"blue_bed",
+	"blue_bundle",
+	"blue_candle",
+	"blue_candle_cake",
+	"blue_carpet",
+	"blue_concrete",
+	"blue_concrete_powder",
+	"blue_concrete_slab",
+	"blue_concrete_stairs",
+	"blue_cushion",
+	"blue_dye",
+	"blue_egg",
+	"blue_glazed_terracotta",
+	"blue_harness",
+	"blue_ice",
+	"blue_orchid",
+	"blue_shulker_box",
+	"blue_stained_glass",
+	"blue_stained_glass_pane",
+	"blue_terracotta",
+	"blue_wall_banner",
+	"blue_wool",
+	"blue_wool_slab",
+	"blue_wool_stairs",
+	"bogged",
+	"bolt_armor_trim_smithing_template",
+	"bomb",
+	"bone_block",
+	"book",
+	"bookshelf",
+	"border",
+	"bordure_indented_banner_pattern",
+	"bounce",
+	"bouquet",
+	"bow",
+	"brain_coral",
+	"brain_coral_block",
+	"brain_coral_fan",
+	"brain_coral_wall_fan",
+	"breach",
+	"bread",
+	"breeze",
+	"breeze_wind_charge",
+	"brewer_pottery_sherd",
+	"brewing_stand",
+	"brick",
+	"brick_slab",
+	"brick_stairs",
+	"brick_wall",
+	"bricks",
+	"british_shorthair",
+	"brittle_ice",
+	"brown_banner",
+	"brown_bed",
+	"brown_bundle",
+	"brown_candle",
+	"brown_candle_cake",
+	"brown_carpet",
+	"brown_concrete",
+	"brown_concrete_powder",
+	"brown_concrete_slab",
+	"brown_concrete_stairs",
+	"brown_cushion",
+	"brown_dye",
+	"brown_egg",
+	"brown_glazed_terracotta",
+	"brown_harness",
+	"brown_mushroom",
+	"brown_mushroom_block",
+	"brown_shulker_box",
+	"brown_stained_glass",
+	"brown_stained_glass_pane",
+	"brown_terracotta",
+	"brown_wall_banner",
+	"brown_wool",
+	"brown_wool_slab",
+	"brown_wool_stairs",
+	"brush",
+	"bubble_column",
+	"bubble_coral",
+	"bubble_coral_block",
+	"bubble_coral_fan",
+	"bubble_coral_wall_fan",
+	"bucket",
+	"budding_amethyst",
+	"bundle",
+	"buried_ancient_city_map",
+	"buried_mineshaft_map",
+	"buried_treasure_map",
+	"buried_trial_chambers_map",
+	"burn_pottery_sherd",
+	"burning_skull",
+	"bush",
+	"bust",
+	"cactus",
+	"cactus_flower",
+	"cake",
+	"calcite",
+	"calcite_pillar",
+	"calcite_slab",
+	"calcite_stairs",
+	"calcite_wall",
+	"calibrated_sculk_sensor",
+	"calico",
+	"call_goat_horn",
+	"camel",
+	"camel_husk",
+	"campfire",
+	"candle",
+	"candle_cake",
+	"carrot",
+	"carrot_on_a_stick",
+	"carrots",
+	"cartography_table",
+	"carved_pumpkin",
+	"cat",
+	"cauldron",
+	"cave_air",
+	"cave_spider",
+	"cave_vines",
+	"cave_vines_plant",
+	"cavebird",
+	"chain",
+	"chain_command_block",
+	"chainmail_boots",
+	"chainmail_chestplate",
+	"chainmail_helmet",
+	"chainmail_leggings",
+	"changing",
+	"channeling",
+	"charcoal",
+	"cherry_boat",
+	"cherry_button",
+	"cherry_chest_boat",
+	"cherry_door",
+	"cherry_fence",
+	"cherry_fence_gate",
+	"cherry_grove",
+	"cherry_hanging_sign",
+	"cherry_leaves",
+	"cherry_log",
+	"cherry_planks",
+	"cherry_pressure_plate",
+	"cherry_sapling",
+	"cherry_shelf",
+	"cherry_sign",
+	"cherry_slab",
+	"cherry_stairs",
+	"cherry_trapdoor",
+	"cherry_wall_hanging_sign",
+	"cherry_wall_sign",
+	"cherry_wood",
+	"chest",
+	"chicken",
+	"chipped_anvil",
+	"chiseled_bookshelf",
+	"chiseled_cinnabar",
+	"chiseled_copper",
+	"chiseled_deepslate",
+	"chiseled_nether_bricks",
+	"chiseled_packed_ice",
+	"chiseled_polished_blackstone",
+	"chiseled_quartz_block",
+	"chiseled_red_sandstone",
+	"chiseled_resin_bricks",
+	"chiseled_sandstone",
+	"chiseled_soulshale",
+	"chiseled_stone_bricks",
+	"chiseled_sulfur",
+	"chiseled_tuff",
+	"chiseled_tuff_bricks",
+	"chorus_flower",
+	"chorus_plant",
+	"cinnabar",
+	"cinnabar_brick_slab",
+	"cinnabar_brick_stairs",
+	"cinnabar_brick_wall",
+	"cinnabar_bricks",
+	"cinnabar_slab",
+	"cinnabar_stairs",
+	"cinnabar_wall",
+	"circle",
+	"clay",
+	"clock",
+	"closed_eyeblossom",
+	"coal",
+	"coal_block",
+	"coal_ore",
+	"coarse_dirt",
+	"coast_armor_trim_smithing_template",
+	"cobbled_deepslate",
+	"cobbled_deepslate_slab",
+	"cobbled_deepslate_stairs",
+	"cobbled_deepslate_wall",
+	"cobblestone",
+	"cobblestone_slab",
+	"cobblestone_stairs",
+	"cobblestone_wall",
+	"cobweb",
+	"cocoa",
+	"cod",
+	"cod_bucket",
+	"cold_ocean",
+	"command_block",
+	"comparator",
+	"compass",
+	"composter",
+	"conduit",
+	"container_close",
+	"container_open",
+	"cooked_beef",
+	"cooked_chicken",
+	"cooked_cod",
+	"cooked_mutton",
+	"cooked_porkchop",
+	"cooked_rabbit",
+	"cooked_salmon",
+	"cookie",
+	"copper_axe",
+	"copper_bars",
+	"copper_block",
+	"copper_boots",
+	"copper_bulb",
+	"copper_chain",
+	"copper_chest",
+	"copper_chestplate",
+	"copper_door",
+	"copper_golem",
+	"copper_golem_statue",
+	"copper_grate",
+	"copper_helmet",
+	"copper_hoe",
+	"copper_ingot",
+	"copper_lantern",
+	"copper_leggings",
+	"copper_nugget",
+	"copper_ore",
+	"copper_pickaxe",
+	"copper_shovel",
+	"copper_spear",
+	"copper_sword",
+	"copper_torch",
+	"copper_trapdoor",
+	"copper_wall_torch",
+	"cornflower",
+	"cotan",
+	"courbet",
+	"cow",
+	"cracked_deepslate_bricks",
+	"cracked_deepslate_tiles",
+	"cracked_nether_bricks",
+	"cracked_polished_blackstone_bricks",
+	"cracked_stone_bricks",
+	"crafter",
+	"crafting_table",
+	"cramming",
+	"creaking",
+	"creaking_heart",
+	"creebet",
+	"creeper",
+	"creeper_banner_pattern",
+	"creeper_head",
+	"creeper_wall_head",
+	"crimson_button",
+	"crimson_door",
+	"crimson_fence",
+	"crimson_fence_gate",
+	"crimson_forest",
+	"crimson_fungus",
+	"crimson_hanging_sign",
+	"crimson_hyphae",
+	"crimson_nylium",
+	"crimson_planks",
+	"crimson_pressure_plate",
+	"crimson_roots",
+	"crimson_shelf",
+	"crimson_sign",
+	"crimson_slab",
+	"crimson_stairs",
+	"crimson_stem",
+	"crimson_trapdoor",
+	"crimson_wall_hanging_sign",
+	"crimson_wall_sign",
+	"cross",
+	"crossbow",
+	"crying_obsidian",
+	"curly_border",
+	"cut_copper",
+	"cut_copper_slab",
+	"cut_copper_stairs",
+	"cut_red_sandstone",
+	"cut_red_sandstone_slab",
+	"cut_sandstone",
+	"cut_sandstone_slab",
+	"cyan_banner",
+	"cyan_bed",
+	"cyan_bundle",
+	"cyan_candle",
+	"cyan_candle_cake",
+	"cyan_carpet",
+	"cyan_concrete",
+	"cyan_concrete_powder",
+	"cyan_concrete_slab",
+	"cyan_concrete_stairs",
+	"cyan_cushion",
+	"cyan_dye",
+	"cyan_glazed_terracotta",
+	"cyan_harness",
+	"cyan_shulker_box",
+	"cyan_stained_glass",
+	"cyan_stained_glass_pane",
+	"cyan_terracotta",
+	"cyan_wall_banner",
+	"cyan_wool",
+	"cyan_wool_slab",
+	"cyan_wool_stairs",
+	"damaged_anvil",
+	"dandelion",
+	"danger_pottery_sherd",
+	"dappled_forest",
+	"dark_forest",
+	"dark_oak_boat",
+	"dark_oak_button",
+	"dark_oak_chest_boat",
+	"dark_oak_door",
+	"dark_oak_fence",
+	"dark_oak_fence_gate",
+	"dark_oak_hanging_sign",
+	"dark_oak_leaves",
+	"dark_oak_log",
+	"dark_oak_planks",
+	"dark_oak_pressure_plate",
+	"dark_oak_sapling",
+	"dark_oak_shelf",
+	"dark_oak_sign",
+	"dark_oak_slab",
+	"dark_oak_stairs",
+	"dark_oak_trapdoor",
+	"dark_oak_wall_hanging_sign",
+	"dark_oak_wall_sign",
+	"dark_oak_wood",
+	"dark_prismarine",
+	"dark_prismarine_slab",
+	"dark_prismarine_stairs",
+	"day",
+	"daylight_detector",
+	"dead_brain_coral",
+	"dead_brain_coral_block",
+	"dead_brain_coral_fan",
+	"dead_brain_coral_wall_fan",
+	"dead_bubble_coral",
+	"dead_bubble_coral_block",
+	"dead_bubble_coral_fan",
+	"dead_bubble_coral_wall_fan",
+	"dead_bush",
+	"dead_fire_coral",
+	"dead_fire_coral_block",
+	"dead_fire_coral_fan",
+	"dead_fire_coral_wall_fan",
+	"dead_horn_coral",
+	"dead_horn_coral_block",
+	"dead_horn_coral_fan",
+	"dead_horn_coral_wall_fan",
+	"dead_tube_coral",
+	"dead_tube_coral_block",
+	"dead_tube_coral_fan",
+	"dead_tube_coral_wall_fan",
+	"decorated_pot",
+	"deep_cold_ocean",
+	"deep_dark",
+	"deep_frozen_ocean",
+	"deep_lukewarm_ocean",
+	"deep_ocean",
+	"deepslate",
+	"deepslate_brick_slab",
+	"deepslate_brick_stairs",
+	"deepslate_brick_wall",
+	"deepslate_bricks",
+	"deepslate_coal_ore",
+	"deepslate_copper_ore",
+	"deepslate_diamond_ore",
+	"deepslate_emerald_ore",
+	"deepslate_gold_ore",
+	"deepslate_iron_ore",
+	"deepslate_lapis_ore",
+	"deepslate_redstone_ore",
+	"deepslate_tile_slab",
+	"deepslate_tile_stairs",
+	"deepslate_tile_wall",
+	"deepslate_tiles",
+	"dennis",
+	"density",
+	"depth_strider",
+	"desert",
+	"desert_pyramid_map",
+	"desert_village_map",
+	"detector_rail",
+	"diagonal_left",
+	"diagonal_right",
+	"diagonal_up_left",
+	"diagonal_up_right",
+	"diamond",
+	"diamond_axe",
+	"diamond_block",
+	"diamond_boots",
+	"diamond_chestplate",
+	"diamond_helmet",
+	"diamond_hoe",
+	"diamond_leggings",
+	"diamond_ore",
+	"diamond_pickaxe",
+	"diamond_shovel",
+	"diamond_spear",
+	"diamond_sword",
+	"diorite",
+	"diorite_slab",
+	"diorite_stairs",
+	"diorite_wall",
+	"dirt",
+	"dirt_path",
+	"dispense_fail",
+	"dispenser",
+	"dolphin",
+	"donkey",
+	"donkey_kong",
+	"dragon_breath",
+	"dragon_egg",
+	"dragon_fireball",
+	"dragon_head",
+	"dragon_wall_head",
+	"dream_goat_horn",
+	"dried_ghast",
+	"dried_kelp_block",
+	"drink",
+	"drinking_finish",
+	"dripstone_block",
+	"dripstone_caves",
+	"dropper",
+	"drown",
+	"drowned",
+	"dry_out",
+	"dune_armor_trim_smithing_template",
+	"early_game",
+	"eat",
+	"efficiency",
+	"egg",
+	"elder_guardian",
+	"elytra",
+	"elytra_free_fall",
+	"elytra_glide",
+	"emerald",
+	"emerald_block",
+	"emerald_ore",
+	"enchanted_book",
+	"enchanted_golden_apple",
+	"enchanting_table",
+	"end_barrens",
+	"end_gateway",
+	"end_highlands",
+	"end_midlands",
+	"end_portal",
+	"end_portal_frame",
+	"end_rod",
+	"end_stone",
+	"end_stone_brick_slab",
+	"end_stone_brick_stairs",
+	"end_stone_brick_wall",
+	"end_stone_bricks",
+	"endboss",
+	"ender_chest",
+	"ender_dragon",
+	"ender_pearl",
+	"endermite",
+	"entity_action",
+	"entity_damage",
+	"entity_damaged",
+	"entity_die",
+	"entity_dismount",
+	"entity_interact",
+	"entity_killed",
+	"entity_mount",
+	"entity_place",
+	"entity_roar",
+	"entity_shake",
+	"equip",
+	"eroded_badlands",
+	"evoker",
+	"explode",
+	"explorer_pottery_sherd",
+	"explosion",
+	"exposed_chiseled_copper",
+	"exposed_copper",
+	"exposed_copper_bars",
+	"exposed_copper_bulb",
+	"exposed_copper_chain",
+	"exposed_copper_chest",
+	"exposed_copper_door",
+	"exposed_copper_golem_statue",
+	"exposed_copper_grate",
+	"exposed_copper_lantern",
+	"exposed_copper_trapdoor",
+	"exposed_cut_copper",
+	"exposed_cut_copper_slab",
+	"exposed_cut_copper_stairs",
+	"exposed_lightning_rod",
+	"eye_armor_trim_smithing_template",
+	"fall",
+	"falling_anvil",
+	"falling_block",
+	"falling_stalactite",
+	"farmland",
+	"feather_falling",
+	"feel_goat_horn",
+	"fern",
+	"field_masoned_banner_pattern",
+	"fighters",
+	"filled_map",
+	"finding",
+	"fire",
+	"fire_aspect",
+	"fire_charge",
+	"fire_coral",
+	"fire_coral_block",
+	"fire_coral_fan",
+	"fire_coral_wall_fan",
+	"fire_protection",
+	"fire_resistance",
+	"fireball",
+	"firefly_bush",
+	"firework_rocket",
+	"fireworks",
+	"fishing_rod",
+	"fishing_rod_cast",
+	"fishing_rod_reel_in",
+	"flame",
+	"flap",
+	"fletching_table",
+	"flint_and_steel",
+	"flow",
+	"flow_armor_trim_smithing_template",
+	"flow_banner_pattern",
+	"flow_pottery_sherd",
+	"flower",
+	"flower_banner_pattern",
+	"flower_forest",
+	"flower_pot",
+	"flowering_azalea",
+	"flowering_azalea_leaves",
+	"flowing_lava",
+	"flowing_water",
+	"fluid_pickup",
+	"fluid_place",
+	"fly_into_wall",
+	"forest",
+	"fortune",
+	"fox",
+	"freeze",
+	"freezing",
+	"friend_pottery_sherd",
+	"frog",
+	"frogspawn",
+	"frost_walker",
+	"frostbite",
+	"frosted_ice",
+	"frozen_ocean",
+	"frozen_peaks",
+	"frozen_river",
+	"furnace",
+	"generic",
+	"generic_kill",
+	"ghast",
+	"gilded_blackstone",
+	"glass",
+	"glass_bottle",
+	"glass_pane",
+	"glistering_melon_slice",
+	"globe",
+	"globe_banner_pattern",
+	"glow_berries",
+	"glow_lichen",
+	"glow_squid",
+	"glowstone",
+	"goat",
+	"gold_block",
+	"gold_ingot",
+	"gold_nugget",
+	"gold_ore",
+	"golden_apple",
+	"golden_axe",
+	"golden_boots",
+	"golden_carrot",
+	"golden_chestplate",
+	"golden_dandelion",
+	"golden_helmet",
+	"golden_hoe",
+	"golden_horse_armor",
+	"golden_leggings",
+	"golden_nautilus_armor",
+	"golden_pickaxe",
+	"golden_shovel",
+	"golden_spear",
+	"golden_sword",
+	"gradient",
+	"gradient_up",
+	"graham",
+	"granite",
+	"granite_slab",
+	"granite_stairs",
+	"granite_wall",
+	"grass",
+	"grass_block",
+	"gravel",
+	"gray_banner",
+	"gray_bed",
+	"gray_bundle",
+	"gray_candle",
+	"gray_candle_cake",
+	"gray_carpet",
+	"gray_concrete",
+	"gray_concrete_powder",
+	"gray_concrete_slab",
+	"gray_concrete_stairs",
+	"gray_cushion",
+	"gray_dye",
+	"gray_glazed_terracotta",
+	"gray_harness",
+	"gray_shulker_box",
+	"gray_stained_glass",
+	"gray_stained_glass_pane",
+	"gray_terracotta",
+	"gray_wall_banner",
+	"gray_wool",
+	"gray_wool_slab",
+	"gray_wool_stairs",
+	"green_banner",
+	"green_bed",
+	"green_bundle",
+	"green_candle",
+	"green_candle_cake",
+	"green_carpet",
+	"green_concrete",
+	"green_concrete_powder",
+	"green_concrete_slab",
+	"green_concrete_stairs",
+	"green_cushion",
+	"green_dye",
+	"green_glazed_terracotta",
+	"green_harness",
+	"green_shulker_box",
+	"green_stained_glass",
+	"green_stained_glass_pane",
+	"green_terracotta",
+	"green_wall_banner",
+	"green_wool",
+	"green_wool_slab",
+	"green_wool_stairs",
+	"grindstone",
+	"grove",
+	"guardian",
+	"guster",
+	"guster_banner_pattern",
+	"guster_pottery_sherd",
+	"half_horizontal",
+	"half_horizontal_bottom",
+	"half_vertical",
+	"half_vertical_right",
+	"hanging_roots",
+	"happy_ghast",
+	"harming",
+	"hay_block",
+	"healing",
+	"heart_pottery_sherd",
+	"heartbreak_pottery_sherd",
+	"heavy_core",
+	"heavy_weighted_pressure_plate",
+	"hit_ground",
+	"honey_block",
+	"honeycomb_block",
+	"hopper",
+	"horn_coral",
+	"horn_coral_block",
+	"horn_coral_fan",
+	"horn_coral_wall_fan",
+	"horse",
+	"host_armor_trim_smithing_template",
+	"hot_floor",
+	"howl_pottery_sherd",
+	"humble",
+	"husk",
+	"ice",
+	"ice_ball",
+	"ice_caves",
+	"ice_crystal",
+	"ice_spikes",
+	"icicle",
+	"illusioner",
+	"impaling",
+	"in_fire",
+	"in_wall",
+	"indirect_magic",
+	"infested",
+	"infested_chiseled_stone_bricks",
+	"infested_cobblestone",
+	"infested_cracked_stone_bricks",
+	"infested_deepslate",
+	"infested_mossy_stone_bricks",
+	"infested_stone",
+	"infested_stone_bricks",
+	"infinity",
+	"instrument_play",
+	"interaction",
+	"invisibility",
+	"iron_axe",
+	"iron_bars",
+	"iron_block",
+	"iron_boots",
+	"iron_chain",
+	"iron_chestplate",
+	"iron_door",
+	"iron_golem",
+	"iron_helmet",
+	"iron_hoe",
+	"iron_ingot",
+	"iron_leggings",
+	"iron_nugget",
+	"iron_ore",
+	"iron_pickaxe",
+	"iron_shovel",
+	"iron_spear",
+	"iron_sword",
+	"iron_trapdoor",
+	"item_interact_finish",
+	"item_interact_start",
+	"jack_o_lantern",
+	"jagged_peaks",
+	"jellie",
+	"jigsaw",
+	"jukebox",
+	"jungle",
+	"jungle_boat",
+	"jungle_button",
+	"jungle_chest_boat",
+	"jungle_door",
+	"jungle_fence",
+	"jungle_fence_gate",
+	"jungle_hanging_sign",
+	"jungle_leaves",
+	"jungle_log",
+	"jungle_planks",
+	"jungle_pressure_plate",
+	"jungle_pyramid_map",
+	"jungle_sapling",
+	"jungle_shelf",
+	"jungle_sign",
+	"jungle_slab",
+	"jungle_stairs",
+	"jungle_trapdoor",
+	"jungle_wall_hanging_sign",
+	"jungle_wall_sign",
+	"jungle_wood",
+	"kebab",
+	"kelp",
+	"kelp_plant",
+	"knockback",
+	"knowledge_book",
+	"ladder",
+	"lantern",
+	"lapis_block",
+	"lapis_lazuli",
+	"lapis_ore",
+	"large_amethyst_bud",
+	"large_fern",
+	"lava",
+	"lava_cauldron",
+	"leaf_litter",
+	"leaping",
+	"leather",
+	"leather_boots",
+	"leather_chestplate",
+	"leather_helmet",
+	"leather_horse_armor",
+	"leather_leggings",
+	"lectern",
+	"lever",
+	"light",
+	"light_blue_banner",
+	"light_blue_bed",
+	"light_blue_bundle",
+	"light_blue_candle",
+	"light_blue_candle_cake",
+	"light_blue_carpet",
+	"light_blue_concrete",
+	"light_blue_concrete_powder",
+	"light_blue_concrete_slab",
+	"light_blue_concrete_stairs",
+	"light_blue_cushion",
+	"light_blue_dye",
+	"light_blue_glazed_terracotta",
+	"light_blue_harness",
+	"light_blue_shulker_box",
+	"light_blue_stained_glass",
+	"light_blue_stained_glass_pane",
+	"light_blue_terracotta",
+	"light_blue_wall_banner",
+	"light_blue_wool",
+	"light_blue_wool_slab",
+	"light_blue_wool_stairs",
+	"light_gray_banner",
+	"light_gray_bed",
+	"light_gray_bundle",
+	"light_gray_candle",
+	"light_gray_candle_cake",
+	"light_gray_carpet",
+	"light_gray_concrete",
+	"light_gray_concrete_powder",
+	"light_gray_concrete_slab",
+	"light_gray_concrete_stairs",
+	"light_gray_cushion",
+	"light_gray_dye",
+	"light_gray_glazed_terracotta",
+	"light_gray_harness",
+	"light_gray_shulker_box",
+	"light_gray_stained_glass",
+	"light_gray_stained_glass_pane",
+	"light_gray_terracotta",
+	"light_gray_wall_banner",
+	"light_gray_wool",
+	"light_gray_wool_slab",
+	"light_gray_wool_stairs",
+	"light_weighted_pressure_plate",
+	"lightning_bolt",
+	"lightning_rod",
+	"lightning_strike",
+	"lilac",
+	"lily_of_the_valley",
+	"lily_pad",
+	"lime_banner",
+	"lime_bed",
+	"lime_bundle",
+	"lime_candle",
+	"lime_candle_cake",
+	"lime_carpet",
+	"lime_concrete",
+	"lime_concrete_powder",
+	"lime_concrete_slab",
+	"lime_concrete_stairs",
+	"lime_cushion",
+	"lime_dye",
+	"lime_glazed_terracotta",
+	"lime_harness",
+	"lime_shulker_box",
+	"lime_stained_glass",
+	"lime_stained_glass_pane",
+	"lime_terracotta",
+	"lime_wall_banner",
+	"lime_wool",
+	"lime_wool_slab",
+	"lime_wool_stairs",
+	"lingering_potion",
+	"llama",
+	"lodestone",
+	"long_fire_resistance",
+	"long_freezing",
+	"long_invisibility",
+	"long_leaping",
+	"long_night_vision",
+	"long_poison",
+	"long_regeneration",
+	"long_slow_falling",
+	"long_slowness",
+	"long_strength",
+	"long_swiftness",
+	"long_turtle_master",
+	"long_water_breathing",
+	"long_weakness",
+	"loom",
+	"looting",
+	"lowmist",
+	"loyalty",
+	"luck_of_the_sea",
+	"lukewarm_ocean",
+	"lunge",
+	"lure",
+	"lush_caves",
+	"mace",
+	"mace_smash",
+	"magenta_banner",
+	"magenta_bed",
+	"magenta_bundle",
+	"magenta_candle",
+	"magenta_candle_cake",
+	"magenta_carpet",
+	"magenta_concrete",
+	"magenta_concrete_powder",
+	"magenta_concrete_slab",
+	"magenta_concrete_stairs",
+	"magenta_cushion",
+	"magenta_dye",
+	"magenta_glazed_terracotta",
+	"magenta_harness",
+	"magenta_shulker_box",
+	"magenta_stained_glass",
+	"magenta_stained_glass_pane",
+	"magenta_terracotta",
+	"magenta_wall_banner",
+	"magenta_wool",
+	"magenta_wool_slab",
+	"magenta_wool_stairs",
+	"magic",
+	"magma_block",
+	"magma_cube",
+	"mangrove_boat",
+	"mangrove_button",
+	"mangrove_chest_boat",
+	"mangrove_door",
+	"mangrove_fence",
+	"mangrove_fence_gate",
+	"mangrove_hanging_sign",
+	"mangrove_leaves",
+	"mangrove_log",
+	"mangrove_planks",
+	"mangrove_pressure_plate",
+	"mangrove_propagule",
+	"mangrove_roots",
+	"mangrove_shelf",
+	"mangrove_sign",
+	"mangrove_slab",
+	"mangrove_stairs",
+	"mangrove_swamp",
+	"mangrove_trapdoor",
+	"mangrove_wall_hanging_sign",
+	"mangrove_wall_sign",
+	"mangrove_wood",
+	"match",
+	"meadow",
+	"meditative",
+	"medium_amethyst_bud",
+	"melon",
+	"melon_seeds",
+	"melon_stem",
+	"mending",
+	"minecart_moving",
+	"miner_pottery_sherd",
+	"mob_attack",
+	"mob_attack_no_aggro",
+	"mob_interact",
+	"mob_projectile",
+	"mojang",
+	"mojang_banner_pattern",
+	"moon",
+	"moss_block",
+	"moss_carpet",
+	"mossy_cobblestone",
+	"mossy_cobblestone_slab",
+	"mossy_cobblestone_stairs",
+	"mossy_cobblestone_wall",
+	"mossy_stone_brick_slab",
+	"mossy_stone_brick_stairs",
+	"mossy_stone_brick_wall",
+	"mossy_stone_bricks",
+	"mourner_pottery_sherd",
+	"moving_piston",
+	"mud",
+	"mud_brick_slab",
+	"mud_brick_stairs",
+	"mud_brick_wall",
+	"mud_bricks",
+	"muddy_mangrove_roots",
+	"mule",
+	"multishot",
+	"mushroom_fields",
+	"mushroom_stem",
+	"music_disc_11",
+	"music_disc_13",
+	"music_disc_5",
+	"music_disc_blocks",
+	"music_disc_cat",
+	"music_disc_chirp",
+	"music_disc_far",
+	"music_disc_mall",
+	"music_disc_mellohi",
+	"music_disc_otherside",
+	"music_disc_pigstep",
+	"music_disc_relic",
+	"music_disc_stal",
+	"music_disc_strad",
+	"music_disc_wait",
+	"music_disc_ward",
+	"mutton",
+	"mycelium",
+	"nautilus",
+	"nether_brick_fence",
+	"nether_brick_slab",
+	"nether_brick_stairs",
+	"nether_brick_wall",
+	"nether_bricks",
+	"nether_gold_ore",
+	"nether_portal",
+	"nether_quartz_ore",
+	"nether_sprouts",
+	"nether_wart",
+	"nether_wart_block",
+	"nether_wastes",
+	"nether_wood",
+	"netherite_axe",
+	"netherite_block",
+	"netherite_boots",
+	"netherite_chestplate",
+	"netherite_helmet",
+	"netherite_hoe",
+	"netherite_ingot",
+	"netherite_leggings",
+	"netherite_pickaxe",
+	"netherite_shovel",
+	"netherite_spear",
+	"netherite_sword",
+	"netherrack",
+	"night_vision",
+	"note_block",
+	"note_block_play",
+	"oak_boat",
+	"oak_button",
+	"oak_chest_boat",
+	"oak_door",
+	"oak_fence",
+	"oak_fence_gate",
+	"oak_hanging_sign",
+	"oak_leaves",
+	"oak_log",
+	"oak_planks",
+	"oak_pressure_plate",
+	"oak_sapling",
+	"oak_shelf",
+	"oak_sign",
+	"oak_slab",
+	"oak_stairs",
+	"oak_trapdoor",
+	"oak_wall_hanging_sign",
+	"oak_wall_sign",
+	"oak_wood",
+	"observer",
+	"obsidian",
+	"ocean",
+	"ocean_monument_map",
+	"ocelot",
+	"ochre_froglight",
+	"old_growth_birch_forest",
+	"old_growth_pine_taiga",
+	"old_growth_spruce_taiga",
+	"on_fire",
+	"oozing",
+	"open_eyeblossom",
+	"orange_banner",
+	"orange_bed",
+	"orange_bundle",
+	"orange_candle",
+	"orange_candle_cake",
+	"orange_carpet",
+	"orange_concrete",
+	"orange_concrete_powder",
+	"orange_concrete_slab",
+	"orange_concrete_stairs",
+	"orange_cushion",
+	"orange_dye",
+	"orange_glazed_terracotta",
+	"orange_harness",
+	"orange_poplar_leaves",
+	"orange_shulker_box",
+	"orange_stained_glass",
+	"orange_stained_glass_pane",
+	"orange_terracotta",
+	"orange_tulip",
+	"orange_wall_banner",
+	"orange_wool",
+	"orange_wool_slab",
+	"orange_wool_stairs",
+	"orb",
+	"out_of_world",
+	"outside_border",
+	"owlemons",
+	"oxeye_daisy",
+	"oxidized_chiseled_copper",
+	"oxidized_copper",
+	"oxidized_copper_bars",
+	"oxidized_copper_bulb",
+	"oxidized_copper_chain",
+	"oxidized_copper_chest",
+	"oxidized_copper_door",
+	"oxidized_copper_golem_statue",
+	"oxidized_copper_grate",
+	"oxidized_copper_lantern",
+	"oxidized_copper_trapdoor",
+	"oxidized_cut_copper",
+	"oxidized_cut_copper_slab",
+	"oxidized_cut_copper_stairs",
+	"oxidized_lightning_rod",
+	"packed_ice",
+	"packed_ice_brick_slab",
+	"packed_ice_brick_stairs",
+	"packed_ice_brick_wall",
+	"packed_ice_bricks",
+	"packed_mud",
+	"pale_garden",
+	"pale_hanging_moss",
+	"pale_moss_block",
+	"pale_moss_carpet",
+	"pale_oak_boat",
+	"pale_oak_button",
+	"pale_oak_chest_boat",
+	"pale_oak_door",
+	"pale_oak_fence",
+	"pale_oak_fence_gate",
+	"pale_oak_hanging_sign",
+	"pale_oak_leaves",
+	"pale_oak_log",
+	"pale_oak_planks",
+	"pale_oak_pressure_plate",
+	"pale_oak_sapling",
+	"pale_oak_shelf",
+	"pale_oak_sign",
+	"pale_oak_slab",
+	"pale_oak_stairs",
+	"pale_oak_trapdoor",
+	"pale_oak_wall_hanging_sign",
+	"pale_oak_wall_sign",
+	"pale_oak_wood",
+	"panda",
+	"parched",
+	"parrot",
+	"passage",
+	"pearlescent_froglight",
+	"peony",
+	"persian",
+	"petrified_oak_slab",
+	"phantom",
+	"piercing",
+	"pig",
+	"piglin",
+	"piglin_banner_pattern",
+	"piglin_head",
+	"piglin_wall_head",
+	"pigscene",
+	"pillager",
+	"pink_banner",
+	"pink_bed",
+	"pink_bundle",
+	"pink_candle",
+	"pink_candle_cake",
+	"pink_carpet",
+	"pink_concrete",
+	"pink_concrete_powder",
+	"pink_concrete_slab",
+	"pink_concrete_stairs",
+	"pink_cushion",
+	"pink_dye",
+	"pink_glazed_terracotta",
+	"pink_harness",
+	"pink_petals",
+	"pink_shulker_box",
+	"pink_stained_glass",
+	"pink_stained_glass_pane",
+	"pink_terracotta",
+	"pink_tulip",
+	"pink_wall_banner",
+	"pink_wool",
+	"pink_wool_slab",
+	"pink_wool_stairs",
+	"piston",
+	"piston_contract",
+	"piston_extend",
+	"piston_head",
+	"pitcher_crop",
+	"pitcher_plant",
+	"pitcher_pod",
+	"plains",
+	"plains_village_map",
+	"plant",
+	"player",
+	"player_attack",
+	"player_explosion",
+	"player_head",
+	"player_wall_head",
+	"plenty_pottery_sherd",
+	"podzol",
+	"pointed_dripstone",
+	"pointer",
+	"poison",
+	"polar_bear",
+	"polished_andesite",
+	"polished_andesite_slab",
+	"polished_andesite_stairs",
+	"polished_basalt",
+	"polished_blackstone",
+	"polished_blackstone_brick_slab",
+	"polished_blackstone_brick_stairs",
+	"polished_blackstone_brick_wall",
+	"polished_blackstone_bricks",
+	"polished_blackstone_button",
+	"polished_blackstone_pressure_plate",
+	"polished_blackstone_slab",
+	"polished_blackstone_stairs",
+	"polished_blackstone_wall",
+	"polished_calcite",
+	"polished_calcite_brick_slab",
+	"polished_calcite_brick_stairs",
+	"polished_calcite_brick_wall",
+	"polished_calcite_bricks",
+	"polished_calcite_slab",
+	"polished_calcite_stairs",
+	"polished_calcite_wall",
+	"polished_cinnabar",
+	"polished_cinnabar_slab",
+	"polished_cinnabar_stairs",
+	"polished_cinnabar_wall",
+	"polished_deepslate",
+	"polished_deepslate_slab",
+	"polished_deepslate_stairs",
+	"polished_deepslate_wall",
+	"polished_diorite",
+	"polished_diorite_slab",
+	"polished_diorite_stairs",
+	"polished_granite",
+	"polished_granite_slab",
+	"polished_granite_stairs",
+	"polished_sulfur",
+	"polished_sulfur_slab",
+	"polished_sulfur_stairs",
+	"polished_sulfur_wall",
+	"polished_tuff",
+	"polished_tuff_slab",
+	"polished_tuff_stairs",
+	"polished_tuff_wall",
+	"pond",
+	"ponder_goat_horn",
+	"pool",
+	"poplar_boat",
+	"poplar_button",
+	"poplar_chest_boat",
+	"poplar_door",
+	"poplar_fence",
+	"poplar_fence_gate",
+	"poplar_hanging_sign",
+	"poplar_log",
+	"poplar_planks",
+	"poplar_pressure_plate",
+	"poplar_sapling",
+	"poplar_shelf",
+	"poplar_sign",
+	"poplar_slab",
+	"poplar_stairs",
+	"poplar_trapdoor",
+	"poplar_wall_hanging_sign",
+	"poplar_wall_sign",
+	"poplar_wood",
+	"poppy",
+	"porkchop",
+	"potato",
+	"potatoes",
+	"potent_sulfur",
+	"potion",
+	"potted_acacia_sapling",
+	"potted_allium",
+	"potted_azalea_bush",
+	"potted_azure_bluet",
+	"potted_bamboo",
+	"potted_birch_sapling",
+	"potted_blue_orchid",
+	"potted_brown_mushroom",
+	"potted_cactus",
+	"potted_cherry_sapling",
+	"potted_closed_eyeblossom",
+	"potted_cornflower",
+	"potted_crimson_fungus",
+	"potted_crimson_roots",
+	"potted_dandelion",
+	"potted_dark_oak_sapling",
+	"potted_dead_bush",
+	"potted_fern",
+	"potted_flowering_azalea_bush",
+	"potted_golden_dandelion",
+	"potted_jungle_sapling",
+	"potted_lily_of_the_valley",
+	"potted_mangrove_propagule",
+	"potted_oak_sapling",
+	"potted_open_eyeblossom",
+	"potted_orange_tulip",
+	"potted_oxeye_daisy",
+	"potted_pale_oak_sapling",
+	"potted_pink_tulip",
+	"potted_poplar_sapling",
+	"potted_poppy",
+	"potted_red_mushroom",
+	"potted_red_tulip",
+	"potted_spruce_sapling",
+	"potted_torchflower",
+	"potted_warped_fungus",
+	"potted_warped_roots",
+	"potted_white_tulip",
+	"potted_wither_rose",
+	"powder_snow",
+	"powder_snow_cauldron",
+	"power",
+	"powered_rail",
+	"prairie_ride",
+	"prime_fuse",
+	"prismarine",
+	"prismarine_brick_slab",
+	"prismarine_brick_stairs",
+	"prismarine_bricks",
+	"prismarine_slab",
+	"prismarine_stairs",
+	"prismarine_wall",
+	"prize_pottery_sherd",
+	"projectile_land",
+	"projectile_protection",
+	"projectile_shoot",
+	"protection",
+	"pufferfish",
+	"pufferfish_bucket",
+	"pumpkin",
+	"pumpkin_seeds",
+	"pumpkin_stem",
+	"punch",
+	"purple_banner",
+	"purple_bed",
+	"purple_bundle",
+	"purple_candle",
+	"purple_candle_cake",
+	"purple_carpet",
+	"purple_concrete",
+	"purple_concrete_powder",
+	"purple_concrete_slab",
+	"purple_concrete_stairs",
+	"purple_cushion",
+	"purple_dye",
+	"purple_glazed_terracotta",
+	"purple_harness",
+	"purple_shulker_box",
+	"purple_stained_glass",
+	"purple_stained_glass_pane",
+	"purple_terracotta",
+	"purple_wall_banner",
+	"purple_wool",
+	"purple_wool_slab",
+	"purple_wool_stairs",
+	"purpur_block",
+	"purpur_pillar",
+	"purpur_slab",
+	"purpur_stairs",
+	"quartz",
+	"quartz_block",
+	"quartz_bricks",
+	"quartz_pillar",
+	"quartz_slab",
+	"quartz_stairs",
+	"quick_charge",
+	"rabbit",
+	"rabbit_foot",
+	"rabbit_stew",
+	"ragdoll",
+	"rail",
+	"raiser_armor_trim_smithing_template",
+	"ravager",
+	"ravager_roar",
+	"raw_copper_block",
+	"raw_gold",
+	"raw_gold_block",
+	"raw_iron_block",
+	"recovery_compass",
+	"red",
+	"red_banner",
+	"red_bed",
+	"red_bundle",
+	"red_candle",
+	"red_candle_cake",
+	"red_carpet",
+	"red_concrete",
+	"red_concrete_powder",
+	"red_concrete_slab",
+	"red_concrete_stairs",
+	"red_cushion",
+	"red_dye",
+	"red_glazed_terracotta",
+	"red_harness",
+	"red_mushroom",
+	"red_mushroom_block",
+	"red_nether_brick_slab",
+	"red_nether_brick_stairs",
+	"red_nether_brick_wall",
+	"red_nether_bricks",
+	"red_poplar_leaves",
+	"red_sand",
+	"red_sandstone",
+	"red_sandstone_slab",
+	"red_sandstone_stairs",
+	"red_sandstone_wall",
+	"red_shrub",
+	"red_shulker_box",
+	"red_stained_glass",
+	"red_stained_glass_pane",
+	"red_terracotta",
+	"red_tulip",
+	"red_wall_banner",
+	"red_wool",
+	"red_wool_slab",
+	"red_wool_stairs",
+	"redstone",
+	"redstone_block",
+	"redstone_lamp",
+	"redstone_ore",
+	"redstone_torch",
+	"redstone_wall_torch",
+	"redstone_wire",
+	"regeneration",
+	"reinforced_deepslate",
+	"repeater",
+	"repeating_command_block",
+	"resin_block",
+	"resin_brick",
+	"resin_brick_slab",
+	"resin_brick_stairs",
+	"resin_brick_wall",
+	"resin_bricks",
+	"resin_clump",
+	"resonate_1",
+	"resonate_10",
+	"resonate_11",
+	"resonate_12",
+	"resonate_13",
+	"resonate_14",
+	"resonate_15",
+	"resonate_2",
+	"resonate_3",
+	"resonate_4",
+	"resonate_5",
+	"resonate_6",
+	"resonate_7",
+	"resonate_8",
+	"resonate_9",
+	"respawn_anchor",
+	"respiration",
+	"rhombus",
+	"rib_armor_trim_smithing_template",
+	"ring_bell",
+	"riptide",
+	"river",
+	"rooted_dirt",
+	"rose_bush",
+	"rotten_flesh",
+	"salmon",
+	"salmon_bucket",
+	"sand",
+	"sandstone",
+	"sandstone_slab",
+	"sandstone_stairs",
+	"sandstone_wall",
+	"savanna",
+	"savanna_plateau",
+	"savanna_village_map",
+	"scaffolding",
+	"scrape_pottery_sherd",
+	"sculk",
+	"sculk_catalyst",
+	"sculk_sensor",
+	"sculk_sensor_tendrils_clicking",
+	"sculk_shrieker",
+	"sculk_vein",
+	"sea",
+	"sea_lantern",
+	"sea_pickle",
+	"seagrass",
+	"seek_goat_horn",
+	"sentry_armor_trim_smithing_template",
+	"shaper_armor_trim_smithing_template",
+	"sharpness",
+	"sheaf_pottery_sherd",
+	"shear",
+	"shears",
+	"sheep",
+	"shelf_mushroom",
+	"shelter_pottery_sherd",
+	"shield",
+	"short_dry_grass",
+	"short_grass",
+	"shriek",
+	"shroomlight",
+	"shulker",
+	"shulker_box",
+	"shulker_close",
+	"shulker_open",
+	"siamese",
+	"silence_armor_trim_smithing_template",
+	"silk_touch",
+	"silverfish",
+	"sing_goat_horn",
+	"skeleton",
+	"skeleton_horse",
+	"skeleton_skull",
+	"skeleton_wall_skull",
+	"skull",
+	"skull_and_roses",
+	"skull_banner_pattern",
+	"skull_pottery_sherd",
+	"slime",
+	"slime_ball",
+	"slime_block",
+	"slow_falling",
+	"slowness",
+	"small_amethyst_bud",
+	"small_dripleaf",
+	"small_end_islands",
+	"small_fireball",
+	"small_stripes",
+	"smite",
+	"smithing_table",
+	"smoker",
+	"smooth_basalt",
+	"smooth_quartz",
+	"smooth_quartz_slab",
+	"smooth_quartz_stairs",
+	"smooth_red_sandstone",
+	"smooth_red_sandstone_slab",
+	"smooth_red_sandstone_stairs",
+	"smooth_sandstone",
+	"smooth_sandstone_slab",
+	"smooth_sandstone_stairs",
+	"smooth_stone",
+	"smooth_stone_slab",
+	"sniffer",
+	"sniffer_egg",
+	"snort_pottery_sherd",
+	"snout_armor_trim_smithing_template",
+	"snow",
+	"snow_block",
+	"snow_brick_slab",
+	"snow_brick_stairs",
+	"snow_brick_wall",
+	"snow_bricks",
+	"snow_golem",
+	"snowball",
+	"snowy_beach",
+	"snowy_plains",
+	"snowy_slopes",
+	"snowy_taiga",
+	"snowy_village_map",
+	"sonic_boom",
+	"soul_campfire",
+	"soul_fire",
+	"soul_lantern",
+	"soul_sand",
+	"soul_sand_valley",
+	"soul_soil",
+	"soul_speed",
+	"soul_torch",
+	"soul_wall_torch",
+	"sparse_jungle",
+	"spawner",
+	"spear",
+	"spectral_arrow",
+	"spider",
+	"spider_eye",
+	"spire_armor_trim_smithing_template",
+	"spit",
+	"splash",
+	"splash_potion",
+	"sponge",
+	"spore_blossom",
+	"spruce_boat",
+	"spruce_button",
+	"spruce_chest_boat",
+	"spruce_door",
+	"spruce_fence",
+	"spruce_fence_gate",
+	"spruce_hanging_sign",
+	"spruce_leaves",
+	"spruce_log",
+	"spruce_planks",
+	"spruce_pressure_plate",
+	"spruce_sapling",
+	"spruce_shelf",
+	"spruce_sign",
+	"spruce_slab",
+	"spruce_stairs",
+	"spruce_trapdoor",
+	"spruce_wall_hanging_sign",
+	"spruce_wall_sign",
+	"spruce_wood",
+	"square_bottom_left",
+	"square_bottom_right",
+	"square_top_left",
+	"square_top_right",
+	"squid",
+	"stage",
+	"stalagmite",
+	"starve",
+	"stem",
+	"step",
+	"sticky_piston",
+	"sting",
+	"stone",
+	"stone_axe",
+	"stone_brick_slab",
+	"stone_brick_stairs",
+	"stone_brick_wall",
+	"stone_bricks",
+	"stone_button",
+	"stone_hoe",
+	"stone_pickaxe",
+	"stone_pressure_plate",
+	"stone_shovel",
+	"stone_slab",
+	"stone_spear",
+	"stone_stairs",
+	"stone_sword",
+	"stonecutter",
+	"stony_peaks",
+	"stony_shore",
+	"straight_cross",
+	"straw_bed",
+	"stray",
+	"strength",
+	"strider",
+	"stripe_bottom",
+	"stripe_center",
+	"stripe_downleft",
+	"stripe_downright",
+	"stripe_left",
+	"stripe_middle",
+	"stripe_right",
+	"stripe_top",
+	"stripped_acacia_log",
+	"stripped_acacia_wood",
+	"stripped_bamboo_block",
+	"stripped_birch_log",
+	"stripped_birch_wood",
+	"stripped_cherry_log",
+	"stripped_cherry_wood",
+	"stripped_crimson_hyphae",
+	"stripped_crimson_stem",
+	"stripped_dark_oak_log",
+	"stripped_dark_oak_wood",
+	"stripped_jungle_log",
+	"stripped_jungle_wood",
+	"stripped_mangrove_log",
+	"stripped_mangrove_wood",
+	"stripped_oak_log",
+	"stripped_oak_wood",
+	"stripped_pale_oak_log",
+	"stripped_pale_oak_wood",
+	"stripped_poplar_log",
+	"stripped_poplar_wood",
+	"stripped_spruce_log",
+	"stripped_spruce_wood",
+	"stripped_warped_hyphae",
+	"stripped_warped_stem",
+	"strong_harming",
+	"strong_healing",
+	"strong_leaping",
+	"strong_poison",
+	"strong_regeneration",
+	"strong_slowness",
+	"strong_strength",
+	"strong_swiftness",
+	"strong_turtle_master",
+	"structure_block",
+	"structure_void",
+	"sugar",
+	"sugar_cane",
+	"sulfur",
+	"sulfur_brick_slab",
+	"sulfur_brick_stairs",
+	"sulfur_brick_wall",
+	"sulfur_bricks",
+	"sulfur_caves",
+	"sulfur_cube",
+	"sulfur_cube_hot",
+	"sulfur_slab",
+	"sulfur_spike",
+	"sulfur_stairs",
+	"sulfur_wall",
+	"sunflower",
+	"sunflower_plains",
+	"sunflowers",
+	"sunset",
+	"suspicious_gravel",
+	"suspicious_sand",
+	"swamp",
+	"swamp_hut_map",
+	"sweeping_edge",
+	"sweet_berries",
+	"sweet_berry_bush",
+	"swift_sneak",
+	"swiftness",
+	"swim",
+	"tabby",
+	"tadpole",
+	"taiga",
+	"taiga_village_map",
+	"tall_dry_grass",
+	"tall_grass",
+	"tall_seagrass",
+	"target",
+	"teleport",
+	"terracotta",
+	"test_block",
+	"test_instance_block",
+	"the_end",
+	"the_void",
+	"thorns",
+	"thrown",
+	"tide_armor_trim_smithing_template",
+	"tides",
+	"tinted_glass",
+	"tipped_arrow",
+	"tnt",
+	"torch",
+	"torchflower",
+	"torchflower_crop",
+	"torchflower_seeds",
+	"trader_llama",
+	"trapped_chest",
+	"trial_spawner",
+	"triangle_bottom",
+	"triangle_top",
+	"triangles_bottom",
+	"triangles_top",
+	"trident",
+	"tripwire",
+	"tripwire_hook",
+	"tropical_fish",
+	"tropical_fish_bucket",
+	"tube_coral",
+	"tube_coral_block",
+	"tube_coral_fan",
+	"tube_coral_wall_fan",
+	"tuff",
+	"tuff_brick_slab",
+	"tuff_brick_stairs",
+	"tuff_brick_wall",
+	"tuff_bricks",
+	"tuff_slab",
+	"tuff_stairs",
+	"tuff_wall",
+	"turtle",
+	"turtle_egg",
+	"turtle_helmet",
+	"turtle_master",
+	"turtle_scute",
+	"twisting_vines",
+	"twisting_vines_plant",
+	"unattributed_fireball",
+	"unbreaking",
+	"unequip",
+	"unpacked",
+	"vanishing_curse",
+	"vault",
+	"verdant_froglight",
+	"vex_armor_trim_smithing_template",
+	"villager",
+	"villager_schedule",
+	"vindicator",
+	"vine",
+	"void",
+	"void_air",
+	"wall_torch",
+	"wanderer",
+	"ward_armor_trim_smithing_template",
+	"warm_ocean",
+	"warm_ocean_ruins_map",
+	"warped_button",
+	"warped_door",
+	"warped_fence",
+	"warped_fence_gate",
+	"warped_forest",
+	"warped_fungus",
+	"warped_fungus_on_a_stick",
+	"warped_hanging_sign",
+	"warped_hyphae",
+	"warped_nylium",
+	"warped_planks",
+	"warped_pressure_plate",
+	"warped_roots",
+	"warped_shelf",
+	"warped_sign",
+	"warped_slab",
+	"warped_stairs",
+	"warped_stem",
+	"warped_trapdoor",
+	"warped_wall_hanging_sign",
+	"warped_wall_sign",
+	"warped_wart_block",
+	"wasteland",
+	"water",
+	"water_breathing",
+	"water_bucket",
+	"water_cauldron",
+	"waxed_chiseled_copper",
+	"waxed_copper_bars",
+	"waxed_copper_block",
+	"waxed_copper_bulb",
+	"waxed_copper_chain",
+	"waxed_copper_chest",
+	"waxed_copper_door",
+	"waxed_copper_golem_statue",
+	"waxed_copper_grate",
+	"waxed_copper_lantern",
+	"waxed_copper_trapdoor",
+	"waxed_cut_copper",
+	"waxed_cut_copper_slab",
+	"waxed_cut_copper_stairs",
+	"waxed_exposed_chiseled_copper",
+	"waxed_exposed_copper",
+	"waxed_exposed_copper_bars",
+	"waxed_exposed_copper_bulb",
+	"waxed_exposed_copper_chain",
+	"waxed_exposed_copper_chest",
+	"waxed_exposed_copper_door",
+	"waxed_exposed_copper_golem_statue",
+	"waxed_exposed_copper_grate",
+	"waxed_exposed_copper_lantern",
+	"waxed_exposed_copper_trapdoor",
+	"waxed_exposed_cut_copper",
+	"waxed_exposed_cut_copper_slab",
+	"waxed_exposed_cut_copper_stairs",
+	"waxed_exposed_lightning_rod",
+	"waxed_lightning_rod",
+	"waxed_oxidized_chiseled_copper",
+	"waxed_oxidized_copper",
+	"waxed_oxidized_copper_bars",
+	"waxed_oxidized_copper_bulb",
+	"waxed_oxidized_copper_chain",
+	"waxed_oxidized_copper_chest",
+	"waxed_oxidized_copper_door",
+	"waxed_oxidized_copper_golem_statue",
+	"waxed_oxidized_copper_grate",
+	"waxed_oxidized_copper_lantern",
+	"waxed_oxidized_copper_trapdoor",
+	"waxed_oxidized_cut_copper",
+	"waxed_oxidized_cut_copper_slab",
+	"waxed_oxidized_cut_copper_stairs",
+	"waxed_oxidized_lightning_rod",
+	"waxed_weathered_chiseled_copper",
+	"waxed_weathered_copper",
+	"waxed_weathered_copper_bars",
+	"waxed_weathered_copper_bulb",
+	"waxed_weathered_copper_chain",
+	"waxed_weathered_copper_chest",
+	"waxed_weathered_copper_door",
+	"waxed_weathered_copper_golem_statue",
+	"waxed_weathered_copper_grate",
+	"waxed_weathered_copper_lantern",
+	"waxed_weathered_copper_trapdoor",
+	"waxed_weathered_cut_copper",
+	"waxed_weathered_cut_copper_slab",
+	"waxed_weathered_cut_copper_stairs",
+	"waxed_weathered_lightning_rod",
+	"wayfinder_armor_trim_smithing_template",
+	"weakness",
+	"weathered_chiseled_copper",
+	"weathered_copper",
+	"weathered_copper_bars",
+	"weathered_copper_bulb",
+	"weathered_copper_chain",
+	"weathered_copper_chest",
+	"weathered_copper_door",
+	"weathered_copper_golem_statue",
+	"weathered_copper_grate",
+	"weathered_copper_lantern",
+	"weathered_copper_trapdoor",
+	"weathered_cut_copper",
+	"weathered_cut_copper_slab",
+	"weathered_cut_copper_stairs",
+	"weathered_lightning_rod",
+	"weaving",
+	"weeping_vines",
+	"weeping_vines_plant",
+	"wet_sponge",
+	"wheat",
+	"wheat_seeds",
+	"white",
+	"white_banner",
+	"white_bed",
+	"white_bundle",
+	"white_candle",
+	"white_candle_cake",
+	"white_carpet",
+	"white_concrete",
+	"white_concrete_powder",
+	"white_concrete_slab",
+	"white_concrete_stairs",
+	"white_cushion",
+	"white_dye",
+	"white_glazed_terracotta",
+	"white_harness",
+	"white_shulker_box",
+	"white_stained_glass",
+	"white_stained_glass_pane",
+	"white_terracotta",
+	"white_tulip",
+	"white_wall_banner",
+	"white_wool",
+	"white_wool_slab",
+	"white_wool_stairs",
+	"wild_armor_trim_smithing_template",
+	"wildflowers",
+	"wind_burst",
+	"wind_charge",
+	"wind_charged",
+	"windswept_forest",
+	"windswept_gravelly_hills",
+	"windswept_hills",
+	"windswept_savanna",
+	"witch",
+	"wither",
+	"wither_rose",
+	"wither_skeleton",
+	"wither_skeleton_skull",
+	"wither_skeleton_wall_skull",
+	"wither_skull",
+	"wolf",
+	"wolf_armor",
+	"wolf_shaking",
+	"wood",
+	"wooded_badlands",
+	"wooden_axe",
+	"wooden_hoe",
+	"wooden_pickaxe",
+	"wooden_shovel",
+	"wooden_spear",
+	"wooden_sword",
+	"woodland_mansion_map",
+	"writable_book",
+	"written_book",
+	"yearn_goat_horn",
+	"yellow_banner",
+	"yellow_bed",
+	"yellow_bundle",
+	"yellow_candle",
+	"yellow_candle_cake",
+	"yellow_carpet",
+	"yellow_concrete",
+	"yellow_concrete_powder",
+	"yellow_concrete_slab",
+	"yellow_concrete_stairs",
+	"yellow_cushion",
+	"yellow_dye",
+	"yellow_glazed_terracotta",
+	"yellow_harness",
+	"yellow_poplar_leaves",
+	"yellow_shulker_box",
+	"yellow_stained_glass",
+	"yellow_stained_glass_pane",
+	"yellow_terracotta",
+	"yellow_wall_banner",
+	"yellow_wool",
+	"yellow_wool_slab",
+	"yellow_wool_stairs",
+	"zoglin",
+	"zombie",
+	"zombie_head",
+	"zombie_horse",
+	"zombie_nautilus",
+	"zombie_villager",
+	"zombie_wall_head",
+	"zombified_piglin",
+];
+
+static TAGS: &[(RegistryKey, &[TagHistory])] = &[
+	(RegistryKey::BannerPattern, &[
+		TagHistory {
+			name: "no_item_required",
+			since: &[
+				(Version::V1_19, Some(&[
+					1972, 1973, 1974, 1975, 2007, 2014, 2011, 2013, 2008, 2012, 2010, 2009, 1897, 668,
+					2002, 2107, 2108, 2109, 2110, 782, 785, 784, 783, 566, 1826, 1049, 1047, 1050, 1048,
+					415, 671, 987, 988, 434,
+				])),
+				(Version::V1_21_3, Some(&[
+					1972, 1973, 1974, 1975, 2007, 2014, 2011, 2013, 2008, 2012, 2010, 2009, 1897, 668,
+					2002, 2107, 2108, 2109, 2110, 782, 785, 784, 783, 566, 1826, 1049, 1047, 1050, 1048,
+					415, 987, 988,
+				])),
+			],
+		},
+		TagHistory {
+			name: "pattern_item/bordure_indented",
+			since: &[(Version::V1_21_3, Some(&[671]))],
+		},
+		TagHistory {
+			name: "pattern_item/creeper",
+			since: &[(Version::V1_19, Some(&[644]))],
+		},
+		TagHistory {
+			name: "pattern_item/field_masoned",
+			since: &[(Version::V1_21_3, Some(&[434]))],
+		},
+		TagHistory {
+			name: "pattern_item/flow",
+			since: &[(Version::V1_21_1, Some(&[923]))],
+		},
+		TagHistory {
+			name: "pattern_item/flower",
+			since: &[(Version::V1_19, Some(&[927]))],
+		},
+		TagHistory {
+			name: "pattern_item/globe",
+			since: &[(Version::V1_19, Some(&[961]))],
+		},
+		TagHistory {
+			name: "pattern_item/guster",
+			since: &[(Version::V1_21_1, Some(&[1044]))],
+		},
+		TagHistory {
+			name: "pattern_item/mojang",
+			since: &[(Version::V1_19, Some(&[1332]))],
+		},
+		TagHistory {
+			name: "pattern_item/piglin",
+			since: &[(Version::V1_19, Some(&[1522]))],
+		},
+		TagHistory {
+			name: "pattern_item/skull",
+			since: &[(Version::V1_19, Some(&[1884]))],
+		},
+	]),
+	(RegistryKey::Block, &[
+		TagHistory {
+			name: "acacia_logs",
+			since: &[(Version::V1_13, Some(&[225, 236, 2015, 2016]))],
+		},
+		TagHistory {
+			name: "air",
+			since: &[(Version::V1_21_1, Some(&[239, 2148, 502]))],
+		},
+		TagHistory {
+			name: "all_hanging_signs",
+			since: &[(Version::V1_20, Some(&[29, 197]))],
+		},
+		TagHistory {
+			name: "all_signs",
+			since: &[
+				(Version::V1_19_3, Some(&[149])),
+				(Version::V1_20, Some(&[149, 3])),
+			],
+		},
+		TagHistory {
+			name: "ancient_city_replaceable",
+			since: &[(Version::V1_19, Some(&[758, 762, 774, 759, 771, 760, 773, 761, 575, 633, 634, 1016]))],
+		},
+		TagHistory {
+			name: "animals_spawnable_on",
+			since: &[(Version::V1_18, Some(&[995]))],
+		},
+		TagHistory {
+			name: "anvil",
+			since: &[(Version::V1_13, Some(&[253, 539, 701]))],
+		},
+		TagHistory {
+			name: "armadillo_spawnable_on",
+			since: &[(Version::V1_20_5, Some(&[5, 11, 1776, 573]))],
+		},
+		TagHistory {
+			name: "axolotls_spawnable_on",
+			since: &[(Version::V1_18, Some(&[567]))],
+		},
+		TagHistory {
+			name: "azalea_grows_on",
+			since: &[
+				(Version::V1_18, Some(&[57, 142, 189, 1918, 1684])),
+				(Version::V26_1, Some(&[142, 189, 1918, 1684, 166])),
+			],
+		},
+		TagHistory {
+			name: "azalea_root_replaceable",
+			since: &[
+				(Version::V1_18, Some(&[116, 189, 1776])),
+				(Version::V1_18_2, Some(&[189, 1776, 16, 57, 567, 996, 1836, 1918, 1684])),
+				(Version::V26_1, Some(&[189, 1776, 16, 567, 996, 1836, 1918, 1684, 166])),
+			],
+		},
+		TagHistory {
+			name: "badlands_terracotta",
+			since: &[(Version::V1_20_5, Some(&[2088, 2282, 2337, 1455, 1785, 457, 1209]))],
+		},
+		TagHistory {
+			name: "bamboo_blocks",
+			since: &[(Version::V1_20, Some(&[274, 2017]))],
+		},
+		TagHistory {
+			name: "bamboo_plantable_on",
+			since: &[
+				(Version::V1_14, Some(&[273, 288, 996, 142, 58])),
+				(Version::V1_15, Some(&[273, 288, 996, 142, 803, 995, 1568, 573, 1374])),
+				(Version::V1_17, Some(&[142, 57, 273, 288, 996])),
+				(Version::V1_20, Some(&[142, 57, 273, 288, 996, 2069])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "banners",
+			since: &[
+				(Version::V1_13, Some(&[
+					2265, 1437, 1271, 1170, 2319, 1221, 1528, 997, 1192, 679, 1708, 384, 437, 1019,
+					1755, 340, 2284, 1457, 1289, 1188, 2338, 1239, 1548, 1015, 1210, 697, 1726, 405,
+					458, 1037, 1787, 358,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bars",
+			since: &[(Version::V1_21_9, Some(&[1098, 604, 2182, 877, 2197, 2245, 2228, 1468, 2213]))],
+		},
+		TagHistory {
+			name: "base_stone_nether",
+			since: &[(Version::V1_16_2, Some(&[1401, 301, 362]))],
+		},
+		TagHistory {
+			name: "base_stone_overworld",
+			since: &[
+				(Version::V1_16_2, Some(&[1984, 990, 799, 248])),
+				(Version::V1_17, Some(&[1984, 990, 799, 248, 2120, 758])),
+			],
+		},
+		TagHistory {
+			name: "bats_spawnable_on",
+			since: &[(Version::V1_21_3, Some(&[16]))],
+		},
+		TagHistory {
+			name: "beacon_base_blocks",
+			since: &[(Version::V1_16, Some(&[1390, 836, 788, 968, 1099]))],
+		},
+		TagHistory {
+			name: "beds",
+			since: &[
+				(Version::V1_14, Some(&[
+					1756, 341, 385, 438, 680, 998, 1020, 1171, 1193, 1222, 1272, 1438, 1529, 1709, 2266,
+					2320,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bee_attractive",
+			since: &[
+				(Version::V1_21_4, Some(&[
+					702, 1436, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+					2065, 1218, 1516, 1832, 1557, 932, 931, 1307, 524, 1542, 556, 1951,
+				])),
+				(Version::V1_21_5, Some(&[
+					702, 1436, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+					2065, 1218, 1516, 1832, 1557, 932, 931, 1307, 524, 1542, 556, 1951, 2289, 480,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bee_growables",
+			since: &[
+				(Version::V1_15, Some(&[50, 2075])),
+				(Version::V1_17, Some(&[50, 2075, 504, 505])),
+			],
+		},
+		TagHistory {
+			name: "beehives",
+			since: &[(Version::V1_15, Some(&[308, 310]))],
+		},
+		TagHistory {
+			name: "beneath_bamboo_podzol_replaceable",
+			since: &[(Version::V26_1, Some(&[166]))],
+		},
+		TagHistory {
+			name: "beneath_tree_podzol_replaceable",
+			since: &[(Version::V26_1, Some(&[166]))],
+		},
+		TagHistory {
+			name: "big_dripleaf_placeable",
+			since: &[
+				(Version::V1_18, Some(&[153, 57, 895])),
+				(Version::V1_21_5, Some(&[153, 895, 803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "birch_logs",
+			since: &[(Version::V1_13, Some(&[327, 338, 2018, 2019]))],
+		},
+		TagHistory {
+			name: "blocks_dolphin_jump",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "blocks_fluid_flow",
+			since: &[(Version::V26_3, Some(&[20, 4]))],
+		},
+		TagHistory {
+			name: "blocks_lava_fire_spread",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "blocks_motion",
+			since: &[(Version::V26_3, Some(&[21, 111]))],
+		},
+		TagHistory {
+			name: "blocks_motion_in_heightmap",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "blocks_motion_in_heightmap_no_leaves",
+			since: &[(Version::V26_3, Some(&[21]))],
+		},
+		TagHistory {
+			name: "blocks_motion_no_leaves",
+			since: &[
+				(Version::V26_3, Some(&[
+					3, 30, 13, 148, 109, 25, 113, 17, 211, 14, 27, 189, 78, 36, 38, 41, 42, 137, 72, 71,
+					199, 45, 135, 114, 12, 207, 159, 152, 59, 191, 129, 157, 80, 57, 142, 86, 161, 6,
+					2280, 1453, 1286, 1185, 2335, 1236, 1544, 1012, 1207, 694, 1723, 402, 455, 1034,
+					1783, 355, 2281, 1454, 1287, 1186, 2336, 1237, 1545, 1013, 1208, 695, 1724, 403,
+					456, 1035, 1784, 356, 672, 886, 2254, 1477, 2192, 2206, 2237, 2222, 542, 875, 2243,
+					1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234, 2219, 607,
+					878, 2246, 1469, 2184, 2198, 2229, 2214, 751, 734, 738, 743, 747, 1346, 1555, 481,
+					2129, 816, 749, 732, 736, 741, 745, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 592, 273, 314, 245, 1155, 1321, 1893, 1851, 1984, 990, 1606, 799, 1603, 248,
+					1573, 579, 282, 306, 996, 2069, 1308, 1352, 1950, 2261, 957, 1152, 806, 1837, 550,
+					677, 1403, 1982, 1552, 968, 1099, 434, 2099, 414, 540, 1337, 1426, 1941, 642, 537,
+					788, 639, 895, 952, 1918, 479, 567, 1122, 1401, 1934, 1936, 301, 1576, 966, 499,
+					1118, 1486, 1351, 1091, 1087, 1092, 1090, 1088, 1086, 453, 1770, 1356, 959, 1704,
+					1322, 1802, 1807, 549, 1380, 840, 429, 846, 848, 811, 1793, 854, 836, 588, 305,
+					2105, 730, 1792, 1063, 1735, 547, 1737, 822, 1890, 300, 1690, 1693, 726, 1853, 1054,
+					571, 1777, 548, 675, 1911, 1908, 1902, 1905, 1730, 1731, 852, 804, 1801, 508, 1294,
+					1386, 1774, 412, 1425, 817, 1914, 1260, 299, 1900, 367, 498, 921, 1041, 1167, 1899,
+					1999, 492, 1931, 2163, 2175, 656, 1870, 2049, 1121, 2089, 2090, 591, 2086, 308, 310,
+					1061, 1062, 1390, 247, 670, 1824, 1245, 362, 1577, 1581, 636, 546, 956, 544, 635,
+					1736, 244, 469, 2120, 1613, 554, 2124, 555, 2053, 1643, 1609, 2057, 553, 558, 1595,
+					562, 541, 482, 2097, 1848, 487, 1846, 1847, 1850, 820, 1335, 1347, 758, 575, 1599,
+					774, 762, 543, 633, 634, 1089, 1901, 1752, 1749, 1751, 1430, 2141, 1515, 1799, 752,
+					638, 2106, 2140, 1489, 2003,
+				])),
+				(Version::V26_4, Some(&[
+					3, 30, 13, 148, 109, 25, 113, 17, 211, 14, 27, 189, 78, 36, 38, 41, 42, 137, 72, 71,
+					199, 45, 135, 114, 12, 207, 159, 152, 59, 191, 129, 157, 80, 57, 142, 86, 161, 6,
+					2280, 1453, 1286, 1185, 2335, 1236, 1544, 1012, 1207, 694, 1723, 402, 455, 1034,
+					1783, 355, 2281, 1454, 1287, 1186, 2336, 1237, 1545, 1013, 1208, 695, 1724, 403,
+					456, 1035, 1784, 356, 672, 886, 2254, 1477, 2192, 2206, 2237, 2222, 542, 875, 2243,
+					1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234, 2219, 607,
+					878, 2246, 1469, 2184, 2198, 2229, 2214, 751, 734, 738, 743, 747, 1346, 1555, 481,
+					2129, 816, 749, 732, 736, 741, 745, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 592, 273, 314, 245, 1155, 1321, 1893, 1851, 1984, 990, 1606, 799, 1603, 248,
+					1573, 579, 282, 306, 996, 2069, 1308, 1352, 1950, 2261, 957, 1152, 806, 1837, 550,
+					677, 1403, 1982, 1552, 968, 1099, 434, 2099, 414, 540, 1337, 1426, 1941, 642, 537,
+					788, 639, 895, 952, 1918, 479, 567, 1122, 1401, 1934, 1936, 301, 1576, 966, 499,
+					1118, 1486, 1351, 1091, 1087, 1092, 1090, 1088, 1086, 453, 1770, 1356, 959, 1704,
+					1322, 1802, 1807, 549, 1380, 840, 429, 846, 848, 811, 1793, 854, 836, 588, 305,
+					2105, 730, 1792, 1063, 1735, 547, 1737, 822, 1890, 300, 1690, 1693, 726, 1853, 1054,
+					571, 1777, 548, 675, 1911, 1908, 1902, 1905, 1730, 1731, 852, 804, 1801, 508, 1294,
+					1386, 1774, 412, 1425, 817, 1914, 1260, 299, 1900, 367, 498, 921, 1041, 1167, 1899,
+					1999, 492, 1931, 2163, 2175, 656, 1870, 2049, 1121, 2089, 2090, 591, 2086, 308, 310,
+					1061, 1062, 1390, 247, 670, 1824, 1245, 362, 1577, 1581, 636, 546, 956, 544, 635,
+					1736, 244, 469, 2120, 1613, 554, 2124, 555, 2053, 1643, 1609, 2057, 553, 558, 1595,
+					562, 541, 482, 2097, 1848, 487, 1846, 1847, 1850, 820, 1335, 1347, 758, 575, 1599,
+					774, 762, 543, 633, 634, 1089, 1901, 1752, 1749, 1751, 1430, 2141, 1515, 1799, 752,
+					638, 2106, 2140, 1489, 2003, 1922, 483, 1587, 1591, 551,
+				])),
+			],
+		},
+		TagHistory {
+			name: "blocks_wind_charge_explosions",
+			since: &[(Version::V1_21_1, Some(&[300, 306]))],
+		},
+		TagHistory {
+			name: "buttons",
+			since: &[
+				(Version::V1_13, Some(&[203, 1990])),
+				(Version::V1_16, Some(&[203, 1990, 1582])),
+				(Version::V1_20, Some(&[203, 162])),
+			],
+		},
+		TagHistory {
+			name: "camel_sand_step_sound_blocks",
+			since: &[
+				(Version::V1_20_2, Some(&[142, 37])),
+				(Version::V26_2, Some(&[142, 38])),
+			],
+		},
+		TagHistory {
+			name: "camels_spawnable_on",
+			since: &[(Version::V1_21_5, Some(&[142]))],
+		},
+		TagHistory {
+			name: "campfires",
+			since: &[(Version::V1_16, Some(&[492, 1931]))],
+		},
+		TagHistory {
+			name: "can_glide_through",
+			since: &[(Version::V1_21_11, Some(&[2146, 2133, 2134, 2259, 2260, 28]))],
+		},
+		TagHistory {
+			name: "candle_cakes",
+			since: &[
+				(Version::V1_17, Some(&[
+					494, 2269, 1441, 1275, 1174, 2323, 1225, 1532, 1001, 1196, 683, 1712, 388, 441,
+					1023, 1759, 344,
+				])),
+			],
+		},
+		TagHistory {
+			name: "candles",
+			since: &[
+				(Version::V1_17, Some(&[
+					493, 2268, 1440, 1274, 1173, 2322, 1224, 1531, 1000, 1195, 682, 1711, 387, 440,
+					1022, 1758, 343,
+				])),
+			],
+		},
+		TagHistory {
+			name: "cannot_place_basalt_pillar_on",
+			since: &[(Version::V26_3, Some(&[1157, 306, 1294, 1934, 1380, 1376, 1378, 1385, 537, 1941]))],
+		},
+		TagHistory {
+			name: "cannot_replace_below_tree_trunk",
+			since: &[(Version::V26_1, Some(&[57, 121, 119, 1568]))],
+		},
+		TagHistory {
+			name: "cannot_support_kelp",
+			since: &[(Version::V26_1, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "cannot_support_seagrass",
+			since: &[(Version::V26_1, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "cannot_support_snow_layer",
+			since: &[
+				(Version::V26_1, Some(&[1074, 1481, 300])),
+				(Version::V26_4, Some(&[1074, 300])),
+			],
+		},
+		TagHistory {
+			name: "carpets",
+			since: &[
+				(Version::V1_13, Some(&[
+					2270, 1442, 1276, 1175, 2324, 1226, 1533, 1002, 1197, 684, 1713, 389, 442, 1024,
+					1760, 345,
+				])),
+				(Version::V1_19, None),
+			],
+		},
+		TagHistory {
+			name: "cat_does_not_teleport_to",
+			since: &[(Version::V26_3, Some(&[51]))],
+		},
+		TagHistory {
+			name: "cats_can_lie_on",
+			since: &[(Version::V26_3, Some(&[17]))],
+		},
+		TagHistory {
+			name: "cats_can_sit_on",
+			since: &[(Version::V26_3, Some(&[952, 537, 17]))],
+		},
+		TagHistory {
+			name: "cauldrons",
+			since: &[(Version::V1_17, Some(&[501, 2180, 1158, 1685]))],
+		},
+		TagHistory {
+			name: "causes_continuous_geyser_eruptions",
+			since: &[(Version::V26_2, Some(&[1157]))],
+		},
+		TagHistory {
+			name: "causes_periodic_geyser_eruptions",
+			since: &[(Version::V26_2, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "causes_suffocation",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "cave_vines",
+			since: &[(Version::V1_17, Some(&[505, 504]))],
+		},
+		TagHistory {
+			name: "ceiling_hanging_signs",
+			since: &[
+				(Version::V1_20, Some(&[1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280])),
+				(Version::V1_21_4, Some(&[
+					1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280, 1497,
+				])),
+				(Version::V26_3, Some(&[
+					1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280, 1497, 1626,
+				])),
+			],
+		},
+		TagHistory {
+			name: "chains",
+			since: &[(Version::V1_21_9, Some(&[1101, 608, 2185, 879, 2199, 2247, 2230, 1470, 2215]))],
+		},
+		TagHistory {
+			name: "cherry_logs",
+			since: &[(Version::V1_20, Some(&[525, 536, 2020, 2021]))],
+		},
+		TagHistory {
+			name: "climbable",
+			since: &[
+				(Version::V1_16, Some(&[1150, 2146, 1844, 2259, 2260, 2133, 2134])),
+				(Version::V1_17, Some(&[1150, 2146, 1844, 2259, 2260, 2133, 2134, 504, 505])),
+			],
+		},
+		TagHistory {
+			name: "coal_ores",
+			since: &[(Version::V1_17, Some(&[572, 763]))],
+		},
+		TagHistory {
+			name: "combination_step_sound_blocks",
+			since: &[
+				(Version::V1_20, Some(&[212, 1336, 1917, 1384, 2166, 659])),
+				(Version::V1_21_4, Some(&[212, 1336, 1917, 1384, 2166, 659, 1490, 1808])),
+			],
+		},
+		TagHistory {
+			name: "completes_find_tree_tutorial",
+			since: &[(Version::V1_19, Some(&[114, 111, 201]))],
+		},
+		TagHistory {
+			name: "concrete",
+			since: &[
+				(Version::V26_2, Some(&[
+					2271, 1443, 1277, 1176, 2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025,
+					1761, 346,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_powder",
+			since: &[
+				(Version::V1_20_2, Some(&[
+					2272, 1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026,
+					1762, 347,
+				])),
+				(Version::V26_2, None),
+			],
+		},
+		TagHistory {
+			name: "concrete_powders",
+			since: &[
+				(Version::V26_2, Some(&[
+					2272, 1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026,
+					1762, 347,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_slabs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2273, 1445, 1279, 1178, 2327, 1229, 1536, 1005, 1200, 687, 1716, 392, 445, 1027,
+					1763, 348,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_stairs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2274, 1446, 1280, 1179, 2328, 1230, 1537, 1006, 1201, 688, 1717, 393, 446, 1028,
+					1764, 349,
+				])),
+			],
+		},
+		TagHistory {
+			name: "conduit_effect_block",
+			since: &[(Version::V26_3, Some(&[1690, 1693, 1853, 726]))],
+		},
+		TagHistory {
+			name: "convertable_to_mud",
+			since: &[
+				(Version::V1_19, Some(&[803, 573, 1831])),
+				(Version::V26_3, None),
+			],
+		},
+		TagHistory {
+			name: "convertible_to_mud",
+			since: &[(Version::V26_3, Some(&[803, 573, 1831]))],
+		},
+		TagHistory {
+			name: "copper",
+			since: &[(Version::V1_21_9, Some(&[605, 876, 2244, 1467, 2183, 2196, 2227, 2212]))],
+		},
+		TagHistory {
+			name: "copper_chests",
+			since: &[(Version::V1_21_9, Some(&[609, 880, 2248, 1471, 2186, 2200, 2231, 2216]))],
+		},
+		TagHistory {
+			name: "copper_golem_statues",
+			since: &[(Version::V1_21_9, Some(&[613, 882, 2250, 1473, 2188, 2202, 2233, 2218]))],
+		},
+		TagHistory {
+			name: "copper_ores",
+			since: &[(Version::V1_17, Some(&[621, 764]))],
+		},
+		TagHistory {
+			name: "coral_blocks",
+			since: &[(Version::V1_13, Some(&[2117, 421, 465, 907, 1065]))],
+		},
+		TagHistory {
+			name: "coral_plants",
+			since: &[(Version::V1_13_1, Some(&[2116, 420, 464, 906, 1064]))],
+		},
+		TagHistory {
+			name: "corals",
+			since: &[
+				(Version::V1_13, Some(&[2116, 420, 464, 906, 1064, 2118, 422, 466, 908, 1066])),
+				(Version::V1_13_1, Some(&[46, 2118, 422, 466, 908, 1066])),
+			],
+		},
+		TagHistory {
+			name: "crimson_stems",
+			since: &[(Version::V1_16, Some(&[664, 2023, 655, 2022]))],
+		},
+		TagHistory {
+			name: "crops",
+			since: &[
+				(Version::V1_15, Some(&[313, 497, 1642, 2262, 1324, 1706])),
+				(Version::V1_20, Some(&[313, 497, 1642, 2262, 1324, 1706, 2102, 1556])),
+			],
+		},
+		TagHistory {
+			name: "crystal_sound_blocks",
+			since: &[(Version::V1_17, Some(&[244, 469]))],
+		},
+		TagHistory {
+			name: "cushion_uses_collision_shape",
+			since: &[(Version::V26_3, Some(&[27, 1063, 591]))],
+		},
+		TagHistory {
+			name: "dampens_vibrations",
+			since: &[
+				(Version::V1_19, Some(&[211, 212])),
+				(Version::V26_3, Some(&[211, 212, 213, 214])),
+			],
+		},
+		TagHistory {
+			name: "dangerous_for_teleportation",
+			since: &[
+				(Version::V26_3, Some(&[
+					903, 1932, 1158, 492, 1931, 479, 1294, 2075, 2299, 1569, 1684,
+				])),
+				(Version::V26_4, Some(&[
+					903, 1932, 1158, 492, 1931, 479, 1294, 2075, 2299, 1569, 1684, 2062, 1079,
+				])),
+			],
+		},
+		TagHistory {
+			name: "dark_oak_logs",
+			since: &[(Version::V1_13, Some(&[714, 725, 2024, 2025]))],
+		},
+		TagHistory {
+			name: "dead_bush_may_place_on",
+			since: &[
+				(Version::V1_19, Some(&[142, 189, 57])),
+				(Version::V1_21_5, None),
+			],
+		},
+		TagHistory {
+			name: "deepslate_ore_replaceables",
+			since: &[
+				(Version::V1_17, Some(&[758, 2120])),
+				(Version::V26_3, Some(&[758])),
+			],
+		},
+		TagHistory {
+			name: "default_immune_to",
+			since: &[(Version::V26_2, Some(&[]))],
+		},
+		TagHistory {
+			name: "diamond_ores",
+			since: &[(Version::V1_17, Some(&[794, 765]))],
+		},
+		TagHistory {
+			name: "dirt",
+			since: &[
+				(Version::V1_17, Some(&[803, 995, 1568, 573, 1374, 1831, 1335])),
+				(Version::V1_19, Some(&[803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352])),
+				(Version::V1_21_4, Some(&[803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352, 1489])),
+				(Version::V26_1, Some(&[803, 573, 1831])),
+			],
+		},
+		TagHistory {
+			name: "dirt_like",
+			since: &[
+				(Version::V1_14, Some(&[803, 995, 1568, 573, 1374])),
+				(Version::V1_15, None),
+			],
+		},
+		TagHistory {
+			name: "does_not_block_hoppers",
+			since: &[(Version::V1_20_5, Some(&[18]))],
+		},
+		TagHistory {
+			name: "doors",
+			since: &[
+				(Version::V1_13, Some(&[204, 1103])),
+				(Version::V1_21_1, Some(&[204, 1103, 611, 881, 2249, 1472, 2187, 2201, 2232, 2217])),
+			],
+		},
+		TagHistory {
+			name: "dragon_immune",
+			since: &[
+				(Version::V1_14, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1426, 848, 1098,
+				])),
+				(Version::V1_16, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1426, 848, 1098, 670,
+					1824,
+				])),
+				(Version::V1_19, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1426, 848, 1098, 670,
+					1824, 1799,
+				])),
+				(Version::V1_21_5, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1426, 848, 1098, 670,
+					1824, 1799, 2089, 2090,
+				])),
+			],
+		},
+		TagHistory {
+			name: "dragon_transparent",
+			since: &[(Version::V1_19, Some(&[1169, 73]))],
+		},
+		TagHistory {
+			name: "dripstone_replaceable_blocks",
+			since: &[
+				(Version::V1_17, Some(&[16, 803])),
+				(Version::V1_18_2, Some(&[16])),
+			],
+		},
+		TagHistory {
+			name: "dry_vegetation_may_place_on",
+			since: &[
+				(Version::V1_21_5, Some(&[142, 189, 57, 895])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "edible_for_sheep",
+			since: &[(Version::V1_21_5, Some(&[1868, 1867, 2083, 898]))],
+		},
+		TagHistory {
+			name: "emerald_ores",
+			since: &[(Version::V1_17, Some(&[837, 766]))],
+		},
+		TagHistory {
+			name: "enables_bubble_column_drag_down",
+			since: &[(Version::V26_1, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "enables_bubble_column_push_up",
+			since: &[(Version::V26_1, Some(&[1934]))],
+		},
+		TagHistory {
+			name: "enchantment_power_provider",
+			since: &[(Version::V1_20, Some(&[414]))],
+		},
+		TagHistory {
+			name: "enchantment_power_transmitter",
+			since: &[(Version::V1_20, Some(&[141]))],
+		},
+		TagHistory {
+			name: "enderman_does_not_teleport_to",
+			since: &[(Version::V26_3, Some(&[51, 306]))],
+		},
+		TagHistory {
+			name: "enderman_holdable",
+			since: &[
+				(Version::V1_13, Some(&[
+					995, 803, 573, 1568, 1836, 1776, 996, 702, 1639, 400, 243, 269, 1786, 1456, 2283,
+					1547, 1465, 452, 1769, 2099, 479, 567, 1704, 499, 1322, 1374, 1401,
+				])),
+				(Version::V1_14, Some(&[
+					995, 803, 573, 1568, 1836, 1776, 996, 452, 1769, 2099, 479, 567, 1704, 499, 1322,
+					1374, 1401, 154,
+				])),
+				(Version::V1_16, Some(&[
+					995, 803, 573, 1568, 1836, 1776, 996, 452, 1769, 2099, 479, 567, 1704, 499, 1322,
+					1374, 154, 653, 656, 659, 2159, 2163, 2166,
+				])),
+				(Version::V1_17, Some(&[
+					1836, 1776, 996, 452, 1769, 2099, 479, 567, 1704, 499, 1322, 154, 653, 656, 659,
+					2159, 2163, 2166, 57,
+				])),
+				(Version::V1_21_5, Some(&[
+					1836, 1776, 996, 452, 1769, 2099, 479, 567, 1704, 499, 1322, 154, 653, 656, 659,
+					2159, 2163, 2166, 57, 480,
+				])),
+				(Version::V26_1, Some(&[
+					1836, 1776, 996, 452, 1769, 2099, 479, 567, 1704, 499, 1322, 154, 653, 656, 659,
+					2159, 2163, 2166, 57, 480, 121, 119, 80,
+				])),
+			],
+		},
+		TagHistory {
+			name: "entities_can_teleport_to",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "face_occluding_ice_blocks",
+			since: &[(Version::V26_4, Some(&[1074, 436, 948]))],
+		},
+		TagHistory {
+			name: "fall_damage_resetting",
+			since: &[(Version::V1_18_2, Some(&[34, 2075, 583]))],
+		},
+		TagHistory {
+			name: "features_cannot_replace",
+			since: &[
+				(Version::V1_17, Some(&[306, 1941, 537, 846])),
+				(Version::V1_19, Some(&[306, 1941, 537, 846, 1799])),
+				(Version::V1_21_1, Some(&[306, 1941, 537, 846, 1799, 2106, 2140])),
+			],
+		},
+		TagHistory {
+			name: "fence_gates",
+			since: &[
+				(Version::V1_16, Some(&[222, 323, 711, 1129, 1410, 1957, 651, 2157])),
+				(Version::V1_19, Some(&[222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301])),
+				(Version::V1_20, Some(&[222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521])),
+				(Version::V1_21_4, Some(&[
+					222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521, 1496,
+				])),
+				(Version::V26_3, Some(&[
+					222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521, 1496, 1625,
+				])),
+			],
+		},
+		TagHistory {
+			name: "fences",
+			since: &[(Version::V1_14, Some(&[205, 1376]))],
+		},
+		TagHistory {
+			name: "fire",
+			since: &[(Version::V1_16, Some(&[903, 1932]))],
+		},
+		TagHistory {
+			name: "flower_pots",
+			since: &[
+				(Version::V1_13, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653,
+				])),
+				(Version::V1_14, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649,
+				])),
+				(Version::V1_16, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681,
+				])),
+				(Version::V1_17, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663,
+				])),
+				(Version::V1_19, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663, 1667,
+				])),
+				(Version::V1_20, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663, 1667, 1654, 1679,
+				])),
+				(Version::V1_21_4, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663, 1667, 1654, 1679, 1669, 1655, 1672,
+				])),
+				(Version::V26_1, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663, 1667, 1654, 1679, 1669, 1655, 1672, 1664,
+				])),
+				(Version::V26_3, Some(&[
+					930, 1675, 1651, 1646, 1648, 1677, 1670, 1682, 1673, 1671, 1659, 1668, 1678, 1650,
+					1665, 1645, 1660, 1676, 1652, 1661, 1662, 1653, 1656, 1666, 1683, 1649, 1657, 1680,
+					1658, 1681, 1647, 1663, 1667, 1654, 1679, 1669, 1655, 1672, 1664, 1674,
+				])),
+			],
+		},
+		TagHistory {
+			name: "flowers",
+			since: &[
+				(Version::V1_15, Some(&[154, 188])),
+				(Version::V1_17, Some(&[154, 188, 932, 931])),
+				(Version::V1_19, Some(&[154, 188, 932, 931, 1307])),
+				(Version::V1_20, Some(&[154, 188, 932, 931, 1307, 524, 1542])),
+				(Version::V1_20_2, Some(&[154, 188, 932, 931, 1307, 524, 1542, 556, 1951])),
+				(Version::V1_21_4, Some(&[
+					154, 932, 931, 1307, 524, 1542, 556, 1951, 2065, 1218, 1516, 1832, 1557,
+				])),
+				(Version::V1_21_5, Some(&[
+					154, 932, 931, 1307, 524, 1542, 556, 1951, 2065, 1218, 1516, 1832, 1557, 2289, 480,
+				])),
+			],
+		},
+		TagHistory {
+			name: "forest_rock_can_place_on",
+			since: &[(Version::V26_1, Some(&[166, 16]))],
+		},
+		TagHistory {
+			name: "fox_immune_to",
+			since: &[(Version::V26_2, Some(&[2075]))],
+		},
+		TagHistory {
+			name: "foxes_spawnable_on",
+			since: &[(Version::V1_18, Some(&[995, 1917, 1918, 1568, 573]))],
+		},
+		TagHistory {
+			name: "frog_prefer_jump_to",
+			since: &[(Version::V1_19, Some(&[1220, 315]))],
+		},
+		TagHistory {
+			name: "frogs_spawnable_on",
+			since: &[(Version::V1_19, Some(&[995, 1347, 1308, 1352]))],
+		},
+		TagHistory {
+			name: "geode_invalid_blocks",
+			since: &[(Version::V1_17, Some(&[306, 2177, 1157, 1074, 1481, 399]))],
+		},
+		TagHistory {
+			name: "glazed_terracotta",
+			since: &[
+				(Version::V26_2, Some(&[
+					2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009, 1204, 691, 1720, 397, 450, 1031,
+					1767, 352,
+				])),
+			],
+		},
+		TagHistory {
+			name: "goats_spawnable_on",
+			since: &[
+				(Version::V1_18, Some(&[1984, 1917, 1684, 1918, 1481, 996])),
+				(Version::V1_18_2, Some(&[1984, 1917, 1918, 1481, 996])),
+				(Version::V1_19_4, Some(&[1984, 1917, 1918, 1481, 996, 5])),
+			],
+		},
+		TagHistory {
+			name: "gold_ores",
+			since: &[
+				(Version::V1_16, Some(&[971, 1381])),
+				(Version::V1_17, Some(&[971, 1381, 767])),
+			],
+		},
+		TagHistory {
+			name: "grass_blocks",
+			since: &[(Version::V26_1, Some(&[995, 1568, 1374]))],
+		},
+		TagHistory {
+			name: "grows_crops",
+			since: &[(Version::V26_1, Some(&[895]))],
+		},
+		TagHistory {
+			name: "guarded_by_piglins",
+			since: &[
+				(Version::V1_16, Some(&[968, 299, 537, 854, 956, 2105, 148, 79])),
+				(Version::V1_17, Some(&[968, 299, 537, 854, 956, 2105, 148, 79, 1751])),
+				(Version::V1_21_9, Some(&[968, 299, 537, 854, 956, 2105, 148, 79, 1751, 42])),
+			],
+		},
+		TagHistory {
+			name: "happy_ghast_avoids",
+			since: &[
+				(Version::V1_21_6, Some(&[2075, 479, 2299, 1294, 903, 1569])),
+				(Version::V26_2, Some(&[2075, 479, 2299, 1294, 903, 157])),
+			],
+		},
+		TagHistory {
+			name: "height_specific_ore_replaceables",
+			since: &[(Version::V26_3, Some(&[2120]))],
+		},
+		TagHistory {
+			name: "hoglin_repellents",
+			since: &[(Version::V1_16, Some(&[2159, 1680, 1382, 1824]))],
+		},
+		TagHistory {
+			name: "huge_brown_mushroom_can_place_on",
+			since: &[(Version::V26_1, Some(&[166, 1374, 1568, 656, 2163]))],
+		},
+		TagHistory {
+			name: "huge_red_mushroom_can_place_on",
+			since: &[(Version::V26_1, Some(&[166, 1374, 1568, 656, 2163]))],
+		},
+		TagHistory {
+			name: "ice",
+			since: &[
+				(Version::V1_13, Some(&[1074, 1481, 399, 948])),
+				(Version::V26_4, Some(&[1074, 1481, 399, 948, 1485, 545, 436])),
+			],
+		},
+		TagHistory {
+			name: "ice_cave_ore_replaceables",
+			since: &[(Version::V26_4, Some(&[482, 1481]))],
+		},
+		TagHistory {
+			name: "ice_crevasse_replaceables",
+			since: &[(Version::V26_4, Some(&[163, 54, 84, 87]))],
+		},
+		TagHistory {
+			name: "ice_melts_when_destroyed_above",
+			since: &[(Version::V26_3, Some(&[20]))],
+		},
+		TagHistory {
+			name: "ice_spike_replaceable",
+			since: &[(Version::V26_1, Some(&[166, 1918, 1074]))],
+		},
+		TagHistory {
+			name: "impermeable",
+			since: &[
+				(Version::V1_13, Some(&[
+					957, 2280, 1453, 1286, 1185, 2335, 1236, 1544, 1012, 1207, 694, 1723, 402, 455,
+					1034, 1783, 355,
+				])),
+				(Version::V1_17, Some(&[
+					957, 2280, 1453, 1286, 1185, 2335, 1236, 1544, 1012, 1207, 694, 1723, 402, 455,
+					1034, 1783, 355, 2097,
+				])),
+				(Version::V1_21_9, Some(&[
+					957, 2280, 1453, 1286, 1185, 2335, 1236, 1544, 1012, 1207, 694, 1723, 402, 455,
+					1034, 1783, 355, 2097, 300,
+				])),
+			],
+		},
+		TagHistory {
+			name: "incorrect_for_copper_tool",
+			since: &[(Version::V1_21_9, Some(&[123, 124]))],
+		},
+		TagHistory {
+			name: "incorrect_for_diamond_tool",
+			since: &[(Version::V1_20_5, Some(&[]))],
+		},
+		TagHistory {
+			name: "incorrect_for_gold_tool",
+			since: &[(Version::V1_20_5, Some(&[123, 124, 125]))],
+		},
+		TagHistory {
+			name: "incorrect_for_iron_tool",
+			since: &[(Version::V1_20_5, Some(&[123]))],
+		},
+		TagHistory {
+			name: "incorrect_for_netherite_tool",
+			since: &[(Version::V1_20_5, Some(&[]))],
+		},
+		TagHistory {
+			name: "incorrect_for_stone_tool",
+			since: &[(Version::V1_20_5, Some(&[123, 124]))],
+		},
+		TagHistory {
+			name: "incorrect_for_wooden_tool",
+			since: &[(Version::V1_20_5, Some(&[123, 124, 125]))],
+		},
+		TagHistory {
+			name: "infiniburn_end",
+			since: &[(Version::V1_16, Some(&[89, 306]))],
+		},
+		TagHistory {
+			name: "infiniburn_nether",
+			since: &[(Version::V1_16, Some(&[89]))],
+		},
+		TagHistory {
+			name: "infiniburn_overworld",
+			since: &[(Version::V1_16, Some(&[1401, 1294]))],
+		},
+		TagHistory {
+			name: "inside_step_sound_blocks",
+			since: &[
+				(Version::V1_17, Some(&[1917, 1684])),
+				(Version::V1_19, Some(&[1917, 1684, 1851])),
+				(Version::V1_19_3, Some(&[
+					1917, 1684, 1851, 1220, 1384, 2166, 659, 964, 1893, 1336, 212,
+				])),
+				(Version::V1_20, Some(&[1684, 1851, 964, 1220, 1893, 1542])),
+				(Version::V1_21_5, Some(&[1684, 1851, 964, 1220, 1893, 1542, 2289, 1159])),
+			],
+		},
+		TagHistory {
+			name: "invalid_spawn_inside",
+			since: &[(Version::V1_19_3, Some(&[845, 842]))],
+		},
+		TagHistory {
+			name: "iron_ores",
+			since: &[(Version::V1_17, Some(&[1110, 768]))],
+		},
+		TagHistory {
+			name: "jukebox_containers",
+			since: &[(Version::V26_4, Some(&[537, 2105, 609, 880, 2248, 1471, 2186, 2200, 2231, 2216]))],
+		},
+		TagHistory {
+			name: "jungle_logs",
+			since: &[(Version::V1_13, Some(&[1132, 1144, 2026, 2027]))],
+		},
+		TagHistory {
+			name: "lanterns",
+			since: &[(Version::V1_21_9, Some(&[1151, 1933, 618, 2190, 884, 2204, 2252, 2235, 1475, 2220]))],
+		},
+		TagHistory {
+			name: "lapis_ores",
+			since: &[(Version::V1_17, Some(&[1154, 769]))],
+		},
+		TagHistory {
+			name: "large_icicle_replaceable",
+			since: &[(Version::V26_4, Some(&[482, 1984, 758, 1481]))],
+		},
+		TagHistory {
+			name: "lava_pool_stone_cannot_replace",
+			since: &[(Version::V1_18, Some(&[70, 111, 114]))],
+		},
+		TagHistory {
+			name: "lava_pool_stone_replaceables",
+			since: &[
+				(Version::V1_17, Some(&[70, 111])),
+				(Version::V1_17_1, Some(&[70, 111, 114])),
+				(Version::V1_18, None),
+			],
+		},
+		TagHistory {
+			name: "leaves",
+			since: &[
+				(Version::V1_13, Some(&[1131, 1412, 1959, 713, 224, 326])),
+				(Version::V1_17, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932])),
+				(Version::V1_19, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303])),
+				(Version::V1_20, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524])),
+				(Version::V1_21_4, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524, 1498])),
+				(Version::V26_3, Some(&[
+					1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524, 1498, 1775, 1451, 2333,
+				])),
+			],
+		},
+		TagHistory {
+			name: "lightning_rods",
+			since: &[(Version::V1_21_9, Some(&[1216, 889, 2257, 1480, 2210, 2209, 2240, 2225]))],
+		},
+		TagHistory {
+			name: "logs",
+			since: &[
+				(Version::V1_13, Some(&[52, 128, 0, 19, 108, 158])),
+				(Version::V1_16, Some(&[115, 49, 200])),
+			],
+		},
+		TagHistory {
+			name: "logs_that_burn",
+			since: &[
+				(Version::V1_16, Some(&[52, 128, 0, 19, 108, 158])),
+				(Version::V1_19, Some(&[52, 128, 0, 19, 108, 158, 117])),
+				(Version::V1_20, Some(&[52, 128, 0, 19, 108, 158, 117, 31])),
+				(Version::V1_21_4, Some(&[52, 128, 0, 19, 108, 158, 117, 31, 131])),
+				(Version::V26_3, Some(&[52, 128, 0, 19, 108, 158, 117, 31, 131, 136])),
+			],
+		},
+		TagHistory {
+			name: "lush_ground_replaceable",
+			since: &[(Version::V1_17, Some(&[120, 567, 996, 1836]))],
+		},
+		TagHistory {
+			name: "maintains_farmland",
+			since: &[
+				(Version::V1_20, Some(&[1706, 263, 1324, 262, 313, 497, 1642, 2102, 2101, 1556, 2262])),
+				(Version::V26_1, Some(&[
+					1706, 263, 1324, 262, 313, 497, 1642, 2102, 2101, 1556, 2262, 1346, 71,
+				])),
+			],
+		},
+		TagHistory {
+			name: "mangrove_logs",
+			since: &[(Version::V1_19, Some(&[1304, 1317, 2028, 2029]))],
+		},
+		TagHistory {
+			name: "mangrove_logs_can_grow_through",
+			since: &[(Version::V1_19, Some(&[1347, 1352, 1308, 1303, 1304, 1307, 1336, 2146]))],
+		},
+		TagHistory {
+			name: "mangrove_roots_can_grow_through",
+			since: &[(Version::V1_19, Some(&[1347, 1352, 1308, 1336, 2146, 1307, 1917]))],
+		},
+		TagHistory {
+			name: "melts_icicle_above",
+			since: &[(Version::V26_4, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "mineable/axe",
+			since: &[
+				(Version::V1_17, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964, 994,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 76, 114, 135, 143, 149, 203, 204, 205, 206,
+					208, 209, 210,
+				])),
+				(Version::V1_18, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964, 994,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 114, 135, 143, 149, 203, 204, 205, 206, 208,
+					209, 210,
+				])),
+				(Version::V1_19, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964, 994,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 114, 135, 143, 149, 203, 204, 205, 206, 208,
+					209, 210, 1308,
+				])),
+				(Version::V1_20, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964, 994,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 114, 135, 143, 149, 203, 204, 205, 206, 208,
+					209, 210, 1308, 3, 282, 283, 284, 12, 540,
+				])),
+				(Version::V1_20_3, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 114, 135, 143, 149, 203, 204, 205, 206, 208,
+					209, 210, 1308, 3, 282, 283, 284, 12, 540, 1868,
+				])),
+				(Version::V1_21_4, Some(&[
+					1403, 262, 263, 265, 273, 299, 308, 310, 313, 316, 315, 414, 453, 452, 492, 497,
+					498, 499, 505, 504, 537, 556, 557, 584, 591, 639, 653, 730, 739, 898, 921, 964,
+					1051, 1118, 1122, 1150, 1156, 1167, 1220, 1260, 1324, 1322, 1356, 1385, 1642, 1706,
+					1704, 1770, 1769, 1844, 1894, 1899, 1931, 1951, 2052, 2075, 2084, 2105, 2134, 2133,
+					2146, 2159, 2260, 2259, 2262, 13, 71, 114, 135, 143, 149, 203, 204, 205, 206, 208,
+					209, 210, 1308, 3, 282, 283, 284, 12, 540, 1868, 642,
+				])),
+				(Version::V1_21_5, Some(&[
+					1403, 273, 299, 308, 310, 316, 315, 414, 453, 492, 498, 499, 537, 556, 557, 584,
+					591, 639, 730, 921, 964, 1118, 1122, 1150, 1167, 1260, 1322, 1356, 1704, 1770, 1899,
+					1931, 2105, 2146, 13, 71, 114, 135, 149, 203, 204, 205, 206, 208, 209, 210, 1308, 3,
+					282, 283, 284, 12, 540, 642,
+				])),
+				(Version::V1_21_9, Some(&[
+					1403, 273, 299, 308, 310, 316, 315, 414, 453, 492, 498, 499, 537, 556, 557, 584,
+					591, 639, 730, 921, 964, 1118, 1122, 1150, 1167, 1260, 1322, 1356, 1704, 1770, 1899,
+					1931, 2105, 2146, 13, 71, 114, 135, 149, 203, 204, 205, 206, 208, 209, 210, 1308, 3,
+					282, 283, 284, 12, 540, 642, 207,
+				])),
+			],
+		},
+		TagHistory {
+			name: "mineable/hoe",
+			since: &[
+				(Version::V1_17, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1131, 1412, 1959, 713, 224, 326, 266,
+					932, 1848, 1335, 1336,
+				])),
+				(Version::V1_19, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1131, 1412, 1959, 713, 224, 326, 266,
+					932, 1848, 1335, 1336, 1303, 1846, 1847, 1851, 1850,
+				])),
+				(Version::V1_20, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1131, 1412, 1959, 713, 224, 326, 266,
+					932, 1848, 1335, 1336, 1303, 1846, 1847, 1851, 1850, 487, 1542, 524,
+				])),
+				(Version::V1_21_4, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1131, 1412, 1959, 713, 224, 326, 266,
+					932, 1848, 1335, 1336, 1303, 1846, 1847, 1851, 1850, 487, 1542, 524, 1498, 1489,
+					1490,
+				])),
+				(Version::V1_21_5, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1848, 1335, 1336, 1846, 1847, 1851,
+					1850, 487, 1489, 1490, 111,
+				])),
+				(Version::V26_3, Some(&[
+					1386, 2175, 1054, 817, 2086, 1870, 1950, 2261, 1848, 1335, 1336, 1846, 1847, 1851,
+					1850, 487, 1489, 1490, 111, 2003,
+				])),
+			],
+		},
+		TagHistory {
+			name: "mineable/pickaxe",
+			since: &[
+				(Version::V1_17, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1990, 1552, 1982, 1555, 245, 1893, 1321, 1155,
+					244, 469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138,
+				])),
+				(Version::V1_18, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1990, 1552, 1982, 1555, 245, 1893, 1321, 1155,
+					244, 469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592,
+				])),
+				(Version::V1_19, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1990, 1552, 1982, 1555, 245, 1893, 1321, 1155,
+					244, 469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351,
+					1349, 1348, 1486,
+				])),
+				(Version::V1_20, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244,
+					469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351,
+					1349, 1348, 1486, 162,
+				])),
+				(Version::V1_21_1, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244,
+					469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351,
+					1349, 1348, 1486, 162, 638, 2125, 2126, 2127, 554, 1613, 1614, 1615, 1616, 2124,
+					2121, 2122, 2123, 555, 542, 875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251,
+					1474, 2189, 2203, 2234, 2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611,
+					881, 2249, 1472, 2187, 2201, 2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236,
+					2221, 1058,
+				])),
+				(Version::V1_21_4, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 1098,
+					507, 432, 1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214,
+					1059, 1792, 1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337,
+					1238, 1546, 1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726,
+					1695, 1692, 728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838,
+					678, 1518, 580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905,
+					1730, 1731, 1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233,
+					1540, 1009, 1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176,
+					2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736,
+					741, 745, 2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742,
+					746, 751, 734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904,
+					992, 250, 1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249,
+					1771, 1574, 800, 1900, 367, 1041, 1999, 314, 1151, 1933, 2163, 656, 1390, 247, 670,
+					1824, 1245, 362, 364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583,
+					544, 635, 1736, 2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672,
+					1479, 2256, 888, 674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237,
+					2206, 2192, 2224, 2239, 2208, 2194, 2223, 2238, 2207, 2193, 1216, 1569, 820, 758,
+					575, 577, 576, 1599, 1601, 1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901,
+					1752, 1749, 1751, 1074, 1481, 399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244,
+					469, 1087, 1086, 1088, 1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351,
+					1349, 1348, 1486, 162, 638, 2125, 2126, 2127, 554, 1613, 1614, 1615, 1616, 2124,
+					2121, 2122, 2123, 555, 542, 875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251,
+					1474, 2189, 2203, 2234, 2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611,
+					881, 2249, 1472, 2187, 2201, 2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236,
+					2221, 1058, 1807, 1804, 1806, 1805, 549,
+				])),
+				(Version::V1_21_9, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 432,
+					1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214, 1059, 1792,
+					1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337, 1238, 1546,
+					1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726, 1695, 1692,
+					728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838, 678, 1518,
+					580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905, 1730, 1731,
+					1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009,
+					1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176, 2325, 1227,
+					1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736, 741, 745,
+					2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742, 746, 751,
+					734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250,
+					1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771,
+					1574, 800, 1900, 367, 1041, 1999, 314, 2163, 656, 1390, 247, 670, 1824, 1245, 362,
+					364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583, 544, 635, 1736,
+					2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672, 1479, 2256, 888,
+					674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237, 2206, 2192, 2224,
+					2239, 2208, 2194, 2223, 2238, 2207, 2193, 1569, 820, 758, 575, 577, 576, 1599, 1601,
+					1600, 774, 772, 771, 762, 760, 759, 543, 633, 634, 1901, 1752, 1749, 1751, 1074,
+					1481, 399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244, 469, 1087, 1086, 1088,
+					1089, 1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351, 1349, 1348, 1486, 162, 638,
+					2125, 2126, 2127, 554, 1613, 1614, 1615, 1616, 2124, 2121, 2122, 2123, 555, 542,
+					875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234,
+					2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611, 881, 2249, 1472, 2187,
+					2201, 2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221, 1058, 1807, 1804,
+					1806, 1805, 549, 42, 43, 113, 109, 30, 14,
+				])),
+				(Version::V26_2, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 432,
+					1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214, 1059, 1792,
+					1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337, 1238, 1546,
+					1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726, 1695, 1692,
+					728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838, 678, 1518,
+					580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905, 1730, 1731,
+					1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009,
+					1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176, 2325, 1227,
+					1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736, 741, 745,
+					2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742, 746, 751,
+					734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250,
+					1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771,
+					1574, 800, 1900, 367, 1041, 1999, 314, 2163, 656, 1390, 247, 670, 1824, 1245, 362,
+					364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583, 544, 635, 1736,
+					2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672, 1479, 2256, 888,
+					674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237, 2206, 2192, 2224,
+					2239, 2208, 2194, 2223, 2238, 2207, 2193, 820, 758, 575, 577, 576, 1599, 1601, 1600,
+					774, 772, 771, 762, 760, 759, 543, 633, 634, 1901, 1752, 1749, 1751, 1074, 1481,
+					399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244, 469, 1087, 1086, 1088, 1089,
+					1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351, 1349, 1348, 1486, 162, 638, 2125,
+					2126, 2127, 554, 1613, 1614, 1615, 1616, 2124, 2121, 2122, 2123, 555, 542, 875,
+					2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234, 2219,
+					607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611, 881, 2249, 1472, 2187, 2201,
+					2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221, 1058, 1807, 1804, 1806,
+					1805, 549, 42, 43, 113, 109, 30, 14, 558, 563, 564, 565, 1595, 1596, 1597, 1598,
+					562, 559, 560, 561, 541, 2053, 1643, 2061, 2063, 2064, 1609, 1610, 1611, 1612, 2057,
+					2054, 2055, 2056, 553, 157,
+				])),
+				(Version::V26_3, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 432,
+					1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214, 1059, 1792,
+					1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337, 1238, 1546,
+					1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726, 1695, 1692,
+					728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838, 678, 1518,
+					580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905, 1730, 1731,
+					1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009,
+					1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176, 2325, 1227,
+					1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736, 741, 745,
+					2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742, 746, 751,
+					734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250,
+					1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771,
+					1574, 800, 1900, 367, 1041, 1999, 314, 2163, 656, 1390, 247, 670, 1824, 1245, 362,
+					364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583, 544, 635, 1736,
+					2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672, 1479, 2256, 888,
+					674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237, 2206, 2192, 2224,
+					2239, 2208, 2194, 2223, 2238, 2207, 2193, 820, 758, 575, 577, 576, 1599, 1601, 1600,
+					774, 772, 771, 762, 760, 759, 543, 633, 634, 1901, 1752, 1749, 1751, 1074, 1481,
+					399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244, 469, 1087, 1086, 1088, 1089,
+					1091, 1090, 1092, 199, 148, 6, 27, 138, 592, 1351, 1349, 1348, 1486, 162, 638, 2125,
+					2126, 2127, 554, 1613, 1614, 1615, 1616, 2124, 2121, 2122, 2123, 555, 542, 875,
+					2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234, 2219,
+					607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611, 881, 2249, 1472, 2187, 2201,
+					2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221, 1058, 1807, 1804, 1806,
+					1805, 549, 42, 43, 113, 109, 30, 14, 558, 563, 564, 565, 1595, 1596, 1597, 1598,
+					562, 559, 560, 561, 541, 2053, 1643, 2061, 2063, 2064, 1609, 1610, 1611, 1612, 2057,
+					2054, 2055, 2056, 553, 157, 2274, 1446, 1280, 1179, 2328, 1230, 1537, 1006, 1201,
+					688, 1717, 393, 446, 1028, 1764, 349, 2273, 1445, 1279, 1178, 2327, 1229, 1536,
+					1005, 1200, 687, 1716, 392, 445, 1027, 1763, 348,
+				])),
+				(Version::V26_4, Some(&[
+					1984, 990, 1606, 799, 1603, 248, 1573, 579, 971, 767, 1110, 768, 572, 763, 1381,
+					1154, 769, 1152, 806, 1837, 550, 677, 968, 1099, 434, 1337, 1426, 1941, 794, 765,
+					788, 952, 581, 1993, 1103, 1794, 770, 1401, 301, 1576, 1989, 1344, 637, 552, 432,
+					1987, 1380, 1376, 1378, 840, 429, 848, 1839, 837, 766, 854, 836, 1214, 1059, 1792,
+					1383, 1063, 1735, 547, 1737, 1739, 822, 2282, 1455, 1288, 1187, 2337, 1238, 1546,
+					1014, 1209, 696, 1725, 404, 457, 1036, 1785, 357, 1115, 1690, 1693, 726, 1695, 1692,
+					728, 1694, 1691, 727, 2088, 571, 1777, 548, 675, 1779, 1995, 1912, 1838, 678, 1518,
+					580, 431, 1986, 1377, 1738, 1778, 676, 1732, 1911, 1908, 1902, 1905, 1730, 1731,
+					1733, 852, 1294, 1774, 412, 1425, 2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009,
+					1204, 691, 1720, 397, 450, 1031, 1767, 352, 2271, 1443, 1277, 1176, 2325, 1227,
+					1534, 1003, 1198, 685, 1714, 390, 443, 1025, 1761, 346, 749, 732, 736, 741, 745,
+					2117, 421, 465, 907, 1065, 748, 731, 735, 740, 744, 750, 733, 737, 742, 746, 751,
+					734, 738, 743, 747, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250,
+					1772, 1575, 801, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771,
+					1574, 800, 1900, 367, 1041, 1999, 314, 2163, 656, 1390, 247, 670, 1824, 1245, 362,
+					364, 363, 1577, 1581, 636, 546, 1578, 1579, 956, 1585, 1584, 1583, 544, 635, 1736,
+					2120, 482, 1467, 2244, 876, 605, 621, 764, 1477, 2254, 886, 672, 1479, 2256, 888,
+					674, 1478, 2255, 887, 673, 2183, 2227, 2196, 2212, 2222, 2237, 2206, 2192, 2224,
+					2239, 2208, 2194, 2223, 2238, 2207, 2193, 820, 758, 575, 577, 576, 1599, 1601, 1600,
+					774, 772, 771, 762, 760, 759, 543, 633, 634, 1901, 1752, 1749, 1751, 1074, 1481,
+					399, 1552, 1982, 1555, 245, 1893, 1321, 1155, 244, 469, 1087, 1086, 1088, 1089,
+					1091, 1090, 1092, 148, 6, 27, 138, 592, 1351, 1349, 1348, 1486, 162, 638, 2125,
+					2126, 2127, 554, 1613, 1614, 1615, 1616, 2124, 2121, 2122, 2123, 555, 542, 875,
+					2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203, 2234, 2219,
+					607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 611, 881, 2249, 1472, 2187, 2201,
+					2232, 2217, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221, 1058, 1807, 1804, 1806,
+					1805, 549, 42, 43, 113, 109, 30, 14, 558, 563, 564, 565, 1595, 1596, 1597, 1598,
+					562, 559, 560, 561, 541, 2053, 1643, 2061, 2063, 2064, 1609, 1610, 1611, 1612, 2057,
+					2054, 2055, 2056, 553, 157, 2274, 1446, 1280, 1179, 2328, 1230, 1537, 1006, 1201,
+					688, 1717, 393, 446, 1028, 1764, 349, 2273, 1445, 1279, 1178, 2327, 1229, 1536,
+					1005, 1200, 687, 1716, 392, 445, 1027, 1763, 348, 1485, 1482, 1483, 545, 582, 1340,
+					433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365, 1580, 1586,
+					578, 1602, 773, 761, 1350, 1484, 1077, 436, 483, 484, 485, 486, 1587, 1592, 1593,
+					1594, 1591, 1588, 1589, 1590, 551,
+				])),
+			],
+		},
+		TagHistory {
+			name: "mineable/shovel",
+			since: &[
+				(Version::V1_17, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 2272,
+					1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026, 1762,
+					347, 1936, 1831,
+				])),
+				(Version::V1_19, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 2272,
+					1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026, 1762,
+					347, 1936, 1831, 1352, 1347,
+				])),
+				(Version::V1_20, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 2272,
+					1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026, 1762,
+					347, 1936, 1831, 1352, 1347, 2070, 2069,
+				])),
+				(Version::V1_20_2, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 1936,
+					1831, 1352, 1347, 2070, 2069, 37,
+				])),
+				(Version::V26_2, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 1936,
+					1831, 1352, 1347, 2070, 2069, 38,
+				])),
+				(Version::V26_4, Some(&[
+					567, 803, 573, 1568, 895, 995, 996, 1374, 1836, 1776, 1918, 1917, 1934, 804, 1936,
+					1831, 1352, 1347, 2070, 2069, 38, 1922, 1919, 1921, 1920,
+				])),
+			],
+		},
+		TagHistory {
+			name: "mob_interactable_doors",
+			since: &[(Version::V1_21_1, Some(&[204, 611, 881, 2249, 1472, 2187, 2201, 2232, 2217]))],
+		},
+		TagHistory {
+			name: "mooshrooms_spawnable_on",
+			since: &[(Version::V1_18, Some(&[1374]))],
+		},
+		TagHistory {
+			name: "moss_blocks",
+			since: &[(Version::V26_1, Some(&[1335, 1489]))],
+		},
+		TagHistory {
+			name: "moss_replaceable",
+			since: &[
+				(Version::V1_17, Some(&[16, 28, 57])),
+				(Version::V26_1, Some(&[16, 28, 57, 121, 119, 80])),
+			],
+		},
+		TagHistory {
+			name: "mud",
+			since: &[(Version::V26_1, Some(&[1347, 1352]))],
+		},
+		TagHistory {
+			name: "mushroom_grow_block",
+			since: &[
+				(Version::V1_16_2, Some(&[1374, 1568, 656, 2163])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "needs_diamond_tool",
+			since: &[(Version::V1_17, Some(&[1426, 670, 1390, 1824, 247]))],
+		},
+		TagHistory {
+			name: "needs_iron_tool",
+			since: &[(Version::V1_17, Some(&[788, 794, 765, 837, 766, 836, 968, 1751, 971, 767, 1794, 770]))],
+		},
+		TagHistory {
+			name: "needs_stone_tool",
+			since: &[
+				(Version::V1_17, Some(&[
+					1099, 1752, 1110, 768, 1152, 1154, 769, 605, 1749, 621, 764, 673, 674, 672, 2244,
+					2255, 2256, 2254, 1467, 1478, 1479, 1477, 876, 887, 888, 886, 2183, 2193, 2194,
+					2192, 2227, 2238, 2239, 2237, 2196, 2207, 2208, 2206, 2212, 2223, 2224, 2222, 1216,
+				])),
+				(Version::V1_21_1, Some(&[
+					1099, 1752, 1110, 768, 1152, 1154, 769, 605, 1749, 621, 764, 673, 674, 672, 2244,
+					2255, 2256, 2254, 1467, 1478, 1479, 1477, 876, 887, 888, 886, 2183, 2193, 2194,
+					2192, 2227, 2238, 2239, 2237, 2196, 2207, 2208, 2206, 2212, 2223, 2224, 2222, 1216,
+					638, 542, 875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203,
+					2234, 2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 627, 885, 2253, 1476,
+					2191, 2205, 2236, 2221, 611, 881, 2249, 1472, 2187, 2201, 2232, 2217,
+				])),
+				(Version::V1_21_4, Some(&[
+					1099, 1752, 1110, 768, 1152, 1154, 769, 605, 1749, 621, 764, 673, 674, 672, 2244,
+					2255, 2256, 2254, 1467, 1478, 1479, 1477, 876, 887, 888, 886, 2183, 2193, 2194,
+					2192, 2227, 2238, 2239, 2237, 2196, 2207, 2208, 2206, 2212, 2223, 2224, 2222, 1216,
+					638, 542, 875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203,
+					2234, 2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 627, 885, 2253, 1476,
+					2191, 2205, 2236, 2221,
+				])),
+				(Version::V1_21_9, Some(&[
+					1099, 1752, 1110, 768, 1152, 1154, 769, 605, 1749, 621, 764, 673, 674, 672, 2244,
+					2255, 2256, 2254, 1467, 1478, 1479, 1477, 876, 887, 888, 886, 2183, 2193, 2194,
+					2192, 2227, 2238, 2239, 2237, 2196, 2207, 2208, 2206, 2212, 2223, 2224, 2222, 638,
+					542, 875, 2243, 1466, 2181, 2195, 2226, 2211, 614, 883, 2251, 1474, 2189, 2203,
+					2234, 2219, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 627, 885, 2253, 1476,
+					2191, 2205, 2236, 2221, 42, 113,
+				])),
+			],
+		},
+		TagHistory {
+			name: "nether_carver_replaceables",
+			since: &[
+				(Version::V1_19, Some(&[16, 15, 57, 127, 201, 1934, 1936])),
+				(Version::V26_1, Some(&[16, 15, 127, 201, 1934, 1936, 166])),
+				(Version::V26_3, None),
+			],
+		},
+		TagHistory {
+			name: "nether_portal_frame",
+			since: &[(Version::V26_3, Some(&[1426]))],
+		},
+		TagHistory {
+			name: "non_flammable_wood",
+			since: &[
+				(Version::V1_16, Some(&[
+					2171, 2039, 2162, 2038, 664, 2023, 655, 2022, 657, 2164, 662, 2169, 658, 2165, 650,
+					2156, 665, 2172, 651, 2157, 663, 2170, 648, 2154, 649, 2155, 661, 2168, 667, 2174,
+				])),
+				(Version::V1_19_3, None),
+			],
+		},
+		TagHistory {
+			name: "nylium",
+			since: &[(Version::V1_16, Some(&[656, 2163]))],
+		},
+		TagHistory {
+			name: "oak_logs",
+			since: &[(Version::V1_13, Some(&[1413, 1424, 2030, 2031]))],
+		},
+		TagHistory {
+			name: "occludes_vibration_signals",
+			since: &[(Version::V1_17, Some(&[211]))],
+		},
+		TagHistory {
+			name: "ores",
+			since: &[(Version::V26_3, Some(&[44, 79, 90, 35, 56, 61, 110, 139, 1383]))],
+		},
+		TagHistory {
+			name: "overrides_mushroom_light_requirement",
+			since: &[(Version::V26_1, Some(&[1374, 1568, 656, 2163]))],
+		},
+		TagHistory {
+			name: "overworld_carver_replaceables",
+			since: &[
+				(Version::V1_19, Some(&[
+					16, 57, 142, 189, 90, 44, 2177, 996, 1837, 1777, 482, 1917, 1481, 1752, 1749,
+				])),
+				(Version::V1_20, Some(&[
+					16, 57, 142, 189, 90, 44, 2177, 996, 1837, 1777, 482, 1917, 1481, 1752, 1749, 2069,
+				])),
+				(Version::V1_21_4, Some(&[
+					16, 57, 142, 189, 90, 44, 2177, 996, 1837, 1777, 482, 1481, 1752, 1749, 2069, 155,
+				])),
+				(Version::V26_1, Some(&[
+					16, 142, 189, 90, 44, 2177, 996, 1837, 1777, 482, 1481, 1752, 1749, 2069, 155, 166,
+				])),
+				(Version::V26_2, Some(&[
+					16, 142, 189, 90, 44, 2177, 996, 1837, 1777, 482, 1481, 1752, 1749, 2069, 155, 166,
+					558, 2053, 1643,
+				])),
+				(Version::V26_3, None),
+			],
+		},
+		TagHistory {
+			name: "overworld_natural_logs",
+			since: &[
+				(Version::V1_19, Some(&[225, 327, 1413, 1132, 1960, 714, 1304])),
+				(Version::V1_20, Some(&[225, 327, 1413, 1132, 1960, 714, 1304, 525])),
+				(Version::V1_21_4, Some(&[225, 327, 1413, 1132, 1960, 714, 1304, 525, 1499])),
+				(Version::V26_3, Some(&[225, 327, 1413, 1132, 1960, 714, 1304, 525, 1499, 1627])),
+			],
+		},
+		TagHistory {
+			name: "pale_oak_logs",
+			since: &[(Version::V1_21_4, Some(&[1499, 1510, 2032, 2033]))],
+		},
+		TagHistory {
+			name: "parrots_spawnable_on",
+			since: &[(Version::V1_18, Some(&[995, 239, 111, 114]))],
+		},
+		TagHistory {
+			name: "pathfinding/avoid_in_air",
+			since: &[(Version::V26_4, Some(&[584]))],
+		},
+		TagHistory {
+			name: "pathfinding/damage_cautious",
+			since: &[(Version::V26_4, Some(&[2299, 157]))],
+		},
+		TagHistory {
+			name: "pathfinding/damaging",
+			since: &[(Version::V26_4, Some(&[479, 2075]))],
+		},
+		TagHistory {
+			name: "pathfinding/drop_down",
+			since: &[(Version::V26_4, Some(&[191, 1220, 315]))],
+		},
+		TagHistory {
+			name: "pathfinding/leaves",
+			since: &[(Version::V26_4, Some(&[111]))],
+		},
+		TagHistory {
+			name: "pathfinding/open",
+			since: &[(Version::V26_4, Some(&[2]))],
+		},
+		TagHistory {
+			name: "pathfinding/powder_snow",
+			since: &[(Version::V26_4, Some(&[1684]))],
+		},
+		TagHistory {
+			name: "pathfinding/rails",
+			since: &[(Version::V26_4, Some(&[138]))],
+		},
+		TagHistory {
+			name: "pathfinding/sticky",
+			since: &[(Version::V26_4, Some(&[1061]))],
+		},
+		TagHistory {
+			name: "piglin_repellents",
+			since: &[(Version::V1_16, Some(&[1932, 1938, 1933, 1939, 1931]))],
+		},
+		TagHistory {
+			name: "planks",
+			since: &[
+				(Version::V1_13, Some(&[1414, 1961, 328, 1133, 226, 715])),
+				(Version::V1_16, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164])),
+				(Version::V1_19, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305])),
+				(Version::V1_20, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526])),
+				(Version::V1_21_4, Some(&[
+					1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526, 1500,
+				])),
+				(Version::V26_3, Some(&[
+					1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526, 1500, 1628,
+				])),
+			],
+		},
+		TagHistory {
+			name: "plays_ambient_desert_block_sounds",
+			since: &[
+				(Version::V1_21_5, Some(&[189, 1836, 1776])),
+				(Version::V1_21_6, None),
+			],
+		},
+		TagHistory {
+			name: "polar_bear_immune_to",
+			since: &[(Version::V26_2, Some(&[1684]))],
+		},
+		TagHistory {
+			name: "polar_bears_spawnable_on_alternate",
+			since: &[(Version::V1_19, Some(&[1074]))],
+		},
+		TagHistory {
+			name: "polar_bears_spawnable_on_in_frozen_ocean",
+			since: &[(Version::V1_18, Some(&[1074])), (Version::V1_19, None)],
+		},
+		TagHistory {
+			name: "poplar_logs",
+			since: &[(Version::V26_3, Some(&[1627, 1638, 2034, 2035]))],
+		},
+		TagHistory {
+			name: "portals",
+			since: &[(Version::V1_15, Some(&[1382, 845, 842]))],
+		},
+		TagHistory {
+			name: "pressure_plates",
+			since: &[(Version::V1_16, Some(&[1214, 1059, 206, 164]))],
+		},
+		TagHistory {
+			name: "prevent_mob_spawning_inside",
+			since: &[(Version::V1_16, Some(&[138]))],
+		},
+		TagHistory {
+			name: "prevents_nearby_leaf_decay",
+			since: &[(Version::V26_1, Some(&[114]))],
+		},
+		TagHistory {
+			name: "rabbits_spawnable_on",
+			since: &[(Version::V1_18, Some(&[995, 1917, 1918, 1836]))],
+		},
+		TagHistory {
+			name: "rails",
+			since: &[(Version::V1_13, Some(&[1745, 1687, 781, 237]))],
+		},
+		TagHistory {
+			name: "redstone_ores",
+			since: &[(Version::V1_17, Some(&[1794, 770]))],
+		},
+		TagHistory {
+			name: "replaceable",
+			since: &[
+				(Version::V1_20, Some(&[
+					239, 2177, 1157, 994, 898, 739, 1855, 2085, 903, 1932, 1917, 2146, 964, 1169, 2084,
+					1156, 2050, 2148, 502, 463, 2166, 1384, 659, 1051,
+				])),
+				(Version::V1_20_3, Some(&[
+					239, 2177, 1157, 898, 739, 1855, 2085, 903, 1932, 1917, 2146, 964, 1169, 2084, 1156,
+					2050, 2148, 502, 463, 2166, 1384, 659, 1051, 1868,
+				])),
+				(Version::V1_21_4, Some(&[
+					239, 2177, 1157, 898, 739, 1855, 2085, 903, 1932, 1917, 2146, 964, 1169, 2084, 1156,
+					2050, 2148, 502, 463, 2166, 1384, 659, 1051, 1868, 1808,
+				])),
+				(Version::V1_21_5, Some(&[
+					239, 2177, 1157, 898, 739, 1855, 2085, 903, 1932, 1917, 2146, 964, 1169, 2084, 1156,
+					2050, 2148, 502, 463, 2166, 1384, 659, 1051, 1868, 1808, 477, 1867, 2083, 1159,
+				])),
+				(Version::V26_3, Some(&[
+					239, 2177, 1157, 898, 739, 1855, 2085, 903, 1932, 1917, 2146, 964, 1169, 2084, 1156,
+					2050, 2148, 502, 463, 2166, 1384, 659, 1051, 1868, 1808, 477, 1867, 2083, 1159,
+					1781,
+				])),
+			],
+		},
+		TagHistory {
+			name: "replaceable_by_mushrooms",
+			since: &[
+				(Version::V1_21_5, Some(&[
+					111, 154, 1490, 1868, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051,
+					1557, 2177, 1855, 2085, 452, 1769, 453, 1770, 2166, 1384, 659, 1159, 1867, 2083,
+					477, 913,
+				])),
+				(Version::V26_3, Some(&[
+					111, 154, 1490, 1868, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051,
+					1557, 2177, 1855, 2085, 452, 1769, 453, 1770, 2166, 1384, 659, 1159, 1867, 2083,
+					477, 913, 1781,
+				])),
+			],
+		},
+		TagHistory {
+			name: "replaceable_by_trees",
+			since: &[
+				(Version::V1_20, Some(&[
+					111, 994, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557, 2177,
+					1855, 2085, 2166, 1384, 659,
+				])),
+				(Version::V1_20_3, Some(&[
+					111, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557, 2177,
+					1855, 2085, 2166, 1384, 659, 1868,
+				])),
+				(Version::V1_21_4, Some(&[
+					111, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557, 2177,
+					1855, 2085, 2166, 1384, 659, 1868, 154, 1490,
+				])),
+				(Version::V1_21_5, Some(&[
+					111, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557, 2177,
+					1855, 2085, 2166, 1384, 659, 1868, 154, 1490, 477, 913, 1159, 1867, 2083,
+				])),
+				(Version::V26_3, Some(&[
+					111, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557, 2177,
+					1855, 2085, 2166, 1384, 659, 1868, 154, 1490, 477, 913, 1159, 1867, 2083, 1864,
+				])),
+			],
+		},
+		TagHistory {
+			name: "replaceable_plants",
+			since: &[
+				(Version::V1_18, Some(&[
+					994, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051,
+				])),
+				(Version::V1_20, None),
+			],
+		},
+		TagHistory {
+			name: "required_for_poplar_leaf_ambience",
+			since: &[(Version::V26_3, Some(&[130]))],
+		},
+		TagHistory {
+			name: "sand",
+			since: &[
+				(Version::V1_13, Some(&[1836, 1776])),
+				(Version::V1_20, Some(&[1836, 1776, 2070])),
+			],
+		},
+		TagHistory {
+			name: "saplings",
+			since: &[
+				(Version::V1_13, Some(&[1416, 1963, 330, 1136, 228, 717])),
+				(Version::V1_17, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931])),
+				(Version::V1_19, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307])),
+				(Version::V1_20, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528])),
+				(Version::V1_21_4, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528, 1502])),
+				(Version::V26_3, Some(&[
+					1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528, 1502, 1630,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sculk_growth_inhibitors",
+			since: &[(Version::V26_3, Some(&[1848, 1850]))],
+		},
+		TagHistory {
+			name: "sculk_replaceable",
+			since: &[
+				(Version::V1_19, Some(&[
+					16, 57, 189, 127, 15, 142, 996, 1934, 1936, 482, 1901, 567, 820, 848, 1777, 1837,
+				])),
+				(Version::V1_20, Some(&[
+					16, 57, 189, 127, 15, 996, 1934, 1936, 482, 1901, 567, 820, 848, 1777, 1837, 1836,
+					1776,
+				])),
+				(Version::V26_1, Some(&[
+					16, 189, 127, 15, 996, 1934, 1936, 482, 1901, 567, 820, 848, 1777, 1837, 1836, 1776,
+					166,
+				])),
+				(Version::V26_2, Some(&[
+					16, 189, 127, 15, 996, 1934, 1936, 482, 1901, 567, 820, 848, 1777, 1837, 1836, 1776,
+					166, 2053, 558,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sculk_replaceable_world_gen",
+			since: &[(Version::V1_19, Some(&[145, 762, 774, 575, 633, 634, 1599]))],
+		},
+		TagHistory {
+			name: "shears_extreme_breaking_speed",
+			since: &[(Version::V26_2, Some(&[111]))],
+		},
+		TagHistory {
+			name: "shears_major_breaking_speed",
+			since: &[
+				(Version::V26_2, Some(&[211])),
+				(Version::V26_3, Some(&[211, 213, 214])),
+			],
+		},
+		TagHistory {
+			name: "shears_minor_breaking_speed",
+			since: &[(Version::V26_2, Some(&[964, 2146]))],
+		},
+		TagHistory {
+			name: "shulker_boxes",
+			since: &[
+				(Version::V1_15, Some(&[
+					1872, 354, 401, 454, 693, 1011, 1033, 1184, 1206, 1235, 1285, 1452, 1543, 1722,
+					1782, 2279, 2334,
+				])),
+			],
+		},
+		TagHistory {
+			name: "shulker_does_not_teleport_to",
+			since: &[(Version::V26_3, Some(&[306]))],
+		},
+		TagHistory {
+			name: "signs",
+			since: &[(Version::V1_14, Some(&[160, 198]))],
+		},
+		TagHistory {
+			name: "skulls",
+			since: &[(Version::V26_3, Some(&[1565, 646, 2344, 1882, 2301, 813, 1524]))],
+		},
+		TagHistory {
+			name: "slabs",
+			since: &[
+				(Version::V1_13, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727,
+				])),
+				(Version::V1_14, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727, 1912, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991,
+					249, 1771, 1574, 800,
+				])),
+				(Version::V1_14_3, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727, 1912, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991,
+					249, 1771, 1574, 800, 678, 676,
+				])),
+				(Version::V1_16, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584,
+				])),
+				(Version::V1_17, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223,
+				])),
+				(Version::V1_19, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348,
+				])),
+				(Version::V1_20, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283,
+				])),
+				(Version::V1_21_1, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121,
+				])),
+				(Version::V1_21_4, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804,
+				])),
+				(Version::V26_2, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054,
+				])),
+				(Version::V26_3, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054, 213, 39,
+				])),
+				(Version::V26_4, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054, 213, 39,
+					484, 1592, 1588, 1482, 1919,
+				])),
+			],
+		},
+		TagHistory {
+			name: "small_dripleaf_placeable",
+			since: &[(Version::V1_17, Some(&[567, 1335])), (Version::V26_1, None)],
+		},
+		TagHistory {
+			name: "small_flowers",
+			since: &[
+				(Version::V1_14, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299,
+				])),
+				(Version::V1_20, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+				])),
+				(Version::V1_21_4, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101, 1436,
+					569,
+				])),
+				(Version::V26_1, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101, 1436,
+					569, 977,
+				])),
+			],
+		},
+		TagHistory {
+			name: "smelts_to_glass",
+			since: &[(Version::V1_19_4, Some(&[1836, 1776]))],
+		},
+		TagHistory {
+			name: "snaps_goat_horn",
+			since: &[(Version::V1_19, Some(&[130, 1984, 1481, 1110, 572, 621, 837]))],
+		},
+		TagHistory {
+			name: "sniffer_diggable_block",
+			since: &[
+				(Version::V1_20, Some(&[803, 995, 1568, 573, 1831, 1335, 1347, 1352])),
+				(Version::V1_21_4, Some(&[803, 995, 1568, 573, 1831, 1335, 1347, 1352, 1489])),
+				(Version::V26_1, Some(&[57, 121, 119, 995, 1568])),
+			],
+		},
+		TagHistory {
+			name: "sniffer_egg_hatch_boost",
+			since: &[(Version::V1_20, Some(&[1335]))],
+		},
+		TagHistory {
+			name: "snow",
+			since: &[(Version::V1_17, Some(&[1917, 1918, 1684]))],
+		},
+		TagHistory {
+			name: "snow_golem_immune_to",
+			since: &[(Version::V26_2, Some(&[1684]))],
+		},
+		TagHistory {
+			name: "snow_layer_can_survive_on",
+			since: &[
+				(Version::V1_19, Some(&[1061, 1934, 1347])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "snow_layer_cannot_survive_on",
+			since: &[
+				(Version::V1_19, Some(&[1074, 1481, 300])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "soul_fire_base_blocks",
+			since: &[(Version::V1_16, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "soul_speed_blocks",
+			since: &[(Version::V1_16, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "speeds_up_zombie_villager_curing",
+			since: &[(Version::V26_3, Some(&[1098, 17]))],
+		},
+		TagHistory {
+			name: "speleothems",
+			since: &[
+				(Version::V26_2, Some(&[1569, 2062])),
+				(Version::V26_4, Some(&[1569, 2062, 1079])),
+			],
+		},
+		TagHistory {
+			name: "spruce_logs",
+			since: &[(Version::V1_13, Some(&[1960, 1971, 2036, 2037]))],
+		},
+		TagHistory {
+			name: "stairs",
+			since: &[
+				(Version::V1_13, Some(&[
+					1420, 581, 1967, 1839, 232, 1140, 334, 721, 1378, 1987, 432, 1733, 1739, 1779, 1692,
+					1695, 728,
+				])),
+				(Version::V1_14, Some(&[
+					1420, 581, 1967, 1839, 232, 1140, 334, 721, 1378, 1987, 432, 1733, 1739, 1779, 1692,
+					1695, 728, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772,
+					1575, 801,
+				])),
+				(Version::V1_16, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+				])),
+				(Version::V1_17, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224,
+				])),
+				(Version::V1_19, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349,
+				])),
+				(Version::V1_20, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284,
+				])),
+				(Version::V1_21_1, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122,
+				])),
+				(Version::V1_21_4, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805,
+				])),
+				(Version::V26_2, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055,
+				])),
+				(Version::V26_3, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055, 214, 40,
+				])),
+				(Version::V26_4, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055, 214, 40, 1483, 1920, 485, 1593,
+					1589,
+				])),
+			],
+		},
+		TagHistory {
+			name: "standing_signs",
+			since: &[
+				(Version::V1_14, Some(&[1418, 1965, 332, 230, 1138, 719])),
+				(Version::V1_16, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168])),
+				(Version::V1_19, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310])),
+				(Version::V1_20, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530])),
+				(Version::V1_21_4, Some(&[
+					1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530, 1504,
+				])),
+				(Version::V26_3, Some(&[
+					1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530, 1504, 1632,
+				])),
+			],
+		},
+		TagHistory {
+			name: "stone_bricks",
+			since: &[(Version::V1_13, Some(&[1989, 1344, 637, 552]))],
+		},
+		TagHistory {
+			name: "stone_buttons",
+			since: &[(Version::V1_20, Some(&[1990, 1582]))],
+		},
+		TagHistory {
+			name: "stone_ore_replaceables",
+			since: &[(Version::V1_17, Some(&[1984, 990, 799, 248]))],
+		},
+		TagHistory {
+			name: "stone_pressure_plates",
+			since: &[(Version::V1_16, Some(&[1993, 1583]))],
+		},
+		TagHistory {
+			name: "stray_immune_to",
+			since: &[(Version::V26_2, Some(&[1684]))],
+		},
+		TagHistory {
+			name: "strider_warm_blocks",
+			since: &[(Version::V1_16, Some(&[1157]))],
+		},
+		TagHistory {
+			name: "substrate_overworld",
+			since: &[(Version::V26_1, Some(&[57, 121, 119, 80]))],
+		},
+		TagHistory {
+			name: "sulfur_spike_replaceable_blocks",
+			since: &[(Version::V26_2, Some(&[2053, 558]))],
+		},
+		TagHistory {
+			name: "support_override_cactus_flower",
+			since: &[(Version::V26_1, Some(&[479, 895]))],
+		},
+		TagHistory {
+			name: "support_override_snow_layer",
+			since: &[(Version::V26_1, Some(&[1061, 1934, 1347]))],
+		},
+		TagHistory {
+			name: "supports_azalea",
+			since: &[(Version::V26_1, Some(&[184, 567]))],
+		},
+		TagHistory {
+			name: "supports_bamboo",
+			since: &[(Version::V26_1, Some(&[142, 166, 273, 288, 996, 2069]))],
+		},
+		TagHistory {
+			name: "supports_big_dripleaf",
+			since: &[(Version::V26_1, Some(&[181, 803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352, 895]))],
+		},
+		TagHistory {
+			name: "supports_cactus",
+			since: &[(Version::V26_1, Some(&[142]))],
+		},
+		TagHistory {
+			name: "supports_chorus_flower",
+			since: &[(Version::V26_1, Some(&[848]))],
+		},
+		TagHistory {
+			name: "supports_chorus_plant",
+			since: &[(Version::V26_1, Some(&[848]))],
+		},
+		TagHistory {
+			name: "supports_cocoa",
+			since: &[(Version::V26_1, Some(&[108]))],
+		},
+		TagHistory {
+			name: "supports_crimson_fungus",
+			since: &[(Version::V26_1, Some(&[185]))],
+		},
+		TagHistory {
+			name: "supports_crimson_roots",
+			since: &[(Version::V26_1, Some(&[186]))],
+		},
+		TagHistory {
+			name: "supports_crops",
+			since: &[(Version::V26_1, Some(&[895]))],
+		},
+		TagHistory {
+			name: "supports_dry_vegetation",
+			since: &[(Version::V26_1, Some(&[142, 189, 184]))],
+		},
+		TagHistory {
+			name: "supports_frogspawn",
+			since: &[(Version::V26_1, Some(&[]))],
+		},
+		TagHistory {
+			name: "supports_hanging_mangrove_propagule",
+			since: &[(Version::V26_1, Some(&[1303]))],
+		},
+		TagHistory {
+			name: "supports_lily_pad",
+			since: &[
+				(Version::V26_1, Some(&[1074, 948])),
+				(Version::V26_4, Some(&[1074, 948, 436])),
+			],
+		},
+		TagHistory {
+			name: "supports_mangrove_propagule",
+			since: &[(Version::V26_1, Some(&[184, 567]))],
+		},
+		TagHistory {
+			name: "supports_melon_stem",
+			since: &[(Version::V26_1, Some(&[182]))],
+		},
+		TagHistory {
+			name: "supports_melon_stem_fruit",
+			since: &[(Version::V26_1, Some(&[183]))],
+		},
+		TagHistory {
+			name: "supports_nether_sprouts",
+			since: &[(Version::V26_1, Some(&[184, 127, 1936]))],
+		},
+		TagHistory {
+			name: "supports_nether_wart",
+			since: &[(Version::V26_1, Some(&[1934]))],
+		},
+		TagHistory {
+			name: "supports_pumpkin_stem",
+			since: &[(Version::V26_1, Some(&[182]))],
+		},
+		TagHistory {
+			name: "supports_pumpkin_stem_fruit",
+			since: &[(Version::V26_1, Some(&[183]))],
+		},
+		TagHistory {
+			name: "supports_small_dripleaf",
+			since: &[(Version::V26_1, Some(&[567, 1335]))],
+		},
+		TagHistory {
+			name: "supports_stem_crops",
+			since: &[(Version::V26_1, Some(&[180]))],
+		},
+		TagHistory {
+			name: "supports_stem_fruit",
+			since: &[(Version::V26_1, Some(&[184]))],
+		},
+		TagHistory {
+			name: "supports_sugar_cane",
+			since: &[(Version::V26_1, Some(&[166, 142]))],
+		},
+		TagHistory {
+			name: "supports_sugar_cane_adjacently",
+			since: &[(Version::V26_1, Some(&[948]))],
+		},
+		TagHistory {
+			name: "supports_vegetation",
+			since: &[(Version::V26_1, Some(&[166, 895]))],
+		},
+		TagHistory {
+			name: "supports_warped_fungus",
+			since: &[(Version::V26_1, Some(&[184, 127, 1374, 1936]))],
+		},
+		TagHistory {
+			name: "supports_warped_roots",
+			since: &[(Version::V26_1, Some(&[184, 127, 1936]))],
+		},
+		TagHistory {
+			name: "supports_wither_rose",
+			since: &[(Version::V26_1, Some(&[184, 1401, 1934, 1936]))],
+		},
+		TagHistory {
+			name: "suppresses_bounce",
+			since: &[(Version::V26_2, Some(&[1061]))],
+		},
+		TagHistory {
+			name: "sword_efficient",
+			since: &[
+				(Version::V1_20, Some(&[
+					111, 143, 154, 50, 994, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156,
+					1051, 1557, 452, 1769, 2052, 1704, 499, 1118, 1322, 263, 262, 1220, 584, 1556, 2075,
+					504, 505, 1951, 1336, 1542, 315, 316, 1894, 1385, 2159, 2166, 1384, 653, 2259, 2260,
+					2133, 2134, 659, 557, 556,
+				])),
+				(Version::V1_20_3, Some(&[
+					111, 143, 154, 50, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051,
+					1557, 452, 1769, 2052, 1704, 499, 1118, 1322, 263, 262, 1220, 584, 1556, 2075, 504,
+					505, 1951, 1336, 1542, 315, 316, 1894, 1385, 2159, 2166, 1384, 653, 2259, 2260,
+					2133, 2134, 659, 557, 556, 1868,
+				])),
+				(Version::V1_21_4, Some(&[
+					111, 143, 50, 898, 739, 2146, 964, 2065, 1218, 1832, 1516, 2084, 1156, 1051, 1557,
+					452, 1769, 2052, 1704, 499, 1118, 1322, 263, 262, 1220, 584, 1556, 2075, 504, 505,
+					1951, 1542, 315, 316, 1894, 1385, 2159, 2166, 1384, 653, 2259, 2260, 2133, 2134,
+					659, 557, 556, 1868,
+				])),
+				(Version::V1_21_5, Some(&[
+					111, 2146, 964, 1704, 499, 1118, 1322, 584, 315, 316, 557, 556,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sword_instantly_mines",
+			since: &[(Version::V1_21_5, Some(&[273, 288]))],
+		},
+		TagHistory {
+			name: "tall_flowers",
+			since: &[
+				(Version::V1_15, Some(&[2065, 1218, 1516, 1832])),
+				(Version::V1_20, Some(&[2065, 1218, 1516, 1832, 1557])),
+				(Version::V1_21_4, None),
+			],
+		},
+		TagHistory {
+			name: "terracotta",
+			since: &[
+				(Version::V1_18, Some(&[
+					2088, 2282, 1455, 1288, 1187, 2337, 1238, 1546, 1014, 1209, 696, 1725, 404, 457,
+					1036, 1785, 357,
+				])),
+			],
+		},
+		TagHistory {
+			name: "trail_ruins_replaceable",
+			since: &[(Version::V1_20, Some(&[996]))],
+		},
+		TagHistory {
+			name: "trapdoors",
+			since: &[
+				(Version::V1_13, Some(&[210, 1115])),
+				(Version::V1_21_1, Some(&[210, 1115, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221])),
+			],
+		},
+		TagHistory {
+			name: "triggers_ambient_desert_dry_vegetation_block_sounds",
+			since: &[(Version::V1_21_6, Some(&[189, 1836, 1776]))],
+		},
+		TagHistory {
+			name: "triggers_ambient_desert_sand_block_sounds",
+			since: &[(Version::V1_21_6, Some(&[1836, 1776]))],
+		},
+		TagHistory {
+			name: "triggers_ambient_dried_ghast_block_sounds",
+			since: &[(Version::V1_21_6, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "triggers_ambient_ice_block_sounds",
+			since: &[(Version::V26_4, Some(&[1074]))],
+		},
+		TagHistory {
+			name: "triggers_ambient_ice_crystal_sounds",
+			since: &[(Version::V26_4, Some(&[1481]))],
+		},
+		TagHistory {
+			name: "turns_into_dirt_path",
+			since: &[(Version::V26_3, Some(&[995, 803, 1568, 573, 1374, 1831]))],
+		},
+		TagHistory {
+			name: "turns_into_farmland",
+			since: &[(Version::V26_3, Some(&[995, 804, 803]))],
+		},
+		TagHistory {
+			name: "uncarvable",
+			since: &[(Version::V26_3, Some(&[306]))],
+		},
+		TagHistory {
+			name: "underwater_bonemeals",
+			since: &[(Version::V1_13_1, Some(&[1855, 47, 196]))],
+		},
+		TagHistory {
+			name: "unstable_bottom_center",
+			since: &[(Version::V1_16, Some(&[71]))],
+		},
+		TagHistory {
+			name: "valid_spawn",
+			since: &[(Version::V1_13, Some(&[995, 1568]))],
+		},
+		TagHistory {
+			name: "vibration_resonators",
+			since: &[(Version::V1_20, Some(&[244]))],
+		},
+		TagHistory {
+			name: "villager_babies_can_jump_on_bed",
+			since: &[(Version::V26_3, Some(&[17]))],
+		},
+		TagHistory {
+			name: "villagers_can_sleep_on_bed",
+			since: &[(Version::V26_3, Some(&[17]))],
+		},
+		TagHistory {
+			name: "wall_corals",
+			since: &[(Version::V1_13, Some(&[2119, 423, 467, 909, 1067]))],
+		},
+		TagHistory {
+			name: "wall_hanging_signs",
+			since: &[
+				(Version::V1_20, Some(&[1422, 1969, 336, 234, 534, 1142, 723, 666, 2173, 1315, 294])),
+				(Version::V1_21_4, Some(&[
+					1422, 1969, 336, 234, 534, 1142, 723, 666, 2173, 1315, 294, 1508,
+				])),
+				(Version::V26_3, Some(&[
+					1422, 1969, 336, 234, 534, 1142, 723, 666, 2173, 1315, 294, 1508, 1636,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wall_post_override",
+			since: &[
+				(Version::V1_16, Some(&[2100, 1938, 1795, 2112, 149, 13, 137])),
+				(Version::V1_21_5, Some(&[2100, 1938, 1795, 2112, 149, 13, 137, 480])),
+				(Version::V1_21_9, Some(&[2100, 1938, 1795, 2112, 149, 13, 137, 480, 626])),
+				(Version::V26_4, Some(&[2100, 1938, 1795, 2112, 149, 13, 137, 480, 626, 452, 1769])),
+			],
+		},
+		TagHistory {
+			name: "wall_side_shape_override",
+			since: &[(Version::V26_4, Some(&[1061]))],
+		},
+		TagHistory {
+			name: "wall_signs",
+			since: &[
+				(Version::V1_14, Some(&[1423, 1970, 337, 235, 1143, 724])),
+				(Version::V1_16, Some(&[1423, 1970, 337, 235, 1143, 724, 667, 2174])),
+				(Version::V1_19, Some(&[1423, 1970, 337, 235, 1143, 724, 667, 2174, 1316])),
+				(Version::V1_20, Some(&[1423, 1970, 337, 235, 1143, 724, 667, 2174, 1316, 295, 535])),
+				(Version::V1_21_4, Some(&[
+					1423, 1970, 337, 235, 1143, 724, 667, 2174, 1316, 295, 535, 1509,
+				])),
+				(Version::V26_3, Some(&[
+					1423, 1970, 337, 235, 1143, 724, 667, 2174, 1316, 295, 535, 1509, 1637,
+				])),
+			],
+		},
+		TagHistory {
+			name: "walls",
+			since: &[
+				(Version::V1_14, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802,
+				])),
+				(Version::V1_16, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586,
+				])),
+				(Version::V1_17, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761,
+				])),
+				(Version::V1_19, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350,
+				])),
+				(Version::V1_21_1, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123,
+				])),
+				(Version::V1_21_4, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806,
+				])),
+				(Version::V26_2, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806, 565, 1598, 561, 2064,
+					1612, 2056,
+				])),
+				(Version::V26_4, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806, 565, 1598, 561, 2064,
+					1612, 2056, 1484, 1921, 486, 1594, 1590,
+				])),
+			],
+		},
+		TagHistory {
+			name: "warped_stems",
+			since: &[(Version::V1_16, Some(&[2171, 2039, 2162, 2038]))],
+		},
+		TagHistory {
+			name: "wart_blocks",
+			since: &[(Version::V1_16, Some(&[1386, 2175]))],
+		},
+		TagHistory {
+			name: "washed_away_by_fluids",
+			since: &[
+				(Version::V26_3, Some(&[
+					73, 143, 47, 196, 2, 75, 22, 212, 26, 138, 151, 613, 882, 2250, 1473, 2188, 2202,
+					2233, 2218, 2177, 1157, 2085, 2149, 1796, 1939, 628, 263, 262, 1147, 2260, 2134,
+					505, 316, 1883, 2302, 2348, 1566, 647, 814, 1525, 288, 583, 1917, 847, 557, 556,
+					315, 1844, 1684, 1868, 898, 739, 477, 1867, 2083, 1855, 702, 977, 2101, 1639, 400,
+					243, 269, 1786, 1456, 2283, 1547, 1465, 629, 2299, 1219, 452, 1769, 2100, 1797,
+					2262, 1168, 1795, 480, 1938, 626, 1706, 1324, 2146, 964, 1808, 1385, 2113, 2112,
+					497, 1642, 1169, 2065, 1218, 1832, 1516, 2084, 1156, 2102, 1556, 1557, 313, 1146,
+					2075, 2159, 2166, 1384, 653, 2259, 2133, 659, 504, 1951, 1542, 2289, 1159, 1894,
+					1051, 945, 1488, 1436, 569, 913, 1800, 1220, 584, 589, 1854, 1336, 1058, 1490, 1781,
+					1864, 2003,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wither_immune",
+			since: &[
+				(Version::V1_14, Some(&[300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346])),
+				(Version::V1_19, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1169, 1799,
+				])),
+				(Version::V1_21_5, Some(&[
+					300, 306, 845, 846, 842, 588, 1801, 508, 2049, 1121, 1346, 1169, 1799, 2089, 2090,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wither_immune_to",
+			since: &[(Version::V26_2, Some(&[2299]))],
+		},
+		TagHistory {
+			name: "wither_skeleton_immune_to",
+			since: &[(Version::V26_2, Some(&[2299]))],
+		},
+		TagHistory {
+			name: "wither_summon_base_blocks",
+			since: &[(Version::V1_16, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "wolves_spawnable_on",
+			since: &[
+				(Version::V1_18, Some(&[995, 1917, 1918])),
+				(Version::V1_20_5, Some(&[995, 1917, 1918, 573, 1568])),
+			],
+		},
+		TagHistory {
+			name: "wooden_buttons",
+			since: &[
+				(Version::V1_13, Some(&[1406, 1953, 319, 1125, 218, 707])),
+				(Version::V1_16, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154])),
+				(Version::V1_19, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297])),
+				(Version::V1_20, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517])),
+				(Version::V1_21_4, Some(&[
+					1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517, 1492,
+				])),
+				(Version::V26_3, Some(&[
+					1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517, 1492, 1621,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_doors",
+			since: &[
+				(Version::V1_13, Some(&[1408, 1955, 321, 1127, 220, 709])),
+				(Version::V1_16, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155])),
+				(Version::V1_19, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299])),
+				(Version::V1_20, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519])),
+				(Version::V1_21_4, Some(&[
+					1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519, 1494,
+				])),
+				(Version::V26_3, Some(&[
+					1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519, 1494, 1623,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_fences",
+			since: &[
+				(Version::V1_14, Some(&[1409, 221, 710, 1956, 322, 1128])),
+				(Version::V1_16, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156])),
+				(Version::V1_19, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300])),
+				(Version::V1_20, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520])),
+				(Version::V1_21_4, Some(&[
+					1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520, 1495,
+				])),
+				(Version::V26_3, Some(&[
+					1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520, 1495, 1624,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_pressure_plates",
+			since: &[
+				(Version::V1_13, Some(&[1415, 1962, 329, 1134, 227, 716])),
+				(Version::V1_16, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165])),
+				(Version::V1_19, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306])),
+				(Version::V1_20, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527])),
+				(Version::V1_21_4, Some(&[
+					1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527, 1501,
+				])),
+				(Version::V26_3, Some(&[
+					1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527, 1501, 1629,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_shelves",
+			since: &[
+				(Version::V1_21_9, Some(&[
+					229, 289, 331, 529, 660, 718, 1137, 1309, 1417, 1503, 1964, 2167,
+				])),
+				(Version::V26_3, Some(&[
+					229, 289, 331, 529, 660, 718, 1137, 1309, 1417, 1503, 1964, 2167, 1631,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_slabs",
+			since: &[
+				(Version::V1_13, Some(&[1419, 1966, 333, 1139, 231, 720])),
+				(Version::V1_16, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169])),
+				(Version::V1_19, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311])),
+				(Version::V1_20, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531])),
+				(Version::V1_21_4, Some(&[
+					1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531, 1505,
+				])),
+				(Version::V26_3, Some(&[
+					1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531, 1505, 1633,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_stairs",
+			since: &[
+				(Version::V1_13, Some(&[1420, 1967, 334, 1140, 232, 721])),
+				(Version::V1_16, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170])),
+				(Version::V1_19, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312])),
+				(Version::V1_20, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532])),
+				(Version::V1_21_4, Some(&[
+					1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532, 1506,
+				])),
+				(Version::V26_3, Some(&[
+					1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532, 1506, 1634,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_trapdoors",
+			since: &[
+				(Version::V1_13, Some(&[233, 335, 722, 1141, 1421, 1968])),
+				(Version::V1_16, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172])),
+				(Version::V1_19, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314])),
+				(Version::V1_20, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533])),
+				(Version::V1_21_4, Some(&[
+					233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533, 1507,
+				])),
+				(Version::V26_3, Some(&[
+					233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533, 1507, 1635,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool",
+			since: &[
+				(Version::V1_13, Some(&[
+					2285, 1458, 1290, 1189, 2339, 1240, 1549, 1016, 1211, 698, 1727, 406, 459, 1038,
+					1788, 359,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_carpets",
+			since: &[
+				(Version::V1_19, Some(&[
+					2270, 1442, 1276, 1175, 2324, 1226, 1533, 1002, 1197, 684, 1713, 389, 442, 1024,
+					1760, 345,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_slabs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2286, 1459, 1291, 1190, 2340, 1241, 1550, 1017, 1212, 699, 1728, 407, 460, 1039,
+					1789, 360,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_stairs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2287, 1460, 1292, 1191, 2341, 1242, 1551, 1018, 1213, 700, 1729, 408, 461, 1040,
+					1790, 361,
+				])),
+			],
+		},
+	]),
+	(RegistryKey::BlockSoundSet, &[
+		TagHistory {
+			name: "sounds_wooden",
+			since: &[(Version::V26_4, Some(&[2307, 1388, 1980, 536, 296]))],
+		},
+	]),
+	(RegistryKey::CatVariant, &[
+		TagHistory {
+			name: "default_spawns",
+			since: &[
+				(Version::V1_19, Some(&[2079, 339, 1754, 1875, 435, 488, 1517, 1744, 2264, 1120])),
+				(Version::V1_21_5, None),
+			],
+		},
+		TagHistory {
+			name: "full_moon_spawns",
+			since: &[(Version::V1_19, Some(&[55, 241])), (Version::V1_21_5, None)],
+		},
+	]),
+	(RegistryKey::DamageType, &[
+		TagHistory {
+			name: "always_hurts_ender_dragons",
+			since: &[(Version::V1_19_4, Some(&[96]))],
+		},
+		TagHistory {
+			name: "always_kills_armor_stands",
+			since: &[
+				(Version::V1_20_2, Some(&[261, 2111, 1331, 912, 2303])),
+				(Version::V1_20_5, Some(&[261, 2111, 912, 2303])),
+				(Version::V1_21_1, Some(&[261, 2111, 912, 2303, 2291])),
+			],
+		},
+		TagHistory {
+			name: "always_most_significant_fall",
+			since: &[(Version::V1_19_4, Some(&[1462]))],
+		},
+		TagHistory {
+			name: "always_triggers_silverfish",
+			since: &[(Version::V1_19_4, Some(&[1293]))],
+		},
+		TagHistory {
+			name: "avoids_guardian_thorns",
+			since: &[(Version::V1_19_4, Some(&[1293, 2093, 96]))],
+		},
+		TagHistory {
+			name: "burn_from_stepping",
+			since: &[
+				(Version::V1_21_1, Some(&[492, 1070])),
+				(Version::V26_2, Some(&[492, 1070, 2060])),
+			],
+		},
+		TagHistory {
+			name: "burns_armor_stands",
+			since: &[(Version::V1_19_4, Some(&[1434]))],
+		},
+		TagHistory {
+			name: "bypasses_armor",
+			since: &[
+				(Version::V1_19_4, Some(&[
+					1434, 1083, 640, 823, 937, 953, 2298, 810, 1979, 891, 941, 1978, 1293, 1084, 1462,
+					1930,
+				])),
+				(Version::V1_20, Some(&[
+					1434, 1083, 640, 823, 937, 953, 2298, 810, 1979, 891, 941, 1978, 1293, 1084, 1462,
+					1930, 954, 1463,
+				])),
+				(Version::V1_21_3, Some(&[
+					1434, 1083, 640, 823, 937, 953, 2298, 810, 1979, 891, 941, 1978, 1293, 1084, 1462,
+					1930, 954, 1463, 856,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bypasses_cooldown",
+			since: &[(Version::V26_3, Some(&[])), (Version::V26_4, Some(&[954]))],
+		},
+		TagHistory {
+			name: "bypasses_effects",
+			since: &[(Version::V1_19_4, Some(&[1979]))],
+		},
+		TagHistory {
+			name: "bypasses_enchantments",
+			since: &[(Version::V1_19_4, Some(&[1930]))],
+		},
+		TagHistory {
+			name: "bypasses_invulnerability",
+			since: &[
+				(Version::V1_19_4, Some(&[1462])),
+				(Version::V1_20, Some(&[1462, 954])),
+			],
+		},
+		TagHistory {
+			name: "bypasses_resistance",
+			since: &[
+				(Version::V1_19_4, Some(&[1462])),
+				(Version::V1_20, Some(&[1462, 954])),
+			],
+		},
+		TagHistory {
+			name: "bypasses_shield",
+			since: &[
+				(Version::V1_19_4, Some(&[23, 892, 894])),
+				(Version::V1_21_5, Some(&[23, 892, 894, 479, 492, 825, 1070, 1082, 1157, 1215, 2075])),
+				(Version::V26_2, Some(&[
+					23, 892, 894, 479, 492, 825, 1070, 1082, 1157, 1215, 2075, 2060,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bypasses_wolf_armor",
+			since: &[
+				(Version::V1_20_5, Some(&[
+					24, 640, 823, 825, 941, 1083, 1084, 1293, 1463, 1979, 2093, 2298,
+				])),
+			],
+		},
+		TagHistory {
+			name: "can_break_armor_stand",
+			since: &[
+				(Version::V1_20_3, Some(&[1563, 1564])),
+				(Version::V1_21_3, Some(&[1564, 104])),
+			],
+		},
+		TagHistory {
+			name: "cannot_hurt_perching_ender_dragon",
+			since: &[(Version::V26_4, Some(&[261, 2094, 2111, 2291]))],
+		},
+		TagHistory {
+			name: "damages_helmet",
+			since: &[(Version::V1_19_4, Some(&[892, 893, 894]))],
+		},
+		TagHistory {
+			name: "ignites_armor_stands",
+			since: &[
+				(Version::V1_19_4, Some(&[1082])),
+				(Version::V1_21_1, Some(&[1082, 492])),
+			],
+		},
+		TagHistory {
+			name: "is_drowning",
+			since: &[(Version::V1_19_4, Some(&[823]))],
+		},
+		TagHistory {
+			name: "is_explosion",
+			since: &[(Version::V1_19_4, Some(&[915, 874, 1564, 271]))],
+		},
+		TagHistory {
+			name: "is_fall",
+			since: &[
+				(Version::V1_19_4, Some(&[891, 1978])),
+				(Version::V1_21_3, Some(&[891, 1978, 856])),
+			],
+		},
+		TagHistory {
+			name: "is_fire",
+			since: &[
+				(Version::V1_19_4, Some(&[1082, 1434, 1157, 1070, 2135, 912])),
+				(Version::V1_21_1, Some(&[1082, 1434, 1157, 1070, 2135, 912, 492])),
+				(Version::V26_2, Some(&[1082, 1434, 1157, 1070, 2135, 912, 492, 2060])),
+			],
+		},
+		TagHistory {
+			name: "is_freezing",
+			since: &[(Version::V1_19_4, Some(&[941]))],
+		},
+		TagHistory {
+			name: "is_lightning",
+			since: &[(Version::V1_19_4, Some(&[1215]))],
+		},
+		TagHistory {
+			name: "is_player_attack",
+			since: &[
+				(Version::V1_20_5, Some(&[1563])),
+				(Version::V1_21_3, Some(&[1563, 1270])),
+				(Version::V1_21_11, Some(&[1563, 1270, 1942])),
+			],
+		},
+		TagHistory {
+			name: "is_projectile",
+			since: &[
+				(Version::V1_19_4, Some(&[261, 2111, 1331, 2135, 912, 2303, 2094])),
+				(Version::V1_21_1, Some(&[261, 2111, 1331, 2135, 912, 2303, 2094, 2291])),
+			],
+		},
+		TagHistory {
+			name: "mace_smash",
+			since: &[(Version::V1_21_3, Some(&[1270]))],
+		},
+		TagHistory {
+			name: "no_anger",
+			since: &[(Version::V1_19_4, Some(&[1329]))],
+		},
+		TagHistory {
+			name: "no_hurt_sound",
+			since: &[(Version::V26_4, Some(&[]))],
+		},
+		TagHistory {
+			name: "no_impact",
+			since: &[(Version::V1_19_4, Some(&[823]))],
+		},
+		TagHistory {
+			name: "no_knockback",
+			since: &[
+				(Version::V1_20_2, Some(&[874, 1564, 271])),
+				(Version::V1_21_1, Some(&[
+					874, 1564, 271, 1082, 1215, 1434, 1157, 1070, 1083, 640, 823, 1979, 479, 891, 937,
+					1462, 953, 1293, 2298, 810, 825, 2075, 941, 1978, 1463, 954, 492,
+				])),
+				(Version::V1_21_3, Some(&[
+					874, 1564, 271, 1082, 1215, 1434, 1157, 1070, 1083, 640, 823, 1979, 479, 891, 937,
+					1462, 953, 1293, 2298, 810, 825, 2075, 941, 1978, 1463, 954, 492, 856,
+				])),
+				(Version::V1_21_11, Some(&[
+					874, 1564, 271, 1082, 1215, 1434, 1157, 1070, 1083, 640, 823, 1979, 479, 891, 937,
+					1462, 953, 1293, 2298, 810, 825, 2075, 941, 1978, 1463, 954, 492, 856, 1942,
+				])),
+				(Version::V26_2, Some(&[
+					874, 1564, 271, 1082, 1215, 1434, 1157, 1070, 1083, 640, 823, 1979, 479, 891, 937,
+					1462, 953, 1293, 2298, 810, 825, 2075, 941, 1978, 1463, 954, 492, 856, 1942, 2060,
+				])),
+			],
+		},
+		TagHistory {
+			name: "no_wolf_retaliation",
+			since: &[(Version::V26_3, Some(&[2060]))],
+		},
+		TagHistory {
+			name: "panic_causes",
+			since: &[
+				(Version::V1_21_1, Some(&[
+					133, 261, 810, 874, 912, 915, 1084, 1293, 1328, 1331, 1563, 1564, 1930, 1983, 2094,
+					2111, 2135, 2291, 2298, 2303,
+				])),
+				(Version::V1_21_3, Some(&[
+					133, 261, 810, 874, 912, 915, 1084, 1293, 1328, 1331, 1564, 1930, 1983, 2094, 2111,
+					2135, 2291, 2298, 2303, 104,
+				])),
+			],
+		},
+		TagHistory {
+			name: "panic_environmental_causes",
+			since: &[
+				(Version::V1_21_1, Some(&[479, 941, 1070, 1082, 1157, 1215, 1434])),
+				(Version::V26_2, Some(&[479, 941, 1070, 1082, 1157, 1215, 1434, 2060])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_with_block_immune_to",
+			since: &[
+				(Version::V26_2, Some(&[
+					261, 479, 825, 891, 892, 893, 894, 941, 1270, 1070, 1328, 1329, 1331, 1563, 1942,
+					1947, 1978, 1983, 2060, 2075, 2094, 2111, 2291, 96,
+				])),
+			],
+		},
+		TagHistory {
+			name: "witch_resistant_to",
+			since: &[(Version::V1_19_4, Some(&[1293, 1084, 1930, 2093]))],
+		},
+		TagHistory {
+			name: "wither_immune_to",
+			since: &[(Version::V1_19_4, Some(&[823]))],
+		},
+	]),
+	(RegistryKey::Dialog, &[
+		TagHistory {
+			name: "pause_screen_additions",
+			since: &[(Version::V1_21_6, Some(&[]))],
+		},
+		TagHistory {
+			name: "quick_actions",
+			since: &[(Version::V1_21_6, Some(&[]))],
+		},
+	]),
+	(RegistryKey::Enchantment, &[
+		TagHistory {
+			name: "curse",
+			since: &[(Version::V1_21_1, Some(&[317, 2139]))],
+		},
+		TagHistory {
+			name: "double_trade_price",
+			since: &[(Version::V1_21_1, Some(&[192]))],
+		},
+		TagHistory {
+			name: "exclusive_set/armor",
+			since: &[(Version::V1_21_1, Some(&[1701, 368, 910, 1699]))],
+		},
+		TagHistory {
+			name: "exclusive_set/boots",
+			since: &[(Version::V1_21_1, Some(&[946, 777]))],
+		},
+		TagHistory {
+			name: "exclusive_set/bow",
+			since: &[(Version::V1_21_1, Some(&[1093, 1325]))],
+		},
+		TagHistory {
+			name: "exclusive_set/crossbow",
+			since: &[(Version::V1_21_1, Some(&[1354, 1520]))],
+		},
+		TagHistory {
+			name: "exclusive_set/damage",
+			since: &[(Version::V1_21_1, Some(&[1859, 1898, 297, 1081, 776, 424]))],
+		},
+		TagHistory {
+			name: "exclusive_set/mining",
+			since: &[(Version::V1_21_1, Some(&[939, 1877]))],
+		},
+		TagHistory {
+			name: "exclusive_set/riptide",
+			since: &[(Version::V1_21_1, Some(&[1263, 514]))],
+		},
+		TagHistory {
+			name: "in_enchanting_table",
+			since: &[(Version::V1_21_1, Some(&[126]))],
+		},
+		TagHistory {
+			name: "non_treasure",
+			since: &[
+				(Version::V1_21_1, Some(&[
+					1701, 910, 896, 368, 1699, 1825, 255, 2093, 777, 1859, 1898, 297, 1148, 904, 1261,
+					2073, 829, 1877, 2136, 939, 1686, 1707, 919, 1093, 1264, 1267, 1263, 1081, 1829,
+					514, 1354, 1740, 1520, 776, 424,
+				])),
+				(Version::V1_21_11, Some(&[
+					1701, 910, 896, 368, 1699, 1825, 255, 2093, 777, 1859, 1898, 297, 1148, 904, 1261,
+					2073, 829, 1877, 2136, 939, 1686, 1707, 919, 1093, 1264, 1267, 1263, 1081, 1829,
+					514, 1354, 1740, 1520, 776, 424, 1266,
+				])),
+			],
+		},
+		TagHistory {
+			name: "on_mob_spawn_equipment",
+			since: &[(Version::V1_21_1, Some(&[126]))],
+		},
+		TagHistory {
+			name: "on_random_loot",
+			since: &[(Version::V1_21_1, Some(&[126, 317, 2139, 946, 1325]))],
+		},
+		TagHistory {
+			name: "on_traded_equipment",
+			since: &[(Version::V1_21_1, Some(&[126]))],
+		},
+		TagHistory {
+			name: "prevents_bee_spawns_when_mining",
+			since: &[(Version::V1_21_1, Some(&[1877]))],
+		},
+		TagHistory {
+			name: "prevents_decorated_pot_shattering",
+			since: &[(Version::V1_21_1, Some(&[1877]))],
+		},
+		TagHistory {
+			name: "prevents_ice_melting",
+			since: &[(Version::V1_21_1, Some(&[1877]))],
+		},
+		TagHistory {
+			name: "prevents_infested_spawns",
+			since: &[(Version::V1_21_1, Some(&[1877]))],
+		},
+		TagHistory {
+			name: "smelts_loot",
+			since: &[(Version::V1_21_1, Some(&[904]))],
+		},
+		TagHistory {
+			name: "tooltip_order",
+			since: &[
+				(Version::V1_20_5, Some(&[
+					317, 2139, 1829, 514, 946, 1859, 1898, 297, 1081, 1686, 1520, 2073, 1354, 904, 919,
+					1148, 1707, 1701, 368, 910, 1699, 896, 939, 1261, 1877, 1264, 829, 1740, 1267, 1825,
+					255, 1937, 2076, 777, 2093, 1263, 2136, 1093, 1325,
+				])),
+				(Version::V1_21_1, Some(&[
+					317, 2139, 1829, 514, 2290, 946, 1859, 1898, 297, 1081, 1686, 776, 424, 1520, 2073,
+					1354, 904, 919, 1148, 1707, 1701, 368, 910, 1699, 896, 939, 1261, 1877, 1264, 829,
+					1740, 1267, 1825, 255, 1937, 2076, 777, 2093, 1263, 2136, 1093, 1325,
+				])),
+				(Version::V1_21_11, Some(&[
+					317, 2139, 1829, 514, 2290, 946, 1266, 1859, 1898, 297, 1081, 1686, 776, 424, 1520,
+					2073, 1354, 904, 919, 1148, 1707, 1701, 368, 910, 1699, 896, 939, 1261, 1877, 1264,
+					829, 1740, 1267, 1825, 255, 1937, 2076, 777, 2093, 1263, 2136, 1093, 1325,
+				])),
+			],
+		},
+		TagHistory {
+			name: "tradeable",
+			since: &[(Version::V1_21_1, Some(&[126, 317, 2139, 946, 1325]))],
+		},
+		TagHistory {
+			name: "treasure",
+			since: &[(Version::V1_21_1, Some(&[317, 2139, 2076, 1937, 946, 1325, 2290]))],
+		},
+	]),
+	(RegistryKey::EntityType, &[
+		TagHistory {
+			name: "accepts_iron_golem_gift",
+			since: &[(Version::V1_21_9, Some(&[612]))],
+		},
+		TagHistory {
+			name: "aquatic",
+			since: &[
+				(Version::V1_20_5, Some(&[
+					2128, 264, 1043, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080,
+				])),
+				(Version::V1_21_11, Some(&[
+					2128, 264, 1043, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 1375, 2346,
+				])),
+			],
+		},
+		TagHistory {
+			name: "arrows",
+			since: &[(Version::V1_15, Some(&[261, 1943]))],
+		},
+		TagHistory {
+			name: "arthropod",
+			since: &[(Version::V1_20_5, Some(&[307, 857, 1878, 1944, 503]))],
+		},
+		TagHistory {
+			name: "axolotl_always_hostiles",
+			since: &[(Version::V1_17, Some(&[824, 1043, 831]))],
+		},
+		TagHistory {
+			name: "axolotl_hunt_targets",
+			since: &[
+				(Version::V1_17, Some(&[2114, 1702, 1834, 585, 1976, 965])),
+				(Version::V1_19, Some(&[2114, 1702, 1834, 585, 1976, 965, 2080])),
+			],
+		},
+		TagHistory {
+			name: "beehive_inhabitors",
+			since: &[(Version::V1_15, Some(&[307]))],
+		},
+		TagHistory {
+			name: "boat",
+			since: &[
+				(Version::V1_21_3, Some(&[1405, 1952, 318, 1124, 217, 516, 706, 1296, 287])),
+				(Version::V1_21_4, Some(&[1405, 1952, 318, 1124, 217, 516, 706, 1296, 287, 1491])),
+				(Version::V26_3, Some(&[1405, 1952, 318, 1124, 217, 516, 706, 1296, 287, 1491, 1620])),
+			],
+		},
+		TagHistory {
+			name: "burn_in_daylight",
+			since: &[
+				(Version::V1_21_11, Some(&[1880, 2004, 2300, 409, 2343, 2345, 2347, 824, 2346, 1519])),
+				(Version::V26_4, Some(&[
+					1880, 2004, 2300, 409, 2343, 2345, 2347, 824, 2346, 1519, 947,
+				])),
+			],
+		},
+		TagHistory {
+			name: "can_breathe_under_water",
+			since: &[
+				(Version::V1_20_3, Some(&[
+					193, 264, 944, 1043, 831, 2128, 965, 585, 1702, 1834, 1976, 2114, 2080, 259,
+				])),
+				(Version::V1_21_9, Some(&[
+					193, 264, 944, 1043, 831, 2128, 965, 585, 1702, 1834, 1976, 2114, 2080, 259, 612,
+				])),
+				(Version::V1_21_11, Some(&[
+					193, 264, 944, 1043, 831, 2128, 965, 585, 1702, 1834, 1976, 2114, 2080, 259, 612,
+					1375,
+				])),
+			],
+		},
+		TagHistory {
+			name: "can_equip_harness",
+			since: &[(Version::V1_21_6, Some(&[1052]))],
+		},
+		TagHistory {
+			name: "can_equip_saddle",
+			since: &[
+				(Version::V1_21_5, Some(&[1068, 1881, 2345, 808, 1353, 1521, 2006, 490])),
+				(Version::V1_21_11, Some(&[
+					1068, 1881, 2345, 808, 1353, 1521, 2006, 490, 491, 1375, 2346,
+				])),
+			],
+		},
+		TagHistory {
+			name: "can_float_while_ridden",
+			since: &[(Version::V1_21_11, Some(&[1068, 2345, 1353, 808, 490, 491]))],
+		},
+		TagHistory {
+			name: "can_turn_in_boats",
+			since: &[(Version::V1_21_1, Some(&[426]))],
+		},
+		TagHistory {
+			name: "can_wear_horse_armor",
+			since: &[
+				(Version::V1_21_5, Some(&[1068])),
+				(Version::V1_21_11, Some(&[1068, 2345])),
+			],
+		},
+		TagHistory {
+			name: "can_wear_nautilus_armor",
+			since: &[(Version::V1_21_11, Some(&[1375, 2346]))],
+		},
+		TagHistory {
+			name: "candidate_for_iron_golem_gift",
+			since: &[(Version::V1_21_9, Some(&[2143, 1]))],
+		},
+		TagHistory {
+			name: "cannot_be_age_locked",
+			since: &[(Version::V26_1, Some(&[2345, 1881, 2143]))],
+		},
+		TagHistory {
+			name: "cannot_be_dismounted_by_item_usage",
+			since: &[(Version::V26_3, Some(&[1095]))],
+		},
+		TagHistory {
+			name: "cannot_be_pushed_onto_boats",
+			since: &[
+				(Version::V1_21_9, Some(&[1562, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 641])),
+				(Version::V1_21_11, Some(&[
+					1562, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 641, 1375, 2346,
+				])),
+				(Version::V26_2, Some(&[
+					1562, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 641, 1375, 2346, 2059,
+				])),
+			],
+		},
+		TagHistory {
+			name: "deflects_projectiles",
+			since: &[(Version::V1_21_1, Some(&[426]))],
+		},
+		TagHistory {
+			name: "dismounts_underwater",
+			since: &[
+				(Version::V1_19_4, Some(&[
+					490, 538, 808, 1068, 1244, 1353, 1521, 1747, 1944, 2006, 2104, 2345,
+				])),
+				(Version::V1_21_6, Some(&[
+					490, 538, 808, 1068, 1244, 1353, 1521, 1747, 1944, 2006, 2104, 2345, 1052,
+				])),
+			],
+		},
+		TagHistory {
+			name: "does_not_break_brittle_ice",
+			since: &[(Version::V26_4, Some(&[947, 2004]))],
+		},
+		TagHistory {
+			name: "fall_damage_immune",
+			since: &[
+				(Version::V1_19_4, Some(&[
+					1104, 1923, 1871, 242, 303, 307, 369, 500, 538, 955, 1519, 1295, 1429, 1513, 2298,
+				])),
+				(Version::V1_21_1, Some(&[
+					1104, 1923, 1871, 242, 303, 307, 369, 500, 538, 955, 1519, 1295, 1429, 1513, 2298,
+					426,
+				])),
+				(Version::V1_21_6, Some(&[
+					1104, 1923, 1871, 242, 303, 307, 369, 500, 538, 955, 1519, 1295, 1429, 1513, 2298,
+					426, 1052,
+				])),
+				(Version::V1_21_9, Some(&[
+					1104, 1923, 1871, 242, 303, 307, 369, 500, 538, 955, 1519, 1295, 1429, 1513, 2298,
+					426, 1052, 612,
+				])),
+			],
+		},
+		TagHistory {
+			name: "followable_friendly_mobs",
+			since: &[
+				(Version::V1_21_6, Some(&[
+					257, 307, 490, 500, 538, 632, 808, 940, 967, 1052, 1068, 1881, 1244, 1353, 1429,
+					1511, 1513, 1521, 1572, 1741, 1863, 1913, 2006, 2143, 2304,
+				])),
+			],
+		},
+		TagHistory {
+			name: "freeze_hurts_extra_types",
+			since: &[(Version::V1_17, Some(&[2006, 369, 1295]))],
+		},
+		TagHistory {
+			name: "freeze_immune_entity_types",
+			since: &[
+				(Version::V1_17, Some(&[2004, 1572, 1923, 2298])),
+				(Version::V26_4, None),
+			],
+		},
+		TagHistory {
+			name: "frog_food",
+			since: &[(Version::V1_19, Some(&[1888, 1295]))],
+		},
+		TagHistory {
+			name: "ignores_poison_and_regen",
+			since: &[(Version::V1_20_5, Some(&[193])), (Version::V26_4, None)],
+		},
+		TagHistory {
+			name: "illager",
+			since: &[(Version::V1_20_5, Some(&[871, 1080, 1527, 2145]))],
+		},
+		TagHistory {
+			name: "illager_friends",
+			since: &[(Version::V1_20_5, Some(&[88]))],
+		},
+		TagHistory {
+			name: "immune_to_freezing",
+			since: &[(Version::V26_4, Some(&[1572, 1923, 193]))],
+		},
+		TagHistory {
+			name: "immune_to_infested",
+			since: &[(Version::V1_21_1, Some(&[1878]))],
+		},
+		TagHistory {
+			name: "immune_to_oozing",
+			since: &[(Version::V1_21_1, Some(&[1888]))],
+		},
+		TagHistory {
+			name: "immune_to_poison",
+			since: &[(Version::V26_4, Some(&[193, 1375, 2346, 1944, 503]))],
+		},
+		TagHistory {
+			name: "immune_to_regeneration",
+			since: &[(Version::V26_4, Some(&[193]))],
+		},
+		TagHistory {
+			name: "immune_to_weakness",
+			since: &[(Version::V26_4, Some(&[1512]))],
+		},
+		TagHistory {
+			name: "immune_to_wither",
+			since: &[(Version::V26_4, Some(&[2298, 2300]))],
+		},
+		TagHistory {
+			name: "impact_projectiles",
+			since: &[
+				(Version::V1_16, Some(&[8, 1924, 912, 1896, 830, 2111, 812, 2303])),
+				(Version::V1_20_3, Some(&[8, 1924, 912, 1896, 830, 2111, 812, 2303, 914])),
+				(Version::V1_21_1, Some(&[8, 1924, 912, 1896, 830, 2111, 812, 2303, 914, 2291, 427])),
+				(Version::V26_4, Some(&[
+					8, 1924, 912, 1896, 830, 2111, 812, 2303, 914, 2291, 427, 1075,
+				])),
+			],
+		},
+		TagHistory {
+			name: "inverted_healing_and_harm",
+			since: &[(Version::V1_20_5, Some(&[193]))],
+		},
+		TagHistory {
+			name: "nautilus_hostiles",
+			since: &[(Version::V1_21_11, Some(&[1702]))],
+		},
+		TagHistory {
+			name: "no_anger_from_wind_charge",
+			since: &[
+				(Version::V1_21_1, Some(&[426, 1880, 409, 2004, 2343, 1073, 1944, 503, 1888])),
+				(Version::V26_4, Some(&[426, 1880, 409, 2004, 2343, 1073, 1944, 503, 1888, 947])),
+			],
+		},
+		TagHistory {
+			name: "non_controlling_rider",
+			since: &[
+				(Version::V1_20_2, Some(&[1888, 1295])),
+				(Version::V26_2, Some(&[1888, 1295, 2059])),
+			],
+		},
+		TagHistory {
+			name: "not_affected_by_geysers",
+			since: &[(Version::V26_2, Some(&[855]))],
+		},
+		TagHistory {
+			name: "not_scary_for_pufferfish",
+			since: &[
+				(Version::V1_20_5, Some(&[2128, 1043, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080])),
+				(Version::V1_21_11, Some(&[
+					2128, 1043, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 1375, 2346,
+				])),
+				(Version::V26_2, Some(&[
+					2128, 1043, 831, 585, 1702, 1834, 2114, 807, 1976, 965, 2080, 1375, 2346, 2059,
+				])),
+			],
+		},
+		TagHistory {
+			name: "powder_snow_walkable_mobs",
+			since: &[
+				(Version::V1_17, Some(&[1741, 857, 1878, 940])),
+				(Version::V26_4, Some(&[1741, 857, 1878, 940, 947])),
+			],
+		},
+		TagHistory {
+			name: "raiders",
+			since: &[(Version::V1_14, Some(&[871, 1527, 1747, 2145, 1080, 2297]))],
+		},
+		TagHistory {
+			name: "redirectable_projectile",
+			since: &[
+				(Version::V1_20_5, Some(&[912])),
+				(Version::V1_21_1, Some(&[912, 2291, 427])),
+			],
+		},
+		TagHistory {
+			name: "sensitive_to_bane_of_arthropods",
+			since: &[(Version::V1_20_5, Some(&[9]))],
+		},
+		TagHistory {
+			name: "sensitive_to_impaling",
+			since: &[(Version::V1_20_5, Some(&[7]))],
+		},
+		TagHistory {
+			name: "sensitive_to_smite",
+			since: &[(Version::V1_20_5, Some(&[193]))],
+		},
+		TagHistory {
+			name: "skeletons",
+			since: &[
+				(Version::V1_14, Some(&[1880, 2004, 2300])),
+				(Version::V1_20_3, Some(&[1880, 2004, 2300, 1881])),
+				(Version::V1_21_1, Some(&[1880, 2004, 2300, 1881, 409])),
+				(Version::V1_21_11, Some(&[1880, 2004, 2300, 1881, 409, 1512])),
+			],
+		},
+		TagHistory {
+			name: "undead",
+			since: &[(Version::V1_20_3, Some(&[150, 215, 2298, 1519]))],
+		},
+		TagHistory {
+			name: "wither_friends",
+			since: &[(Version::V1_20_5, Some(&[193]))],
+		},
+		TagHistory {
+			name: "zombies",
+			since: &[
+				(Version::V1_20_3, Some(&[2345, 2343, 2347, 2349, 2342, 824, 1073])),
+				(Version::V1_21_11, Some(&[2345, 2343, 2347, 2349, 2342, 824, 1073, 491, 2346])),
+				(Version::V26_4, Some(&[2345, 2343, 2347, 2349, 2342, 824, 1073, 491, 2346, 947])),
+			],
+		},
+	]),
+	(RegistryKey::Fluid, &[
+		TagHistory {
+			name: "axolotl_tries_to_find",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "bubble_column_can_occupy",
+			since: &[(Version::V26_1, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "dolphin_tries_to_find",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "entity_floatable",
+			since: &[(Version::V26_3, Some(&[202]))],
+		},
+		TagHistory {
+			name: "frog_tries_to_find_land_near",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "lava",
+			since: &[
+				(Version::V1_13, Some(&[1157, 933])),
+				(Version::V26_4, Some(&[1157])),
+			],
+		},
+		TagHistory {
+			name: "supports_frogspawn",
+			since: &[(Version::V26_1, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "supports_lily_pad",
+			since: &[(Version::V26_1, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "supports_sugar_cane_adjacently",
+			since: &[(Version::V26_1, Some(&[202]))],
+		},
+		TagHistory {
+			name: "swimmable",
+			since: &[(Version::V26_4, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "water",
+			since: &[
+				(Version::V1_13, Some(&[2177, 934])),
+				(Version::V26_4, Some(&[2177])),
+			],
+		},
+	]),
+	(RegistryKey::GameEvent, &[
+		TagHistory {
+			name: "allay_can_listen",
+			since: &[(Version::V1_19, Some(&[1404]))],
+		},
+		TagHistory {
+			name: "ignore_vibrations_sneaking",
+			since: &[
+				(Version::V1_17, Some(&[1060, 1700, 1981, 2078])),
+				(Version::V1_19, Some(&[1060, 1700, 1981, 2078, 1117, 1116])),
+			],
+		},
+		TagHistory {
+			name: "shrieker_can_listen",
+			since: &[(Version::V1_19, Some(&[1849]))],
+		},
+		TagHistory {
+			name: "vibrations",
+			since: &[
+				(Version::V1_17, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 380, 381, 382, 383, 593, 594, 805, 819, 828, 833,
+					860, 864, 866, 869, 872, 917, 918, 920, 935, 936, 1060, 1330, 1217, 1326, 1553,
+					1554, 1689, 1698, 1700, 1748, 1828, 1861, 1873, 1874, 1948, 1981, 2078, 2306,
+				])),
+				(Version::V1_19, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 593, 594, 805, 828, 866, 869, 872, 920, 935, 936,
+					1060, 1217, 1553, 1554, 1689, 1698, 1700, 1861, 1948, 1981, 2078, 371, 375, 818,
+					834, 859, 861, 863, 867, 868, 1094, 1116, 1404, 2087,
+				])),
+				(Version::V1_19_4, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 593, 594, 805, 828, 866, 869, 872, 920, 935, 936,
+					1060, 1217, 1553, 1554, 1689, 1698, 1700, 1861, 1948, 1981, 2078, 371, 375, 818,
+					834, 859, 861, 863, 867, 868, 1094, 1116, 1404, 2087, 862, 865,
+				])),
+				(Version::V1_20, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 593, 594, 828, 866, 869, 872, 920, 935, 936,
+					1060, 1217, 1689, 1698, 1700, 1861, 1948, 1981, 2078, 371, 375, 818, 834, 859, 861,
+					863, 867, 868, 1094, 1116, 1404, 2087, 862, 865, 1809, 1816, 1817, 1818, 1819, 1820,
+					1821, 1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815,
+				])),
+				(Version::V1_20_2, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 593, 594, 828, 866, 869, 872, 920, 935, 936,
+					1060, 1217, 1689, 1698, 1700, 1861, 1948, 1981, 2078, 371, 375, 818, 834, 859, 861,
+					863, 1094, 1116, 1404, 2087, 862, 865, 1809, 1816, 1817, 1818, 1819, 1820, 1821,
+					1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815, 858, 2137,
+				])),
+				(Version::V26_2, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 593, 594, 828, 866, 869, 872, 920, 935, 936,
+					1060, 1217, 1689, 1698, 1700, 1861, 1948, 1981, 2078, 371, 375, 818, 834, 859, 861,
+					863, 1094, 1116, 1404, 2087, 862, 865, 1809, 1816, 1817, 1818, 1819, 1820, 1821,
+					1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815, 858, 2137, 417,
+				])),
+			],
+		},
+		TagHistory {
+			name: "warden_can_listen",
+			since: &[
+				(Version::V1_19, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 371, 375, 593, 594, 805, 818, 828, 834, 859, 861,
+					863, 866, 867, 868, 869, 872, 935, 936, 1060, 1094, 1116, 1217, 1404, 1553, 1554,
+					1689, 1698, 1700, 1861, 1948, 1981, 2078, 2087, 1869, 147,
+				])),
+				(Version::V1_19_4, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 371, 375, 593, 594, 805, 818, 828, 834, 859, 861,
+					863, 866, 867, 868, 869, 872, 935, 936, 1060, 1094, 1116, 1217, 1404, 1553, 1554,
+					1689, 1698, 1700, 1861, 1948, 1981, 2078, 2087, 1869, 147, 862, 865,
+				])),
+				(Version::V1_20, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 371, 375, 593, 594, 818, 828, 834, 859, 861, 863,
+					866, 867, 868, 869, 872, 935, 936, 1060, 1094, 1116, 1217, 1404, 1689, 1698, 1700,
+					1861, 1948, 1981, 2078, 2087, 1869, 147, 862, 865, 1809, 1816, 1817, 1818, 1819,
+					1820, 1821, 1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815,
+				])),
+				(Version::V1_20_2, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 371, 375, 593, 594, 818, 828, 834, 859, 861, 863,
+					866, 869, 872, 935, 936, 1060, 1094, 1116, 1217, 1404, 1689, 1698, 1700, 1861, 1948,
+					1981, 2078, 2087, 1869, 147, 862, 865, 1809, 1816, 1817, 1818, 1819, 1820, 1821,
+					1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815, 858, 2137,
+				])),
+				(Version::V26_2, Some(&[
+					372, 373, 374, 376, 377, 378, 379, 371, 375, 593, 594, 818, 828, 834, 859, 861, 863,
+					866, 869, 872, 935, 936, 1060, 1094, 1116, 1217, 1404, 1689, 1698, 1700, 1861, 1948,
+					1981, 2078, 2087, 1869, 147, 862, 865, 1809, 1816, 1817, 1818, 1819, 1820, 1821,
+					1822, 1823, 1810, 1811, 1812, 1813, 1814, 1815, 858, 2137, 417,
+				])),
+			],
+		},
+	]),
+	(RegistryKey::Instrument, &[
+		TagHistory {
+			name: "goat_horns",
+			since: &[(Version::V1_19, Some(&[140, 144]))],
+		},
+		TagHistory {
+			name: "regular_goat_horns",
+			since: &[(Version::V1_19, Some(&[1618, 1879, 1856, 897]))],
+		},
+		TagHistory {
+			name: "screaming_goat_horns",
+			since: &[(Version::V1_19, Some(&[238, 489, 2318, 815]))],
+		},
+	]),
+	(RegistryKey::Item, &[
+		TagHistory {
+			name: "acacia_logs",
+			since: &[(Version::V1_13, Some(&[225, 236, 2015, 2016]))],
+		},
+		TagHistory {
+			name: "anvil",
+			since: &[(Version::V1_13, Some(&[253, 539, 701]))],
+		},
+		TagHistory {
+			name: "armadillo_food",
+			since: &[(Version::V1_20_5, Some(&[1945]))],
+		},
+		TagHistory {
+			name: "arrows",
+			since: &[(Version::V1_14, Some(&[261, 2098, 1943]))],
+		},
+		TagHistory {
+			name: "axes",
+			since: &[
+				(Version::V1_19_4, Some(&[787, 1985, 973, 1389, 2309, 1097])),
+				(Version::V1_21_9, Some(&[787, 1985, 973, 1389, 2309, 1097, 603])),
+			],
+		},
+		TagHistory {
+			name: "axolotl_food",
+			since: &[(Version::V1_20_5, Some(&[2115]))],
+		},
+		TagHistory {
+			name: "axolotl_tempt_items",
+			since: &[(Version::V1_17, Some(&[2115])), (Version::V1_20_5, None)],
+		},
+		TagHistory {
+			name: "bamboo_blocks",
+			since: &[(Version::V1_20, Some(&[274, 2017]))],
+		},
+		TagHistory {
+			name: "banners",
+			since: &[
+				(Version::V1_13, Some(&[
+					2265, 1437, 1271, 1170, 2319, 1221, 1528, 997, 1192, 679, 1708, 384, 437, 1019,
+					1755, 340,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bars",
+			since: &[(Version::V1_21_9, Some(&[1098, 604, 2182, 877, 2197, 2245, 2228, 1468, 2213]))],
+		},
+		TagHistory {
+			name: "beacon_payment_items",
+			since: &[(Version::V1_16, Some(&[1395, 835, 786, 969, 1107]))],
+		},
+		TagHistory {
+			name: "beds",
+			since: &[
+				(Version::V1_14, Some(&[
+					1756, 341, 385, 438, 680, 998, 1020, 1171, 1193, 1222, 1272, 1438, 1529, 1709, 2266,
+					2320,
+				])),
+			],
+		},
+		TagHistory {
+			name: "bee_food",
+			since: &[
+				(Version::V1_20_5, Some(&[76])),
+				(Version::V1_21_4, Some(&[
+					702, 1436, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+					2065, 1218, 1516, 1832, 1557, 932, 931, 1307, 524, 1542, 556, 1951,
+				])),
+				(Version::V1_21_5, Some(&[
+					702, 1436, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+					2065, 1218, 1516, 1832, 1557, 932, 931, 1307, 524, 1542, 556, 1951, 2289, 480,
+				])),
+			],
+		},
+		TagHistory {
+			name: "birch_logs",
+			since: &[(Version::V1_13, Some(&[327, 338, 2018, 2019]))],
+		},
+		TagHistory {
+			name: "boats",
+			since: &[
+				(Version::V1_13, Some(&[1405, 1952, 318, 1124, 217, 706])),
+				(Version::V1_19, Some(&[1405, 1952, 318, 1124, 217, 706, 1296, 33])),
+				(Version::V1_20, Some(&[1405, 1952, 318, 1124, 217, 706, 1296, 33, 287, 516])),
+				(Version::V1_21_4, Some(&[1405, 1952, 318, 1124, 217, 706, 1296, 33, 287, 516, 1491])),
+				(Version::V26_3, Some(&[
+					1405, 1952, 318, 1124, 217, 706, 1296, 33, 287, 516, 1491, 1620,
+				])),
+			],
+		},
+		TagHistory {
+			name: "book_cloning_target",
+			since: &[(Version::V1_21_5, Some(&[2316]))],
+		},
+		TagHistory {
+			name: "bookshelf_books",
+			since: &[(Version::V1_20, Some(&[413, 2317, 838, 2316, 1149]))],
+		},
+		TagHistory {
+			name: "breaks_decorated_pots",
+			since: &[
+				(Version::V1_20, Some(&[190])),
+				(Version::V1_20_5, Some(&[187, 10, 134, 146, 85, 2111])),
+				(Version::V1_21_1, Some(&[187, 10, 134, 146, 85, 2111, 1269])),
+			],
+		},
+		TagHistory {
+			name: "brewing_fuel",
+			since: &[(Version::V1_21_3, Some(&[370])), (Version::V26_3, None)],
+		},
+		TagHistory {
+			name: "brewing_potion_inputs",
+			since: &[(Version::V26_3, Some(&[1644, 1949, 1243, 958]))],
+		},
+		TagHistory {
+			name: "bundles",
+			since: &[
+				(Version::V1_21_3, Some(&[
+					470, 342, 386, 439, 681, 999, 1021, 1172, 1194, 1223, 1273, 1439, 1530, 1710, 1757,
+					2321, 2267,
+				])),
+			],
+		},
+		TagHistory {
+			name: "buttons",
+			since: &[
+				(Version::V1_13, Some(&[203, 1990])),
+				(Version::V1_16, Some(&[203, 1990, 1582])),
+				(Version::V1_20, Some(&[203, 162])),
+			],
+		},
+		TagHistory {
+			name: "camel_food",
+			since: &[(Version::V1_20_5, Some(&[479]))],
+		},
+		TagHistory {
+			name: "camel_husk_food",
+			since: &[(Version::V1_21_11, Some(&[1742]))],
+		},
+		TagHistory {
+			name: "candles",
+			since: &[
+				(Version::V1_17, Some(&[
+					493, 2268, 1440, 1274, 1173, 2322, 1224, 1531, 1000, 1195, 682, 1711, 387, 440,
+					1022, 1758, 343,
+				])),
+			],
+		},
+		TagHistory {
+			name: "carpets",
+			since: &[
+				(Version::V1_13, Some(&[
+					2270, 1442, 1276, 1175, 2324, 1226, 1533, 1002, 1197, 684, 1713, 389, 442, 1024,
+					1760, 345,
+				])),
+				(Version::V1_19, None),
+			],
+		},
+		TagHistory {
+			name: "cat_collar_dyes",
+			since: &[(Version::V26_1, Some(&[60]))],
+		},
+		TagHistory {
+			name: "cat_food",
+			since: &[(Version::V1_20_5, Some(&[585, 1834]))],
+		},
+		TagHistory {
+			name: "cauldron_can_remove_dye",
+			since: &[(Version::V26_1, Some(&[1164, 1163, 1166, 1162, 1165, 2305]))],
+		},
+		TagHistory {
+			name: "chains",
+			since: &[(Version::V1_21_9, Some(&[1101, 608, 2185, 879, 2199, 2247, 2230, 1470, 2215]))],
+		},
+		TagHistory {
+			name: "cherry_logs",
+			since: &[(Version::V1_20, Some(&[525, 536, 2020, 2021]))],
+		},
+		TagHistory {
+			name: "chest_armor",
+			since: &[
+				(Version::V1_20_5, Some(&[1163, 510, 976, 1102, 790, 1392])),
+				(Version::V1_21_9, Some(&[1163, 510, 976, 1102, 790, 1392, 610])),
+			],
+		},
+		TagHistory {
+			name: "chest_boats",
+			since: &[
+				(Version::V1_19, Some(&[1407, 1954, 320, 1126, 219, 708, 1298])),
+				(Version::V1_20, Some(&[1407, 1954, 320, 1126, 219, 708, 1298, 276, 518])),
+				(Version::V1_21_4, Some(&[1407, 1954, 320, 1126, 219, 708, 1298, 276, 518, 1493])),
+				(Version::V26_3, Some(&[1407, 1954, 320, 1126, 219, 708, 1298, 276, 518, 1493, 1622])),
+			],
+		},
+		TagHistory {
+			name: "chicken_food",
+			since: &[(Version::V1_20_5, Some(&[2263, 1323, 1705, 312, 2103, 1558]))],
+		},
+		TagHistory {
+			name: "clonable_maps",
+			since: &[
+				(Version::V26_3, Some(&[
+					901, 1428, 2315, 474, 1135, 2072, 780, 1560, 1843, 1929, 2082, 473, 471, 472, 779,
+					216, 2153,
+				])),
+			],
+		},
+		TagHistory {
+			name: "cluster_max_harvestables",
+			since: &[
+				(Version::V1_17, Some(&[795, 983, 1111, 1397, 1992, 2311])),
+				(Version::V1_21_9, Some(&[795, 983, 1111, 1397, 1992, 2311, 622])),
+			],
+		},
+		TagHistory {
+			name: "coal_ores",
+			since: &[(Version::V1_17, Some(&[572, 763]))],
+		},
+		TagHistory {
+			name: "coals",
+			since: &[(Version::V1_14, Some(&[570, 515]))],
+		},
+		TagHistory {
+			name: "compasses",
+			since: &[(Version::V1_19, Some(&[590, 1753]))],
+		},
+		TagHistory {
+			name: "completes_find_tree_tutorial",
+			since: &[(Version::V1_19, Some(&[114, 111, 201]))],
+		},
+		TagHistory {
+			name: "concrete",
+			since: &[
+				(Version::V26_2, Some(&[
+					2271, 1443, 1277, 1176, 2325, 1227, 1534, 1003, 1198, 685, 1714, 390, 443, 1025,
+					1761, 346,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_powders",
+			since: &[
+				(Version::V26_2, Some(&[
+					2272, 1444, 1278, 1177, 2326, 1228, 1535, 1004, 1199, 686, 1715, 391, 444, 1026,
+					1762, 347,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_slabs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2273, 1445, 1279, 1178, 2327, 1229, 1536, 1005, 1200, 687, 1716, 392, 445, 1027,
+					1763, 348,
+				])),
+			],
+		},
+		TagHistory {
+			name: "concrete_stairs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2274, 1446, 1280, 1179, 2328, 1230, 1537, 1006, 1201, 688, 1717, 393, 446, 1028,
+					1764, 349,
+				])),
+			],
+		},
+		TagHistory {
+			name: "copper",
+			since: &[(Version::V1_21_9, Some(&[605, 876, 2244, 1467, 2183, 2196, 2227, 2212]))],
+		},
+		TagHistory {
+			name: "copper_chests",
+			since: &[(Version::V1_21_9, Some(&[609, 880, 2248, 1471, 2186, 2200, 2231, 2216]))],
+		},
+		TagHistory {
+			name: "copper_golem_statues",
+			since: &[(Version::V1_21_9, Some(&[613, 882, 2250, 1473, 2188, 2202, 2233, 2218]))],
+		},
+		TagHistory {
+			name: "copper_ores",
+			since: &[(Version::V1_17, Some(&[621, 764]))],
+		},
+		TagHistory {
+			name: "copper_tool_materials",
+			since: &[(Version::V1_21_9, Some(&[617]))],
+		},
+		TagHistory {
+			name: "cow_food",
+			since: &[(Version::V1_20_5, Some(&[2262]))],
+		},
+		TagHistory {
+			name: "creeper_drop_music_discs",
+			since: &[
+				(Version::V1_16, Some(&[
+					1358, 1361, 1360, 1362, 1363, 1364, 1365, 1369, 1370, 1372, 1357, 1371,
+				])),
+			],
+		},
+		TagHistory {
+			name: "creeper_igniters",
+			since: &[(Version::V1_19_3, Some(&[922, 905]))],
+		},
+		TagHistory {
+			name: "crimson_stems",
+			since: &[(Version::V1_16, Some(&[664, 2023, 655, 2022]))],
+		},
+		TagHistory {
+			name: "cushions",
+			since: &[
+				(Version::V26_3, Some(&[
+					2275, 1447, 1281, 1180, 2329, 1231, 1538, 1007, 1202, 689, 1718, 394, 447, 1029,
+					1765, 350,
+				])),
+			],
+		},
+		TagHistory {
+			name: "dampens_vibrations",
+			since: &[
+				(Version::V1_19, Some(&[211, 212])),
+				(Version::V26_3, Some(&[211, 212, 213, 214])),
+			],
+		},
+		TagHistory {
+			name: "dark_oak_logs",
+			since: &[(Version::V1_13, Some(&[714, 725, 2024, 2025]))],
+		},
+		TagHistory {
+			name: "decorated_pot_ingredients",
+			since: &[(Version::V1_20, Some(&[430, 53]))],
+		},
+		TagHistory {
+			name: "decorated_pot_sherds",
+			since: &[
+				(Version::V1_20, Some(&[
+					252, 256, 260, 366, 428, 475, 703, 873, 943, 1056, 1057, 1071, 1327, 1345, 1567,
+					1697, 1860, 1865, 1887, 1915,
+				])),
+				(Version::V1_21_1, Some(&[
+					252, 256, 260, 366, 428, 475, 703, 873, 943, 1056, 1057, 1071, 1327, 1345, 1567,
+					1697, 1860, 1865, 1887, 1915, 926, 1046, 1845,
+				])),
+			],
+		},
+		TagHistory {
+			name: "diamond_ores",
+			since: &[(Version::V1_17, Some(&[794, 765]))],
+		},
+		TagHistory {
+			name: "diamond_tool_materials",
+			since: &[(Version::V1_21_3, Some(&[786]))],
+		},
+		TagHistory {
+			name: "dirt",
+			since: &[
+				(Version::V1_18, Some(&[803, 995, 1568, 573, 1374, 1831, 1335])),
+				(Version::V1_19, Some(&[803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352])),
+				(Version::V1_21_4, Some(&[803, 995, 1568, 573, 1374, 1831, 1335, 1347, 1352, 1489])),
+				(Version::V26_1, Some(&[803, 573, 1831])),
+			],
+		},
+		TagHistory {
+			name: "doors",
+			since: &[
+				(Version::V1_13, Some(&[204, 1103])),
+				(Version::V1_21_1, Some(&[204, 1103, 611, 881, 2249, 1472, 2187, 2201, 2232, 2217])),
+			],
+		},
+		TagHistory {
+			name: "douses_campfires",
+			since: &[(Version::V26_3, Some(&[146]))],
+		},
+		TagHistory {
+			name: "drowned_preferred_weapons",
+			since: &[(Version::V1_21_4, Some(&[2111]))],
+		},
+		TagHistory {
+			name: "duplicates_allays",
+			since: &[(Version::V1_21_3, Some(&[246]))],
+		},
+		TagHistory {
+			name: "dyeable",
+			since: &[
+				(Version::V1_20_5, Some(&[1164, 1163, 1166, 1162, 1165, 2305])),
+				(Version::V26_1, None),
+			],
+		},
+		TagHistory {
+			name: "dyes",
+			since: &[
+				(Version::V26_1, Some(&[
+					2276, 1448, 1282, 1181, 2330, 1232, 1539, 1008, 1203, 690, 1719, 395, 448, 1030,
+					1766, 351,
+				])),
+			],
+		},
+		TagHistory {
+			name: "eggs",
+			since: &[(Version::V1_21_5, Some(&[830, 396, 449]))],
+		},
+		TagHistory {
+			name: "emerald_ores",
+			since: &[(Version::V1_17, Some(&[837, 766]))],
+		},
+		TagHistory {
+			name: "enchantable/armor",
+			since: &[(Version::V1_20_5, Some(&[64, 66, 62, 65]))],
+		},
+		TagHistory {
+			name: "enchantable/bow",
+			since: &[(Version::V1_20_5, Some(&[419]))],
+		},
+		TagHistory {
+			name: "enchantable/chest_armor",
+			since: &[(Version::V1_20_5, Some(&[32]))],
+		},
+		TagHistory {
+			name: "enchantable/crossbow",
+			since: &[(Version::V1_20_5, Some(&[669]))],
+		},
+		TagHistory {
+			name: "enchantable/durability",
+			since: &[
+				(Version::V1_20_5, Some(&[
+					77, 112, 32, 83, 832, 1866, 187, 10, 134, 146, 85, 419, 669, 2111, 922, 1862, 462,
+					916, 496, 2160,
+				])),
+				(Version::V1_21_1, Some(&[
+					77, 112, 32, 83, 832, 1866, 187, 10, 134, 146, 85, 419, 669, 2111, 922, 1862, 462,
+					916, 496, 2160, 1269,
+				])),
+				(Version::V1_21_11, Some(&[
+					77, 112, 32, 83, 832, 1866, 187, 10, 134, 146, 85, 419, 669, 2111, 922, 1862, 462,
+					916, 496, 2160, 1269, 156,
+				])),
+			],
+		},
+		TagHistory {
+			name: "enchantable/equippable",
+			since: &[(Version::V1_20_5, Some(&[77, 112, 32, 83, 832, 151, 499]))],
+		},
+		TagHistory {
+			name: "enchantable/fire_aspect",
+			since: &[
+				(Version::V1_20_5, Some(&[69])),
+				(Version::V1_21_1, Some(&[69, 1269])),
+				(Version::V1_21_11, Some(&[67, 1269])),
+			],
+		},
+		TagHistory {
+			name: "enchantable/fishing",
+			since: &[(Version::V1_20_5, Some(&[916]))],
+		},
+		TagHistory {
+			name: "enchantable/foot_armor",
+			since: &[(Version::V1_20_5, Some(&[77]))],
+		},
+		TagHistory {
+			name: "enchantable/head_armor",
+			since: &[(Version::V1_20_5, Some(&[83]))],
+		},
+		TagHistory {
+			name: "enchantable/leg_armor",
+			since: &[(Version::V1_20_5, Some(&[112]))],
+		},
+		TagHistory {
+			name: "enchantable/lunge",
+			since: &[(Version::V1_21_11, Some(&[156]))],
+		},
+		TagHistory {
+			name: "enchantable/mace",
+			since: &[(Version::V1_21_1, Some(&[1269]))],
+		},
+		TagHistory {
+			name: "enchantable/melee_weapon",
+			since: &[(Version::V1_21_11, Some(&[187, 156]))],
+		},
+		TagHistory {
+			name: "enchantable/mining",
+			since: &[(Version::V1_20_5, Some(&[10, 134, 146, 85, 1862]))],
+		},
+		TagHistory {
+			name: "enchantable/mining_loot",
+			since: &[(Version::V1_20_5, Some(&[10, 134, 146, 85]))],
+		},
+		TagHistory {
+			name: "enchantable/sharp_weapon",
+			since: &[
+				(Version::V1_20_5, Some(&[187, 10])),
+				(Version::V1_21_11, Some(&[67, 10])),
+			],
+		},
+		TagHistory {
+			name: "enchantable/sweeping",
+			since: &[(Version::V1_21_11, Some(&[187]))],
+		},
+		TagHistory {
+			name: "enchantable/sword",
+			since: &[(Version::V1_20_5, Some(&[187])), (Version::V1_21_11, None)],
+		},
+		TagHistory {
+			name: "enchantable/trident",
+			since: &[(Version::V1_20_5, Some(&[2111]))],
+		},
+		TagHistory {
+			name: "enchantable/vanishing",
+			since: &[(Version::V1_20_5, Some(&[63, 590, 499, 151]))],
+		},
+		TagHistory {
+			name: "enchantable/weapon",
+			since: &[
+				(Version::V1_20_5, Some(&[68])),
+				(Version::V1_21_1, Some(&[68, 1269])),
+			],
+		},
+		TagHistory {
+			name: "extendable_maps",
+			since: &[(Version::V26_3, Some(&[901]))],
+		},
+		TagHistory {
+			name: "fence_gates",
+			since: &[
+				(Version::V1_19_3, Some(&[222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301])),
+				(Version::V1_20, Some(&[222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521])),
+				(Version::V1_21_4, Some(&[
+					222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521, 1496,
+				])),
+				(Version::V26_3, Some(&[
+					222, 323, 711, 1129, 1410, 1957, 651, 2157, 1301, 279, 521, 1496, 1625,
+				])),
+			],
+		},
+		TagHistory {
+			name: "fences",
+			since: &[(Version::V1_14, Some(&[205, 1376]))],
+		},
+		TagHistory {
+			name: "fishes",
+			since: &[(Version::V1_13, Some(&[585, 597, 1834, 601, 1702, 2114]))],
+		},
+		TagHistory {
+			name: "flowers",
+			since: &[
+				(Version::V1_15, Some(&[154, 188])),
+				(Version::V1_17, Some(&[154, 188, 932, 931])),
+				(Version::V1_19, Some(&[154, 188, 932, 931, 1307])),
+				(Version::V1_20, Some(&[154, 188, 932, 931, 1307, 524, 1542])),
+				(Version::V1_20_2, Some(&[154, 188, 932, 931, 1307, 524, 1542, 556, 1951])),
+				(Version::V1_21_4, None),
+				(Version::V1_21_5, Some(&[
+					154, 2065, 1218, 1516, 1832, 1557, 932, 931, 1307, 524, 1542, 2289, 556, 1951, 480,
+				])),
+			],
+		},
+		TagHistory {
+			name: "foot_armor",
+			since: &[
+				(Version::V1_20_5, Some(&[1162, 509, 974, 1100, 789, 1391])),
+				(Version::V1_21_9, Some(&[1162, 509, 974, 1100, 789, 1391, 606])),
+			],
+		},
+		TagHistory {
+			name: "fox_food",
+			since: &[(Version::V1_17, Some(&[2074, 963]))],
+		},
+		TagHistory {
+			name: "freeze_immune_wearables",
+			since: &[(Version::V1_17, Some(&[1162, 1166, 1163, 1164, 1165]))],
+		},
+		TagHistory {
+			name: "frog_food",
+			since: &[(Version::V1_20_5, Some(&[1889]))],
+		},
+		TagHistory {
+			name: "frostbite_preferred_weapons",
+			since: &[(Version::V26_4, Some(&[1075]))],
+		},
+		TagHistory {
+			name: "furnace_fuel_bottom_takeable",
+			since: &[(Version::V26_3, Some(&[2179, 468]))],
+		},
+		TagHistory {
+			name: "furnace_materials",
+			since: &[
+				(Version::V1_16, Some(&[579, 362])),
+				(Version::V1_16_2, None),
+			],
+		},
+		TagHistory {
+			name: "furnace_minecart_fuel",
+			since: &[(Version::V1_21_3, Some(&[570, 515]))],
+		},
+		TagHistory {
+			name: "gaze_disguise_equipment",
+			since: &[(Version::V1_21_3, Some(&[499]))],
+		},
+		TagHistory {
+			name: "glazed_terracotta",
+			since: &[
+				(Version::V26_2, Some(&[
+					2277, 1449, 1283, 1182, 2331, 1233, 1540, 1009, 1204, 691, 1720, 397, 450, 1031,
+					1767, 352,
+				])),
+			],
+		},
+		TagHistory {
+			name: "goat_food",
+			since: &[(Version::V1_20_5, Some(&[2262]))],
+		},
+		TagHistory {
+			name: "gold_ores",
+			since: &[
+				(Version::V1_16, Some(&[971, 1381])),
+				(Version::V1_17, Some(&[971, 1381, 767])),
+			],
+		},
+		TagHistory {
+			name: "gold_tool_materials",
+			since: &[(Version::V1_21_3, Some(&[969]))],
+		},
+		TagHistory {
+			name: "grass_blocks",
+			since: &[(Version::V26_1, Some(&[995, 1568, 1374]))],
+		},
+		TagHistory {
+			name: "hanging_signs",
+			since: &[
+				(Version::V1_20, Some(&[1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280])),
+				(Version::V1_21_4, Some(&[
+					1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280, 1497,
+				])),
+				(Version::V26_3, Some(&[
+					1411, 1958, 325, 223, 523, 1130, 712, 654, 2161, 1302, 280, 1497, 1626,
+				])),
+			],
+		},
+		TagHistory {
+			name: "happy_ghast_food",
+			since: &[(Version::V1_21_6, Some(&[1924]))],
+		},
+		TagHistory {
+			name: "happy_ghast_tempt_items",
+			since: &[(Version::V1_21_6, Some(&[81, 82]))],
+		},
+		TagHistory {
+			name: "harnesses",
+			since: &[
+				(Version::V1_21_6, Some(&[
+					2278, 1450, 1284, 1183, 2332, 1234, 1541, 1010, 1205, 692, 1721, 398, 451, 1032,
+					1768, 353,
+				])),
+			],
+		},
+		TagHistory {
+			name: "head_armor",
+			since: &[
+				(Version::V1_20_5, Some(&[1164, 511, 978, 1105, 791, 1393, 2130])),
+				(Version::V1_21_9, Some(&[1164, 511, 978, 1105, 791, 1393, 2130, 615])),
+			],
+		},
+		TagHistory {
+			name: "hoes",
+			since: &[
+				(Version::V1_19_4, Some(&[792, 1991, 979, 1394, 2310, 1106])),
+				(Version::V1_21_9, Some(&[792, 1991, 979, 1394, 2310, 1106, 616])),
+			],
+		},
+		TagHistory {
+			name: "hoglin_food",
+			since: &[(Version::V1_20_5, Some(&[653]))],
+		},
+		TagHistory {
+			name: "horse_food",
+			since: &[
+				(Version::V1_20_5, Some(&[2262, 2051, 1054, 254, 975, 972, 839])),
+				(Version::V1_21_6, Some(&[2262, 2051, 1054, 254, 975, 972, 839, 495])),
+			],
+		},
+		TagHistory {
+			name: "horse_tempt_items",
+			since: &[(Version::V1_20_5, Some(&[975, 972, 839]))],
+		},
+		TagHistory {
+			name: "ignored_by_piglin_babies",
+			since: &[(Version::V1_17, Some(&[1161]))],
+		},
+		TagHistory {
+			name: "iron_ores",
+			since: &[(Version::V1_17, Some(&[1110, 768]))],
+		},
+		TagHistory {
+			name: "iron_tool_materials",
+			since: &[(Version::V1_21_3, Some(&[1107]))],
+		},
+		TagHistory {
+			name: "jukebox_containers",
+			since: &[(Version::V26_4, Some(&[537, 2105, 609, 880, 2248, 1471, 2186, 2200, 2231, 2216]))],
+		},
+		TagHistory {
+			name: "jungle_logs",
+			since: &[(Version::V1_13, Some(&[1132, 1144, 2026, 2027]))],
+		},
+		TagHistory {
+			name: "knocks_back_players_even_with_zero_damage",
+			since: &[(Version::V26_4, Some(&[1924]))],
+		},
+		TagHistory {
+			name: "lanterns",
+			since: &[(Version::V1_21_9, Some(&[1151, 1933, 618, 2190, 884, 2204, 2252, 2235, 1475, 2220]))],
+		},
+		TagHistory {
+			name: "lapis_ores",
+			since: &[(Version::V1_17, Some(&[1154, 769]))],
+		},
+		TagHistory {
+			name: "leaves",
+			since: &[
+				(Version::V1_13, Some(&[1131, 1412, 1959, 713, 224, 326])),
+				(Version::V1_17, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932])),
+				(Version::V1_19, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303])),
+				(Version::V1_20, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524])),
+				(Version::V1_21_4, Some(&[1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524, 1498])),
+				(Version::V26_3, Some(&[
+					1131, 1412, 1959, 713, 224, 326, 266, 932, 1303, 524, 1498, 1775, 1451, 2333,
+				])),
+			],
+		},
+		TagHistory {
+			name: "lectern_books",
+			since: &[(Version::V1_15, Some(&[2317, 2316]))],
+		},
+		TagHistory {
+			name: "leg_armor",
+			since: &[
+				(Version::V1_20_5, Some(&[1166, 512, 981, 1108, 793, 1396])),
+				(Version::V1_21_9, Some(&[1166, 512, 981, 1108, 793, 1396, 619])),
+			],
+		},
+		TagHistory {
+			name: "lightning_rods",
+			since: &[(Version::V1_21_9, Some(&[1216, 889, 2257, 1480, 2210, 2209, 2240, 2225]))],
+		},
+		TagHistory {
+			name: "llama_food",
+			since: &[(Version::V1_20_5, Some(&[2262, 1054]))],
+		},
+		TagHistory {
+			name: "llama_tempt_items",
+			since: &[(Version::V1_20_5, Some(&[1054]))],
+		},
+		TagHistory {
+			name: "logs",
+			since: &[
+				(Version::V1_13, Some(&[52, 128, 0, 19, 108, 158])),
+				(Version::V1_16, Some(&[115, 49, 200])),
+			],
+		},
+		TagHistory {
+			name: "logs_that_burn",
+			since: &[
+				(Version::V1_16, Some(&[52, 128, 0, 19, 108, 158])),
+				(Version::V1_19, Some(&[52, 128, 0, 19, 108, 158, 117])),
+				(Version::V1_20, Some(&[52, 128, 0, 19, 108, 158, 117, 31])),
+				(Version::V1_21_4, Some(&[52, 128, 0, 19, 108, 158, 117, 31, 131])),
+				(Version::V26_3, Some(&[52, 128, 0, 19, 108, 158, 117, 31, 131, 136])),
+			],
+		},
+		TagHistory {
+			name: "loom_dyes",
+			since: &[(Version::V26_1, Some(&[60]))],
+		},
+		TagHistory {
+			name: "loom_patterns",
+			since: &[(Version::V26_1, Some(&[928, 645, 1886, 1333, 962, 1523, 925, 1045, 899, 416]))],
+		},
+		TagHistory {
+			name: "mangrove_logs",
+			since: &[(Version::V1_19, Some(&[1304, 1317, 2028, 2029]))],
+		},
+		TagHistory {
+			name: "map_invisibility_equipment",
+			since: &[(Version::V1_21_3, Some(&[499]))],
+		},
+		TagHistory {
+			name: "meat",
+			since: &[(Version::V1_20_5, Some(&[309, 538, 595, 596, 598, 599, 600, 1373, 1640, 1741, 1833]))],
+		},
+		TagHistory {
+			name: "metal_nuggets",
+			since: &[(Version::V26_1, Some(&[620, 1109, 970]))],
+		},
+		TagHistory {
+			name: "moss_blocks",
+			since: &[(Version::V26_1, Some(&[1335, 1489]))],
+		},
+		TagHistory {
+			name: "mud",
+			since: &[(Version::V26_1, Some(&[1347, 1352]))],
+		},
+		TagHistory {
+			name: "mushrooms",
+			since: &[(Version::V26_3, Some(&[452, 1769, 1864]))],
+		},
+		TagHistory {
+			name: "music_discs",
+			since: &[
+				(Version::V1_14, Some(&[
+					1358, 1361, 1360, 1362, 1363, 1364, 1365, 1369, 1370, 1372, 1357, 1371,
+				])),
+				(Version::V1_16, Some(&[48, 1367])),
+				(Version::V1_18, Some(&[48, 1367, 1366])),
+				(Version::V1_19, Some(&[48, 1367, 1366, 1359])),
+				(Version::V1_20, Some(&[48, 1367, 1366, 1359, 1368])),
+				(Version::V1_21_1, None),
+			],
+		},
+		TagHistory {
+			name: "nautilus_bucket_food",
+			since: &[(Version::V1_21_11, Some(&[1703, 586, 1835, 2115]))],
+		},
+		TagHistory {
+			name: "nautilus_food",
+			since: &[(Version::V1_21_11, Some(&[74, 122]))],
+		},
+		TagHistory {
+			name: "nautilus_taming_items",
+			since: &[(Version::V1_21_11, Some(&[1703, 1702]))],
+		},
+		TagHistory {
+			name: "netherite_tool_materials",
+			since: &[(Version::V1_21_3, Some(&[1395]))],
+		},
+		TagHistory {
+			name: "non_flammable_wood",
+			since: &[
+				(Version::V1_16, Some(&[
+					2171, 2039, 2162, 2038, 664, 2023, 655, 2022, 657, 2164, 662, 2169, 658, 2165, 650,
+					2156, 665, 2172, 651, 2157, 663, 2170, 648, 2154, 649, 2155, 661, 2168,
+				])),
+				(Version::V1_20, Some(&[
+					2171, 2039, 2162, 2038, 664, 2023, 655, 2022, 657, 2164, 662, 2169, 658, 2165, 650,
+					2156, 665, 2172, 651, 2157, 663, 2170, 648, 2154, 649, 2155, 661, 2168, 2161, 654,
+				])),
+				(Version::V1_21_9, Some(&[
+					2171, 2039, 2162, 2038, 664, 2023, 655, 2022, 657, 2164, 662, 2169, 658, 2165, 650,
+					2156, 665, 2172, 651, 2157, 663, 2170, 648, 2154, 649, 2155, 661, 2168, 2161, 654,
+					2167, 660,
+				])),
+			],
+		},
+		TagHistory {
+			name: "noteblock_top_instruments",
+			since: &[(Version::V1_20, Some(&[2344, 1882, 646, 813, 2301, 1524, 1565]))],
+		},
+		TagHistory {
+			name: "oak_logs",
+			since: &[(Version::V1_13, Some(&[1413, 1424, 2030, 2031]))],
+		},
+		TagHistory {
+			name: "occludes_vibration_signals",
+			since: &[(Version::V1_17, Some(&[211])), (Version::V1_19, None)],
+		},
+		TagHistory {
+			name: "ocelot_food",
+			since: &[(Version::V1_20_5, Some(&[585, 1834]))],
+		},
+		TagHistory {
+			name: "ores",
+			since: &[(Version::V26_3, Some(&[44, 79, 90, 35, 56, 61, 110, 139, 1383]))],
+		},
+		TagHistory {
+			name: "overworld_natural_logs",
+			since: &[
+				(Version::V1_19, Some(&[225, 327, 1413, 1132, 1960, 714, 1304])),
+				(Version::V1_19_3, None),
+			],
+		},
+		TagHistory {
+			name: "pale_oak_logs",
+			since: &[(Version::V1_21_4, Some(&[1499, 1510, 2032, 2033]))],
+		},
+		TagHistory {
+			name: "panda_eats_from_ground",
+			since: &[(Version::V1_21_3, Some(&[132, 481]))],
+		},
+		TagHistory {
+			name: "panda_food",
+			since: &[(Version::V1_20_5, Some(&[273]))],
+		},
+		TagHistory {
+			name: "parrot_food",
+			since: &[(Version::V1_20_5, Some(&[2263, 1323, 1705, 312, 2103, 1558]))],
+		},
+		TagHistory {
+			name: "parrot_poisonous_food",
+			since: &[(Version::V1_20_5, Some(&[602]))],
+		},
+		TagHistory {
+			name: "pickaxes",
+			since: &[
+				(Version::V1_19_4, Some(&[795, 1992, 983, 1397, 2311, 1111])),
+				(Version::V1_21_9, Some(&[795, 1992, 983, 1397, 2311, 1111, 622])),
+			],
+		},
+		TagHistory {
+			name: "pig_food",
+			since: &[(Version::V1_20_5, Some(&[495, 1641, 311]))],
+		},
+		TagHistory {
+			name: "piglin_food",
+			since: &[(Version::V1_17, Some(&[1640, 599]))],
+		},
+		TagHistory {
+			name: "piglin_loved",
+			since: &[
+				(Version::V1_16, Some(&[
+					79, 968, 956, 1214, 969, 314, 568, 975, 960, 972, 839, 978, 976, 981, 974, 980, 986,
+					983, 984, 973, 979,
+				])),
+				(Version::V1_17, Some(&[
+					79, 968, 956, 1214, 969, 314, 568, 975, 960, 972, 839, 978, 976, 981, 974, 980, 986,
+					983, 984, 973, 979, 1750, 1751,
+				])),
+				(Version::V1_21_11, Some(&[
+					79, 968, 956, 1214, 969, 314, 568, 975, 960, 972, 839, 978, 976, 981, 974, 980, 986,
+					983, 984, 973, 979, 1750, 1751, 982, 985,
+				])),
+				(Version::V26_1, Some(&[
+					79, 968, 956, 1214, 969, 314, 568, 975, 960, 972, 839, 978, 976, 981, 974, 980, 986,
+					983, 984, 973, 979, 1750, 1751, 982, 985, 977,
+				])),
+			],
+		},
+		TagHistory {
+			name: "piglin_preferred_weapons",
+			since: &[
+				(Version::V1_21_4, Some(&[669])),
+				(Version::V1_21_11, Some(&[669, 985])),
+			],
+		},
+		TagHistory {
+			name: "piglin_repellents",
+			since: &[(Version::V1_16, Some(&[1938, 1933, 1931]))],
+		},
+		TagHistory {
+			name: "piglin_safe_armor",
+			since: &[(Version::V1_21_3, Some(&[978, 976, 981, 974]))],
+		},
+		TagHistory {
+			name: "pillager_preferred_weapons",
+			since: &[(Version::V1_21_4, Some(&[669]))],
+		},
+		TagHistory {
+			name: "planks",
+			since: &[
+				(Version::V1_13, Some(&[1414, 1961, 328, 1133, 226, 715])),
+				(Version::V1_16, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164])),
+				(Version::V1_19, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305])),
+				(Version::V1_20, Some(&[1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526])),
+				(Version::V1_21_4, Some(&[
+					1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526, 1500,
+				])),
+				(Version::V26_3, Some(&[
+					1414, 1961, 328, 1133, 226, 715, 657, 2164, 1305, 285, 526, 1500, 1628,
+				])),
+			],
+		},
+		TagHistory {
+			name: "poplar_logs",
+			since: &[(Version::V26_3, Some(&[1627, 1638, 2034, 2035]))],
+		},
+		TagHistory {
+			name: "rabbit_food",
+			since: &[(Version::V1_20_5, Some(&[495, 975, 702]))],
+		},
+		TagHistory {
+			name: "rails",
+			since: &[(Version::V1_13, Some(&[1745, 1687, 781, 237]))],
+		},
+		TagHistory {
+			name: "redstone_ores",
+			since: &[(Version::V1_17, Some(&[1794, 770]))],
+		},
+		TagHistory {
+			name: "repairs_chain_armor",
+			since: &[(Version::V1_21_3, Some(&[1107]))],
+		},
+		TagHistory {
+			name: "repairs_copper_armor",
+			since: &[(Version::V1_21_9, Some(&[617]))],
+		},
+		TagHistory {
+			name: "repairs_diamond_armor",
+			since: &[(Version::V1_21_3, Some(&[786]))],
+		},
+		TagHistory {
+			name: "repairs_gold_armor",
+			since: &[(Version::V1_21_3, Some(&[969]))],
+		},
+		TagHistory {
+			name: "repairs_iron_armor",
+			since: &[(Version::V1_21_3, Some(&[1107]))],
+		},
+		TagHistory {
+			name: "repairs_leather_armor",
+			since: &[(Version::V1_21_3, Some(&[1161]))],
+		},
+		TagHistory {
+			name: "repairs_netherite_armor",
+			since: &[(Version::V1_21_3, Some(&[1395]))],
+		},
+		TagHistory {
+			name: "repairs_turtle_helmet",
+			since: &[(Version::V1_21_3, Some(&[2132]))],
+		},
+		TagHistory {
+			name: "repairs_wolf_armor",
+			since: &[(Version::V1_21_3, Some(&[258]))],
+		},
+		TagHistory {
+			name: "sand",
+			since: &[
+				(Version::V1_13, Some(&[1836, 1776])),
+				(Version::V1_20, Some(&[1836, 1776, 2070])),
+			],
+		},
+		TagHistory {
+			name: "saplings",
+			since: &[
+				(Version::V1_13, Some(&[1416, 1963, 330, 1136, 228, 717])),
+				(Version::V1_17, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931])),
+				(Version::V1_19, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307])),
+				(Version::V1_20, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528])),
+				(Version::V1_21_4, Some(&[1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528, 1502])),
+				(Version::V26_3, Some(&[
+					1416, 1963, 330, 1136, 228, 717, 265, 931, 1307, 528, 1502, 1630,
+				])),
+			],
+		},
+		TagHistory {
+			name: "shearable_from_copper_golem",
+			since: &[(Version::V1_21_9, Some(&[1639]))],
+		},
+		TagHistory {
+			name: "sheep_food",
+			since: &[(Version::V1_20_5, Some(&[2262]))],
+		},
+		TagHistory {
+			name: "sheep_wool_dyes",
+			since: &[(Version::V26_4, Some(&[60]))],
+		},
+		TagHistory {
+			name: "shovels",
+			since: &[
+				(Version::V1_19_4, Some(&[796, 1994, 984, 1398, 2312, 1112])),
+				(Version::V1_21_9, Some(&[796, 1994, 984, 1398, 2312, 1112, 623])),
+			],
+		},
+		TagHistory {
+			name: "shulker_boxes",
+			since: &[
+				(Version::V1_21_3, Some(&[
+					1872, 354, 401, 454, 693, 1011, 1033, 1184, 1206, 1235, 1285, 1452, 1543, 1722,
+					1782, 2279, 2334,
+				])),
+			],
+		},
+		TagHistory {
+			name: "signs",
+			since: &[
+				(Version::V1_14, Some(&[1418, 1965, 332, 230, 1138, 719])),
+				(Version::V1_16, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168])),
+				(Version::V1_19, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310])),
+				(Version::V1_20, Some(&[1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530])),
+				(Version::V1_21_4, Some(&[
+					1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530, 1504,
+				])),
+				(Version::V26_3, Some(&[
+					1418, 1965, 332, 230, 1138, 719, 661, 2168, 1310, 290, 530, 1504, 1632,
+				])),
+			],
+		},
+		TagHistory {
+			name: "skeleton_preferred_weapons",
+			since: &[(Version::V1_21_4, Some(&[419]))],
+		},
+		TagHistory {
+			name: "skulls",
+			since: &[(Version::V1_20_5, Some(&[1565, 646, 2344, 1882, 2301, 813, 1524]))],
+		},
+		TagHistory {
+			name: "slabs",
+			since: &[
+				(Version::V1_13, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727,
+				])),
+				(Version::V1_14, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727, 1912, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991,
+					249, 1771, 1574, 800,
+				])),
+				(Version::V1_14_3, Some(&[
+					1995, 1986, 1838, 231, 333, 720, 1139, 1419, 1966, 1732, 1738, 1778, 431, 580, 1377,
+					1518, 1694, 1691, 727, 1912, 1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991,
+					249, 1771, 1574, 800, 678, 676,
+				])),
+				(Version::V1_16, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584,
+				])),
+				(Version::V1_17, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223,
+				])),
+				(Version::V1_19, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348,
+				])),
+				(Version::V1_20, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283,
+				])),
+				(Version::V1_21_1, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121,
+				])),
+				(Version::V1_21_4, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804,
+				])),
+				(Version::V26_2, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054,
+				])),
+				(Version::V26_3, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054, 213, 39,
+				])),
+				(Version::V26_4, Some(&[
+					1995, 1986, 1838, 1732, 1738, 1778, 431, 580, 1377, 1518, 1694, 1691, 727, 1912,
+					1607, 1906, 1341, 1604, 1338, 849, 1909, 1903, 991, 249, 1771, 1574, 800, 678, 676,
+					208, 363, 1578, 1584, 576, 1600, 771, 759, 2238, 2207, 2193, 1478, 2255, 887, 673,
+					2223, 1348, 283, 2125, 1614, 2121, 1804, 563, 1596, 559, 2061, 1610, 2054, 213, 39,
+					484, 1592, 1588, 1482, 1919,
+				])),
+			],
+		},
+		TagHistory {
+			name: "small_flowers",
+			since: &[
+				(Version::V1_14, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299,
+				])),
+				(Version::V1_20, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101,
+				])),
+				(Version::V1_21_4, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101, 1436,
+					569,
+				])),
+				(Version::V26_1, Some(&[
+					702, 1639, 400, 243, 269, 1786, 1456, 2283, 1547, 1465, 629, 1219, 2299, 2101, 1436,
+					569, 977,
+				])),
+			],
+		},
+		TagHistory {
+			name: "smelts_to_glass",
+			since: &[(Version::V1_19_4, Some(&[1836, 1776]))],
+		},
+		TagHistory {
+			name: "sniffer_food",
+			since: &[(Version::V1_20, Some(&[2103]))],
+		},
+		TagHistory {
+			name: "soul_fire_base_blocks",
+			since: &[(Version::V1_16, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "spears",
+			since: &[(Version::V1_21_11, Some(&[797, 1996, 985, 1399, 2313, 1113, 624]))],
+		},
+		TagHistory {
+			name: "spruce_logs",
+			since: &[(Version::V1_13, Some(&[1960, 1971, 2036, 2037]))],
+		},
+		TagHistory {
+			name: "stairs",
+			since: &[
+				(Version::V1_13, Some(&[
+					1420, 581, 1967, 1839, 232, 1140, 334, 721, 1378, 1987, 432, 1733, 1739, 1779, 1692,
+					1695, 728,
+				])),
+				(Version::V1_14, Some(&[
+					1420, 581, 1967, 1839, 232, 1140, 334, 721, 1378, 1987, 432, 1733, 1739, 1779, 1692,
+					1695, 728, 1608, 1907, 1342, 1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772,
+					1575, 801,
+				])),
+				(Version::V1_16, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+				])),
+				(Version::V1_17, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224,
+				])),
+				(Version::V1_19, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349,
+				])),
+				(Version::V1_20, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284,
+				])),
+				(Version::V1_21_1, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122,
+				])),
+				(Version::V1_21_4, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805,
+				])),
+				(Version::V26_2, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055,
+				])),
+				(Version::V26_3, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055, 214, 40,
+				])),
+				(Version::V26_4, Some(&[
+					581, 1839, 1378, 1987, 432, 1733, 1739, 1779, 1692, 1695, 728, 1608, 1907, 1342,
+					1605, 1339, 850, 1997, 1910, 1904, 992, 250, 1772, 1575, 801, 209, 364, 1579, 1585,
+					577, 1601, 772, 760, 1479, 2256, 888, 674, 2239, 2208, 2194, 2224, 1349, 284, 2126,
+					1615, 2122, 1805, 564, 1597, 560, 2063, 1611, 2055, 214, 40, 1483, 1920, 485, 1593,
+					1589,
+				])),
+			],
+		},
+		TagHistory {
+			name: "stone_bricks",
+			since: &[(Version::V1_13, Some(&[1989, 1344, 637, 552]))],
+		},
+		TagHistory {
+			name: "stone_buttons",
+			since: &[(Version::V1_20, Some(&[1990, 1582]))],
+		},
+		TagHistory {
+			name: "stone_crafting_materials",
+			since: &[
+				(Version::V1_16_2, Some(&[579, 362])),
+				(Version::V1_17, Some(&[579, 362, 575])),
+			],
+		},
+		TagHistory {
+			name: "stone_tool_materials",
+			since: &[
+				(Version::V1_16, Some(&[579, 362])),
+				(Version::V1_17, Some(&[579, 362, 575])),
+			],
+		},
+		TagHistory {
+			name: "strider_food",
+			since: &[(Version::V1_20_5, Some(&[2159]))],
+		},
+		TagHistory {
+			name: "strider_tempt_items",
+			since: &[(Version::V1_20_5, Some(&[165, 2160]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/bouncy",
+			since: &[(Version::V26_2, Some(&[135, 282, 114, 12]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/cold",
+			since: &[(Version::V26_4, Some(&[399]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/explosive",
+			since: &[(Version::V26_2, Some(&[2099]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/fast_flat",
+			since: &[
+				(Version::V26_2, Some(&[
+					2117, 421, 465, 907, 1065, 749, 732, 736, 741, 745, 1950, 2261, 817, 119, 1802,
+					1807, 549, 1322, 1054, 1704, 499, 1118, 1430, 1515, 2141,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/fast_sliding",
+			since: &[
+				(Version::V26_2, Some(&[399, 1481, 1918])),
+				(Version::V26_4, Some(&[1481, 1918, 1485, 545, 1922])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/high_resistance",
+			since: &[(Version::V26_2, Some(&[1934, 1936]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/hot",
+			since: &[(Version::V26_2, Some(&[1294]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/light",
+			since: &[(Version::V26_2, Some(&[211]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/regular",
+			since: &[
+				(Version::V26_2, Some(&[
+					38, 1347, 1352, 1486, 571, 803, 573, 1831, 1568, 995, 567, 412,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/slow_bouncy",
+			since: &[
+				(Version::V26_2, Some(&[
+					244, 248, 301, 362, 434, 482, 541, 543, 544, 546, 547, 548, 550, 552, 553, 554, 555,
+					558, 562, 575, 579, 633, 634, 635, 636, 637, 656, 670, 675, 677, 726, 758, 762, 774,
+					788, 799, 820, 836, 848, 852, 956, 966, 990, 1152, 1337, 1344, 1351, 1380, 1401,
+					1425, 1426, 1573, 1576, 1577, 1581, 1595, 1599, 1603, 1606, 1609, 1613, 1690, 1693,
+					1730, 1731, 1735, 1736, 1383, 1737, 1774, 1777, 1793, 1837, 1853, 1901, 1902, 1905,
+					1908, 1911, 1984, 1989, 2053, 2057, 2120, 2124, 2163, 36, 35, 110, 139, 56, 61, 189,
+					78,
+				])),
+				(Version::V26_4, Some(&[
+					244, 248, 301, 362, 434, 482, 541, 543, 544, 546, 547, 548, 550, 552, 553, 554, 555,
+					558, 562, 575, 579, 633, 634, 635, 636, 637, 656, 670, 675, 677, 726, 758, 762, 774,
+					788, 799, 820, 836, 848, 852, 956, 966, 990, 1152, 1337, 1344, 1351, 1380, 1401,
+					1425, 1426, 1573, 1576, 1577, 1581, 1595, 1599, 1603, 1606, 1609, 1613, 1690, 1693,
+					1730, 1731, 1735, 1736, 1383, 1737, 1774, 1777, 1793, 1837, 1853, 1901, 1902, 1905,
+					1908, 1911, 1984, 1989, 2053, 2057, 2120, 2124, 2163, 36, 35, 110, 139, 56, 61, 189,
+					78, 483, 1587, 1591, 551,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/slow_flat",
+			since: &[
+				(Version::V26_2, Some(&[
+					1099, 968, 1749, 1751, 1752, 79, 90, 44, 1390, 247, 605, 876, 2244, 1467, 2183,
+					2196, 2227, 2212, 607, 878, 2246, 1469, 2184, 2198, 2229, 2214, 672, 886, 2254,
+					1477, 2192, 2206, 2237, 2222, 542, 875, 2243, 1466, 2181, 2195, 2226, 2211,
+				])),
+			],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/slow_sliding",
+			since: &[(Version::V26_2, Some(&[453, 1770, 1356, 1374, 201, 1870]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_archetype/sticky",
+			since: &[(Version::V26_2, Some(&[1062]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_food",
+			since: &[(Version::V26_2, Some(&[1889]))],
+		},
+		TagHistory {
+			name: "sulfur_cube_swallowable",
+			since: &[
+				(Version::V26_2, Some(&[167, 175, 177, 170, 174, 171, 178, 179, 172, 169, 173, 176])),
+				(Version::V26_4, Some(&[
+					167, 175, 177, 170, 174, 171, 178, 179, 172, 169, 173, 176, 168,
+				])),
+			],
+		},
+		TagHistory {
+			name: "swords",
+			since: &[
+				(Version::V1_19_4, Some(&[798, 1998, 986, 1400, 2314, 1114])),
+				(Version::V1_21_9, Some(&[798, 1998, 986, 1400, 2314, 1114, 625])),
+			],
+		},
+		TagHistory {
+			name: "tall_flowers",
+			since: &[
+				(Version::V1_15, Some(&[2065, 1218, 1516, 1832])),
+				(Version::V1_20, Some(&[2065, 1218, 1516, 1832, 1557])),
+				(Version::V1_21_4, None),
+			],
+		},
+		TagHistory {
+			name: "terracotta",
+			since: &[
+				(Version::V1_18, Some(&[
+					2088, 2282, 1455, 1288, 1187, 2337, 1238, 1546, 1014, 1209, 696, 1725, 404, 457,
+					1036, 1785, 357,
+				])),
+			],
+		},
+		TagHistory {
+			name: "tools",
+			since: &[
+				(Version::V1_19_4, Some(&[187, 10, 134, 146, 85, 2111])),
+				(Version::V1_20_5, None),
+			],
+		},
+		TagHistory {
+			name: "trapdoors",
+			since: &[
+				(Version::V1_13, Some(&[210, 1115])),
+				(Version::V1_21_1, Some(&[210, 1115, 627, 885, 2253, 1476, 2191, 2205, 2236, 2221])),
+			],
+		},
+		TagHistory {
+			name: "trim_materials",
+			since: &[
+				(Version::V1_20, Some(&[1107, 617, 969, 1153, 835, 786, 1395, 1791, 1734, 246])),
+				(Version::V1_21_4, Some(&[1107, 617, 969, 1153, 835, 786, 1395, 1791, 1734, 246, 1803])),
+			],
+		},
+		TagHistory {
+			name: "trim_templates",
+			since: &[
+				(Version::V1_20, Some(&[
+					2151, 1946, 574, 890, 826, 2288, 1827, 2095, 1857, 2142, 1916, 2241, 1858, 1876,
+					1746, 1069,
+				])),
+				(Version::V1_21_1, Some(&[
+					2151, 1946, 574, 890, 826, 2288, 1827, 2095, 1857, 2142, 1916, 2241, 1858, 1876,
+					1746, 1069, 924, 410,
+				])),
+				(Version::V1_21_4, None),
+			],
+		},
+		TagHistory {
+			name: "trimmable_armor",
+			since: &[
+				(Version::V1_20, Some(&[
+					1393, 1392, 1396, 1391, 791, 790, 793, 789, 978, 976, 981, 974, 1105, 1102, 1108,
+					1100, 511, 510, 512, 509, 1164, 1163, 1166, 1162, 2130,
+				])),
+				(Version::V1_20_5, Some(&[77, 112, 32, 83])),
+			],
+		},
+		TagHistory {
+			name: "turtle_food",
+			since: &[(Version::V1_20_5, Some(&[1855]))],
+		},
+		TagHistory {
+			name: "villager_picks_up",
+			since: &[(Version::V1_21_3, Some(&[195, 425, 2262, 311]))],
+		},
+		TagHistory {
+			name: "villager_plantable_seeds",
+			since: &[(Version::V1_20, Some(&[2263, 1641, 495, 312, 2103, 1558]))],
+		},
+		TagHistory {
+			name: "walls",
+			since: &[
+				(Version::V1_14, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802,
+				])),
+				(Version::V1_16, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586,
+				])),
+				(Version::V1_17, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761,
+				])),
+				(Version::V1_19, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350,
+				])),
+				(Version::V1_21_1, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123,
+				])),
+				(Version::V1_21_4, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806,
+				])),
+				(Version::V26_2, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806, 565, 1598, 561, 2064,
+					1612, 2056,
+				])),
+				(Version::V26_4, Some(&[
+					582, 1340, 433, 1696, 1780, 1343, 993, 1988, 1379, 251, 1773, 1840, 851, 802, 365,
+					1580, 1586, 578, 1602, 773, 761, 1350, 2127, 1616, 2123, 1806, 565, 1598, 561, 2064,
+					1612, 2056, 1484, 1921, 486, 1594, 1590,
+				])),
+			],
+		},
+		TagHistory {
+			name: "warped_stems",
+			since: &[(Version::V1_16, Some(&[2171, 2039, 2162, 2038]))],
+		},
+		TagHistory {
+			name: "wart_blocks",
+			since: &[(Version::V1_19, Some(&[1386, 2175]))],
+		},
+		TagHistory {
+			name: "wither_skeleton_disliked_weapons",
+			since: &[(Version::V1_21_4, Some(&[419, 669]))],
+		},
+		TagHistory {
+			name: "wolf_collar_dyes",
+			since: &[(Version::V26_1, Some(&[60]))],
+		},
+		TagHistory {
+			name: "wolf_food",
+			since: &[
+				(Version::V1_20_5, Some(&[118])),
+				(Version::V1_21_3, Some(&[118, 585, 597, 1834, 601, 2114, 1702, 1743])),
+			],
+		},
+		TagHistory {
+			name: "wooden_buttons",
+			since: &[
+				(Version::V1_13, Some(&[1406, 1953, 319, 1125, 218, 707])),
+				(Version::V1_16, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154])),
+				(Version::V1_19, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297])),
+				(Version::V1_20, Some(&[1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517])),
+				(Version::V1_21_4, Some(&[
+					1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517, 1492,
+				])),
+				(Version::V26_3, Some(&[
+					1406, 1953, 319, 1125, 218, 707, 648, 2154, 1297, 275, 517, 1492, 1621,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_doors",
+			since: &[
+				(Version::V1_13, Some(&[1408, 1955, 321, 1127, 220, 709])),
+				(Version::V1_16, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155])),
+				(Version::V1_19, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299])),
+				(Version::V1_20, Some(&[1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519])),
+				(Version::V1_21_4, Some(&[
+					1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519, 1494,
+				])),
+				(Version::V26_3, Some(&[
+					1408, 1955, 321, 1127, 220, 709, 649, 2155, 1299, 277, 519, 1494, 1623,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_fences",
+			since: &[
+				(Version::V1_14, Some(&[1409, 221, 710, 1956, 322, 1128])),
+				(Version::V1_16, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156])),
+				(Version::V1_19, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300])),
+				(Version::V1_20, Some(&[1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520])),
+				(Version::V1_21_4, Some(&[
+					1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520, 1495,
+				])),
+				(Version::V26_3, Some(&[
+					1409, 221, 710, 1956, 322, 1128, 650, 2156, 1300, 278, 520, 1495, 1624,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_pressure_plates",
+			since: &[
+				(Version::V1_13, Some(&[1415, 1962, 329, 1134, 227, 716])),
+				(Version::V1_16, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165])),
+				(Version::V1_19, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306])),
+				(Version::V1_20, Some(&[1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527])),
+				(Version::V1_21_4, Some(&[
+					1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527, 1501,
+				])),
+				(Version::V26_3, Some(&[
+					1415, 1962, 329, 1134, 227, 716, 658, 2165, 1306, 286, 527, 1501, 1629,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_shelves",
+			since: &[
+				(Version::V1_21_9, Some(&[
+					229, 289, 331, 529, 660, 718, 1137, 1309, 1417, 1503, 1964, 2167,
+				])),
+				(Version::V26_3, Some(&[
+					229, 289, 331, 529, 660, 718, 1137, 1309, 1417, 1503, 1964, 2167, 1631,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_slabs",
+			since: &[
+				(Version::V1_13, Some(&[1419, 1966, 333, 1139, 231, 720])),
+				(Version::V1_16, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169])),
+				(Version::V1_19, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311])),
+				(Version::V1_20, Some(&[1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531])),
+				(Version::V1_21_4, Some(&[
+					1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531, 1505,
+				])),
+				(Version::V26_3, Some(&[
+					1419, 1966, 333, 1139, 231, 720, 662, 2169, 1311, 291, 531, 1505, 1633,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_stairs",
+			since: &[
+				(Version::V1_13, Some(&[1420, 1967, 334, 1140, 232, 721])),
+				(Version::V1_16, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170])),
+				(Version::V1_19, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312])),
+				(Version::V1_20, Some(&[1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532])),
+				(Version::V1_21_4, Some(&[
+					1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532, 1506,
+				])),
+				(Version::V26_3, Some(&[
+					1420, 1967, 334, 1140, 232, 721, 663, 2170, 1312, 292, 532, 1506, 1634,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wooden_tool_materials",
+			since: &[(Version::V1_21_3, Some(&[135]))],
+		},
+		TagHistory {
+			name: "wooden_trapdoors",
+			since: &[
+				(Version::V1_13, Some(&[233, 335, 722, 1141, 1421, 1968])),
+				(Version::V1_16, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172])),
+				(Version::V1_19, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314])),
+				(Version::V1_20, Some(&[233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533])),
+				(Version::V1_21_4, Some(&[
+					233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533, 1507,
+				])),
+				(Version::V26_3, Some(&[
+					233, 335, 722, 1141, 1421, 1968, 665, 2172, 1314, 293, 533, 1507, 1635,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool",
+			since: &[
+				(Version::V1_13, Some(&[
+					2285, 1458, 1290, 1189, 2339, 1240, 1549, 1016, 1211, 698, 1727, 406, 459, 1038,
+					1788, 359,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_carpets",
+			since: &[
+				(Version::V1_19, Some(&[
+					2270, 1442, 1276, 1175, 2324, 1226, 1533, 1002, 1197, 684, 1713, 389, 442, 1024,
+					1760, 345,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_slabs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2286, 1459, 1291, 1190, 2340, 1241, 1550, 1017, 1212, 699, 1728, 407, 460, 1039,
+					1789, 360,
+				])),
+			],
+		},
+		TagHistory {
+			name: "wool_stairs",
+			since: &[
+				(Version::V26_3, Some(&[
+					2287, 1460, 1292, 1191, 2341, 1242, 1551, 1018, 1213, 700, 1729, 408, 461, 1040,
+					1790, 361,
+				])),
+			],
+		},
+		TagHistory {
+			name: "zombie_horse_food",
+			since: &[(Version::V1_21_11, Some(&[1769]))],
+		},
+	]),
+	(RegistryKey::PaintingVariant, &[
+		TagHistory {
+			name: "placeable",
+			since: &[
+				(Version::V1_19, Some(&[
+					1145, 267, 240, 268, 411, 1561, 2176, 1619, 631, 1852, 2068, 643, 2150, 989, 1318,
+					478, 1977, 2147, 1885, 2298, 900, 1570, 1526, 476, 1880, 809,
+				])),
+				(Version::V1_21_1, Some(&[
+					1145, 267, 240, 268, 411, 1561, 2176, 1619, 631, 1852, 2068, 643, 2150, 989, 1318,
+					478, 1977, 2147, 1885, 2298, 900, 1570, 1526, 476, 1880, 809, 298, 1072, 1320, 1688,
+					2138, 270, 418, 506, 513, 630, 853, 898, 902, 1262, 1461, 1464, 1514, 1617, 2067,
+					2096,
+				])),
+				(Version::V1_21_8, Some(&[
+					1145, 267, 240, 268, 411, 1561, 2176, 1619, 631, 1852, 2068, 643, 2150, 989, 1318,
+					478, 1977, 2147, 1885, 2298, 900, 1570, 1526, 476, 1880, 809, 298, 1072, 1320, 1688,
+					2138, 270, 418, 506, 513, 630, 853, 898, 902, 1262, 1461, 1464, 1514, 1617, 2067,
+					2096, 775,
+				])),
+			],
+		},
+	]),
+	(RegistryKey::Potion, &[
+		TagHistory {
+			name: "douses_fire",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "extinguishes_entities",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "hurts_water_sensitive_entities",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "rehydrates_axolotls",
+			since: &[(Version::V26_3, Some(&[2177]))],
+		},
+		TagHistory {
+			name: "tradeable",
+			since: &[
+				(Version::V26_1, Some(&[
+					2292, 1435, 1085, 2258, 1402, 1250, 1096, 1248, 911, 1246, 1160, 1249, 2042, 1892,
+					1254, 2045, 2131, 1257, 2048, 2077, 1256, 2047, 2178, 1258, 1055, 2041, 1053, 2040,
+					1571, 1251, 2043, 1798, 1252, 2044, 2005, 1255, 2046, 2242, 1259, 1891, 1253,
+				])),
+				(Version::V26_4, Some(&[
+					2292, 1435, 1085, 2258, 1402, 1250, 1096, 1248, 911, 1246, 1160, 1249, 2042, 1892,
+					1254, 2045, 2131, 1257, 2048, 2077, 1256, 2047, 2178, 1258, 1055, 2041, 1053, 2040,
+					1571, 1251, 2043, 1798, 1252, 2044, 2005, 1255, 2046, 2242, 1259, 1891, 1253, 942,
+					1247,
+				])),
+			],
+		},
+	]),
+	(RegistryKey::Timeline, &[
+		TagHistory {
+			name: "in_end",
+			since: &[(Version::V1_21_11, Some(&[194]))],
+		},
+		TagHistory {
+			name: "in_nether",
+			since: &[(Version::V1_21_11, Some(&[194]))],
+		},
+		TagHistory {
+			name: "in_overworld",
+			since: &[(Version::V1_21_11, Some(&[194, 729, 1334, 827]))],
+		},
+		TagHistory {
+			name: "universal",
+			since: &[(Version::V1_21_11, Some(&[2144]))],
+		},
+	]),
+	(RegistryKey::WorldgenBiome, &[
+		TagHistory {
+			name: "allows_surface_slime_spawns",
+			since: &[(Version::V1_19, Some(&[2071, 1313]))],
+		},
+		TagHistory {
+			name: "allows_tropical_fish_spawns_at_any_height",
+			since: &[(Version::V1_19, Some(&[1268]))],
+		},
+		TagHistory {
+			name: "generated_in_below_zero_retrogen",
+			since: &[(Version::V26_4, Some(&[93]))],
+		},
+		TagHistory {
+			name: "has_closer_water_fog",
+			since: &[
+				(Version::V1_19, Some(&[2071, 1313])),
+				(Version::V1_21_11, None),
+			],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_bamboo_jungle",
+			since: &[(Version::V26_3, Some(&[281]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_birch_forest",
+			since: &[(Version::V26_3, Some(&[324]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_cherry_grove",
+			since: &[(Version::V26_3, Some(&[522]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_dappled_forest",
+			since: &[(Version::V26_3, Some(&[704]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_flower_forest",
+			since: &[(Version::V26_3, Some(&[929]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_forest",
+			since: &[(Version::V26_3, Some(&[938]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_meadow",
+			since: &[(Version::V26_3, Some(&[1319]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_old_growth_birch_forest",
+			since: &[(Version::V26_3, Some(&[1431]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_old_growth_pine_taiga",
+			since: &[(Version::V26_3, Some(&[1432]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_old_growth_spruce_taiga",
+			since: &[(Version::V26_3, Some(&[1433]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_pale_garden",
+			since: &[(Version::V26_3, Some(&[1487]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_savanna",
+			since: &[(Version::V26_3, Some(&[1841]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_snowy_taiga",
+			since: &[(Version::V26_3, Some(&[1928]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_sparse_jungle",
+			since: &[(Version::V26_3, Some(&[1940]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_swamp",
+			since: &[(Version::V26_3, Some(&[2071]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_taiga",
+			since: &[(Version::V26_3, Some(&[2081]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_windswept_forest",
+			since: &[(Version::V26_3, Some(&[2293]))],
+		},
+		TagHistory {
+			name: "has_structure/abandoned_camp_wooded_badlands",
+			since: &[(Version::V26_3, Some(&[2308]))],
+		},
+		TagHistory {
+			name: "has_structure/ancient_city",
+			since: &[(Version::V1_19, Some(&[754]))],
+		},
+		TagHistory {
+			name: "has_structure/bastion_remnant",
+			since: &[(Version::V1_18_2, Some(&[652, 1387, 1935, 2158]))],
+		},
+		TagHistory {
+			name: "has_structure/buried_treasure",
+			since: &[(Version::V1_18_2, Some(&[92]))],
+		},
+		TagHistory {
+			name: "has_structure/desert_pyramid",
+			since: &[(Version::V1_18_2, Some(&[778]))],
+		},
+		TagHistory {
+			name: "has_structure/end_city",
+			since: &[(Version::V1_18_2, Some(&[843, 844]))],
+		},
+		TagHistory {
+			name: "has_structure/igloo",
+			since: &[(Version::V1_18_2, Some(&[1928, 1926, 1927]))],
+		},
+		TagHistory {
+			name: "has_structure/jungle_temple",
+			since: &[(Version::V1_18_2, Some(&[281, 1123]))],
+		},
+		TagHistory {
+			name: "has_structure/mineshaft",
+			since: &[
+				(Version::V1_18_2, Some(&[
+					102, 105, 92, 100, 98, 107, 99, 97, 2001, 1355, 1078, 2296, 778, 1841, 1926, 1559,
+					2066, 2071, 1842, 821, 1268,
+				])),
+				(Version::V1_19, Some(&[
+					102, 105, 92, 100, 98, 107, 99, 97, 2001, 1355, 1078, 2296, 778, 1841, 1926, 1559,
+					2066, 2071, 1842, 821, 1268, 1313,
+				])),
+				(Version::V26_2, Some(&[
+					102, 105, 92, 100, 98, 107, 99, 97, 2001, 1355, 1078, 2296, 778, 1841, 1926, 1559,
+					2066, 2071, 1842, 821, 1268, 1313, 2058,
+				])),
+				(Version::V26_4, Some(&[
+					102, 105, 92, 100, 98, 107, 99, 97, 2001, 1355, 1078, 2296, 778, 1841, 1926, 1559,
+					2066, 2071, 1842, 821, 1268, 1313, 2058, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "has_structure/mineshaft_mesa",
+			since: &[(Version::V1_18_2, Some(&[91]))],
+		},
+		TagHistory {
+			name: "has_structure/nether_fortress",
+			since: &[(Version::V1_18_2, Some(&[101]))],
+		},
+		TagHistory {
+			name: "has_structure/nether_fossil",
+			since: &[(Version::V1_18_2, Some(&[1935]))],
+		},
+		TagHistory {
+			name: "has_structure/ocean_monument",
+			since: &[(Version::V1_18_2, Some(&[94]))],
+		},
+		TagHistory {
+			name: "has_structure/ocean_ruin_cold",
+			since: &[(Version::V1_18_2, Some(&[949, 587, 1427, 755, 753, 757]))],
+		},
+		TagHistory {
+			name: "has_structure/ocean_ruin_warm",
+			since: &[(Version::V1_18_2, Some(&[1265, 2152, 756]))],
+		},
+		TagHistory {
+			name: "has_structure/pillager_outpost",
+			since: &[(Version::V1_18_2, Some(&[778, 1559, 1841, 1926, 2081, 100, 1042]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_desert",
+			since: &[(Version::V1_18_2, Some(&[778]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_jungle",
+			since: &[(Version::V1_18_2, Some(&[99]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_mountain",
+			since: &[(Version::V1_18_2, Some(&[91, 98, 1842, 2296, 2001, 100]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_nether",
+			since: &[(Version::V1_18_2, Some(&[101]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_ocean",
+			since: &[(Version::V1_18_2, Some(&[102]))],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_standard",
+			since: &[
+				(Version::V1_18_2, Some(&[
+					92, 105, 107, 97, 1355, 1078, 821, 1268, 1841, 1926, 1559, 2066,
+				])),
+				(Version::V26_2, Some(&[
+					92, 105, 107, 97, 1355, 1078, 821, 1268, 1841, 1926, 1559, 2066, 2058,
+				])),
+				(Version::V26_4, Some(&[
+					92, 105, 107, 97, 1355, 1078, 821, 1268, 1841, 1926, 1559, 2066, 2058, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "has_structure/ruined_portal_swamp",
+			since: &[
+				(Version::V1_18_2, Some(&[2071])),
+				(Version::V1_19, Some(&[2071, 1313])),
+			],
+		},
+		TagHistory {
+			name: "has_structure/shipwreck",
+			since: &[(Version::V1_18_2, Some(&[102]))],
+		},
+		TagHistory {
+			name: "has_structure/shipwreck_beached",
+			since: &[(Version::V1_18_2, Some(&[92]))],
+		},
+		TagHistory {
+			name: "has_structure/stronghold",
+			since: &[
+				(Version::V1_18_2, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268,
+				])),
+				(Version::V1_19, Some(&[103])),
+			],
+		},
+		TagHistory {
+			name: "has_structure/swamp_hut",
+			since: &[(Version::V1_18_2, Some(&[2071]))],
+		},
+		TagHistory {
+			name: "has_structure/trail_ruins",
+			since: &[(Version::V1_20, Some(&[2081, 1928, 1432, 1433, 1431, 1123]))],
+		},
+		TagHistory {
+			name: "has_structure/trial_chambers",
+			since: &[
+				(Version::V1_21_1, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 522, 950, 821, 1268,
+				])),
+				(Version::V1_21_4, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 522, 950, 821, 1268, 1487,
+				])),
+				(Version::V26_2, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 522, 950, 821, 1268, 1487, 2058,
+				])),
+				(Version::V26_3, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 522, 950, 821, 1268, 1487, 2058, 704,
+				])),
+				(Version::V26_4, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 522, 950, 821, 1268, 1487, 2058, 704, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "has_structure/village_desert",
+			since: &[(Version::V1_18_2, Some(&[778]))],
+		},
+		TagHistory {
+			name: "has_structure/village_plains",
+			since: &[(Version::V1_18_2, Some(&[1559, 1319]))],
+		},
+		TagHistory {
+			name: "has_structure/village_savanna",
+			since: &[(Version::V1_18_2, Some(&[1841]))],
+		},
+		TagHistory {
+			name: "has_structure/village_snowy",
+			since: &[(Version::V1_18_2, Some(&[1926]))],
+		},
+		TagHistory {
+			name: "has_structure/village_taiga",
+			since: &[(Version::V1_18_2, Some(&[2081]))],
+		},
+		TagHistory {
+			name: "has_structure/woodland_mansion",
+			since: &[
+				(Version::V1_18_2, Some(&[705])),
+				(Version::V1_21_5, Some(&[705, 1487])),
+			],
+		},
+		TagHistory {
+			name: "increased_fire_burnout",
+			since: &[
+				(Version::V1_19_4, Some(&[281, 1355, 1313, 1927, 950, 1119, 2071, 1123])),
+				(Version::V1_21_11, None),
+			],
+		},
+		TagHistory {
+			name: "is_badlands",
+			since: &[(Version::V1_18_2, Some(&[272, 870, 2308]))],
+		},
+		TagHistory {
+			name: "is_beach",
+			since: &[(Version::V1_18_2, Some(&[304, 1925]))],
+		},
+		TagHistory {
+			name: "is_cave",
+			since: &[(Version::V26_4, Some(&[1268, 754, 821, 2058, 1076]))],
+		},
+		TagHistory {
+			name: "is_deep_ocean",
+			since: &[(Version::V1_18_2, Some(&[755, 753, 757, 756]))],
+		},
+		TagHistory {
+			name: "is_end",
+			since: &[(Version::V1_19, Some(&[2091, 843, 844, 1895, 841]))],
+		},
+		TagHistory {
+			name: "is_forest",
+			since: &[
+				(Version::V1_18_2, Some(&[938, 929, 324, 1431, 705, 1042])),
+				(Version::V1_21_4, Some(&[938, 929, 324, 1431, 705, 1042, 1487])),
+				(Version::V26_3, Some(&[938, 929, 324, 1431, 705, 1042, 1487, 704])),
+			],
+		},
+		TagHistory {
+			name: "is_hill",
+			since: &[(Version::V1_18_2, Some(&[2295, 2293, 2294]))],
+		},
+		TagHistory {
+			name: "is_jungle",
+			since: &[(Version::V1_18_2, Some(&[281, 1123, 1940]))],
+		},
+		TagHistory {
+			name: "is_mountain",
+			since: &[
+				(Version::V1_18_2, Some(&[1319, 950, 1119, 2000, 1927])),
+				(Version::V1_20, Some(&[1319, 950, 1119, 2000, 1927, 522])),
+			],
+		},
+		TagHistory {
+			name: "is_nether",
+			since: &[(Version::V1_18_2, Some(&[1387, 302, 1935, 652, 2158]))],
+		},
+		TagHistory {
+			name: "is_ocean",
+			since: &[(Version::V1_18_2, Some(&[94, 949, 1427, 587, 1265, 2152]))],
+		},
+		TagHistory {
+			name: "is_overworld",
+			since: &[
+				(Version::V1_19, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754,
+				])),
+				(Version::V1_20, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754, 522,
+				])),
+				(Version::V1_21_4, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754, 522, 1487,
+				])),
+				(Version::V26_2, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754, 522, 1487, 2058,
+				])),
+				(Version::V26_3, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754, 522, 1487, 2058, 704,
+				])),
+				(Version::V26_4, Some(&[
+					1355, 755, 949, 753, 587, 757, 1427, 756, 1265, 2152, 2001, 2071, 1313, 1927, 1926,
+					1925, 2294, 1042, 2295, 1928, 2293, 2081, 1559, 1319, 304, 938, 1433, 929, 324, 705,
+					1842, 1841, 1123, 272, 778, 2308, 1119, 2000, 951, 1830, 1078, 1432, 2066, 1431,
+					1940, 281, 870, 2296, 950, 821, 1268, 754, 522, 1487, 2058, 704, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "is_river",
+			since: &[(Version::V1_18_2, Some(&[1830, 951]))],
+		},
+		TagHistory {
+			name: "is_savanna",
+			since: &[(Version::V1_19, Some(&[1841, 1842, 2296]))],
+		},
+		TagHistory {
+			name: "is_taiga",
+			since: &[(Version::V1_18_2, Some(&[2081, 1928, 1432, 1433]))],
+		},
+		TagHistory {
+			name: "mineshaft_blocking",
+			since: &[(Version::V1_19, Some(&[754]))],
+		},
+		TagHistory {
+			name: "more_frequent_drowned_spawns",
+			since: &[(Version::V1_19, Some(&[105]))],
+		},
+		TagHistory {
+			name: "only_allows_snow_and_gold_rabbits",
+			since: &[(Version::V1_19, Some(&[778])), (Version::V1_19_4, None)],
+		},
+		TagHistory {
+			name: "plays_underwater_music",
+			since: &[
+				(Version::V1_19, Some(&[102, 105])),
+				(Version::V1_21_11, None),
+			],
+		},
+		TagHistory {
+			name: "polar_bears_spawn_on_alternate_blocks",
+			since: &[(Version::V1_19, Some(&[949, 755]))],
+		},
+		TagHistory {
+			name: "produces_corals_from_bonemeal",
+			since: &[(Version::V1_19, Some(&[2152]))],
+		},
+		TagHistory {
+			name: "reduce_water_ambient_spawns",
+			since: &[(Version::V1_19, Some(&[105]))],
+		},
+		TagHistory {
+			name: "required_ocean_monument_surrounding",
+			since: &[(Version::V1_19, Some(&[102, 105]))],
+		},
+		TagHistory {
+			name: "snow_golem_melts",
+			since: &[
+				(Version::V1_19_4, Some(&[
+					272, 302, 652, 778, 870, 1387, 1841, 1842, 1935, 2158, 2296, 2308,
+				])),
+				(Version::V1_21_11, None),
+			],
+		},
+		TagHistory {
+			name: "spawns_cold_variant_farm_animals",
+			since: &[
+				(Version::V1_21_5, Some(&[
+					1926, 1078, 950, 1119, 1927, 949, 755, 1042, 754, 951, 1928, 1925, 95, 587, 753,
+					1432, 1433, 2081, 2293, 2294, 2295, 2000,
+				])),
+				(Version::V26_3, Some(&[
+					1926, 1078, 950, 1119, 1927, 949, 755, 1042, 754, 951, 1928, 1925, 95, 587, 753,
+					1432, 1433, 2081, 2293, 2294, 2295, 2000, 704,
+				])),
+				(Version::V26_4, Some(&[
+					1926, 1078, 950, 1119, 1927, 949, 755, 1042, 754, 951, 1928, 1925, 95, 587, 753,
+					1432, 1433, 2081, 2293, 2294, 2295, 2000, 704, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "spawns_cold_variant_frogs",
+			since: &[
+				(Version::V1_19, Some(&[
+					1926, 1078, 950, 1119, 1927, 949, 755, 1042, 754, 951, 1928, 1925, 95,
+				])),
+				(Version::V26_4, Some(&[
+					1926, 1078, 950, 1119, 1927, 949, 755, 1042, 754, 951, 1928, 1925, 95, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "spawns_cold_variants_underground",
+			since: &[(Version::V26_4, Some(&[1076]))],
+		},
+		TagHistory {
+			name: "spawns_coral_variant_zombie_nautilus",
+			since: &[(Version::V1_21_11, Some(&[2152]))],
+		},
+		TagHistory {
+			name: "spawns_gold_rabbits",
+			since: &[(Version::V1_19_4, Some(&[778]))],
+		},
+		TagHistory {
+			name: "spawns_snow_foxes",
+			since: &[
+				(Version::V1_19_4, Some(&[1926, 1078, 949, 1928, 951, 1925, 950, 1119, 1927, 1042])),
+				(Version::V26_4, Some(&[
+					1926, 1078, 949, 1928, 951, 1925, 950, 1119, 1927, 1042, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "spawns_warm_variant_farm_animals",
+			since: &[(Version::V1_21_5, Some(&[778, 2152, 99, 106, 101, 91, 1313, 756, 1265]))],
+		},
+		TagHistory {
+			name: "spawns_warm_variant_frogs",
+			since: &[(Version::V1_19, Some(&[778, 2152, 99, 106, 101, 91, 1313]))],
+		},
+		TagHistory {
+			name: "spawns_white_rabbits",
+			since: &[
+				(Version::V1_19_4, Some(&[1926, 1078, 949, 1928, 951, 1925, 950, 1119, 1927, 1042])),
+				(Version::V26_4, Some(&[
+					1926, 1078, 949, 1928, 951, 1925, 950, 1119, 1927, 1042, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "stronghold_biased_to",
+			since: &[
+				(Version::V1_19, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268,
+				])),
+				(Version::V1_21_4, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268, 1487,
+				])),
+				(Version::V1_21_9, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268, 1487, 522,
+				])),
+				(Version::V26_2, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268, 1487, 522, 2058,
+				])),
+				(Version::V26_4, Some(&[
+					1559, 2066, 1926, 1078, 778, 938, 929, 324, 705, 1431, 1432, 1433, 2081, 1928, 1841,
+					1842, 2295, 2294, 2293, 2296, 1123, 1940, 281, 272, 870, 2308, 1319, 1042, 1927,
+					950, 1119, 2000, 1355, 821, 1268, 1487, 522, 2058, 1076,
+				])),
+			],
+		},
+		TagHistory {
+			name: "water_on_map_outlines",
+			since: &[(Version::V1_19, Some(&[102, 105, 2071, 1313]))],
+		},
+		TagHistory {
+			name: "without_patrol_spawns",
+			since: &[(Version::V1_19, Some(&[1355])), (Version::V1_21_11, None)],
+		},
+		TagHistory {
+			name: "without_wandering_trader_spawns",
+			since: &[(Version::V1_19, Some(&[2092]))],
+		},
+		TagHistory {
+			name: "without_zombie_sieges",
+			since: &[(Version::V1_19, Some(&[1355]))],
+		},
+	]),
+];
+
+type Renames = &'static [(Version, RegistryKey, &'static str, &'static str)];
+
+static RENAMED_TAGS: Renames = &[
+	(Version::V1_18, RegistryKey::Block, "lava_pool_stone_replaceables", "lava_pool_stone_cannot_replace"),
+	(Version::V1_19, RegistryKey::Block, "carpets", "wool_carpets"),
+	(Version::V1_19, RegistryKey::Block, "polar_bears_spawnable_on_in_frozen_ocean", "polar_bears_spawnable_on_alternate"),
+	(Version::V1_19, RegistryKey::Item, "carpets", "wool_carpets"),
+	(Version::V1_21_5, RegistryKey::Block, "dead_bush_may_place_on", "dry_vegetation_may_place_on"),
+	(Version::V1_21_6, RegistryKey::Block, "plays_ambient_desert_block_sounds", "triggers_ambient_desert_dry_vegetation_block_sounds"),
+	(Version::V26_1, RegistryKey::Block, "bamboo_plantable_on", "supports_bamboo"),
+	(Version::V26_1, RegistryKey::Block, "big_dripleaf_placeable", "supports_big_dripleaf"),
+	(Version::V26_1, RegistryKey::Block, "dry_vegetation_may_place_on", "supports_dry_vegetation"),
+	(Version::V26_1, RegistryKey::Block, "mushroom_grow_block", "overrides_mushroom_light_requirement"),
+	(Version::V26_1, RegistryKey::Block, "small_dripleaf_placeable", "supports_small_dripleaf"),
+	(Version::V26_1, RegistryKey::Block, "snow_layer_can_survive_on", "support_override_snow_layer"),
+	(Version::V26_1, RegistryKey::Block, "snow_layer_cannot_survive_on", "cannot_support_snow_layer"),
+	(Version::V26_3, RegistryKey::Block, "convertable_to_mud", "convertible_to_mud"),
+	(Version::V26_4, RegistryKey::EntityType, "freeze_immune_entity_types", "immune_to_freezing"),
+	(Version::V26_4, RegistryKey::EntityType, "ignores_poison_and_regen", "immune_to_regeneration"),
+];
+
+static REPLACED_ENTRIES: Renames = &[
+	(Version::V1_21_4, RegistryKey::EntityType, "creaking_transient", "creaking"),
+	(Version::V26_4, RegistryKey::Fluid, "flowing_lava", "lava"),
+	(Version::V26_4, RegistryKey::Fluid, "flowing_water", "water"),
+];
+
+pub trait Tag {
+	fn new(name: String, entries: Vec<i32>) -> Self;
+	fn parts(self) -> (String, Vec<i32>);
+}
+
+pub trait TagGroup {
+	type Tag: Tag;
+	fn new(registry: String, tags: Vec<Self::Tag>) -> Self;
+	fn parts(self) -> (String, Vec<Self::Tag>);
+}
+
+struct TagHistory {
+	name: &'static str,
+	since: &'static [(Version, Option<&'static [u16]>)],
+}
+
+impl TagHistory {
+	fn at(&self, version: Version) -> Option<&'static [u16]> {
+		self.since.iter().rev().find(|(since, _)| *since <= version)?.1
+	}
+}
+
+fn tag_histories(key: RegistryKey) -> &'static [TagHistory] {
+	TAGS.iter().find(|(k, _)| *k == key).map_or(&[], |(_, tags)| tags)
+}
+
+fn tag_ids(
+	key: RegistryKey,
+	version: Version,
+	list: Version,
+	tag: &str,
+	cx: &crate::Session,
+) -> Vec<i32> {
+	let mut names = Vec::new();
+	tag_entries(tag_histories(key), version, tag, &mut names);
+	let mut ids = Vec::with_capacity(names.len());
+	for id in names.into_iter().filter_map(|n| cx.registries.id(list, key.name(), n)) {
+		if !ids.contains(&id) {
+			ids.push(id);
+		}
+	}
+	ids
+}
+
+fn tag_entries(tags: &[TagHistory], version: Version, tag: &str, out: &mut Vec<&'static str>) {
+	let Ok(at) = tags.binary_search_by_key(&tag, |t| t.name) else {
+		return;
+	};
+	for entry in tags[at].at(version).into_iter().flatten() {
+		let entry = TAG_ENTRIES[usize::from(*entry)];
+		match entry.strip_prefix('#') {
+			Some(other) => tag_entries(tags, version, other, out),
+			None => out.push(entry),
+		}
+	}
+}
+
+fn bare(name: &str) -> &str {
+	name.strip_prefix("minecraft:").unwrap_or(name)
+}
+
+fn renames(
+	list: Renames,
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+) -> impl Iterator<Item = (&'static str, &'static str)> + Clone {
+	list.iter()
+		.filter(move |(newer, k, ..)| *newer == from.max(to) && *k == key)
+		.map(move |(_, _, old, new)| if from < to { (*old, *new) } else { (*new, *old) })
+}
+
+fn sent(key: RegistryKey, version: Version) -> bool {
+	key.contents(version).is_some()
+}
+
+fn converted_tags<A: Tag, B: Tag>(
+	tags: Vec<A>,
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+	cx: &crate::Session,
+) -> Vec<B> {
+	let learned = |version| cx.registries.learned(version, key.name());
+	let unknown = |version| sent(key, version) && !learned(version);
+	let known = key.list(from).is_some();
+	let sent_on = sent(key, from) && (unknown(from) || unknown(to));
+	let kept = !known || key.list(to).is_none() || sent_on;
+	let listed = ![from, to].into_iter().any(|v| sent(key, v) || learned(v));
+	let remap = |id: i32, from, to| match listed {
+		true => key.remap(from, to, u32::try_from(id).ok()?).map(|id| id as i32),
+		false => cx.registries.remap(key, from, to, id),
+	};
+	let id = |version, name: &str| cx.registries.id(version, key.name(), name);
+	let replaced: Vec<(i32, i32)> = renames(REPLACED_ENTRIES, key, from, to)
+		.filter_map(|(a, b)| Some((id(from, a)?, id(to, b)?)))
+		.collect();
+	let histories = tag_histories(key);
+	let find = |tag: &str| histories.binary_search_by_key(&tag, |t| t.name).ok();
+	let renamed = renames(RENAMED_TAGS, key, from, to);
+	let mut given = vec![false; histories.len()];
+	let mut out: Vec<B> = Vec::with_capacity(tags.len());
+	for tag in tags {
+		let (mut name, mut entries) = tag.parts();
+		if let Some((_, new)) = renamed.clone().find(|(old, _)| *old == bare(&name)) {
+			name = format!("minecraft:{new}");
+		}
+		if let Some(at) = find(bare(&name)) {
+			given[at] = true;
+		}
+		if !kept {
+			let added: Vec<i32> = replaced
+				.iter()
+				.filter(|(old, _)| entries.contains(old))
+				.map(|(_, new)| *new)
+				.collect();
+			entries.retain_mut(|id| {
+				let old = *id;
+				remap(old, from, to)
+					.filter(|new| remap(*new, to, from) == Some(old))
+					.map(|new| *id = new)
+					.is_some()
+			});
+			for id in added {
+				if !entries.contains(&id) {
+					entries.push(id);
+				}
+			}
+		}
+		out.push(B::new(name, entries));
+	}
+	for (tag, _) in histories.iter().zip(given).filter(|(t, given)| !given && t.at(to).is_some()) {
+		let before = renamed.clone().find(|(_, new)| *new == tag.name).map_or(tag.name, |(old, _)| old);
+		let list = if known && kept { from } else { to };
+		let entries = match find(before).and_then(|at| histories[at].at(from)) {
+			Some(_) => Vec::new(),
+			None => tag_ids(key, to, list, tag.name, cx),
+		};
+		out.push(B::new(format!("minecraft:{}", tag.name), entries));
+	}
+	out
+}
+
+pub fn tag_groups<A: Tag, G: TagGroup>(
+	groups: impl DoubleEndedIterator<Item = (String, Vec<A>)>,
+	from: Version,
+	to: Version,
+	complete: bool,
+	cx: &crate::Session,
+) -> Vec<G> {
+	let mut given = [false; RegistryKey::ALL.len()];
+	let mut out: Vec<G> = Vec::new();
+	for (registry, tags) in groups.rev() {
+		let Some(key) = RegistryKey::of(bare(&registry)) else {
+			let tags = tags.into_iter().map(|t| {
+				let (name, entries) = t.parts();
+				G::Tag::new(name, entries)
+			});
+			out.push(G::new(registry, tags.collect()));
+			continue;
+		};
+		let gone = key.list(from).is_some() && key.list(to).is_none();
+		if !std::mem::replace(&mut given[key as usize], true) && !gone {
+			out.push(G::new(registry, converted_tags(tags, key, from, to, cx)));
+		}
+	}
+	out.reverse();
+	for (key, tags) in TAGS.iter().filter(|(key, _)| complete && !given[*key as usize]) {
+		if tags.iter().any(|t| t.at(to).is_some()) {
+			let tags = converted_tags(Vec::<A>::new(), *key, from, to, cx);
+			out.push(G::new(format!("minecraft:{}", key.name()), tags));
+		}
+	}
+	out
+}
+
+pub fn vanilla_tags<T: Tag>(key: RegistryKey, version: Version, cx: &crate::Session) -> Vec<T> {
+	let histories = tag_histories(key);
+	let known = histories.iter().filter(|tag| tag.at(version).is_some());
+	let tags = known.map(|tag| {
+		T::new(format!("minecraft:{}", tag.name), tag_ids(key, version, version, tag.name, cx))
+	});
+	tags.collect()
+}
+
+pub fn missing_tags<G: TagGroup>(from: Version, to: Version, cx: &crate::Session) -> Vec<G> {
+	let groups = TAGS.iter().map(|(key, _)| {
+		let tags: Vec<G::Tag> = vanilla_tags(*key, from, cx);
+		(format!("minecraft:{}", key.name()), tags)
+	});
+	tag_groups(groups.filter(|(_, tags)| !tags.is_empty()), from, to, true, cx)
 }
 
 pub use ::bungeeoxide_minecraft::registry::Registry;

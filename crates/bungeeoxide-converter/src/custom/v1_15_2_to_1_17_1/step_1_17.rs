@@ -3,7 +3,6 @@ use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload as P};
 
 use super::meta::{self, Meta, Pos, Slot};
 use super::step_1_16_2::section_y;
-use super::tag_data::NEW_TAGS_1_17;
 use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
 use crate::custom::chunks::{BlockEntity, dimension_height};
@@ -783,60 +782,6 @@ pub fn nether_action_location_1_16_2(v: &BlockAction, cx: &mut Session) -> Resul
 		return dropped();
 	}
 	Ok(shifted(v.location.clone(), -view_base(cx)))
-}
-
-type TagGroup = new::play_to_client_packet_tags_items::Ty;
-
-const TAG_TYPES: [&str; 5] = ["block", "item", "fluid", "entity_type", "game_event"];
-
-pub fn nether_tags_1_17(v: Tags, _cx: &mut Session) -> Result<Vec<TagGroup>> {
-	let mut lists = [
-		v.block_tags,
-		v.item_tags,
-		v.fluid_tags,
-		v.entity_tags,
-		Vec::new(),
-	]
-	.into_iter();
-	Ok(TAG_TYPES
-		.iter()
-		.map(|kind| TagGroup {
-			tag_type: format!("minecraft:{kind}"),
-			tags: tags(
-				lists.next().unwrap_or_default(),
-				kind,
-				FROM,
-				TO,
-				NEW_TAGS_1_17,
-				&[],
-			),
-		})
-		.collect())
-}
-
-pub fn nether_tags_1_16_2(v: Vec<TagGroup>, _cx: &mut Session) -> Result<Tags> {
-	let mut lists: Vec<Vec<Tag>> = TAG_TYPES
-		.iter()
-		.take(4)
-		.map(|kind| {
-			let list = v
-				.iter()
-				.find(|g| strip(&g.tag_type) == *kind)
-				.map(|g| g.tags.clone())
-				.unwrap_or_default();
-			tags(list, kind, TO, FROM, &[], &[])
-		})
-		.collect();
-	let entity_tags = lists.pop().unwrap_or_default();
-	let fluid_tags = lists.pop().unwrap_or_default();
-	let item_tags = lists.pop().unwrap_or_default();
-	let block_tags = lists.pop().unwrap_or_default();
-	Ok(Tags {
-		block_tags,
-		item_tags,
-		fluid_tags,
-		entity_tags,
-	})
 }
 
 fn metadata_kind(cx: &mut Session, entity: i32) -> &'static str {

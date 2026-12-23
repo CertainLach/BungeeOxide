@@ -19,7 +19,6 @@ namespace(play) {
 			converted(open_sign_entity, up: (location: self, isFrontText: true), down: custom(trails_open_sign_entity_1_20_to_1_19_4));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_19_4_to_1_20), down: custom(trails_tile_entity_data_1_20_to_1_19_4));
 			converted(world_particles, up: custom(trails_world_particles_1_19_4_to_1_20), down: custom(trails_world_particles_1_20_to_1_19_4));
-			converted(tags, up: custom(trails_tags_1_19_4_to_1_20), down: custom(trails_tags_1_20_to_1_19_4));
 			converted(feature_flags, up: for(self) { "minecraft:update_1_20" => drop; $flag => ./$flag; }, down: custom(trails_feature_flags_1_20_to_1_19_4));
 		};
 

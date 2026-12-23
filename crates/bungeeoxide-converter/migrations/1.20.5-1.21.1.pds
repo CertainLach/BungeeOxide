@@ -51,7 +51,6 @@ namespace(configuration) {
 			converted(registry_data, up: custom(tricky_registry_data_1_21_1), down: custom(tricky_registry_data_down_1_20_5));
 			converted(finish_configuration, up: custom(tricky_finish_configuration_1_21_1));
 			converted(feature_flags, up: for(self) { ["update_1_21", "minecraft:update_1_21"] => drop; $flag => ./$flag; }, down: custom(tricky_feature_flags_down_1_20_5));
-			converted(tags, up: custom(tricky_config_tags_1_21_1), down: custom(tricky_config_tags_down_1_20_5));
 		};
 	};
 };
@@ -61,7 +60,6 @@ namespace(play) {
 		updated(packet) {
 			added(custom_report_details, down: drop);
 			added(server_links, down: drop);
-			converted(tags, up: custom(tricky_play_tags_1_21_1), down: custom(tricky_play_tags_down_1_20_5));
 			converted(profileless_chat, down: custom(tricky_profileless_chat_down_1_20_5));
 			converted(player_chat, down: custom(tricky_player_chat_down_1_20_5));
 			converted(entity_destroy, down: custom(tricky_entity_destroy_down_1_20_5));

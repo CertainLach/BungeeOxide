@@ -53,7 +53,6 @@ namespace(play) {
 				_ => converted(self);
 			});
 			converted(sound_effect, down: custom(caves_sound_effect_down_1_19_2));
-			converted(tags, up: custom(caves_tags_1_19_3), down: custom(caves_tags_down_1_19_2));
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {

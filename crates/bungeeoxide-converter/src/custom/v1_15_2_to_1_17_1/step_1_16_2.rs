@@ -4,7 +4,6 @@ use std::collections::BTreeMap;
 use ::bungeeoxide_nbt::{CompoundExt, Entry, Payload};
 
 use super::meta::{self, Meta, Slot};
-use super::tag_data::NEW_TAGS_1_16_2;
 use super::*;
 use crate::custom::sections::remapped_16;
 use crate::generated::convert::{v1_16 as t16, v1_16_1 as old, v1_16_2 as new};
@@ -395,20 +394,6 @@ pub fn nether_entity_metadata_1_16_1(v: Metadata, cx: &mut Session) -> Result<Me
 		entity_id: v.entity_id,
 		metadata: meta::encode_16(items),
 	})
-}
-
-pub fn nether_tags_up_1_16_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
-	Ok(all_tags(
-		v,
-		FROM,
-		TO,
-		NEW_TAGS_1_16_2,
-		&["furnace_materials"],
-	))
-}
-
-pub fn nether_tags_1_16_1(v: Tags, _cx: &mut Session) -> Result<Tags> {
-	Ok(all_tags(v, TO, FROM, &[], &[]))
 }
 
 #[derive(Default)]

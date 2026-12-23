@@ -878,8 +878,32 @@ package(convert) {
 		every(from: "1.21.5", until: "1.21.6") {
 			include("migrations/text.pds");
 		};
-		every(from: "1.21.4", until: "26.3") {
-			include("migrations/tags.pds");
+		every(from: "1.13", until: "1.20") {
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet_tags, both: tags(blockTags: block, itemTags: item, fluidTags: fluid, entityTags: entity_type, complete: true));
+				};
+			};
+		};
+		every(from: "1.20", until: "1.20.2") {
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet_tags, up: tags(complete: true), down: tags);
+				};
+			};
+		};
+		every(from: "1.20.2") {
+			namespace(configuration) {
+				namespace(toClient) {
+					updated(packet_tags, both: tags(complete: true));
+				};
+			};
+
+			namespace(play) {
+				namespace(toClient) {
+					updated(packet_tags, both: tags);
+				};
+			};
 		};
 		every(from: "1.21.8", until: "1.21.9") {
 			include("migrations/text.pds");

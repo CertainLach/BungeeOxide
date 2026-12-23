@@ -13,7 +13,6 @@ use crate::registry;
 use crate::session::Session;
 
 mod meta;
-mod new_tags;
 mod s1_18;
 mod s1_19;
 mod s1_19_3;
@@ -26,7 +25,6 @@ pub use s1_19_4::*;
 
 type Slot = v1_13_2::slot::Ty;
 type Light = v1_17_1::play_to_client_packet_update_light::Ty;
-type Tags = Vec<v1_17_1::play_to_client_packet_tags_items::Ty>;
 struct Painting {
 	uuid: u128,
 	position: (f64, f64, f64),
@@ -459,77 +457,6 @@ fn sound(from: V, to: V, id: i32) -> Result<i32> {
 	RegistryKey::SoundEvent
 		.remap_id(from, to, id)
 		.ok_or(Error::Dropped)
-}
-
-fn tag_entries(version: V, kind: &str, names: &[&str]) -> Vec<i32> {
-	names
-		.iter()
-		.filter_map(|n| match kind.trim_start_matches("minecraft:") {
-			"block" => RegistryKey::Block.id_of(version, n),
-			"item" => RegistryKey::Item.id_of(version, n),
-			"entity_type" => RegistryKey::EntityType.id_of(version, n),
-			_ => None,
-		})
-		.collect()
-}
-
-fn has_tags(version: V, registry: &str) -> bool {
-	let since = match registry.trim_start_matches("minecraft:") {
-		"damage_type" | "trim_material" | "trim_pattern" => V::V1_19_4,
-		"banner_pattern" | "cat_variant" | "frog_variant" | "instrument" | "painting_variant" => {
-			V::V1_19
-		}
-		_ => return true,
-	};
-	version >= since
-}
-
-fn tags(
-	from: V,
-	to: V,
-	list: Tags,
-	renamed: &[(&str, &str)],
-	added: &[(&str, &str, &[&str])],
-) -> Tags {
-	use v1_17_1::play_to_client_packet_tags_items_tags_items::Ty as Tag;
-	let mut list: Tags = list
-		.into_iter()
-		.filter(|kind| has_tags(to, &kind.tag_type))
-		.map(|mut kind| {
-			let map = |id: i32| -> Option<i32> {
-				match kind.tag_type.trim_start_matches("minecraft:") {
-					"item" => RegistryKey::Item.remap_id(from, to, id),
-					"block" => RegistryKey::Block.remap_id(from, to, id),
-					"entity_type" => RegistryKey::EntityType.remap_id(from, to, id),
-					_ => Some(id),
-				}
-			};
-			kind.tags = std::mem::take(&mut kind.tags)
-				.into_iter()
-				.map(|mut t| {
-					let mut entries: Vec<i32> = t.entries.iter().filter_map(|e| map(*e)).collect();
-					entries.dedup();
-					t.entries = entries;
-					if let Some((_, new)) = renamed.iter().find(|(old, _)| *old == t.tag_name) {
-						t.tag_name = (*new).to_owned();
-					}
-					t
-				})
-				.collect();
-			kind
-		})
-		.collect();
-	for (kind, name, values) in added {
-		if let Some(k) = list.iter_mut().find(|k| k.tag_type == *kind) {
-			if !k.tags.iter().any(|t| t.tag_name == *name) {
-				k.tags.push(Tag {
-					tag_name: (*name).to_owned(),
-					entries: tag_entries(to, kind, values),
-				});
-			}
-		}
-	}
-	list
 }
 
 fn registry_entries<'a>(codec: &'a mut Entry, name: &str) -> Option<&'a mut Vec<Vec<Entry>>> {

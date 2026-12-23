@@ -2,9 +2,8 @@ use super::registries;
 use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
-use super::tags::Derived;
 use crate::Session;
-use crate::generated::convert::{Version, v1_21_9 as a, v1_21_11 as b};
+use crate::generated::convert::{Version, missing_tags, v1_21_9 as a, v1_21_11 as b};
 use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
 use std::collections::HashSet;
@@ -413,17 +412,6 @@ fn biome(key: &str, tag: &mut Payload) {
 
 const ADDED: &[&str] = &["zombie_nautilus_variant", "timeline"];
 
-const DERIVED: &[Derived] = &[
-	("timeline", "universal", &["villager_schedule"]),
-	(
-		"timeline",
-		"in_overworld",
-		&["#minecraft:universal", "day", "moon", "early_game"],
-	),
-	("timeline", "in_nether", &["#minecraft:universal"]),
-	("timeline", "in_end", &["#minecraft:universal"]),
-];
-
 #[derive(Default)]
 struct Config {
 	registries: HashSet<String>,
@@ -444,16 +432,12 @@ fn added_registries(cx: &mut Session) -> Result<Vec<b::configuration_to_client_p
 	Ok(out)
 }
 
-pub fn late_config_tags_up_1_21_11(
-	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
+pub fn late_added_registries_1_21_11<T>(
+	_p: T,
 	cx: &mut Session,
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
-	let mut out = added_registries(cx)?;
-	let mut v = super::tags::config(Version::V1_21_9, Version::V1_21_11, &[], v);
-	super::tags::derive(&cx.registries, Version::V1_21_11, &mut v, DERIVED);
-	out.push(b::configuration_to_client_packet::Ty::Tags(v));
-	Ok(out)
+	added_registries(cx)
 }
 
 pub fn late_registry_data_up_1_21_11(
@@ -477,8 +461,7 @@ pub fn late_finish_configuration_up_1_21_11(
 	let mut out = added_registries(cx)?;
 	let config = std::mem::take(cx.state::<Config>());
 	if !config.tags {
-		let mut tags = Vec::new();
-		super::tags::derive(&cx.registries, Version::V1_21_11, &mut tags, DERIVED);
+		let tags = missing_tags(Version::V1_21_9, Version::V1_21_11, cx);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

@@ -13,17 +13,6 @@ use std::collections::HashMap;
 const OLD: Version = Version::V1_21_4;
 const NEW: Version = Version::V1_21_5;
 
-pub(super) const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
-	"block",
-	"dead_bush_may_place_on",
-	"dry_vegetation_may_place_on",
-)];
-pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
-	"block",
-	"dry_vegetation_may_place_on",
-	"dead_bush_may_place_on",
-)];
-
 pub fn late_slot_up_1_21_5(v: a::slot::Ty, _cx: &mut Session) -> Result<b::slot::Ty> {
 	slot_up(v)
 }

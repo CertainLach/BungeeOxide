@@ -277,10 +277,10 @@ fn configuration_registries_reach_26_1() {
 		|p| matches!(p, c26::Ty::Tags(t) if t.iter().any(|r| r.tag_type.ends_with("damage_type")))
 	));
 	for (registry, name, size) in [
-		("entity_type", "can_equip_saddle", 11),
+		("entity_type", "can_equip_saddle", 8),
 		("item", "copper_tool_materials", 1),
-		("block", "incorrect_for_copper_tool", 0),
-		("block", "mineable/pickaxe", 0),
+		("block", "incorrect_for_copper_tool", 17),
+		("block", "mineable/pickaxe", 482),
 	] {
 		let sizes: Vec<usize> = out
 			.iter()

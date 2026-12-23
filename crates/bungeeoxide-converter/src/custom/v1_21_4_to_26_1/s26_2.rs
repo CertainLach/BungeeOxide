@@ -2,9 +2,8 @@ use super::registries;
 use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
-use super::tags::Derived;
 use crate::Session;
-use crate::generated::convert::{RegistryKey, Version, v26_1 as a, v26_2 as b};
+use crate::generated::convert::{RegistryKey, Version, missing_tags, v26_1 as a, v26_2 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
@@ -233,54 +232,10 @@ const REQUIRED: &[(&str, &[&str])] = &[
 ];
 const ADDED: &[&str] = &["sulfur_cube_archetype"];
 
-const DERIVED: &[Derived] = &[
-	(
-		"block",
-		"shears_extreme_breaking_speed",
-		&["#minecraft:leaves"],
-	),
-	(
-		"block",
-		"shears_major_breaking_speed",
-		&[
-			"#minecraft:wool",
-			"#minecraft:wool_slabs",
-			"#minecraft:wool_stairs",
-		],
-	),
-	(
-		"block",
-		"shears_minor_breaking_speed",
-		&["glow_lichen", "vine"],
-	),
-	("item", "sulfur_cube_archetype/bouncy", &[]),
-	("item", "sulfur_cube_archetype/explosive", &[]),
-	("item", "sulfur_cube_archetype/fast_flat", &[]),
-	("item", "sulfur_cube_archetype/fast_sliding", &[]),
-	("item", "sulfur_cube_archetype/high_resistance", &[]),
-	("item", "sulfur_cube_archetype/hot", &[]),
-	("item", "sulfur_cube_archetype/light", &[]),
-	("item", "sulfur_cube_archetype/regular", &[]),
-	("item", "sulfur_cube_archetype/slow_bouncy", &[]),
-	("item", "sulfur_cube_archetype/slow_flat", &[]),
-	("item", "sulfur_cube_archetype/slow_sliding", &[]),
-	("item", "sulfur_cube_archetype/sticky", &[]),
-];
-
 #[derive(Default)]
 struct Config {
 	registries: HashSet<String>,
 	tags: bool,
-}
-
-pub fn late_config_tags_up_26_2(
-	v: Vec<a::configuration_to_client_packet_tags_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
-	cx.state::<Config>().tags = true;
-	let mut v = super::tags::config(Version::V26_1, Version::V26_2, &[], v);
-	super::tags::derive(&cx.registries, Version::V26_2, &mut v, DERIVED);
-	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
 fn update_entity_predicate(predicate: &mut Payload) {
@@ -412,6 +367,14 @@ pub fn late_registry_data_up_26_2(
 	)])
 }
 
+pub fn late_tags_seen_26_2<T>(
+	_p: T,
+	cx: &mut Session,
+) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
+	cx.state::<Config>().tags = true;
+	Ok(Vec::new())
+}
+
 pub fn late_finish_configuration_up_26_2(
 	p: a::configuration_to_client_packet_finish_configuration::Ty,
 	cx: &mut Session,
@@ -428,8 +391,7 @@ pub fn late_finish_configuration_up_26_2(
 		));
 	}
 	if !config.tags {
-		let mut tags = Vec::new();
-		super::tags::derive(&cx.registries, Version::V26_2, &mut tags, DERIVED);
+		let tags = missing_tags(Version::V26_1, Version::V26_2, cx);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

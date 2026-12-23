@@ -61,7 +61,6 @@ namespace(play) {
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_16), down: custom(nether_entity_metadata_1_15_2));
 		updated(packet_spawn_entity_living, both: custom(nether_spawn_entity_living));
 		updated(packet_named_entity_spawn, up: custom(nether_named_entity_spawn_1_16), down: custom(nether_named_entity_spawn_1_16));
-		updated(packet_tags, up: custom(nether_tags_1_16), down: custom(nether_tags_1_15_2));
 		updated(packet_open_window) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: match(bool(./inventoryType > 20)) { true => ./inventoryType - 1; false => match(./inventoryType) { 20 => 7; $v => ./$v; }; });
 		};

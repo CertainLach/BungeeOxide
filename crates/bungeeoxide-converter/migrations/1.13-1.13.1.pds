@@ -48,8 +48,6 @@ namespace(play) {
 			converted(metadata, up: custom(flattening_update_metadata_1_13_1), down: custom(flattening_update_metadata_1_13));
 		};
 
-		updated(packet_tags, up: custom(flattening_tag_ids_1_13_1), down: custom(flattening_tag_ids_1_13));
-
 		updated(packet_custom_payload, up: custom(flattening_trader_ids_1_13_1), down: custom(flattening_trader_ids_1_13));
 
 		updated(packet_boss_bar) {

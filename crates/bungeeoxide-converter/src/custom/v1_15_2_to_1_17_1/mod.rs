@@ -12,7 +12,6 @@ mod step_1_16;
 mod step_1_16_2;
 mod step_1_17;
 mod step_1_17_1;
-mod tag_data;
 mod tall;
 mod text;
 
@@ -99,45 +98,10 @@ fn codec(version: Version) -> Result<::bungeeoxide_nbt::Entry> {
 	}
 }
 
-type Tag = crate::generated::convert::v1_16::play_to_client_packet_tags_block_tags_items::Ty;
 type SpawnObject = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity::Ty;
 type SpawnMob = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity_living::Ty;
 fn strip(name: &str) -> &str {
 	name.strip_prefix("minecraft:").unwrap_or(name)
-}
-
-fn tags(
-	list: Vec<Tag>,
-	kind: &str,
-	from: Version,
-	to: Version,
-	added: &[(&str, &str, &[&str])],
-	removed: &[&str],
-) -> Vec<Tag> {
-	let key = RegistryKey::of(kind);
-	let mut out: Vec<Tag> = list
-		.into_iter()
-		.filter(|t| !removed.contains(&strip(&t.tag_name)))
-		.map(|mut t| {
-			t.entries.retain_mut(|id| {
-				let Some(key) = key else { return true };
-				let new = key.exact(from, to, *id as u32);
-				new.map(|new| *id = new as i32).is_some()
-			});
-			t
-		})
-		.collect();
-	for (_, name, members) in added.iter().filter(|(k, ..)| *k == kind) {
-		if out.iter().any(|t| strip(&t.tag_name) == *name) {
-			continue;
-		}
-		let entries = members.iter().filter_map(|m| key?.id_of(to, m)).collect();
-		out.push(Tag {
-			tag_name: format!("minecraft:{name}"),
-			entries,
-		});
-	}
-	out
 }
 
 fn spawned(from: Version, to: Version, id: i32) -> Option<(i32, Kind)> {
@@ -183,23 +147,6 @@ fn spawn_mob(mut p: SpawnMob, from: Version, to: Version, cx: &mut Session) -> R
 	p.r#type = EntityType(ty);
 	track(cx, at, p.entity_id, Some(kind));
 	Ok(p)
-}
-
-type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;
-
-fn all_tags(
-	v: Tags,
-	from: Version,
-	to: Version,
-	added: &[(&str, &str, &[&str])],
-	removed: &[&str],
-) -> Tags {
-	Tags {
-		block_tags: tags(v.block_tags, "block", from, to, added, &[]),
-		item_tags: tags(v.item_tags, "item", from, to, added, removed),
-		fluid_tags: tags(v.fluid_tags, "fluid", from, to, added, &[]),
-		entity_tags: tags(v.entity_tags, "entity_type", from, to, added, &[]),
-	}
 }
 
 fn dropped<T>() -> Result<T> {

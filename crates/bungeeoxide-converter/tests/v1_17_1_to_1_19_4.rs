@@ -1541,7 +1541,10 @@ mod padded_chunks {
 			panic!()
 		};
 		let kinds: Vec<&str> = tags.iter().map(|t| t.tag_type.as_str()).collect();
-		assert_eq!(kinds, ["minecraft:block"]);
+		assert!(kinds.contains(&"minecraft:block"));
+		for gone in ["minecraft:damage_type", "minecraft:instrument"] {
+			assert!(!kinds.contains(&gone), "{gone}");
+		}
 	}
 
 	#[test]

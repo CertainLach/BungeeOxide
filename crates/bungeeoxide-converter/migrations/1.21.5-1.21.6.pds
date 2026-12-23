@@ -184,3 +184,7 @@ registry(attribute) {
 registry(block) {
 	added(dried_ghast, down: chorus_plant);
 };
+
+tags(block) {
+	renamed(plays_ambient_desert_block_sounds, to: triggers_ambient_desert_dry_vegetation_block_sounds);
+};

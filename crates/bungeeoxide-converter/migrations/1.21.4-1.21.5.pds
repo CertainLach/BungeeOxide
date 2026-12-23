@@ -404,3 +404,7 @@ registry(block_entity_type) {
 	added(test_block, down: drop);
 	added(test_instance_block, down: drop);
 };
+
+tags(block) {
+	renamed(dead_bush_may_place_on, to: dry_vegetation_may_place_on);
+};

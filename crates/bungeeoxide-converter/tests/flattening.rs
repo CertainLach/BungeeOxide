@@ -680,7 +680,7 @@ fn login_sends_commands_and_fluid_tags() {
 		.iter()
 		.find(|t| t.tag_name == "minecraft:water")
 		.unwrap();
-	assert_eq!(water.entries, vec![1, 2]);
+	assert_eq!(water.entries, vec![2, 1]);
 
 	let ice = t
 		.block_tags
@@ -692,7 +692,7 @@ fn login_sends_commands_and_fluid_tags() {
 		.iter()
 		.map(|i| RegistryKey::Block.name_of(Version::V1_13_2, *i).unwrap())
 		.collect();
-	assert_eq!(names, ["ice", "packed_ice", "frosted_ice", "blue_ice"]);
+	assert_eq!(names, ["ice", "packed_ice", "blue_ice", "frosted_ice"]);
 }
 
 #[test]

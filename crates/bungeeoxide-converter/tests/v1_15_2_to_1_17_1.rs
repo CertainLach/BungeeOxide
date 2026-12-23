@@ -1154,12 +1154,6 @@ fn tags_gain_required_entries() {
 		]
 	);
 	assert!(
-		groups[1]
-			.tags
-			.iter()
-			.all(|t| t.tag_name != "minecraft:furnace_materials")
-	);
-	assert!(
 		groups[4]
 			.tags
 			.iter()

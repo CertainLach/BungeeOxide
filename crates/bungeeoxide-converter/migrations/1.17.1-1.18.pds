@@ -8,7 +8,6 @@ namespace(play) {
 			added(simulation_distance, down: drop);
 			converted(update_light, up: custom(caves_update_light_1_18));
 			converted(map_chunk, up: custom(caves_map_chunk_1_18), down: custom(caves_map_chunk_down_1_17_1));
-			converted(tags, up: custom(caves_tags_1_18), down: custom(caves_tags_down_1_17_1));
 		};
 
 		updated(packet_login) {
@@ -71,4 +70,8 @@ registry(sound_event) {
 	added("music.overworld.snowy_slopes", down: "music.game");
 	added("music.overworld.stony_peaks", down: "music.game");
 	added("music_disc.otherside", down: "music_disc.mall");
+};
+
+tags(block) {
+	renamed(lava_pool_stone_replaceables, to: lava_pool_stone_cannot_replace);
 };

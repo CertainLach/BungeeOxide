@@ -1,6 +1,6 @@
 use super::*;
 use crate::custom::sections::{BLOCKS, BiomeId, Biomes, CELLS, Section16, Section18, states};
-use crate::generated::convert::{v1_18, v1_18_2};
+use crate::generated::convert::v1_18;
 
 type Client17 = v1_17_1::play_to_client_packet::Ty;
 type Client18 = v1_18::play_to_client_packet::Ty;
@@ -415,31 +415,6 @@ pub fn caves_tile_entity_action_down_1_17_1(
 		.ok_or(Error::Dropped)
 }
 
-const LAVA_POOL: (&str, &str) = (
-	"minecraft:lava_pool_stone_replaceables",
-	"minecraft:lava_pool_stone_cannot_replace",
-);
-
-pub fn caves_tags_1_18(p: Tags, _cx: &mut Session) -> Result<Vec<Client18>> {
-	Ok(vec![Client18::Tags(tags(
-		OLD,
-		NEW,
-		p,
-		&[LAVA_POOL],
-		super::new_tags::NEW_1_18,
-	))])
-}
-
-pub fn caves_tags_down_1_17_1(p: Tags, _cx: &mut Session) -> Result<Vec<Client17>> {
-	Ok(vec![Client17::Tags(tags(
-		NEW,
-		OLD,
-		p,
-		&[(LAVA_POOL.1, LAVA_POOL.0)],
-		&[],
-	))])
-}
-
 fn infiniburn(c: &mut [Entry], up: bool) {
 	if let Some(Payload::String(s)) = c.field_mut("infiniburn").as_deref_mut() {
 		match (up, s.strip_prefix('#')) {
@@ -481,36 +456,4 @@ pub fn caves_dimension_infiniburn(
 	world(cx).track_dimension(dimension);
 	dimension_infiniburn(dimension, from < to);
 	Ok(())
-}
-
-const FALL_DAMAGE_RESETTING: &[&str] = &[
-	"ladder",
-	"vine",
-	"scaffolding",
-	"weeping_vines",
-	"weeping_vines_plant",
-	"twisting_vines",
-	"twisting_vines_plant",
-	"cave_vines",
-	"cave_vines_plant",
-	"sweet_berry_bush",
-	"cobweb",
-];
-
-pub fn caves_tags_1_18_2(
-	p: Tags,
-	_cx: &mut Session,
-) -> Result<Vec<v1_18_2::play_to_client_packet::Ty>> {
-	let added = [(
-		"minecraft:block",
-		"minecraft:fall_damage_resetting",
-		FALL_DAMAGE_RESETTING,
-	)];
-	Ok(vec![v1_18_2::play_to_client_packet::Ty::Tags(tags(
-		NEW,
-		V::V1_18_2,
-		p,
-		&[],
-		&added,
-	))])
 }
