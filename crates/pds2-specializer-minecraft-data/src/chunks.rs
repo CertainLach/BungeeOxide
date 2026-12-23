@@ -195,7 +195,7 @@ impl<R: RustRepr, C: RustWireCodec<R>> FunctionCodegen<Rust, C, R> for Sections 
 				let count = $(names.deserialize(count))(input)?;
 				let mut sections = crate::pds_native::Sections::new(input.take(count as usize)?, $padded);
 				let mut out = Vec::new();
-				while let Some(input) = sections.next() {
+				while let Some(input) = sections.next()? {
 					out.push($(ctx.deserialize_call(value_use))?);
 				}
 				Ok(out)

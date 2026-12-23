@@ -265,7 +265,7 @@ versions wherever the listed one is. `crate::Session` needs a field
 | Method | Used for
 
 | `remap(&self, RegistryKey, from: Version, to: Version, id: i32) -> Option<i32>` | ids
-| `remap_state(&self, RegistryKey, from, to, state: i32) -> Option<i32>` | `states: true`
+| `remap_state(&self, RegistryKey, from, to, state: i32) -> Option<i32>` | `states: true`; where the entries have metadata, a state packs both the way the packets do
 | `remap_metadata(&self, RegistryKey, from, to, id: i32, metadata: i32) -> Option<(i32, i32)>` | registries with metadata
 |===
 
@@ -361,7 +361,7 @@ def(packet_map_chunk) => container {
 `bits` is the width of a value written without a palette. That of a biome follows the
 registry of the server, which `crate::pds_native::ChunkContext` tells the output, like
 the number of sections of a dimension to the input of `padded` ones, which servers
-fill up with zeros. A `chunkColumn` is the form up to 1.14: sections with light inside
+fill up with zeros. `Sections::next` fails where a chunk has more sections than it allows. A `chunkColumn` is the form up to 1.14: sections with light inside
 and the biomes after them. The runtime code is `crate::pds_native`'s `Paletted`,
 `ChunkColumn`, `Sections` and `PaletteLayout`; only the Rust generator has them.
 
