@@ -1,5 +1,5 @@
 use super::registries;
-use super::rules::{entities, tags};
+use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::tags::Derived;
@@ -11,9 +11,6 @@ use std::collections::HashSet;
 
 entities!(a => b, Version::V26_1 => Version::V26_2 { object: object_data_up_26_2, });
 entities!(b => a, Version::V26_2 => Version::V26_1 { object: late_object_data_down_26_1, });
-
-tags!(a => b, Version::V26_1 => Version::V26_2, &[], { config: config_tags_up_26_2, play: late_play_tags_up_26_2 });
-tags!(b => a, Version::V26_2 => Version::V26_1, &[], { config: late_config_tags_down_26_1, play: late_play_tags_down_26_1 });
 
 untrusted_step!(late_untrusted_up_26_2: a => b, Version::V26_1 => Version::V26_2, slots::late_to_slot_26_1, slots::late_to_untrusted_26_2);
 untrusted_step!(late_untrusted_down_26_1: b => a, Version::V26_2 => Version::V26_1, slots::late_to_slot_26_2, slots::late_to_untrusted_26_1);

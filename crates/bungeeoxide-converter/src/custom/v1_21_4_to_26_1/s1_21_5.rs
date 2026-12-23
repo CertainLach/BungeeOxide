@@ -1,6 +1,5 @@
 use super::items5::{components_down, components_up, slot_down, slot_up, slots_up};
 use super::remap;
-use super::rules::tags;
 use super::shared;
 use super::util::{encode, recode};
 use super::{hash, text, world};
@@ -14,19 +13,16 @@ use std::collections::HashMap;
 const OLD: Version = Version::V1_21_4;
 const NEW: Version = Version::V1_21_5;
 
-const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
+pub(super) const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
 	"block",
 	"dead_bush_may_place_on",
 	"dry_vegetation_may_place_on",
 )];
-const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
+pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
 	"block",
 	"dry_vegetation_may_place_on",
 	"dead_bush_may_place_on",
 )];
-
-tags!(a => b, Version::V1_21_4 => Version::V1_21_5, TAG_RENAMES_UP, { config: late_config_tags_up_1_21_5, play: late_play_tags_up_1_21_5 });
-tags!(b => a, Version::V1_21_5 => Version::V1_21_4, TAG_RENAMES_DOWN, { config: late_config_tags_down_1_21_4, play: late_play_tags_down_1_21_4 });
 
 pub fn late_slot_up_1_21_5(v: a::slot::Ty, _cx: &mut Session) -> Result<b::slot::Ty> {
 	slot_up(v)

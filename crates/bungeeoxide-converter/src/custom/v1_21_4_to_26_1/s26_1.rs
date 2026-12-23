@@ -727,7 +727,7 @@ const BANNER_TAGS: &[&str] = &[
 	"pattern_item/bordure_indented",
 ];
 
-const TAG_RENAMES: &[(&str, &str, &str)] = &[
+pub(super) const TAG_RENAMES: &[(&str, &str, &str)] = &[
 	(
 		"block",
 		"dry_vegetation_may_place_on",
@@ -757,7 +757,7 @@ const TAG_RENAMES: &[(&str, &str, &str)] = &[
 	),
 ];
 
-const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[
+pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[
 	(
 		"block",
 		"supports_dry_vegetation",
@@ -830,39 +830,6 @@ pub fn late_config_tags_up_26_1(
 	let mut v = super::tags::config(Version::V1_21_11, Version::V26_1, TAG_RENAMES, v);
 	required_tags(&mut v);
 	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
-}
-
-pub fn late_config_tags_down_1_21_11(
-	v: Vec<b::configuration_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<a::configuration_to_client_packet::Ty>> {
-	Ok(vec![a::configuration_to_client_packet::Ty::Tags(
-		super::tags::config(Version::V26_1, Version::V1_21_11, TAG_RENAMES_DOWN, v),
-	)])
-}
-
-pub fn late_play_tags_up_26_1(
-	v: Vec<a::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	Ok(vec![b::play_to_client_packet::Ty::Tags(super::tags::play(
-		Version::V1_21_11,
-		Version::V26_1,
-		TAG_RENAMES,
-		v,
-	))])
-}
-
-pub fn late_play_tags_down_1_21_11(
-	v: Vec<b::play_to_client_packet_tags_items::Ty>,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::Tags(super::tags::play(
-		Version::V26_1,
-		Version::V1_21_11,
-		TAG_RENAMES_DOWN,
-		v,
-	))])
 }
 
 pub fn late_finish_configuration_up_26_1(

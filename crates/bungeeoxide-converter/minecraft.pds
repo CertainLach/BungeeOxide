@@ -878,6 +878,9 @@ package(convert) {
 		every(from: "1.21.5", until: "1.21.6") {
 			include("migrations/text.pds");
 		};
+		every(from: "1.21.4", until: "26.3") {
+			include("migrations/tags.pds");
+		};
 		every(from: "1.21.8", until: "1.21.9") {
 			include("migrations/text.pds");
 		};

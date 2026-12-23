@@ -40,7 +40,6 @@ namespace(configuration) {
 			added(clear_dialog, down: drop);
 			added(show_dialog, down: drop);
 			converted(registry_data, up: custom(late_registry_data_up_1_21_6), down: custom(late_registry_data_down_1_21_5));
-			converted(tags, up: custom(late_config_tags_up_1_21_6), down: custom(late_config_tags_down_1_21_5));
 		};
 	};
 };
@@ -67,7 +66,6 @@ namespace(play) {
 			added(show_dialog, down: drop);
 			added(tracked_waypoint, down: drop);
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_5));
-			converted(tags, up: custom(late_play_tags_up_1_21_6), down: custom(late_play_tags_down_1_21_5));
 		};
 
 		updated(packet_map_chunk) {

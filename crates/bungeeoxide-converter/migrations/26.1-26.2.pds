@@ -68,7 +68,7 @@ namespace(configuration) {
 		updated(packet) {
 			converted(registry_data, up: custom(late_registry_data_up_26_2), down: custom(late_registry_data_down_26_1));
 			converted(finish_configuration, up: custom(late_finish_configuration_up_26_2));
-			converted(tags, up: custom(late_config_tags_up_26_2), down: custom(late_config_tags_down_26_1));
+			converted(tags, up: custom(late_config_tags_up_26_2));
 		};
 	};
 };
@@ -77,7 +77,6 @@ namespace(play) {
 	namespace(toClient) {
 
 		updated(packet) {
-			converted(tags, up: custom(late_play_tags_up_26_2), down: custom(late_play_tags_down_26_1));
 			hooked(camera, up: custom(late_fake_entity_up_26_2));
 			updated(entity_destroy) {
 				hooked(items, up: custom(late_fake_entity_up_26_2));

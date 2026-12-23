@@ -1,0 +1,11 @@
+namespace(configuration) {
+	namespace(toClient) {
+		updated(packet_tags, both: custom(late_config_tags));
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		updated(packet_tags, both: custom(late_play_tags));
+	};
+};

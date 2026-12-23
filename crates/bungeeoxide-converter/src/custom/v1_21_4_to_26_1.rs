@@ -40,3 +40,4 @@ pub use s26_3::*;
 pub use s26_4::*;
 pub use s26_4_1::*;
 pub use s26_4_commands::*;
+pub use tags::{late_config_tags, late_play_tags};

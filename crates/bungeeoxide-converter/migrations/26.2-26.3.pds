@@ -94,7 +94,7 @@ namespace(configuration) {
 			added(post_effects, down: drop);
 			converted(registry_data, up: custom(late_registry_data_up_26_3), down: custom(late_registry_data_down_26_2));
 			converted(finish_configuration, up: custom(late_finish_configuration_up_26_3));
-			converted(tags, up: custom(late_config_tags_up_26_3), down: custom(late_config_tags_down_26_2));
+			converted(tags, up: custom(late_config_tags_up_26_3));
 		};
 	};
 };
@@ -122,7 +122,6 @@ namespace(play) {
 				2007 => [converted(self), (world_event: (effectId: 1054, location: ./location, data: 0, global: false))];
 				_ => converted(self);
 			}, down: match(./effectId) { [1053, 1054] => drop; _ => converted(self); });
-			converted(tags, up: custom(late_play_tags_up_26_3), down: custom(late_play_tags_down_26_2));
 			converted(open_window, up: match(./inventoryType) {
 				11 => [
 					converted(self),

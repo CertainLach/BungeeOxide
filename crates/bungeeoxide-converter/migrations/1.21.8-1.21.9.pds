@@ -47,7 +47,6 @@ namespace(configuration) {
 		updated(packet) {
 			added(code_of_conduct, down: custom(late_code_of_conduct_down_1_21_8));
 			converted(registry_data, up: custom(late_registry_data_up_1_21_9), down: custom(late_registry_data_down_1_21_8));
-			converted(tags, up: custom(late_config_tags_up_1_21_9), down: custom(late_config_tags_down_1_21_8));
 		};
 	};
 };
@@ -73,7 +72,6 @@ namespace(play) {
 			added(debug_event, down: drop);
 			added(game_test_highlight_pos, down: drop);
 			converted(spawn_position, up: custom(late_spawn_position_up_1_21_9), down: (location: ./globalPos/location, angle: ./yaw));
-			converted(tags, up: custom(late_play_tags_up_1_21_9), down: custom(late_play_tags_down_1_21_8));
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_8));
 			converted(entity_destroy, down: custom(late_entity_destroy_down_1_21_8));
 			converted(bundle_delimiter, down: custom(late_bundle_down_1_21_8));

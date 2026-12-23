@@ -1,5 +1,5 @@
 use super::remap;
-use super::rules::{entities, tags};
+use super::rules::entities;
 use super::shared::{self, same_bytes};
 use super::slots::{self, untrusted_step};
 use super::text;
@@ -12,19 +12,16 @@ use bungeeoxide_nbt::Payload;
 entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, });
 entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, });
 
-const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
+pub(super) const TAG_RENAMES_UP: &[(&str, &str, &str)] = &[(
 	"block",
 	"plays_ambient_desert_block_sounds",
 	"triggers_ambient_desert_dry_vegetation_block_sounds",
 )];
-const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
+pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[(
 	"block",
 	"triggers_ambient_desert_dry_vegetation_block_sounds",
 	"plays_ambient_desert_block_sounds",
 )];
-
-tags!(a => b, Version::V1_21_5 => Version::V1_21_6, TAG_RENAMES_UP, { config: late_config_tags_up_1_21_6, play: late_play_tags_up_1_21_6 });
-tags!(b => a, Version::V1_21_6 => Version::V1_21_5, TAG_RENAMES_DOWN, { config: late_config_tags_down_1_21_5, play: late_play_tags_down_1_21_5 });
 
 pub fn late_registry_data_up_1_21_6(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,

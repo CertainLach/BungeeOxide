@@ -1,10 +1,13 @@
+use super::{s1_21_5, s1_21_6, s26_1, s26_3};
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_tags_items_tags_items as tag;
 use crate::generated::convert::v1_21_5::{
 	configuration_to_client_packet_tags_items as config_tags,
 	play_to_client_packet_tags_items as play_tags,
 };
 use crate::generated::convert::{RegistryKey, Version};
+use crate::pds::convert::Result;
 use crate::registry::session::Registries;
+use crate::session::Session;
 
 fn known(to: Version, registry: &str) -> bool {
 	let since = match registry.strip_prefix("minecraft:").unwrap_or(registry) {
@@ -136,4 +139,36 @@ pub fn play(
 			tag_type: r.tag_type,
 		})
 		.collect()
+}
+
+fn renames(from: Version, to: Version) -> &'static [(&'static str, &'static str, &'static str)] {
+	match (from.max(to), from < to) {
+		(Version::V1_21_5, true) => s1_21_5::TAG_RENAMES_UP,
+		(Version::V1_21_5, false) => s1_21_5::TAG_RENAMES_DOWN,
+		(Version::V1_21_6, true) => s1_21_6::TAG_RENAMES_UP,
+		(Version::V1_21_6, false) => s1_21_6::TAG_RENAMES_DOWN,
+		(Version::V26_1, true) => s26_1::TAG_RENAMES,
+		(Version::V26_1, false) => s26_1::TAG_RENAMES_DOWN,
+		(Version::V26_3, true) => s26_3::TAG_RENAMES_UP,
+		(Version::V26_3, false) => s26_3::TAG_RENAMES_DOWN,
+		_ => &[],
+	}
+}
+
+pub fn late_config_tags(
+	v: Vec<config_tags::Ty>,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<Vec<config_tags::Ty>> {
+	Ok(config(from, to, renames(from, to), v))
+}
+
+pub fn late_play_tags(
+	v: Vec<play_tags::Ty>,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<Vec<play_tags::Ty>> {
+	Ok(play(from, to, renames(from, to), v))
 }
