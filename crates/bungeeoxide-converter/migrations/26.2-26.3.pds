@@ -465,7 +465,15 @@ registry(block) {
 	added(red_shrub, down: crimson_roots);
 	added(red_wool_slab, down: cinnabar_brick_slab);
 	added(red_wool_stairs, down: cinnabar_brick_stairs);
-	added(shelf_mushroom, down: brown_mushroom);
+	added(shelf_mushroom, down: cocoa);
+	converted(shelf_mushroom(age: 0, facing: north), down: cocoa(age: 1, facing: south));
+	converted(shelf_mushroom(age: 0, facing: south), down: cocoa(age: 1, facing: north));
+	converted(shelf_mushroom(age: 0, facing: west), down: cocoa(age: 1, facing: east));
+	converted(shelf_mushroom(age: 0, facing: east), down: cocoa(age: 1, facing: west));
+	converted(shelf_mushroom(age: 1, facing: north), down: cocoa(age: 2, facing: south));
+	converted(shelf_mushroom(age: 1, facing: south), down: cocoa(age: 2, facing: north));
+	converted(shelf_mushroom(age: 1, facing: west), down: cocoa(age: 2, facing: east));
+	converted(shelf_mushroom(age: 1, facing: east), down: cocoa(age: 2, facing: west));
 	added(straw_bed, down: white_bed);
 	added(stripped_poplar_log, down: stripped_birch_log);
 	added(stripped_poplar_wood, down: stripped_birch_wood);

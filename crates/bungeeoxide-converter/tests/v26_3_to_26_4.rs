@@ -429,7 +429,7 @@ fn new_items_fall_back_and_old_ones_follow_names() {
 	for (new, old) in [
 		("frostbite_spawn_egg", "stray_spawn_egg"),
 		("music_disc_flurry", "music_disc_13"),
-		("packed_ice_bricks", "packed_ice"),
+		("packed_ice_bricks", "calcite"),
 		("diamond_sword", "diamond_sword"),
 	] {
 		let out = down(&cursor(new, vec![]), &mut cx);

@@ -208,7 +208,7 @@ registry(item) {
 	added(calcite_slab, down: diorite_slab);
 	added(calcite_stairs, down: diorite_stairs);
 	added(calcite_wall, down: diorite_wall);
-	added(chiseled_packed_ice, down: packed_ice);
+	added(chiseled_packed_ice, down: calcite);
 	added(chiseled_soulshale, down: chiseled_deepslate);
 	added(frostbite_spawn_egg, down: stray_spawn_egg);
 	added(ice_ball, down: snowball);
@@ -218,7 +218,7 @@ registry(item) {
 	added(packed_ice_brick_slab, down: prismarine_brick_slab);
 	added(packed_ice_brick_stairs, down: prismarine_brick_stairs);
 	added(packed_ice_brick_wall, down: prismarine_wall);
-	added(packed_ice_bricks, down: packed_ice);
+	added(packed_ice_bricks, down: calcite);
 	added(polished_calcite, down: calcite);
 	added(polished_calcite_brick_slab, down: polished_diorite_slab);
 	added(polished_calcite_brick_stairs, down: polished_diorite_stairs);
@@ -321,14 +321,14 @@ registry(block) {
 	added(calcite_slab, down: diorite_slab);
 	added(calcite_stairs, down: diorite_stairs);
 	added(calcite_wall, down: diorite_wall);
-	added(chiseled_packed_ice, down: packed_ice);
+	added(chiseled_packed_ice, down: calcite);
 	added(chiseled_soulshale, down: chiseled_deepslate);
 	added(ice_crystal, down: amethyst_cluster);
 	added(icicle, down: pointed_dripstone);
 	added(packed_ice_brick_slab, down: prismarine_brick_slab);
 	added(packed_ice_brick_stairs, down: prismarine_brick_stairs);
 	added(packed_ice_brick_wall, down: prismarine_wall);
-	added(packed_ice_bricks, down: packed_ice);
+	added(packed_ice_bricks, down: calcite);
 	added(polished_calcite, down: calcite);
 	added(polished_calcite_brick_slab, down: polished_diorite_slab);
 	added(polished_calcite_brick_stairs, down: polished_diorite_stairs);
