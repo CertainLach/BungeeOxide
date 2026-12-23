@@ -349,6 +349,54 @@ fn trim_patterns_name_items_the_client_knows() {
 }
 
 #[test]
+fn explosions_name_their_sound_in_1_20_3() {
+	use v1_18_2::play_to_client_packet_explosion as packet;
+	let explosion = v1_18_2::play_to_client_packet::Ty::Explosion(packet::Ty {
+		x: 1.0,
+		y: 2.0,
+		z: 3.0,
+		radius: 4.0,
+		affected_block_offsets: vec![],
+		player_motion_x: 0.0,
+		player_motion_y: 0.0,
+		player_motion_z: 0.0,
+	});
+	let bytes = encode(&explosion, v1_18_2::play_to_client_packet::serialize);
+	let mut cx = Session::new();
+	let out = convert(
+		Root::PlayToClient,
+		Version::V1_18_2,
+		Version::V1_20_3,
+		&bytes,
+		&mut cx,
+	)
+	.unwrap();
+	let name = b"minecraft:entity.generic.explode";
+	let mut end = vec![name.len() as u8];
+	end.extend(name);
+	end.push(0);
+	assert!(out[0].ends_with(&end));
+	assert_eq!(out[0][out[0].len() - end.len() - 1], 22);
+	let back = convert(
+		Root::PlayToClient,
+		Version::V1_20_3,
+		Version::V1_20_5,
+		&out[0],
+		&mut cx,
+	)
+	.unwrap();
+	let again = convert(
+		Root::PlayToClient,
+		Version::V1_20_5,
+		Version::V1_20_3,
+		&back[0],
+		&mut cx,
+	)
+	.unwrap();
+	assert_eq!(again, out);
+}
+
+#[test]
 fn recipe_types_have_the_ids_of_vanilla() {
 	macro_rules! id {
 		($module:ident) => {{

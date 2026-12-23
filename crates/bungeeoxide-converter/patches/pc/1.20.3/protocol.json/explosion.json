@@ -1,0 +1,12 @@
+[
+	{
+		"op": "test",
+		"path": "/play/toClient/types/packet_explosion/1/11/type",
+		"value": "ItemSoundHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/play/toClient/types/packet_explosion/1/11/type",
+		"value": "ItemSoundEvent"
+	}
+]

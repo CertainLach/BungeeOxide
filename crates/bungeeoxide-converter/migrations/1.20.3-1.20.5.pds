@@ -178,6 +178,10 @@ namespace(play) {
 			renamed(soundEvent, to: sound);
 		};
 
+		updated(packet_explosion) {
+			converted(sound, up: (data: ./sound), down: custom(trails_explosion_sound_1_20_5_to_1_20_3));
+		};
+
 		updated(packet_entity_update_attributes) {
 			updated(properties) {
 				updated(items) {

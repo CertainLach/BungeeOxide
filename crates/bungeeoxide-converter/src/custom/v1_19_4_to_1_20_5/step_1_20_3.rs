@@ -290,7 +290,11 @@ pub fn trails_explosion_1_20_2_to_1_20_3(
 				.ok_or(Error::Dropped)?,
 		);
 	}
-	bytes.extend(sound_bytes(sound_named(NEW, "entity.generic.explode")));
+	let sound = new::item_sound_event::Ty {
+		sound_name: "minecraft:entity.generic.explode".to_owned(),
+		fixed_range: None,
+	};
+	bytes.extend(encode(&sound, new::item_sound_event::serialize)?);
 	Ok(vec![Client::Explosion(decode(&bytes, |i| {
 		new::play_to_client_packet_explosion::deserialize(i)
 	})?)])

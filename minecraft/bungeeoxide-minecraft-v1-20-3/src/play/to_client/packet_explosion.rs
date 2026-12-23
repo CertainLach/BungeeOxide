@@ -15,7 +15,7 @@ pub struct PacketExplosion {
 	pub block_interaction_type: ::bungeeoxide_minecraft_root::Varint,
 	pub small_explosion_particle: super::super::super::Particle,
 	pub large_explosion_particle: super::super::super::Particle,
-	pub sound: ::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder,
+	pub sound: ::bungeeoxide_minecraft_v1_19_3::ItemSoundEvent,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -33,12 +33,12 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.block_interaction_type, output)?;
 	super::super::super::particle::serialize_bytes(&_0.small_explosion_particle, output)?;
 	super::super::super::particle::serialize_bytes(&_0.large_explosion_particle, output)?;
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
+	::bungeeoxide_minecraft_v1_19_3::item_sound_event::serialize_bytes(&_0.sound, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(45)?;
+	input.expect(46)?;
 	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
@@ -52,7 +52,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_block_interaction_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_small_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
 	let f_large_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_sound = ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
+	let f_sound = ::bungeeoxide_minecraft_v1_19_3::item_sound_event::deserialize_bytes(input)?;
 	Ok(Ty {
 		x: f_x,
 		y: f_y,
@@ -83,7 +83,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.block_interaction_type)
 		+ super::super::super::particle::size_of_bytes(&_0.small_explosion_particle)
 		+ super::super::super::particle::size_of_bytes(&_0.large_explosion_particle)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&_0.sound)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_event::size_of_bytes(&_0.sound)
 }
 
 pub use self::{

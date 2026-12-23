@@ -2016,7 +2016,7 @@ namespace(play) {
 
 			field(large_explosion_particle) => Particle;
 
-			field(sound) => ItemSoundHolder;
+			field(sound) => ItemSoundEvent;
 		};
 
 		def(packet_face_player) => container {

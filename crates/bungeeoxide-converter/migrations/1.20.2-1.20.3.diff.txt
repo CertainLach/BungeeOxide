@@ -58,7 +58,7 @@
     +block_interaction_type: field() => varint;
     +small_explosion_particle: field() => Particle;
     +large_explosion_particle: field() => Particle;
-    +sound: field() => ItemSoundHolder;
+    +sound: field() => ItemSoundEvent;
 ~ play::toClient::packet_face_player [FieldsRetypedNested]
     ~isEntity: nested change
 ~ play::toClient::packet_game_state_change [FieldsRetypedNested]

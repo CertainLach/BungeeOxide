@@ -1043,6 +1043,26 @@ pub fn trails_attribute_name_1_20_5_to_1_20_3(
 	Ok(format!("minecraft:{name}"))
 }
 
+pub fn trails_explosion_sound_1_20_5_to_1_20_3(
+	src: &new::play_to_client_packet_explosion::Ty,
+	_cx: &mut Session,
+) -> Result<old::item_sound_event::Ty> {
+	let id = match &src.sound {
+		new::item_sound_holder::Ty::Inline(event) => return Ok(event.clone()),
+		new::item_sound_holder::Ty::Id(id) => *id,
+	};
+	let sounds = RegistryKey::SoundEvent;
+	let known = sounds.remap(NEW, OLD, id as u32);
+	let name = known
+		.and_then(|id| sounds.name_of(OLD, id as i32))
+		.or_else(|| sounds.name_of(NEW, id))
+		.ok_or(Error::Dropped)?;
+	Ok(old::item_sound_event::Ty {
+		sound_name: format!("minecraft:{name}"),
+		fixed_range: None,
+	})
+}
+
 fn cost(s: Slot) -> Option<new::play_to_client_packet_trade_list_trades_items_input_item1::Ty> {
 	let Slot::Default(count, d) = s else {
 		return None;

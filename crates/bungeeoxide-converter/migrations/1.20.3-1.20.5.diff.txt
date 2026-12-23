@@ -3,6 +3,7 @@
 + AttributeId
 + BannerPattern
 + BannerPatternLayer
++ BlockSet
 + ComponentCount
 + ContainerID
 + EntityMetadataPaintingVariant
@@ -123,12 +124,12 @@
 ~ play::toClient::packet_entity_equipment [FieldsRetypedNested]
     ~equipments: nested change
 = play::toClient::packet_entity_metadata (references changed)
-~ play::toClient::packet_entity_sound_effect [FieldsAdded, FieldsRemoved]
-    +sound: field() => ItemSoundHolder;
-    -soundEvent: field() => union(Tag: varint) { variant(v0, match: 0) => container { field(resource) => string; field(range) => option => f32; }; default => void; };
+~ play::toClient::packet_entity_sound_effect [FieldsRenamed]
+    soundEvent renamed to sound
 ~ play::toClient::packet_entity_update_attributes [FieldsRetypedNested]
     ~properties: nested change
-= play::toClient::packet_explosion (references changed)
+~ play::toClient::packet_explosion [FieldsRetypedScalar]
+    ~sound: field() => ItemSoundEvent; -> field() => ItemSoundHolder;
 ~ play::toClient::packet_login [FieldsAdded, FieldsRemoved, FieldsRenamed]
     isDebug renamed to enforcesSecureChat
     +worldState: field() => SpawnInfo;
