@@ -5,6 +5,7 @@ use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
 use super::functions::{self, Functions};
+use super::state::{EFFECTS, Effect};
 use crate::registries::{EntryState, entry_name, metadata_ranges, property_value};
 
 #[derive(Clone, Debug)]
@@ -129,9 +130,33 @@ pub struct Rules {
 	pub hooked: BTreeMap<String, Change>,
 	pub renamed: BTreeMap<String, String>,
 	pub updated: BTreeMap<String, Rules>,
+	pub effects: Vec<Effect>,
 }
 
 impl Rules {
+	fn is_empty(&self) -> bool {
+		let given = |c: &Change| c.up.is_some() || c.down.is_some();
+		!given(&self.whole)
+			&& self.effects.is_empty()
+			&& [&self.added, &self.removed, &self.converted, &self.hooked].iter().all(|m| m.is_empty())
+			&& self.renamed.is_empty()
+			&& self.updated.is_empty()
+	}
+
+	fn take_effects(&mut self, all: &mut BTreeSet<String>, out: &mut Vec<(String, Effect)>) {
+		let path = &self.path;
+		out.extend(self.effects.drain(..).map(|e| (path.clone(), e)));
+		self.updated.retain(|_, nested| {
+			let had = out.len();
+			nested.take_effects(all, out);
+			let gone = out.len() > had && nested.is_empty();
+			if gone {
+				all.remove(&nested.path);
+			}
+			!gone
+		});
+	}
+
 	pub(super) fn hooks(&self, out: &mut BTreeSet<String>) {
 		let given = self.hooked.values().flat_map(|c| [&c.up, &c.down]).flatten();
 		out.extend(given.filter_map(|a| match a {
@@ -288,6 +313,10 @@ fn parse_rules(
 		let name = first_name(op)?;
 		let kind = op.name.item.as_str();
 		let key = format!("{path}/{kind}({name})");
+		if EFFECTS.contains(&kind) {
+			r.effects.push(Effect::parse(op, fns).with_context(|| key)?);
+			continue;
+		}
 		all.insert(key.clone());
 		let changed = || change(op, Some(&name), fns).with_context(|| key.clone());
 		match kind {
@@ -343,6 +372,7 @@ fn merge_change(into: &mut Change, from: Change, at: &str) -> Result<()> {
 
 pub(super) fn merge_rules(into: &mut Rules, from: Rules) -> Result<()> {
 	into.own |= from.own;
+	into.effects.extend(from.effects);
 	let given = |c: &Change| c.up.is_some() || c.down.is_some();
 	if given(&from.whole) {
 		ensure!(
@@ -407,6 +437,7 @@ pub struct Migration {
 	pub tags: BTreeMap<String, BTreeMap<String, String>>,
 	pub all: BTreeSet<String>,
 	pub needs: BTreeMap<String, String>,
+	pub effects: Vec<(String, Effect)>,
 }
 
 fn named<'v>(op: &'v Item, key: &str, at: &str) -> Result<&'v Value> {
@@ -632,12 +663,22 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 		&mut registries,
 		&fns,
 	)?;
+	let mut effects = Vec::new();
+	rules.retain(|path, r| {
+		r.take_effects(&mut all, &mut effects);
+		let gone = !effects.is_empty() && r.is_empty();
+		if gone {
+			all.remove(path);
+		}
+		!gone
+	});
 	Ok(Migration {
 		rules,
 		registries,
 		tags,
 		all,
 		needs: BTreeMap::new(),
+		effects,
 	})
 }
 

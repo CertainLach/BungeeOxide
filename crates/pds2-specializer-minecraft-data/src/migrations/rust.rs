@@ -19,12 +19,14 @@ use pds2_specializer_protodef::{container, union};
 use crate::chunks;
 
 mod expr;
+mod state;
 mod tags;
 
 use expr::{Arm, Place as Rule};
 use pds2_core::generator::common::bind_local;
 
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
+use crate::entry_names::EntryNames;
 use crate::tags::TagLists;
 use super::{Dir, MigrationsData};
 use crate::registries::{IdLists, Ids, variant};
@@ -129,6 +131,7 @@ struct Gen<'a> {
 	taken: RefCell<BTreeSet<String>>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
+	entry_names: EntryNames,
 	tag_lists: TagLists,
 	tag_types: RefCell<BTreeSet<(TypeId, [String; 2])>>,
 	tag_groups: RefCell<BTreeSet<(TypeId, [String; 2], TypeId)>>,
@@ -2273,6 +2276,7 @@ pub fn generate(
 		taken: RefCell::default(),
 		version_variants: variant_names.clone(),
 		tag_lists: TagLists::new(data, &id_lists, ctx)?,
+		entry_names: EntryNames::new(data, &id_lists, ctx),
 		id_lists,
 		tag_types: RefCell::default(),
 		tag_groups: RefCell::default(),
@@ -2415,6 +2419,14 @@ pub fn generate(
 	for name in needs.keys().filter(|n| !hooks.contains(*n)) {
 		g.error(format!("every step: hook({name}): nothing is `hooked` with custom({name})"));
 	}
+	packets.retain(|id, _| {
+		tags.iter().any(|tag| {
+			let mut roots = roots_of(tag).into_iter();
+			roots.any(|(root, at)| at == *id && root_names.contains(&root))
+		})
+	});
+	let states = !data.states.is_empty();
+	let observed = states.then(|| g.observed(&packets, root_variant));
 	let errors = g.errors.borrow();
 	if !errors.is_empty() {
 		bail!(
@@ -2509,12 +2521,6 @@ pub fn generate(
 			));
 		}
 	}
-	packets.retain(|id, _| {
-		tags.iter().any(|tag| {
-			let mut roots = roots_of(tag).into_iter();
-			roots.any(|(root, at)| at == *id && root_names.contains(&root))
-		})
-	});
 	let mut packet_types: Vec<(&TypeId, &String)> = packets.iter().collect();
 	packet_types.sort_by_key(|(_, name)| *name);
 	let mut variants_of_packet = Vec::new();
@@ -2765,6 +2771,10 @@ pub fn generate(
 		true => quote!(Packet::decode(root, at, &bytes)?),
 		false => quote!(Packet::read(root, at, &mut cx.input(at, &bytes))?),
 	};
+	let read_whole = match input_bounds.is_empty() {
+		true => quote!(Packet::decode(root, from, data).ok()),
+		false => quote!(Packet::read(root, from, &mut cx.input(from, data)).ok()),
+	};
 	let encode_in = match output_bounds.is_empty() {
 		true => quote!(packet.encode()?),
 		false => quote!(packet.encode_to(cx.output(to))?),
@@ -2791,6 +2801,17 @@ pub fn generate(
 		$context
 		$(for a in asks join($['\r']) => $a)
 		tests & self.needed != 0
+	};
+	let given = match states {
+		true => quote! {
+			for p in &packets {
+				if let Carrier::Packet(packet) = p {
+					observe(packet, from, None, cx)?;
+				}
+			}
+			carried(root, from, to, packets, cx)
+		},
+		false => quote!(),
 	};
 	let file: rust::Tokens = quote! {
 		pub const VERSIONS: &[&str] = $versions_list;
@@ -3139,18 +3160,47 @@ pub fn generate(
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
 			let mut wire = Wire::new(root, from, data);
+			$(if states {
+				let mut seen = match from != to && watched(root, from).contains(&wire.number) {
+					true => $read_whole,
+					false => None,
+				};
+				if let Some(packet) = &seen {
+					observe(packet, from, None, cx)?;
+				}
+			})
 			let mut at = from;
 			while at != to {
 				let next = toward(at, to);
 				if !wire.pass(root, at, next, cx) {
-					return carry(root, at, to, vec![Carrier::Wire(wire)], cx);
+					$(if states {
+						let packet = match seen.take().filter(|_| at == from) {
+							Some(packet) => Carrier::Packet(packet),
+							None => Carrier::Wire(wire),
+						};
+						return carried(root, at, to, vec![packet], cx);
+					} else {
+						return carry(root, at, to, vec![Carrier::Wire(wire)], cx);
+					})
 				}
 				at = next;
 			}
 			Ok(vec![wire.finish(root, to)?])
 		}
 
-		pub fn carry(
+		$(if states {
+			pub fn carry(
+				root: Root,
+				from: Version,
+				to: Version,
+				packets: Vec<Carrier>,
+				cx: &mut crate::Session,
+			) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+				$given
+			}
+		})
+
+		$(if states { fn carried } else { pub fn carry })(
 			root: Root,
 			from: Version,
 			to: Version,
@@ -3173,7 +3223,14 @@ pub fn generate(
 						}
 						Carrier::Packet(packet) => packet,
 					};
-					out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
+					$(if states {
+						for packet in step(root, at, next, packet, cx)? {
+							observe(&packet, next, Some(at), cx)?;
+							out.push(Carrier::Packet(packet));
+						}
+					} else {
+						out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
+					})
 				}
 				packets = out;
 				at = next;
@@ -3187,6 +3244,33 @@ pub fn generate(
 			}
 			Ok(wire)
 		}
+
+		$(if let Some(observed) = &observed {
+			pub fn observe(
+				packet: &Packet,
+				version: Version,
+				before: Option<Version>,
+				cx: &mut crate::Session,
+			) -> crate::pds::convert::Result<()> {
+				match (packet, version) {
+					$(for d in &observed.dispatch join($['\r']) => $d)
+					_ => Ok(()),
+				}
+			}
+
+			fn watched(root: Root, version: Version) -> &'static [i64] {
+				match (root, version) {
+					$(for w in &observed.watched join($['\r']) => $w)
+					_ => &[],
+				}
+			}
+
+			$(for f in &observed.functions join($['\n']) => $f)
+
+			$(g.known())
+		})
+
+		$(if states { $(g.entry_names.module(data)?) })
 
 		$(for m in version_mods join($['\n']) => $m)
 
@@ -3202,6 +3286,7 @@ pub fn generate(
 		$("#![allow(unreachable_code)]")
 
 		use std::borrow::Cow;
+		$(if states { use std::collections::BTreeMap; })
 		use std::fmt;
 		use std::str::FromStr;
 

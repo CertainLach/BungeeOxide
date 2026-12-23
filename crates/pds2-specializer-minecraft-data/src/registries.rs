@@ -10,13 +10,13 @@ use pds2_core::definition::{
 use pds2_core::generator::layout;
 use pds2_core::generator::rust::DefinitionRustCtx;
 
+use crate::entry_names::{ENTITIES, LISTS};
 use crate::metadata_keys::{Changes, MetadataKeys};
 use crate::migrations::{Dir, IdRule, MigrationsData, RegistryRules};
 
 const NONE: u16 = u16::MAX;
 const FILE: &str = "registry";
 const METADATA: &str = "metadata";
-const ENTITIES: &str = "entity_type";
 
 #[derive(Clone)]
 pub struct RegistryData {
@@ -1275,7 +1275,7 @@ fn metadata_problems(
 		for changes in given {
 			keys.update(changes);
 		}
-		let lists = || [ENTITIES, "object"].iter().filter_map(|l| lists.get(l));
+		let lists = || LISTS.iter().filter_map(|l| lists.get(l));
 		let named = |facts: &Nbt| {
 			matches!(facts, Nbt::Compound(facts) if facts.iter().any(|(k, _)| k == METADATA))
 		};

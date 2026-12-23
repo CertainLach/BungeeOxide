@@ -10,8 +10,10 @@ mod functions;
 mod lower;
 mod rules;
 mod rust;
+mod state;
 
 pub use rules::{IdRule, Migration, RegistryRules};
+pub use state::{Effect, State};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(crate) enum Dir {
@@ -46,6 +48,7 @@ pub struct MigrationsData {
 	pub versions: Vec<Version>,
 	pub steps: Vec<Option<Migration>>,
 	pub every: Vec<Every>,
+	pub states: Vec<State>,
 	pub base: BTreeMap<String, String>,
 	pub imports: BTreeMap<String, String>,
 	pub aliases: BTreeMap<String, String>,

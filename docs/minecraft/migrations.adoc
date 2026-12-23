@@ -439,6 +439,59 @@ converts registries which don't come from a packet. `crate::Session`'s `registri
 `learned(&self, version: Version, registry: &str) -> bool` and
 `id(&self, version: Version, registry: &str, name: &str) -> Option<i32>`.
 
+=== What a session knows
+
+Some rules need a value of an earlier packet, like the type of an entity which its spawn packet
+gave. `state` in `migrations` declares such values: a number, or a map from numbers to the
+entries of `registry(entity_type)`. An `every` says which packets change them, in the versions
+from `from` to `until`:
+
+[source,pds]
+----
+state(player) => varint;
+state(entities, key: varint) => registry(entity_type);
+
+every(from: "1.14") {
+    namespace(play) { namespace(toClient) {
+        updated(packet) {
+            updated(login) {
+                clears(entities);
+                sets(player, ./entityId);
+                sets(entities(./entityId), player);
+            };
+            updated(respawn) { clears(entities); sets(entities($player), player); };
+            updated(spawn_entity) { sets(entities(./entityId), entry(entity_type, ./type)); };
+            updated(entity_destroy) { forgets(entities(self)); };
+        };
+    }; };
+};
+----
+
+An entity is written as its name, one of those in `registry(entity_type)`, `registry(object)`
+and the metadata keys of any version, or as `entry(registry, id)`, and `match` chooses between them. The key may
+be a list, and `$name` is a state with one value. `./field/$tag` reads the tag of a union.
+
+A rule matches on a state with the names of its version:
+
+[source,pds]
+----
+converted(objectData, both: match(entities(./entityId)) {
+    falling_block => converted(BlockState(./objectData));
+    _ => ./objectData;
+});
+----
+
+The effects read a packet as the server sent it, and once more after each step that converted it. So a
+state has a value for each version: `get(key, version)` of the generated `Entries` is what the entity is in
+that version, whether a registry rule, a `custom` function or nothing at all changed it on the
+way. Only versions in which it became something else take space, so an entity is one small entry
+unless it changes. `target(key, from, to)` is what it becomes in a step, before the
+packet is converted too. What the server sent anew, forgot or cleared holds for all versions.
+
+A packet that only changes a state is read for it, but still passes on as bytes. The state is
+`crate::Session`'s field `known`, a `convert::Known` with a field for each `state`, and `custom`
+functions may read it. `carry` and `observe` do the same for packets that didn't come through `convert`.
+
 === Actions on whole types
 
 `converted(items)` casts list elements whose numeric type changed.

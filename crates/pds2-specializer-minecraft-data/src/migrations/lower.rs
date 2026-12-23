@@ -7,6 +7,7 @@ use pds2_core::definition::{LowerCtx, Lowered};
 
 use super::functions::Functions;
 use super::rules::{Migration, parse_every, parse_migration};
+use super::state::State;
 use super::{Every, MigrationsData, Version};
 
 fn package<'r>(root: &'r Block, name: &str) -> Option<&'r Block> {
@@ -160,6 +161,14 @@ fn version(item: Item, ctx: &LowerCtx, first: bool) -> Result<(Version, Option<B
 	}
 }
 
+fn step(rules: &Block, functions: &Functions) -> Result<Migration> {
+	let migration = parse_migration(rules, functions)?;
+	if let Some((path, effect)) = migration.effects.first() {
+		bail!("{path}: {} belongs into `every`, it holds in versions and not in steps", effect.state);
+	}
+	Ok(migration)
+}
+
 pub fn lower(
 	attributes: Attributes,
 	item: Item,
@@ -175,15 +184,26 @@ pub fn lower(
 	let mut steps = Vec::new();
 	let mut every: Vec<(Option<String>, Option<String>, Migration)> = Vec::new();
 	let mut functions = Functions::default();
+	let mut states: Vec<State> = Vec::new();
 	for statement in block.statements {
 		let (attributes, item, chain) = statement.pop_item()?;
 		if item.head_name() == Some("fn") {
 			functions.define(&item, &chain)?;
 			continue;
 		}
+		if item.head_name() == Some("state") {
+			let state = State::parse(&item, &chain)?;
+			ensure!(
+				states.iter().all(|s| s.name != state.name),
+				"state({}) is given twice",
+				state.name
+			);
+			states.push(state);
+			continue;
+		}
 		ensure!(
 			attributes.is_empty() && chain.is_empty(),
-			"migrations hold `version`, `every` and `fn` statements only"
+			"migrations hold `version`, `every`, `state` and `fn` statements only"
 		);
 		match item.head_name() {
 			Some("version") => {
@@ -196,7 +216,7 @@ pub fn lower(
 					);
 					steps.push(
 						rules
-							.map(|b| parse_migration(&b, &functions))
+							.map(|b| step(&b, &functions))
 							.transpose()
 							.with_context(|| label)?,
 					);
@@ -222,7 +242,7 @@ pub fn lower(
 				every.push((from, until, rules));
 			}
 			other => bail!(
-				"unknown statement {:?} in migrations, expected `version`, `every` or `fn`",
+				"unknown statement {:?} in migrations, expected `version`, `every`, `state` or `fn`",
 				other.unwrap_or_default()
 			),
 		}
@@ -292,6 +312,7 @@ pub fn lower(
 			versions,
 			steps,
 			every,
+			states,
 			base,
 			imports,
 			aliases: found,

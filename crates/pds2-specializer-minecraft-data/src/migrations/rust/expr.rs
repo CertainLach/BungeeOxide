@@ -15,6 +15,8 @@ use pds2_core::specializer::{Function, Scalar, VALUE};
 use pds2_specializer_protodef::union::{self, ArmMatch};
 
 use super::super::functions;
+use crate::entry_names::LISTS;
+use crate::registries::variant;
 use super::super::rules::{Action, Rules};
 use super::{Conv, Dir, Gen, Step, full_name, kind_of, stored_fields};
 
@@ -175,6 +177,30 @@ impl<'g> Gen<'g> {
 		self.ruled(place, |rule| rule.lowered(v, to, &Env::default()))
 	}
 
+	pub(super) fn rule_number(&self, place: &Place, v: &Value, to: TypeId) -> Option<rust::Tokens> {
+		self.ruled(place, |rule| {
+			let value = Expr::Cast(Box::new(rule.expr(v, &Env::default())?), to);
+			rule.lower(&rule.elab().elaborate(value)?)
+		})
+	}
+
+	pub(super) fn rule_entry(&self, place: &Place, v: &Value, to: TypeId) -> Option<rust::Tokens> {
+		self.ruled(place, |rule| {
+			rule.lower(&rule.elab().coerce(rule.entry(v, to, &Env::default())?, to)?)
+		})
+	}
+
+	pub(super) fn rule_list(&self, place: &Place, v: &Value) -> Option<rust::Tokens> {
+		let rule = Rule {
+			g: self,
+			place,
+			names: Cell::new(0),
+		};
+		let list = rule.elab().elaborate(rule.expr(v, &Env::default().part()).ok()?).ok()?;
+		self.element(self.elab.resolve(list.ty()?))?;
+		rule.lower_ref(&list).ok()
+	}
+
 	pub(super) fn inline_value(&self, place: &Place, v: &Value, to: TypeId) -> Option<rust::Tokens> {
 		self.ruled(place, |rule| {
 			let mut open = vec![to];
@@ -306,6 +332,7 @@ impl<'g> Gen<'g> {
 			let known = |name: &String| {
 				BUILT_IN.contains(&name.as_str())
 					|| Operation::named(name).is_some()
+					|| self.data.states.iter().any(|s| s.name == *name)
 					|| [step, step + 1]
 						.iter()
 						.all(|v| self.type_named(name, *v).is_some())
@@ -464,6 +491,9 @@ impl Rule<'_, '_> {
 		result: &dyn Fn(&Value, &Env) -> Result<Expr>,
 	) -> Result<Expr> {
 		let (scrutinee, arms) = arms(item)?;
+		if let Some((state, key)) = self.keyed(&scrutinee) {
+			return self.entries(state, key, &arms, env, result);
+		}
 		let scrutinee = self
 			.expr(&scrutinee, &env.part())
 			.and_then(|e| self.elab().elaborate(e))
@@ -492,6 +522,74 @@ impl Rule<'_, '_> {
 		let found = self.arms(self.read(&name, element), element, &some, env, result)?;
 		let bound = Expr::Pattern(mir::Pattern::Bind(name, element));
 		Ok(rule("option", vec![scrutinee, bound, found, result(&missing.1, env)?]))
+	}
+
+	fn keyed<'v>(&self, v: &'v Value) -> Option<(&'v str, &'v Value)> {
+		let Value::Item(item) = v else {
+			return None;
+		};
+		let name = item.head_name()?;
+		let known = self.g.data.states.iter().any(|s| s.name == name && s.key.is_some());
+		match called(v, name)? {
+			[key] if known => Some((name, key)),
+			_ => None,
+		}
+	}
+
+	fn entries(
+		&self,
+		state: &str,
+		key: &Value,
+		arms: &[(Pattern, Value)],
+		env: &Env,
+		result: &dyn Fn(&Value, &Env) -> Result<Expr>,
+	) -> Result<Expr> {
+		let key = self.elab().elaborate(self.expr(key, &env.part())?)?;
+		let mut out = vec![Expr::Const(mir::Value::String(state.to_owned())), key];
+		let mut other = None;
+		for (pattern, value) in arms {
+			let value = result(value, env)?;
+			match pattern {
+				Pattern::Wildcard => other = Some(value),
+				Pattern::Const(pds2_core::hir::Value::UnionDescriminator(name)) => {
+					ensure!(self.g.entry_names.contains(name.as_str()), "no version has an entity {name}");
+					out.push(Expr::Const(mir::Value::String(name.as_str().to_owned())));
+					out.push(value);
+				}
+				_ => bail!("a match on a state takes names of entries and `_`"),
+			}
+		}
+		out.push(other.ok_or_else(|| anyhow!("a match on a state needs a `_` arm"))?);
+		Ok(rule("entries", out))
+	}
+
+	fn entries_as(&self, args: &[Expr], to: Option<TypeId>) -> Result<Expr> {
+		let elab = self.elab();
+		let (given, other) = args[2..].split_at(args.len() - 3);
+		let values = given.iter().skip(1).step_by(2).chain(other);
+		let coerced = |ty: Option<TypeId>| {
+			values
+				.clone()
+				.map(|e| match ty {
+					Some(ty) => elab.coerce(e.clone(), ty),
+					None => elab.elaborate(e.clone()),
+				})
+				.collect::<Result<Vec<_>>>()
+		};
+		let ty = match to {
+			Some(ty) => ty,
+			None => coerced(None)?
+				.iter()
+				.find_map(Expr::ty)
+				.ok_or_else(|| anyhow!("match expression has no result type"))?,
+		};
+		let mut out = args[..2].to_vec();
+		let mut names = given.iter().step_by(2);
+		for value in coerced(Some(ty))? {
+			out.extend(names.next().cloned());
+			out.push(value);
+		}
+		Ok(call(RULE, "entries", out, ty))
 	}
 
 	fn arms(
@@ -547,6 +645,29 @@ impl Rule<'_, '_> {
 		Ok(vec![list, bound, value])
 	}
 
+	fn entry(&self, v: &Value, ty: TypeId, env: &Env) -> Result<Expr> {
+		if let Some(item) = block(v, "match") {
+			return self.matched(item, env, &|v, env| self.entry(v, ty, env));
+		}
+		if let Some([registry, id]) = called(v, "entry") {
+			let registry = crate::registries::entry_name(registry)?;
+			ensure!(
+				LISTS.contains(&registry.as_str()),
+				"`entry` takes one of the registries {} and an id",
+				LISTS.join(", ")
+			);
+			let id = Expr::Cast(Box::new(self.expr(id, &env.part())?), ty);
+			let id = self.elab().elaborate(id)?;
+			return Ok(call(RULE, "entry", vec![Expr::Const(mir::Value::String(registry)), id], ty));
+		}
+		let name = crate::registries::entry_name(v)?;
+		ensure!(
+			self.g.entry_names.contains(&name),
+			"no version has an entity {name}"
+		);
+		Ok(call(RULE, "named", vec![Expr::Const(mir::Value::String(name))], ty))
+	}
+
 	fn custom(&self, name: &Value, value: Expr) -> Result<Vec<Expr>> {
 		let name = word(name).ok_or_else(|| anyhow!("`custom` needs a name"))?;
 		Ok(vec![Expr::Const(mir::Value::String(name.to_owned())), value])
@@ -571,6 +692,10 @@ impl Rule<'_, '_> {
 			cur = self.g.resolve(ty);
 			path = rest;
 		}
+		let (path, tag) = match path {
+			[path @ .., FieldRefSegment::Arg(name)] if name.as_str() == "tag" => (path, true),
+			_ => (path, false),
+		};
 		for seg in path {
 			let FieldRefSegment::Down { to, .. } = seg else {
 				bail!("rule expressions can only read stored fields");
@@ -589,7 +714,14 @@ impl Rule<'_, '_> {
 			});
 			cur = self.g.resolve(*ty);
 		}
-		Ok(Expr::Field(mir::Field(items)))
+		let field = Expr::Field(mir::Field(items));
+		if !tag {
+			return Ok(field);
+		}
+		let view = super::native(types, cur).and_then(union::view);
+		let ty = view.filter(|v| matches!(v.tag, union::TagView::Inline(_))).map(|v| v.tag_type);
+		let ty = ty.ok_or_else(|| anyhow!("{} has no tag of its own", full_name(types, cur)))?;
+		Ok(call(RULE, "tag", vec![field], ty))
 	}
 
 	fn expr(&self, v: &Value, env: &Env) -> Result<Expr> {
@@ -937,6 +1069,38 @@ impl Rule<'_, '_> {
 			("drop", _) => quote!(return Err($(dropped()))),
 			("skip", _) => quote!(break $("'item")),
 			("unsupported", _) => self.g.unsupported(self.place.at),
+			("entries", [Expr::Const(mir::Value::String(state)), key, given @ .., other]) => {
+				let [version, _] = self.g.versions(self.place.step, self.place.dir);
+				let mut arms: Vec<(rust::Tokens, Vec<rust::Tokens>)> = Vec::new();
+				for pair in given.chunks(2) {
+					let [Expr::Const(mir::Value::String(name)), value] = pair else {
+						unreachable!("built by entries_as");
+					};
+					let value = self.lower(value)?;
+					let pattern = quote!(Some(EntityTypeName::$(variant(name))));
+					match arms.last_mut().filter(|(v, _)| layout::text(v) == layout::text(&value)) {
+						Some((_, patterns)) => patterns.push(pattern),
+						None => arms.push((value, vec![pattern])),
+					}
+				}
+				let mut arms: Vec<rust::Tokens> = arms
+					.into_iter()
+					.map(|(value, patterns)| layout::arm(layout::binary(patterns, "|", 0, quote!()), vec![], value, 2))
+					.collect();
+				arms.push(layout::arm(quote!(_), vec![], self.lower(other)?, 2));
+				quote! {
+					match cx.known.$state.get($(self.lower(key)?) as i32, $version) $(layout::block(arms))
+				}
+			}
+			("tag", [value]) => {
+				let of = self.g.elab.resolve(value.ty().expect("it is a field"));
+				let read = self.g.names.item(of, "virtual_tag");
+				quote!($read($(self.lower_ref(value)?)))
+			}
+			("named", [Expr::Const(mir::Value::String(name))]) => quote!(EntityTypeName::$(variant(name)) as i32),
+			("entry", [Expr::Const(mir::Value::String(registry)), id]) => {
+				quote!(entry(cx, version, $(quoted(registry)), $(self.lower(id)?) as i32))
+			}
 			("owned", _) => self.place.owner.clone().expect("checked where it was read"),
 			("default", _) => {
 				let arm = self.place.arm.expect("checked where it was read");
@@ -1047,6 +1211,9 @@ impl Rule<'_, '_> {
 
 impl LocalCalls for Rule<'_, '_> {
 	fn call(&self, name: &str, ty: Option<TypeId>, args: &[Expr]) -> Result<Option<Expr>> {
+		if name == "entries" {
+			return self.entries_as(args, ty).map(Some);
+		}
 		if name == "option" {
 			return self.option(args, ty).map(Some);
 		}

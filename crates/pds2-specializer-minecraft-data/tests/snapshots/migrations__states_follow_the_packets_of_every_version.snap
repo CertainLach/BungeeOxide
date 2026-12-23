@@ -1,0 +1,396 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"{}{}\", part(\"pub fn convert(\", \"pub mod v1 \"),\npart(\"pub fn up_v1_2_v1_play_toClient_packet_spawn(\", \"pub fn down_\"),)"
+---
+pub fn convert(
+	root: Root,
+	from: Version,
+	to: Version,
+	data: &[u8],
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	let mut wire = Wire::new(root, from, data);
+	let mut seen = match from != to && watched(root, from).contains(&wire.number) {
+		true => Packet::decode(root, from, data).ok(),
+		false => None,
+	};
+	if let Some(packet) = &seen {
+		observe(packet, from, None, cx)?;
+	}
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		if !wire.pass(root, at, next, cx) {
+			let packet = match seen.take().filter(|_| at == from) {
+				Some(packet) => Carrier::Packet(packet),
+				None => Carrier::Wire(wire),
+			};
+			return carried(root, at, to, vec![packet], cx);
+		}
+		at = next;
+	}
+	Ok(vec![wire.finish(root, to)?])
+}
+
+pub fn carry(
+	root: Root,
+	from: Version,
+	to: Version,
+	packets: Vec<Carrier>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	for p in &packets {
+		if let Carrier::Packet(packet) = p {
+			observe(packet, from, None, cx)?;
+		}
+	}
+	carried(root, from, to, packets, cx)
+}
+
+fn carried(
+	root: Root,
+	from: Version,
+	to: Version,
+	mut packets: Vec<Carrier>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		let mut out = Vec::new();
+		for p in packets {
+			let packet = match p {
+				Carrier::Wire(mut wire) => {
+					if wire.pass(root, at, next, cx) {
+						out.push(Carrier::Wire(wire));
+						continue;
+					}
+					let bytes = wire.bytes(root, at)?;
+					Packet::decode(root, at, &bytes)?
+				}
+				Carrier::Packet(packet) => packet,
+			};
+			for packet in step(root, at, next, packet, cx)? {
+				observe(&packet, next, Some(at), cx)?;
+				out.push(Carrier::Packet(packet));
+			}
+		}
+		packets = out;
+		at = next;
+	}
+	let mut wire = Vec::new();
+	for p in packets {
+		match p {
+			Carrier::Wire(packet) => wire.push(packet.finish(root, to)?),
+			Carrier::Packet(packet) => wire.push(packet.encode()?),
+		}
+	}
+	Ok(wire)
+}
+
+pub fn observe(
+	packet: &Packet,
+	version: Version,
+	before: Option<Version>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<()> {
+	match (packet, version) {
+		(Packet::PlayToClientV1(p), Version::V1
+			| Version::V2
+			| Version::V3
+		) => observe_playtoclient_v1(p, version, before, cx),
+		_ => Ok(()),
+	}
+}
+
+fn watched(root: Root, version: Version) -> &'static [i64] {
+	match (root, version) {
+		(Root::PlayToClient, Version::V1) => &[0, 1, 2, 3, 4],
+		(Root::PlayToClient, Version::V2) => &[0, 1, 2, 3, 4],
+		(Root::PlayToClient, Version::V3) => &[0, 1, 2, 3, 4],
+		_ => &[],
+	}
+}
+
+fn observe_playtoclient_v1(
+	packet: &::mc::v1::play::to_client::Packet,
+	version: Version,
+	before: Option<Version>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<()> {
+	match packet {
+		::mc::v1::play::to_client::Packet::Cart(p) => {
+			let _0 = p;
+			let key = _0.id as i32;
+			let name = EntityTypeName::at(match &::mc::v1::play::to_client::packet_cart_moving::virtual_tag(&_0.moving) {
+				2_i32 => EntityTypeName::ChestCart as i32,
+				_ => entry(cx, version, "object", 10_i32 as i32),
+			});
+			cx.known.entities.set(key, version, before, name);
+		}
+		::mc::v1::play::to_client::Packet::Destroy(p) => {
+			let _0 = p;
+			for key in _0 {
+				let key = *key as i32;
+				cx.known.entities.forget(key);
+			}
+		}
+		::mc::v1::play::to_client::Packet::Login(p) => {
+			let _0 = p;
+			if before.is_none() {
+				cx.known.entities.clear();
+			}
+			cx.known.player.set(version, before, _0.id as ::mc::Varint as i32);
+			let key = _0.id as ::mc::Varint as i32;
+			let name = EntityTypeName::at(EntityTypeName::Player as i32);
+			cx.known.entities.set(key, version, before, name);
+		}
+		::mc::v1::play::to_client::Packet::Respawn => {
+			if before.is_none() {
+				cx.known.entities.clear();
+			}
+			if let Some(key) = cx.known.player.get(version) {
+				let name = EntityTypeName::at(EntityTypeName::Player as i32);
+				cx.known.entities.set(key, version, before, name);
+			}
+		}
+		::mc::v1::play::to_client::Packet::Spawn(p) => {
+			let _0 = p;
+			let key = _0.id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			cx.known.entities.set(key, version, before, name);
+		}
+		_ => {}
+	}
+	Ok(())
+}
+
+#[derive(Default)]
+pub struct Known {
+	pub player: Single,
+	pub entities: Entries,
+}
+
+#[derive(Default)]
+pub struct Single(Vec<(Version, i32)>);
+
+impl Single {
+	pub fn get(&self, version: Version) -> Option<i32> {
+		let (server, _) = self.0.first()?;
+		let known = |at: Version| match version < *server {
+			true => at >= version,
+			false => at <= version,
+		};
+		let found = self.0.iter().filter(|(at, _)| known(*at));
+		let (_, value) = found.min_by_key(|(at, _)| at.index().abs_diff(version.index()))?;
+		Some(*value)
+	}
+
+	fn set(&mut self, version: Version, before: Option<Version>, value: i32) {
+		if before.is_none() {
+			self.0.clear();
+		}
+		if self.get(version) != Some(value) {
+			self.0.retain(|(at, _)| *at != version);
+			self.0.push((version, value));
+		}
+	}
+
+	fn clear(&mut self) {
+		self.0.clear();
+	}
+}
+
+pub struct Entries {
+	at: BTreeMap<(i32, Version), EntityTypeName>,
+	server: Version,
+}
+
+impl Default for Entries {
+	fn default() -> Self {
+		Self {
+			at: BTreeMap::new(),
+			server: Version::FIRST,
+		}
+	}
+}
+
+impl Entries {
+	pub fn len(&self) -> usize {
+		self.at.len()
+	}
+
+	pub fn is_empty(&self) -> bool {
+		self.at.is_empty()
+	}
+
+	pub fn get(&self, key: i32, version: Version) -> Option<EntityTypeName> {
+		let back = version < self.server;
+		let (first, last) = match back {
+			true => (version, self.server),
+			false => (self.server, version),
+		};
+		let mut found = self.at.range((key, first)..=(key, last));
+		let ((_, at), name) = if back { found.next() } else { found.next_back() }?;
+		Some(name.renamed(*at, version))
+	}
+
+	pub fn target(&self, key: i32, from: Version, to: Version) -> Option<EntityTypeName> {
+		match self.at.get(&(key, to)) {
+			Some(name) => Some(*name),
+			None => self.get(key, from)?.next(from, to),
+		}
+	}
+
+	fn set(
+		&mut self,
+		key: i32,
+		version: Version,
+		before: Option<Version>,
+		name: Option<EntityTypeName>,
+	) {
+		match before {
+			None => {
+				self.forget(key);
+				self.server = version;
+			}
+			Some(before) => {
+				if self.get(key, version) == name && self.target(key, before, version) == name {
+					return;
+				}
+			}
+		}
+		if let Some(name) = name {
+			self.at.insert((key, version), name);
+		}
+	}
+
+	fn forget(&mut self, key: i32) {
+		let all = (key, Version::FIRST)..=(key, Version::LATEST);
+		while let Some(at) = self.at.range(all.clone()).next().map(|(at, _)| *at) {
+			self.at.remove(&at);
+		}
+	}
+
+	fn clear(&mut self) {
+		self.at.clear();
+	}
+}
+
+fn entry(cx: &crate::Session, version: Version, registry: &str, id: i32) -> i32 {
+	let name = cx.registries.name(version, registry, id).and_then(EntityTypeName::of);
+	name.map_or(-1, |name| name as i32)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[repr(u16)]
+pub enum EntityTypeName {
+	Arrow,
+	Cart,
+	ChestCart,
+	Cow,
+	Fox,
+	Piglin,
+	Pigman,
+	Player,
+	Thing,
+}
+
+impl EntityTypeName {
+	pub const NAMES: &[&str] = &[
+		"arrow",
+		"cart",
+		"chest_cart",
+		"cow",
+		"fox",
+		"piglin",
+		"pigman",
+		"player",
+		"thing",
+	];
+	pub const ALL: &[EntityTypeName] = &[
+		EntityTypeName::Arrow,
+		EntityTypeName::Cart,
+		EntityTypeName::ChestCart,
+		EntityTypeName::Cow,
+		EntityTypeName::Fox,
+		EntityTypeName::Piglin,
+		EntityTypeName::Pigman,
+		EntityTypeName::Player,
+		EntityTypeName::Thing,
+	];
+
+	pub fn name(self) -> &'static str {
+		Self::NAMES[self as usize]
+	}
+
+	pub fn of(name: &str) -> Option<Self> {
+		let at = Self::NAMES.binary_search(&name).ok()?;
+		Some(Self::ALL[at])
+	}
+
+	fn at(at: i32) -> Option<Self> {
+		let at = usize::try_from(at).ok()?;
+		Self::ALL.get(at).copied()
+	}
+
+	pub fn next(self, from: Version, to: Version) -> Option<Self> {
+		let changed = match (from, to) {
+			(Version::V1, Version::V2) => NEXT_UP_V1_2,
+			(Version::V2, Version::V1) => NEXT_DOWN_V1_2,
+			_ => return Some(self),
+		};
+		match changed.binary_search_by_key(&self, |(name, _)| *name) {
+			Ok(at) => changed[at].1,
+			Err(_) => Some(self),
+		}
+	}
+
+	fn renamed(self, from: Version, to: Version) -> Self {
+		let mut name = self;
+		if from < to {
+			for (at, old, new) in RENAMED {
+				if from < *at && *at <= to && name == *old {
+					name = *new;
+				}
+			}
+		} else {
+			for (at, old, new) in RENAMED.iter().rev() {
+				if to < *at && *at <= from && name == *new {
+					name = *old;
+				}
+			}
+		}
+		name
+	}
+}
+
+static RENAMED: &[(Version, EntityTypeName, EntityTypeName)] = &[(Version::V2, EntityTypeName::Pigman, EntityTypeName::Piglin)];
+
+static NEXT_UP_V1_2: &[(EntityTypeName, Option<EntityTypeName>)] = &[(EntityTypeName::Pigman, Some(EntityTypeName::Piglin))];
+
+static NEXT_DOWN_V1_2: &[(EntityTypeName, Option<EntityTypeName>)] = &[
+	(EntityTypeName::Fox, Some(EntityTypeName::Cow)),
+	(EntityTypeName::Piglin, Some(EntityTypeName::Pigman)),
+];
+
+pub fn up_v1_2_v1_play_toClient_packet_spawn(
+	v: ::mc::v1::play::to_client::PacketSpawn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketSpawn> {
+	let _0 = &v;
+	let __f_data = match cx.known.entities.get(_0.id as i32, Version::V1) {
+		Some(EntityTypeName::Arrow)
+			| Some(EntityTypeName::Cow)
+		 => {
+			up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0
+		}
+		_ => _0.data,
+	};
+	let ::mc::v1::play::to_client::PacketSpawn { id, r#type, .. } = v;
+	Ok(::mc::v1::play::to_client::PacketSpawn {
+		id,
+		r#type: up_v1_2_v1_EntityType(r#type, cx)?,
+		data: __f_data,
+	})
+}

@@ -1580,3 +1580,102 @@ fn tags_state_only_what_changes() {
 		assert!(e.contains(problem), "{problem}: {e}");
 	}
 }
+
+const ENTITY_VERSION: &str = r#"package(NAME) {
+	@!protocol [PROTOCOL]
+	import("specializer:bytes", i32be as i32, u8, varint);
+	import("specializer:protodef", array, container, union);
+	def(EntityType) { derive(Copy); nominal; } => varint;
+	def(BlockState) { derive(Copy); nominal; } => varint;
+	LISTS
+	namespace(play) { namespace(toClient) {
+		def(packet_login) => container { field(id) => i32; };
+		def(packet_spawn) => container { field(id) => varint; field(type) => EntityType; field(data) => varint; };
+		def(packet_cart) => container { field(id) => varint; field(moving) => union(Tag: i32) { variant(no, match: 0); default => u8; }; };
+		def(packet) => union(Tag: varint) {
+			variant(login, match: 0) => packet_login;
+			variant(spawn, match: 1) => packet_spawn;
+			variant(cart, match: 2) => packet_cart;
+			variant(destroy, match: 3) => array(Count: varint) => varint;
+			variant(respawn, match: 4);
+		};
+	}; };
+};
+"#;
+
+const ENTITY_LISTS: [&str; 3] = [
+	"registry(entity_type) => [arrow, cow, pigman]; registry(object) => [10, cart, chest_cart]; registry(entity_type, keys: true) => (thing: (flags: u8), arrow: thing, cow: thing, pigman: thing, cart: thing, chest_cart: thing, player: thing);",
+	"registry(entity_type) => [arrow, cow, fox, piglin]; registry(object) => [10, cart, chest_cart]; registry(entity_type, keys: true) => (fox: thing, piglin: thing);",
+	"registry(entity_type) => [arrow, cow, fox, piglin, player]; registry(object) => [10, cart, chest_cart];",
+];
+
+const ENTITY_STEP: &str = "registry(entity_type) { added(fox, down: cow); renamed(pigman, to: piglin); };";
+
+const ENTITY_STATE: &str = r#"
+	state(player) => varint;
+	state(entities, key: varint) => registry(entity_type);
+	every {
+		updated(EntityType, both: registry(entity_type));
+		updated(BlockState, both: custom(block_state));
+		namespace(play) { namespace(toClient) {
+			updated(packet) {
+				updated(login) { clears(entities); sets(player, ./id); sets(entities(./id), player); };
+				updated(respawn) { clears(entities); sets(entities($player), player); };
+				updated(spawn) { sets(entities(./id), entry(entity_type, ./type)); };
+				updated(cart) { sets(entities(./id), match(./moving/$tag) { 2 => chest_cart; _ => entry(object, 10); }); };
+				updated(destroy) { forgets(entities(self)); };
+			};
+			updated(packet_spawn) {
+				converted(data, both: match(entities(./id)) { [arrow, cow] => converted(BlockState(./data)); _ => ./data; });
+			};
+		}; };
+	};
+"#;
+
+fn with_entities(step: &str, rules: &str) -> Result<String> {
+	let packages: String = ENTITY_LISTS
+		.iter()
+		.zip(1..)
+		.map(|(lists, i)| {
+			ENTITY_VERSION
+				.replace("NAME", &format!("v{i}"))
+				.replace("PROTOCOL", &i.to_string())
+				.replace("LISTS", lists)
+		})
+		.collect();
+	let schema = format!(
+		"@!deduplicate true\n{packages}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {step} }}; version(v3, name: \"3\") {{ registry(entity_type) {{ added(player, down: drop); }}; }}; {rules} }}; }};\n"
+	);
+	Ok(compile(&schema)?[&PathBuf::from("/host/src/convert.rs")].clone())
+}
+
+#[test]
+fn states_follow_the_packets_of_every_version() {
+	let out = with_entities(ENTITY_STEP, ENTITY_STATE).unwrap();
+	let part = |from: &str, to: &str| {
+		let start = out.find(from).unwrap();
+		&out[start..start + out[start..].find(to).unwrap()]
+	};
+	insta::assert_snapshot!(format!(
+		"{}{}",
+		part("pub fn convert(", "pub mod v1 "),
+		part("pub fn up_v1_2_v1_play_toClient_packet_spawn(", "pub fn down_"),
+	));
+	for (rules, find, with, problem) in [
+		(ENTITY_STATE, "entry(object, 10)", "sheep", "no version has an entity sheep"),
+		(ENTITY_STATE, "entry(object, 10)", "entry(item, 10)", "`entry` takes one of the registries entity_type, object"),
+		(ENTITY_STATE, "forgets(entities(self))", "forgets(entities)", "`forgets` takes a key and `clears` none"),
+		(ENTITY_STATE, "sets(player, ./id)", "sets(players, ./id)", "there is no state(players)"),
+		(ENTITY_STATE, "sets(player, ./id)", "sets(player(./id), 1)", "state(player) has no key"),
+		(ENTITY_STATE, "entities($player)", "entities($self)", "has the key $self, which is no state with one value"),
+		(ENTITY_STATE, "updated(respawn)", "updated(rebirth)", "play::toClient::packet/rebirth: no version has it"),
+		(ENTITY_STATE, "state(player) => varint", "state(player) => registry(entity_type)", "expected `state(name) => type;`"),
+	] {
+		assert!(rules.contains(find), "{find}");
+		let e = format!("{:#}", with_entities(ENTITY_STEP, &rules.replace(find, with)).unwrap_err());
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
+	let step = format!("{ENTITY_STEP} namespace(play) {{ namespace(toClient) {{ updated(packet) {{ updated(respawn) {{ clears(entities); }}; }}; }}; }};");
+	let e = format!("{:#}", with_entities(&step, ENTITY_STATE).unwrap_err());
+	assert!(e.contains("entities belongs into `every`"), "{e}");
+}

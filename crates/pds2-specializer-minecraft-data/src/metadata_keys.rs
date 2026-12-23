@@ -22,7 +22,7 @@ struct Entity {
 
 pub(crate) struct Changes(BTreeMap<String, Entity>);
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct MetadataKeys(BTreeMap<String, Entity>);
 
 impl Key {

@@ -3,6 +3,7 @@ use pds2_specializer_bytes::Bytes;
 use pds2_specializer_protodef::UpgradeRegistry;
 
 mod chunks;
+mod entry_names;
 mod metadata;
 mod metadata_keys;
 pub mod migrations;
