@@ -416,6 +416,79 @@ pub fn caves_entity_destroy_1_19(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<
 	Ok(vec![Client19::EntityDestroy(ids)])
 }
 
+const GONE_1_19: super::new_tags::NewTags = &[
+	(
+		"minecraft:item",
+		"minecraft:axolotl_tempt_items",
+		&["tropical_fish_bucket"],
+	),
+	(
+		"minecraft:item",
+		"minecraft:music_discs",
+		&[
+			"music_disc_13",
+			"music_disc_cat",
+			"music_disc_blocks",
+			"music_disc_chirp",
+			"music_disc_far",
+			"music_disc_mall",
+			"music_disc_mellohi",
+			"music_disc_stal",
+			"music_disc_strad",
+			"music_disc_ward",
+			"music_disc_11",
+			"music_disc_wait",
+			"music_disc_pigstep",
+		],
+	),
+	(
+		"minecraft:block",
+		"minecraft:non_flammable_wood",
+		&[
+			"warped_stem",
+			"stripped_warped_stem",
+			"warped_hyphae",
+			"stripped_warped_hyphae",
+			"crimson_stem",
+			"stripped_crimson_stem",
+			"crimson_hyphae",
+			"stripped_crimson_hyphae",
+			"crimson_planks",
+			"warped_planks",
+			"crimson_slab",
+			"warped_slab",
+			"crimson_pressure_plate",
+			"warped_pressure_plate",
+			"crimson_fence",
+			"warped_fence",
+			"crimson_trapdoor",
+			"warped_trapdoor",
+			"crimson_fence_gate",
+			"warped_fence_gate",
+			"crimson_stairs",
+			"warped_stairs",
+			"crimson_button",
+			"warped_button",
+			"crimson_door",
+			"warped_door",
+			"crimson_sign",
+			"warped_sign",
+			"crimson_wall_sign",
+			"warped_wall_sign",
+		],
+	),
+	(
+		"minecraft:item",
+		"minecraft:occludes_vibration_signals",
+		&[],
+	),
+	(
+		"minecraft:entity_type",
+		"minecraft:freeze_immune_entity_types",
+		&["stray", "polar_bear", "snow_golem", "wither"],
+	),
+];
+
 const TAG_RENAMES_1_19: &[(&str, &str)] = &[
 	("minecraft:carpets", "minecraft:wool_carpets"),
 	(
@@ -436,7 +509,7 @@ pub fn caves_tags_1_19(p: Tags, _cx: &mut Session) -> Result<Vec<Client19>> {
 
 pub fn caves_tags_down_1_18_2(p: Tags, _cx: &mut Session) -> Result<Vec<Client18>> {
 	let back: Vec<(&str, &str)> = TAG_RENAMES_1_19.iter().map(|(a, b)| (*b, *a)).collect();
-	Ok(vec![Client18::Tags(tags(NEW, OLD, p, &back, &[]))])
+	Ok(vec![Client18::Tags(tags(NEW, OLD, p, &back, GONE_1_19))])
 }
 
 fn monster_spawning(c: &mut Vec<Entry>) {

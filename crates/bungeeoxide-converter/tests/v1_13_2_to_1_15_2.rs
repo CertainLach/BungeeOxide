@@ -1158,7 +1158,11 @@ fn recipes_and_tags_use_new_ids() {
 		),
 		(&[oak_sign][..], &[item(V1_15_2, "yellow_dye")][..])
 	);
-	assert!(t.entity_tags.is_empty());
+	assert!(
+		t.entity_tags
+			.iter()
+			.any(|t| t.tag_name == "minecraft:skeletons")
+	);
 }
 
 #[test]

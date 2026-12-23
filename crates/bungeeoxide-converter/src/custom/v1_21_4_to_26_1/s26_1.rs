@@ -1,11 +1,13 @@
 use super::registries;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
+use super::tags::Derived;
 use super::util::{read_lp_vec3, recode};
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1 as b};
 use crate::pds::convert::{Error, Result};
+use crate::registry::session::Registries;
 use bungeeoxide_nbt::{CompoundVecExt, Entry, Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
@@ -787,7 +789,132 @@ pub(super) const TAG_RENAMES_DOWN: &[(&str, &str, &str)] = &[
 	),
 ];
 
-fn required_tags(v: &mut Vec<b::configuration_to_client_packet_tags_items::Ty>) {
+const COMPONENT_TAGS: &[Derived] = &[
+	("entity_type", "can_equip_harness", &["happy_ghast"]),
+	(
+		"entity_type",
+		"can_equip_saddle",
+		&[
+			"horse",
+			"skeleton_horse",
+			"zombie_horse",
+			"donkey",
+			"mule",
+			"pig",
+			"strider",
+			"camel",
+			"camel_husk",
+			"nautilus",
+			"zombie_nautilus",
+		],
+	),
+	(
+		"entity_type",
+		"can_wear_horse_armor",
+		&["horse", "zombie_horse"],
+	),
+	(
+		"entity_type",
+		"can_wear_nautilus_armor",
+		&["nautilus", "zombie_nautilus"],
+	),
+	("item", "copper_tool_materials", &["copper_ingot"]),
+	("item", "diamond_tool_materials", &["diamond"]),
+	("item", "gold_tool_materials", &["gold_ingot"]),
+	("item", "iron_tool_materials", &["iron_ingot"]),
+	("item", "netherite_tool_materials", &["netherite_ingot"]),
+	(
+		"item",
+		"stone_tool_materials",
+		&["cobblestone", "blackstone", "cobbled_deepslate"],
+	),
+	("item", "wooden_tool_materials", &["#minecraft:planks"]),
+	("item", "repairs_chain_armor", &["iron_ingot"]),
+	("item", "repairs_copper_armor", &["copper_ingot"]),
+	("item", "repairs_diamond_armor", &["diamond"]),
+	("item", "repairs_gold_armor", &["gold_ingot"]),
+	("item", "repairs_iron_armor", &["iron_ingot"]),
+	("item", "repairs_leather_armor", &["leather"]),
+	("item", "repairs_netherite_armor", &["netherite_ingot"]),
+	("item", "repairs_turtle_helmet", &["turtle_scute"]),
+	("item", "repairs_wolf_armor", &["armadillo_scute"]),
+	(
+		"block",
+		"incorrect_for_copper_tool",
+		&[
+			"#minecraft:needs_diamond_tool",
+			"#minecraft:needs_iron_tool",
+		],
+	),
+	("block", "incorrect_for_diamond_tool", &[]),
+	(
+		"block",
+		"incorrect_for_gold_tool",
+		&[
+			"#minecraft:needs_diamond_tool",
+			"#minecraft:needs_iron_tool",
+			"#minecraft:needs_stone_tool",
+		],
+	),
+	(
+		"block",
+		"incorrect_for_iron_tool",
+		&["#minecraft:needs_diamond_tool"],
+	),
+	("block", "incorrect_for_netherite_tool", &[]),
+	(
+		"block",
+		"incorrect_for_stone_tool",
+		&[
+			"#minecraft:needs_diamond_tool",
+			"#minecraft:needs_iron_tool",
+		],
+	),
+	(
+		"block",
+		"incorrect_for_wooden_tool",
+		&[
+			"#minecraft:needs_diamond_tool",
+			"#minecraft:needs_iron_tool",
+			"#minecraft:needs_stone_tool",
+		],
+	),
+	("block", "leaves", &[]),
+	("block", "wool", &[]),
+	("block", "mineable/axe", &[]),
+	("block", "mineable/hoe", &[]),
+	("block", "mineable/pickaxe", &[]),
+	("block", "mineable/shovel", &[]),
+	(
+		"block",
+		"sword_efficient",
+		&[
+			"#minecraft:leaves",
+			"vine",
+			"glow_lichen",
+			"pumpkin",
+			"carved_pumpkin",
+			"jack_o_lantern",
+			"melon",
+			"cocoa",
+			"big_dripleaf",
+			"big_dripleaf_stem",
+			"chorus_plant",
+			"chorus_flower",
+		],
+	),
+	(
+		"block",
+		"sword_instantly_mines",
+		&["bamboo", "bamboo_sapling"],
+	),
+];
+
+fn required_tags(
+	registries: &Registries,
+	v: &mut Vec<b::configuration_to_client_packet_tags_items::Ty>,
+) {
+	super::tags::derive(registries, Version::V26_1, v, COMPONENT_TAGS);
 	for (registry, names) in [
 		("minecraft:damage_type", DAMAGE_TAGS),
 		("minecraft:banner_pattern", BANNER_TAGS),
@@ -828,7 +955,7 @@ pub fn late_config_tags_up_26_1(
 ) -> Result<Vec<b::configuration_to_client_packet::Ty>> {
 	cx.state::<Config>().tags = true;
 	let mut v = super::tags::config(Version::V1_21_11, Version::V26_1, TAG_RENAMES, v);
-	required_tags(&mut v);
+	required_tags(&cx.registries, &mut v);
 	Ok(vec![b::configuration_to_client_packet::Ty::Tags(v)])
 }
 
@@ -850,7 +977,7 @@ pub fn late_finish_configuration_up_26_1(
 	}
 	if !config.tags {
 		let mut tags = Vec::new();
-		required_tags(&mut tags);
+		required_tags(&cx.registries, &mut tags);
 		out.push(b::configuration_to_client_packet::Ty::Tags(tags));
 	}
 	out.push(b::configuration_to_client_packet::Ty::FinishConfiguration(

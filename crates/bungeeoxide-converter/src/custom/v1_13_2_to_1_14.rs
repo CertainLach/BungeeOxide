@@ -3,6 +3,7 @@ use std::sync::OnceLock;
 
 use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
+use crate::custom::new_tags;
 use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -2159,12 +2160,14 @@ pub fn village_tags_1_14(
 	p: v1_13_2::play_to_client_packet_tags::Ty,
 	_cx: &mut Session,
 ) -> Result<v1_14::play_to_client_packet_tags::Ty> {
-	Ok(v1_14::play_to_client_packet_tags::Ty {
+	let mut tags = v1_14::play_to_client_packet_tags::Ty {
 		block_tags: tags_up(p.block_tags, |id| RegistryKey::Block.remap_id(OLD, NEW, id)),
 		item_tags: tags_up(p.item_tags, |id| RegistryKey::Item.remap_id(OLD, NEW, id)),
 		fluid_tags: tags_up(p.fluid_tags, Some),
 		entity_tags: Vec::new(),
-	})
+	};
+	new_tags::add(&mut tags, NEW, new_tags::NEW_TAGS_1_14);
+	Ok(tags)
 }
 
 pub fn village_tags_1_13_2(

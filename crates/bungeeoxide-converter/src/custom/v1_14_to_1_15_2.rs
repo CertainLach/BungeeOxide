@@ -1,4 +1,5 @@
 use crate::custom::ids::EntityType;
+use crate::custom::new_tags;
 use std::collections::{HashMap, HashSet};
 
 use super::sections::{Section15, remap};
@@ -679,7 +680,9 @@ pub fn village_tags_1_15(
 	p: v1_14_4::play_to_client_packet_tags::Ty,
 	_cx: &mut Session,
 ) -> Result<v1_15::play_to_client_packet_tags::Ty> {
-	Ok(tags(p, OLD, NEW))
+	let mut p = tags(p, OLD, NEW);
+	new_tags::add(&mut p, NEW, new_tags::NEW_TAGS_1_15);
+	Ok(p)
 }
 
 pub fn village_tags_1_14_4(

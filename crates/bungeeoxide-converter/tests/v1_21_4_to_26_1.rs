@@ -276,6 +276,26 @@ fn configuration_registries_reach_26_1() {
 	assert!(out.iter().any(
 		|p| matches!(p, c26::Ty::Tags(t) if t.iter().any(|r| r.tag_type.ends_with("damage_type")))
 	));
+	for (registry, name, size) in [
+		("entity_type", "can_equip_saddle", 11),
+		("item", "copper_tool_materials", 1),
+		("block", "incorrect_for_copper_tool", 0),
+		("block", "mineable/pickaxe", 0),
+	] {
+		let sizes: Vec<usize> = out
+			.iter()
+			.filter_map(|p| match p {
+				c26::Ty::Tags(t) => Some(t),
+				_ => None,
+			})
+			.flatten()
+			.filter(|r| r.tag_type == format!("minecraft:{registry}"))
+			.flat_map(|r| &r.tags)
+			.filter(|t| t.tag_name == format!("minecraft:{name}"))
+			.map(|t| t.entries.len())
+			.collect();
+		assert_eq!(sizes, [size], "{name}");
+	}
 }
 
 fn section_1_21_4(states: &[u32]) -> Vec<u8> {

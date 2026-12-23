@@ -1515,6 +1515,36 @@ mod padded_chunks {
 	}
 
 	#[test]
+	fn tags_of_registries_a_client_lacks_are_left_out() {
+		use bungeeoxide_converter::generated::convert::v1_19_4;
+		let tags = [
+			"minecraft:block",
+			"minecraft:damage_type",
+			"minecraft:instrument",
+		]
+		.map(|r| v1_19_4::play_to_client_packet_tags_items::Ty {
+			tag_type: r.into(),
+			tags: vec![],
+		});
+		let packet = v1_19_4::play_to_client_packet::Ty::Tags(tags.into());
+		let out = convert(
+			Root::PlayToClient,
+			Version::V1_19_4,
+			Version::V1_18_2,
+			&encode(&packet, v1_19_4::play_to_client_packet::serialize),
+			&mut Session::new(),
+		)
+		.unwrap();
+		let v1_18_2::play_to_client_packet::Ty::Tags(tags) = decode(&out[0], |input| {
+			v1_18_2::play_to_client_packet::deserialize(input)
+		}) else {
+			panic!()
+		};
+		let kinds: Vec<&str> = tags.iter().map(|t| t.tag_type.as_str()).collect();
+		assert_eq!(kinds, ["minecraft:block"]);
+	}
+
+	#[test]
 	fn older_clients_get_every_biome_field_they_require() {
 		fn check(login: &Entry, required: &[&str], absent: &[&str]) {
 			let Payload::Compound(root) = &login.value else {

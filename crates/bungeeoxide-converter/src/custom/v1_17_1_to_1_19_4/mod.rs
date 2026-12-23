@@ -473,6 +473,17 @@ fn tag_entries(version: V, kind: &str, names: &[&str]) -> Vec<i32> {
 		.collect()
 }
 
+fn has_tags(version: V, registry: &str) -> bool {
+	let since = match registry.trim_start_matches("minecraft:") {
+		"damage_type" | "trim_material" | "trim_pattern" => V::V1_19_4,
+		"banner_pattern" | "cat_variant" | "frog_variant" | "instrument" | "painting_variant" => {
+			V::V1_19
+		}
+		_ => return true,
+	};
+	version >= since
+}
+
 fn tags(
 	from: V,
 	to: V,
@@ -483,6 +494,7 @@ fn tags(
 	use v1_17_1::play_to_client_packet_tags_items_tags_items::Ty as Tag;
 	let mut list: Tags = list
 		.into_iter()
+		.filter(|kind| has_tags(to, &kind.tag_type))
 		.map(|mut kind| {
 			let map = |id: i32| -> Option<i32> {
 				match kind.tag_type.trim_start_matches("minecraft:") {

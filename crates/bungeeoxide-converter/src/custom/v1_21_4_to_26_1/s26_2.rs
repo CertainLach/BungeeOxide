@@ -234,6 +234,25 @@ const REQUIRED: &[(&str, &[&str])] = &[
 const ADDED: &[&str] = &["sulfur_cube_archetype"];
 
 const DERIVED: &[Derived] = &[
+	(
+		"block",
+		"shears_extreme_breaking_speed",
+		&["#minecraft:leaves"],
+	),
+	(
+		"block",
+		"shears_major_breaking_speed",
+		&[
+			"#minecraft:wool",
+			"#minecraft:wool_slabs",
+			"#minecraft:wool_stairs",
+		],
+	),
+	(
+		"block",
+		"shears_minor_breaking_speed",
+		&["glow_lichen", "vine"],
+	),
 	("item", "sulfur_cube_archetype/bouncy", &[]),
 	("item", "sulfur_cube_archetype/explosive", &[]),
 	("item", "sulfur_cube_archetype/fast_flat", &[]),
