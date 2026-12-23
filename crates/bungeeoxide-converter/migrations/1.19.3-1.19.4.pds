@@ -18,7 +18,7 @@ namespace(play) {
 		updated(packet) {
 			added(bundle_delimiter, down: drop);
 			added(chunk_biomes, down: drop);
-			added(damage_event, down: (entity_status: (entityId: i32be(./entityId), entityStatus: 2)));
+			added(damage_event, down: (entity_status: (entityId: i32(./entityId), entityStatus: 2)));
 			added(hurt_animation, down: (animation: (entityId: ./entityId, animation: 1)));
 			converted(entity_status, up: custom(caves_entity_status_up_1_19_4));
 			converted(animation, up: custom(caves_animation_up_1_19_4));

@@ -19,8 +19,8 @@ namespace(play) {
 		};
 
 		updated(packet_abilities) {
-			converted(flyingSpeed, up: f32be(./flyingSpeed) / 255.0, down: i8(./flyingSpeed * 255.0));
-			converted(walkingSpeed, up: f32be(./walkingSpeed) / 255.0, down: i8(./walkingSpeed * 255.0));
+			converted(flyingSpeed, up: f32(./flyingSpeed) / 255.0, down: i8(./flyingSpeed * 255.0));
+			converted(walkingSpeed, up: f32(./walkingSpeed) / 255.0, down: i8(./walkingSpeed * 255.0));
 		};
 
 		updated(packet_open_window) {
@@ -33,7 +33,7 @@ namespace(play) {
 		};
 
 		updated(packet_update_health) {
-			converted(health, up: f32be(./health), down: custom(prenetty_health_1_5_2));
+			converted(health, up: f32(./health), down: custom(prenetty_health_1_5_2));
 		};
 	};
 
@@ -44,8 +44,8 @@ namespace(play) {
 		};
 
 		updated(packet_abilities) {
-			converted(flyingSpeed, up: f32be(./flyingSpeed) / 255.0, down: i8(./flyingSpeed * 255.0));
-			converted(walkingSpeed, up: f32be(./walkingSpeed) / 255.0, down: i8(./walkingSpeed * 255.0));
+			converted(flyingSpeed, up: f32(./flyingSpeed) / 255.0, down: i8(./flyingSpeed * 255.0));
+			converted(walkingSpeed, up: f32(./walkingSpeed) / 255.0, down: i8(./walkingSpeed * 255.0));
 		};
 
 		updated(packet_entity_action) {

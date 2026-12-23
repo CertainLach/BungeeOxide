@@ -6,8 +6,8 @@ updated(EntityMetadataPaintingVariant) {
 updated(Particle) {
 	added(block_crumble, down: custom(tricky_block_crumble_down_1_21_1));
 	added(trail, down: (entity_effect: ./color));
-	converted(dust, up: custom(tricky_dust_1_21_3), down: (red: f32be(u32be(./color) / 65536 % 256) / 255.0, green: f32be(u32be(./color) / 256 % 256) / 255.0, blue: f32be(u32be(./color) % 256) / 255.0, scale: ./scale));
-	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: (fromRed: f32be(u32be(./fromColor) / 65536 % 256) / 255.0, fromGreen: f32be(u32be(./fromColor) / 256 % 256) / 255.0, fromBlue: f32be(u32be(./fromColor) % 256) / 255.0, scale: ./scale, toRed: f32be(u32be(./toColor) / 65536 % 256) / 255.0, toGreen: f32be(u32be(./toColor) / 256 % 256) / 255.0, toBlue: f32be(u32be(./toColor) % 256) / 255.0));
+	converted(dust, up: custom(tricky_dust_1_21_3), down: (red: f32(u32(./color) / 65536 % 256) / 255.0, green: f32(u32(./color) / 256 % 256) / 255.0, blue: f32(u32(./color) % 256) / 255.0, scale: ./scale));
+	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: (fromRed: f32(u32(./fromColor) / 65536 % 256) / 255.0, fromGreen: f32(u32(./fromColor) / 256 % 256) / 255.0, fromBlue: f32(u32(./fromColor) % 256) / 255.0, scale: ./scale, toRed: f32(u32(./toColor) / 65536 % 256) / 255.0, toGreen: f32(u32(./toColor) / 256 % 256) / 255.0, toBlue: f32(u32(./toColor) % 256) / 255.0));
 };
 
 updated(Slot) {

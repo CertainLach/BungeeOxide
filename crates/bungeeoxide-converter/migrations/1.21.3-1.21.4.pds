@@ -11,7 +11,7 @@ updated(Particle) {
 };
 
 updated(SlotComponent) {
-	converted(custom_model_data, up: (floats: [f32be(self)], flags: [], strings: [], colors: []), down: custom(tricky_custom_model_data_down_1_21_3));
+	converted(custom_model_data, up: (floats: [f32(self)], flags: [], strings: [], colors: []), down: custom(tricky_custom_model_data_down_1_21_3));
 	converted(repairable, up: custom(tricky_repairable_up_1_21_4), down: custom(tricky_repairable_down_1_21_3));
 	updated(equippable) {
 		converted(allowedEntities, up: custom(tricky_equippable_entities_up_1_21_4), down: custom(tricky_equippable_entities_down_1_21_3));

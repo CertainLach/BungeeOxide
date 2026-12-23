@@ -25,8 +25,8 @@ namespace(play) {
 			added(world_border, down: drop);
 			converted(chat, up: (message: self, position: 0), down: custom(chat_1_7));
 			converted(entity_destroy, up: custom(legacy_entity_destroy_1_8), down: custom(entity_destroy_1_7));
-			updated(spawn_position, up: (x: i32be(./x), y: i16be(./y), z: i32be(./z)), down: (x: i32be(./x), y: i32be(./y), z: i32be(./z)));
-			updated(open_sign_entity, up: (x: i32be(./x), y: i16be(./y), z: i32be(./z)), down: (x: i32be(./x), y: i32be(./y), z: i32be(./z)));
+			updated(spawn_position, up: (x: i32(./x), y: i16(./y), z: i32(./z)), down: (x: i32(./x), y: i32(./y), z: i32(./z)));
+			updated(open_sign_entity, up: (x: i32(./x), y: i16(./y), z: i32(./z)), down: (x: i32(./x), y: i32(./y), z: i32(./z)));
 			converted(map_chunk, up: custom(legacy_map_chunk_1_8), down: custom(map_chunk_1_7));
 			converted(map_chunk_bulk, up: custom(legacy_map_chunk_bulk_1_8), down: custom(map_chunk_bulk_1_7));
 			converted(world_event, up: custom(legacy_world_event_1_8), down: custom(world_event_1_7));
@@ -75,7 +75,7 @@ namespace(play) {
 		};
 
 		updated(packet_block_break_animation) {
-			updated(location, up: (x: i32be(./x), y: i16be(./y), z: i32be(./z)), down: (x: i32be(./x), y: i32be(./y), z: i32be(./z)));
+			updated(location, up: (x: i32(./x), y: i16(./y), z: i32(./z)), down: (x: i32(./x), y: i32(./y), z: i32(./z)));
 		};
 
 		updated(packet_collect) {

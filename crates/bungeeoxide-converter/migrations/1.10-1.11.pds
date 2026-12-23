@@ -8,7 +8,7 @@ namespace(play) {
 			converted(entity_metadata, down: custom(legacy_down_entity_metadata_1_10));
 			converted(named_entity_spawn, down: custom(legacy_down_named_entity_spawn_1_10));
 			converted(world_particles, down: custom(legacy_down_world_particles_1_10));
-			converted(block_action, down: (location: ./location, byte1: ./byte1, byte2: ./byte2, blockId: match(bool(i32be(./blockId) >= 219)) { true => match(bool(i32be(./blockId) <= 234)) { true => 130; false => ./blockId; }; false => ./blockId; }));
+			converted(block_action, down: (location: ./location, byte1: ./byte1, byte2: ./byte2, blockId: match(bool(i32(./blockId) >= 219)) { true => match(bool(i32(./blockId) <= 234)) { true => 130; false => ./blockId; }; false => ./blockId; }));
 			converted(open_window, down: (windowId: ./windowId, inventoryType: match(./inventoryType) { "minecraft:shulker_box" => "minecraft:chest"; $v => ./$v; }, windowTitle: ./windowTitle, slotCount: ./slotCount, entityId: match(./inventoryType) { "minecraft:shulker_box" => (default: "minecraft:chest"); _ => ./entityId; }));
 		};
 
@@ -25,9 +25,9 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet_block_place) {
-			converted(cursorX, up: f32be(./cursorX) / 16.0, down: i8(./cursorX * 16.0));
-			converted(cursorY, up: f32be(./cursorY) / 16.0, down: i8(./cursorY * 16.0));
-			converted(cursorZ, up: f32be(./cursorZ) / 16.0, down: i8(./cursorZ * 16.0));
+			converted(cursorX, up: f32(./cursorX) / 16.0, down: i8(./cursorX * 16.0));
+			converted(cursorY, up: f32(./cursorY) / 16.0, down: i8(./cursorY * 16.0));
+			converted(cursorZ, up: f32(./cursorZ) / 16.0, down: i8(./cursorZ * 16.0));
 		};
 	};
 };
