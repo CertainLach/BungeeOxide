@@ -944,6 +944,18 @@ package(convert) {
 			include("migrations/references.pds");
 		};
 
+		every(from: "1.20.3", until: "26.2") {
+			updated(chunkBlockEntity) {
+				hooked(nbtData, both: custom(remap_nbt));
+			};
+		};
+
+		every(from: "26.3") {
+			updated(chunkBlockEntity) {
+				hooked(nbtData, both: custom(remap_nbt));
+			};
+		};
+
 		every(from: "1.13.1", until: "1.20.5") {
 			include("migrations/every-1.13.pds");
 		};

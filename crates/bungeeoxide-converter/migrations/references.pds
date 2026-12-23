@@ -1,5 +1,7 @@
 hook(remap_hovers, when: bytes(names_hover));
 hook(localize_hovers, when: bytes(names_text));
+hook(remap_nbt, when: bytes(names_identifier));
+hook(localize_remapped_nbt, when: bytes(names_nbt_reference));
 
 updated(Slot) {
 	updated(default) {
@@ -179,7 +181,7 @@ namespace(play) {
 			};
 
 			updated(tile_entity_data) {
-				hooked(nbtData, down: custom(localize_nbt));
+				hooked(nbtData, up: custom(remap_nbt), down: custom(localize_remapped_nbt));
 			};
 
 			updated(advancements) {

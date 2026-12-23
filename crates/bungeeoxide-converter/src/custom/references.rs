@@ -1,4 +1,4 @@
-use super::localize::{Text, localize, names_translation};
+use super::localize::{Data, Text, localize, localize_nbt, names_translation};
 use super::v1_21_4_to_26_1::component_names;
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Version, v1_13_2};
@@ -81,6 +81,10 @@ pub fn names_hover(data: &[u8]) -> bool {
 	contains(data, b"hover")
 }
 
+pub fn names_identifier(data: &[u8]) -> bool {
+	contains(data, b"minecraft:")
+}
+
 pub fn remap_hovers<T: Texts>(
 	value: &mut T,
 	from: Version,
@@ -91,8 +95,22 @@ pub fn remap_hovers<T: Texts>(
 	Ok(())
 }
 
+pub fn remap_nbt<T: Texts>(
+	value: &mut T,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<()> {
+	value.each(&mut |p| data(p, "", Step { from, to }));
+	Ok(())
+}
+
 pub fn names_text(data: &[u8]) -> bool {
 	names_translation(data) || names_hover(data)
+}
+
+pub fn names_nbt_reference(data: &[u8]) -> bool {
+	names_identifier(data) || names_translation(data)
 }
 
 pub fn localize_hovers<T: Text + Texts>(
@@ -103,6 +121,16 @@ pub fn localize_hovers<T: Text + Texts>(
 ) -> Result<()> {
 	remap_hovers(value, from, to, cx)?;
 	localize(value, from, to, cx)
+}
+
+pub fn localize_remapped_nbt<T: Data + Texts>(
+	value: &mut T,
+	from: Version,
+	to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	remap_nbt(value, from, to, cx)?;
+	localize_nbt(value, from, to, cx)
 }
 
 fn compounds(l: &mut List, f: &mut impl FnMut(&mut Vec<Entry>)) {
@@ -176,7 +204,8 @@ fn item(c: &mut Vec<Entry>, step: Step) -> bool {
 		for e in patch.iter_mut() {
 			match e.name.strip_prefix("minecraft:").unwrap_or(&e.name) {
 				"custom_name" | "item_name" | "lore" => hovers(&mut e.value, step),
-				_ => {}
+				"custom_data" => {}
+				_ => data(&mut e.value, "", step),
 			}
 		}
 	}
@@ -187,6 +216,52 @@ fn rename(c: &mut Vec<Entry>, key: &str, registry: RegistryKey, step: Step) -> b
 	match c.field_mut(key).as_deref_mut() {
 		Some(Payload::String(id)) => step.rename(registry, id),
 		_ => true,
+	}
+}
+
+fn is_item(c: &[Entry], parent: &str) -> bool {
+	matches!(parent, "item" | "sherds" | "RecordItem" | "Book")
+		|| ["count", "Count", "Slot", "components"]
+			.iter()
+			.any(|key| c.field(key).is_some())
+}
+
+fn data(p: &mut Payload, parent: &str, step: Step) {
+	match p {
+		Payload::Compound(c) => fields(c, parent, step),
+		Payload::List(List {
+			items: ListItems::String(names),
+			..
+		}) if parent == "sherds" => names.iter_mut().for_each(|name| {
+			step.rename(RegistryKey::Item, name);
+		}),
+		Payload::List(l) => compounds(l, &mut |c| fields(c, parent, step)),
+		_ => {}
+	}
+}
+
+fn fields(c: &mut Vec<Entry>, parent: &str, step: Step) {
+	if parent == "entity" {
+		rename(c, "id", RegistryKey::EntityType, step);
+	} else if c.field("id").is_some() && is_item(c, parent) {
+		item(c, step);
+		return;
+	} else if c.field("Name").is_some()
+		&& c.iter()
+			.all(|e| matches!(e.name.as_str(), "Name" | "Properties"))
+	{
+		rename(c, "Name", RegistryKey::Block, step);
+		return;
+	}
+	for e in c.iter_mut() {
+		match e.name.as_str() {
+			"custom_data" | "minecraft:custom_data" => {}
+			"hoverEvent" | "hover_event" => {
+				hover(&mut e.value, step);
+			}
+			_ if parent == "sherds" => data(&mut e.value, parent, step),
+			name => data(&mut e.value, name, step),
+		}
 	}
 }
 

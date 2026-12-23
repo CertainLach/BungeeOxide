@@ -1,4 +1,5 @@
 use bungeeoxide_converter::generated::convert::RegistryKey;
+use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEntityType;
 use bungeeoxide_converter::generated::convert::{v1_20_3, v1_21_4, v1_21_8, v1_21_9, v26_3, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Root, Session, Version, convert};
@@ -83,6 +84,38 @@ fn text_and_unknown_names_stay() {
 	] {
 		assert_eq!(chat!(V26_4 v26_4 => V26_3 v26_3, text), tag(text));
 	}
+}
+
+#[test]
+fn block_entities_name_what_the_client_has() {
+	let block_entity = |kind: &str, nbt: &str| {
+		let out = converted!(V26_4 v26_4 => V26_3 v26_3, v26_4::play_to_client_packet::Ty::TileEntityData(
+			v26_4::play_to_client_packet_tile_entity_data::Ty {
+				location: v26_4::position::Ty { x: 1, y: 64, z: 2 },
+				action: BlockEntityType(
+					RegistryKey::BlockEntityType.id_of(Version::V26_4, kind).unwrap(),
+				),
+				nbt_data: Some(tag(nbt)),
+			},
+		));
+		let [v26_3::play_to_client_packet::Ty::TileEntityData(t)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		t.nbt_data.clone().unwrap()
+	};
+	assert_eq!(
+		block_entity(
+			"mob_spawner",
+			r#"{SpawnData:{entity:{id:"minecraft:frostbite",equipment:{mainhand:{id:"minecraft:ice_ball",count:1}}}},SpawnPotentials:[{weight:1,data:{entity:{id:"minecraft:falling_block",BlockState:{Name:"minecraft:snow_bricks"}}}}]}"#
+		),
+		tag(
+			r#"{SpawnData:{entity:{id:"minecraft:zombie",equipment:{mainhand:{id:"minecraft:snowball",count:1}}}},SpawnPotentials:[{weight:1,data:{entity:{id:"minecraft:falling_block",BlockState:{Name:"minecraft:snow_block"}}}}]}"#
+		)
+	);
+	assert_eq!(
+		block_entity("brushable_block", r#"{item:{id:"minecraft:ice_ball"}}"#),
+		tag(r#"{item:{id:"minecraft:snowball"}}"#)
+	);
 }
 
 #[test]

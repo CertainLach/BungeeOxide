@@ -275,6 +275,7 @@ pub fn late_block_entity(
 	to: Version,
 	cx: &mut Session,
 ) -> Result<()> {
+	crate::custom::remap_nbt(nbt, from, to, cx)?;
 	match nbt {
 		Some(tag) => late_item_block_entity(tag, from, to, cx),
 		None => Ok(()),
