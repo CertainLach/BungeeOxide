@@ -1,0 +1,5 @@
+import("specializer:bytes", u16be, u8);
+
+import("specializer:protodef", array);
+
+def(ModifiedUtf8) => array(Count: u16be) => u8;

@@ -9,3 +9,13 @@ output() {
 		};
 	};
 };
+
+output(work) {
+	repr(lean::model) {
+		codec(work) {
+			def(configuration::toClient::packet);
+
+			def(configuration::toServer::packet);
+		};
+	};
+};

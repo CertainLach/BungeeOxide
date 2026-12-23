@@ -7,3 +7,13 @@ output() {
 		};
 	};
 };
+
+output(work) {
+	repr(lean::model) {
+		codec(work) {
+			def(play::toClient::packet);
+
+			def(play::toServer::packet);
+		};
+	};
+};

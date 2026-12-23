@@ -1,0 +1,87 @@
+import("specializer:bytes", f32be as f32, f64be as f64, i16be as i16, i32be as i32, i64be as i64, i8, u8);
+
+import("specializer:generic", terminated);
+
+import("specializer:protodef", array, container, union);
+
+@view borrow def_native(string);
+
+def(Payload) {
+	argument(type);
+} => union(tag: ./$type) {
+	variant(end, match: 0);
+
+	variant(byte, match: 1) => i8;
+
+	variant(short, match: 2) => i16;
+
+	variant(int, match: 3) => i32;
+
+	variant(long, match: 4) => i64;
+
+	variant(float, match: 5) => f32;
+
+	variant(double, match: 6) => f64;
+
+	variant(byteArray, match: 7) => array(Count: i32) => i8;
+
+	variant(string, match: 8) => string;
+
+	variant(list, match: 9) => List;
+
+	variant(compound, match: 10) => Compound;
+
+	variant(intArray, match: 11) => array(Count: i32) => i32;
+
+	variant(longArray, match: 12) => array(Count: i32) => i64;
+};
+
+def(List) => container {
+	virtual_field(type, value: ./items/@tag) => u8;
+
+	field(items) => union(tag: ../type) {
+		variant(end, match: 0) => i32;
+
+		variant(byte, match: 1) => array(Count: i32) => i8;
+
+		variant(short, match: 2) => array(Count: i32) => i16;
+
+		variant(int, match: 3) => array(Count: i32) => i32;
+
+		variant(long, match: 4) => array(Count: i32) => i64;
+
+		variant(float, match: 5) => array(Count: i32) => f32;
+
+		variant(double, match: 6) => array(Count: i32) => f64;
+
+		variant(byteArray, match: 7) => array(Count: i32) => array(Count: i32) => i8;
+
+		variant(string, match: 8) => array(Count: i32) => string;
+
+		variant(list, match: 9) => array(Count: i32) => List;
+
+		variant(compound, match: 10) => array(Count: i32) => Compound;
+
+		variant(intArray, match: 11) => array(Count: i32) => array(Count: i32) => i32;
+
+		variant(longArray, match: 12) => array(Count: i32) => array(Count: i32) => i64;
+	};
+};
+
+def(Entry) => container {
+	virtual_field(type, value: ./value/@tag) => u8;
+
+	field(name) => string;
+
+	field(value) => Payload(type: ../type);
+};
+
+def(Compound) => terminated(end: u8(0)) => Entry;
+
+def(Tag) {
+	export;
+} => container {
+	virtual_field(type, value: ./value/@tag) => u8;
+
+	field(value) => Payload(type: ../type);
+};

@@ -1,6 +1,7 @@
 mcdata := "../../target/minecraft-data"
 languages := "../../target/minecraft-languages"
 pds2 := "pds2"
+proofs := "../../target/proofs"
 crates := "../../minecraft"
 split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --crate-dependency thiserror --crate-dependency phf --module convert=src/generated/convert.rs"
 
@@ -10,7 +11,19 @@ gen:
 	rm -rf {{crates}}/*/src
 	{{pds2}} compile minecraft.pds rust --to {{crates}} {{split}}
 	deno run --allow-read=../.. --allow-write=../../Cargo.toml ../../scripts/workspace-crates.ts ../../Cargo.toml {{crates}}
+	{{pds2}} compile work.pds lean --check
 	cargo test -q -p bungeeoxide-converter
+
+work:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	{{pds2}} compile work.pds lean --to {{proofs}}/minecraft
+	{{pds2}} compile ../bungeeoxide-nbt/work.pds lean --to {{proofs}}/nbt
+	for model in {{proofs}}/{minecraft,nbt}/work/Model.lean; do
+		nix shell nixpkgs#lean4 --command lean "$model"
+		grep -oE 'steps ≤ [0-9]+ \* len \+ [0-9]+' "$model" | sort | uniq -c
+		grep -A3 '^structure Unjustified' "$model"
+	done
 
 update:
 	#!/usr/bin/env bash

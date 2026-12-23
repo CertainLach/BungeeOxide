@@ -1,0 +1,73 @@
+import("specializer:bytes", i16be as i16, i8, u16be as u16, u8, varint);
+
+import("specializer:protodef", array, buffer, container);
+
+def(End) => u8;
+
+def(Uuid) => array(count: 16) => u8;
+
+def(ClassicString) => array(count: 64) => u8;
+
+def(Utf16) => array(Count: i16) => u16;
+
+def(Gzip) => buffer(Count: i16);
+
+def(NoSlot) => i16;
+
+def(PlainSlot) => container {
+	field(id) => i16;
+
+	field(itemCount) => i8;
+
+	field(itemDamage) => i16;
+};
+
+def(NbtSlot) => container {
+	field(slot) => PlainSlot;
+
+	field(nbtData) => Gzip;
+};
+
+def(ZeroVec3) => u8;
+
+def(LpVec3) => container {
+	field(first) => u8;
+
+	field(rest) => array(count: 5) => u8;
+};
+
+def(ScaledLpVec3) => container {
+	field(value) => LpVec3;
+
+	field(scale) => varint;
+};
+
+def(Delta) => container {
+	field(dX) => i16;
+
+	field(dY) => i16;
+
+	field(dZ) => i16;
+};
+
+def(Step) => container {
+	field(ticks) => varint;
+
+	field(delta) => Delta;
+};
+
+def(LinearDelta) => container {
+	field(properties) => varint;
+
+	field(delta) => Delta;
+};
+
+def(SteppedEntityDelta) => array(Count: varint) => Step;
+
+def(SteppedVecDelta) => container {
+	field(properties) => varint;
+
+	field(startImmediately) => u8;
+
+	field(steps) => array(count: ../properties) => Step;
+};

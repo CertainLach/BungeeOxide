@@ -17,3 +17,21 @@ output() {
 		};
 	};
 };
+
+output(work) {
+	repr(lean::model) {
+		codec(work) {
+			def(handshaking::toClient::packet);
+
+			def(handshaking::toServer::packet);
+
+			def(login::toClient::packet);
+
+			def(login::toServer::packet);
+
+			def(status::toClient::packet);
+
+			def(status::toServer::packet);
+		};
+	};
+};
