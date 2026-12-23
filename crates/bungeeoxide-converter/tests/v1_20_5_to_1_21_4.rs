@@ -2127,13 +2127,13 @@ fn world_and_recipes_going_down() {
 		matches!(&r[0].data, a::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftStonecutting(s) if s.ingredient.len() == 1)
 	);
 	use d::play_to_client_slot_display::Ty as S;
-	let book = C::RecipeBookAdd(d::play_to_client_packet_recipe_book_add::Ty {
-		entries: vec![d::play_to_client_packet_recipe_book_add_entries_items::Ty {
+	let entry = |display_id, result| {
+		d::play_to_client_packet_recipe_book_add_entries_items::Ty {
 			recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
-				display_id: 7,
+				display_id,
 				display: d::play_to_client_recipe_display::Ty::CraftingShapeless(Box::new(d::play_to_client_recipe_display_crafting_shapeless::Ty {
 					ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "oak_log")))],
-					result: S::ItemStack(item_d("oak_planks", vec![])),
+					result,
 					crafting_station: S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "crafting_table"))),
 				})),
 				group: 0,
@@ -2141,7 +2141,13 @@ fn world_and_recipes_going_down() {
 				crafting_requirements: None,
 			},
 			flags: d::play_to_client_packet_recipe_book_add_entries_items_flags::Ty { notification: true, highlight: true },
-		}],
+		}
+	};
+	let book = C::RecipeBookAdd(d::play_to_client_packet_recipe_book_add::Ty {
+		entries: vec![
+			entry(7, S::ItemStack(item_d("oak_planks", vec![]))),
+			entry(8, S::Empty),
+		],
 		replace: true,
 	});
 	let out = client_down(&book, &mut cx);

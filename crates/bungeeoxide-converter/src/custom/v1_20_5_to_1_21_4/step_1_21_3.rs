@@ -1245,6 +1245,7 @@ const MAX_ITEMS: usize = (1 << 23) / 4;
 fn display_items(d: &Display, cx: &mut Session) -> Result<Vec<a::slot::Ty>> {
 	let mut out = Vec::new();
 	add_items(d, &mut out, cx)?;
+	out.retain(|slot| *slot != a::slot::Ty::V0);
 	Ok(out)
 }
 
@@ -1283,11 +1284,8 @@ fn spend(items: usize, cx: &mut Session) -> Result<()> {
 	}
 }
 
-fn display_result(d: &Display, cx: &mut Session) -> Result<a::slot::Ty> {
-	Ok(display_items(d, cx)?
-		.into_iter()
-		.next()
-		.unwrap_or(a::slot::Ty::V0))
+fn display_result(d: &Display, cx: &mut Session) -> Result<Option<a::slot::Ty>> {
+	Ok(display_items(d, cx)?.into_iter().next())
 }
 
 fn station(d: &Display) -> Option<&'static str> {
@@ -1318,6 +1316,17 @@ fn recipe_down(
 	cx: &mut Session,
 ) -> Result<Option<RecipeA>> {
 	use b::play_to_client_recipe_display::Ty as D;
+	let result = match display {
+		D::CraftingShaped(r) => &r.result,
+		D::CraftingShapeless(r) => &r.result,
+		D::Furnace(r) => &r.result,
+		D::Stonecutter(r) => &r.result,
+		D::Smithing(r) => &r.result,
+		_ => return Ok(None),
+	};
+	let Some(result) = display_result(result, cx)? else {
+		return Ok(None);
+	};
 	let data = match display {
 		D::CraftingShaped(r) => {
 			let mut cells = Vec::new();
@@ -1332,7 +1341,7 @@ fn recipe_down(
 					grid_width: r.width,
 					grid_height: r.height,
 					ingredients: cells.chunks(height).map(|c| c.to_vec()).collect(),
-					result: display_result(&r.result, cx)?,
+					result,
 					show_notification: true,
 				},
 			))
@@ -1346,7 +1355,7 @@ fn recipe_down(
 				group: String::new(),
 				category,
 				ingredients,
-				result: display_result(&r.result, cx)?,
+				result,
 			}))
 		}
 		D::Furnace(r) => {
@@ -1354,7 +1363,7 @@ fn recipe_down(
 				group: String::new(),
 				category,
 				ingredient: display_items(&r.ingredient, cx)?,
-				result: display_result(&r.result, cx)?,
+				result,
 				experience: r.experience,
 				cook_time: r.duration,
 			};
@@ -1371,7 +1380,7 @@ fn recipe_down(
 			a::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
 				group: String::new(),
 				ingredient: display_items(&r.ingredient, cx)?,
-				result: display_result(&r.result, cx)?,
+				result,
 			},
 		)),
 		D::Smithing(r) => RecipeDataA::MinecraftSmithingTransform(Box::new(
@@ -1379,7 +1388,7 @@ fn recipe_down(
 				template: display_items(&r.template, cx)?,
 				base: display_items(&r.base, cx)?,
 				addition: display_items(&r.addition, cx)?,
-				result: display_result(&r.result, cx)?,
+				result,
 			},
 		)),
 		_ => return Ok(None),
@@ -1437,7 +1446,9 @@ pub fn tricky_declare_recipes_down_1_21_1(
 			b::item_set::Ty::Named(tag) => item_tag(cx, TO, &tag),
 		};
 		spend(input.len(), cx)?;
-		let result = display_result(&r.slot_display, cx)?;
+		let Some(result) = display_result(&r.slot_display, cx)? else {
+			continue;
+		};
 		stonecutter.push(RecipeA {
 			name: format!("minecraft:stonecutter_{i}"),
 			data: RecipeDataA::MinecraftStonecutting(Box::new(
