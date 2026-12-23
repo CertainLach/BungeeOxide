@@ -1376,6 +1376,7 @@ fn enchantments(
 	convert: fn(&mut Payload),
 ) -> Result<()> {
 	let vanilla = registries::vanilla(version, "minecraft:enchantment")?;
+	let mut seen = HashSet::new();
 	for (key, value) in entries.iter_mut() {
 		let full = if key.contains(':') {
 			key.clone()
@@ -1383,7 +1384,9 @@ fn enchantments(
 			format!("minecraft:{key}")
 		};
 		match vanilla.iter().find(|(k, _)| *k == full) {
-			Some((_, data)) if value.is_some() => *value = data.clone(),
+			Some((_, data)) if value.is_some() && seen.insert(full.clone()) => {
+				*value = data.clone()
+			}
 			_ => {
 				if let Some(tag) = value {
 					each_compound(&mut tag.value_mut(), convert);

@@ -167,8 +167,11 @@ fn registry_up(
 		.insert(strip(&p.id).to_owned());
 	if let Some(reg) = vanilla(to).iter().find(|r| strip(&r.id) == strip(&p.id)) {
 		if VANILLA_ONLY.contains(&strip(&p.id)) {
+			let mut seen = HashSet::new();
 			for e in &mut p.entries {
-				if let Some((_, tag)) = reg.entries.iter().find(|(k, _)| strip(k) == strip(&e.key))
+				let key = strip(&e.key).to_owned();
+				if let Some((_, tag)) = reg.entries.iter().find(|(k, _)| strip(k) == key)
+					&& seen.insert(key)
 				{
 					e.value = Some(tag.clone());
 				}

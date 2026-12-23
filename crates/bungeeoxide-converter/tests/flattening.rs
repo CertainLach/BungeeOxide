@@ -1322,7 +1322,7 @@ fn root(children: Vec<i32>) -> d::command_node::Ty {
 fn legacy_clients_complete_commands_and_names() {
 	let mut cx = Session::new();
 	let commands = Client132::DeclareCommands(d::play_to_client_packet_declare_commands::Ty {
-		nodes: vec![root(vec![1, 2]), literal("gamemode"), literal("give")],
+		nodes: vec![root(vec![1, 2, 1, 1]), literal("gamemode"), literal("give")],
 		root_index: 0,
 	});
 	assert!(to_1_12_2(commands, &mut cx).is_empty());

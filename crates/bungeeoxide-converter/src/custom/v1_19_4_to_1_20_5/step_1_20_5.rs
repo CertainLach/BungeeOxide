@@ -12,6 +12,7 @@ use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
+use std::collections::HashSet;
 use std::sync::LazyLock;
 
 const OLD: Version = Version::V1_20_3;
@@ -680,6 +681,7 @@ pub fn trails_registry_data_1_20_5_to_1_20_3(
 	if ["wolf_variant", "banner_pattern"].contains(&short.as_str()) {
 		return Ok(vec![]);
 	}
+	let mut seen = HashSet::new();
 	let elements: Vec<Payload> = p
 		.entries
 		.into_iter()
@@ -689,7 +691,8 @@ pub fn trails_registry_data_1_20_5_to_1_20_3(
 				Some(t) => t.value,
 				None => fallback
 					.iter()
-					.find(|(k, _)| strip(k) == strip(&e.key))?
+					.find(|(k, _)| strip(k) == strip(&e.key))
+					.filter(|(k, _)| seen.insert(k.clone()))?
 					.1
 					.clone(),
 			};

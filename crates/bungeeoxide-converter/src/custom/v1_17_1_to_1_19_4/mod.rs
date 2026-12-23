@@ -64,7 +64,13 @@ impl World {
 		let Some(c) = dimension.value.as_compound() else {
 			return "minecraft:overworld".into();
 		};
-		let score = |e: &[Entry]| c.iter().filter(|x| e.iter().any(|y| y == *x)).count();
+		let known: HashMap<&str, &Payload> =
+			c.iter().map(|x| (x.name.as_str(), &x.value)).collect();
+		let score = |e: &[Entry]| {
+			e.iter()
+				.filter(|x| known.get(x.name.as_str()) == Some(&&x.value))
+				.count()
+		};
 		self.dimensions
 			.iter()
 			.max_by_key(|(_, e)| (score(e), usize::MAX - e.len().abs_diff(c.len())))

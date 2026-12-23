@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use super::blocks::{FLAT, OLD, block_of_legacy, legacy_of_block, new_blocks, new_items};
 use super::chunk::reset_world;
@@ -1043,10 +1043,12 @@ pub fn flattening_declare_commands_1_12_2(
 	cx: &mut Session,
 ) -> Result<Vec<Client12>> {
 	let root = p.nodes.get(p.root_index.max(0) as usize);
+	let mut seen = HashSet::new();
 	let commands = root
 		.map(|r| {
 			r.children
 				.iter()
+				.filter(|c| seen.insert(**c))
 				.filter_map(|c| match &p.nodes.get(*c as usize)?.extra_node_data {
 					b::command_node_extra_node_data::Ty::V1(name) => Some(format!("/{name}")),
 					_ => None,
@@ -1780,14 +1782,13 @@ pub fn flattening_tab_complete_1_12_2(
 	)])
 }
 
-fn starts_with_ignore_case(value: &str, prefix: &str) -> bool {
-	let (value, prefix): (Vec<u16>, Vec<u16>) = (
-		value.encode_utf16().collect(),
-		prefix.encode_utf16().collect(),
-	);
-	value.len() >= prefix.len()
-		&& String::from_utf16_lossy(&value[..prefix.len()]).to_lowercase()
-			== String::from_utf16_lossy(&prefix).to_lowercase()
+fn starts_with_ignore_case(prefix: &str) -> impl Fn(&&String) -> bool {
+	let units = prefix.encode_utf16().count();
+	let prefix = prefix.to_lowercase();
+	move |value| {
+		let start: Vec<u16> = value.encode_utf16().take(units).collect();
+		start.len() == units && String::from_utf16_lossy(&start).to_lowercase() == prefix
+	}
 }
 
 pub fn flattening_server_tab_complete_1_12_2(
@@ -1818,14 +1819,14 @@ pub fn flattening_server_tab_complete_1_13(
 		legacy
 			.usernames
 			.values()
-			.filter(|n| starts_with_ignore_case(n, buffer))
+			.filter(starts_with_ignore_case(buffer))
 			.cloned()
 			.collect()
 	} else if !command.contains(' ') {
 		legacy
 			.commands
 			.iter()
-			.filter(|c| starts_with_ignore_case(c, &command))
+			.filter(starts_with_ignore_case(&command))
 			.cloned()
 			.collect()
 	} else {

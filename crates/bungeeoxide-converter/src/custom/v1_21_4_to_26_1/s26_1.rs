@@ -8,7 +8,7 @@ use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_21_11 as a, v26_1 as b};
 use crate::pds::convert::{Error, Result};
-use bungeeoxide_nbt::{Entry, Payload, Tag};
+use bungeeoxide_nbt::{CompoundVecExt, Entry, Payload, Tag};
 use std::collections::{HashMap, HashSet};
 
 remaps!(Version::V1_21_11 => Version::V26_1 { late_sound_up_26_1: a::item_sound_holder::Ty = remap::sound; });
@@ -1183,8 +1183,9 @@ fn convert_entry_down(registry: &str, _key: &str, tag: &mut Payload) {
 		"wolf_sound_variant" => {
 			tag.take("baby_sounds");
 			if let Some(Payload::Compound(sounds)) = tag.take("adult_sounds") {
-				for e in sounds.into_iter().filter(|e| e.name != "step_sound") {
-					tag.put(&e.name, e.value);
+				let adult = sounds.into_iter().filter(|e| e.name != "step_sound");
+				if let Some(tag) = tag.as_compound_mut() {
+					tag.put_all(adult.collect());
 				}
 			}
 		}

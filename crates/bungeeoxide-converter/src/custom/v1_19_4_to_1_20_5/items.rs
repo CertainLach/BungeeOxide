@@ -8,6 +8,7 @@ use std::sync::OnceLock;
 
 const OLD: Version = Version::V1_20_3;
 const NEW: Version = Version::V1_20_5;
+const PROPERTY_NAME: usize = 64;
 const MARKER: &str = "pds2:legacy_nbt";
 
 type Old = legacy::slot::Ty;
@@ -247,6 +248,7 @@ fn profile(p: &Payload) -> Option<new::slot_component_profile::Ty> {
 				.map(|props| {
 					props
 						.iter()
+						.filter(|e| e.name.len() <= PROPERTY_NAME)
 						.flat_map(|e| {
 							e.value.values().into_iter().filter_map(|v| {
 								let v = v.as_compound()?.clone();
@@ -1040,5 +1042,22 @@ pub fn block_entity_1_20_5(kind: &str, c: &mut Vec<Entry>) {
 			c.take("Base");
 		}
 		_ => {}
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn property_names_are_not_repeated_without_limit() {
+		let kept = |name: String| {
+			let value = Payload::Compound(vec![Entry::new("Value", "v")]);
+			let properties = vec![Entry::new(&name, List::of(vec![value; 100]))];
+			let owner = Payload::Compound(vec![Entry::new("Properties", properties)]);
+			profile(&owner).unwrap().properties.len()
+		};
+		assert_eq!(kept("textures".to_owned()), 100);
+		assert_eq!(kept("a".repeat(PROPERTY_NAME + 1)), 0);
 	}
 }

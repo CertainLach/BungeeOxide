@@ -6,7 +6,7 @@ mod sounds;
 pub use chunk::*;
 pub use sounds::*;
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 
 use crate::custom::ids::LegacyItemId;
 use crate::generated::convert::{
@@ -409,9 +409,10 @@ pub fn legacy_down_set_passengers_1_8(
 		.passengers
 		.insert(p.entity_id, p.passengers.clone())
 		.unwrap_or_default();
+	let kept: HashSet<&i32> = p.passengers.iter().collect();
 	let mut out: Vec<C8> = old
 		.iter()
-		.filter(|o| !p.passengers.contains(o))
+		.filter(|o| !kept.contains(o))
 		.map(|o| link(*o, -1))
 		.collect();
 	let mut holder = p.entity_id;

@@ -6,6 +6,7 @@ use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b
 use crate::pds::convert::{Error, Result};
 use b::slot_component_type::Ty as Hidden;
 use bungeeoxide_nbt::{Payload, Tag};
+use std::collections::HashSet;
 use std::sync::LazyLock;
 
 const OLD: Version = Version::V1_21_4;
@@ -541,11 +542,12 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 		b::slot_component::Ty::TooltipDisplay(t) => Some(t.clone()),
 		_ => None,
 	});
-	let shown = |name: Hidden| {
-		display
-			.as_ref()
-			.is_none_or(|t| !t.hidden_components.contains(&name))
-	};
+	let hidden: HashSet<i32> = display
+		.iter()
+		.flat_map(|t: &b::slot_component_tooltip_display::Ty| &t.hidden_components)
+		.map(b::slot_component_type::virtual_tag)
+		.collect();
+	let shown = |name: Hidden| !hidden.contains(&b::slot_component_type::virtual_tag(&name));
 	let mut out = Vec::with_capacity(d.components.len());
 	let mut bucket: Option<(i32, i32, i32)> = None;
 	for c in d.components {

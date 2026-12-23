@@ -894,11 +894,12 @@ fn substitute(version: Version, id: &str, entries: &mut [(String, Option<Tag>)])
 		return Ok(());
 	}
 	let vanilla = registries::vanilla(version, &format!("minecraft:{id}"))?;
+	let mut seen = HashSet::new();
 	for (key, value) in entries.iter_mut() {
-		if value.is_none() {
+		let key = full(key);
+		if value.is_none() || !seen.insert(key.clone()) {
 			continue;
 		}
-		let key = full(key);
 		if let Some((_, data)) = vanilla.iter().find(|(k, _)| *k == key) {
 			*value = data.clone();
 		}

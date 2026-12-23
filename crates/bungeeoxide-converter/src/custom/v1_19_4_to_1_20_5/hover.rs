@@ -3,6 +3,7 @@ use crate::Session;
 use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag, snbt};
+use std::collections::HashSet;
 
 const OLD: Version = Version::V1_20_3;
 const NEW: Version = Version::V1_20_5;
@@ -208,11 +209,12 @@ fn item_down(item: &mut Vec<Entry>) {
 		Some(Payload::Compound(c)) => c,
 		_ => vec![],
 	};
-	for e in legacy(&components) {
-		if tag.field(&e.name).is_none() {
-			tag.push(e);
-		}
-	}
+	let own: HashSet<String> = tag.iter().map(|e| e.name.clone()).collect();
+	tag.extend(
+		legacy(&components)
+			.into_iter()
+			.filter(|e| !own.contains(&e.name)),
+	);
 	if !tag.is_empty() {
 		item.put("tag", Payload::String(snbt::write(&Payload::Compound(tag))));
 	}

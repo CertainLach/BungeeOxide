@@ -1,4 +1,4 @@
-use bungeeoxide_nbt::{CompoundExt, Entry, List, ListItems, Payload, Tag, snbt};
+use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag, snbt};
 use serde_json::Value;
 
 fn map_list(items: ListItems, f: fn(Payload) -> Payload) -> ListItems {
@@ -132,8 +132,8 @@ fn hover(mut event: Payload) -> Option<Payload> {
 		}
 		"show_item" => match contents {
 			Payload::Compound(entries) => {
-				for e in entries {
-					event.put(&e.name, e.value);
+				if let Some(event) = event.as_compound_mut() {
+					event.put_all(entries);
 				}
 			}
 			Payload::String(id) => event.put("id", Payload::String(id)),

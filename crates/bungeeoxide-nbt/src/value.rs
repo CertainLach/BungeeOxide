@@ -1,4 +1,5 @@
 use crate::{Entry, List, ListItems, Payload, Tag, view};
+use std::collections::HashMap;
 use std::ops::{Deref, DerefMut};
 
 impl Payload {
@@ -476,6 +477,7 @@ impl CompoundExt for [Entry] {
 
 pub trait CompoundVecExt {
 	fn put(&mut self, name: &str, value: impl Into<Payload>);
+	fn put_all(&mut self, entries: Vec<Entry>);
 	fn put_last(&mut self, name: &str, value: impl Into<Payload>);
 	fn take(&mut self, name: &str) -> Option<Payload>;
 	fn compound_or_insert(&mut self, name: &str) -> &mut Vec<Entry>;
@@ -486,6 +488,22 @@ impl CompoundVecExt for Vec<Entry> {
 		match self.iter_mut().find(|e| e.name == name) {
 			Some(e) => e.set(value),
 			None => self.push(Entry::new(name, value)),
+		}
+	}
+
+	fn put_all(&mut self, entries: Vec<Entry>) {
+		let mut known: HashMap<String, usize> = HashMap::with_capacity(self.len() + entries.len());
+		for (i, e) in self.iter().enumerate() {
+			known.entry(e.name.clone()).or_insert(i);
+		}
+		for e in entries {
+			match known.get(&e.name) {
+				Some(i) => self[*i].set(e.value),
+				None => {
+					known.insert(e.name.clone(), self.len());
+					self.push(e);
+				}
+			}
 		}
 	}
 
@@ -634,6 +652,23 @@ mod tests {
 			c.field("c").and_then(Payload::as_compound).map(Vec::len),
 			Some(2)
 		);
+	}
+
+	#[test]
+	fn put_all_puts_each_entry() {
+		let added = vec![
+			Entry::new("d", 4i32),
+			Entry::new("b", 5i32),
+			Entry::new("d", 6i32),
+		];
+		let mut c = sample();
+		c.put_all(added.clone());
+		let mut one_by_one = sample();
+		for e in added {
+			one_by_one.put(&e.name, e.value);
+		}
+		assert_eq!(c, one_by_one);
+		assert_eq!(c.len(), 4);
 	}
 
 	#[test]
