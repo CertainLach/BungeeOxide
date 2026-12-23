@@ -1,0 +1,42 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@std/streams@1": "1.2.0"
+  },
+  "jsr": {
+    "@std/streams@1.2.0": {
+      "integrity": "256b934254778f2bf45f5713b934209ff29e9b4b7fd4ec095219966813758c5f"
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@deltarocks/raphus@~0.1.1",
+        "npm:@types/node@^26.6.6"
+      ]
+    },
+    "members": {
+      "ts/minecraft-protocol": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@deltarocks/pds-bytes-runtime@~0.2.4"
+          ]
+        }
+      },
+      "ts/minecraft-proxy": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@deltarocks/pds-bytes-runtime@~0.2.4"
+          ]
+        }
+      },
+      "ts/nbt": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@deltarocks/pds-bytes-runtime@~0.2.4"
+          ]
+        }
+      }
+    }
+  }
+}

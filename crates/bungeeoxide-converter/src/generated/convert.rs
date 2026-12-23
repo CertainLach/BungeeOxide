@@ -7276,7 +7276,6 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 		(Root::PlayToClient, Version::V1_8, Version::V1_9) => &[
 			(0, 0, 31),
 			(1, 1, 35),
-			(2, 2, 15),
 			(3, 3, 68),
 			(6, 6, 62),
 			(9, 9, 55),
@@ -7299,28 +7298,21 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(40, 40, 33),
 			(42, 42, 34),
 			(43, 43, 30),
-			(45, 45, 19),
 			(46, 46, 18),
 			(49, 49, 21),
 			(50, 50, 17),
-			(51, 51, 70),
 			(53, 53, 9),
 			(54, 54, 42),
 			(55, 55, 7),
-			(56, 56, 45),
 			(57, 57, 43),
 			(58, 58, 14),
 			(59, 59, 63),
 			(60, 60, 66),
 			(61, 61, 56),
 			(63, 63, 24),
-			(64, 64, 26),
 			(65, 65, 13),
-			(66, 66, 44),
 			(67, 67, 54),
 			(68, 68, 53),
-			(69, 69, 69),
-			(71, 71, 72),
 			(72, 72, 50),
 		],
 		(Root::PlayToClient, Version::V1_9, Version::V1_8) => &[
@@ -10309,7 +10301,6 @@ pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u3
 			(14, 58, 2),
 			(15, 2, 2),
 			(26, 64, 2),
-			(44, 66, 2),
 			(45, 56, 2),
 			(50, 72, 2),
 			(63, 59, 2),
@@ -47766,6 +47757,8 @@ fn up_v1_8_1_9_metadata_entry(
 			let _0 = &p;
 			Ok(
 				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(match _0 {
+					__p0 if __p0 == &"" => String::from("{\"text\":\"\"}"),
+					__p0 if __p0 == &"\"\"" => String::from("{\"text\":\"\"}"),
 					__p0 if __p0 == &"null" => String::from("{\"text\":\"\"}"),
 					_ => _0.clone(),
 				})),
@@ -93687,6 +93680,196 @@ pub fn up_v1_8_1_9_metadata(
 	Ok(out)
 }
 
+pub fn up_v1_8_1_9_play_toClient_packet_chat_message(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_combat_event_v2(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2>
+{
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2 {
+		player_id, entity_id, message, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2 {
+			player_id,
+			entity_id,
+			message: up_v1_8_1_9_play_toClient_packet_combat_event_v2_message(message, cx)?,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_combat_event_v2_message(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_text_component(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_kick_disconnect(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_open_window_windowTitle(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data(
+	v: Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match up_v1_8_1_9_play_toClient_packet_player_info_data_items(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue {
+		uuid, anon, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue {
+			uuid,
+			anon: up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON(anon, cx)?,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon,
+> {
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(
+				Box::new(up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player(*p, cx)?),
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateDisplayName(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateDisplayName(
+				up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateGameMode(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateGameMode(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateLatency(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateLatency(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::Default(t)
+		}
+	})
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer {
+		name,
+		properties,
+		gamemode,
+		ping,
+		display_name,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer {
+			name,
+			properties,
+			gamemode,
+			ping,
+			display_name: up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName(
+				display_name,
+				cx,
+			)?,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName(
+	v: Option<String>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Option<String>> {
+	let v = v.map(|x| -> crate::pds::convert::Result<_> { Ok(up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName_value(x, cx)?) })
+		.transpose();
+	Ok(match v {
+		Err(crate::pds::convert::Error::Dropped) => None,
+		r => r?,
+	})
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName_value(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name(
+	v: Option<String>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Option<String>> {
+	let v = v.map(|x| -> crate::pds::convert::Result<_> { Ok(up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name_value(x, cx)?) })
+		.transpose();
+	Ok(match v {
+		Err(crate::pds::convert::Error::Dropped) => None,
+		r => r?,
+	})
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name_value(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_playerlist_header_footer(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_playerlist_header_header(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
 pub fn up_v1_8_1_9_play_toClient_packet_teams(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardTeam,
 	cx: &mut crate::Session,
@@ -93785,6 +93968,48 @@ pub fn up_v1_8_1_9_play_toClient_packet_teams_mode_v2(
 	)
 }
 
+pub fn up_v1_8_1_9_play_toClient_packet_title_v0(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_title_v1(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_update_sign_text1(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_update_sign_text2(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_update_sign_text3(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
+pub fn up_v1_8_1_9_play_toClient_packet_update_sign_text4(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_strict_text(v, cx)
+}
+
 pub fn up_v1_8_1_9_play_toServer_packet_entity_action_actionId(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketEntityActionActionId,
 	cx: &mut crate::Session,
@@ -93823,28 +94048,28 @@ pub fn up_v1_8_1_9_play_toServer_packet_update_sign_text1(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_up_sign_line_1_9(v, cx)
+	crate::custom::legacy_plain_text(v, cx)
 }
 
 pub fn up_v1_8_1_9_play_toServer_packet_update_sign_text2(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_up_sign_line_1_9(v, cx)
+	crate::custom::legacy_plain_text(v, cx)
 }
 
 pub fn up_v1_8_1_9_play_toServer_packet_update_sign_text3(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_up_sign_line_1_9(v, cx)
+	crate::custom::legacy_plain_text(v, cx)
 }
 
 pub fn up_v1_8_1_9_play_toServer_packet_update_sign_text4(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_up_sign_line_1_9(v, cx)
+	crate::custom::legacy_plain_text(v, cx)
 }
 
 pub fn up_v1_8_1_9_play_toServer_packet_use_entity_mouse(
@@ -93882,6 +94107,92 @@ pub fn up_v1_8_1_9_play_toServer_packet_use_entity_mouse_v2(
 	)
 }
 
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_chat(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat {
+		message, position, ..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat {
+		message: up_v1_8_1_9_play_toClient_packet_chat_message(message, cx)?,
+		position,
+	})
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_combat_event(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V2(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V2(
+				up_v1_8_1_9_play_toClient_packet_combat_event_v2(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::Default(t)
+		}
+	})
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_open_window(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow {
+		window_id,
+		inventory_type,
+		window_title,
+		slot_count,
+		entity_id,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow {
+			window_id,
+			inventory_type,
+			window_title: up_v1_8_1_9_play_toClient_packet_open_window_windowTitle(window_title, cx)?,
+			slot_count,
+			entity_id,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_player_info(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo { action, data, .. } = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo {
+			action,
+			data: up_v1_8_1_9_play_toClient_packet_player_info_data(data, cx)?,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_playerlist_header(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader {
+		header, footer, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader {
+			header: up_v1_8_1_9_play_toClient_packet_playerlist_header_header(header, cx)?,
+			footer: up_v1_8_1_9_play_toClient_packet_playerlist_header_footer(footer, cx)?,
+		},
+	)
+}
+
 pub fn up_v1_8_1_9_v1_8_play_toClient_packet_set_slot(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketSetSlot,
 	cx: &mut crate::Session,
@@ -93894,6 +94205,48 @@ pub fn up_v1_8_1_9_v1_8_play_toClient_packet_set_slot(
 			window_id,
 			slot,
 			item: up_v1_8_1_9_v1_8_slot(item, cx)?,
+		},
+	)
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_title(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle> {
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(
+				up_v1_8_1_9_play_toClient_packet_title_v0(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(
+				up_v1_8_1_9_play_toClient_packet_title_v1(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V2(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V2(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::Default(t)
+		}
+	})
+}
+
+pub fn up_v1_8_1_9_v1_8_play_toClient_packet_update_sign(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign {
+		location, text1, text2, text3, text4, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign {
+			location,
+			text1: up_v1_8_1_9_play_toClient_packet_update_sign_text1(text1, cx)?,
+			text2: up_v1_8_1_9_play_toClient_packet_update_sign_text2(text2, cx)?,
+			text3: up_v1_8_1_9_play_toClient_packet_update_sign_text3(text3, cx)?,
+			text4: up_v1_8_1_9_play_toClient_packet_update_sign_text4(text4, cx)?,
 		},
 	)
 }
@@ -94025,9 +94378,11 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Login(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Login(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Chat(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Chat(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Chat(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Chat(
+				up_v1_8_1_9_v1_8_play_toClient_packet_chat(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateTime(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateTime(p)]
 		}
@@ -94220,9 +94575,11 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 				up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_weather(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::OpenWindow(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::OpenWindow(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::OpenWindow(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::OpenWindow(
+				up_v1_8_1_9_v1_8_play_toClient_packet_open_window(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CloseWindow(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CloseWindow(p)]
 		}
@@ -94242,9 +94599,11 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Transaction(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Transaction(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateSign(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateSign(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateSign(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateSign(
+				up_v1_8_1_9_v1_8_play_toClient_packet_update_sign(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Map(p) => vec![
 			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Map(
 				up_v1_8_1_9_v1_9_play_toClient_packet_map(p, cx)?,
@@ -94259,9 +94618,11 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Statistics(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Statistics(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerInfo(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerInfo(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerInfo(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerInfo(
+				up_v1_8_1_9_v1_8_play_toClient_packet_player_info(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Abilities(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Abilities(p)]
 		}
@@ -94285,30 +94646,38 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CustomPayload(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CustomPayload(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::KickDisconnect(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::KickDisconnect(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::KickDisconnect(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::KickDisconnect(
+				up_v1_8_1_9_play_toClient_packet_kick_disconnect(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Difficulty(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Difficulty(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CombatEvent(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CombatEvent(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CombatEvent(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CombatEvent(
+				up_v1_8_1_9_v1_8_play_toClient_packet_combat_event(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Camera(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Camera(p)]
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::WorldBorder(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::WorldBorder(p)]
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Title(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Title(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Title(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Title(
+				up_v1_8_1_9_v1_8_play_toClient_packet_title(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SetCompression(p) => {
 			return Ok(vec![]);
 		}
-		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerlistHeader(p) => {
-			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerlistHeader(p)]
-		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerlistHeader(p) => vec![
+			::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerlistHeader(
+				up_v1_8_1_9_v1_8_play_toClient_packet_playerlist_header(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::ResourcePackSend(p) => {
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::ResourcePackSend(p)]
 		}
@@ -95007,6 +95376,192 @@ pub fn down_v1_8_1_9_metadata(
 	Ok(out)
 }
 
+pub fn down_v1_8_1_9_play_toClient_packet_chat_message(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_combat_event_v2(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2>
+{
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2 {
+		player_id, entity_id, message, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2 {
+			player_id,
+			entity_id,
+			message: down_v1_8_1_9_play_toClient_packet_combat_event_v2_message(message, cx)?,
+		},
+	)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_combat_event_v2_message(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	crate::custom::legacy_plain_text(v, cx)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_kick_disconnect(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data(
+	v: Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match down_v1_8_1_9_play_toClient_packet_player_info_data_items(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue {
+		uuid, anon, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue {
+			uuid,
+			anon: down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON(anon, cx)?,
+		},
+	)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon,
+> {
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(
+				Box::new(down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player(*p, cx)?),
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateDisplayName(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateDisplayName(
+				down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateGameMode(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateGameMode(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateLatency(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::UpdateLatency(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::Default(t)
+		}
+	})
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer {
+		name,
+		properties,
+		gamemode,
+		ping,
+		display_name,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnonAddPlayer {
+			name,
+			properties,
+			gamemode,
+			ping,
+			display_name: down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName(
+				display_name,
+				cx,
+			)?,
+		},
+	)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName(
+	v: Option<String>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Option<String>> {
+	let v = v.map(|x| -> crate::pds::convert::Result<_> { Ok(down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName_value(
+		x,
+		cx,
+	)?) })
+		.transpose();
+	Ok(match v {
+		Err(crate::pds::convert::Error::Dropped) => None,
+		r => r?,
+	})
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_add_player_displayName_value(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name(
+	v: Option<String>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Option<String>> {
+	let v = v.map(|x| -> crate::pds::convert::Result<_> { Ok(down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name_value(x, cx)?) })
+		.transpose();
+	Ok(match v {
+		Err(crate::pds::convert::Error::Dropped) => None,
+		r => r?,
+	})
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_player_info_data_items_ANON_update_display_name_value(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_playerlist_header_footer(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_playerlist_header_header(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
 pub fn down_v1_8_1_9_play_toClient_packet_teams(
 	v: ::bungeeoxide_minecraft::v1_9::play::to_client::PacketTeams,
 	cx: &mut crate::Session,
@@ -95104,6 +95659,48 @@ pub fn down_v1_8_1_9_play_toClient_packet_teams_mode_v2(
 			color,
 		},
 	)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_title_v0(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_title_v1(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_update_sign_text1(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_update_sign_text2(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_update_sign_text3(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
+}
+
+pub fn down_v1_8_1_9_play_toClient_packet_update_sign_text4(
+	v: String,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<String> {
+	Ok(v)
 }
 
 pub fn down_v1_8_1_9_play_toServer_packet_entity_action_actionId(
@@ -95593,9 +96190,11 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::TabComplete(p) => {
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::TabComplete(p)]
 		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Chat(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Chat(p)]
-		}
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Chat(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Chat(
+				down_v1_8_1_9_v1_8_play_toClient_packet_chat(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::MultiBlockChange(p) => vec![
 			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::MultiBlockChange(
 				down_v1_8_1_9_v1_8_play_toClient_packet_multi_block_change(p, cx)?,
@@ -95630,9 +96229,11 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet(
 				down_v1_8_1_9_v1_7_play_toClient_packet_named_sound_effect(p, cx)?,
 			),
 		],
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::KickDisconnect(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::KickDisconnect(p)]
-		}
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::KickDisconnect(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::KickDisconnect(
+				down_v1_8_1_9_play_toClient_packet_kick_disconnect(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::EntityStatus(p) => {
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::EntityStatus(p)]
 		}
@@ -95686,12 +96287,16 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Abilities(p) => {
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Abilities(p)]
 		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CombatEvent(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CombatEvent(p)]
-		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerInfo(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerInfo(p)]
-		}
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::CombatEvent(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::CombatEvent(
+				down_v1_8_1_9_v1_8_play_toClient_packet_combat_event(p, cx)?,
+			),
+		],
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerInfo(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerInfo(
+				down_v1_8_1_9_v1_8_play_toClient_packet_player_info(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Position(p) => {
 			return crate::custom::legacy_down_position_1_8(p, cx);
 		}
@@ -95778,18 +96383,24 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateTime(p) => {
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateTime(p)]
 		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Title(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Title(p)]
-		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateSign(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateSign(p)]
-		}
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Title(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Title(
+				down_v1_8_1_9_v1_8_play_toClient_packet_title(p, cx)?,
+			),
+		],
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateSign(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateSign(
+				down_v1_8_1_9_v1_8_play_toClient_packet_update_sign(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SoundEffect(p) => {
 			return crate::custom::legacy_down_sound_effect_1_8(p, cx);
 		}
-		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerlistHeader(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerlistHeader(p)]
-		}
+		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::PlayerlistHeader(p) => vec![
+			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::PlayerlistHeader(
+				down_v1_8_1_9_v1_8_play_toClient_packet_playerlist_header(p, cx)?,
+			),
+		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Collect(p) => {
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Collect(p)]
 		}
@@ -95842,6 +96453,39 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_block_change(
 			block: down_v1_8_1_9_v1_0_1_LegacyBlock(block, cx)?,
 		},
 	)
+}
+
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_chat(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat {
+		message, position, ..
+	} = v;
+	Ok(::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat {
+		message: down_v1_8_1_9_play_toClient_packet_chat_message(message, cx)?,
+		position,
+	})
+}
+
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_combat_event(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent>
+{
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V2(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V2(
+				down_v1_8_1_9_play_toClient_packet_combat_event_v2(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::Default(t)
+		}
+	})
 }
 
 pub fn down_v1_8_1_9_v1_8_play_toClient_packet_entity_effect(
@@ -96055,6 +96699,36 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_multi_block_change_records_Value_
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_player_info(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo { action, data, .. } = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfo {
+			action,
+			data: down_v1_8_1_9_play_toClient_packet_player_info_data(data, cx)?,
+		},
+	)
+}
+
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_playerlist_header(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader,
+> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader {
+		header, footer, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerlistHeader {
+			header: down_v1_8_1_9_play_toClient_packet_playerlist_header_header(header, cx)?,
+			footer: down_v1_8_1_9_play_toClient_packet_playerlist_header_footer(footer, cx)?,
+		},
+	)
+}
+
 pub fn down_v1_8_1_9_v1_8_play_toClient_packet_remove_entity_effect(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketRemoveEntityEffect,
 	cx: &mut crate::Session,
@@ -96087,6 +96761,48 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_spawn_entity_painting(
 			title,
 			location,
 			direction,
+		},
+	)
+}
+
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_title(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle> {
+	Ok(match v {
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(
+				down_v1_8_1_9_play_toClient_packet_title_v0(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(
+				down_v1_8_1_9_play_toClient_packet_title_v1(p, cx)?,
+			)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V2(p) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V2(p)
+		}
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::Default(t) => {
+			::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::Default(t)
+		}
+	})
+}
+
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_update_sign(
+	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign> {
+	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign {
+		location, text1, text2, text3, text4, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateSign {
+			location,
+			text1: down_v1_8_1_9_play_toClient_packet_update_sign_text1(text1, cx)?,
+			text2: down_v1_8_1_9_play_toClient_packet_update_sign_text2(text2, cx)?,
+			text3: down_v1_8_1_9_play_toClient_packet_update_sign_text3(text3, cx)?,
+			text4: down_v1_8_1_9_play_toClient_packet_update_sign_text4(text4, cx)?,
 		},
 	)
 }
@@ -103662,14 +104378,14 @@ pub fn down_v1_11_1_12_play_toClient_packet_boss_bar_action_v0_title(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_boss_bar_action_v3(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_chat_message(
@@ -103700,21 +104416,21 @@ pub fn down_v1_11_1_12_play_toClient_packet_combat_event_v2_message(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_kick_disconnect(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_open_window_windowTitle(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_player_info_data(
@@ -103829,7 +104545,7 @@ pub fn down_v1_11_1_12_play_toClient_packet_player_info_data_items_ANON_add_play
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_player_info_data_items_ANON_update_display_name(
@@ -103851,21 +104567,21 @@ pub fn down_v1_11_1_12_play_toClient_packet_player_info_data_items_ANON_update_d
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_playerlist_header_footer(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_playerlist_header_header(
 	v: String,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	crate::custom::legacy_text_1_11(v, cx)
+	crate::custom::legacy_strict_text(v, cx)
 }
 
 pub fn down_v1_11_1_12_play_toClient_packet_title_v0(

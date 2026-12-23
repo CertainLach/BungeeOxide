@@ -27,7 +27,7 @@ metadata(ageable_mob) {
 	converted(baby, up: self < 0, down: match(self) { true => -1; false => 0; });
 };
 metadata(command_block_minecart) {
-	converted(last_output, up: match(self) { "null" => "{\"text\":\"\"}"; _ => self; }, down: self);
+	converted(last_output, up: match(self) { ["", "\"\"", "null"] => "{\"text\":\"\"}"; _ => self; }, down: self);
 };
 metadata(enderman) {
 	converted(carry_state, up: match(bool(self < 0)) { true => varint(self) + 65536; false => varint(self); }, down: custom(legacy_carried_1_8));
@@ -88,6 +88,7 @@ namespace(play) {
 			converted(craft_progress_bar, down: custom(legacy_down_craft_progress_bar_1_8));
 			converted(world_particles, down: custom(legacy_down_world_particles_1_8));
 			converted(world_event, down: custom(legacy_down_world_event_1_8));
+			updated(kick_disconnect, up: custom(legacy_strict_text));
 
 			updated(teams) {
 				updated(mode) {
@@ -100,6 +101,54 @@ namespace(play) {
 					};
 				};
 			};
+		};
+
+		updated(packet_chat) {
+			updated(message, up: custom(legacy_strict_text));
+		};
+
+		updated(packet_combat_event) {
+			updated(v2) {
+				updated(message, up: custom(legacy_text_component), down: custom(legacy_plain_text));
+			};
+		};
+
+		updated(packet_open_window) {
+			updated(windowTitle, up: custom(legacy_strict_text));
+		};
+
+		updated(packet_player_info) {
+			updated(data) {
+				updated(items) {
+					updated(ANON) {
+						updated(add_player) {
+							updated(displayName) {
+								updated(value, up: custom(legacy_strict_text));
+							};
+						};
+						updated(update_display_name) {
+							updated(value, up: custom(legacy_strict_text));
+						};
+					};
+				};
+			};
+		};
+
+		updated(packet_playerlist_header) {
+			updated(header, up: custom(legacy_strict_text));
+			updated(footer, up: custom(legacy_strict_text));
+		};
+
+		updated(packet_title) {
+			updated(v0, up: custom(legacy_strict_text));
+			updated(v1, up: custom(legacy_strict_text));
+		};
+
+		updated(packet_update_sign) {
+			updated(text1, up: custom(legacy_strict_text));
+			updated(text2, up: custom(legacy_strict_text));
+			updated(text3, up: custom(legacy_strict_text));
+			updated(text4, up: custom(legacy_strict_text));
 		};
 
 		updated(packet_entity_effect) {
@@ -197,10 +246,10 @@ namespace(play) {
 			hooked(close_window, up: custom(legacy_close_window));
 		};
 		updated(packet_update_sign) {
-			updated(text1, up: custom(legacy_up_sign_line_1_9));
-			updated(text2, up: custom(legacy_up_sign_line_1_9));
-			updated(text3, up: custom(legacy_up_sign_line_1_9));
-			updated(text4, up: custom(legacy_up_sign_line_1_9));
+			updated(text1, up: custom(legacy_plain_text));
+			updated(text2, up: custom(legacy_plain_text));
+			updated(text3, up: custom(legacy_plain_text));
+			updated(text4, up: custom(legacy_plain_text));
 		};
 
 

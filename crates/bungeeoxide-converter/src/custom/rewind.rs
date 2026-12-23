@@ -656,7 +656,7 @@ pub fn legacy_up_arm_animation_1_9(
 	Ok(vec![])
 }
 
-pub fn legacy_up_sign_line_1_9(json: String, _cx: &mut Session) -> Result<String> {
+pub fn legacy_plain_text(json: String, _cx: &mut Session) -> Result<String> {
 	Ok(super::v1_7_to_1_8::text::to_legacy(&json))
 }
 
@@ -1060,15 +1060,22 @@ pub fn legacy_down_spawn_entity_living_1_11(
 	)])
 }
 
-pub fn legacy_text_1_11(json: String, _cx: &mut Session) -> Result<String> {
-	Ok(match json.trim_start().starts_with('"') {
-		true => format!("{{\"text\":{json}}}"),
-		false => json,
+pub fn legacy_strict_text(json: String, _cx: &mut Session) -> Result<String> {
+	let text = json.trim();
+	Ok(match text.as_bytes().first() {
+		Some(b'{' | b'[') => json,
+		Some(b'"') => format!("{{\"text\":{text}}}"),
+		_ if matches!(text, "" | "null") => "{\"text\":\"\"}".to_owned(),
+		_ => super::v1_7_to_1_8::text::component(text),
 	})
 }
 
+pub fn legacy_text_component(text: String, _cx: &mut Session) -> Result<String> {
+	Ok(super::v1_7_to_1_8::text::component(&text))
+}
+
 pub fn legacy_without_keybinds(json: String, cx: &mut Session) -> Result<String> {
-	legacy_text_1_11(super::v1_7_to_1_8::text::without_keybinds(&json), cx)
+	legacy_strict_text(super::v1_7_to_1_8::text::without_keybinds(&json), cx)
 }
 
 pub fn legacy_signs_1_11<T>(
@@ -1086,7 +1093,7 @@ where
 			if let ("Text1" | "Text2" | "Text3" | "Text4", Payload::String(json)) =
 				(e.name.as_str(), &mut e.value)
 			{
-				*json = legacy_text_1_11(std::mem::take(json), cx)?;
+				*json = legacy_strict_text(std::mem::take(json), cx)?;
 			}
 		}
 	}

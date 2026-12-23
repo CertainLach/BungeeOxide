@@ -265,6 +265,10 @@ pub(crate) fn from_legacy(s: &str) -> String {
 	quote(s)
 }
 
+pub(crate) fn component(text: &str) -> String {
+	format!("{{\"text\":{}}}", quote(text))
+}
+
 pub(super) fn title_1_7(s: &str) -> (String, bool) {
 	if let Some(j @ Json::Obj(m)) = parse(s).as_ref() {
 		if let (1, Some(key)) = (m.len(), j.get("translate").and_then(Json::str)) {

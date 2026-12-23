@@ -19,7 +19,7 @@ namespace(play) {
 			added(select_advancement_tab, down: drop);
 			added(unlock_recipes, down: drop);
 			converted(spawn_entity_living, down: custom(legacy_down_spawn_entity_living_1_11));
-			updated(kick_disconnect, down: custom(legacy_text_1_11));
+			updated(kick_disconnect, down: custom(legacy_strict_text));
 		};
 
 		updated(packet_chat) {
@@ -33,26 +33,26 @@ namespace(play) {
 		};
 
 		updated(packet_playerlist_header) {
-			updated(header, down: custom(legacy_text_1_11));
-			updated(footer, down: custom(legacy_text_1_11));
+			updated(header, down: custom(legacy_strict_text));
+			updated(footer, down: custom(legacy_strict_text));
 		};
 
 		updated(packet_open_window) {
-			updated(windowTitle, down: custom(legacy_text_1_11));
+			updated(windowTitle, down: custom(legacy_strict_text));
 		};
 
 		updated(packet_boss_bar) {
 			updated(action) {
 				updated(v0) {
-					updated(title, down: custom(legacy_text_1_11));
+					updated(title, down: custom(legacy_strict_text));
 				};
-				updated(v3, down: custom(legacy_text_1_11));
+				updated(v3, down: custom(legacy_strict_text));
 			};
 		};
 
 		updated(packet_combat_event) {
 			updated(v2) {
-				updated(message, down: custom(legacy_text_1_11));
+				updated(message, down: custom(legacy_strict_text));
 			};
 		};
 
@@ -62,11 +62,11 @@ namespace(play) {
 					updated(ANON) {
 						updated(add_player) {
 							updated(displayName) {
-								updated(value, down: custom(legacy_text_1_11));
+								updated(value, down: custom(legacy_strict_text));
 							};
 						};
 						updated(update_display_name) {
-							updated(value, down: custom(legacy_text_1_11));
+							updated(value, down: custom(legacy_strict_text));
 						};
 					};
 				};
