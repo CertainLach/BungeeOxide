@@ -489,25 +489,6 @@ pub fn prenetty_bed_1_6_4(
 	)])
 }
 
-pub fn prenetty_open_sign_entity_1_7(
-	p: v1_6_4::play_to_client_packet_open_sign_entity::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client17>> {
-	Ok(vec![Client17::OpenSignEntity(p.location)])
-}
-
-pub fn prenetty_open_sign_entity_1_6_4(
-	p: v1_7::position_iii::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client164>> {
-	Ok(vec![Client164::OpenSignEntity(
-		v1_6_4::play_to_client_packet_open_sign_entity::Ty {
-			tile_entity_id: 0,
-			location: p,
-		},
-	)])
-}
-
 fn offline_uuid(name: &str) -> String {
 	let mut h = [0u64; 2];
 	for (i, seed) in [0xcbf2_9ce4_8422_2325u64, 0x6c62_272e_07bb_0142]
@@ -772,54 +753,6 @@ pub fn prenetty_client_command_1_6_4(
 	}
 }
 
-pub fn prenetty_entity_action_1_7(
-	p: v1_6_4::play_to_server_packet_entity_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server17>> {
-	use v1_7::play_to_server_packet_entity_action_action_id::Ty as A;
-	let action = match p.action_id {
-		1 => A::StartSneaking,
-		2 => A::StopSneaking,
-		3 => A::StopSleeping,
-		4 => A::StartSprinting,
-		5 => A::StopSprinting,
-		6 => A::StartRidingJump,
-		7 => A::OpenInventory,
-		n => A::Default(n),
-	};
-	Ok(vec![Server17::EntityAction(
-		v1_7::play_to_server_packet_entity_action::Ty {
-			entity_id: p.entity_id,
-			action_id: action,
-			jump_boost: p.jump_boost,
-		},
-	)])
-}
-
-pub fn prenetty_entity_action_1_6_4(
-	p: v1_7::play_to_server_packet_entity_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server164>> {
-	use v1_7::play_to_server_packet_entity_action_action_id::Ty as A;
-	let action = match p.action_id {
-		A::StartSneaking => 1,
-		A::StopSneaking => 2,
-		A::StopSleeping => 3,
-		A::StartSprinting => 4,
-		A::StopSprinting => 5,
-		A::StartRidingJump => 6,
-		A::OpenInventory => 7,
-		A::Default(n) => n,
-	};
-	Ok(vec![Server164::EntityAction(
-		v1_6_4::play_to_server_packet_entity_action::Ty {
-			entity_id: p.entity_id,
-			action_id: action,
-			jump_boost: p.jump_boost,
-		},
-	)])
-}
-
 pub fn prenetty_settings_1_7(
 	p: v1_6_4::play_to_server_packet_settings::Ty,
 	_cx: &mut Session,
@@ -859,18 +792,6 @@ pub fn prenetty_settings_1_6_4(
 			chat_flags: p.chat_flags & 7 | (p.chat_colors as i8) << 3,
 			difficulty: p.difficulty,
 			show_cape: p.show_cape,
-		},
-	)])
-}
-
-pub fn prenetty_use_entity_1_7(
-	p: v1_6_4::play_to_server_packet_use_entity::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server17>> {
-	Ok(vec![Server17::UseEntity(
-		v1_7::play_to_server_packet_use_entity::Ty {
-			target: p.target,
-			mouse: v1_7::play_to_server_packet_use_entity_mouse::Ty::Default(p.mouse),
 		},
 	)])
 }

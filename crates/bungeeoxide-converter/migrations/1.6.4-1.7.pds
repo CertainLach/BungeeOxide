@@ -10,7 +10,7 @@ namespace(play) {
 			removed(set_creative_slot, up: drop);
 			removed(shared_key, up: drop);
 			converted(held_item_slot);
-			converted(open_sign_entity, up: custom(prenetty_open_sign_entity_1_7), down: custom(prenetty_open_sign_entity_1_6_4));
+			converted(open_sign_entity, up: ./location, down: (tileEntityId: 0, location: self));
 			converted(statistics, up: custom(prenetty_statistics_1_7), down: custom(prenetty_statistics_1_6_4));
 			converted(tab_complete, up: custom(prenetty_tab_complete_1_7), down: custom(prenetty_tab_complete_1_6_4));
 			converted(chat, up: custom(prenetty_chat_1_7), down: custom(prenetty_chat_1_6_4));
@@ -92,9 +92,8 @@ namespace(play) {
 			removed(respawn, up: drop);
 			removed(set_protocol, up: drop);
 			converted(client_command, up: custom(prenetty_client_command_1_7), down: custom(prenetty_client_command_1_6_4));
-			converted(entity_action, up: custom(prenetty_entity_action_1_7), down: custom(prenetty_entity_action_1_6_4));
 			converted(settings, up: custom(prenetty_settings_1_7), down: custom(prenetty_settings_1_6_4));
-			converted(use_entity, up: custom(prenetty_use_entity_1_7), down: custom(prenetty_use_entity_1_6_4));
+			converted(use_entity, up: (target: ./target, mouse: (default: ./mouse)), down: custom(prenetty_use_entity_1_6_4));
 			converted(position, up: custom(prenetty_move_1_7), down: custom(prenetty_move_1_6_4));
 			converted(look, up: custom(prenetty_look_server_1_7), down: custom(prenetty_look_server_1_6_4));
 			converted(position_look, up: custom(prenetty_move_look_1_7), down: custom(prenetty_move_look_1_6_4));
@@ -103,6 +102,10 @@ namespace(play) {
 			converted(update_sign, up: custom(prenetty_update_sign_server_1_7), down: custom(prenetty_update_sign_server_1_6_4));
 			converted(custom_payload, up: custom(prenetty_custom_payload_server_1_7), down: custom(prenetty_custom_payload_server_1_6_4));
 		};
+		updated(packet_entity_action) {
+			converted(actionId, up: match(./actionId) { 1 => start_sneaking; 2 => stop_sneaking; 3 => stop_sleeping; 4 => start_sprinting; 5 => stop_sprinting; 6 => start_riding_jump; 7 => open_inventory; $v => (default: ./$v); }, down: i8(./actionId));
+		};
+
 
 	};
 };

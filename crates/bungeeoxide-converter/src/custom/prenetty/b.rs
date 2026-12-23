@@ -285,10 +285,6 @@ pub fn prenetty_entity_equipment_1_2_5(
 	)])
 }
 
-pub fn prenetty_entity_destroy_1_3_2(id: i32, _cx: &mut Session) -> Result<Vec<Client132>> {
-	Ok(vec![Client132::EntityDestroy(vec![id])])
-}
-
 pub fn prenetty_entity_destroy_1_2_5(ids: Vec<i32>, _cx: &mut Session) -> Result<Vec<Client125>> {
 	Ok(ids.into_iter().map(Client125::EntityDestroy).collect())
 }
@@ -547,19 +543,6 @@ pub fn prenetty_block_action_1_3_2(
 	)])
 }
 
-pub fn prenetty_block_action_1_2_5(
-	p: v1_3_2::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	Ok(vec![Client125::BlockAction(
-		v1_2_5::play_to_client_packet_block_action::Ty {
-			location: p.location,
-			byte1: p.byte1,
-			byte2: p.byte2,
-		},
-	)])
-}
-
 pub fn prenetty_spawn_entity_1_3_2(
 	mut p: v1_2_5::play_to_client_packet_spawn_entity::Ty,
 	_cx: &mut Session,
@@ -627,21 +610,6 @@ pub fn prenetty_abilities_1_3_2(
 	))])
 }
 
-pub fn prenetty_abilities_1_2_5(
-	p: v1_3_2::play_to_client_packet_abilities::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client125>> {
-	let f = p.flags;
-	Ok(vec![Client125::Abilities(
-		v1_2_5::play_to_client_packet_abilities::Ty {
-			invulnerable: f & 1 != 0,
-			flying: f & 2 != 0,
-			can_fly: f & 4 != 0,
-			instant_build: f & 8 != 0,
-		},
-	)])
-}
-
 pub fn prenetty_abilities_server_1_3_2(
 	p: v1_2_5::play_to_server_packet_abilities::Ty,
 	_cx: &mut Session,
@@ -652,21 +620,6 @@ pub fn prenetty_abilities_server_1_3_2(
 			flags: a.flags,
 			flying_speed: a.flying_speed,
 			walking_speed: a.walking_speed,
-		},
-	)])
-}
-
-pub fn prenetty_abilities_server_1_2_5(
-	p: v1_3_2::play_to_server_packet_abilities::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server125>> {
-	let f = p.flags;
-	Ok(vec![Server125::Abilities(
-		v1_2_5::play_to_server_packet_abilities::Ty {
-			invulnerable: f & 1 != 0,
-			flying: f & 2 != 0,
-			can_fly: f & 4 != 0,
-			instant_build: f & 8 != 0,
 		},
 	)])
 }

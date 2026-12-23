@@ -12,9 +12,9 @@ namespace(play) {
 			removed(pre_chunk, up: custom(prenetty_pre_chunk_1_3_2));
 			added(shared_key, down: drop);
 			added(tab_complete, down: drop);
-			converted(entity_destroy, up: custom(prenetty_entity_destroy_1_3_2), down: custom(prenetty_entity_destroy_1_2_5));
-			converted(abilities, up: custom(prenetty_abilities_1_3_2), down: custom(prenetty_abilities_1_2_5));
-			converted(block_action, up: custom(prenetty_block_action_1_3_2), down: custom(prenetty_block_action_1_2_5));
+			converted(entity_destroy, up: [self], down: custom(prenetty_entity_destroy_1_2_5));
+			converted(abilities, up: custom(prenetty_abilities_1_3_2), down: (invulnerable: u8(./flags) % 2 != 0, flying: u8(./flags) / 2 % 2 != 0, canFly: u8(./flags) / 4 % 2 != 0, instantBuild: u8(./flags) / 8 % 2 != 0));
+			converted(block_action, up: custom(prenetty_block_action_1_3_2));
 			converted(block_change, up: custom(prenetty_block_change_1_3_2));
 			converted(multi_block_change, up: custom(prenetty_multi_block_change_1_3_2));
 			converted(map_chunk, up: custom(prenetty_map_chunk_1_3_2), down: custom(prenetty_map_chunk_1_2_5));
@@ -22,6 +22,10 @@ namespace(play) {
 			converted(spawn_entity, up: custom(prenetty_spawn_entity_1_3_2), down: custom(prenetty_spawn_entity_1_2_5));
 			converted(tile_entity_data, up: custom(prenetty_tile_entity_data_1_3_2), down: custom(prenetty_tile_entity_data_1_2_5));
 			converted(world_event, down: custom(prenetty_world_event_1_2_5));
+		};
+
+		updated(packet_block_action) {
+			added(blockId);
 		};
 
 		updated(packet_explosion) {
@@ -57,7 +61,7 @@ namespace(play) {
 			converted(login, up: drop, down: drop);
 			converted(respawn, up: custom(prenetty_respawn_server_1_3_2));
 			converted(set_protocol, up: custom(prenetty_set_protocol_1_3_2), down: custom(prenetty_set_protocol_1_2_5));
-			converted(abilities, up: custom(prenetty_abilities_server_1_3_2), down: custom(prenetty_abilities_server_1_2_5));
+			converted(abilities, up: custom(prenetty_abilities_server_1_3_2), down: (invulnerable: u8(./flags) % 2 != 0, flying: u8(./flags) / 2 % 2 != 0, canFly: u8(./flags) / 4 % 2 != 0, instantBuild: u8(./flags) / 8 % 2 != 0));
 		};
 	};
 };

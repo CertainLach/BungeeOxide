@@ -28,12 +28,12 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity_painting) {
-			converted(direction, up: custom(prenetty_painting_up_1_4_2), down: custom(prenetty_painting_down_1_3_2));
+			converted(direction, up: match(./direction) { 0 => 2; 2 => 0; $v => ./$v; }, down: match(./direction) { 0 => 2; 2 => 0; $v => ./$v; });
 			converted(title, down: custom(prenetty_painting_title_1_3_2));
 		};
 
 		updated(packet_map) {
-			converted(data, up: custom(prenetty_map_up_1_4_2), down: custom(prenetty_map_down_1_3_2));
+			hooked(data, up: custom(prenetty_map_icons), down: custom(prenetty_map_icons));
 		};
 
 		updated(packet_custom_payload) {
@@ -43,7 +43,7 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(legacy_server_list_ping, up: custom(prenetty_ping_up_1_4_2), down: custom(prenetty_ping_down_1_3_2));
+			converted(legacy_server_list_ping, up: 1, down: ());
 		};
 
 		updated(packet_settings) {

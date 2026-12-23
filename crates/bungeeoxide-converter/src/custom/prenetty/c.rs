@@ -359,49 +359,18 @@ pub fn prenetty_world_event_1_3_2(
 	)])
 }
 
-pub fn prenetty_painting_direction(direction: i32) -> i32 {
-	match direction {
-		0 => 2,
-		2 => 0,
-		d => d,
-	}
-}
-
-pub fn prenetty_painting_up_1_4_2(
-	p: &v1_3_2::play_to_client_packet_spawn_entity_painting::Ty,
+pub fn prenetty_map_icons(
+	data: &mut Vec<u8>,
+	_from: Version,
+	_to: Version,
 	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(prenetty_painting_direction(p.direction))
-}
-
-pub fn prenetty_painting_down_1_3_2(
-	p: &v1_4_2::play_to_client_packet_spawn_entity_painting::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(prenetty_painting_direction(p.direction))
-}
-
-fn swap_icons(mut data: Vec<u8>) -> Vec<u8> {
+) -> Result<()> {
 	if data.first() == Some(&1) {
 		for b in data[1..].chunks_mut(3) {
 			b[0] = b[0] << 4 | b[0] >> 4;
 		}
 	}
-	data
-}
-
-pub fn prenetty_map_up_1_4_2(
-	p: &v1_3_2::play_to_client_packet_map::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<u8>> {
-	Ok(swap_icons(p.data.clone()))
-}
-
-pub fn prenetty_map_down_1_3_2(
-	p: &v1_4_2::play_to_client_packet_map::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<u8>> {
-	Ok(swap_icons(p.data.clone()))
+	Ok(())
 }
 
 fn skip_slot(data: &[u8], at: &mut usize) -> Option<()> {
@@ -460,26 +429,6 @@ pub fn prenetty_custom_payload_down_1_3_2(
 		return Ok(p.data.clone());
 	}
 	Ok(trades(&p.data, true, false).unwrap_or_else(|| p.data.clone()))
-}
-
-pub fn prenetty_ping_up_1_4_2(
-	_p: v1_3_2::play_to_server_packet_legacy_server_list_ping::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<v1_4_2::play_to_server_packet::Ty>> {
-	Ok(vec![
-		v1_4_2::play_to_server_packet::Ty::LegacyServerListPing(1),
-	])
-}
-
-pub fn prenetty_ping_down_1_3_2(
-	_p: u8,
-	_cx: &mut Session,
-) -> Result<Vec<v1_3_2::play_to_server_packet::Ty>> {
-	Ok(vec![
-		v1_3_2::play_to_server_packet::Ty::LegacyServerListPing(
-			v1_3_2::play_to_server_packet_legacy_server_list_ping::Ty {},
-		),
-	])
 }
 
 pub fn prenetty_spawn_entity_item_1_4_7(
@@ -662,16 +611,6 @@ pub fn prenetty_map_chunk_bulk_1_4_5(
 	)])
 }
 
-pub fn prenetty_block_dig_1_4_5(
-	mut p: v1_4_7::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<v1_4_5::play_to_server_packet::Ty>> {
-	if p.status == 3 {
-		p.status = 4;
-	}
-	Ok(vec![v1_4_5::play_to_server_packet::Ty::BlockDig(p)])
-}
-
 pub fn prenetty_spawn_entity_1_5_1(
 	mut p: v1_4_7::play_to_client_packet_spawn_entity::Ty,
 	_cx: &mut Session,
@@ -768,7 +707,19 @@ mod tests {
 
 	#[test]
 	fn icons_swap_nibbles() {
-		assert_eq!(swap_icons(vec![1, 0x21, 5, 6]), vec![1, 0x12, 5, 6]);
-		assert_eq!(swap_icons(vec![0, 0x21]), vec![0, 0x21]);
+		for (data, expected) in [
+			([1, 0x21, 5, 6], [1, 0x12, 5, 6]),
+			([0, 0x21, 5, 6], [0, 0x21, 5, 6]),
+		] {
+			let mut data = data.to_vec();
+			prenetty_map_icons(
+				&mut data,
+				Version::V1_3_2,
+				Version::V1_4_2,
+				&mut Session::new(),
+			)
+			.unwrap();
+			assert_eq!(data, expected);
+		}
 	}
 }

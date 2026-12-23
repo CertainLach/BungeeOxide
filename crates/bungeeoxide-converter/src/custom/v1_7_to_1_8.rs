@@ -134,14 +134,6 @@ fn clamp16(v: i32) -> i16 {
 	v.clamp(i16::MIN as i32, i16::MAX as i32) as i16
 }
 
-pub fn legacy_position_from_iii_1_8(v: v1_7::position_iii::Ty, _cx: &mut Session) -> Result<Pos8> {
-	Ok(Pos8 {
-		x: v.x,
-		y: v.y as i16,
-		z: v.z,
-	})
-}
-
 pub fn legacy_position_from_ibi_1_8(v: v1_7::position_ibi::Ty, _cx: &mut Session) -> Result<Pos8> {
 	let y = if (v.x, v.y, v.z) == (-1, 255, -1) {
 		-1
@@ -155,14 +147,6 @@ pub fn legacy_position_from_isi_1_8(v: v1_7::position_isi::Ty, _cx: &mut Session
 	Ok(Pos8 {
 		x: v.x,
 		y: v.y,
-		z: v.z,
-	})
-}
-
-pub fn position_iii_1_7(v: Pos8, _cx: &mut Session) -> Result<v1_7::position_iii::Ty> {
-	Ok(v1_7::position_iii::Ty {
-		x: v.x,
-		y: v.y as i32,
 		z: v.z,
 	})
 }
@@ -191,13 +175,6 @@ pub fn chat_1_7(
 		return Ok(vec![]);
 	}
 	Ok(vec![Client7::Chat(text::chat_1_7(&p.message))])
-}
-
-pub fn legacy_chat_1_8(message: String, _cx: &mut Session) -> Result<Vec<Client8>> {
-	Ok(vec![Client8::Chat(v1_8::play_to_client_packet_chat::Ty {
-		message,
-		position: 0,
-	})])
 }
 
 pub fn entity_destroy_1_7(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client7>> {
@@ -1008,22 +985,6 @@ pub fn position_1_7(
 	)])
 }
 
-pub fn legacy_position_1_8(
-	p: v1_7::play_to_client_packet_position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	Ok(vec![Client8::Position(
-		v1_8::play_to_client_packet_position::Ty {
-			x: p.x,
-			y: p.y - EYES,
-			z: p.z,
-			yaw: p.yaw,
-			pitch: p.pitch,
-			flags: 0,
-		},
-	)])
-}
-
 fn moved(cx: &mut Session, x: f64, y: f64, z: f64, on_ground: bool) {
 	let me = &mut state(cx).player;
 	if y != -999.0 {
@@ -1166,19 +1127,14 @@ fn closed(cx: &mut Session, window: u8) {
 	st.cook.remove(&window);
 }
 
-pub fn close_window_1_7(window: u8, cx: &mut Session) -> Result<Vec<Client7>> {
-	closed(cx, window);
-	Ok(vec![Client7::CloseWindow(window)])
-}
-
-pub fn legacy_close_window_1_8(window: u8, cx: &mut Session) -> Result<Vec<Client8>> {
-	closed(cx, window);
-	Ok(vec![Client8::CloseWindow(window)])
-}
-
-pub fn legacy_close_window_server_1_8(window: u8, cx: &mut Session) -> Result<Vec<Server8>> {
-	closed(cx, window);
-	Ok(vec![Server8::CloseWindow(window)])
+pub fn legacy_forget_window(
+	window: &mut u8,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	closed(cx, *window);
+	Ok(())
 }
 
 fn window(cx: &mut Session, id: i8) -> Option<u8> {
@@ -1430,34 +1386,6 @@ pub fn scoreboard_objective_1_7(
 	)])
 }
 
-pub fn legacy_scoreboard_objective_1_8(
-	p: v1_7::play_to_client_packet_scoreboard_objective::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client8>> {
-	use v1_8::play_to_client_packet_scoreboard_objective_action::Ty as A;
-	let action = match p.action {
-		0 => A::V0(
-			v1_8::play_to_client_packet_scoreboard_objective_action_v0::Ty {
-				display_text: p.display_text,
-				r#type: "integer".to_owned(),
-			},
-		),
-		2 => A::V2(
-			v1_8::play_to_client_packet_scoreboard_objective_action_v2::Ty {
-				display_text: p.display_text,
-				r#type: "integer".to_owned(),
-			},
-		),
-		t => A::Default(t),
-	};
-	Ok(vec![Client8::ScoreboardObjective(
-		v1_8::play_to_client_packet_scoreboard_objective::Ty {
-			name: p.name,
-			action,
-		},
-	)])
-}
-
 pub fn scoreboard_score_1_7(
 	p: v1_8::play_to_client_packet_scoreboard_score::Ty,
 	_cx: &mut Session,
@@ -1668,18 +1596,6 @@ pub fn legacy_arm_animation_1_8(
 	})
 }
 
-pub fn arm_animation_1_7(
-	_p: v1_8::play_to_server_packet_arm_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server7>> {
-	Ok(vec![Server7::ArmAnimation(
-		v1_7::play_to_server_packet_arm_animation::Ty {
-			entity_id: 0,
-			animation: 1,
-		},
-	)])
-}
-
 pub fn legacy_window_click_1_8(
 	p: v1_7::play_to_server_packet_window_click::Ty,
 	cx: &mut Session,
@@ -1722,45 +1638,6 @@ pub fn window_click_1_7(
 			item: item::down(p.item)?,
 		},
 	)])
-}
-
-pub fn legacy_dig_face_1_8(
-	src: &v1_7::play_to_server_packet_block_dig::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(if (0..=5).contains(&src.face) {
-		src.face
-	} else {
-		0
-	})
-}
-
-pub fn show_cape_1_7(
-	src: &v1_8::play_to_server_packet_settings::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(src.skin_parts & 1 != 0)
-}
-
-pub fn legacy_steer_flags_1_8(
-	src: &v1_7::play_to_server_packet_steer_vehicle::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(src.jump as u8 | (src.unmount as u8) << 1)
-}
-
-pub fn steer_jump_1_7(
-	src: &v1_8::play_to_server_packet_steer_vehicle::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(src.jump & 1 != 0)
-}
-
-pub fn steer_unmount_1_7(
-	src: &v1_8::play_to_server_packet_steer_vehicle::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(src.jump & 2 != 0)
 }
 
 pub fn effect_duration_1_7(

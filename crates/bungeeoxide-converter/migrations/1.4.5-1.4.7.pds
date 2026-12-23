@@ -21,7 +21,7 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(block_dig, down: custom(prenetty_block_dig_1_4_5));
+			converted(block_dig, down: (status: match(./status) { 3 => 4; $v => ./$v; }, location: ./location, face: ./face));
 		};
 	};
 };
