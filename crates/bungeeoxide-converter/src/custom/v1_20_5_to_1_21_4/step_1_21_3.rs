@@ -1224,6 +1224,7 @@ struct Recipes {
 	book: BTreeMap<i32, (usize, RecipeA)>,
 	settings: [bool; 8],
 	spent: usize,
+	pending: Vec<String>,
 }
 
 fn plain(item: i32, count: i32) -> a::slot::Ty {
@@ -1411,11 +1412,11 @@ fn all_recipes(cx: &mut Session) -> ClientA {
 	)
 }
 
-fn unlock(
-	cx: &mut Session,
-	recipes: Vec<String>,
-	action: a::play_to_client_packet_unlock_recipes_recipes2::Ty,
-) -> ClientA {
+type Action = a::play_to_client_packet_unlock_recipes_recipes2::Ty;
+const UNLOCK: Action = Action::Default(1);
+const LOCK: Action = Action::Default(2);
+
+fn unlock(cx: &mut Session, recipes: Vec<String>, action: Action) -> ClientA {
 	let s = cx.state::<Recipes>().settings;
 	ClientA::UnlockRecipes(a::play_to_client_packet_unlock_recipes::Ty {
 		crafting_book_open: s[0],
@@ -1472,7 +1473,9 @@ pub fn tricky_recipe_book_add_down_1_21_1(
 	let recipes = cx.state::<Recipes>();
 	if p.replace {
 		recipes.book.clear();
+		recipes.pending.clear();
 	}
+	let mut changed = !recipes.pending.is_empty();
 	recipes.spent = recipes.stonecutter.0 + recipes.book.values().map(|(n, _)| n).sum::<usize>();
 	let mut added = Vec::new();
 	let mut highlighted = Vec::new();
@@ -1489,41 +1492,44 @@ pub fn tricky_recipe_book_add_down_1_21_1(
 		}
 		let recipes = cx.state::<Recipes>();
 		let items = recipes.spent - before;
+		changed |= recipes.book.get(&id).is_none_or(|(_, old)| *old != recipe);
 		if let Some((old, _)) = recipes.book.insert(id, (items, recipe)) {
 			recipes.spent -= old;
 		}
 	}
-	let action = match p.replace {
-		true => {
-			added = cx
-				.state::<Recipes>()
-				.book
-				.values()
-				.map(|(_, r)| r.name.clone())
-				.collect();
-			a::play_to_client_packet_unlock_recipes_recipes2::Ty::V0(highlighted)
+	let listed = cx.client_version().is_none_or(|v| v >= Version::V1_13);
+	if !p.replace {
+		if changed && listed {
+			cx.state::<Recipes>().pending.extend(added);
+			return Ok(vec![]);
 		}
-		false => a::play_to_client_packet_unlock_recipes_recipes2::Ty::Default(1),
-	};
-	let unlocked = unlock(cx, added, action);
-	Ok(
-		match cx.client_version().is_some_and(|v| v < Version::V1_13) {
-			true => vec![unlocked],
-			false => vec![all_recipes(cx), unlocked],
-		},
-	)
+		return Ok(vec![unlock(cx, added, UNLOCK)]);
+	}
+	let known = cx.state::<Recipes>().book.values();
+	let known = known.map(|(_, r)| r.name.clone()).collect();
+	let unlocked = unlock(cx, known, Action::V0(highlighted));
+	Ok(match listed {
+		true => vec![all_recipes(cx), unlocked],
+		false => vec![unlocked],
+	})
+}
+
+pub fn tricky_pending_recipes_1_21_1<T>(_p: T, cx: &mut Session) -> Result<Vec<ClientA>> {
+	let pending = std::mem::take(&mut cx.state::<Recipes>().pending);
+	Ok(match pending.is_empty() {
+		true => vec![],
+		false => vec![all_recipes(cx), unlock(cx, pending, UNLOCK)],
+	})
 }
 
 pub fn tricky_recipe_book_remove_down_1_21_1(
 	p: Vec<i32>,
 	cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
-	let names = p.iter().map(|i| format!("minecraft:{i}")).collect();
-	Ok(vec![unlock(
-		cx,
-		names,
-		a::play_to_client_packet_unlock_recipes_recipes2::Ty::Default(2),
-	)])
+	let names: Vec<_> = p.iter().map(|i| format!("minecraft:{i}")).collect();
+	let recipes = cx.state::<Recipes>();
+	recipes.pending.retain(|name| !names.contains(name));
+	Ok(vec![unlock(cx, names, LOCK)])
 }
 
 pub fn tricky_recipe_book_settings_down_1_21_1(

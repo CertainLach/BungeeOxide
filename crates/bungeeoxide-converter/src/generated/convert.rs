@@ -9179,7 +9179,7 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(24, 28, 24),
 			(31, 31, 31),
 			(34, 35, 33),
-			(37, 39, 36),
+			(37, 38, 36),
 			(43, 43, 42),
 			(47, 48, 46),
 			(50, 52, 48),
@@ -11047,7 +11047,6 @@ pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u3
 			(29, 29, 2),
 			(30, 30, 2),
 			(45, 44, 2),
-			(53, 51, 2),
 			(59, 57, 2),
 			(62, 60, 2),
 			(75, 70, 2),
@@ -188652,7 +188651,13 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet_4659(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::InitializeWorldBorder(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::KeepAlive(p) => {
-			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::KeepAlive(p)]
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(*_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::KeepAlive(*_0));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::MapChunk(p) => vec![
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::MapChunk(
@@ -188704,7 +188709,13 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet_4659(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenBook(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::OpenWindow(p) => {
-			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenWindow(p)]
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(_0.clone(), cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenWindow(_0.clone()));
+				items
+			}
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::OpenSignEntity(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenSignEntity(p)]
@@ -188877,11 +188888,17 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet_4659(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetTitleSubtitle(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetTitleSubtitle(p)]
 		}
-		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::UpdateTime(p) => vec![
-			::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::UpdateTime(
-				down_v1_21_1_1_21_3_v1_4_2_play_toClient_packet_update_time_4779(p, cx)?,
-			),
-		],
+		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::UpdateTime(p) => {
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(_0.clone(), cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::UpdateTime(
+					down_v1_21_1_1_21_3_v1_4_2_play_toClient_packet_update_time_4779(_0.clone(), cx)?,
+				));
+				items
+			}
+		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SetTitleText(p) => {
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetTitleText(p)]
 		}

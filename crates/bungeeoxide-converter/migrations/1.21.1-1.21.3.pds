@@ -119,6 +119,9 @@ namespace(play) {
 			added(sync_entity_position, down: (entity_teleport: (entityId: ./entityId, x: ./x, y: ./y, z: ./z, yaw: i8(i32(floor(./yaw * 256.0 / 360.0))), pitch: i8(i32(floor(./pitch * 256.0 / 360.0))), onGround: ./onGround)));
 			removed(unlock_recipes, up: drop);
 			converted(declare_recipes, up: custom(tricky_declare_recipes_1_21_3), down: custom(tricky_declare_recipes_down_1_21_1));
+			converted(update_time, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
+			converted(keep_alive, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
+			converted(open_window, down: [custom(tricky_pending_recipes_1_21_1), converted(self)]);
 			converted(tags, up: custom(tricky_play_tags_1_21_3), down: custom(tricky_play_tags_down_1_21_1));
 			converted(set_slot, up: custom(tricky_set_slot_1_21_3), down: custom(tricky_set_slot_down_1_21_1));
 			converted(window_items, up: custom(tricky_window_items_1_21_3), down: custom(tricky_window_items_down_1_21_1));

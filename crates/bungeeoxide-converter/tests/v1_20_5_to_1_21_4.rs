@@ -2166,6 +2166,42 @@ fn world_and_recipes_going_down() {
 	assert!(
 		matches!(&u.recipes2, a::play_to_client_packet_unlock_recipes_recipes2::Ty::V0(h) if h == &u.recipes1)
 	);
+	let unlock = |ids: &[i32]| {
+		let entries = ids
+			.iter()
+			.map(|id| entry(*id, S::ItemStack(item_d("oak_planks", vec![]))))
+			.collect();
+		C::RecipeBookAdd(d::play_to_client_packet_recipe_book_add::Ty {
+			entries,
+			replace: false,
+		})
+	};
+	assert!(client_down(&unlock(&[9]), &mut cx).is_empty());
+	assert!(client_down(&unlock(&[10]), &mut cx).is_empty());
+	let time = C::UpdateTime(d::play_to_client_packet_update_time::Ty {
+		age: 20,
+		time: 20,
+		tick_day_time: true,
+	});
+	let out = client_down(&time, &mut cx);
+	let [A::DeclareRecipes(r), A::UnlockRecipes(u), A::UpdateTime(_)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	assert_eq!(
+		(r.len(), &u.recipes1[..]),
+		(
+			4,
+			&["minecraft:9".to_owned(), "minecraft:10".to_owned()][..]
+		)
+	);
+	assert!(matches!(
+		client_down(&time, &mut cx).as_slice(),
+		[A::UpdateTime(_)]
+	));
+	assert!(matches!(
+		client_down(&unlock(&[9]), &mut cx).as_slice(),
+		[A::UnlockRecipes(_)]
+	));
 	let request = a::play_to_server_packet::Ty::CraftRecipeRequest(
 		a::play_to_server_packet_craft_recipe_request::Ty {
 			window_id: 1,
