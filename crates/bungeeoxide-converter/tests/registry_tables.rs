@@ -15,14 +15,19 @@ fn generated_registries_agree_with_the_tables() {
 		(RegistryKey::Enchantment, "enchantments"),
 		(RegistryKey::WorldgenBiome, "biomes"),
 	];
-	assert_eq!(kinds.len(), RegistryKey::ALL.len());
+	for key in RegistryKey::ALL {
+		let sent = Version::ALL.iter().any(|v| key.contents(*v).is_some());
+		assert!(sent || kinds.iter().any(|(k, _)| k == key), "{key:?}");
+	}
 	for (key, kind) in kinds {
 		let versions: Vec<Version> = Version::ALL
 			.iter()
 			.copied()
 			.filter(|v| {
 				let numeric = matches!(key, RegistryKey::Block | RegistryKey::Item);
-				key.list(*v).is_some() && !(numeric && *v < Version::V1_13)
+				key.list(*v).is_some()
+					&& key.contents(*v).is_none()
+					&& !(numeric && *v < Version::V1_13)
 			})
 			.collect();
 		for from in &versions {

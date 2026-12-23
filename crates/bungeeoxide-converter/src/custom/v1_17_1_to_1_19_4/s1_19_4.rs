@@ -61,23 +61,6 @@ pub fn caves_heightmap_parser_down_1_19_3(_p: (), _cx: &mut Session) -> Result<P
 	))
 }
 
-fn registry_id(version: V, registry: &str, name: &str) -> Option<i32> {
-	let Payload::Compound(reg) = vanilla_registry(version, registry)? else {
-		return None;
-	};
-	let Some(Payload::List(List {
-		items: ListItems::Compound(list),
-		..
-	})) = reg.field("value")
-	else {
-		return None;
-	};
-	let e = list
-		.iter()
-		.find(|e| e.field("name").and_then(Payload::as_str) == Some(name))?;
-	e.field("id").and_then(Payload::as_i64).map(|i| i as i32)
-}
-
 fn damage_type(status: i8) -> Option<&'static str> {
 	Some(match status {
 		2 | 44 => "minecraft:generic",
@@ -93,8 +76,7 @@ pub fn caves_entity_status_up_1_19_4(
 	p: v1_19_3::play_to_client_packet_entity_status::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client194>> {
-	let Some(ty) =
-		damage_type(p.entity_status).and_then(|n| registry_id(NEW, "minecraft:damage_type", n))
+	let Some(ty) = damage_type(p.entity_status).and_then(|n| RegistryKey::DamageType.id_of(NEW, n))
 	else {
 		return Ok(vec![Client194::EntityStatus(p)]);
 	};

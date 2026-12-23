@@ -21,7 +21,6 @@ use bungeeoxide_converter::{
 	CONFIGURATION, PROTOCOLS, Root, STACK_BUDGET, Session, convert, reachable, version_of,
 };
 use futures::{SinkExt, StreamExt};
-use serde_json::Value;
 use tokio::net::{TcpListener, TcpStream};
 use tokio_util::codec::Framed;
 use tracing::{info, warn};
@@ -176,19 +175,15 @@ fn join_target(host: &str, port: i32) -> String {
 fn dimension_types() -> &'static [String] {
 	static TYPES: OnceLock<Vec<String>> = OnceLock::new();
 	TYPES.get_or_init(|| {
-		bungeeoxide_converter::registry::login_packet(PIVOT)
-			.and_then(|text| serde_json::from_str::<Value>(text).ok())
-			.and_then(|login| {
-				let entries =
-					login["dimensionCodec"]["minecraft:dimension_type"]["entries"].as_array()?;
-				Some(
-					entries
-						.iter()
-						.filter_map(|e| e["key"].as_str().map(str::to_owned))
-						.collect::<Vec<_>>(),
-				)
+		bungeeoxide_converter::registry::synced::vanilla(PIVOT)
+			.iter()
+			.find(|r| r.id == "minecraft:dimension_type")
+			.map(|r| {
+				r.entries
+					.iter()
+					.map(|(key, _)| key.clone())
+					.collect::<Vec<_>>()
 			})
-			.filter(|types| !types.is_empty())
 			.unwrap_or_else(|| {
 				[
 					"minecraft:overworld",

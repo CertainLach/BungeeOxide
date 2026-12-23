@@ -149,18 +149,12 @@ const SLOTS: &[&str] = &[
 ];
 
 fn vanilla_keys(registry: &str) -> Vec<String> {
-	super::codec::login(NEW)
-		.ok()
-		.and_then(|v| {
-			v["dimensionCodec"][format!("minecraft:{registry}").as_str()]["entries"]
-				.as_array()
-				.map(|a| {
-					a.iter()
-						.filter_map(|e| e["key"].as_str().map(str::to_owned))
-						.collect()
-				})
-		})
-		.unwrap_or_default()
+	crate::registry::synced::vanilla(NEW)
+		.iter()
+		.filter(|r| r.id == format!("minecraft:{registry}"))
+		.flat_map(|r| &r.entries)
+		.map(|(key, _)| key.clone())
+		.collect()
 }
 
 pub fn banner_patterns() -> &'static [String] {

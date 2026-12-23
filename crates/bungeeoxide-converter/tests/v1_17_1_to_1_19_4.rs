@@ -1451,12 +1451,8 @@ mod chain {
 mod padded_chunks {
 	use super::*;
 	use bungeeoxide_converter::generated::convert::{v1_8, v1_12_2, v1_18_2, v1_19_2};
-	use bungeeoxide_converter::registry;
-	use serde_json::Value;
 
 	fn login() -> Vec<u8> {
-		let v: Value =
-			serde_json::from_str(registry::login_packet(Version::V1_19_2).unwrap()).unwrap();
 		let login =
 			v1_19_2::play_to_client_packet::Ty::Login(v1_19_2::play_to_client_packet_login::Ty {
 				entity_id: 1,
@@ -1466,7 +1462,7 @@ mod padded_chunks {
 				world_names: vec!["minecraft:overworld".into()],
 				dimension_codec: named(
 					"",
-					bungeeoxide_nbt::json::typed::read(&v["dimensionCodec"]).unwrap(),
+					bungeeoxide_converter::registry::synced::codec(Version::V1_19_2).unwrap(),
 				),
 				world_type: "minecraft:overworld".into(),
 				world_name: "minecraft:overworld".into(),

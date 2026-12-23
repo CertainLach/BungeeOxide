@@ -919,9 +919,6 @@ fn tall_worlds_every_target() {
 macro_rules! vanilla_login {
 	($m:ident, $version:expr_2021) => {{
 		use bungeeoxide_converter::generated::convert::$m as m;
-		let v: serde_json::Value =
-			serde_json::from_str(bungeeoxide_converter::registry::login_packet($version).unwrap())
-				.unwrap();
 		let login = m::play_to_client_packet::Ty::Login(m::play_to_client_packet_login::Ty {
 			entity_id: 1,
 			is_hardcore: false,
@@ -930,7 +927,7 @@ macro_rules! vanilla_login {
 			world_names: vec!["minecraft:overworld".into()],
 			dimension_codec: bungeeoxide_nbt::Entry::new(
 				"",
-				bungeeoxide_nbt::json::typed::read(&v["dimensionCodec"]).unwrap(),
+				bungeeoxide_converter::registry::synced::codec($version).unwrap(),
 			),
 			world_type: "minecraft:overworld".into(),
 			world_name: "minecraft:overworld".into(),

@@ -5,7 +5,7 @@ use bungeeoxide_converter::generated::convert::v1_21_5::{
 };
 use bungeeoxide_converter::generated::convert::{v1_21_9, v1_21_11, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::registry::session::vanilla;
+use bungeeoxide_converter::registry::synced::vanilla;
 use bungeeoxide_converter::{Root, Session, Version, convert};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::BTreeSet;

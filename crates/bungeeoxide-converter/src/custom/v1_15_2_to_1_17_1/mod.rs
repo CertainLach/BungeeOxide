@@ -114,9 +114,10 @@ fn codec(version: Version) -> Result<::bungeeoxide_nbt::Entry> {
 		.lock()
 		.expect("codec cache poisoned");
 	let codec = cache.entry(version).or_insert_with(|| {
-		let json: serde_json::Value =
-			serde_json::from_str(registry::login_packet(version)?).ok()?;
-		::bungeeoxide_nbt::json::typed::entry(json.get("dimensionCodec")?)
+		Some(::bungeeoxide_nbt::Entry::new(
+			"",
+			registry::synced::codec(version)?,
+		))
 	});
 	match codec {
 		Some(c) => Ok(c.clone()),

@@ -1,9 +1,9 @@
+use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::{
 	Root, Version, convert, v1_8, v1_12_2, v1_18_2, v1_19, v1_19_2, v1_19_4,
 };
 use bungeeoxide_converter::languages::{self, Languages, Piece, pieces};
 use bungeeoxide_converter::pds::{Input, Output};
-use bungeeoxide_converter::{Session, registry};
 use bungeeoxide_nbt::{CompoundVecExt, Entry, List, ListItems, Payload};
 use serde_json::{Value, json};
 
@@ -238,8 +238,7 @@ fn registry_of(elements: Vec<(&str, Vec<Entry>)>) -> Payload {
 }
 
 fn codec(version: Version, chat_types: Payload) -> Entry {
-	let v: Value = serde_json::from_str(registry::login_packet(version).unwrap()).unwrap();
-	let mut root = bungeeoxide_nbt::json::typed::read(&v["dimensionCodec"])
+	let mut root = bungeeoxide_converter::registry::synced::codec(version)
 		.unwrap()
 		.into_compound()
 		.unwrap();

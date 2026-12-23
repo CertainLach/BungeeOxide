@@ -8,6 +8,7 @@ mod files;
 mod keys;
 pub(crate) mod numeric;
 pub mod session;
+pub mod synced;
 
 use crate::generated::convert::{RegistryKey, States, Version};
 
@@ -444,10 +445,6 @@ pub fn entity_category(version: Version, entity: u32) -> Option<&'static str> {
 		.get(&entity)?
 		.first()
 		.map(String::as_str)
-}
-
-pub fn login_packet(version: Version) -> Option<&'static str> {
-	data(version, "loginPacket", "json")
 }
 
 fn table(

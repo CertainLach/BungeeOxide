@@ -9,7 +9,7 @@ use crate::Session;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
 use crate::pds::{Input, Output};
-use crate::registry::{self, session::vanilla};
+use crate::registry::{self, synced::vanilla};
 
 mod chunk;
 mod step_1_21_1;

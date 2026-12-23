@@ -535,13 +535,10 @@ fn registry_entries<'a>(codec: &'a mut Entry, name: &str) -> Option<&'a mut Vec<
 		.compounds_mut("value")
 }
 
-fn vanilla_registry(version: V, name: &str) -> Option<Payload> {
-	let json: serde_json::Value = serde_json::from_str(registry::login_packet(version)?).ok()?;
-	bungeeoxide_nbt::json::typed::read(json.get("dimensionCodec")?.get("value")?.get(name)?)
-}
-
 fn put_registry(codec: &mut Entry, version: V, name: &str) -> Result<()> {
-	let Some(reg) = vanilla_registry(version, name) else {
+	let reg = RegistryKey::of(name.trim_start_matches("minecraft:"))
+		.and_then(|key| registry::synced::registry(version, key));
+	let Some(reg) = reg else {
 		return unconvertible(format!("no vanilla {name} registry for {}", version.name()));
 	};
 	let Payload::Compound(root) = &mut codec.value else {

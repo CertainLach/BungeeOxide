@@ -5,7 +5,7 @@ use crate::custom::ids::EntityType;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
 use crate::generated::convert::{RegistryKey, Root, Version, step};
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::registry::session::vanilla;
+use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::Payload;
 
 #[derive(Default)]

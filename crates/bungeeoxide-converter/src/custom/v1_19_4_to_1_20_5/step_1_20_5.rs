@@ -8,7 +8,7 @@ use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::registry;
+use crate::registry::{self, synced::vanilla};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
 
 const OLD: Version = Version::V1_20_3;
@@ -497,24 +497,12 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 	)])
 }
 
-fn vanilla_registries() -> Result<serde_json::Value> {
-	Ok(super::codec::login(NEW)?["dimensionCodec"].clone())
-}
-
-fn vanilla_entries(registry: &serde_json::Value) -> Vec<(String, Payload)> {
-	registry["entries"]
-		.as_array()
-		.map(|a| {
-			a.iter()
-				.filter_map(|e| {
-					Some((
-						e["key"].as_str()?.to_owned(),
-						bungeeoxide_nbt::json::typed::read(&e["value"])?,
-					))
-				})
-				.collect()
-		})
-		.unwrap_or_default()
+fn vanilla_entries(id: &str) -> impl Iterator<Item = (String, Payload)> + '_ {
+	vanilla(NEW)
+		.iter()
+		.filter(move |r| r.id == id)
+		.flat_map(|r| &r.entries)
+		.map(|(key, value)| (key.clone(), value.value.clone()))
 }
 
 const PARTICLE_KEYS: &[(&[&str], &str, &str)] = &[
@@ -613,15 +601,9 @@ fn registry_packet(id: &str, entries: Vec<(String, Payload)>) -> Config {
 }
 
 fn vanilla_keys(registry: &str) -> Vec<String> {
-	vanilla_registries()
-		.ok()
-		.map(|v| {
-			vanilla_entries(&v[format!("minecraft:{registry}").as_str()])
-				.into_iter()
-				.map(|(k, _)| k)
-				.collect()
-		})
-		.unwrap_or_default()
+	vanilla_entries(&format!("minecraft:{registry}"))
+		.map(|(key, _)| key)
+		.collect()
 }
 
 fn dimension_names(cx: &mut Session) -> Vec<String> {
@@ -637,7 +619,6 @@ pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Re
 	let Payload::Compound(root) = codec.value else {
 		return unconvertible("registry data is not a compound");
 	};
-	let vanilla = vanilla_registries()?;
 	let mut out = vec![Config::SelectKnownPacks(vec![])];
 	let mut seen = Vec::new();
 	for registry in root {
@@ -664,7 +645,7 @@ pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Re
 		let mut entries: Vec<(String, Payload)> =
 			entries.into_iter().map(|(_, n, e)| (n, e)).collect();
 		if short == "damage_type" {
-			for (key, value) in vanilla_entries(&vanilla["minecraft:damage_type"]) {
+			for (key, value) in vanilla_entries("minecraft:damage_type") {
 				if !entries.iter().any(|(k, _)| strip(k) == strip(&key)) {
 					entries.push((key, value));
 				}
@@ -674,11 +655,12 @@ pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Re
 		seen.push(short);
 		out.push(registry_packet(&id, entries));
 	}
-	if let Some(registries) = vanilla.as_object() {
-		for (id, registry) in registries {
-			if !seen.iter().any(|s| s == strip(id)) {
-				out.push(registry_packet(id, vanilla_entries(registry)));
-			}
+	for registry in vanilla(NEW) {
+		if !seen.iter().any(|s| s == strip(&registry.id)) {
+			out.push(registry_packet(
+				&registry.id,
+				vanilla_entries(&registry.id).collect(),
+			));
 		}
 	}
 	Ok(out)
@@ -688,8 +670,7 @@ pub fn trails_registry_data_1_20_5_to_1_20_3(
 	p: new::configuration_to_client_packet_registry_data::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ConfigOld>> {
-	let vanilla = vanilla_registries()?;
-	let fallback = vanilla_entries(&vanilla[p.id.as_str()]);
+	let fallback: Vec<(String, Payload)> = vanilla_entries(&p.id).collect();
 	let short = strip(&p.id).to_owned();
 	remember(
 		cx,

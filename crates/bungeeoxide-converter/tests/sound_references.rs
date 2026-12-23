@@ -143,18 +143,12 @@ fn vanilla_registries_name_only_known_sounds() {
 	let versions = Version::span(Version::V1_21_1..);
 	let mut checked = 0;
 	for &from in versions {
-		let login: serde_json::Value =
-			serde_json::from_str(registry::login_packet(from).unwrap()).unwrap();
-		for (id, r) in login["dimensionCodec"].as_object().unwrap() {
-			let Some(list) = r["entries"].as_array() else {
-				continue;
-			};
-			let entries: Vec<(String, Payload)> = list
+		for r in registry::synced::vanilla(from) {
+			let id = &r.id;
+			let entries: Vec<(String, Payload)> = r
+				.entries
 				.iter()
-				.filter_map(|e| {
-					let value = bungeeoxide_nbt::json::typed::read(e.get("value")?)?;
-					Some((e["key"].as_str()?.to_owned(), value))
-				})
+				.map(|(key, value)| (key.clone(), value.value.clone()))
 				.collect();
 			if entries.is_empty() {
 				continue;

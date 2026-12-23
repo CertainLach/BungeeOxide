@@ -35,10 +35,9 @@ fn entry(name: &str, value: Payload) -> Entry {
 }
 
 fn vanilla_codec(version: Version) -> Entry {
-	let v: Value = serde_json::from_str(registry::login_packet(version).unwrap()).unwrap();
 	entry(
 		"",
-		bungeeoxide_nbt::json::typed::read(&v["dimensionCodec"]).unwrap(),
+		bungeeoxide_converter::registry::synced::codec(version).unwrap(),
 	)
 }
 

@@ -7,7 +7,7 @@ use super::localize::{component, localize};
 use crate::Session;
 use crate::generated::convert::Version;
 use crate::pds::convert::Result;
-use crate::registry;
+use crate::registry::synced;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Parameter {
@@ -148,8 +148,7 @@ fn from_codec(codec: &Payload) -> Option<HashMap<i32, ChatType>> {
 }
 
 fn vanilla(version: Version) -> HashMap<i32, ChatType> {
-	let json = registry::login_packet(version).and_then(|t| serde_json::from_str::<Value>(t).ok());
-	json.and_then(|j| bungeeoxide_nbt::json::typed::read(j.get("dimensionCodec")?))
+	synced::codec(version)
 		.and_then(|c| from_codec(&c))
 		.unwrap_or_default()
 }

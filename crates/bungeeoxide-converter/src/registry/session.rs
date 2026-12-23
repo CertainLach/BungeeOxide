@@ -1,45 +1,8 @@
-use super::{login_packet, remap_state, strip};
+use super::synced::vanilla;
+use super::{remap_state, strip};
 use crate::generated::convert::{Registry as Generated, RegistryKey, Version};
 use bungeeoxide_nbt::Tag;
-use serde_json::Value;
 use std::collections::HashMap;
-use std::sync::{LazyLock, OnceLock};
-
-pub struct Vanilla {
-	pub id: String,
-	pub entries: Vec<(String, Tag)>,
-}
-
-static VANILLA: LazyLock<Vec<OnceLock<Vec<Vanilla>>>> =
-	LazyLock::new(|| Version::ALL.iter().map(|_| OnceLock::new()).collect());
-
-pub fn vanilla(version: Version) -> &'static [Vanilla] {
-	VANILLA[version.index()].get_or_init(|| {
-		let parsed = login_packet(version).and_then(|t| serde_json::from_str::<Value>(t).ok());
-		let codec = parsed
-			.as_ref()
-			.and_then(|j| j.get("dimensionCodec")?.as_object().cloned())
-			.unwrap_or_default();
-		codec
-			.iter()
-			.filter_map(|(id, reg)| {
-				let entries = reg
-					.get("entries")?
-					.as_array()?
-					.iter()
-					.filter_map(|e| {
-						let value = bungeeoxide_nbt::json::typed::read(e.get("value")?)?;
-						Some((e.get("key")?.as_str()?.to_owned(), Tag::new(value)))
-					})
-					.collect();
-				Some(Vanilla {
-					id: id.clone(),
-					entries,
-				})
-			})
-			.collect()
-	})
-}
 
 fn generated(version: Version, registry: &str) -> Option<&'static Generated> {
 	RegistryKey::of(strip(registry))?.list(version)
@@ -89,10 +52,7 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return Some(list.entries.len());
 		}
-		if let Some(list) = generated(version, registry) {
-			return Some(list.len());
-		}
-		Some(synced(version, registry)?.entries.len())
+		Some(generated(version, registry)?.len())
 	}
 
 	pub fn name(&self, version: Version, registry: &str, id: i32) -> Option<&str> {
@@ -100,13 +60,7 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return list.entries.get(index).map(|(name, _)| name.as_str());
 		}
-		if let Some(list) = generated(version, registry) {
-			return list.name(id as u32);
-		}
-		synced(version, registry)?
-			.entries
-			.get(index)
-			.map(|(name, _)| strip(name))
+		generated(version, registry)?.name(id as u32)
 	}
 
 	pub fn id(&self, version: Version, registry: &str, name: &str) -> Option<i32> {
@@ -114,31 +68,22 @@ impl Registries {
 		if let Some(list) = self.list(version, registry) {
 			return list.ids.get(name).copied();
 		}
-		if let Some(list) = generated(version, registry) {
-			return list.id(name).map(|id| id as i32);
-		}
-		synced(version, registry)?
-			.entries
-			.iter()
-			.position(|(n, _)| strip(n) == name)
-			.map(|i| i as i32)
+		generated(version, registry)?.id(name).map(|id| id as i32)
 	}
 
 	pub fn value(&self, version: Version, registry: &str, id: i32) -> Option<&Tag> {
-		let index = usize::try_from(id).ok()?;
-		let name = match self.list(version, registry) {
-			Some(list) => match list.entries.get(index)? {
-				(_, Some(value)) => return Some(value),
-				(name, None) => Some(name.as_str()),
-			},
-			None => None,
-		};
-		let list = synced(version, registry)?;
-		match name {
-			Some(name) => list.entries.iter().find(|(n, _)| strip(n) == name),
-			None => list.entries.get(index),
+		if let Some(list) = self.list(version, registry)
+			&& let (_, Some(value)) = list.entries.get(usize::try_from(id).ok()?)?
+		{
+			return Some(value);
 		}
-		.map(|(_, value)| value)
+		let name = self.name(version, registry, id)?;
+		let entries = &vanilla(version)
+			.iter()
+			.find(|r| strip(&r.id) == strip(registry))?
+			.entries;
+		let (_, value) = entries.iter().find(|(n, _)| strip(n) == name)?;
+		Some(value)
 	}
 
 	pub fn remap(&self, registry: &str, from: Version, to: Version, id: i32) -> Option<i32> {
@@ -146,8 +91,10 @@ impl Registries {
 			&& let (Some(old), Some(new)) = (key.list(from), key.list(to))
 		{
 			if !self.learned(from, registry) && !self.learned(to, registry) {
-				let id = key.remap(from, to, u32::try_from(id).ok()?)?;
-				return Some(id as i32);
+				let found = key.remap(from, to, u32::try_from(id).ok()?);
+				if let Some(id) = found {
+					return Some(id as i32);
+				}
 			}
 			let name = self.name(from, registry, id)?;
 			return self.id(to, registry, name).or_else(|| {
@@ -161,12 +108,6 @@ impl Registries {
 	pub fn remap_state(&self, from: Version, to: Version, id: i32) -> i32 {
 		remap_state(from, to, id.max(0) as u32) as i32
 	}
-}
-
-fn synced(version: Version, registry: &str) -> Option<&'static Vanilla> {
-	vanilla(version)
-		.iter()
-		.find(|r| strip(&r.id) == strip(registry))
 }
 
 #[cfg(test)]
@@ -214,6 +155,19 @@ mod tests {
 		] {
 			assert_eq!(r.len(version, registry), len, "{registry} of {version}");
 		}
+	}
+
+	#[test]
+	fn vanilla_lists_the_server_sends_match_by_name() {
+		let r = Registries::default();
+		let id = |v, name| r.id(v, "enchantment", name).unwrap();
+		let (old, new) = (Version::V1_21_9, Version::V1_21_11);
+		assert_ne!(id(old, "mending"), id(new, "mending"));
+		assert_eq!(
+			r.remap("enchantment", new, old, id(new, "mending")),
+			Some(id(old, "mending"))
+		);
+		assert_eq!(r.remap("enchantment", new, old, id(new, "lunge")), None);
 	}
 
 	#[test]
