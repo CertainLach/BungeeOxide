@@ -133,6 +133,7 @@ pub struct Legacy {
 	pub cipher: Option<(Cfb8, Cfb8)>,
 	pub plain: BytesMut,
 	pub need: usize,
+	pub parsed: usize,
 }
 
 impl Legacy {
@@ -143,6 +144,7 @@ impl Legacy {
 			cipher: None,
 			plain: BytesMut::new(),
 			need: 0,
+			parsed: 0,
 		}
 	}
 }
@@ -304,7 +306,10 @@ pub(crate) async fn handle(
 		string16(&mut hash, "-");
 		client.send(hash).await?;
 		let request = next(&mut client).await?;
-		let protocol = i32::from_be_bytes(request[1..5].try_into()?);
+		let protocol = request
+			.get(1..5)
+			.ok_or_else(|| anyhow!("bad login request"))?;
+		let protocol = i32::from_be_bytes(protocol.try_into()?);
 		let cv =
 			legacy_version_of(protocol).ok_or_else(|| anyhow!("unknown protocol {protocol}"))?;
 		let (name, _) = read_string16(&request, 5).ok_or_else(|| anyhow!("bad login request"))?;

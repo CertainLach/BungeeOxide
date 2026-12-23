@@ -9,7 +9,8 @@ use tokio_util::codec::{Decoder, Encoder};
 use crate::legacy::{Cfb8, Frame, Legacy, handshake_len, packet_len};
 
 const MAX_FRAME: usize = (1 << 21) - 1;
-const MAX_PACKET: usize = 1 << 23;
+pub const MAX_PACKET: usize = 1 << 23;
+const MAX_PARSED: usize = 8 * MAX_PACKET;
 
 pub fn read_varint(buf: &[u8]) -> Option<(i32, usize)> {
 	let mut out = 0u32;
@@ -78,6 +79,7 @@ fn decode_legacy(
 		cipher,
 		plain,
 		need,
+		parsed,
 	} = legacy;
 	let buf = match cipher {
 		Some((decrypt, _)) => {
@@ -100,6 +102,7 @@ fn decode_legacy(
 	match len.map_err(invalid)? {
 		Frame::Complete(n) => {
 			*need = 0;
+			*parsed = 0;
 			Ok(Some(buf.split_to(n).to_vec()))
 		}
 		Frame::Need(n) => {
@@ -107,6 +110,10 @@ fn decode_legacy(
 				return Err(invalid(format!(
 					"pre-netty packet of at least {n} bytes is too large"
 				)));
+			}
+			*parsed += buf.len();
+			if *parsed > MAX_PARSED {
+				return Err(invalid("pre-netty packet arrives in too many pieces"));
 			}
 			*need = n;
 			Ok(None)
@@ -324,6 +331,29 @@ mod tests {
 		};
 		let handshake = [0x02, 78, 0x10, 0, 0, b'a'];
 		assert!(legacy.decode(&mut BytesMut::from(&handshake[..])).is_err());
+	}
+
+	#[test]
+	fn legacy_packets_may_not_be_parsed_over_and_over() {
+		let mut metadata = vec![0x28, 0, 0, 0, 1];
+		for _ in 0..1 << 17 {
+			metadata.extend_from_slice(&[0, 0]);
+		}
+		let feed = |piece: usize| {
+			let mut codec = Codec {
+				legacy: Some(Legacy::new(
+					bungeeoxide_converter::Root::PlayToClient,
+					Some(Version::V1_6_4),
+				)),
+				..Codec::default()
+			};
+			let mut src = BytesMut::from(&metadata[..]);
+			(0..1000).find_map(|_| {
+				src.put_slice(&[0, 0].repeat(piece));
+				codec.decode(&mut src).err()
+			})
+		};
+		assert!(feed(1).is_some());
 	}
 
 	#[test]
