@@ -75,10 +75,10 @@ namespace(play) {
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_20_3_to_1_20_5), down: custom(trails_tile_entity_data_1_20_5_to_1_20_3));
 			converted(entity_equipment, up: custom(trails_entity_equipment_1_20_3_to_1_20_5), down: custom(trails_entity_equipment_1_20_5_to_1_20_3));
 			converted(tags, up: custom(trails_tags_1_20_3_to_1_20_5), down: custom(trails_tags_1_20_5_to_1_20_3));
-			updated(action_bar, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-			updated(kick_disconnect, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-			updated(set_title_subtitle, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-			updated(set_title_text, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(action_bar, both: custom(trails_text_1_20_5));
+			updated(kick_disconnect, both: custom(trails_text_1_20_5));
+			updated(set_title_subtitle, both: custom(trails_text_1_20_5));
+			updated(set_title_text, both: custom(trails_text_1_20_5));
 		};
 
 		updated(packet_spawn_entity) {
@@ -88,14 +88,14 @@ namespace(play) {
 		updated(packet_boss_bar) {
 			updated(action) {
 				updated(v0) {
-					updated(title, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+					updated(title, both: custom(trails_text_1_20_5));
 				};
-				updated(v3, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+				updated(v3, both: custom(trails_text_1_20_5));
 			};
 		};
 
 		updated(packet_death_combat_event) {
-			updated(message, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(message, both: custom(trails_text_1_20_5));
 		};
 
 		updated(packet_open_horse_window) {
@@ -103,34 +103,34 @@ namespace(play) {
 		};
 
 		updated(packet_open_window) {
-			updated(windowTitle, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(windowTitle, both: custom(trails_text_1_20_5));
 		};
 
 		updated(packet_player_chat) {
 			updated(unsignedChatContent) {
-				updated(value, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+				updated(value, both: custom(trails_text_1_20_5));
 			};
-			updated(networkName, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(networkName, both: custom(trails_text_1_20_5));
 			updated(networkTargetName) {
-				updated(value, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+				updated(value, both: custom(trails_text_1_20_5));
 			};
 		};
 
 		updated(packet_playerlist_header) {
-			updated(header, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-			updated(footer, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(header, both: custom(trails_text_1_20_5));
+			updated(footer, both: custom(trails_text_1_20_5));
 		};
 
 		updated(packet_profileless_chat) {
-			updated(message, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-			updated(name, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(message, both: custom(trails_text_1_20_5));
+			updated(name, both: custom(trails_text_1_20_5));
 			updated(target) {
-				updated(value, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+				updated(value, both: custom(trails_text_1_20_5));
 			};
 		};
 
 		updated(packet_system_chat) {
-			updated(content, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+			updated(content, both: custom(trails_text_1_20_5));
 		};
 
 		updated(packet_window_items) {
@@ -154,8 +154,8 @@ namespace(play) {
 									renamed(_unused, to: unused);
 								};
 								updated(icon, up: custom(trails_item_1_20_3_to_1_20_5), down: custom(trails_slot_1_20_5_to_1_20_3));
-								updated(title, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
-								updated(description, up: custom(trails_text_1_20_3_to_1_20_5), down: custom(trails_text_1_20_5_to_1_20_3));
+								updated(title, both: custom(trails_text_1_20_5));
+								updated(description, both: custom(trails_text_1_20_5));
 							};
 						};
 					};

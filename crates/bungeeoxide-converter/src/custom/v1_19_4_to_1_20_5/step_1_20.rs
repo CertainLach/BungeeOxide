@@ -53,12 +53,8 @@ pub(super) fn remap_slot(v: Slot, from: Version, to: Version) -> Slot {
 	}
 }
 
-pub fn trails_slot_1_19_4_to_1_20(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(remap_slot(v, OLD, NEW))
-}
-
-pub fn trails_slot_1_20_to_1_19_4(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(remap_slot(v, NEW, OLD))
+pub fn trails_slot_1_20(v: Slot, from: Version, to: Version, _cx: &mut Session) -> Result<Slot> {
+	Ok(remap_slot(v, from, to))
 }
 
 fn slot_bytes(from: Version, to: Version) -> impl Fn(&[u8]) -> Result<Vec<u8>> {

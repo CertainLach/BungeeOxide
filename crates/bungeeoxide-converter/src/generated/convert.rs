@@ -146257,7 +146257,7 @@ pub fn up_v1_19_4_1_20_v1_13_2_slot_3223(
 	v: ::bungeeoxide_minecraft::v1_13_2::Slot,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13_2::Slot> {
-	crate::custom::trails_slot_1_19_4_to_1_20(v, cx)
+	crate::custom::trails_slot_1_20(v, Version::V1_19_4, Version::V1_20, cx)
 }
 
 pub fn up_v1_19_4_1_20_v1_13_2_slot_array_inline_varint_3222(
@@ -148206,7 +148206,7 @@ pub fn down_v1_19_4_1_20_v1_13_2_slot_3292(
 		}
 		_ => {}
 	}
-	crate::custom::trails_slot_1_20_to_1_19_4(v, cx)
+	crate::custom::trails_slot_1_20(v, Version::V1_20, Version::V1_19_4, cx)
 }
 
 pub fn down_v1_19_4_1_20_v1_13_2_slot_array_inline_varint_3291(
@@ -150730,7 +150730,7 @@ pub fn down_v1_20_1_20_2_v1_19_3_login_toServer_packet_login_start_3367(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_3::login::to_server::PacketLoginStart>
 {
 	let _0 = &v;
-	let __f_playerUUID = crate::custom::trails_login_uuid_1_20_2_to_1_20(_0, cx)?;
+	let __f_playerUUID = Some(_0.player_uuid.clone());
 	let ::bungeeoxide_minecraft::v1_20_2::login::to_server::PacketLoginStart { username, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_19_3::login::to_server::PacketLoginStart {
@@ -156386,7 +156386,7 @@ pub fn up_v1_20_2_1_20_3_v1_20_2_slot_3572(
 	v: ::bungeeoxide_minecraft::v1_20_2::Slot,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::Slot> {
-	crate::custom::trails_slot_1_20_2_to_1_20_3(v, cx)
+	crate::custom::trails_slot_1_20_3(v, Version::V1_20_2, Version::V1_20_3, cx)
 }
 
 pub fn up_v1_20_2_1_20_3_v1_20_2_slot_array_inline_varint_3571(
@@ -160076,7 +160076,7 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_slot_3739(
 		}
 		_ => {}
 	}
-	crate::custom::trails_slot_1_20_3_to_1_20_2(v, cx)
+	crate::custom::trails_slot_1_20_3(v, Version::V1_20_3, Version::V1_20_2, cx)
 }
 
 pub fn down_v1_20_2_1_20_3_v1_20_2_slot_array_inline_varint_3738(
@@ -164274,7 +164274,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3902(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_boss_bar_action_v0_3901(
@@ -164301,7 +164301,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3903(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_boss_bar_action_3900(
@@ -165206,28 +165206,28 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3941(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3943(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3944(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3946(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_option_3945(
@@ -165629,7 +165629,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3967(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_open_window_3966(
@@ -165673,7 +165673,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3971(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_option_3970(
@@ -165692,14 +165692,14 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3972(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3974(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_option_3973(
@@ -165756,7 +165756,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3976(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_death_combat_event_3975(
@@ -165873,21 +165873,21 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3981(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3982(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3983(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet_entity_sound_effect_3984(
@@ -165951,7 +165951,7 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3987(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_system_chat_3986(
@@ -165976,14 +165976,14 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3989(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3990(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_playerlist_header_3988(
@@ -166007,14 +166007,14 @@ pub fn up_v1_20_3_1_20_5_anonymousNbt_3997(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_anonymousNbt_3998(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_3_to_1_20_5(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_3, Version::V1_20_5, cx)
 }
 
 pub fn up_v1_20_3_1_20_5_v1_20_5_Slot_3999(
@@ -167030,7 +167030,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4025(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_boss_bar_action_v0_4024(
@@ -167057,7 +167057,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4026(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_boss_bar_action_4023(
@@ -167989,28 +167989,28 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4064(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4066(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4067(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4069(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_option_4068(
@@ -168421,7 +168421,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4091(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_open_window_4090(
@@ -168465,7 +168465,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4095(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_option_4094(
@@ -168484,14 +168484,14 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4096(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4098(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_option_4097(
@@ -168548,7 +168548,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4100(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_death_combat_event_4099(
@@ -168727,21 +168727,21 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4109(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4110(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4111(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_19_3_play_toClient_packet_entity_sound_effect_4112(
@@ -168805,7 +168805,7 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4115(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_system_chat_4114(
@@ -168830,14 +168830,14 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4117(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4118(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_playerlist_header_4116(
@@ -168861,14 +168861,14 @@ pub fn down_v1_20_3_1_20_5_anonymousNbt_4125(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_anonymousNbt_4126(
 	v: ::bungeeoxide_minecraft::AnonymousNbt,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::AnonymousNbt> {
-	crate::custom::trails_text_1_20_5_to_1_20_3(v, cx)
+	crate::custom::trails_text_1_20_5(v, Version::V1_20_5, Version::V1_20_3, cx)
 }
 
 pub fn down_v1_20_3_1_20_5_v1_20_2_slot_4127(

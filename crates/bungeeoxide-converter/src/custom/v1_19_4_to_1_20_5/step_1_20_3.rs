@@ -60,12 +60,13 @@ fn remap_slot(v: old::slot::Ty, from: Version, to: Version) -> old::slot::Ty {
 	}
 }
 
-pub fn trails_slot_1_20_2_to_1_20_3(v: old::slot::Ty, _cx: &mut Session) -> Result<old::slot::Ty> {
-	Ok(remap_slot(v, OLD, NEW))
-}
-
-pub fn trails_slot_1_20_3_to_1_20_2(v: old::slot::Ty, _cx: &mut Session) -> Result<old::slot::Ty> {
-	Ok(remap_slot(v, NEW, OLD))
+pub fn trails_slot_1_20_3(
+	v: old::slot::Ty,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<old::slot::Ty> {
+	Ok(remap_slot(v, from, to))
 }
 
 fn slot_bytes(from: Version, to: Version) -> impl Fn(&[u8]) -> Result<Vec<u8>> {

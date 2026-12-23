@@ -1,4 +1,4 @@
-updated(slot, up: custom(trails_slot_1_19_4_to_1_20), down: custom(trails_slot_1_20_to_1_19_4));
+updated(slot, both: custom(trails_slot_1_20));
 
 namespace(play) {
 	namespace(toClient) {

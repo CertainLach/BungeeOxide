@@ -7,7 +7,7 @@ namespace(login) {
 		};
 
 		updated(packet_login_start) {
-			converted(playerUUID, up: custom(trails_login_uuid_1_20_to_1_20_2), down: custom(trails_login_uuid_1_20_2_to_1_20));
+			converted(playerUUID, up: custom(trails_login_uuid_1_20_to_1_20_2), down: ./playerUUID);
 		};
 	};
 };

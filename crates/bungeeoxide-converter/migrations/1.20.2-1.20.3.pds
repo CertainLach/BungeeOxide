@@ -1,4 +1,4 @@
-updated(slot, up: custom(trails_slot_1_20_2_to_1_20_3), down: custom(trails_slot_1_20_3_to_1_20_2));
+updated(slot, both: custom(trails_slot_1_20_3));
 
 updated(entityMetadata, up: custom(trails_metadata_1_20_2_to_1_20_3), down: custom(trails_metadata_1_20_3_to_1_20_2));
 

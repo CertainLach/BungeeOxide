@@ -33,7 +33,7 @@ pub(super) fn forget(cx: &mut crate::Session, id: i32) {
 	s.displays.remove(&id);
 }
 
-pub use hover::{trails_text_1_20_3_to_1_20_5, trails_text_1_20_5_to_1_20_3};
+pub use hover::trails_text_1_20_5;
 pub use step_1_20::*;
 pub use step_1_20_2::*;
 pub use step_1_20_3::*;

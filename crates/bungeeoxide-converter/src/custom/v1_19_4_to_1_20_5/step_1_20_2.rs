@@ -552,13 +552,6 @@ pub fn trails_login_uuid_1_20_to_1_20_2(
 		.unwrap_or_else(|| common::offline_uuid(&src.username)))
 }
 
-pub fn trails_login_uuid_1_20_2_to_1_20(
-	src: &new::login_to_server_packet_login_start::Ty,
-	_cx: &mut Session,
-) -> Result<Option<u128>> {
-	Ok(Some(src.player_uuid))
-}
-
 const CLIMBABLE: &[&str] = &[
 	"ladder",
 	"vine",

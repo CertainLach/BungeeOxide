@@ -8,13 +8,13 @@ use std::collections::HashSet;
 const OLD: Version = Version::V1_20_3;
 const NEW: Version = Version::V1_20_5;
 
-pub fn trails_text_1_20_3_to_1_20_5(mut t: Tag, _cx: &mut Session) -> Result<Tag> {
-	walk(&mut t.value, true);
-	Ok(t)
-}
-
-pub fn trails_text_1_20_5_to_1_20_3(mut t: Tag, _cx: &mut Session) -> Result<Tag> {
-	walk(&mut t.value, false);
+pub fn trails_text_1_20_5(
+	mut t: Tag,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<Tag> {
+	walk(&mut t.value, from < to);
 	Ok(t)
 }
 
