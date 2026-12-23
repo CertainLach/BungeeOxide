@@ -454,47 +454,12 @@ pub fn late_open_book_down_1_21_11(
 	)?)])
 }
 
-const AGEABLE: &[&str] = &[
-	"villager",
-	"wandering_trader",
-	"axolotl",
-	"chicken",
-	"panda",
-	"pig",
-	"polar_bear",
-	"rabbit",
-	"sheep",
-	"bee",
-	"turtle",
-	"fox",
-	"frog",
-	"goat",
-	"hoglin",
-	"strider",
-	"sniffer",
-	"armadillo",
-	"happy_ghast",
-	"ocelot",
-	"cow",
-	"mooshroom",
-	"cat",
-	"wolf",
-	"parrot",
-	"nautilus",
-	"zombie_nautilus",
-	"horse",
-	"skeleton_horse",
-	"zombie_horse",
-	"camel",
-	"camel_husk",
-	"donkey",
-	"mule",
-	"llama",
-	"trader_llama",
-	"dolphin",
-	"squid",
-	"glow_squid",
-];
+fn age_locked(cx: &mut Session) -> Option<u8> {
+	let entity = meta(cx).entity.as_deref()?;
+	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity)?;
+	let at = keys.iter().position(|k| *k == "age_locked")?;
+	u8::try_from(at).ok()
+}
 
 pub fn late_meta_entity_up_26_1(
 	p: &a::play_to_client_packet_entity_metadata::Ty,
@@ -514,10 +479,9 @@ pub fn late_meta_entity_down_1_21_11(
 
 pub fn late_meta_key_up_26_1(e: &a::entity_metadata_entry::Ty, cx: &mut Session) -> Result<u8> {
 	meta(cx).key = e.key;
-	Ok(if e.key >= 17 && shared::is(cx, AGEABLE) {
-		e.key + 1
-	} else {
-		e.key
+	Ok(match age_locked(cx) {
+		Some(added) if e.key >= added => e.key + 1,
+		_ => e.key,
 	})
 }
 
@@ -529,12 +493,10 @@ pub fn late_meta_key_down_1_21_11(
 		return key;
 	}
 	meta(cx).key = e.key;
-	if e.key < 17 || !shared::is(cx, AGEABLE) {
-		return Ok(e.key);
-	}
-	match e.key {
-		17 => Err(Error::Dropped),
-		k => Ok(k - 1),
+	match age_locked(cx) {
+		Some(removed) if e.key == removed => Err(Error::Dropped),
+		Some(removed) if e.key > removed => Ok(e.key - 1),
+		_ => Ok(e.key),
 	}
 }
 
@@ -1223,4 +1185,24 @@ pub fn late_registry_data_down_1_21_11(
 	}
 	shared::registry_entries(&mut p, &id, |key, tag| convert_entry_down(&id, key, tag));
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(p)])
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn age_locked_is_left_out_for_every_mob_that_has_it() {
+		let mut cx = Session::new();
+		for (entity, dropped) in [("tadpole", true), ("cow", true), ("zombie", false)] {
+			meta(&mut cx).entity = Some(entity.to_owned());
+			let mut down = |key| {
+				let value = b::entity_metadata_entry_value::Ty::Boolean(true);
+				let entry = b::entity_metadata_entry::Ty { key, value };
+				late_meta_key_down_1_21_11(&entry, &mut cx).ok()
+			};
+			assert_eq!(down(16), Some(16), "{entity}");
+			assert_eq!(down(17), (!dropped).then_some(17), "{entity}");
+		}
+	}
 }
