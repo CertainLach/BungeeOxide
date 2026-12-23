@@ -284,6 +284,12 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 	}
 }
 
+pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u32)] {
+	match (root, from, to) {
+		_ => &[],
+	}
+}
+
 pub fn step(
 	root: Root,
 	from: Version,
@@ -381,7 +387,7 @@ impl<'a> Wire<'a> {
 		}
 	}
 
-	fn pass(&mut self, root: Root, from: Version, to: Version) -> bool {
+	fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
 		if unchanged(root, from, to) {
 			return true;
 		}
@@ -393,10 +399,20 @@ impl<'a> Wire<'a> {
 		match runs.get(at) {
 			Some((first, _, new)) if *first <= self.number => {
 				self.number += new - first;
-				true
+				return true;
 			}
-			_ => false,
+			_ => {}
 		}
+		let tested = tested(root, from, to);
+		let Ok(at) = tested.binary_search_by_key(&self.number, |(old, _, _)| *old) else {
+			return false;
+		};
+		let (_, new, tests) = tested[at];
+		if !(tests == 0) {
+			return false;
+		}
+		self.number = new;
+		true
 	}
 
 	fn bytes(
@@ -438,7 +454,16 @@ pub fn convert(
 	data: &[u8],
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-	carry(root, from, to, vec![Carrier::Wire(Wire::new(root, from, data))], cx)
+	let mut wire = Wire::new(root, from, data);
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		if !wire.pass(root, at, next, cx) {
+			return carry(root, at, to, vec![Carrier::Wire(wire)], cx);
+		}
+		at = next;
+	}
+	Ok(vec![wire.finish(root, to)?])
 }
 
 pub fn carry(
@@ -455,7 +480,7 @@ pub fn carry(
 		for p in packets {
 			let packet = match p {
 				Carrier::Wire(mut wire) => {
-					if wire.pass(root, at, next) {
+					if wire.pass(root, at, next, cx) {
 						out.push(Carrier::Wire(wire));
 						continue;
 					}

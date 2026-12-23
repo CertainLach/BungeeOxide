@@ -336,9 +336,15 @@ its number is read and, where the versions number it differently, written anew.
 `convert::passed(root, from, to)` lists these packets of a step as runs of `(first,
 last, new)`: the numbers `first..=last` become `new` and the ones after it.
 A step leaves a packet alone if both versions give it the same type and nothing in it
-has a rule, a hook of `every` in that direction or an id whose registry changes, and if
-its encoding needs no `output(...)` context, which belongs to a version. Numbers
-no version lists and unions whose tag is not at the start are decoded.
+has a rule for that direction, a hook of `every` in that direction or an id that changes. Ids do not
+change in a direction where every entry keeps its number, as when a version only adds
+entries after the ones before it. Numbers no version lists and unions whose tag is not
+at the start are decoded.
+
+One more kind of packet may pass, after a test: `convert::tested(root, from, to)`
+lists as `(old, new, tests)` those whose encoding needs an `output(...)` context, which
+belongs to a version. They pass if `Session::same_output(&self, from, to)` says that the
+outputs of both versions write the same bytes.
 
 Bytes passed on are not checked: a malformed packet that no step changes arrives
 as it came, and so do bytes left after a packet and numbers encoded longer than
@@ -352,7 +358,8 @@ bytes)` decodes bytes as a version's packet and names it.
 
 When natives of the packets require something of their input or output, `convert`
 takes both from the session: `Session::input(&self, version, bytes)` returns the `Input` and
-`Session::output(&self, version)` the `Output` with what they require. `Packet::read` and
+`Session::output(&self, version)` the `Output` with what they require. If they
+require something of the output it also needs `Session::same_output`, see above. `Packet::read` and
 `encode_to` accept such ones too, while `decode`, `encode` and `inspect` have only
 the bytes, so `&[u8]` and `()` have to meet the requirements as well.
 

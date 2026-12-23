@@ -556,6 +556,8 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 	output() {{ repr(rust::default) {{ codec(bytes) {{ namespace(login::toClient); namespace(play::toClient); }}; }}; }};
 	def(entity) => container {{ field(id) => i32; field(x) => {x}; }};
 	def(holder) => container {{ field(inner) => entity; }};
+	@scalar string def_native(text);
+	def(older) => container {{ field(n) => u8; }};
 	namespace(login) {{ namespace(toClient) {{ def(packet) => union(Tag: {tag}) {{ variant(key, match: 0) => u8; }}; }}; }};
 	namespace(play) {{ namespace(toClient) {{ def(packet) => union(Tag: varint) {{ {arms} }}; }}; }};
 }};
@@ -564,6 +566,7 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 	};
 	let rules = r#"
 		updated(entity) { converted(x, up: f64(./x), down: i32(./x)); };
+		updated(older, down: custom(older));
 		namespace(play) { namespace(toClient) { updated(packet) {
 			added(extra, down: drop);
 			renamed(bell, to: chime);
@@ -571,8 +574,13 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 			hooked(beep, down: custom(quiet));
 		}; }; };
 	"#;
+	let every = r#"every {
+		namespace(play) { namespace(toClient) { updated(packet) {
+			hooked(said, up: custom(translate), down: custom(translate));
+		}; }; };
+	};"#;
 	let schema = format!(
-		"@!deduplicate true\n{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {rules} }}; }}; }};\n",
+		"@!deduplicate true\n{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {rules} }}; {every} }}; }};\n",
 		version(
 			"v1",
 			1,
@@ -587,6 +595,8 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 			variant(bell, match: 6) => u8;
 			variant(swapped, match: 7) => u8;
 			variant(beep, match: 8) => u8;
+			variant(said, match: 10) => text;
+			variant(aged, match: 12) => older;
 			default;",
 		),
 		version(
@@ -604,6 +614,8 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 			variant(chime, match: 9) => u8;
 			variant(swapped, match: 7) => u8;
 			variant(beep, match: 8) => u8;
+			variant(said, match: 11) => text;
+			variant(aged, match: 13) => older;
 			default;",
 		),
 	);
@@ -616,7 +628,7 @@ fn packets_a_step_leaves_alone_stay_bytes() {
 	insta::assert_snapshot!(format!(
 		"{}{}",
 		part("pub fn passed", "pub fn step"),
-		part("fn numbering", "pub struct Wire")
+		part("fn numbering", "fn bytes(")
 	));
 }
 

@@ -1,3 +1,4 @@
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context as _, Result, bail, ensure};
@@ -876,6 +877,10 @@ fn nbt_module() -> rust::Tokens {
 	}
 }
 
+fn identity(table: &[u16], known: impl Fn(u16) -> bool) -> bool {
+	table.iter().zip(0..).all(|(to, id)| *to == id || !known(id))
+}
+
 fn runs(table: &[u16]) -> rust::Tokens {
 	let mut out: Vec<(u16, u16)> = Vec::new();
 	for (to, id) in table.iter().zip(0..) {
@@ -1262,7 +1267,16 @@ pub(crate) enum Ids {
 	Flattened,
 }
 
-pub(crate) struct IdLists(Vec<BTreeMap<String, RegistryData>>);
+pub(crate) struct IdLists {
+	versions: Vec<BTreeMap<String, RegistryData>>,
+	kept: RefCell<BTreeMap<(usize, String), [Kept; 2]>>,
+}
+
+#[derive(Clone, Copy)]
+struct Kept {
+	ids: bool,
+	states: bool,
+}
 
 impl IdLists {
 	pub(crate) fn new(data: &MigrationsData, ctx: &DefinitionRustCtx) -> Result<Self> {
@@ -1270,7 +1284,10 @@ impl IdLists {
 		let owned = |v: BTreeMap<&str, &RegistryData>| {
 			v.into_iter().map(|(n, r)| (n.to_owned(), r.clone())).collect()
 		};
-		Ok(Self(by_version(data, &uses).into_iter().map(owned).collect()))
+		Ok(Self {
+			versions: by_version(data, &uses).into_iter().map(owned).collect(),
+			kept: RefCell::default(),
+		})
 	}
 
 	pub(crate) fn between(
@@ -1281,13 +1298,15 @@ impl IdLists {
 		rules: Option<&RegistryRules>,
 	) -> Result<Ids> {
 		let name = &id.registry;
-		let lists = || self.0.iter().filter_map(|v| v.get(name));
+		let lists = || self.versions.iter().filter_map(|v| v.get(name));
 		ensure!(lists().next().is_some(), "no version has a registry({name})");
 		ensure!(
 			!id.states || lists().any(|r| !r.shapes.is_empty()),
 			"entries of registry({name}) have no states"
 		);
-		let (Some(old), Some(new)) = (self.0[step].get(name), self.0[step + 1].get(name)) else {
+		let (Some(old), Some(new)) =
+			(self.versions[step].get(name), self.versions[step + 1].get(name))
+		else {
 			return Ok(Ids::Same);
 		};
 		let changed = rules.is_some_and(|r| {
@@ -1305,6 +1324,42 @@ impl IdLists {
 			true if old.metadata => Ids::Metadata,
 			true => Ids::Renumbered,
 		})
+	}
+
+	pub(crate) fn keeps(
+		&self,
+		step: usize,
+		dir: Dir,
+		id: &IdRule,
+		rules: Option<&RegistryRules>,
+	) -> bool {
+		let name = id.registry.as_str();
+		let (Some(old), Some(new)) =
+			(self.versions[step].get(name), self.versions[step + 1].get(name))
+		else {
+			return false;
+		};
+		if old.sent || new.sent || old.metadata != new.metadata {
+			return false;
+		}
+		let mut known = self.kept.borrow_mut();
+		let kept = known.entry((step, old.name.clone())).or_insert_with(|| {
+			let mut problems = Vec::new();
+			let tables = compare(old, new, rules.unwrap_or(&RegistryRules::default()), &mut problems);
+			let mut side = 0;
+			tables.map(|t| {
+				let from = [old, new][side];
+				side += 1;
+				let known = |id: u16| from.entries.contains_key(&id);
+				let sound = problems.is_empty() && t.metadata.is_empty();
+				Kept {
+					ids: sound && identity(&t.ids, known),
+					states: sound && !t.states.is_empty() && identity(&t.states, |_| true),
+				}
+			})
+		});
+		let kept = kept[dir as usize];
+		kept.ids && (!id.states || kept.states || old.metadata)
 	}
 }
 
@@ -1387,7 +1442,7 @@ pub(crate) fn steps(
 					.enumerate()
 				{
 					let mut table = |kind: &str, t: &[u16], known: &dyn Fn(u16) -> bool| {
-						if t.iter().zip(0..).all(|(to, id)| *to == id || !known(id)) {
+						if identity(t, known) {
 							return quote!(Step::Same);
 						}
 						let ident = format!("{}{kind}_{dir}_{i}", constant(name));

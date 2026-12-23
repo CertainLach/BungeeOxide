@@ -99,6 +99,12 @@ impl Rules {
 		self.own || self.whole.every && self.whole.get(dir).is_some()
 	}
 
+	pub(super) fn changes(&self, dir: Dir) -> bool {
+		self.whole.get(dir).is_some()
+			|| self.converted.values().any(|c| c.get(dir).is_some())
+			|| !(self.added.is_empty() && self.removed.is_empty() && self.renamed.is_empty())
+	}
+
 	pub(super) fn active(&self, dir: Dir) -> bool {
 		self.applies(dir)
 			|| self.hooked.values().any(|c| c.get(dir).is_some())

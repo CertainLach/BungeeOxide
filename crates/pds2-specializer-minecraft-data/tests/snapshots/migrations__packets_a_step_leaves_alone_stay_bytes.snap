@@ -1,13 +1,23 @@
 ---
 source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
-expression: "format!(\"{}{}\", part(\"pub fn passed\", \"pub fn step\"),\npart(\"fn numbering\", \"pub struct Wire\"))"
+expression: "format!(\"{}{}\", part(\"pub fn passed\", \"pub fn step\"),\npart(\"fn numbering\", \"fn bytes(\"))"
 ---
 pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i64)] {
 	match (root, from, to) {
 		(Root::LoginToClient, Version::V1, Version::V2) => &[(0, 0, 0)],
 		(Root::LoginToClient, Version::V2, Version::V1) => &[(0, 0, 0)],
-		(Root::PlayToClient, Version::V1, Version::V2) => &[(1, 3, 2), (6, 6, 9), (8, 8, 8)],
+		(Root::PlayToClient, Version::V1, Version::V2) => {
+			&[(1, 3, 2), (6, 6, 9), (8, 8, 8), (12, 12, 13)]
+		}
 		(Root::PlayToClient, Version::V2, Version::V1) => &[(2, 4, 1), (9, 9, 6)],
+		_ => &[],
+	}
+}
+
+pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u32)] {
+	match (root, from, to) {
+		(Root::PlayToClient, Version::V1, Version::V2) => &[(5, 6, 1)],
+		(Root::PlayToClient, Version::V2, Version::V1) => &[(6, 5, 1)],
 		_ => &[],
 	}
 }
@@ -38,3 +48,51 @@ fn write_number(
 		_ => misplaced(),
 	}
 }
+
+pub struct Wire<'a> {
+	data: &'a [u8],
+	body: usize,
+	written: Option<(usize, i64)>,
+	number: i64,
+}
+
+impl<'a> Wire<'a> {
+	pub fn new(root: Root, version: Version, data: &'a [u8]) -> Self {
+		let mut input = crate::pds::Input::new(data);
+		let written = numbering(root, version)
+			.and_then(|numbering| Some((numbering, read_number(numbering, &mut input)?)));
+		Wire {
+			data,
+			body: input.offset(),
+			written,
+			number: written.map_or(0, |(_, number)| number),
+		}
+	}
+
+	fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
+		if unchanged(root, from, to) {
+			return true;
+		}
+		if self.written.is_none() {
+			return false;
+		}
+		let runs = passed(root, from, to);
+		let at = runs.partition_point(|(_, last, _)| *last < self.number);
+		match runs.get(at) {
+			Some((first, _, new)) if *first <= self.number => {
+				self.number += new - first;
+				return true;
+			}
+			_ => {}
+		}
+		let tested = tested(root, from, to);
+		let Ok(at) = tested.binary_search_by_key(&self.number, |(old, _, _)| *old) else {
+			return false;
+		};
+		let (_, new, tests) = tested[at];
+		if !(tests & 1 == 0 || cx.same_output(from, to)) {
+			return false;
+		}
+		self.number = new;
+		true
+	}
