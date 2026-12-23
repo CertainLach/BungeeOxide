@@ -2,12 +2,8 @@ use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
 use super::sections::{Section15, remap};
-use super::v1_13_2_to_1_14::{
-	entity_name, entry_14, is_living, item, state, statistic, world_event,
-};
-use crate::generated::convert::{
-	RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_3, v1_14_4, v1_15,
-};
+use super::v1_13_2_to_1_14::{entity_name, entry_14, is_living, item, state, statistic};
+use crate::generated::convert::{RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_4, v1_15};
 use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::session::Session;
@@ -15,7 +11,6 @@ use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection};
 
 type Client14 = v1_14::play_to_client_packet::Ty;
 type Client141 = v1_14_1::play_to_client_packet::Ty;
-type Client143 = v1_14_3::play_to_client_packet::Ty;
 type Client144 = v1_14_4::play_to_client_packet::Ty;
 type Client15 = v1_15::play_to_client_packet::Ty;
 type Slot = v1_14::slot::Ty;
@@ -139,21 +134,6 @@ pub fn village_trader_destroy(
 	Ok(())
 }
 
-pub fn village_digging_ack_1_14_3(
-	p: v1_14_4::play_to_client_packet_acknowledge_player_digging::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client143>> {
-	if p.successful && p.status == 0 {
-		return Ok(vec![]);
-	}
-	Ok(vec![Client143::BlockChange(
-		v1_14_3::play_to_client_packet_block_change::Ty {
-			location: p.location,
-			r#type: p.block,
-		},
-	)])
-}
-
 #[derive(Default)]
 struct State15 {
 	self_id: i32,
@@ -175,14 +155,6 @@ fn key_1_14_4(name: &str, k: u8) -> Option<u8> {
 		("bee", 15..) | ("enderman", 17) | ("trident", 11) => None,
 		_ => (0..=k).find(|old| key_1_15(name, *old) == Some(k)),
 	}
-}
-
-pub fn village_slot_1_15(s: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(item(OLD, NEW, s))
-}
-
-pub fn village_slot_1_14_4(s: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(item(NEW, OLD, s))
 }
 
 fn particle_data(id: i32, data: P14, from: Version, to: Version) -> Result<(i32, P14)> {
@@ -729,16 +701,6 @@ pub fn village_statistic_1_14_4(s: Statistic, _cx: &mut Session) -> Result<Stati
 	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
 }
 
-pub fn village_world_event_1_15(
-	p: &v1_14_4::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	world_event(p.effect_id, p.data, OLD, NEW)
-}
-
-pub fn village_world_event_1_14_4(
-	p: &v1_15::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	world_event(p.effect_id, p.data, NEW, OLD)
+pub fn village_slot(v: Slot, from: Version, to: Version, _cx: &mut Session) -> Result<Slot> {
+	Ok(item(from, to, v))
 }

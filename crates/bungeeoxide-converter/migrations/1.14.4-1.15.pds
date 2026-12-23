@@ -1,4 +1,4 @@
-updated(slot, up: custom(village_slot_1_15), down: custom(village_slot_1_14_4));
+updated(slot, both: custom(village_slot));
 
 namespace(play) {
 	namespace(toClient) {
@@ -20,10 +20,6 @@ namespace(play) {
 
 		updated(packet_world_particles, up: custom(village_world_particles_1_15), down: custom(village_world_particles_1_14_4));
 		updated(packet_tags, up: custom(village_tags_1_15), down: custom(village_tags_1_14_4));
-
-		updated(packet_world_event) {
-			converted(data, up: custom(village_world_event_1_15), down: custom(village_world_event_1_14_4));
-		};
 
 	};
 };

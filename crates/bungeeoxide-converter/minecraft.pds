@@ -862,5 +862,13 @@ package(convert) {
 		every {
 			include("migrations/every.pds");
 		};
+
+		every(from: "1.13.1", until: "1.20.5") {
+			include("migrations/every-1.13.pds");
+		};
+
+		every(from: "1.21.1") {
+			include("migrations/every-1.21.pds");
+		};
 	};
 };

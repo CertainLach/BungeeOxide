@@ -342,41 +342,6 @@ pub fn nether_spawn_entity_weather_1_16(
 	)])
 }
 
-pub fn nether_entity_equipment_1_16(
-	p: old::play_to_client_packet_entity_equipment::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(vec![new::play_to_client_packet::Ty::EntityEquipment(
-		new::play_to_client_packet_entity_equipment::Ty {
-			entity_id: p.entity_id,
-			equipments: vec![
-				new::play_to_client_packet_entity_equipment_equipments_items::Ty {
-					slot: p.slot as i8,
-					item: slot_up(p.item),
-				},
-			],
-		},
-	)])
-}
-
-pub fn nether_entity_equipment_1_15_2(
-	p: new::play_to_client_packet_entity_equipment::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	Ok(p.equipments
-		.into_iter()
-		.map(|e| {
-			old::play_to_client_packet::Ty::EntityEquipment(
-				old::play_to_client_packet_entity_equipment::Ty {
-					entity_id: p.entity_id,
-					slot: e.slot as i32,
-					item: slot_down(e.item),
-				},
-			)
-		})
-		.collect())
-}
-
 pub fn nether_spawn_entity_1_16(
 	p: SpawnObject,
 	cx: &mut Session,
@@ -407,14 +372,6 @@ pub fn nether_spawn_entity_1_15_2(
 		.map(old::play_to_client_packet::Ty::SpawnEntity)
 		.into_iter()
 		.collect())
-}
-
-pub fn nether_spawn_entity_living_1_16(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	spawn_mob(p, FROM, TO, cx)
-}
-
-pub fn nether_spawn_entity_living_1_15_2(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	spawn_mob(p, TO, FROM, cx)
 }
 
 pub fn nether_named_entity_spawn_1_16(
@@ -741,14 +698,6 @@ pub fn nether_entity_metadata_1_15_2(
 		entity_id: v.entity_id,
 		metadata: meta::encode_15(items),
 	})
-}
-
-pub fn nether_world_event_1_16(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
-	world_event(v, FROM, TO)
-}
-
-pub fn nether_world_event_1_15_2(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
-	world_event(v, TO, FROM)
 }
 
 pub fn nether_tags_1_16(v: Tags, _cx: &mut Session) -> Result<Tags> {

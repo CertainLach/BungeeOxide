@@ -219,17 +219,7 @@ fn statistics(list: Vec<Stat>, from: Version, to: Version) -> Vec<Stat> {
 		.collect()
 }
 
-type WorldEvent = crate::generated::convert::v1_16::play_to_client_packet_world_event::Ty;
 type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;
-
-fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEvent> {
-	match v.effect_id {
-		2001 => v.data = state(from, to, v.data),
-		1010 if v.data != 0 => v.data = kept(RegistryKey::Item.remap_id(from, to, v.data))?,
-		_ => {}
-	}
-	Ok(v)
-}
 
 fn all_tags(
 	v: Tags,
@@ -252,4 +242,22 @@ fn dropped<T>() -> Result<T> {
 
 fn kept<T>(value: Option<T>) -> Result<T> {
 	value.ok_or(Error::Dropped)
+}
+
+pub fn nether_slot(
+	v: meta::Slot,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<meta::Slot> {
+	Ok(meta::slot(v, from, to, |_, _| {}))
+}
+
+pub fn nether_spawn_entity_living(
+	p: SpawnMob,
+	from: Version,
+	to: Version,
+	cx: &mut Session,
+) -> Result<SpawnMob> {
+	spawn_mob(p, from, to, cx)
 }

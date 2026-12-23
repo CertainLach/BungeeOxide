@@ -1,4 +1,4 @@
-updated(slot, up: custom(nether_slot_1_17), down: custom(nether_slot_1_16_2));
+updated(slot, both: custom(nether_slot));
 updated(position, up: custom(nether_position_1_17), down: custom(nether_position_1_16_2));
 
 namespace(play) {
@@ -10,28 +10,49 @@ namespace(play) {
 			converted(statistics, up: custom(nether_statistics_1_17), down: custom(nether_statistics_1_16_2));
 			converted(unload_chunk, down: custom(nether_unload_chunk_1_16_2));
 			converted(respawn, up: custom(nether_respawn_1_17), down: custom(nether_respawn_1_16_2));
-			removed(title, up: custom(nether_title_1_17));
+			removed(title, up: match(self) {
+				(v0: $text) => (set_title_text: ./$text);
+				(v1: $text) => (set_title_subtitle: ./$text);
+				(v2: $text) => (action_bar: ./$text);
+				(v3: $t) => (set_title_time: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut));
+				(default: 4) => (clear_titles: false);
+				(default: 5) => (clear_titles: true);
+				_ => drop;
+			});
 			added(action_bar, down: (title: (v2: self)));
 			added(clear_titles, down: (title: (default: match(self) { true => 5; false => 4; })));
 			added(set_title_subtitle, down: (title: (v1: self)));
 			added(set_title_text, down: (title: (v0: self)));
 			added(set_title_time, down: (title: (v3: (fadeIn: ./fadeIn, stay: ./stay, fadeOut: ./fadeOut))));
-			removed(combat_event, up: custom(nether_combat_event_1_17));
+			removed(combat_event, up: match(self) {
+				(v1: $e) => (end_combat_event: (duration: ./$e/duration, entityId: ./$e/entityId));
+				(v2: $e) => (death_combat_event: (playerId: ./$e/playerId, entityId: ./$e/entityId, message: ./$e/message));
+				(default: 0) => (enter_combat_event: ());
+				_ => drop;
+			});
 			added(death_combat_event, down: (combat_event: (v2: (playerId: ./playerId, entityId: ./entityId, message: ./message))));
 			added(end_combat_event, down: (combat_event: (v1: (duration: ./duration, entityId: ./entityId))));
 			added(enter_combat_event, down: (combat_event: (default: 0)));
 			removed(entity, up: drop);
 			removed(entity_destroy, up: custom(nether_entity_destroy_1_17));
 			added(destroy_entity, down: custom(nether_destroy_entity_1_16_2));
-			removed(world_border, up: custom(nether_world_border_1_17));
+			removed(world_border, up: match(self) {
+				(v0: $size) => (world_border_size: ./$size);
+				(v1: $b) => (world_border_lerp_size: (oldDiameter: ./$b/old_radius, newDiameter: ./$b/new_radius, speed: ./$b/speed));
+				(v2: $b) => (world_border_center: (x: ./$b/x, z: ./$b/z));
+				(v3: $b) => (initialize_world_border: (x: ./$b/x, z: ./$b/z, oldDiameter: ./$b/old_radius, newDiameter: ./$b/new_radius, speed: ./$b/speed, portalTeleportBoundary: ./$b/portalBoundary, warningBlocks: ./$b/warning_blocks, warningTime: ./$b/warning_time));
+				(v4: $delay) => (world_border_warning_delay: ./$delay);
+				(v5: $reach) => (world_border_warning_reach: ./$reach);
+				_ => drop;
+			});
 			added(initialize_world_border, down: (world_border: (v3: (x: ./x, z: ./z, old_radius: ./oldDiameter, new_radius: ./newDiameter, speed: ./speed, portalBoundary: ./portalTeleportBoundary, warning_time: ./warningTime, warning_blocks: ./warningBlocks))));
 			added(world_border_center, down: (world_border: (v2: (x: ./x, z: ./z))));
 			added(world_border_lerp_size, down: (world_border: (v1: (old_radius: ./oldDiameter, new_radius: ./newDiameter, speed: ./speed))));
 			added(world_border_size, down: (world_border: (v0: self)));
 			added(world_border_warning_delay, down: (world_border: (v4: self)));
 			added(world_border_warning_reach, down: (world_border: (v5: self)));
-			removed(transaction, up: custom(nether_transaction_1_17));
-			added(ping, down: custom(nether_ping_1_16_2));
+			removed(transaction, up: match(./accepted) { true => drop; false => (ping: 1073741824 + i32(u8(./windowId)) * 65536 + i32(u16(./action))); });
+			added(ping, down: match(bool(self == i32(i16(self)))) { true => (transaction: (windowId: 0, action: i16(self), accepted: false)); false => drop; });
 			added(sculk_vibration_signal, down: drop);
 			updated(spawn_position, up: custom(nether_spawn_position_1_17), down: custom(nether_spawn_position_1_16_2));
 			updated(tags, up: custom(nether_tags_1_17), down: custom(nether_tags_1_16_2));
@@ -83,14 +104,16 @@ namespace(play) {
 		updated(packet_block_action) {
 			converted(location, up: custom(nether_action_location_1_17), down: custom(nether_action_location_1_16_2));
 		};
-		updated(packet_world_event, up: custom(nether_world_event_1_17), down: custom(nether_world_event_1_16_2));
+		updated(packet_world_event) {
+			converted(location, up: custom(nether_world_event_location_1_17), down: custom(nether_world_event_location_1_16_2));
+		};
 	};
 
 	namespace(toServer) {
 		updated(packet) {
-			added(pong, down: custom(nether_pong_1_16_2));
+			added(pong, down: match(bool(u32(self) / 1073741824 % 2 == 1)) { true => (transaction: (windowId: i8(u32(self) / 65536), action: i16(self), accepted: true)); false => drop; });
 			converted(teleport_confirm, up: custom(nether_teleport_confirm_1_17));
-			removed(transaction, up: custom(nether_server_transaction_1_17));
+			removed(transaction, up: match(bool(./windowId == 0 && ./accepted)) { true => (pong: i32(./action)); false => drop; });
 		};
 
 		updated(packet_settings) {

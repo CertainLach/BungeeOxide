@@ -75,14 +75,6 @@ fn element(name: &str) -> Result<Entry> {
 	}
 }
 
-pub fn nether_slot_up_1_16_2(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot_up(v))
-}
-
-pub fn nether_slot_1_16_1(v: Slot, _cx: &mut Session) -> Result<Slot> {
-	Ok(slot_down(v))
-}
-
 pub fn nether_login_up_1_16_2(
 	v: old::play_to_client_packet_login::Ty,
 	cx: &mut Session,
@@ -385,14 +377,6 @@ pub fn nether_spawn_entity_1_16_1(
 		.collect())
 }
 
-pub fn nether_spawn_entity_living_up_1_16_2(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	spawn_mob(p, FROM, TO, cx)
-}
-
-pub fn nether_spawn_entity_living_1_16_1(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	spawn_mob(p, TO, FROM, cx)
-}
-
 fn piglin_swap(items: &mut [(u8, Meta)], kind: &str) {
 	if matches!(kind, "piglin" | "piglin_brute") {
 		for (k, _) in items.iter_mut() {
@@ -429,14 +413,6 @@ pub fn nether_entity_metadata_1_16_1(v: Metadata, cx: &mut Session) -> Result<Me
 		entity_id: v.entity_id,
 		metadata: meta::encode_16(items),
 	})
-}
-
-pub fn nether_world_event_up_1_16_2(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
-	world_event(v, FROM, TO)
-}
-
-pub fn nether_world_event_1_16_1(v: WorldEvent, _cx: &mut Session) -> Result<WorldEvent> {
-	world_event(v, TO, FROM)
 }
 
 pub fn nether_tags_up_1_16_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
@@ -478,49 +454,9 @@ pub fn nether_server_held_item_slot(
 
 type EditBook = t16::play_to_server_packet_edit_book::Ty;
 
-pub fn nether_edit_book_up_1_16_2(v: EditBook, cx: &mut Session) -> Result<EditBook> {
-	Ok(EditBook {
-		new_book: slot_up(v.new_book),
-		signing: v.signing,
-		hand: if v.hand == 1 {
-			40
-		} else {
-			cx.state::<Held>().0 as i32
-		},
-	})
-}
-
-pub fn nether_edit_book_1_16_1(v: EditBook, _cx: &mut Session) -> Result<EditBook> {
-	Ok(EditBook {
-		new_book: slot_down(v.new_book),
-		signing: v.signing,
-		hand: (v.hand == 40) as i32,
-	})
-}
-
-pub fn nether_crafting_book_data_up_1_16_2(
-	p: old::play_to_server_packet_crafting_book_data::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<new::play_to_server_packet::Ty>> {
-	use old::play_to_server_packet_crafting_book_data::Ty as D;
-	Ok(match p {
-		D::V0(recipe) => vec![new::play_to_server_packet::Ty::DisplayedRecipe(recipe)],
-		D::V1(s) => [
-			(s.crafting_book_open, s.crafting_filter),
-			(s.smelting_book_open, s.smelting_filter),
-			(s.blasting_book_open, s.blasting_filter),
-			(s.smoking_book_open, s.smoking_filter),
-		]
-		.into_iter()
-		.enumerate()
-		.map(|(i, (book_open, filter_active))| {
-			new::play_to_server_packet::Ty::RecipeBook(new::play_to_server_packet_recipe_book::Ty {
-				book_id: i as i32,
-				book_open,
-				filter_active,
-			})
-		})
-		.collect(),
-		D::Default(_) => vec![],
+pub fn nether_edit_book_slot_1_16_2(src: &EditBook, cx: &mut Session) -> Result<i32> {
+	Ok(match src.hand {
+		1 => 40,
+		_ => cx.state::<Held>().0 as i32,
 	})
 }

@@ -1,0 +1,10 @@
+namespace(play) {
+	namespace(toClient) {
+		updated(packet_world_event) {
+			converted(data, both: match(./effectId) {
+				[2001, 2014, 3008] => converted(BlockState(./data));
+				_ => ./data;
+			});
+		};
+	};
+};

@@ -41,14 +41,14 @@ namespace(play) {
 		updated(packet_difficulty, up: (difficulty: match(self) { peaceful => peaceful; easy => easy; normal => normal; hard => hard; _ => (default: u8(self)); }, difficultyLocked: false), down: custom(village_difficulty_1_13_2));
 		updated(packet_tags, up: custom(village_tags_1_14), down: custom(village_tags_1_13_2));
 		updated(packet_world_particles, up: custom(village_world_particles_1_14), down: custom(village_world_particles_1_13_2));
-		updated(packet_explosion, up: custom(village_explosion_1_14), down: custom(village_explosion_1_13_2));
+		updated(packet_explosion) {
+			converted(x, up: match(bool(./x < 0.0)) { true => ceil(./x); false => ./x; }, down: match(bool(./x < 0.0)) { true => floor(./x); false => ./x; });
+			converted(y, up: match(bool(./y < 0.0)) { true => ceil(./y); false => ./y; }, down: match(bool(./y < 0.0)) { true => floor(./y); false => ./y; });
+			converted(z, up: match(bool(./z < 0.0)) { true => ceil(./z); false => ./z; }, down: match(bool(./z < 0.0)) { true => floor(./z); false => ./z; });
+		};
 
 		updated(packet_map) {
 			added(locked, up: false);
-		};
-
-		updated(packet_world_event) {
-			converted(data, up: custom(village_world_event_1_14), down: custom(village_world_event_1_13_2));
 		};
 
 	};

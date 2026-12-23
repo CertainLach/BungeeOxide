@@ -1161,28 +1161,6 @@ pub fn village_command_node_1_13_2(node: Node, _cx: &mut Session) -> Result<Node
 	Ok(rename_parser(node, false))
 }
 
-type Explosion = v1_13_2::play_to_client_packet_explosion::Ty;
-
-pub fn village_explosion_1_14(p: Explosion, _cx: &mut Session) -> Result<Explosion> {
-	let origin = |v: f32| if v < 0.0 { v.trunc() } else { v };
-	Ok(Explosion {
-		x: origin(p.x),
-		y: origin(p.y),
-		z: origin(p.z),
-		..p
-	})
-}
-
-pub fn village_explosion_1_13_2(p: Explosion, _cx: &mut Session) -> Result<Explosion> {
-	let origin = |v: f32| if v < 0.0 { v.floor() } else { v };
-	Ok(Explosion {
-		x: origin(p.x),
-		y: origin(p.y),
-		z: origin(p.z),
-		..p
-	})
-}
-
 fn difficulty_14(d: u8) -> v1_14::play_to_client_packet_difficulty_difficulty::Ty {
 	use v1_14::play_to_client_packet_difficulty_difficulty::Ty as D;
 	match d {
@@ -2380,28 +2358,4 @@ pub fn village_statistic_1_14(s: Statistic, _cx: &mut Session) -> Result<Statist
 
 pub fn village_statistic_1_13_2(s: Statistic, _cx: &mut Session) -> Result<Statistic> {
 	statistic(s, NEW, OLD, CUSTOM_STATISTICS)
-}
-
-pub(super) fn world_event(effect: i32, data: i32, from: Version, to: Version) -> Result<i32> {
-	Ok(match effect {
-		1010 if data != 0 => RegistryKey::Item
-			.remap_id(from, to, data)
-			.ok_or(Error::Dropped)?,
-		2001 => state(from, to, data),
-		_ => data,
-	})
-}
-
-pub fn village_world_event_1_14(
-	p: &v1_13_2::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	world_event(p.effect_id, p.data, OLD, NEW)
-}
-
-pub fn village_world_event_1_13_2(
-	p: &v1_14::play_to_client_packet_world_event::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	world_event(p.effect_id, p.data, NEW, OLD)
 }

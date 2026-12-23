@@ -1,7 +1,7 @@
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			added(acknowledge_player_digging, down: custom(village_digging_ack_1_14_3));
+			added(acknowledge_player_digging, down: match(bool(./successful && ./status == 0)) { true => drop; false => (block_change: (location: ./location, type: ./block)); });
 		};
 
 		updated(packet_trade_list) {
