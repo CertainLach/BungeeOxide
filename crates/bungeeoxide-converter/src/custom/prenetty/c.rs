@@ -4,7 +4,7 @@ use super::{Pending, Slot, entities, falling_block, older, state, world_event_da
 use crate::custom::ids::LegacyItem;
 use crate::generated::convert::Version;
 use crate::generated::convert::{
-	MetadataOf, down_v1_3_2_1_4_2_metadata, v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1,
+	MetadataKey, MetadataOf, down_v1_3_2_1_4_2_metadata, v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1,
 };
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -328,7 +328,7 @@ pub fn prenetty_custom_payload_down_1_3_2(
 
 pub fn prenetty_spawn_entity_item_1_4_7(
 	p: v1_4_5::play_to_client_packet_spawn_entity_item::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<v1_4_7::play_to_client_packet::Ty>> {
 	let velocity = |v: i8| (v as f32 / 128.0 * 8000.0) as i16;
 	let spawn = v1_4_7::play_to_client_packet_spawn_entity::Ty {
@@ -348,12 +348,18 @@ pub fn prenetty_spawn_entity_item_1_4_7(
 			},
 		),
 	};
+	let (from, to) = (Version::V1_4_5, Version::V1_4_7);
+	let of = MetadataOf::new(&cx.known.entities, p.entity_id, from, to, true);
+	let mut item = Vec::new();
+	of.push(
+		&mut item,
+		to,
+		MetadataKey::Item,
+		NewMetaItem::ItemStack(p.item),
+	);
 	let metadata = v1_4_7::play_to_client_packet_entity_metadata::Ty {
 		entity_id: p.entity_id,
-		metadata: vec![v1_4_7::entity_metadata_items::Ty {
-			anon: v1_4_7::entity_metadata_items_anon::Ty { r#type: 5, key: 10 },
-			value: NewMetaItem::ItemStack(p.item),
-		}],
+		metadata: item,
 	};
 	Ok(vec![
 		v1_4_7::play_to_client_packet::Ty::SpawnEntity(spawn),

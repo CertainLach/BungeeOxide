@@ -5,8 +5,8 @@ use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
 use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::{
-	EntityTypeName, MetadataEntry, MetadataKey, MetadataOf, RegistryKey, Version,
-	down_v1_13_2_1_14_metadata, metadata_name, up_v1_13_2_1_14_metadata, v1_13_2, v1_14,
+	EntityTypeName, MetadataKey, MetadataOf, RegistryKey, Version, down_v1_13_2_1_14_metadata,
+	metadata_name, up_v1_13_2_1_14_metadata, v1_13_2, v1_14,
 };
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
@@ -751,14 +751,12 @@ const REPLACED: &[(&str, &str)] = &[
 	("ravager", "Ravager"),
 ];
 
-fn replacement_name(name: &str, metadata: &[E13]) -> Option<E13> {
-	let (_, display) = REPLACED.iter().find(|(n, _)| *n == name)?;
-	(!metadata.iter().any(|e| e.key == 2)).then(|| {
-		E13::new(
-			2,
-			M13::OptionalComponent(Some(serde_json::json!({ "text": display }).to_string())),
-		)
-	})
+fn name_replacement(name: &str, metadata: &mut Vec<E13>, of: &MetadataOf) {
+	if let Some((_, display)) = REPLACED.iter().find(|(n, _)| *n == name) {
+		let text = serde_json::json!({ "text": display }).to_string();
+		let text = M13::OptionalComponent(Some(text));
+		of.fill(metadata, OLD, MetadataKey::CustomName, text);
+	}
 }
 
 fn pos13(p: v1_14::position::Ty) -> v1_13_2::position::Ty {
@@ -1278,21 +1276,23 @@ pub fn village_spawn_entity_living_1_14(
 	let Some(mut ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type) else {
 		return Ok(vec![]);
 	};
-	let mut name = entity_name(NEW, ty);
+	let name = entity_name(NEW, ty);
 	let tamed = p
 		.metadata
 		.iter()
-		.any(|e| e.key == 15 && matches!(e.value, M13::Int(v) if v != 0));
+		.filter(|e| metadata_name(OLD, EntityTypeName::Ocelot, e.key) == Some(MetadataKey::Type))
+		.any(|e| matches!(e.value, M13::Int(v) if v != 0));
 	if let (true, Some(cat)) = (
 		name == "ocelot" && tamed,
 		RegistryKey::EntityType.id_of(NEW, "cat"),
 	) {
-		(ty, name) = (cat, "cat");
+		ty = cat;
+		let cat = EntityTypeName::Cat;
+		cx.known.entities.became(p.entity_id, OLD, NEW, cat);
 	}
 	cx.state::<State14>().forget(p.entity_id);
 	let extra = armor_1_14(p.entity_id, &p.metadata, cx);
-	let mut of = of(cx, p.entity_id, (OLD, NEW));
-	of.to = EntityTypeName::of(name);
+	let of = of(cx, p.entity_id, (OLD, NEW));
 	let metadata = up_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
 	let mut out = vec![Client14::SpawnEntityLiving(
 		v1_14::play_to_client_packet_spawn_entity_living::Ty {
@@ -1326,7 +1326,8 @@ pub fn village_spawn_entity_living_1_13_2(
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
 	let of = of(cx, p.entity_id, (NEW, OLD));
 	let mut metadata = down_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
-	metadata.extend(replacement_name(name, &metadata));
+	let of = self::of(cx, p.entity_id, (NEW, OLD));
+	name_replacement(name, &mut metadata, &of);
 	Ok(vec![Client13::SpawnEntityLiving(
 		v1_13_2::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -1413,10 +1414,13 @@ pub fn village_entity_equipment_1_13_2(
 		"diamond_horse_armor" => 3,
 		_ => return Ok(vec![]),
 	};
+	let mut metadata = Vec::new();
+	let of = of(cx, p.entity_id, (NEW, OLD));
+	of.push(&mut metadata, OLD, MetadataKey::Armor, M13::Int(armor));
 	Ok(vec![Client13::EntityMetadata(
 		v1_13_2::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
-			metadata: vec![E13::new(16, M13::Int(armor))],
+			metadata,
 		},
 	)])
 }
@@ -1570,6 +1574,22 @@ pub fn village_entity_destroy_1_14(
 	Ok(())
 }
 
+fn sleeping_1_14(
+	id: i32,
+	bed: Option<v1_14::position::Ty>,
+	pose: Option<i32>,
+	cx: &Session,
+) -> Vec<E14> {
+	let of = of(cx, id, (OLD, NEW));
+	let mut out = Vec::new();
+	let bed = M14::OptionalBlockPos(bed);
+	of.push(&mut out, NEW, MetadataKey::SleepingPos, bed);
+	if let Some(pose) = pose {
+		of.push(&mut out, NEW, MetadataKey::Pose, M14::Pose(pose));
+	}
+	out
+}
+
 pub fn village_bed_1_14(
 	p: v1_13_2::play_to_client_packet_bed::Ty,
 	cx: &mut Session,
@@ -1581,10 +1601,8 @@ pub fn village_bed_1_14(
 		y: p.location.y,
 		z: p.location.z,
 	};
-	let mut metadata = vec![E14::new(12, M14::OptionalBlockPos(Some(location)))];
-	if p.entity_id != st.self_id {
-		metadata.push(E14::new(6, M14::Pose(st.pose(p.entity_id))));
-	}
+	let pose = (p.entity_id != st.self_id).then(|| st.pose(p.entity_id));
+	let metadata = sleeping_1_14(p.entity_id, Some(location), pose, cx);
 	Ok(vec![Client14::EntityMetadata(
 		v1_14::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
@@ -1603,10 +1621,8 @@ pub fn village_animation_1_14(
 	if wake {
 		let st = cx.state::<State14>();
 		st.sleeping.remove(&id);
-		let mut metadata = vec![E14::new(12, M14::OptionalBlockPos(None))];
-		if id != st.self_id {
-			metadata.push(E14::new(6, M14::Pose(st.pose(id))));
-		}
+		let pose = (id != st.self_id).then(|| st.pose(id));
+		let metadata = sleeping_1_14(id, None, pose, cx);
 		out.push(Client14::EntityMetadata(
 			v1_14::play_to_client_packet_entity_metadata::Ty {
 				entity_id: id,

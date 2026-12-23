@@ -1,6 +1,6 @@
 use super::*;
 use crate::custom::ids::{EntityType, ItemId};
-use crate::generated::convert::{v1_21_1 as a, v1_21_3 as b};
+use crate::generated::convert::{MetadataKey, MetadataOf, v1_21_1 as a, v1_21_3 as b};
 use crate::pds::convert::unconvertible;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -540,7 +540,7 @@ fn boat(ty: &str) -> bool {
 
 pub fn tricky_spawn_entity_down_1_21_1(
 	mut p: b::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
 	let name = RegistryKey::EntityType.name_of(TO, p.r#type.0);
 	if name == Some("falling_block") {
@@ -558,13 +558,14 @@ pub fn tricky_spawn_entity_down_1_21_1(
 			.iter()
 			.position(|w| name.starts_with(&format!("{w}_")))
 			.unwrap_or(0);
+		let of = MetadataOf::new(&cx.known.entities, entity, TO, FROM, true);
+		let mut metadata = Vec::new();
+		let wood = MetaA::Int(wood as i32);
+		of.push(&mut metadata, FROM, MetadataKey::Type, wood);
 		out.push(ClientA::EntityMetadata(
 			a::play_to_client_packet_entity_metadata::Ty {
 				entity_id: entity,
-				metadata: vec![a::entity_metadata_entry::Ty {
-					key: 11,
-					value: MetaA::Int(wood as i32),
-				}],
+				metadata,
 			},
 		));
 	}

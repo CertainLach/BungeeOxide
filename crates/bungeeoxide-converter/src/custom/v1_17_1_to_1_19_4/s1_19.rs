@@ -1,6 +1,6 @@
 use super::*;
 use crate::custom::ids::{BlockState, EntityType};
-use crate::generated::convert::{MetadataEntry, v1_18_2, v1_19, v1_19_2};
+use crate::generated::convert::{MetadataKey, MetadataOf, v1_18_2, v1_19, v1_19_2};
 
 type Client18 = v1_18_2::play_to_client_packet::Ty;
 type Client19 = v1_19::play_to_client_packet::Ty;
@@ -179,7 +179,7 @@ fn painting_motive_1_18_2(variant: i32) -> i32 {
 
 pub fn caves_spawn_entity_painting_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity_painting::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
 	let ty = RegistryKey::EntityType
 		.id_of(NEW, "painting")
@@ -193,6 +193,9 @@ pub fn caves_spawn_entity_painting_1_19(
 	};
 	let l = &p.location;
 	let variant = v1_19::entity_metadata_item::Ty::PaintingVariant(painting_variant_1_19(p.title));
+	let of = MetadataOf::new(&cx.known.entities, p.entity_id, OLD, NEW, true);
+	let mut metadata = Vec::new();
+	of.push(&mut metadata, NEW, MetadataKey::PaintingVariant, variant);
 	Ok(vec![
 		Client19::SpawnEntity(v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -209,7 +212,7 @@ pub fn caves_spawn_entity_painting_1_19(
 		}),
 		Client19::EntityMetadata(v1_19::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
-			metadata: vec![MetadataEntry::new(8, variant)],
+			metadata,
 		}),
 	])
 }
