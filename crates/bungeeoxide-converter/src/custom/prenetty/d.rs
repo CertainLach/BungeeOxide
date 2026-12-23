@@ -212,6 +212,12 @@ pub fn prenetty_spawn_entity_living_1_5_2(
 		.into_iter()
 		.filter(|e| super::entities::keeps(cx, p.entity_id, e.anon.key, e.anon.r#type, TO))
 		.collect();
+	if p.metadata.is_empty() {
+		p.metadata.push(Entry {
+			anon: v1_6_1::entity_metadata_items_anon::Ty { r#type: 0, key: 0 },
+			value: Value::V0(0),
+		});
+	}
 	Ok(vec![Client152::SpawnEntityLiving(p)])
 }
 

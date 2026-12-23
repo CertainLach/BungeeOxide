@@ -1029,3 +1029,26 @@ fn dropped_items_exist_in_the_client() {
 	);
 	assert_eq!(out, vec![stack(OBSIDIAN)]);
 }
+
+#[test]
+fn mobs_spawn_with_metadata() {
+	let mob = |kind, metadata: &[u8]| {
+		w(0x18)
+			.i32(7)
+			.u8(kind)
+			.raw(&[0; 12])
+			.raw(&[0; 9])
+			.raw(metadata)
+			.0
+	};
+	const HORSE: u8 = 100;
+	const PIG: u8 = 90;
+	let out = run(
+		Root::PlayToClient,
+		Version::V1_6_1,
+		Version::V1_5_2,
+		&mob(HORSE, &[16 | 2 << 5, 0, 0, 0, 0, 127]),
+		&mut Session::new(),
+	);
+	assert_eq!(out, vec![mob(PIG, &[0, 0, 127])]);
+}
