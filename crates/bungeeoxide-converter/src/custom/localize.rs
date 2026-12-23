@@ -413,7 +413,7 @@ fn nbt_size(p: &Payload) -> usize {
 			ListItems::Compound(cs) => cs.iter().map(|c| 1 + entries(c)).sum(),
 			ListItems::List(ls) => ls.iter().map(list).sum(),
 			ListItems::String(ss) => ss.iter().map(|s| 1 + s.len()).sum(),
-			_ => l.values().len() * 8,
+			_ => l.len() * 8,
 		}
 	}
 	1 + match p {

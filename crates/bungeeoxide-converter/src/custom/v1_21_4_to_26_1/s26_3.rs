@@ -1018,7 +1018,13 @@ fn float_provider(p: Payload) -> Payload {
 			p.put("type", Payload::from("minecraft:add"));
 			map_field(&mut p, "summands", "inputs", |s| {
 				Payload::List(bungeeoxide_nbt::List::of(
-					s.values().into_iter().map(float_compound).collect(),
+					match s {
+						Payload::List(l) => l.into_values(),
+						_ => vec![],
+					}
+					.into_iter()
+					.map(float_compound)
+					.collect(),
 				))
 			});
 			p
@@ -1097,7 +1103,7 @@ fn number_provider(p: Payload) -> Option<Payload> {
 
 fn number_providers(list: Payload) -> Option<Payload> {
 	let items = match list {
-		Payload::List(_) => list.values(),
+		Payload::List(l) => l.into_values(),
 		single => vec![single],
 	};
 	let mut out = Vec::new();

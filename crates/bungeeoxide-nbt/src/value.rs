@@ -1,4 +1,4 @@
-use crate::{Entry, List, ListItems, Payload, Tag};
+use crate::{Entry, List, ListItems, Payload, Tag, view};
 use std::ops::{Deref, DerefMut};
 
 impl Payload {
@@ -308,6 +308,40 @@ impl ListItems {
 	}
 }
 
+macro_rules! into_values {
+	($items:expr, $list:path, $payload:path) => {{
+		use $list as L;
+		use $payload as P;
+		match $items {
+			L::End(_) => Vec::new(),
+			L::Byte(v) => v.iter().copied().map(P::Byte).collect(),
+			L::Short(v) => v.into_iter().map(P::Short).collect(),
+			L::Int(v) => v.into_iter().map(P::Int).collect(),
+			L::Long(v) => v.into_iter().map(P::Long).collect(),
+			L::Float(v) => v.into_iter().map(P::Float).collect(),
+			L::Double(v) => v.into_iter().map(P::Double).collect(),
+			L::ByteArray(v) => v.into_iter().map(P::ByteArray).collect(),
+			L::String(v) => v.into_iter().map(P::String).collect(),
+			L::List(v) => v.into_iter().map(P::List).collect(),
+			L::Compound(v) => v.into_iter().map(P::Compound).collect(),
+			L::IntArray(v) => v.into_iter().map(P::IntArray).collect(),
+			L::LongArray(v) => v.into_iter().map(P::LongArray).collect(),
+		}
+	}};
+}
+
+impl<'i> view::List<'i> {
+	pub fn into_values(self) -> Vec<view::Payload<'i>> {
+		into_values!(self.items, view::ListItems, view::Payload)
+	}
+}
+
+impl Payload {
+	pub fn view(&self) -> view::Payload<'_> {
+		view::payload::view(self)
+	}
+}
+
 impl List {
 	pub fn new(items: ListItems) -> List {
 		List { items }
@@ -364,24 +398,11 @@ impl List {
 	}
 
 	pub fn into_values(self) -> Vec<Payload> {
-		fn all<T>(v: Vec<T>, f: fn(T) -> Payload) -> Vec<Payload> {
-			v.into_iter().map(f).collect()
-		}
-		match self.items {
-			ListItems::End(_) => Vec::new(),
-			ListItems::Byte(v) => all(v, Payload::Byte),
-			ListItems::Short(v) => all(v, Payload::Short),
-			ListItems::Int(v) => all(v, Payload::Int),
-			ListItems::Long(v) => all(v, Payload::Long),
-			ListItems::Float(v) => all(v, Payload::Float),
-			ListItems::Double(v) => all(v, Payload::Double),
-			ListItems::ByteArray(v) => all(v, Payload::ByteArray),
-			ListItems::String(v) => all(v, Payload::String),
-			ListItems::List(v) => all(v, Payload::List),
-			ListItems::Compound(v) => all(v, Payload::Compound),
-			ListItems::IntArray(v) => all(v, Payload::IntArray),
-			ListItems::LongArray(v) => all(v, Payload::LongArray),
-		}
+		into_values!(self.items, ListItems, Payload)
+	}
+
+	pub fn take_values(&mut self) -> Vec<Payload> {
+		std::mem::replace(self, List::new(ListItems::End(0))).into_values()
 	}
 
 	pub fn strings(&self) -> Option<&[String]> {
@@ -632,6 +653,33 @@ mod tests {
 		let u = 0x0123_4567_89ab_cdef_fedc_ba98_7654_3210u128;
 		assert_eq!(Payload::uuid(u).as_uuid(), Some(u));
 		assert_eq!(Payload::IntArray(vec![1, 2]).as_uuid(), None);
+	}
+
+	#[test]
+	fn views_have_the_same_values() {
+		let lists = [
+			ListItems::End(3),
+			ListItems::Byte(vec![1, -1]),
+			ListItems::Short(vec![2]),
+			ListItems::Int(vec![3]),
+			ListItems::Long(vec![4]),
+			ListItems::Float(vec![0.5]),
+			ListItems::Double(vec![0.25]),
+			ListItems::ByteArray(vec![vec![1], vec![]]),
+			ListItems::String(vec!["a".to_owned()]),
+			ListItems::List(vec![List::new(ListItems::Int(vec![1]))]),
+			ListItems::Compound(vec![vec![Entry::new("a", 1i32)], vec![]]),
+			ListItems::IntArray(vec![vec![5]]),
+			ListItems::LongArray(vec![vec![6]]),
+		];
+		for items in lists {
+			let mut list = List::new(items);
+			let values = list.clone().into_values();
+			let views: Vec<_> = values.iter().map(Payload::view).collect();
+			assert_eq!(view::list::view(&list).into_values(), views);
+			assert_eq!(list.take_values(), values);
+			assert!(list.is_empty());
+		}
 	}
 
 	#[test]

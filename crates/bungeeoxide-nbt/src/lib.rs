@@ -22,7 +22,7 @@ pub mod pds {
 
 pub use value::{CompoundExt, CompoundVecExt};
 
-pub use generated::{Compound, Entry, List, ListItems, Payload, Tag};
+pub use generated::{Compound, Entry, List, ListItems, Payload, Tag, view};
 
 impl From<generated::BytesError> for pds::Error {
 	fn from(e: generated::BytesError) -> Self {

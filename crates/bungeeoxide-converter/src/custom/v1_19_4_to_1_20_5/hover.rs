@@ -29,7 +29,7 @@ pub fn walk(p: &mut Payload, up: bool) {
 			}
 		}
 		Payload::List(l) if matches!(l.items, ListItems::List(_) | ListItems::Compound(_)) => {
-			let mut values = l.values();
+			let mut values = l.take_values();
 			values.iter_mut().for_each(|v| walk(v, up));
 			*l = List::of(values);
 		}

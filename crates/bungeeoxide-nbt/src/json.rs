@@ -1,3 +1,4 @@
+use crate::view::Payload as View;
 use crate::{Entry, List, ListItems, Payload};
 use serde_json::{Map, Number, Value};
 
@@ -40,42 +41,46 @@ pub fn to_nbt(v: &Value) -> Payload {
 	}
 }
 
-fn unwrap(p: &Payload) -> &Payload {
+fn unwrap(p: View) -> View {
 	match p {
-		Payload::Compound(c) if c.len() == 1 && c[0].name.is_empty() => &c[0].value,
+		View::Compound(mut c) if c.len() == 1 && c[0].name.is_empty() => c.remove(0).value,
 		p => p,
 	}
 }
 
 pub fn from_nbt(p: &Payload) -> Value {
-	keyed(p, "", &[])
+	keyed(p.view(), "", &[])
 }
 
 pub fn from_nbt_with_booleans(p: &Payload, booleans: &[&str]) -> Value {
-	keyed(p, "", booleans)
+	keyed(p.view(), "", booleans)
 }
 
-fn keyed(p: &Payload, key: &str, booleans: &[&str]) -> Value {
+fn keyed(p: View, key: &str, booleans: &[&str]) -> Value {
 	let num = |f: f64| Number::from_f64(f).map_or(Value::Null, Value::Number);
 	match unwrap(p) {
-		Payload::End => Value::Null,
-		Payload::Byte(b) if booleans.contains(&key) => Value::Bool(*b != 0),
-		Payload::Byte(v) => Value::from(*v),
-		Payload::Short(v) => Value::from(*v),
-		Payload::Int(v) => Value::from(*v),
-		Payload::Long(v) => Value::from(*v),
-		Payload::Float(v) => num(*v as f64),
-		Payload::Double(v) => num(*v),
-		Payload::String(s) => Value::String(s.clone()),
-		Payload::ByteArray(v) => Value::from(v.clone()),
-		Payload::IntArray(v) => Value::from(v.clone()),
-		Payload::LongArray(v) => Value::from(v.clone()),
-		Payload::List(l) => {
-			Value::Array(l.values().iter().map(|x| keyed(x, "", booleans)).collect())
+		View::End => Value::Null,
+		View::Byte(b) if booleans.contains(&key) => Value::Bool(b != 0),
+		View::Byte(v) => Value::from(v),
+		View::Short(v) => Value::from(v),
+		View::Int(v) => Value::from(v),
+		View::Long(v) => Value::from(v),
+		View::Float(v) => num(v as f64),
+		View::Double(v) => num(v),
+		View::String(s) => Value::String(s.into_owned()),
+		View::ByteArray(v) => Value::from(v),
+		View::IntArray(v) => Value::from(v),
+		View::LongArray(v) => Value::from(v),
+		View::List(l) => {
+			let values = l.into_values().into_iter();
+			Value::Array(values.map(|x| keyed(x, "", booleans)).collect())
 		}
-		Payload::Compound(c) => Value::Object(
-			c.iter()
-				.map(|e| (e.name.clone(), keyed(&e.value, &e.name, booleans)))
+		View::Compound(c) => Value::Object(
+			c.into_iter()
+				.map(|e| {
+					let v = keyed(e.value, &e.name, booleans);
+					(e.name.into_owned(), v)
+				})
 				.collect(),
 		),
 	}
@@ -139,7 +144,10 @@ pub fn text_to_nbt(v: &Value) -> Payload {
 			Some((first, rest)) => {
 				let mut c = as_entries(text_to_nbt(first));
 				let mut extra = match c.iter().position(|e| e.name == "extra") {
-					Some(i) => c.remove(i).value.values(),
+					Some(i) => match c.remove(i).value {
+						Payload::List(l) => l.into_values(),
+						_ => vec![],
+					},
 					None => vec![],
 				};
 				extra.extend(
@@ -234,71 +242,79 @@ fn hover(v: &Value) -> Payload {
 }
 
 pub fn text_from_nbt(p: &Payload) -> Value {
+	text(p.view())
+}
+
+fn plain(p: View) -> Value {
+	keyed(p, "", &[])
+}
+
+fn texts(l: crate::view::List) -> Value {
+	Value::Array(l.into_values().into_iter().map(text).collect())
+}
+
+fn text(p: View) -> Value {
 	match unwrap(p) {
-		Payload::String(s) => Value::String(s.clone()),
-		Payload::Compound(c) => {
+		View::String(s) => Value::String(s.into_owned()),
+		View::Compound(c) => {
 			let mut m = Map::new();
 			for e in c {
-				let v = match e.name.as_str() {
-					k if FLAGS.contains(&k) => Value::Bool(e.value.as_f64().unwrap_or(0.0) != 0.0),
-					"with" | "extra" => match &e.value {
-						Payload::List(l) => {
-							Value::Array(l.values().iter().map(text_from_nbt).collect())
-						}
-						p => Value::Array(vec![text_from_nbt(p)]),
-					},
-					"separator" => text_from_nbt(&e.value),
-					"hoverEvent" => hover_json(&e.value),
-					_ => from_nbt(&e.value),
+				let v = match (e.name.as_ref(), e.value) {
+					(k, v) if FLAGS.contains(&k) => {
+						Value::Bool(plain(v).as_f64().unwrap_or(0.0) != 0.0)
+					}
+					("with" | "extra", View::List(l)) => texts(l),
+					("with" | "extra", v) => Value::Array(vec![text(v)]),
+					("separator", v) => text(v),
+					("hoverEvent", v) => hover_json(v),
+					(_, v) => plain(v),
 				};
-				m.insert(e.name.clone(), v);
+				m.insert(e.name.into_owned(), v);
 			}
 			Value::Object(m)
 		}
-		Payload::List(l) => Value::Array(l.values().iter().map(text_from_nbt).collect()),
-		p => from_nbt(p),
+		View::List(l) => texts(l),
+		p => plain(p),
 	}
 }
 
-fn hover_json(p: &Payload) -> Value {
-	let Some(c) = p.as_compound() else {
-		return from_nbt(p);
+fn hover_json(p: View) -> Value {
+	let View::Compound(c) = p else {
+		return plain(p);
 	};
-	let action = c
-		.iter()
-		.find(|e| e.name == "action")
-		.and_then(|e| e.value.as_str())
-		.unwrap_or_default();
+	let action = c.iter().find(|e| e.name == "action");
+	let action = match action.map(|e| &e.value) {
+		Some(View::String(s)) => s.clone(),
+		_ => "".into(),
+	};
 	let mut m = Map::new();
 	for e in c {
-		let v = match (e.name.as_str(), action) {
-			("contents", "show_text") | ("value", _) => text_from_nbt(&e.value),
-			("contents", "show_entity") => match e.value.as_compound() {
-				Some(entity) => Value::Object(
-					entity
-						.iter()
-						.map(|x| {
-							let v = match (x.name.as_str(), &x.value) {
-								("id", id @ Payload::IntArray(_)) => id
-									.as_uuid()
-									.map_or(Value::Null, |u| Value::String(format_uuid(u))),
-								("name", v) => text_from_nbt(v),
-								(_, v) => from_nbt(v),
-							};
-							(x.name.clone(), v)
-						})
-						.collect(),
-				),
-				None => from_nbt(&e.value),
-			},
-			_ => from_nbt(&e.value),
+		let v = match (e.name.as_ref(), action.as_ref(), e.value) {
+			("contents", "show_text", v) | ("value", _, v) => text(v),
+			("contents", "show_entity", View::Compound(entity)) => Value::Object(
+				entity
+					.into_iter()
+					.map(|x| {
+						let v = match (x.name.as_ref(), x.value) {
+							("id", View::IntArray(id)) => Payload::IntArray(id)
+								.as_uuid()
+								.map_or(Value::Null, |u| Value::String(format_uuid(u))),
+							("name", v) => text(v),
+							(_, v) => plain(v),
+						};
+						(x.name.into_owned(), v)
+					})
+					.collect(),
+			),
+			(_, _, v) => plain(v),
 		};
-		m.insert(e.name.clone(), v);
+		m.insert(e.name.into_owned(), v);
 	}
 	Value::Object(m)
 }
 
 pub mod typed {
+	use crate::view::Payload as View;
 	use crate::{Entry, List, ListItems, Payload};
 	use serde_json::Value;
 

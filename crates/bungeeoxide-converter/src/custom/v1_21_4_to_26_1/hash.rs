@@ -3,6 +3,7 @@ use crate::custom::ids::DYES;
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as b};
 use crate::registry::session::Registries;
 use bungeeoxide_nbt::Payload;
+use bungeeoxide_nbt::view::Payload as View;
 use std::sync::LazyLock;
 
 const V: Version = Version::V1_21_5;
@@ -217,74 +218,84 @@ fn non_empty<T>(v: &[T], f: impl Fn(&T) -> Option<H>) -> Option<Option<H>> {
 }
 
 pub fn nbt(p: &Payload) -> H {
+	plain(p.view())
+}
+
+pub fn text(p: &Payload) -> H {
+	styled(p.view())
+}
+
+fn plain(p: View) -> H {
 	match p {
-		Payload::End => H::Empty,
-		Payload::Byte(v) => H::Byte(*v),
-		Payload::Short(v) => H::Short(*v),
-		Payload::Int(v) => H::Int(*v),
-		Payload::Long(v) => H::Long(*v),
-		Payload::Float(v) => H::Float(*v),
-		Payload::Double(v) => H::Double(*v),
-		Payload::ByteArray(v) => H::Bytes(v.clone()),
-		Payload::String(s) => H::Str(s.clone()),
-		Payload::List(l) => H::List(l.values().iter().map(nbt).collect()),
-		Payload::Compound(entries) => H::Map(
+		View::End => H::Empty,
+		View::Byte(v) => H::Byte(v),
+		View::Short(v) => H::Short(v),
+		View::Int(v) => H::Int(v),
+		View::Long(v) => H::Long(v),
+		View::Float(v) => H::Float(v),
+		View::Double(v) => H::Double(v),
+		View::ByteArray(v) => H::Bytes(v.to_vec()),
+		View::String(s) => H::Str(s.into_owned()),
+		View::List(l) => H::List(l.into_values().into_iter().map(plain).collect()),
+		View::Compound(entries) => H::Map(
 			entries
-				.iter()
-				.map(|e| (e.name.clone(), nbt(&e.value)))
+				.into_iter()
+				.map(|e| (e.name.into_owned(), plain(e.value)))
 				.collect(),
 		),
-		Payload::IntArray(v) => H::Ints(v.clone()),
-		Payload::LongArray(v) => H::Longs(v.clone()),
+		View::IntArray(v) => H::Ints(v),
+		View::LongArray(v) => H::Longs(v),
 	}
 }
 
-fn hover(p: &Payload) -> H {
-	let Payload::Compound(entries) = p else {
-		return nbt(p);
+fn hover(p: View) -> H {
+	let View::Compound(entries) = p else {
+		return plain(p);
 	};
 	H::Map(
 		entries
-			.iter()
+			.into_iter()
 			.map(|e| {
-				let v = match e.name.as_str() {
-					"value" | "name" => text(&e.value),
-					_ => nbt(&e.value),
+				let v = match e.name.as_ref() {
+					"value" | "name" => styled(e.value),
+					_ => plain(e.value),
 				};
-				(e.name.clone(), v)
+				(e.name.into_owned(), v)
 			})
 			.collect(),
 	)
 }
 
-pub fn text(p: &Payload) -> H {
+fn styled_list(l: bungeeoxide_nbt::view::List) -> H {
+	H::List(l.into_values().into_iter().map(styled).collect())
+}
+
+fn styled(p: View) -> H {
 	match p {
-		Payload::Compound(entries) => {
-			if let [e] = entries.as_slice() {
-				if let ("text", Payload::String(s)) = (e.name.as_str(), &e.value) {
-					return H::Str(s.clone());
-				}
+		View::Compound(entries) => {
+			if let [e] = entries.as_slice()
+				&& let ("text", View::String(s)) = (e.name.as_ref(), &e.value)
+			{
+				return H::Str(s.clone().into_owned());
 			}
 			H::Map(
 				entries
-					.iter()
+					.into_iter()
 					.map(|e| {
-						let v = match (e.name.as_str(), &e.value) {
-							(k, Payload::Byte(b)) if BOOLS.contains(&k) => H::Bool(*b != 0),
-							("extra" | "with", Payload::List(l)) => {
-								H::List(l.values().iter().map(text).collect())
-							}
-							("separator", v) => text(v),
+						let v = match (e.name.as_ref(), e.value) {
+							(k, View::Byte(b)) if BOOLS.contains(&k) => H::Bool(b != 0),
+							("extra" | "with", View::List(l)) => styled_list(l),
+							("separator", v) => styled(v),
 							("hover_event", v) => hover(v),
-							(_, v) => nbt(v),
+							(_, v) => plain(v),
 						};
-						(e.name.clone(), v)
+						(e.name.into_owned(), v)
 					})
 					.collect(),
 			)
 		}
-		Payload::List(l) => H::List(l.values().iter().map(text).collect()),
-		other => nbt(other),
+		View::List(l) => styled_list(l),
+		other => plain(other),
 	}
 }
 

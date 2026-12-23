@@ -1,3 +1,4 @@
+use crate::view::Payload as View;
 use crate::{Entry, List, Payload};
 
 struct Reader<'a> {
@@ -156,32 +157,54 @@ fn key(s: &str) -> String {
 	}
 }
 
-fn join<T>(values: impl Iterator<Item = T>, f: impl Fn(T) -> String) -> String {
-	values.map(f).collect::<Vec<_>>().join(",")
+fn join<T>(out: &mut String, values: impl IntoIterator<Item = T>, f: impl Fn(&mut String, T)) {
+	for (i, v) in values.into_iter().enumerate() {
+		if i > 0 {
+			out.push(',');
+		}
+		f(out, v);
+	}
+}
+
+fn array<T: std::fmt::Display>(out: &mut String, values: &[T], kind: char, end: &str) {
+	out.extend(['[', kind, ';']);
+	join(out, values, |out, v| out.push_str(&format!("{v}{end}")));
+	out.push(']');
 }
 
 pub fn write(p: &Payload) -> String {
+	let mut out = String::new();
+	append(&mut out, p.view());
+	out
+}
+
+fn append(out: &mut String, p: View) {
 	match p {
-		Payload::End => String::new(),
-		Payload::Byte(v) => format!("{v}b"),
-		Payload::Short(v) => format!("{v}s"),
-		Payload::Int(v) => v.to_string(),
-		Payload::Long(v) => format!("{v}L"),
-		Payload::Float(v) => format!("{v}f"),
-		Payload::Double(v) => format!("{v}d"),
-		Payload::String(s) => quote(s),
-		Payload::ByteArray(v) => format!("[B;{}]", join(v.iter(), |x| format!("{x}b"))),
-		Payload::IntArray(v) => format!("[I;{}]", join(v.iter(), |x| x.to_string())),
-		Payload::LongArray(v) => format!("[L;{}]", join(v.iter(), |x| format!("{x}L"))),
-		Payload::List(l) => format!("[{}]", join(l.values().iter(), write)),
-		Payload::Compound(c) => format!(
-			"{{{}}}",
-			join(c.iter(), |e| format!(
-				"{}:{}",
-				key(&e.name),
-				write(&e.value)
-			))
-		),
+		View::End => {}
+		View::Byte(v) => out.push_str(&format!("{v}b")),
+		View::Short(v) => out.push_str(&format!("{v}s")),
+		View::Int(v) => out.push_str(&v.to_string()),
+		View::Long(v) => out.push_str(&format!("{v}L")),
+		View::Float(v) => out.push_str(&format!("{v}f")),
+		View::Double(v) => out.push_str(&format!("{v}d")),
+		View::String(s) => out.push_str(&quote(&s)),
+		View::ByteArray(v) => array(out, v, 'B', "b"),
+		View::IntArray(v) => array(out, &v, 'I', ""),
+		View::LongArray(v) => array(out, &v, 'L', "L"),
+		View::List(l) => {
+			out.push('[');
+			join(out, l.into_values(), append);
+			out.push(']');
+		}
+		View::Compound(c) => {
+			out.push('{');
+			join(out, c, |out, e| {
+				out.push_str(&key(&e.name));
+				out.push(':');
+				append(out, e.value);
+			});
+			out.push('}');
+		}
 	}
 }
 

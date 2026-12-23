@@ -823,20 +823,12 @@ fn strip_effects(p: &mut Payload) {
 				strip_effects(&mut e.value_mut());
 			}
 		}
-		Payload::List(l) => {
-			let mut items = l.values();
+		Payload::List(l)
+			if !l.is_empty() && matches!(l.items, bungeeoxide_nbt::ListItems::Compound(_)) =>
+		{
+			let mut items = l.take_values();
 			items.iter_mut().for_each(strip_effects);
-			if let bungeeoxide_nbt::ListItems::Compound(_) = l.items {
-				*p = Payload::List(List::new(bungeeoxide_nbt::ListItems::Compound(
-					items
-						.into_iter()
-						.map(|i| match i {
-							Payload::Compound(c) => c,
-							_ => Vec::new(),
-						})
-						.collect(),
-				)));
-			}
+			*l = List::of(items);
 		}
 		_ => {}
 	}
