@@ -2,8 +2,8 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub fn into_view(_0: &mut super::super::SlotComponentTooltipDisplay) -> super::super::SlotComponentTooltipDisplay {
 	super::super::SlotComponentTooltipDisplay {
-		hide_tooltip: ::core::clone::Clone::clone(&mut _0.hide_tooltip),
 		split_lines: ::core::clone::Clone::clone(&mut _0.split_lines),
+		hide_tooltip: ::core::clone::Clone::clone(&mut _0.hide_tooltip),
 		hidden_components: ::core::mem::take(&mut _0.hidden_components),
 	}
 }

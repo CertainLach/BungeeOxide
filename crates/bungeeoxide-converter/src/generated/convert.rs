@@ -335600,8 +335600,8 @@ pub fn up_v26_3_26_4_SlotComponent_tooltip_display(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v26_4::SlotComponentTooltipDisplay {
-			hide_tooltip,
 			split_lines: __f_splitLines,
+			hide_tooltip,
 			hidden_components: up_v26_3_26_4_v26_4_SlotComponentType_array_inline_varint(hidden_components, cx)?,
 		},
 	)

@@ -1,5 +1,10 @@
+use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v1_21_6, v26_3, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
+use bungeeoxide_converter::{Root, Session, Version, convert};
+
+const SET_CURSOR_ITEM_26_3: u8 = 98;
+const SET_CURSOR_ITEM_26_4: u8 = 99;
 
 macro_rules! read {
 	($module:ident :: $ty:ident, $bytes:expr) => {{
@@ -94,5 +99,27 @@ fn fuel_and_compost_values_are_numbers_or_keys() {
 				_ => drop(read!(v26_4::slot_component, component)),
 			}
 		}
+	}
+}
+
+#[test]
+fn shown_tooltips_stay_shown_on_26_4() {
+	let cursor = |version: Version, display: &[u8]| {
+		let packet = match version {
+			Version::V26_3 => SET_CURSOR_ITEM_26_3,
+			_ => SET_CURSOR_ITEM_26_4,
+		};
+		let item = RegistryKey::Item.id_of(version, "stick").unwrap();
+		let item = [item as u8 | 128, (item >> 7) as u8];
+		[&[packet, 1][..], &item, &[1, 0, 18], display].concat()
+	};
+	let (old, new) = (Version::V26_3, Version::V26_4);
+	for (hidden, before, after) in [(0, [0, 1, 3], [1, 0, 1, 3]), (1, [1, 1, 3], [1, 1, 1, 3])] {
+		let (old_bytes, new_bytes) = (cursor(old, &before), cursor(new, &after));
+		let step = |from, to, data: &[u8]| {
+			convert(Root::PlayToClient, from, to, data, &mut Session::new()).unwrap()
+		};
+		assert_eq!(step(old, new, &old_bytes), [new_bytes.clone()], "{hidden}");
+		assert_eq!(step(new, old, &new_bytes), [old_bytes], "{hidden}");
 	}
 }

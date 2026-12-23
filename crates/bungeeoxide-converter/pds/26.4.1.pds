@@ -1396,9 +1396,9 @@ def(SlotComponent) => union(Tag: varint) {
 	};
 
 	variant(tooltip_display, match: 18) => container {
-		field(hideTooltip) => bool;
-
 		field(splitLines) => bool;
+
+		field(hideTooltip) => bool;
 
 		field(hiddenComponents) => array(Count: varint) => SlotComponentType;
 	};
