@@ -449,7 +449,7 @@ impl NamedTypes {
 			}
 		}
 		for (_, s) in &added {
-			mentioned(s, &mut used);
+			s.mentioned(&mut used);
 		}
 		loop {
 			let next = self.defs.iter().find(|d| {
@@ -461,7 +461,7 @@ impl NamedTypes {
 			let Some(def) = next else {
 				break;
 			};
-			mentioned(&def.statement, &mut used);
+			def.statement.mentioned(&mut used);
 			added.push((&def.name, def.statement.clone()));
 		}
 		schema
@@ -501,7 +501,7 @@ impl NamedTypes {
 			);
 			s.items.truncate(1);
 			s.items.extend(rule.types.iter().cloned());
-			mentioned(s, used);
+			s.mentioned(used);
 			Ok(())
 		})
 	}
@@ -779,48 +779,6 @@ fn cast_value(virtual_field: &mut Item, to: &Ident) {
 			args.named(name.clone(), v)
 		})
 		.build();
-}
-
-fn mentioned(s: &Statement, names: &mut BTreeSet<Ident>) {
-	for value in &s.items {
-		mentioned_in(value, names);
-	}
-}
-
-fn mentioned_in(value: &Value, names: &mut BTreeSet<Ident>) {
-	match value {
-		Value::Item(item) => {
-			names.extend(item.head_name().map(Ident::new));
-			for (_, value) in item.args.ordered() {
-				mentioned_in(value, names);
-			}
-			for s in &item.block.statements {
-				mentioned(s, names);
-			}
-		}
-		Value::List(values) | Value::Concat(values) => {
-			for value in values {
-				mentioned_in(value, names);
-			}
-		}
-		Value::Record(fields) | Value::PartialRecord(fields) => {
-			for (_, value) in fields {
-				mentioned_in(value, names);
-			}
-		}
-		Value::FunctionCall(name, args) => {
-			names.insert(name.clone());
-			for (_, value) in args.ordered() {
-				mentioned_in(value, names);
-			}
-		}
-		Value::Binary(_, a, b) => {
-			mentioned_in(a, names);
-			mentioned_in(b, names);
-		}
-		Value::At(_, value) => mentioned_in(value, names),
-		_ => {}
-	}
 }
 
 fn bring(import: &Statement, used: &BTreeSet<Ident>, schema: &mut Block) -> Result<()> {
