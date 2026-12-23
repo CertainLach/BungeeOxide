@@ -25,8 +25,8 @@ mod pds_native {
 
 pub mod entity_metadata;
 pub mod entity_metadata_item;
-pub mod entity_metadata_item_v16;
-pub mod entity_metadata_item_v8;
+pub mod entity_metadata_item_rotations;
+pub mod entity_metadata_item_villager_data;
 pub mod entity_metadata_value;
 pub mod entity_type;
 pub mod handshaking;
@@ -53,8 +53,8 @@ pub use self::command_node::Ty as CommandNode;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_item::EntityMetadataItem;
-pub use self::entity_metadata_item_v8::EntityMetadataItemV8;
-pub use self::entity_metadata_item_v16::EntityMetadataItemV16;
+pub use self::entity_metadata_item_rotations::EntityMetadataItemRotations;
+pub use self::entity_metadata_item_villager_data::EntityMetadataItemVillagerData;
 pub use self::entity_metadata_value::EntityMetadataValue;
 pub use self::entity_type::EntityType;
 pub use self::grid_size::Ty as GridSize;

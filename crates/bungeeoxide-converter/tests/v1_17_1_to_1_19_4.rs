@@ -649,7 +649,7 @@ mod chain {
 				metadata: vec![v1_17_1::entity_metadata_items::Ty {
 					key: 8,
 					r#type: 6,
-					value: v1_17_1::entity_metadata_item::Ty::V6(v1_17_1::slot::Ty::True(
+					value: v1_17_1::entity_metadata_item::Ty::ItemStack(v1_17_1::slot::Ty::True(
 						Box::new(v1_17_1::slot_true::Ty {
 							item_id: ItemId(diamond(Version::V1_17_1)),
 							item_count: 3,
@@ -658,6 +658,19 @@ mod chain {
 					)),
 				}],
 			});
+		let item = old::Ty::SpawnEntity(v1_17_1::play_to_client_packet_spawn_entity::Ty {
+			entity_id: 3,
+			object_uuid: 3,
+			r#type: EntityType(entity_id(Version::V1_17_1, "item")),
+			x: 0.0,
+			y: 0.0,
+			z: 0.0,
+			pitch: 0,
+			yaw: 0,
+			object_data: 1,
+			velocity: v1_17_1::vec3i16::Ty { x: 0, y: 0, z: 0 },
+		});
+		up(&item, &mut cx);
 		let out = up(&metadata, &mut cx);
 		let [new::Ty::EntityMetadata(m)] = out.as_slice() else {
 			panic!("{out:?}")
@@ -1224,7 +1237,7 @@ mod chain {
 			metadata: vec![v1_17_1::entity_metadata_items::Ty {
 				key: 19,
 				r#type: 1,
-				value: v1_17_1::entity_metadata_item::Ty::V1(3),
+				value: v1_17_1::entity_metadata_item::Ty::Int(3),
 			}],
 		});
 		let to_1_19 = |p: &old::Ty, cx: &mut Session| -> Vec<v1_19::play_to_client_packet::Ty> {
@@ -1251,7 +1264,7 @@ mod chain {
 				m.metadata[0].r#type,
 				&m.metadata[0].value
 			),
-			(19, 19, &v1_19::entity_metadata_item::Ty::V19(3))
+			(19, 19, &v1_19::entity_metadata_item::Ty::CatVariant(3))
 		);
 		up(&cat, &mut cx);
 		let out = up(&variant, &mut cx);
@@ -1320,7 +1333,7 @@ mod chain {
 			&metadata_new(30, 8, Type::PaintingVariant, Item::PaintingVariant(29)),
 			&mut cx,
 		);
-		let [old::Ty::SpawnEntityPainting(p)] = out.as_slice() else {
+		let [old::Ty::SpawnEntityPainting(p), ..] = out.as_slice() else {
 			panic!("{out:?}")
 		};
 		assert_eq!(

@@ -19,10 +19,6 @@ namespace(play) {
 			hooked(dimensionCodec, up: custom(caves_codec_chat_types), down: custom(caves_codec_chat_types));
 		};
 
-		updated(packet_entity_metadata) {
-			converted(metadata, down: custom(caves_metadata_down_1_19));
-		};
-
 		updated(packet_multi_block_change) {
 			renamed(notTrustEdges, to: suppressLightUpdates);
 		};

@@ -1,7 +1,7 @@
 use crate::custom::ids::BlockState;
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload as P};
 
-use super::meta::{self, Meta, Pos, Slot};
+use super::meta::{self, Pos, Slot};
 use super::step_1_16_2::section_y;
 use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
@@ -775,78 +775,33 @@ pub fn nether_action_location_1_16_2(v: &BlockAction, cx: &mut Session) -> Resul
 	Ok(shifted(v.location.clone(), -view_base(cx)))
 }
 
-fn shift_positions(items: &mut [(u8, Meta)], dy: i32) {
-	for (_, m) in items.iter_mut() {
-		match m {
-			Meta::Pos(p) => *p = shifted(p.clone(), dy),
-			Meta::OptPos(Some(p)) => *p = shifted(p.clone(), dy),
-			_ => {}
-		}
-	}
+pub fn nether_moved_entities(
+	_entity: &mut i32,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	drain(cx)
 }
 
-pub fn nether_entity_metadata_1_17(
-	v: old::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<new::play_to_client_packet_entity_metadata::Ty> {
-	let kind = cx.entity(TO, v.entity_id);
-	let mut items = meta::remap_values(meta::decode_16(v.metadata), FROM, TO, &mut slot_up);
-	for (k, m) in items.iter_mut() {
-		if *k >= 7 {
-			*k += 1;
-		}
-		if let Meta::Pose(p) = m {
-			if *p > 5 {
-				*p += 1;
-			}
-		}
-	}
-	if kind == "shulker" {
-		items.retain(|(k, _)| *k != 17);
-		for (k, _) in items.iter_mut().filter(|(k, _)| *k > 17) {
-			*k -= 1;
-		}
-	}
-	meta::minecart_block(&mut items, kind, 11, FROM, TO);
-	shift_positions(&mut items, input_base(cx));
-	Ok(new::play_to_client_packet_entity_metadata::Ty {
-		entity_id: v.entity_id,
-		metadata: meta::encode_17(items),
+pub fn nether_particle_1_17(v: old::particle::Ty, _cx: &mut Session) -> Result<new::particle::Ty> {
+	let p = meta::particle_16(v.particle_id, v.data);
+	let p = kept(meta::particle(p, FROM, TO, slot_up))?;
+	Ok(new::particle::Ty {
+		particle_id: p.id,
+		data: kept(meta::data_17(p))?,
 	})
 }
 
-pub fn nether_entity_metadata_1_16_2(
-	v: new::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<old::play_to_client_packet_entity_metadata::Ty> {
-	drain(cx)?;
-	let tracked = kind_of(cx, TO, FROM, v.entity_id);
-	let kind = tracked.name;
-	let mut items = meta::remap_values(meta::decode_17(v.metadata), TO, FROM, &mut slot_down);
-	meta::minecart_block(&mut items, kind, 11, TO, FROM);
-	items.retain(|(k, _)| *k != 7);
-	for (k, m) in items.iter_mut() {
-		if *k > 7 {
-			*k -= 1;
-		}
-		if let Meta::Pose(p) = m {
-			*p = match *p {
-				6 => 0,
-				p if p > 6 => p - 1,
-				p => p,
-			};
-		}
-	}
-	if kind == "shulker" {
-		for (k, _) in items.iter_mut().filter(|(k, _)| *k >= 16) {
-			*k += 1;
-		}
-	}
-	meta::substituted(&mut items, tracked);
-	shift_positions(&mut items, -view_base(cx));
-	Ok(old::play_to_client_packet_entity_metadata::Ty {
-		entity_id: v.entity_id,
-		metadata: meta::encode_16(items),
+pub fn nether_particle_1_16_2(
+	v: new::particle::Ty,
+	_cx: &mut Session,
+) -> Result<old::particle::Ty> {
+	let p = meta::particle_17(v.particle_id, v.data);
+	let p = kept(meta::particle(p, TO, FROM, slot_down))?;
+	Ok(old::particle::Ty {
+		particle_id: p.id,
+		data: kept(meta::data_16(p))?,
 	})
 }
 

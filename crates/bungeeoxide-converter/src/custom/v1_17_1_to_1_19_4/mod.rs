@@ -12,7 +12,6 @@ use crate::pds_native::pds_nbt;
 use crate::registry;
 use crate::session::Session;
 
-mod meta;
 mod s1_18;
 mod s1_19;
 mod s1_19_3;

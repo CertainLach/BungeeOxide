@@ -1,5 +1,15 @@
 updated(slot, both: custom(trails_slot_1_20));
 
+updated(particle, up: custom(particle_1_19_4_to_1_20), down: custom(particle_1_20_to_1_19_4));
+
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+};
+
+metadata(item_display) {
+	converted(left_rotation, both: (x: ./z * -1.0, y: ./w, z: ./x, w: ./y * -1.0));
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet_multi_block_change) {
@@ -7,7 +17,7 @@ namespace(play) {
 		};
 
 		updated(packet) {
-			converted(entity_metadata, up: custom(trails_entity_metadata_1_19_4_to_1_20), down: custom(trails_entity_metadata_1_20_to_1_19_4));
+			converted(spawn_entity, up: match(entities(./entityId)) { item_display => [converted(self), custom(trails_facing_1_19_4_to_1_20)]; _ => converted(self); }, down: match(entities(./entityId)) { item_display => [converted(self), custom(trails_facing_1_20_to_1_19_4)]; _ => converted(self); });
 			updated(declare_recipes) {
 				updated(items) {
 					updated(data) {

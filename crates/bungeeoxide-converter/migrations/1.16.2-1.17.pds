@@ -1,4 +1,13 @@
 updated(slot, both: custom(nether_slot));
+updated(particle, up: custom(nether_particle_1_17), down: custom(nether_particle_1_16_2));
+
+updated(entityMetadataItem) {
+	updated(block_pos, up: custom(nether_position_1_17), down: custom(nether_position_1_16_2));
+	updated(optional_block_pos) {
+		updated(value, up: custom(nether_position_1_17), down: custom(nether_position_1_16_2));
+	};
+	converted(pose, up: match(bool(self > 5)) { true => self + 1; false => self; }, down: match(self) { 6 => 0; _ => match(bool(self > 6)) { true => self - 1; false => self; }; });
+};
 updated(position, up: custom(nether_position_1_17), down: custom(nether_position_1_16_2));
 
 namespace(play) {
@@ -90,7 +99,9 @@ namespace(play) {
 		};
 
 		updated(packet_update_light, up: custom(nether_update_light_1_17), down: custom(nether_update_light_1_16_2));
-		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_17), down: custom(nether_entity_metadata_1_16_2));
+		updated(packet_entity_metadata) {
+			hooked(entityId, down: custom(nether_moved_entities));
+		};
 		updated(packet_spawn_entity_living, down: custom(nether_spawn_entity_living_1_16_2));
 		updated(packet_spawn_entity_experience_orb, up: self, down: custom(nether_spawn_entity_experience_orb_1_16_2));
 		updated(packet_spawn_entity_painting, up: self, down: custom(nether_spawn_entity_painting_1_16_2));

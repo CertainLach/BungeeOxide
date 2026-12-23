@@ -1,12 +1,12 @@
-use super::common::{
-	self, BLOCK_PARTICLES, block_state, decode, encode, meta_key, read_varint, varint,
-};
+use super::common::{self, BLOCK_PARTICLES, block_state, decode, encode, read_varint, varint};
 use super::items::{self, non_empty, to_components, to_legacy};
 use crate::Session;
 use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
 use crate::custom::v1_21_4_to_26_1::util::{arms, tag};
-use crate::generated::convert::{RegistryKey, Root, Version};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, RegistryKey, Root, Version, metadata_name,
+};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::synced::vanilla;
@@ -145,51 +145,6 @@ pub fn trails_wolf_variant_1_21_1_to_1_20_5(
 	}
 }
 
-const META_PARTICLES: i32 = 18;
-
-fn meta_type_up(t: i32) -> i32 {
-	let mut t = t;
-	for inserted in [18, 23, 28] {
-		if t >= inserted {
-			t += 1;
-		}
-	}
-	t
-}
-
-fn meta_type_down(t: i32) -> Option<i32> {
-	if [18, 23, 28].contains(&t) {
-		return None;
-	}
-	Some(t - [18, 23, 28].iter().filter(|i| t > **i).count() as i32)
-}
-
-fn entry_bytes(key: u8, ty: i32, payload: &[u8]) -> Vec<u8> {
-	let mut out = vec![key];
-	varint(&mut out, ty);
-	out.extend_from_slice(payload);
-	out
-}
-
-fn keys(version: Version, kind: &str) -> Option<Vec<&'static str>> {
-	RegistryKey::EntityType.metadata_keys(version, kind)
-}
-
-fn effect_particles(color: i32) -> Result<Vec<u8>> {
-	let mut out = Vec::new();
-	if color == 0 {
-		varint(&mut out, 0);
-		return Ok(out);
-	}
-	varint(&mut out, 1);
-	let id = RegistryKey::ParticleType
-		.id_of(NEW, "entity_effect")
-		.ok_or(Error::Dropped)?;
-	varint(&mut out, id);
-	out.extend((color | (0xff << 24)).to_be_bytes());
-	Ok(out)
-}
-
 const CARPETS: [&str; 16] = [
 	"white_carpet",
 	"orange_carpet",
@@ -232,128 +187,107 @@ fn carpet(entity: i32, color: i32) -> Client {
 	})
 }
 
-fn meta_entry(key: u8, ty: i32, payload: &[u8]) -> Result<new::entity_metadata_entry::Ty> {
-	decode(&entry_bytes(key, ty, payload), |i| {
-		new::entity_metadata_entry::deserialize(i)
+pub fn trails_effect_1_20_5(color: &i32, _cx: &mut Session) -> Result<Vec<new::particle::Ty>> {
+	Ok(match *color {
+		0 => vec![],
+		color => vec![effect_particle(color)?],
 	})
 }
 
-fn varint_bytes(v: i32) -> Vec<u8> {
-	let mut b = Vec::new();
-	varint(&mut b, v);
-	b
+fn effect_particle(color: i32) -> Result<new::particle::Ty> {
+	let id = RegistryKey::ParticleType.id_of(OLD, "entity_effect");
+	new_particle(id.ok_or(Error::Dropped)?, color, &[])
 }
 
-pub fn trails_entity_metadata_1_20_3_to_1_20_5(
-	p: old::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client>> {
+pub fn trails_effect_1_20_3(list: &Vec<new::particle::Ty>, _cx: &mut Session) -> Result<i32> {
+	Ok(list.iter().find_map(effect_color).unwrap_or(0))
+}
+
+pub fn trails_arrow_1_20_5(color: &i32, _cx: &mut Session) -> Result<i32> {
+	Ok(match *color {
+		-1 => -1,
+		color => color | 0xff << 24,
+	})
+}
+
+pub fn trails_arrow_1_20_3(color: &i32, _cx: &mut Session) -> Result<i32> {
+	Ok(match *color {
+		-1 => -1,
+		color => color & 0xff_ffff,
+	})
+}
+
+pub fn trails_shown_item_1_20_5(item: &old::slot::Ty, _cx: &mut Session) -> Result<Slot> {
+	match to_components(item.clone()) {
+		Slot::V0 => Err(Error::Dropped),
+		item => Ok(item),
+	}
+}
+
+pub fn trails_cloud_1_20_5(
+	entries: &[old::entity_metadata_items::Ty],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<new::entity_metadata_entry::Ty>> {
 	use old::entity_metadata_item::Ty as V;
-	let kind = cx.entity(OLD, p.entity_id);
-	let target_keys = keys(
-		NEW,
-		common::translate(RegistryKey::EntityType, OLD, NEW, kind),
-	)
-	.unwrap_or_default();
-	let source_keys = keys(OLD, kind).unwrap_or_default();
-	let name_of = |key: u8| source_keys.get(key as usize).copied();
-	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
-	let cloud_color = p
-		.metadata
-		.iter()
-		.find_map(|e| match (name_of(e.key), &e.value) {
-			(Some("color"), V::Int(c)) if kind == "area_effect_cloud" => Some(*c),
-			_ => None,
-		});
-	let mut extra = Vec::new();
-	let mut out = Vec::with_capacity(p.metadata.len());
-	let mut has_particle = false;
-	for e in p.metadata {
-		let source_type = read_varint(&encode(
-			&e.r#type,
-			old::entity_metadata_items_type::serialize,
-		)?)?
-		.0;
-		let name = name_of(e.key);
-		match (kind, name, &e.value) {
-			(_, Some("effect_color"), V::Int(color)) if key_of("effect_particles").is_some() => {
-				out.push(meta_entry(
-					key_of("effect_particles").expect("checked"),
-					META_PARTICLES,
-					&effect_particles(*color)?,
-				)?);
-				continue;
-			}
-			("llama" | "trader_llama", Some("swag"), V::Int(color)) => {
-				extra.push(carpet(p.entity_id, *color));
-				continue;
-			}
-			("area_effect_cloud", Some("color"), _) => continue,
+	let (mut color, mut particle) = (None, None);
+	for e in entries {
+		match (metadata_name(OLD, of.from, e.key), &e.value) {
+			(Some(MetadataKey::Color), V::Int(c)) => color = Some(*c),
+			(Some(MetadataKey::Particle), V::Particle(p)) => particle = Some(p),
 			_ => {}
 		}
-		let key = match name {
-			Some(n) => match key_of(n) {
-				Some(k) => k,
-				None => continue,
-			},
-			None => match meta_key(cx, OLD, NEW, p.entity_id, e.key, &[]) {
-				Some(k) => k,
-				None => continue,
-			},
-		};
-		let payload = match e.value {
-			V::ItemStack(s) => {
-				let slot = to_components(s);
-				if matches!(slot, Slot::V0) && matches!(name, Some("item_stack")) {
-					continue;
-				}
-				encode(&slot, new::slot::serialize)?
-			}
-			V::BlockState(s) => varint_bytes(block_state(OLD, NEW, s)),
-			V::OptionalBlockState(s) => varint_bytes(block_state(OLD, NEW, s)),
-			V::Int(color) if kind == "arrow" && name == Some("effect_color") => {
-				varint_bytes(if color == -1 {
-					-1
-				} else {
-					color | (0xff << 24)
-				})
-			}
-			V::Particle(particle) => {
-				let (id, payload) = particle_parts(&particle)?;
-				let Ok(particle) = new_particle(id, cloud_color.unwrap_or(0), &payload) else {
-					continue;
-				};
-				has_particle = true;
-				encode(&particle, new::particle::serialize)?
-			}
-			v => encode(&v, old::entity_metadata_item::serialize)?,
-		};
-		out.push(meta_entry(key, meta_type_up(source_type), &payload)?);
 	}
-	if let (Some(color), false, Some(key)) = (cloud_color, has_particle, key_of("particle")) {
-		if color != 0 {
-			let particle = new_particle(
-				RegistryKey::ParticleType
-					.id_of(OLD, "entity_effect")
-					.ok_or(Error::Dropped)?,
-				color,
-				&[],
-			)?;
-			out.push(meta_entry(
-				key,
-				17,
-				&encode(&particle, new::particle::serialize)?,
-			)?);
+	let color = color.unwrap_or(0);
+	let particle = match particle {
+		Some(particle) => {
+			let (id, payload) = particle_parts(particle)?;
+			new_particle(id, color, &payload)?
+		}
+		None if color != 0 => effect_particle(color)?,
+		None => return Ok(vec![]),
+	};
+	let mut out = Vec::new();
+	let particle = new::entity_metadata_entry_value::Ty::Particle(particle);
+	of.push(&mut out, NEW, MetadataKey::Particle, particle);
+	Ok(out)
+}
+
+pub fn trails_cloud_1_20_3(
+	entries: &[new::entity_metadata_entry::Ty],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<old::entity_metadata_items::Ty>> {
+	let mut out = Vec::new();
+	for e in entries {
+		if let new::entity_metadata_entry_value::Ty::Particle(particle) = &e.value
+			&& let Some(color) = effect_color(particle)
+		{
+			let color = old::entity_metadata_item::Ty::Int(color);
+			of.push(&mut out, OLD, MetadataKey::Color, color);
 		}
 	}
-	let mut packets = vec![Client::EntityMetadata(
-		new::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: out,
-		},
-	)];
-	packets.extend(extra);
-	Ok(packets)
+	Ok(out)
+}
+
+pub fn trails_carpet_1_20_5(
+	p: &old::play_to_client_packet_entity_metadata::Ty,
+	cx: &mut Session,
+) -> Result<Vec<Client>> {
+	let Some(entity) = cx.known.entities.get(p.entity_id, OLD) else {
+		return Ok(vec![]);
+	};
+	let color =
+		p.metadata
+			.iter()
+			.find_map(|e| match (metadata_name(OLD, entity, e.key)?, &e.value) {
+				(MetadataKey::Swag, old::entity_metadata_item::Ty::Int(color)) => Some(*color),
+				_ => None,
+			});
+	Ok(color
+		.map(|color| carpet(p.entity_id, color))
+		.into_iter()
+		.collect())
 }
 
 fn effect_color(particle: &new::particle::Ty) -> Option<i32> {
@@ -361,82 +295,6 @@ fn effect_color(particle: &new::particle::Ty) -> Option<i32> {
 	let (id, rest) = read_varint(&b).ok()?;
 	(RegistryKey::ParticleType.name_of(NEW, id) == Some("entity_effect") && rest.len() == 4)
 		.then(|| i32::from_be_bytes([0, rest[1], rest[2], rest[3]]))
-}
-
-pub fn trails_entity_metadata_1_20_5_to_1_20_3(
-	p: new::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	use new::entity_metadata_entry_value::Ty as V;
-	let kind = cx.entity(NEW, p.entity_id);
-	let source_keys = keys(NEW, kind).unwrap_or_default();
-	let target_keys = keys(
-		OLD,
-		common::translate(RegistryKey::EntityType, NEW, OLD, kind),
-	)
-	.unwrap_or_default();
-	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
-	let mut out = Vec::with_capacity(p.metadata.len());
-	for e in p.metadata {
-		let name = source_keys.get(e.key as usize).copied();
-		let target = match name {
-			Some("effect_particles") => "effect_color",
-			Some(n) => n,
-			None => "",
-		};
-		let key = match key_of(target) {
-			Some(k) => k,
-			None if name.is_none() => e.key,
-			None => continue,
-		};
-		let bytes = encode(&e.value, new::entity_metadata_entry_value::serialize)?;
-		let (source_type, payload) = read_varint(&bytes)?;
-		let (ty, payload) = match e.value {
-			V::Particles(list) => (
-				1,
-				varint_bytes(list.iter().find_map(effect_color).unwrap_or(0)),
-			),
-			V::Int(color) if kind == "arrow" && target == "effect_color" => (
-				1,
-				varint_bytes(if color == -1 { -1 } else { color & 0xff_ffff }),
-			),
-			V::ItemStack(s) => (7, encode(&to_legacy(s), old::slot::serialize)?),
-			V::BlockState(s) => (14, varint_bytes(block_state(NEW, OLD, s.0))),
-			V::OptionalBlockState(s) => (15, varint_bytes(block_state(NEW, OLD, s.0))),
-			V::Particle(particle) => {
-				let Ok((id, _, payload, _)) = old_particle(&particle) else {
-					continue;
-				};
-				if kind == "area_effect_cloud" {
-					if let (Some(color), Some(color_key)) =
-						(effect_color(&particle), key_of("color"))
-					{
-						out.push(decode(
-							&entry_bytes(color_key, 1, &varint_bytes(color)),
-							|i| old::entity_metadata_items::deserialize(i),
-						)?);
-					}
-				}
-				let mut b = varint_bytes(id);
-				b.extend(payload);
-				(17, b)
-			}
-			V::WolfVariant(_) | V::ArmadilloState(_) => continue,
-			_ => match meta_type_down(source_type) {
-				Some(t) => (t, payload.to_vec()),
-				None => continue,
-			},
-		};
-		out.push(decode(&entry_bytes(key, ty, &payload), |i| {
-			old::entity_metadata_items::deserialize(i)
-		})?);
-	}
-	Ok(vec![ClientOld::EntityMetadata(
-		old::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: out,
-		},
-	)])
 }
 
 fn vanilla_entries(id: &str) -> impl Iterator<Item = (String, Payload)> + '_ {
@@ -1436,7 +1294,7 @@ pub fn trails_chat_command_1_20_5_to_1_20_3(
 
 const LLAMAS: &[&str] = &["llama", "trader_llama"];
 
-fn swag(entity: i32, item: &Slot) -> Result<ClientOld> {
+fn swag(entity: i32, item: &Slot, cx: &Session) -> ClientOld {
 	let color = match item {
 		Slot::Default(_, d) => RegistryKey::Item
 			.name_of(NEW, d.item_id.0)
@@ -1445,15 +1303,14 @@ fn swag(entity: i32, item: &Slot) -> Result<ClientOld> {
 			.map_or(-1, |i| i as i32),
 		_ => -1,
 	};
-	let key = common::meta_index(OLD, "llama", "swag").ok_or(Error::Dropped)?;
-	Ok(ClientOld::EntityMetadata(
-		old::play_to_client_packet_entity_metadata::Ty {
-			entity_id: entity,
-			metadata: vec![decode(&entry_bytes(key, 1, &varint_bytes(color)), |i| {
-				old::entity_metadata_items::deserialize(i)
-			})?],
-		},
-	))
+	let of = MetadataOf::new(&cx.known.entities, entity, NEW, OLD, false);
+	let mut metadata = Vec::new();
+	let color = old::entity_metadata_item::Ty::Int(color);
+	of.push(&mut metadata, OLD, MetadataKey::Swag, color);
+	ClientOld::EntityMetadata(old::play_to_client_packet_entity_metadata::Ty {
+		entity_id: entity,
+		metadata,
+	})
 }
 
 pub fn trails_entity_equipment_1_20_5_to_1_20_3(
@@ -1465,7 +1322,7 @@ pub fn trails_entity_equipment_1_20_5_to_1_20_3(
 	let mut equipments = Vec::new();
 	for e in p.equipments {
 		if e.slot == 6 && LLAMAS.contains(&kind) {
-			out.push(swag(p.entity_id, &e.item)?);
+			out.push(swag(p.entity_id, &e.item, cx));
 			continue;
 		}
 		equipments.push(

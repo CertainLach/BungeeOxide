@@ -1,5 +1,17 @@
 updated(slot, up: custom(trails_slot_1_20_to_1_20_2), down: custom(trails_slot_1_20_2_to_1_20));
 
+updated(particle, up: custom(particle_1_20_to_1_20_2), down: custom(particle_1_20_2_to_1_20));
+
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+	converted(compound_tag, up: custom(trails_tag_1_20_2), down: custom(trails_tag_1_20));
+};
+
+metadata(display) {
+	renamed(interpolation_duration, to: transformation_interpolation_duration);
+	renamed(interpolation_start_delta_ticks, to: transformation_interpolation_start_delta_ticks);
+};
+
 namespace(login) {
 	namespace(toServer) {
 		updated(packet) {
@@ -22,7 +34,6 @@ namespace(play) {
 			added(ping_response, down: drop);
 			added(start_configuration, down: custom(trails_start_configuration_1_20_2_to_1_20));
 			converted(login, up: custom(trails_login_1_20_to_1_20_2), down: custom(trails_login_1_20_2_to_1_20));
-			converted(entity_metadata, up: custom(trails_entity_metadata_1_20_to_1_20_2), down: custom(trails_entity_metadata_1_20_2_to_1_20));
 			converted(spawn_entity, down: custom(trails_spawn_entity_1_20_2_to_1_20));
 			converted(world_particles, up: custom(trails_world_particles_1_20_to_1_20_2), down: custom(trails_world_particles_1_20_2_to_1_20));
 		};

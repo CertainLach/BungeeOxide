@@ -26,18 +26,6 @@ namespace(play) {
 			converted(location, down: match(./effectId) { 2000 => match(./data) { 0 => (x: ./location/x, y: ./location/y - 1, z: ./location/z); 1 => (x: ./location/x, y: ./location/y + 1, z: ./location/z); _ => ./location; }; _ => ./location; });
 		};
 
-		updated(packet_spawn_entity_living) {
-			converted(metadata, up: custom(flattening_spawn_mob_metadata_1_13_1), down: custom(flattening_spawn_mob_metadata_1_13));
-		};
-
-		updated(packet_named_entity_spawn) {
-			converted(metadata, up: custom(flattening_spawn_player_metadata_1_13_1), down: custom(flattening_spawn_player_metadata_1_13));
-		};
-
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(flattening_update_metadata_1_13_1), down: custom(flattening_update_metadata_1_13));
-		};
-
 		updated(packet_custom_payload, up: custom(flattening_trader_ids_1_13_1), down: custom(flattening_trader_ids_1_13));
 
 		updated(packet_boss_bar) {

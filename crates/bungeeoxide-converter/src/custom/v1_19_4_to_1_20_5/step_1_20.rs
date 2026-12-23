@@ -1,7 +1,7 @@
-use super::common::{self, ParticleMap, block_state, encode};
+use super::common::{self, ParticleMap, encode};
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Version};
+use crate::generated::convert::{MetadataKey, MetadataOf, RegistryKey, Version};
 use crate::generated::convert::{v1_19_4 as old, v1_20 as new};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload};
@@ -76,7 +76,7 @@ fn join_particle(id: i32, payload: &[u8]) -> Vec<u8> {
 	out
 }
 
-pub(super) fn particle_1_19_4_to_1_20(
+pub fn particle_1_19_4_to_1_20(
 	v: old::particle::Ty,
 	_cx: &mut Session,
 ) -> Result<new::particle::Ty> {
@@ -96,7 +96,7 @@ pub(super) fn particle_1_19_4_to_1_20(
 	})
 }
 
-pub(super) fn particle_1_20_to_1_19_4(
+pub fn particle_1_20_to_1_19_4(
 	v: new::particle::Ty,
 	_cx: &mut Session,
 ) -> Result<old::particle::Ty> {
@@ -116,112 +116,33 @@ pub(super) fn particle_1_20_to_1_19_4(
 	})
 }
 
-fn rotate_y180(q: old::vec4f::Ty) -> old::vec4f::Ty {
-	old::vec4f::Ty {
-		x: -q.z,
-		y: q.w,
-		z: q.x,
-		w: -q.y,
-	}
-}
-
-fn display_rotation(cx: &mut Session, version: Version, entity: i32) -> Option<(u8, bool)> {
-	let kind = cx.entity(version, entity);
-	if kind != "item_display" {
-		return None;
-	}
-	let key = common::meta_index(version, kind, "left_rotation")?;
-	Some((key, common::state(cx).displays.insert(entity)))
-}
-
-macro_rules! metadata {
-	($name:ident, $root:ty, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $particle:ident) => {
-		arm!(
-			$name,
-			$root,
-			EntityMetadata,
-			$src::play_to_client_packet_entity_metadata::Ty,
-			|p, cx| {
-				use $dst::entity_metadata_item::Ty as N;
-				use $src::entity_metadata_item::Ty as V;
-				let rotation = display_rotation(cx, $from, p.entity_id);
-				let mut rotated = false;
-				let mut out = Vec::with_capacity(p.metadata.len() + 1);
-				for e in p.metadata {
-					let ty = common::decode(
-						&encode(&e.r#type, $src::entity_metadata_items_type::serialize)?,
-						|i| $dst::entity_metadata_items_type::deserialize(i),
-					)?;
-					let value = match e.value {
-						V::Particle(p) => match $particle(p, cx) {
-							Ok(p) => N::Particle(p),
-							Err(Error::Dropped) => continue,
-							Err(e) => return Err(e),
-						},
-						V::Quaternion(q) if rotation.is_some_and(|(key, _)| key == e.key) => {
-							rotated = true;
-							N::Quaternion(rotate_y180(q))
-						}
-						V::BlockState(s) => N::BlockState(block_state($from, $to, s)),
-						V::OptionalBlockState(s) => {
-							N::OptionalBlockState(block_state($from, $to, s))
-						}
-						V::ItemStack(s) => N::ItemStack(remap_slot(s, $from, $to)),
-						v => common::decode(
-							&encode(&v, $src::entity_metadata_item::serialize)?,
-							|i| {
-								$dst::entity_metadata_item::deserialize(
-									i,
-									$dst::entity_metadata_item::Args { compare_to: &ty },
-								)
-							},
-						)?,
-					};
-					out.push($dst::entity_metadata_items::Ty {
-						key: e.key,
-						r#type: ty,
-						value,
-					});
-				}
-				if let Some((key, true)) = rotation.filter(|_| !rotated) {
-					out.push($dst::entity_metadata_items::Ty {
-						key,
-						r#type: $dst::entity_metadata_items_type::Ty::Quaternion,
-						value: N::Quaternion(old::vec4f::Ty {
-							x: 0.0,
-							y: 1.0,
-							z: 0.0,
-							w: 0.0,
-						}),
-					});
-				}
+macro_rules! facing {
+	($name:ident: $dst:ident, $from:expr_2021 => $to:expr_2021) => {
+		pub fn $name(
+			p: &old::play_to_client_packet_spawn_entity::Ty,
+			cx: &mut Session,
+		) -> Result<Vec<$dst::play_to_client_packet::Ty>> {
+			let of = MetadataOf::new(&cx.known.entities, p.entity_id, $from, $to, true);
+			let turned = $dst::entity_metadata_item::Ty::Quaternion(old::vec4f::Ty {
+				x: 0.0,
+				y: 1.0,
+				z: 0.0,
+				w: 0.0,
+			});
+			let mut metadata = Vec::new();
+			of.push(&mut metadata, $to, MetadataKey::LeftRotation, turned);
+			Ok(vec![$dst::play_to_client_packet::Ty::EntityMetadata(
 				$dst::play_to_client_packet_entity_metadata::Ty {
 					entity_id: p.entity_id,
-					metadata: out,
-				}
-			}
-		);
+					metadata,
+				},
+			)])
+		}
 	};
 }
 
-metadata!(
-	trails_entity_metadata_1_19_4_to_1_20,
-	Client,
-	old,
-	new,
-	OLD,
-	NEW,
-	particle_1_19_4_to_1_20
-);
-metadata!(
-	trails_entity_metadata_1_20_to_1_19_4,
-	ClientOld,
-	new,
-	old,
-	NEW,
-	OLD,
-	particle_1_20_to_1_19_4
-);
+facing!(trails_facing_1_19_4_to_1_20: new, OLD => NEW);
+facing!(trails_facing_1_20_to_1_19_4: old, NEW => OLD);
 
 fn damage_type(name: &str, id: i32) -> Payload {
 	Payload::Compound(vec![

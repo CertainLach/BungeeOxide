@@ -8,6 +8,15 @@ updated(command_node) {
 };
 
 updated(slot, up: custom(nether_slot_1_16), down: custom(nether_slot_1_15_2));
+updated(particle, up: custom(nether_particle_1_16), down: custom(nether_particle_1_15_2));
+
+metadata(strider) {
+	renamed(size, to: baby);
+	converted(baby, down: match(self) { true => 1; false => 3; });
+};
+metadata(wolf, up: custom(nether_wolf_anger_1_16), down: custom(nether_wolf_flags_1_15_2)) {
+	converted(flags, down: drop);
+};
 
 namespace(login) {
 	namespace(toClient) {
@@ -57,7 +66,6 @@ namespace(play) {
 		};
 
 		updated(packet_world_particles, up: custom(nether_world_particles_1_16), down: custom(nether_world_particles_1_15_2));
-		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_16), down: custom(nether_entity_metadata_1_15_2));
 		updated(packet_open_window) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: match(bool(./inventoryType > 20)) { true => ./inventoryType - 1; false => match(./inventoryType) { 20 => 7; $v => ./$v; }; });
 		};

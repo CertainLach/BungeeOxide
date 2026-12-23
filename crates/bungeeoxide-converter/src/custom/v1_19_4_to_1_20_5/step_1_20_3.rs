@@ -1,4 +1,4 @@
-use super::common::{self, ParticleMap, block_state, decode, encode, varint};
+use super::common::{self, ParticleMap, decode, encode, varint};
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -75,132 +75,6 @@ fn slot_bytes(from: Version, to: Version) -> impl Fn(&[u8]) -> Result<Vec<u8>> {
 			old::slot::serialize,
 		)
 	}
-}
-
-fn meta_entry(key: u8, ty: i32, value: &[u8]) -> Vec<u8> {
-	let mut out = vec![key];
-	varint(&mut out, ty);
-	out.extend_from_slice(value);
-	out
-}
-
-fn type_id<T, E: std::fmt::Debug>(
-	ty: &T,
-	serialize: fn(&T, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-) -> Result<i32> {
-	Ok(common::read_varint(&encode(ty, serialize)?)?.0)
-}
-
-fn particle_bytes(from: Version, to: Version, bytes: &[u8]) -> Result<Vec<u8>> {
-	let (id, payload) = common::read_varint(bytes)?;
-	let item = slot_bytes(from, to);
-	let (id, payload) = common::particle(
-		&ParticleMap {
-			from,
-			to,
-			item: &item,
-		},
-		id,
-		payload,
-	)?;
-	let mut out = Vec::new();
-	varint(&mut out, id);
-	out.extend(payload);
-	Ok(out)
-}
-
-pub fn trails_metadata_1_20_2_to_1_20_3(
-	v: old::entity_metadata::Ty,
-	_cx: &mut Session,
-) -> Result<new::entity_metadata::Ty> {
-	use old::entity_metadata_item::Ty as V;
-	let mut out = Vec::with_capacity(v.len());
-	for e in v {
-		let ty = type_id(&e.r#type, old::entity_metadata_items_type::serialize)?;
-		let value = match e.value {
-			V::Particle(p) => {
-				match particle_bytes(OLD, NEW, &encode(&*p, old::particle::serialize)?) {
-					Ok(b) => b,
-					Err(Error::Dropped) => continue,
-					Err(e) => return Err(e),
-				}
-			}
-			V::Component(s) => encode(
-				&text::to_nbt(&s),
-				bungeeoxide_nbt::generated::tag::serialize,
-			)?,
-			V::OptionalComponent(s) => match s {
-				Some(s) => [
-					vec![1],
-					encode(
-						&text::to_nbt(&s),
-						bungeeoxide_nbt::generated::tag::serialize,
-					)?,
-				]
-				.concat(),
-				None => vec![0],
-			},
-			V::BlockState(s) => encode(
-				&V::BlockState(block_state(OLD, NEW, s)),
-				old::entity_metadata_item::serialize,
-			)?,
-			V::OptionalBlockState(s) => encode(
-				&V::OptionalBlockState(block_state(OLD, NEW, s)),
-				old::entity_metadata_item::serialize,
-			)?,
-			V::ItemStack(s) => encode(
-				&V::ItemStack(remap_slot(s, OLD, NEW)),
-				old::entity_metadata_item::serialize,
-			)?,
-			v => encode(&v, old::entity_metadata_item::serialize)?,
-		};
-		out.push(decode(&meta_entry(e.key, ty, &value), |i| {
-			new::entity_metadata_items::deserialize(i)
-		})?);
-	}
-	Ok(out)
-}
-
-pub fn trails_metadata_1_20_3_to_1_20_2(
-	v: new::entity_metadata::Ty,
-	_cx: &mut Session,
-) -> Result<old::entity_metadata::Ty> {
-	use new::entity_metadata_item::Ty as V;
-	let mut out = Vec::with_capacity(v.len());
-	for e in v {
-		let ty = type_id(&e.r#type, new::entity_metadata_items_type::serialize)?;
-		let value = match e.value {
-			V::Component(t) => common::mc_string(&text::from_nbt(&t)),
-			V::OptionalComponent(t) => match t {
-				Some(t) => [vec![1], common::mc_string(&text::from_nbt(&t))].concat(),
-				None => vec![0],
-			},
-			V::BlockState(s) => encode(
-				&V::BlockState(block_state(NEW, OLD, s)),
-				new::entity_metadata_item::serialize,
-			)?,
-			V::OptionalBlockState(s) => encode(
-				&V::OptionalBlockState(block_state(NEW, OLD, s)),
-				new::entity_metadata_item::serialize,
-			)?,
-			V::ItemStack(s) => encode(
-				&V::ItemStack(remap_slot(s, NEW, OLD)),
-				new::entity_metadata_item::serialize,
-			)?,
-			V::Particle(p) => {
-				match particle_bytes(NEW, OLD, &encode(&*p, new::particle::serialize)?) {
-					Ok(b) => b,
-					Err(Error::Dropped) => continue,
-					Err(e) => return Err(e),
-				}
-			}
-			v => encode(&v, new::entity_metadata_item::serialize)?,
-		};
-		out.push(decode(&meta_entry(e.key, ty, &value), |i| {
-			old::entity_metadata_items::deserialize(i)
-		})?);
-	}
-	Ok(out)
 }
 
 macro_rules! world_particles {
@@ -474,3 +348,38 @@ arm!(
 		}
 	}
 );
+
+macro_rules! particles {
+	($($name:ident: $a:ident => $b:ident, $from:expr_2021 => $to:expr_2021;)*) => {
+		$(
+			pub fn $name(v: $a::particle::Ty, _cx: &mut Session) -> Result<$b::particle::Ty> {
+				let bytes = encode(&v, $a::particle::serialize)?;
+				let (id, payload) = common::read_varint(&bytes)?;
+				let item = slot_bytes($from, $to);
+				let map = ParticleMap {
+					from: $from,
+					to: $to,
+					item: &item,
+				};
+				let (id, payload) = common::particle(&map, id, payload)?;
+				let mut out = Vec::new();
+				varint(&mut out, id);
+				out.extend(payload);
+				decode(&out, |i| $b::particle::deserialize(i))
+			}
+		)*
+	};
+}
+
+particles! {
+	trails_particle_1_20_2_to_1_20_3: old => new, OLD => NEW;
+	trails_particle_1_20_3_to_1_20_2: new => old, NEW => OLD;
+}
+
+pub fn trails_component_1_20_3(v: String, _cx: &mut Session) -> Result<Tag> {
+	Ok(text::to_nbt(&v))
+}
+
+pub fn trails_component_1_20_2(v: Tag, _cx: &mut Session) -> Result<String> {
+	Ok(text::from_nbt(&v))
+}

@@ -1,9 +1,9 @@
-use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
+use super::common::{self, ParticleMap, decode, encode};
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{RegistryKey, Root, TagGroup, Version, tag_groups, vanilla_tags};
 use crate::generated::convert::{v1_20 as old, v1_20_2 as new};
-use crate::pds::convert::{Error, Result, unconvertible};
+use crate::pds::convert::{Result, unconvertible};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
 
 const OLD: Version = Version::V1_20;
@@ -11,17 +11,6 @@ const NEW: Version = Version::V1_20_2;
 
 type Client = new::play_to_client_packet::Ty;
 type ClientOld = old::play_to_client_packet::Ty;
-
-const META_RENAMES: &[(&str, &str)] = &[
-	(
-		"interpolation_start_delta_ticks",
-		"transformation_interpolation_start_delta_ticks",
-	),
-	(
-		"interpolation_duration",
-		"transformation_interpolation_duration",
-	),
-];
 
 const EFFECT_RENAMES: &[(&str, &str)] = &[
 	("Amplifier", "amplifier"),
@@ -150,7 +139,7 @@ fn slot_bytes_down(b: &[u8]) -> Result<Vec<u8>> {
 
 macro_rules! particle {
 	($name:ident, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $item:expr_2021) => {
-		fn $name(v: $src::particle::Ty) -> Result<$dst::particle::Ty> {
+		pub fn $name(v: $src::particle::Ty, _cx: &mut Session) -> Result<$dst::particle::Ty> {
 			let bytes = encode(&v, $src::particle::serialize)?;
 			let (id, payload) = common::read_varint(&bytes)?;
 			let (id, payload) = common::particle(
@@ -172,99 +161,6 @@ macro_rules! particle {
 
 particle!(particle_1_20_to_1_20_2, old, new, OLD, NEW, slot_bytes_up);
 particle!(particle_1_20_2_to_1_20, new, old, NEW, OLD, slot_bytes_down);
-
-macro_rules! metadata {
-	($name:ident, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $particle:expr_2021, $slot:ident, $nbt:expr_2021) => {
-		fn $name(
-			entity: i32,
-			v: $src::entity_metadata::Ty,
-			cx: &mut Session,
-		) -> Result<$dst::entity_metadata::Ty> {
-			use $dst::entity_metadata_item::Ty as N;
-			use $src::entity_metadata_item::Ty as V;
-			let mut out = Vec::with_capacity(v.len());
-			for e in v {
-				let Some(key) = meta_key(cx, $from, $to, entity, e.key, META_RENAMES) else {
-					continue;
-				};
-				let ty = decode(
-					&encode(&e.r#type, $src::entity_metadata_items_type::serialize)?,
-					|i| $dst::entity_metadata_items_type::deserialize(i),
-				)?;
-				let value = match e.value {
-					V::Particle(p) => match $particle(p) {
-						Ok(p) => N::Particle(p),
-						Err(Error::Dropped) => continue,
-						Err(e) => return Err(e),
-					},
-					V::BlockState(s) => N::BlockState(block_state($from, $to, s)),
-					V::OptionalBlockState(s) => N::OptionalBlockState(block_state($from, $to, s)),
-					V::ItemStack(s) => N::ItemStack($slot(s, cx)?),
-					V::CompoundTag(t) => N::CompoundTag($nbt(t)),
-					v => decode(&encode(&v, $src::entity_metadata_item::serialize)?, |i| {
-						$dst::entity_metadata_item::deserialize(
-							i,
-							$dst::entity_metadata_item::Args { compare_to: &ty },
-						)
-					})?,
-				};
-				out.push($dst::entity_metadata_items::Ty {
-					key,
-					r#type: ty,
-					value,
-				});
-			}
-			Ok(out)
-		}
-	};
-}
-
-metadata!(
-	metadata_up,
-	old,
-	new,
-	OLD,
-	NEW,
-	|p: old::particle::Ty| particle_1_20_to_1_20_2(p).map(Box::new),
-	trails_slot_1_20_to_1_20_2,
-	|t: Box<Entry>| Tag::from(*t)
-);
-metadata!(
-	metadata_down,
-	new,
-	old,
-	NEW,
-	OLD,
-	|p: Box<new::particle::Ty>| particle_1_20_2_to_1_20(*p),
-	trails_slot_1_20_2_to_1_20,
-	|t: Tag| Box::new(Entry::from(t))
-);
-
-arm!(
-	trails_entity_metadata_1_20_to_1_20_2,
-	Client,
-	EntityMetadata,
-	old::play_to_client_packet_entity_metadata::Ty,
-	|p, cx| {
-		new::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: metadata_up(p.entity_id, p.metadata, cx)?,
-		}
-	}
-);
-
-arm!(
-	trails_entity_metadata_1_20_2_to_1_20,
-	ClientOld,
-	EntityMetadata,
-	new::play_to_client_packet_entity_metadata::Ty,
-	|p, cx| {
-		old::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: metadata_down(p.entity_id, p.metadata, cx)?,
-		}
-	}
-);
 
 arm!(
 	trails_login_1_20_to_1_20_2,
@@ -614,4 +510,14 @@ pub fn trails_chunk_entity_1_20_2_down(
 	_cx: &mut Session,
 ) -> Result<Option<Entry>> {
 	Ok(src.nbt_data.clone().map(Entry::from))
+}
+
+pub fn trails_tag_1_20_2(v: Entry, _cx: &mut Session) -> Result<new::entity_metadata_item::Ty> {
+	Ok(new::entity_metadata_item::Ty::CompoundTag(Tag::from(v)))
+}
+
+pub fn trails_tag_1_20(v: Tag, _cx: &mut Session) -> Result<old::entity_metadata_item::Ty> {
+	Ok(old::entity_metadata_item::Ty::CompoundTag(Box::new(
+		Entry::from(v),
+	)))
 }

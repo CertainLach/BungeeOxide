@@ -5,7 +5,6 @@ use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
 use bungeeoxide_pds_natives::pds_varint;
-use std::collections::HashSet;
 
 #[derive(Default)]
 pub struct State {
@@ -20,20 +19,11 @@ pub struct State {
 	pub payloads: Vec<(String, Vec<u8>)>,
 	pub resource_pack: Option<(String, String, bool, Option<String>)>,
 	pub packs: Vec<u128>,
-	pub displays: HashSet<i32>,
 	pub back_sign: Option<Vec<u8>>,
 }
 
 pub fn state(cx: &mut Session) -> &mut State {
 	cx.state::<State>()
-}
-
-pub fn meta_index(version: Version, kind: &str, key: &str) -> Option<u8> {
-	RegistryKey::EntityType
-		.metadata_keys(version, kind)?
-		.iter()
-		.position(|k| *k == key)
-		.map(|i| i as u8)
 }
 
 pub fn offline_uuid(name: &str) -> u128 {
@@ -218,36 +208,6 @@ pub fn particle(m: &ParticleMap, id: i32, payload: &[u8]) -> Result<(i32, Vec<u8
 		payload.to_vec()
 	};
 	Ok((new, payload))
-}
-
-pub fn meta_key(
-	cx: &mut Session,
-	from: Version,
-	to: Version,
-	entity: i32,
-	key: u8,
-	renames: &[(&str, &str)],
-) -> Option<u8> {
-	let kind = cx.entity(from, entity);
-	if kind.is_empty() {
-		return Some(key);
-	}
-	let keys = |version: Version| {
-		let kind = translate(RegistryKey::EntityType, from, version, kind);
-		RegistryKey::EntityType.metadata_keys(version, kind)
-	};
-	let (Some(a), Some(b)) = (keys(from), keys(to)) else {
-		return Some(key);
-	};
-	let Some(name) = a.get(key as usize) else {
-		return Some(key);
-	};
-	let up = later(from, to);
-	let name = renames
-		.iter()
-		.find(|(old, new)| if up { old == name } else { new == name })
-		.map_or(*name, |(old, new)| if up { new } else { old });
-	b.iter().position(|k| *k == name).map(|i| i as u8)
 }
 
 pub fn effect_name(version: Version, id: i32) -> Option<String> {

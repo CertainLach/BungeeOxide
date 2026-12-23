@@ -337,23 +337,23 @@ def(entityMetadataItem) {
 	argument(compareTo) => varint;
 }
 => union(tag: ./$compareTo) {
-	variant(v0, match: 0) => i8;
+	variant(byte, match: 0) => i8;
 
-	variant(v1, match: 1) => varint;
+	variant(int, match: 1) => varint;
 
-	variant(v10, match: 10) => option => position;
+	variant(optional_block_pos, match: 10) => option => position;
 
-	variant(v11, match: 11) => varint;
+	variant(direction, match: 11) => varint;
 
-	variant(v12, match: 12) => option => UUID;
+	variant(optional_uuid, match: 12) => option => UUID;
 
-	variant(v13, match: 13) => varint;
+	variant(optional_block_state, match: 13) => BlockState;
 
-	variant(v14, match: 14) => nbt;
+	variant(compound_tag, match: 14) => nbt;
 
-	variant(v15, match: 15) => particle;
+	variant(particle, match: 15) => particle;
 
-	variant(v16, match: 16) => container {
+	variant(villager_data, match: 16) => container {
 		field(villagerType) => varint;
 
 		field(villagerProfession) => varint;
@@ -361,23 +361,23 @@ def(entityMetadataItem) {
 		field(level) => varint;
 	};
 
-	variant(v17, match: 17) => optvarint;
+	variant(optional_unsigned_int, match: 17) => optvarint;
 
-	variant(v18, match: 18) => varint;
+	variant(pose, match: 18) => varint;
 
-	variant(v2, match: 2) => f32;
+	variant(float, match: 2) => f32;
 
-	variant(v3, match: 3) => string;
+	variant(string, match: 3) => string;
 
-	variant(v4, match: 4) => string;
+	variant(component, match: 4) => string;
 
-	variant(v5, match: 5) => option => string;
+	variant(optional_component, match: 5) => option => string;
 
-	variant(v6, match: 6) => slot;
+	variant(item_stack, match: 6) => slot;
 
-	variant(v7, match: 7) => bool;
+	variant(boolean, match: 7) => bool;
 
-	variant(v8, match: 8) => container {
+	variant(rotations, match: 8) => container {
 		field(pitch) => f32;
 
 		field(yaw) => f32;
@@ -385,7 +385,7 @@ def(entityMetadataItem) {
 		field(roll) => f32;
 	};
 
-	variant(v9, match: 9) => position;
+	variant(block_pos, match: 9) => position;
 
 	default => metadataExtension(type: varint(../$tag));
 };

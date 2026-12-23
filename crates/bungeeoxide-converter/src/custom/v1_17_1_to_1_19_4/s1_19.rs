@@ -1,7 +1,6 @@
-use super::meta::{self, Kind, MINECARTS, Meta};
 use super::*;
 use crate::custom::ids::{BlockState, EntityType};
-use crate::generated::convert::{v1_18_2, v1_19, v1_19_2};
+use crate::generated::convert::{MetadataEntry, v1_18_2, v1_19, v1_19_2};
 
 type Client18 = v1_18_2::play_to_client_packet::Ty;
 type Client19 = v1_19::play_to_client_packet::Ty;
@@ -193,14 +192,7 @@ pub fn caves_spawn_entity_painting_1_19(
 		_ => 1,
 	};
 	let l = &p.location;
-	let variant = meta::write(
-		NEW,
-		&[Meta::varint(
-			8,
-			Kind::Painting,
-			painting_variant_1_19(p.title),
-		)],
-	);
+	let variant = v1_19::entity_metadata_item::Ty::PaintingVariant(painting_variant_1_19(p.title));
 	Ok(vec![
 		Client19::SpawnEntity(v1_19::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -217,7 +209,7 @@ pub fn caves_spawn_entity_painting_1_19(
 		}),
 		Client19::EntityMetadata(v1_19::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
-			metadata: decode(&variant, v1_19::entity_metadata::deserialize)?,
+			metadata: vec![MetadataEntry::new(8, variant)],
 		}),
 	])
 }
@@ -476,119 +468,57 @@ pub fn caves_respawn_dimension_down_1_18_2(
 	known_dimension(cx, &src.dimension)
 }
 
-pub(super) fn minecart_block(
-	from: V,
-	to: V,
-	minecart: bool,
-) -> impl FnMut(Meta) -> Result<Option<Meta>> {
-	move |m| {
-		Ok(Some(match (minecart, m.key, m.kind) {
-			(true, 11, Kind::Int) => {
-				Meta::varint(11, Kind::Int, state(from, to, m.int().unwrap_or(0)))
-			}
-			_ => m,
-		}))
-	}
-}
-
-pub fn caves_metadata_1_19(
-	src: &v1_18_2::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19::entity_metadata::Ty> {
-	let name = cx.entity(OLD, src.entity_id);
-	let (minecart, cat) = (MINECARTS.contains(&name), name == "cat");
-	let mut minecart = minecart_block(OLD, NEW, minecart);
-	let bytes = meta::convert(
-		OLD,
-		NEW,
-		&encode(&src.metadata, v1_18_2::entity_metadata::serialize)?,
-		|m| match (cat, m.key, m.kind) {
-			(true, 19, Kind::Int) => Ok(Some(Meta {
-				kind: Kind::Cat,
-				..m
-			})),
-			_ => minecart(m),
-		},
-	)?;
-	decode(&bytes, v1_19::entity_metadata::deserialize)
-}
-
-pub(super) fn dropped_keys(name: &str, keys: &[(&str, &'static [u8])]) -> &'static [u8] {
-	keys.iter()
-		.find(|(n, _)| *n == name)
-		.map_or(&[], |(_, k)| k)
-}
-
-const NEW_KEYS_1_19: &[(&str, &[u8])] = &[
-	("frog", &[16, 17, 18]),
-	("warden", &[16]),
-	("goat", &[18, 19]),
-];
-
-pub fn caves_entity_metadata_down_1_18_2(
-	p: v1_19::play_to_client_packet_entity_metadata::Ty,
+pub fn caves_painting_down_1_18_2(
+	p: &v1_19::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client18>> {
-	let name = cx.entity(NEW, p.entity_id);
-	let (minecart, cat) = (MINECARTS.contains(&name), name == "cat");
-	let dropped = dropped_keys(name, NEW_KEYS_1_19);
-	let mut painting = None;
-	let mut minecart = minecart_block(NEW, OLD, minecart);
-	let bytes = meta::convert(
-		NEW,
-		OLD,
-		&encode(&p.metadata, v1_19::entity_metadata::serialize)?,
-		|m| match (m.key, m.kind) {
-			(_, Kind::Painting) => {
-				painting = m.int();
-				Ok(None)
-			}
-			(19, Kind::Cat) if cat => Ok(Some(Meta {
-				kind: Kind::Int,
-				..m
-			})),
-			(k, _) if dropped.contains(&k) => Ok(None),
-			(6, Kind::Pose) if m.int().is_some_and(|p| p >= 8) => {
-				Ok(Some(Meta::varint(6, Kind::Pose, 0)))
-			}
-			_ => minecart(m),
-		},
-	)?;
-	let mut out = Vec::new();
-	if let Some(variant) = painting {
-		if let Some(stored) = world(cx).paintings.remove(&p.entity_id) {
-			let (x, y, z) = stored.position;
-			out.push(Client18::SpawnEntityPainting(
-				v1_18_2::play_to_client_packet_spawn_entity_painting::Ty {
-					entity_id: p.entity_id,
-					entity_uuid: stored.uuid,
-					title: painting_motive_1_18_2(variant),
-					location: v1_18_2::position::Ty {
-						x: x.floor() as i32,
-						y: y.floor() as i16,
-						z: z.floor() as i32,
-					},
-					direction: match stored.direction {
-						2 => 2,
-						3 => 0,
-						4 => 1,
-						5 => 3,
-						_ => 0,
-					},
-				},
-			));
-		}
-	}
-	let metadata = decode(&bytes, v1_18_2::entity_metadata::deserialize)?;
-	if !metadata.is_empty() || out.is_empty() {
-		out.push(Client18::EntityMetadata(
-			v1_18_2::play_to_client_packet_entity_metadata::Ty {
-				entity_id: p.entity_id,
-				metadata,
+	let variant = p.metadata.iter().find_map(|e| match e.value {
+		v1_19::entity_metadata_item::Ty::PaintingVariant(variant) => Some(variant),
+		_ => None,
+	});
+	let Some(variant) = variant else {
+		return Ok(vec![]);
+	};
+	let Some(stored) = world(cx).paintings.remove(&p.entity_id) else {
+		return Ok(vec![]);
+	};
+	let (x, y, z) = stored.position;
+	Ok(vec![Client18::SpawnEntityPainting(
+		v1_18_2::play_to_client_packet_spawn_entity_painting::Ty {
+			entity_id: p.entity_id,
+			entity_uuid: stored.uuid,
+			title: painting_motive_1_18_2(variant),
+			location: v1_18_2::position::Ty {
+				x: x.floor() as i32,
+				y: y.floor() as i16,
+				z: z.floor() as i32,
 			},
-		));
-	}
-	Ok(out)
+			direction: match stored.direction {
+				2 => 2,
+				3 => 0,
+				4 => 1,
+				5 => 3,
+				_ => 0,
+			},
+		},
+	)])
+}
+
+macro_rules! particles {
+	($($name:ident: $a:ident => $b:ident, $from:expr_2021 => $to:expr_2021;)*) => {
+		$(
+			pub fn $name(v: $a::particle::Ty, _cx: &mut Session) -> Result<$b::particle::Ty> {
+				particle($from, $to, &v, $a::particle::serialize, $b::particle::deserialize)
+			}
+		)*
+	};
+}
+
+pub(super) use particles;
+
+particles! {
+	caves_particle_1_19: v1_18_2 => v1_19, OLD => NEW;
+	caves_particle_down_1_18_2: v1_19 => v1_18_2, NEW => OLD;
 }
 
 macro_rules! player_info {
@@ -825,18 +755,4 @@ pub fn caves_action_bar_1_19_2(
 pub fn caves_codec_chat_types(codec: &mut Entry, from: V, to: V, cx: &mut Session) -> Result<()> {
 	chat_types::track(cx, from, codec);
 	put_registry(codec, to, "minecraft:chat_type")
-}
-
-pub fn caves_metadata_down_1_19(
-	src: &v1_19_2::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19::entity_metadata::Ty> {
-	let dropped = dropped_keys(cx.entity(NEWER, src.entity_id), &[("allay", &[16, 17])]);
-	let bytes = meta::convert(
-		NEWER,
-		NEW,
-		&encode(&src.metadata, v1_19_2::entity_metadata::serialize)?,
-		|m| Ok((!dropped.contains(&m.key)).then_some(m)),
-	)?;
-	decode(&bytes, v1_19::entity_metadata::deserialize)
 }

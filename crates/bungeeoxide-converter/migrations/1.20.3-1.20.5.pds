@@ -13,6 +13,32 @@ updated(command_node) {
 	};
 };
 
+updated(entityMetadata) {
+	updated(items) {
+		updated(value) {
+			added(armadillo_state, down: drop);
+			converted(default, both: drop);
+			updated(item_stack, up: custom(trails_slot_1_20_3_to_1_20_5), down: custom(trails_slot_1_20_5_to_1_20_3));
+			added(particles, down: drop);
+			added(wolf_variant, down: drop);
+		};
+	};
+};
+
+metadata(abstract_fireball, eye_of_ender, item_display, throwable_item_projectile) {
+	converted(item_stack, up: custom(trails_shown_item_1_20_5));
+};
+metadata(area_effect_cloud, up: custom(trails_cloud_1_20_5), down: custom(trails_cloud_1_20_3)) {
+	converted(particle, up: drop);
+};
+metadata(arrow) {
+	converted(effect_color, up: custom(trails_arrow_1_20_5), down: custom(trails_arrow_1_20_3));
+};
+metadata(living_entity) {
+	renamed(effect_color, to: effect_particles);
+	converted(effect_particles, up: custom(trails_effect_1_20_5), down: custom(trails_effect_1_20_3));
+};
+
 namespace(configuration) {
 	namespace(toClient) {
 		updated(packet) {
@@ -66,7 +92,7 @@ namespace(play) {
 			added(store_cookie, down: drop);
 			added(transfer, down: drop);
 			converted(declare_recipes, up: custom(trails_declare_recipes_1_20_3_to_1_20_5), down: custom(trails_declare_recipes_1_20_5_to_1_20_3));
-			converted(entity_metadata, up: custom(trails_entity_metadata_1_20_3_to_1_20_5), down: custom(trails_entity_metadata_1_20_5_to_1_20_3));
+			converted(entity_metadata, up: [converted(self), custom(trails_carpet_1_20_5)]);
 			converted(login, up: custom(trails_login_1_20_3_to_1_20_5), down: custom(trails_login_1_20_5_to_1_20_3));
 			converted(respawn, up: custom(trails_respawn_1_20_3_to_1_20_5), down: custom(trails_respawn_1_20_5_to_1_20_3));
 			converted(game_state_change, up: custom(trails_game_state_change_1_20_3_to_1_20_5));

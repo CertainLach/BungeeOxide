@@ -9,7 +9,7 @@ pub struct Args<'a> {
 #[derive(Debug, Clone, PartialEq)]
 pub enum EntityMetadataItem {
 	BlockPos(::bungeeoxide_minecraft_v1_14::Position),
-	BlockState(::bungeeoxide_minecraft_root::Varint),
+	BlockState(::bungeeoxide_minecraft_v1_13::BlockState),
 	Boolean(::bungeeoxide_minecraft_root::Bool),
 	Byte(::bungeeoxide_minecraft_root::I8),
 	CatVariant(::bungeeoxide_minecraft_root::Varint),
@@ -22,7 +22,7 @@ pub enum EntityMetadataItem {
 	ItemStack(::bungeeoxide_minecraft_v1_13_2::Slot),
 	Long(::bungeeoxide_minecraft_root::Varlong),
 	OptionalBlockPos(Option<::bungeeoxide_minecraft_v1_14::Position>),
-	OptionalBlockState(::bungeeoxide_minecraft_root::Varint),
+	OptionalBlockState(::bungeeoxide_minecraft_v1_13::BlockState),
 	OptionalComponent(Option<String>),
 	OptionalGlobalPos(Option<String>),
 	OptionalUnsignedInt(::bungeeoxide_minecraft_root::Varint),
@@ -117,7 +117,9 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &super::EntityMetadataValueType) {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
 		Ty::BlockPos(__v) => ::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output),
-		Ty::BlockState(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::BlockState(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::Boolean(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
 		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
 		Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
@@ -135,7 +137,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(__v, output)
 		}
 		Ty::OptionalBlockState(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
 		}
 		Ty::OptionalComponent(__v) => {
 			::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(__v, output)
@@ -178,7 +180,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 			plain(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::BlockState => Ok(Ty::BlockState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::Boolean => Ok(Ty::Boolean(
 			plain(::bungeeoxide_minecraft_root::bool::deserialize_bytes)(input)?,
@@ -217,7 +219,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 			plain(::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::OptionalBlockState => Ok(Ty::OptionalBlockState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::OptionalComponent => Ok(Ty::OptionalComponent(
 			plain(::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes)(input)?,
@@ -275,7 +277,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::BlockPos(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
-		Ty::BlockState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+		Ty::BlockState(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
 		Ty::Boolean(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
 		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),
 		Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
@@ -290,7 +292,9 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::OptionalBlockPos(__v) => {
 			::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(__v)
 		}
-		Ty::OptionalBlockState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+		Ty::OptionalBlockState(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v)
+		}
 		Ty::OptionalComponent(__v) => {
 			::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(__v)
 		}

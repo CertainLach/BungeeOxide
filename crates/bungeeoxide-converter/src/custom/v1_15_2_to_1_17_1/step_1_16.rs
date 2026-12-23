@@ -2,10 +2,12 @@ use crate::custom::ids::EntityType;
 use ::bungeeoxide_nbt::json::{format_uuid, parse_uuid};
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 
-use super::meta::{self, Meta, Slot};
+use super::meta::{self, Slot};
 use super::*;
 use crate::custom::sections::{Section15, Section16, longs, remap, signed};
-use crate::generated::convert::{v1_15_2 as old, v1_16 as new};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, metadata_name, v1_15_2 as old, v1_16 as new,
+};
 use crate::pds::convert::Result;
 use crate::session::Session;
 use bungeeoxide_pds_natives::{pack, unpack};
@@ -564,65 +566,66 @@ pub fn nether_world_particles_1_15_2(
 	})
 }
 
-pub fn nether_entity_metadata_1_16(
-	v: old::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<new::play_to_client_packet_entity_metadata::Ty> {
-	let kind = cx.entity(TO, v.entity_id);
-	let mut items = meta::remap_values(meta::decode_15(v.metadata), FROM, TO, &mut slot_up);
-	if meta::is_arrow(kind) {
-		items.retain(|(k, _)| *k != 8);
-		for (k, _) in items.iter_mut().filter(|(k, _)| *k > 8) {
-			*k -= 1;
+type Entries15 = [old::entity_metadata_items::Ty];
+type Entries16 = [new::entity_metadata_items::Ty];
+
+pub fn nether_wolf_anger_1_16(
+	entries: &Entries15,
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<new::entity_metadata_items::Ty>> {
+	let mut out = Vec::new();
+	for e in entries {
+		if let (Some(MetadataKey::Flags), old::entity_metadata_item::Ty::Byte(flags)) =
+			(metadata_name(FROM, of.from, e.key), &e.value)
+		{
+			let left = if flags & 2 != 0 { i32::MAX } else { 0 };
+			let left = new::entity_metadata_item::Ty::Int(left);
+			of.push(&mut out, TO, MetadataKey::RemainingAngerTime, left);
 		}
 	}
-	if kind == "wolf" {
-		if let Some(flags) = items.iter().find_map(|(k, m)| match (k, m) {
-			(16, Meta::Byte(f)) => Some(*f),
-			_ => None,
-		}) {
-			items.push((20, Meta::VarInt(if flags & 2 != 0 { i32::MAX } else { 0 })));
+	Ok(out)
+}
+
+pub fn nether_wolf_flags_1_15_2(
+	entries: &Entries16,
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<old::entity_metadata_items::Ty>> {
+	use new::entity_metadata_item::Ty as Value;
+	let named = |e: &new::entity_metadata_items::Ty| metadata_name(TO, of.from, e.key);
+	let angry = entries.iter().any(|e| {
+		named(e) == Some(MetadataKey::RemainingAngerTime) && matches!(e.value, Value::Int(1..))
+	});
+	let mut out = Vec::new();
+	for e in entries {
+		if let (Some(MetadataKey::Flags), Value::Byte(flags)) = (named(e), &e.value) {
+			let flags = if angry { flags | 2 } else { flags & !2 };
+			let flags = old::entity_metadata_item::Ty::Byte(flags);
+			of.push(&mut out, FROM, MetadataKey::Flags, flags);
 		}
 	}
-	meta::minecart_block(&mut items, kind, 10, FROM, TO);
-	Ok(new::play_to_client_packet_entity_metadata::Ty {
-		entity_id: v.entity_id,
-		metadata: meta::encode_16(items),
+	Ok(out)
+}
+
+pub fn nether_particle_1_16(v: old::particle::Ty, _cx: &mut Session) -> Result<new::particle::Ty> {
+	let p = meta::particle_15(v.particle_id, v.data);
+	let p = kept(meta::particle(p, FROM, TO, slot_up))?;
+	Ok(new::particle::Ty {
+		particle_id: p.id,
+		data: kept(meta::data_16(p))?,
 	})
 }
 
-pub fn nether_entity_metadata_1_15_2(
-	v: new::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<old::play_to_client_packet_entity_metadata::Ty> {
-	let tracked = kind_of(cx, TO, FROM, v.entity_id);
-	let kind = tracked.name;
-	let mut items = meta::remap_values(meta::decode_16(v.metadata), TO, FROM, &mut slot_down);
-	if meta::is_arrow(kind) {
-		for (k, _) in items.iter_mut().filter(|(k, _)| *k >= 8) {
-			*k += 1;
-		}
-	}
-	if kind == "fishing_bobber" {
-		items.retain(|(k, _)| *k != 8);
-	}
-	if kind == "wolf" {
-		let angry = items
-			.iter()
-			.any(|(k, m)| matches!((k, m), (20, Meta::VarInt(t)) if *t > 0));
-		items.retain(|(k, _)| *k != 20);
-		for (k, m) in items.iter_mut() {
-			if let (16, Meta::Byte(f)) = (*k, &mut *m) {
-				*f = if angry { *f | 2 } else { *f & !2 };
-			}
-		}
-	}
-	meta::minecart_block(&mut items, kind, 10, TO, FROM);
-	meta::substituted(&mut items, tracked);
-	meta::legacy_texts(&mut items);
-	Ok(old::play_to_client_packet_entity_metadata::Ty {
-		entity_id: v.entity_id,
-		metadata: meta::encode_15(items),
+pub fn nether_particle_1_15_2(
+	v: new::particle::Ty,
+	_cx: &mut Session,
+) -> Result<old::particle::Ty> {
+	let p = meta::particle_16(v.particle_id, v.data);
+	let p = kept(meta::particle(p, TO, FROM, slot_down))?;
+	Ok(old::particle::Ty {
+		particle_id: p.id,
+		data: kept(meta::data_15(p))?,
 	})
 }
 

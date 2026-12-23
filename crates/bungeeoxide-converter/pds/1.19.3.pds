@@ -403,25 +403,25 @@ def(entityMetadataItem) {
 	argument(compareTo) => varint;
 }
 => union(tag: ./$compareTo) {
-	variant(v0, match: 0) => i8;
+	variant(byte, match: 0) => i8;
 
-	variant(v1, match: 1) => varint;
+	variant(int, match: 1) => varint;
 
-	variant(v10, match: 10) => position;
+	variant(block_pos, match: 10) => position;
 
-	variant(v11, match: 11) => option => position;
+	variant(optional_block_pos, match: 11) => option => position;
 
-	variant(v12, match: 12) => varint;
+	variant(direction, match: 12) => varint;
 
-	variant(v13, match: 13) => option => UUID;
+	variant(optional_uuid, match: 13) => option => UUID;
 
-	variant(v14, match: 14) => varint;
+	variant(optional_block_state, match: 14) => BlockState;
 
-	variant(v15, match: 15) => nbt;
+	variant(compound_tag, match: 15) => nbt;
 
-	variant(v16, match: 16) => particle;
+	variant(particle, match: 16) => particle;
 
-	variant(v17, match: 17) => container {
+	variant(villager_data, match: 17) => container {
 		field(villagerType) => varint;
 
 		field(villagerProfession) => varint;
@@ -429,37 +429,37 @@ def(entityMetadataItem) {
 		field(level) => varint;
 	};
 
-	variant(v18, match: 18) => optvarint;
+	variant(optional_unsigned_int, match: 18) => optvarint;
 
-	variant(v19, match: 19) => varint;
+	variant(pose, match: 19) => varint;
 
-	variant(v2, match: 2) => varlong;
+	variant(long, match: 2) => varlong;
 
-	variant(v20, match: 20) => varint;
+	variant(cat_variant, match: 20) => varint;
 
-	variant(v21, match: 21) => varint;
+	variant(frog_variant, match: 21) => varint;
 
-	variant(v22, match: 22) => option => container {
+	variant(optional_global_pos, match: 22) => option => container {
 		field(dimension) => string;
 
 		field(position) => position;
 	};
 
-	variant(v23, match: 23) => varint;
+	variant(painting_variant, match: 23) => varint;
 
-	variant(v3, match: 3) => f32;
+	variant(float, match: 3) => f32;
 
-	variant(v4, match: 4) => string;
+	variant(string, match: 4) => string;
 
-	variant(v5, match: 5) => string;
+	variant(component, match: 5) => string;
 
-	variant(v6, match: 6) => option => string;
+	variant(optional_component, match: 6) => option => string;
 
-	variant(v7, match: 7) => slot;
+	variant(item_stack, match: 7) => slot;
 
-	variant(v8, match: 8) => bool;
+	variant(boolean, match: 8) => bool;
 
-	variant(v9, match: 9) => container {
+	variant(rotations, match: 9) => container {
 		field(pitch) => f32;
 
 		field(yaw) => f32;

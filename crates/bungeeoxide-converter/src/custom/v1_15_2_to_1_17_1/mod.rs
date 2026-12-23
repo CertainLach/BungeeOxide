@@ -20,27 +20,6 @@ pub use step_1_16_2::*;
 pub use step_1_17::*;
 pub use step_1_17_1::*;
 
-#[derive(Clone, Copy, Default)]
-struct Kind {
-	name: &'static str,
-	original: &'static str,
-	substitute: bool,
-}
-
-fn kind_of(cx: &Session, from: Version, to: Version, entity: i32) -> Kind {
-	let name = cx.entity(to, entity);
-	let Some(own) = cx.known.entities.get(entity, from) else {
-		return Kind::default();
-	};
-	let back = own.next(from, to).and_then(|name| name.next(to, from));
-	let substitute = back != Some(own);
-	Kind {
-		name,
-		original: if substitute { own.name() } else { name },
-		substitute,
-	}
-}
-
 fn state(from: Version, to: Version, id: i32) -> i32 {
 	match registry::changed_states(from, to) {
 		Some(t) => t.get(id.max(0) as usize).copied().unwrap_or(0) as i32,

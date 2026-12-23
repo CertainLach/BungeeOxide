@@ -1,4 +1,5 @@
 updated(slot, both: custom(nether_slot));
+updated(particle, both: custom(nether_particle));
 
 updated(command_node) {
 	updated(extraNodeData) {
@@ -28,7 +29,6 @@ namespace(play) {
 			added(filteringSmoker, up: false);
 		};
 
-		updated(packet_entity_metadata, up: custom(nether_entity_metadata_up_1_16_2), down: custom(nether_entity_metadata_1_16_1));
 		updated(packet_world_particles, up: custom(nether_world_particles_up_1_16_2), down: custom(nether_world_particles_1_16_1));
 	};
 

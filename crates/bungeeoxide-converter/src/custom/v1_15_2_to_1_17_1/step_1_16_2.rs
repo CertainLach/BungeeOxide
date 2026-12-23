@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 
 use ::bungeeoxide_nbt::{CompoundExt, Entry, Payload};
 
-use super::meta::{self, Meta, Slot};
+use super::meta::{self, Slot};
 use super::*;
 use crate::custom::sections::remapped_16;
 use crate::generated::convert::{v1_16 as t16, v1_16_1 as old, v1_16_2 as new};
@@ -261,6 +261,22 @@ pub fn nether_world_particles_1_16_1(v: Particles, _cx: &mut Session) -> Result<
 	particles(v, TO, FROM, slot_down)
 }
 
+pub fn nether_particle(
+	v: t16::particle::Ty,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<t16::particle::Ty> {
+	let p = meta::particle_16(v.particle_id, v.data);
+	let p = kept(meta::particle(p, from, to, |s| {
+		meta::slot(s, from, to, |_, _| {})
+	}))?;
+	Ok(t16::particle::Ty {
+		particle_id: p.id,
+		data: kept(meta::data_16(p))?,
+	})
+}
+
 pub(super) fn record(state: i32, x: i32, y: i32, z: i32) -> i64 {
 	((state as i64) << 12) | ((x as i64 & 15) << 8) | ((z as i64 & 15) << 4) | (y as i64 & 15)
 }
@@ -334,44 +350,6 @@ pub fn nether_multi_block_change_1_16_1(
 			records,
 		},
 	)])
-}
-
-fn piglin_swap(items: &mut [(u8, Meta)], kind: &str) {
-	if matches!(kind, "piglin" | "piglin_brute") {
-		for (k, _) in items.iter_mut() {
-			*k = match *k {
-				15 => 16,
-				16 => 15,
-				k => k,
-			};
-		}
-	}
-}
-
-type Metadata = t16::play_to_client_packet_entity_metadata::Ty;
-
-pub fn nether_entity_metadata_up_1_16_2(v: Metadata, cx: &mut Session) -> Result<Metadata> {
-	let kind = cx.entity(TO, v.entity_id);
-	let mut items = meta::remap_values(meta::decode_16(v.metadata), FROM, TO, &mut slot_up);
-	meta::minecart_block(&mut items, kind, 10, FROM, TO);
-	piglin_swap(&mut items, kind);
-	Ok(Metadata {
-		entity_id: v.entity_id,
-		metadata: meta::encode_16(items),
-	})
-}
-
-pub fn nether_entity_metadata_1_16_1(v: Metadata, cx: &mut Session) -> Result<Metadata> {
-	let tracked = kind_of(cx, TO, FROM, v.entity_id);
-	let kind = tracked.name;
-	let mut items = meta::remap_values(meta::decode_16(v.metadata), TO, FROM, &mut slot_down);
-	meta::minecart_block(&mut items, kind, 10, TO, FROM);
-	piglin_swap(&mut items, kind);
-	meta::substituted(&mut items, tracked);
-	Ok(Metadata {
-		entity_id: v.entity_id,
-		metadata: meta::encode_16(items),
-	})
 }
 
 #[derive(Default)]

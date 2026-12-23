@@ -605,14 +605,14 @@ fn mobs_get_new_ids_and_metadata() {
 	assert_eq!(
 		got,
 		vec![
-			(0, 0, M::V0(0x02)),
+			(0, 0, M::Byte(0x02)),
 			(
 				2,
 				5,
-				M::V5(Some("{\"text\":\"Bob\",\"color\":\"green\"}".to_owned()))
+				M::OptionalComponent(Some("{\"text\":\"Bob\",\"color\":\"green\"}".to_owned()))
 			),
-			(12, 7, M::V7(true)),
-			(17, 1, M::V1(3)),
+			(12, 7, M::Boolean(true)),
+			(17, 1, M::Int(3)),
 		]
 	);
 	let update = Client12::EntityMetadata(a::play_to_client_packet_entity_metadata::Ty {
@@ -1554,12 +1554,12 @@ fn new_entities_fall_back_for_1_12_2_clients() {
 			d::entity_metadata_items::Ty {
 				key: 12,
 				r#type: 7,
-				value: d::entity_metadata_item::Ty::V7(true),
+				value: d::entity_metadata_item::Ty::Boolean(true),
 			},
 			d::entity_metadata_items::Ty {
 				key: 15,
 				r#type: 7,
-				value: d::entity_metadata_item::Ty::V7(true),
+				value: d::entity_metadata_item::Ty::Boolean(true),
 			},
 		],
 	});

@@ -1,14 +1,15 @@
 use super::sections::{Section15, remap};
-use super::v1_13_2_to_1_14::{entity_name, entry_14, is_living, item, state};
+use super::v1_13_2_to_1_14::{entity_name, item, state};
 use crate::custom::ids::EntityType;
-use crate::generated::convert::{RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_4, v1_15};
+use crate::generated::convert::{
+	MetadataKey, MetadataOf, RegistryKey, Root, Version, metadata_name, up_v1_14_4_1_15_metadata,
+	v1_14, v1_14_4, v1_15,
+};
 use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::session::Session;
 use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection};
 
-type Client14 = v1_14::play_to_client_packet::Ty;
-type Client141 = v1_14_1::play_to_client_packet::Ty;
 type Client144 = v1_14_4::play_to_client_packet::Ty;
 type Client15 = v1_15::play_to_client_packet::Ty;
 type Slot = v1_14::slot::Ty;
@@ -18,103 +19,9 @@ type P14 = v1_14::particle_data::Ty;
 const OLD: Version = Version::V1_14_4;
 const NEW: Version = Version::V1_15;
 
-fn is_trader(name: &str) -> bool {
-	matches!(name, "villager" | "wandering_trader")
-}
-
-fn head_shake(items: Vec<E14>, up: bool) -> Vec<E14> {
-	items
-		.into_iter()
-		.filter_map(|mut e| {
-			match (up, e.key) {
-				(true, k) if k >= 15 => e.key = k + 1,
-				(false, 15) => return None,
-				(false, k) if k > 15 => e.key = k - 1,
-				_ => {}
-			}
-			Some(e)
-		})
-		.collect()
-}
-
-fn trader_spawn(
-	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
-	up: bool,
-) -> v1_14::play_to_client_packet_spawn_entity_living::Ty {
-	match is_trader(entity_name(Version::V1_14, p.r#type.0)) {
-		true => v1_14::play_to_client_packet_spawn_entity_living::Ty {
-			metadata: head_shake(p.metadata, up),
-			..p
-		},
-		false => p,
-	}
-}
-
-fn trader_metadata(
-	p: v1_14::play_to_client_packet_entity_metadata::Ty,
-	up: bool,
-	cx: &mut Session,
-) -> v1_14::play_to_client_packet_entity_metadata::Ty {
-	match is_trader(cx.entity(Version::V1_14, p.entity_id)) {
-		true => v1_14::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: head_shake(p.metadata, up),
-		},
-		false => p,
-	}
-}
-
-pub fn village_trader_spawn_1_14_1(
-	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client141>> {
-	Ok(vec![Client141::SpawnEntityLiving(trader_spawn(p, true))])
-}
-
-pub fn village_trader_spawn_1_14(
-	p: v1_14_1::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client14>> {
-	Ok(vec![Client14::SpawnEntityLiving(trader_spawn(p, false))])
-}
-
-pub fn village_trader_metadata_1_14_1(
-	p: v1_14::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client141>> {
-	Ok(vec![Client141::EntityMetadata(trader_metadata(
-		p, true, cx,
-	))])
-}
-
-pub fn village_trader_metadata_1_14(
-	p: v1_14_1::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client14>> {
-	Ok(vec![Client14::EntityMetadata(trader_metadata(
-		p, false, cx,
-	))])
-}
-
 #[derive(Default)]
 struct State15 {
 	immediate_respawn: bool,
-}
-
-fn key_1_15(name: &str, k: u8) -> Option<u8> {
-	match (name, k) {
-		("wolf", 17) => None,
-		("wolf", 18..) => Some(k),
-		(n, 12..) if is_living(n) => Some(k + 1),
-		_ => Some(k),
-	}
-}
-
-fn key_1_14_4(name: &str, k: u8) -> Option<u8> {
-	match (name, k) {
-		("bee", 15..) | ("enderman", 17) | ("trident", 11) => None,
-		_ => (0..=k).find(|old| key_1_15(name, *old) == Some(k)),
-	}
 }
 
 fn particle_data(id: i32, data: P14, from: Version, to: Version) -> Result<(i32, P14)> {
@@ -132,68 +39,50 @@ fn particle_data(id: i32, data: P14, from: Version, to: Version) -> Result<(i32,
 	))
 }
 
-fn value(v: M14, from: Version, to: Version) -> Option<M14> {
-	Some(match v {
-		M14::V6(s) => M14::V6(item(from, to, s)),
-		M14::V13(s) => M14::V13(state(from, to, s)),
-		M14::V15(p) => {
-			let (particle_id, data) = particle_data(p.particle_id, p.data, from, to).ok()?;
-			M14::V15(v1_14::particle::Ty { particle_id, data })
-		}
-		v => v,
-	})
+pub fn village_particle(
+	p: v1_14::particle::Ty,
+	from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<v1_14::particle::Ty> {
+	let (particle_id, data) = particle_data(p.particle_id, p.data, from, to)?;
+	Ok(v1_14::particle::Ty { particle_id, data })
 }
 
-fn metadata(name: &str, items: Vec<E14>, up: bool) -> Vec<E14> {
-	let (from, to) = if up { (OLD, NEW) } else { (NEW, OLD) };
-	let mut out = Vec::with_capacity(items.len() + 1);
-	for e in items {
-		let Some(key) = (if up {
-			key_1_15(name, e.key)
-		} else {
-			key_1_14_4(name, e.key)
-		}) else {
-			continue;
-		};
-		let v = match (e.value, name.ends_with("minecart") && e.key == 10) {
-			(M14::V1(s), true) => M14::V1(state(from, to, s)),
-			(v, _) => match value(v, from, to) {
-				Some(v) => v,
-				None => continue,
-			},
-		};
-		if let (false, "wolf", 8, M14::V2(health)) = (up, name, key, &v) {
-			out.push(entry_14(17, M14::V2(*health)));
+pub fn village_tail_health_1_14_4(
+	entries: &[E14],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<E14>> {
+	let mut out = Vec::new();
+	for e in entries {
+		if let (Some(MetadataKey::Health), M14::Float(health)) =
+			(metadata_name(NEW, of.from, e.key), &e.value)
+		{
+			of.push(&mut out, OLD, MetadataKey::TailHealth, M14::Float(*health));
 		}
-		out.push(entry_14(key, v));
 	}
-	out
+	Ok(out)
 }
 
-fn custom_name(text: &str) -> E14 {
-	entry_14(
-		2,
-		M14::V5(Some(serde_json::json!({ "text": text }).to_string())),
-	)
-}
-
-fn metadata_packet_15(entity_id: i32, metadata: Vec<E14>) -> Option<Client15> {
-	(!metadata.is_empty()).then(|| {
+fn metadata_1_15(id: i32, entries: Vec<E14>, cx: &mut Session) -> Result<Option<Client15>> {
+	let of = MetadataOf::new(&cx.known.entities, id, OLD, NEW, true);
+	let metadata = up_v1_14_4_1_15_metadata(entries, of, cx)?;
+	Ok((!metadata.is_empty()).then(|| {
 		Client15::EntityMetadata(v1_15::play_to_client_packet_entity_metadata::Ty {
-			entity_id,
+			entity_id: id,
 			metadata,
 		})
-	})
+	}))
 }
 
 pub fn village_spawn_entity_living_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
 	let Some(ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
-	let name = entity_name(NEW, ty);
 	let mut out = vec![Client15::SpawnEntityLiving(
 		v1_15::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -208,16 +97,13 @@ pub fn village_spawn_entity_living_1_15(
 			velocity: p.velocity,
 		},
 	)];
-	out.extend(metadata_packet_15(
-		p.entity_id,
-		metadata(name, p.metadata, true),
-	));
+	out.extend(metadata_1_15(p.entity_id, p.metadata, cx)?);
 	Ok(out)
 }
 
 pub fn village_named_entity_spawn_1_15(
 	p: v1_14_4::play_to_client_packet_named_entity_spawn::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
 	let mut out = vec![Client15::NamedEntitySpawn(
 		v1_15::play_to_client_packet_named_entity_spawn::Ty {
@@ -230,29 +116,30 @@ pub fn village_named_entity_spawn_1_15(
 			pitch: p.pitch,
 		},
 	)];
-	out.extend(metadata_packet_15(
-		p.entity_id,
-		metadata("player", p.metadata, true),
-	));
+	out.extend(metadata_1_15(p.entity_id, p.metadata, cx)?);
 	Ok(out)
 }
 
 pub fn village_spawn_entity_living_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity_living::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
 	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, p.r#type.0);
-	let metadata = match name {
-		"bee" => vec![
-			entry_14(14, M14::V7(false)),
-			entry_14(15, M14::V1(2)),
-			custom_name("Bee"),
-		],
-		_ => Vec::new(),
-	};
+	let mut metadata = Vec::new();
+	if name == "bee" {
+		let of = MetadataOf::new(&cx.known.entities, p.entity_id, NEW, OLD, true);
+		let name = serde_json::json!({ "text": "Bee" }).to_string();
+		for (key, value) in [
+			(MetadataKey::FromBucket, M14::Boolean(false)),
+			(MetadataKey::PuffState, M14::Int(2)),
+			(MetadataKey::CustomName, M14::OptionalComponent(Some(name))),
+		] {
+			of.push(&mut metadata, OLD, key, value);
+		}
+	}
 	Ok(vec![Client144::SpawnEntityLiving(
 		v1_14_4::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -284,32 +171,6 @@ pub fn village_named_entity_spawn_1_14_4(
 			yaw: p.yaw,
 			pitch: p.pitch,
 			metadata: Vec::new(),
-		},
-	)])
-}
-
-pub fn village_entity_metadata_1_15(
-	p: v1_14_4::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client15>> {
-	let name = cx.entity(NEW, p.entity_id);
-	Ok(vec![Client15::EntityMetadata(
-		v1_15::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: metadata(name, p.metadata, true),
-		},
-	)])
-}
-
-pub fn village_entity_metadata_1_14_4(
-	p: v1_15::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client144>> {
-	let name = cx.entity(NEW, p.entity_id);
-	Ok(vec![Client144::EntityMetadata(
-		v1_14_4::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata: metadata(name, p.metadata, false),
 		},
 	)])
 }

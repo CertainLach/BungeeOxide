@@ -579,10 +579,10 @@ fn signs_are_renamed_in_block_changes() {
 
 fn meta(key: u8, value: M13) -> E13 {
 	let ty = match &value {
-		M13::V0(_) => 0,
-		M13::V1(_) => 1,
-		M13::V2(_) => 2,
-		M13::V7(_) => 7,
+		M13::Byte(_) => 0,
+		M13::Int(_) => 1,
+		M13::Float(_) => 2,
+		M13::Boolean(_) => 7,
 		_ => panic!(),
 	};
 	E13 {
@@ -620,11 +620,11 @@ fn zombie_metadata_moves_hands_into_mob_flags() {
 		10,
 		ZOMBIE_13,
 		vec![
-			meta(0, M13::V0(0)),
-			meta(7, M13::V2(20.0)),
-			meta(11, M13::V0(1)),
-			meta(12, M13::V7(true)),
-			meta(14, M13::V7(true)),
+			meta(0, M13::Byte(0)),
+			meta(7, M13::Float(20.0)),
+			meta(11, M13::Byte(1)),
+			meta(12, M13::Boolean(true)),
+			meta(14, M13::Boolean(true)),
 		],
 	);
 	let out = to14(&zombie, &mut cx);
@@ -635,10 +635,10 @@ fn zombie_metadata_moves_hands_into_mob_flags() {
 	assert_eq!(
 		keys(&s.metadata),
 		vec![
-			(0, M14::V0(0)),
-			(8, M14::V2(20.0)),
-			(14, M14::V7(true)),
-			(13, M14::V0(5))
+			(0, M14::Byte(0)),
+			(8, M14::Float(20.0)),
+			(14, M14::Boolean(true)),
+			(13, M14::Byte(5))
 		]
 	);
 	let mut cx = Session::new();
@@ -654,21 +654,21 @@ fn zombie_metadata_moves_hands_into_mob_flags() {
 	assert_eq!(
 		keys(&m.metadata),
 		vec![
-			(0, M14::V0(0)),
-			(8, M14::V2(20.0)),
-			(15, M14::V7(true)),
-			(14, M14::V0(5))
+			(0, M14::Byte(0)),
+			(8, M14::Float(20.0)),
+			(15, M14::Boolean(true)),
+			(14, M14::Byte(5))
 		]
 	);
 	let update = C13::EntityMetadata(v1_13_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 10,
-		metadata: vec![meta(14, M13::V7(false))],
+		metadata: vec![meta(14, M13::Boolean(false))],
 	});
 	let out = to15(&update, &mut cx);
 	let [C15::EntityMetadata(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(keys(&m.metadata), vec![(14, M14::V0(1))]);
+	assert_eq!(keys(&m.metadata), vec![(14, M14::Byte(1))]);
 }
 
 #[test]
@@ -678,9 +678,9 @@ fn villagers_get_villager_data_at_every_version() {
 	let villager = living(
 		11,
 		VILLAGER_13,
-		vec![meta(12, M13::V7(false)), meta(13, M13::V1(1))],
+		vec![meta(12, M13::Boolean(false)), meta(13, M13::Int(1))],
 	);
-	let data = M14::V16(v1_14::entity_metadata_item_v16::Ty {
+	let data = M14::VillagerData(v1_14::entity_metadata_item_villager_data::Ty {
 		villager_type: 2,
 		villager_profession: 9,
 		level: 1,
@@ -691,7 +691,7 @@ fn villagers_get_villager_data_at_every_version() {
 	};
 	assert_eq!(
 		keys(&s.metadata),
-		vec![(14, M14::V7(false)), (15, data.clone())]
+		vec![(14, M14::Boolean(false)), (15, data.clone())]
 	);
 	let mut cx = Session::new();
 	login(&mut cx);
@@ -699,7 +699,10 @@ fn villagers_get_villager_data_at_every_version() {
 	let [C15::SpawnEntityLiving(_), C15::EntityMetadata(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(keys(&m.metadata), vec![(15, M14::V7(false)), (17, data)]);
+	assert_eq!(
+		keys(&m.metadata),
+		vec![(15, M14::Boolean(false)), (17, data)]
+	);
 }
 
 #[test]
@@ -714,7 +717,7 @@ fn players_get_a_pose_and_horses_armor_equipment() {
 		z: 0.0,
 		yaw: 0,
 		pitch: 0,
-		metadata: vec![meta(0, M13::V0(0x02)), meta(13, M13::V0(0x7f))],
+		metadata: vec![meta(0, M13::Byte(0x02)), meta(13, M13::Byte(0x7f))],
 	});
 	let out = to14(&player, &mut cx);
 	let [C14::NamedEntitySpawn(s)] = out.as_slice() else {
@@ -722,18 +725,18 @@ fn players_get_a_pose_and_horses_armor_equipment() {
 	};
 	assert_eq!(
 		keys(&s.metadata),
-		vec![(0, M14::V0(2)), (15, M14::V0(0x7f)), (6, M14::V18(5))]
+		vec![(0, M14::Byte(2)), (15, M14::Byte(0x7f)), (6, M14::Pose(5))]
 	);
 	let horse = living(
 		13,
 		HORSE_13,
-		vec![meta(15, M13::V1(3)), meta(16, M13::V1(3))],
+		vec![meta(15, M13::Int(3)), meta(16, M13::Int(3))],
 	);
 	let out = to14(&horse, &mut cx);
 	let [C14::SpawnEntityLiving(s), C14::EntityEquipment(e)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(keys(&s.metadata), vec![(17, M14::V1(3))]);
+	assert_eq!(keys(&s.metadata), vec![(17, M14::Int(3))]);
 	let Slot::True(armor) = &e.item else { panic!() };
 	assert_eq!(
 		(e.entity_id, e.slot, armor.item_id.0),
@@ -1288,11 +1291,11 @@ fn login15(cx: &mut Session, respawn_screen: bool) {
 
 fn meta15(key: u8, value: M15) -> E15 {
 	let r#type = match &value {
-		M15::V0(_) => 0,
-		M15::V1(_) => 1,
-		M15::V2(_) => 2,
-		M15::V7(_) => 7,
-		M15::V10(_) => 10,
+		M15::Byte(_) => 0,
+		M15::Int(_) => 1,
+		M15::Float(_) => 2,
+		M15::Boolean(_) => 7,
+		M15::OptionalBlockPos(_) => 10,
 		_ => panic!(),
 	};
 	E15 { key, r#type, value }
@@ -1335,15 +1338,15 @@ fn newer_mobs_get_older_stand_ins() {
 	assert_eq!(s.r#type, entity(V1_13_2, "wolf"));
 	assert_eq!(
 		keys13(&s.metadata),
-		vec![(2, M13::V5(Some("{\"text\":\"Fox\"}".into())))]
+		vec![(2, M13::OptionalComponent(Some("{\"text\":\"Fox\"}".into())))]
 	);
 	let out = down(
 		&metadata15(
 			30,
 			vec![
-				meta15(15, M15::V7(true)),
-				meta15(16, M15::V1(1)),
-				meta15(17, M15::V0(4)),
+				meta15(15, M15::Boolean(true)),
+				meta15(16, M15::Int(1)),
+				meta15(17, M15::Byte(4)),
 			],
 		),
 		&mut cx,
@@ -1351,15 +1354,15 @@ fn newer_mobs_get_older_stand_ins() {
 	let [C13::EntityMetadata(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(keys13(&m.metadata), vec![(12, M13::V7(true))]);
+	assert_eq!(keys13(&m.metadata), vec![(12, M13::Boolean(true))]);
 	down(&mob15(31, "cat"), &mut cx);
 	let out = down(
 		&metadata15(
 			31,
 			vec![
-				meta15(16, M15::V0(4)),
-				meta15(18, M15::V1(10)),
-				meta15(19, M15::V7(true)),
+				meta15(16, M15::Byte(4)),
+				meta15(18, M15::Int(10)),
+				meta15(19, M15::Boolean(true)),
 			],
 		),
 		&mut cx,
@@ -1369,7 +1372,7 @@ fn newer_mobs_get_older_stand_ins() {
 	};
 	assert_eq!(
 		keys13(&m.metadata),
-		vec![(13, M13::V0(4)), (15, M13::V1(1))]
+		vec![(13, M13::Byte(4)), (15, M13::Int(1))]
 	);
 	let out = down(&mob15(32, "bee"), &mut cx);
 	let [C13::SpawnEntityLiving(s)] = out.as_slice() else {
@@ -1379,9 +1382,9 @@ fn newer_mobs_get_older_stand_ins() {
 	assert_eq!(
 		keys13(&s.metadata),
 		vec![
-			(12, M13::V7(false)),
-			(13, M13::V1(2)),
-			(2, M13::V5(Some("{\"text\":\"Bee\"}".into())))
+			(12, M13::Boolean(false)),
+			(13, M13::Int(2)),
+			(2, M13::OptionalComponent(Some("{\"text\":\"Bee\"}".into())))
 		]
 	);
 	let out = down(&mob15(33, "zombie"), &mut cx);
@@ -1389,7 +1392,10 @@ fn newer_mobs_get_older_stand_ins() {
 		panic!("{out:?}")
 	};
 	let out = down(
-		&metadata15(33, vec![meta15(14, M15::V0(5)), meta15(15, M15::V7(true))]),
+		&metadata15(
+			33,
+			vec![meta15(14, M15::Byte(5)), meta15(15, M15::Boolean(true))],
+		),
 		&mut cx,
 	);
 	let [C13::EntityMetadata(m)] = out.as_slice() else {
@@ -1397,7 +1403,11 @@ fn newer_mobs_get_older_stand_ins() {
 	};
 	assert_eq!(
 		keys13(&m.metadata),
-		vec![(11, M13::V0(1)), (14, M13::V7(true)), (12, M13::V7(true))]
+		vec![
+			(12, M13::Boolean(true)),
+			(11, M13::Byte(1)),
+			(14, M13::Boolean(true))
+		]
 	);
 }
 
@@ -1422,7 +1432,7 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	let [C13::EntityMetadata(m)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!(keys13(&m.metadata), vec![(16, M13::V1(3))]);
+	assert_eq!(keys13(&m.metadata), vec![(16, M13::Int(3))]);
 	down(
 		&C15::NamedEntitySpawn(v1_15_2::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: 41,
@@ -1437,7 +1447,7 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	);
 	let bed = v1_15_2::position::Ty { x: 3, y: 70, z: -4 };
 	let out = down(
-		&metadata15(41, vec![meta15(13, M15::V10(Some(bed)))]),
+		&metadata15(41, vec![meta15(13, M15::OptionalBlockPos(Some(bed)))]),
 		&mut cx,
 	);
 	let [C13::EntityMetadata(m), C13::Bed(b)] = out.as_slice() else {

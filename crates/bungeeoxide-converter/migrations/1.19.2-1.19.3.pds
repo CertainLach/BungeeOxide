@@ -21,6 +21,13 @@ updated(minecraft_smelting_format) {
 	added(category, up: 0);
 };
 
+updated(particle, up: custom(caves_particle_1_19_3), down: custom(caves_particle_down_1_19_2));
+
+updated(entityMetadataItem) {
+	added(long, down: drop);
+	converted(pose, up: match(bool(self >= 10)) { true => self + 1; false => self; }, down: match(self) { 10 => 0; _ => match(bool(self > 10)) { true => self - 1; false => self; }; });
+};
+
 namespace(login) {
 	namespace(toServer) {
 		updated(packet_encryption_begin) {
@@ -79,10 +86,6 @@ namespace(play) {
 					};
 				};
 			};
-		};
-
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(caves_metadata_1_19_3), down: custom(caves_metadata_down_1_19_2));
 		};
 
 		updated(packet_entity_sound_effect) {

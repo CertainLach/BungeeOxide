@@ -1,3 +1,10 @@
+updated(entityMetadataItem) {
+	updated(component, down: custom(nether_text_down));
+	updated(optional_component) {
+		updated(value, down: custom(nether_text_down));
+	};
+};
+
 namespace(login) {
 	namespace(toClient) {
 		updated(packet) {

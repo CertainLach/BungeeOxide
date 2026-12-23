@@ -4,7 +4,10 @@ use std::sync::OnceLock;
 use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
 use crate::custom::window::MAX_COLUMNS;
-use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
+use crate::generated::convert::{
+	EntityTypeName, MetadataEntry, MetadataKey, MetadataOf, RegistryKey, Version,
+	down_v1_13_2_1_14_metadata, metadata_name, up_v1_13_2_1_14_metadata, v1_13_2, v1_14,
+};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::pds_native::{pds_bool, pds_i32be, pds_u8, pds_varint};
@@ -579,276 +582,164 @@ impl State14 {
 			_ => 0,
 		}
 	}
+}
 
-	fn aggressive(&mut self, id: i32, on: bool) {
-		let f = self.mob_flags.entry(id).or_default();
-		*f = if on { *f | 4 } else { *f & !4 };
-	}
+fn of(cx: &Session, id: i32, (from, to): (Version, Version)) -> MetadataOf {
+	MetadataOf::new(&cx.known.entities, id, from, to, true)
+}
 
-	fn metadata_1_14(
-		&mut self,
-		id: i32,
-		name: &str,
-		items: Vec<E13>,
-		extra: &mut Vec<Client14>,
-	) -> Result<Vec<E14>> {
-		let mut out = Vec::with_capacity(items.len() + 2);
-		let (mut flags, mut pose) = (false, false);
-		for e in items {
-			let k = e.key;
-			let mut value = value_1_14(e.value)?;
-			match (name, k, &value) {
-				("player", 0, M14::V0(b)) => {
-					self.player_flags.insert(id, *b);
-					pose = true;
-				}
-				("player", 6, M14::V0(b)) => {
-					match b & 4 != 0 {
-						true => self.riptide.insert(id),
-						false => self.riptide.remove(&id),
-					};
-					pose = true;
-				}
-				(n, 7, M14::V2(h)) if is_living(n) && h.is_nan() => value = M14::V2(1.0),
-				(n, 9, M14::V1(s)) if n.ends_with("minecart") => {
-					value = M14::V1(state(OLD, NEW, *s))
-				}
-				("firework_rocket", 7, M14::V1(e)) => {
-					value = M14::V17(if *e == 0 { 0 } else { e + 1 })
-				}
-				("villager", 13, M14::V1(p)) | ("zombie_villager", 17, M14::V1(p)) => {
-					value = villager_data(*p)
-				}
-				_ => {}
-			}
-			match key_1_14(name, k) {
-				Key::To(13) if is_mob(name) => {
-					if let M14::V0(b) = value {
-						let old = self.mob_flags.get(&id).copied().unwrap_or(0);
-						self.mob_flags.insert(id, (b & !4) | (old & 4));
-						flags = true;
-					}
-				}
-				Key::To(key) => out.push(entry_14(key, value)),
-				Key::Aggressive => {
-					let on = match value {
-						M14::V7(b) => b,
-						M14::V0(b) => b != 0,
-						_ => false,
-					};
-					self.aggressive(id, on);
-					flags = true;
-				}
-				Key::Armor => extra.push(horse_armor_1_14(id, &value)),
-				Key::Gone => {}
-			}
-		}
-		if flags {
-			out.push(entry_14(
-				13,
-				M14::V0(self.mob_flags.get(&id).copied().unwrap_or(0)),
-			));
-		}
-		if pose && name == "player" && id != self.self_id {
-			out.push(entry_14(6, M14::V18(self.pose(id))));
-		}
-		Ok(out)
-	}
-
-	fn metadata_1_13_2(
-		&mut self,
-		id: i32,
-		name: &str,
-		items: Vec<E14>,
-		extra: &mut Vec<Client13>,
-	) -> Result<Vec<E13>> {
-		let mut out = Vec::with_capacity(items.len() + 1);
-		for e in items {
-			let k = e.key;
-			let replaced = match (name, k) {
-				("pillager" | "ravager", 14..) | ("fox" | "panda", 15..) | ("cat", 18..) => true,
-				("player", 12) => {
-					if let M14::V10(Some(location)) = &e.value {
-						extra.push(Client13::Bed(v1_13_2::play_to_client_packet_bed::Ty {
-							entity_id: id,
-							location: pos13(location.clone()),
-						}));
-					}
-					true
-				}
-				_ => false,
-			};
-			if replaced {
+pub fn village_mob_flags_1_14(
+	entries: &[E13],
+	of: &MetadataOf,
+	cx: &mut Session,
+) -> Result<Vec<E14>> {
+	let flags = cx.state::<State14>().mob_flags.entry(of.key).or_default();
+	let old = *flags;
+	let mut given = false;
+	for e in entries {
+		let aggressive = match (metadata_name(OLD, of.from, e.key), &e.value) {
+			(Some(MetadataKey::MobFlags), M13::Byte(b)) => {
+				*flags = b & !4 | *flags & 4;
+				given = true;
 				continue;
 			}
-			if is_mob(name) && k == 13 {
-				let M14::V0(b) = e.value else { continue };
-				out.push(entry_13(11, M13::V0(b & !4)));
-				let on = b & 4 != 0;
-				match aggressive_key(name) {
-					Some(14) => out.push(entry_13(14, M13::V7(on))),
-					Some(12) if matches!(name, "skeleton" | "stray" | "wither_skeleton") => {
-						out.push(entry_13(12, M13::V7(on)))
-					}
-					Some(key) => out.push(entry_13(key, M13::V0(on as i8))),
-					None => {}
-				}
-				continue;
-			}
-			let Some(key) = key_1_13_2(name, k) else {
-				continue;
-			};
-			let value = match (name, key, e.value) {
-				(n, 9, M14::V1(s)) if n.ends_with("minecart") => M14::V1(state(NEW, OLD, s)),
-				("firework_rocket", 7, M14::V17(v)) => M14::V1((v - 1).max(0)),
-				("cat", 15, M14::V1(v)) => M14::V1(ocelot_variant(v)),
-				(_, _, M14::V16(d)) => M14::V1(profession_1_13_2(d.villager_profession)),
-				(_, _, v) => v,
-			};
-			if let Some(value) = value_1_13_2(value) {
-				out.push(entry_13(key, value));
-			}
-		}
-		Ok(out)
-	}
-}
-
-pub(super) fn is_living(name: &str) -> bool {
-	!name.is_empty()
-		&& !name.ends_with("minecart")
-		&& !matches!(
-			name,
-			"area_effect_cloud"
-				| "arrow" | "boat"
-				| "dragon_fireball"
-				| "end_crystal"
-				| "evoker_fangs"
-				| "experience_orb"
-				| "eye_of_ender"
-				| "falling_block"
-				| "firework_rocket"
-				| "item" | "item_frame"
-				| "fireball" | "leash_knot"
-				| "llama_spit"
-				| "painting" | "tnt"
-				| "shulker_bullet"
-				| "small_fireball"
-				| "snowball" | "spectral_arrow"
-				| "egg" | "ender_pearl"
-				| "experience_bottle"
-				| "potion" | "trident"
-				| "wither_skull"
-				| "lightning_bolt"
-				| "fishing_bobber"
-		)
-}
-
-fn is_mob(name: &str) -> bool {
-	is_living(name) && !matches!(name, "player" | "armor_stand")
-}
-
-const ZOMBIES: &[&str] = &[
-	"zombie",
-	"husk",
-	"drowned",
-	"zombie_pigman",
-	"zombie_villager",
-];
-
-fn aggressive_key(name: &str) -> Option<u8> {
-	match name {
-		n if ZOMBIES.contains(&n) => Some(14),
-		"skeleton" | "stray" | "wither_skeleton" | "vindicator" | "evoker" | "illusioner" => {
-			Some(12)
-		}
-		_ => None,
-	}
-}
-
-#[derive(PartialEq)]
-enum Key {
-	To(u8),
-	Aggressive,
-	Armor,
-	Gone,
-}
-
-fn key_1_14(name: &str, k: u8) -> Key {
-	if k <= 5 {
-		return Key::To(k);
-	}
-	if !is_living(name) {
-		return match name {
-			"arrow" | "spectral_arrow" | "trident" if k >= 8 => Key::To(k + 2),
-			_ => Key::To(k + 1),
+			(Some(MetadataKey::HandsUp | MetadataKey::SwingingArms), M13::Boolean(on)) => *on,
+			(Some(MetadataKey::Flags), M13::Byte(b)) if is_illager(of.from) => *b != 0,
+			_ => continue,
 		};
+		*flags = if aggressive { *flags | 4 } else { *flags & !4 };
+		given = true;
 	}
-	if k <= 10 {
-		return Key::To(k + 1);
+	let mut out = Vec::new();
+	if given {
+		of.push(&mut out, NEW, MetadataKey::MobFlags, M14::Byte(*flags));
 	}
-	if is_mob(name) && k == 11 {
-		return Key::To(13);
+	if *flags == 0 && old == 0 {
+		cx.state::<State14>().mob_flags.remove(&of.key);
 	}
-	if aggressive_key(name) == Some(k) {
-		return Key::Aggressive;
-	}
-	match (name, k) {
-		(n, 15..) if ZOMBIES.contains(&n) => Key::To(k + 1),
-		("witch", 12) => Key::To(15),
-		("horse", 16) => Key::Armor,
-		("ocelot", 13 | 14 | 15) => Key::Gone,
-		_ => Key::To(k + 2),
-	}
+	Ok(out)
 }
 
-fn key_1_13_2(name: &str, k: u8) -> Option<u8> {
-	match (name, k) {
-		(
-			"snowball" | "egg" | "ender_pearl" | "experience_bottle" | "eye_of_ender" | "fireball"
-			| "small_fireball",
-			7,
-		)
-		| ("firework_rocket", 9) => None,
-		_ => (0..=k).find(|old| key_1_14(name, *old) == Key::To(k)),
-	}
+fn is_illager(entity: EntityTypeName) -> bool {
+	matches!(entity.name(), "evoker" | "illusioner" | "vindicator")
 }
 
-fn villager_data(profession: i32) -> M14 {
-	let profession = match profession {
-		0 => 5,
-		1 => 9,
-		2 => 4,
-		3 => 1,
-		4 => 2,
-		5 => 11,
-		_ => 0,
+pub fn village_mob_flags_1_13_2(
+	entries: &[E14],
+	of: &MetadataOf,
+	_cx: &mut Session,
+) -> Result<Vec<E13>> {
+	let mut out = Vec::new();
+	for e in entries {
+		if let (Some(MetadataKey::MobFlags), M14::Byte(flags)) =
+			(metadata_name(NEW, of.from, e.key), &e.value)
+		{
+			let on = flags & 4 != 0;
+			of.push(&mut out, OLD, MetadataKey::MobFlags, M13::Byte(flags & !4));
+			of.push(&mut out, OLD, MetadataKey::HandsUp, M13::Boolean(on));
+			of.push(&mut out, OLD, MetadataKey::SwingingArms, M13::Boolean(on));
+			if is_illager(of.from) {
+				of.push(&mut out, OLD, MetadataKey::Flags, M13::Byte(on as i8));
+			}
+		}
+	}
+	Ok(out)
+}
+
+pub fn village_pose_1_14(entries: &[E13], of: &MetadataOf, cx: &mut Session) -> Result<Vec<E14>> {
+	let own = cx.known.player.get(OLD) == Some(of.key);
+	let st = cx.state::<State14>();
+	let mut given = false;
+	for e in entries {
+		match (metadata_name(OLD, of.from, e.key), &e.value) {
+			(Some(MetadataKey::SharedFlags), M13::Byte(b)) => {
+				st.player_flags.insert(of.key, *b);
+			}
+			(Some(MetadataKey::LivingEntityFlags), M13::Byte(b)) => {
+				match b & 4 != 0 {
+					true => st.riptide.insert(of.key),
+					false => st.riptide.remove(&of.key),
+				};
+			}
+			_ => continue,
+		}
+		given = true;
+	}
+	let mut out = Vec::new();
+	if given && !own {
+		of.push(&mut out, NEW, MetadataKey::Pose, M14::Pose(st.pose(of.key)));
+	}
+	Ok(out)
+}
+
+fn armor_1_14(id: i32, entries: &[E13], cx: &Session) -> Option<Client14> {
+	let horse = cx.known.entities.get(id, OLD)?;
+	let armor =
+		entries
+			.iter()
+			.find_map(|e| match (metadata_name(OLD, horse, e.key)?, &e.value) {
+				(MetadataKey::Armor, M13::Int(armor)) => Some(*armor),
+				_ => None,
+			})?;
+	let name = match armor {
+		1 => "iron_horse_armor",
+		2 => "golden_horse_armor",
+		3 => "diamond_horse_armor",
+		_ => "",
 	};
-	M14::V16(v1_14::entity_metadata_item_v16::Ty {
-		villager_type: 2,
-		villager_profession: profession,
-		level: 1,
-	})
+	let item = RegistryKey::Item
+		.id_of(NEW, name)
+		.map_or(Slot::False, |item_id| {
+			Slot::True(Box::new(v1_14::slot_true::Ty {
+				item_id: ItemId(item_id),
+				item_count: 1,
+				nbt_data: None,
+			}))
+		});
+	Some(Client14::EntityEquipment(
+		v1_14::play_to_client_packet_entity_equipment::Ty {
+			entity_id: id,
+			slot: 4,
+			item,
+		},
+	))
 }
 
-fn profession_1_13_2(profession: i32) -> i32 {
-	match profession {
-		1 | 10 | 13 | 14 => 3,
-		2 | 8 => 4,
-		3 | 9 => 1,
-		4 => 2,
-		5 | 6 | 7 | 12 => 0,
-		_ => 5,
-	}
+pub fn village_horse_armor_1_14(
+	p: &v1_13_2::play_to_client_packet_entity_metadata::Ty,
+	cx: &mut Session,
+) -> Result<Vec<Client14>> {
+	Ok(armor_1_14(p.entity_id, &p.metadata, cx)
+		.into_iter()
+		.collect())
 }
 
-fn ocelot_variant(cat: i32) -> i32 {
-	match cat {
-		0..=3 => cat,
-		10 => 1,
-		5 | 6 => 2,
-		4 | 7 | 8 | 9 => 3,
-		_ => 0,
-	}
+fn bed_1_13_2(id: i32, entries: &[E14], cx: &Session) -> Option<Client13> {
+	let player = cx
+		.known
+		.entities
+		.get(id, NEW)
+		.filter(|e| e.name() == "player")?;
+	entries
+		.iter()
+		.find_map(|e| match (metadata_name(NEW, player, e.key)?, &e.value) {
+			(MetadataKey::SleepingPos, M14::OptionalBlockPos(Some(at))) => {
+				Some(Client13::Bed(v1_13_2::play_to_client_packet_bed::Ty {
+					entity_id: id,
+					location: pos13(at.clone()),
+				}))
+			}
+			_ => None,
+		})
+}
+
+pub fn village_bed_1_13_2(
+	p: &v1_14::play_to_client_packet_entity_metadata::Ty,
+	cx: &mut Session,
+) -> Result<Vec<Client13>> {
+	Ok(bed_1_13_2(p.entity_id, &p.metadata, cx)
+		.into_iter()
+		.collect())
 }
 
 const REPLACED: &[(&str, &str)] = &[
@@ -863,102 +754,11 @@ const REPLACED: &[(&str, &str)] = &[
 fn replacement_name(name: &str, metadata: &[E13]) -> Option<E13> {
 	let (_, display) = REPLACED.iter().find(|(n, _)| *n == name)?;
 	(!metadata.iter().any(|e| e.key == 2)).then(|| {
-		entry_13(
+		E13::new(
 			2,
-			M13::V5(Some(serde_json::json!({ "text": display }).to_string())),
+			M13::OptionalComponent(Some(serde_json::json!({ "text": display }).to_string())),
 		)
 	})
-}
-
-fn horse_armor_1_14(id: i32, value: &M14) -> Client14 {
-	let name = match value {
-		M14::V1(1) => "iron_horse_armor",
-		M14::V1(2) => "golden_horse_armor",
-		M14::V1(3) => "diamond_horse_armor",
-		_ => "",
-	};
-	let item = RegistryKey::Item
-		.id_of(NEW, name)
-		.map_or(Slot::False, |item_id| {
-			Slot::True(Box::new(v1_14::slot_true::Ty {
-				item_id: ItemId(item_id),
-				item_count: 1,
-				nbt_data: None,
-			}))
-		});
-	Client14::EntityEquipment(v1_14::play_to_client_packet_entity_equipment::Ty {
-		entity_id: id,
-		slot: 4,
-		item,
-	})
-}
-
-fn type_14(v: &M14) -> i32 {
-	match v {
-		M14::V0(_) => 0,
-		M14::V1(_) => 1,
-		M14::V2(_) => 2,
-		M14::V3(_) => 3,
-		M14::V4(_) => 4,
-		M14::V5(_) => 5,
-		M14::V6(_) => 6,
-		M14::V7(_) => 7,
-		M14::V8(_) => 8,
-		M14::V9(_) => 9,
-		M14::V10(_) => 10,
-		M14::V11(_) => 11,
-		M14::V12(_) => 12,
-		M14::V13(_) => 13,
-		M14::V14(_) => 14,
-		M14::V15(_) => 15,
-		M14::V16(_) => 16,
-		M14::V17(_) => 17,
-		M14::V18(_) => 18,
-		M14::Default(t, _) => *t,
-	}
-}
-
-pub(super) fn entry_14(key: u8, value: M14) -> E14 {
-	E14 {
-		key,
-		r#type: type_14(&value),
-		value,
-	}
-}
-
-fn entry_13(key: u8, value: M13) -> E13 {
-	let ty = match &value {
-		M13::V0(_) => 0,
-		M13::V1(_) => 1,
-		M13::V2(_) => 2,
-		M13::V3(_) => 3,
-		M13::V4(_) => 4,
-		M13::V5(_) => 5,
-		M13::V6(_) => 6,
-		M13::V7(_) => 7,
-		M13::V8(_) => 8,
-		M13::V9(_) => 9,
-		M13::V10(_) => 10,
-		M13::V11(_) => 11,
-		M13::V12(_) => 12,
-		M13::V13(_) => 13,
-		M13::V14(_) => 14,
-		M13::V15(_) => 15,
-		M13::Default(t, _) => *t,
-	};
-	E13 {
-		key,
-		r#type: ty,
-		value,
-	}
-}
-
-fn pos14(p: v1_13_2::position::Ty) -> v1_14::position::Ty {
-	v1_14::position::Ty {
-		x: p.x,
-		y: p.y,
-		z: p.z,
-	}
 }
 
 fn pos13(p: v1_14::position::Ty) -> v1_13_2::position::Ty {
@@ -967,59 +767,6 @@ fn pos13(p: v1_14::position::Ty) -> v1_13_2::position::Ty {
 		y: p.y,
 		z: p.z,
 	}
-}
-
-fn value_1_14(v: M13) -> Result<M14> {
-	Ok(match v {
-		M13::V0(b) => M14::V0(b),
-		M13::V1(n) => M14::V1(n),
-		M13::V2(f) => M14::V2(f),
-		M13::V3(s) => M14::V3(s),
-		M13::V4(s) => M14::V4(s),
-		M13::V5(s) => M14::V5(s),
-		M13::V6(s) => M14::V6(slot14(s)),
-		M13::V7(b) => M14::V7(b),
-		M13::V8(r) => M14::V8(v1_14::entity_metadata_item_v8::Ty {
-			pitch: r.pitch,
-			yaw: r.yaw,
-			roll: r.roll,
-		}),
-		M13::V9(p) => M14::V9(pos14(p)),
-		M13::V10(p) => M14::V10(p.map(pos14)),
-		M13::V11(d) => M14::V11(d),
-		M13::V12(u) => M14::V12(u),
-		M13::V13(s) => M14::V13(state(OLD, NEW, s)),
-		M13::V14(n) => M14::V14(n),
-		M13::V15(p) => M14::V15(particle_1_14(p)?),
-		M13::Default(t, e) => M14::Default(t, e),
-	})
-}
-
-fn value_1_13_2(v: M14) -> Option<M13> {
-	Some(match v {
-		M14::V0(b) => M13::V0(b),
-		M14::V1(n) => M13::V1(n),
-		M14::V2(f) => M13::V2(f),
-		M14::V3(s) => M13::V3(s),
-		M14::V4(s) => M13::V4(s),
-		M14::V5(s) => M13::V5(s),
-		M14::V6(s) => M13::V6(slot13(s)),
-		M14::V7(b) => M13::V7(b),
-		M14::V8(r) => M13::V8(v1_13_2::entity_metadata_item_v8::Ty {
-			pitch: r.pitch,
-			yaw: r.yaw,
-			roll: r.roll,
-		}),
-		M14::V9(p) => M13::V9(pos13(p)),
-		M14::V10(p) => M13::V10(p.map(pos13)),
-		M14::V11(d) => M13::V11(d),
-		M14::V12(u) => M13::V12(u),
-		M14::V13(s) => M13::V13(state(NEW, OLD, s)),
-		M14::V14(n) => M13::V14(n),
-		M14::V15(p) => M13::V15(particle_1_13_2(p).ok()?),
-		M14::V16(_) | M14::V17(_) | M14::V18(_) => return None,
-		M14::Default(t, e) => M13::Default(t, e),
-	})
 }
 
 fn particle_data_1_14(id: i32, data: P13) -> Result<(i32, P14)> {
@@ -1068,6 +815,20 @@ fn particle_1_14(p: v1_13_2::particle::Ty) -> Result<v1_14::particle::Ty> {
 fn particle_1_13_2(p: v1_14::particle::Ty) -> Result<v1_13_2::particle::Ty> {
 	let (particle_id, data) = particle_data_1_13_2(p.particle_id, p.data)?;
 	Ok(v1_13_2::particle::Ty { particle_id, data })
+}
+
+pub fn village_particle_1_14(
+	p: v1_13_2::particle::Ty,
+	_cx: &mut Session,
+) -> Result<v1_14::particle::Ty> {
+	particle_1_14(p)
+}
+
+pub fn village_particle_1_13_2(
+	p: v1_14::particle::Ty,
+	_cx: &mut Session,
+) -> Result<v1_13_2::particle::Ty> {
+	particle_1_13_2(p)
 }
 
 pub fn village_world_particles_1_14(
@@ -1521,17 +1282,18 @@ pub fn village_spawn_entity_living_1_14(
 	let tamed = p
 		.metadata
 		.iter()
-		.any(|e| e.key == 15 && matches!(e.value, M13::V1(v) if v != 0));
+		.any(|e| e.key == 15 && matches!(e.value, M13::Int(v) if v != 0));
 	if let (true, Some(cat)) = (
 		name == "ocelot" && tamed,
 		RegistryKey::EntityType.id_of(NEW, "cat"),
 	) {
 		(ty, name) = (cat, "cat");
 	}
-	let st = cx.state::<State14>();
-	st.forget(p.entity_id);
-	let mut extra = Vec::new();
-	let metadata = st.metadata_1_14(p.entity_id, name, p.metadata, &mut extra)?;
+	cx.state::<State14>().forget(p.entity_id);
+	let extra = armor_1_14(p.entity_id, &p.metadata, cx);
+	let mut of = of(cx, p.entity_id, (OLD, NEW));
+	of.to = EntityTypeName::of(name);
+	let metadata = up_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
 	let mut out = vec![Client14::SpawnEntityLiving(
 		v1_14::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -1562,10 +1324,10 @@ pub fn village_spawn_entity_living_1_13_2(
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
-	let mut extra = Vec::new();
-	let mut metadata = st.metadata_1_13_2(p.entity_id, name, p.metadata, &mut extra)?;
+	let of = of(cx, p.entity_id, (NEW, OLD));
+	let mut metadata = down_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
 	metadata.extend(replacement_name(name, &metadata));
-	let mut out = vec![Client13::SpawnEntityLiving(
+	Ok(vec![Client13::SpawnEntityLiving(
 		v1_13_2::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
 			entity_uuid: p.entity_uuid,
@@ -1579,20 +1341,17 @@ pub fn village_spawn_entity_living_1_13_2(
 			velocity: p.velocity,
 			metadata,
 		},
-	)];
-	out.extend(extra);
-	Ok(out)
+	)])
 }
 
 pub fn village_named_entity_spawn_1_14(
 	p: v1_13_2::play_to_client_packet_named_entity_spawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client14>> {
-	let st = cx.state::<State14>();
-	st.forget(p.entity_id);
-	let mut extra = Vec::new();
-	let metadata = st.metadata_1_14(p.entity_id, "player", p.metadata, &mut extra)?;
-	let mut out = vec![Client14::NamedEntitySpawn(
+	cx.state::<State14>().forget(p.entity_id);
+	let of = of(cx, p.entity_id, (OLD, NEW));
+	let metadata = up_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
+	Ok(vec![Client14::NamedEntitySpawn(
 		v1_14::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
 			player_uuid: p.player_uuid,
@@ -1603,9 +1362,7 @@ pub fn village_named_entity_spawn_1_14(
 			pitch: p.pitch,
 			metadata,
 		},
-	)];
-	out.extend(extra);
-	Ok(out)
+	)])
 }
 
 pub fn village_named_entity_spawn_1_13_2(
@@ -1615,8 +1372,9 @@ pub fn village_named_entity_spawn_1_13_2(
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
-	let mut extra = Vec::new();
-	let metadata = st.metadata_1_13_2(p.entity_id, "player", p.metadata, &mut extra)?;
+	let extra = bed_1_13_2(p.entity_id, &p.metadata, cx);
+	let of = of(cx, p.entity_id, (NEW, OLD));
+	let metadata = down_v1_13_2_1_14_metadata(p.metadata, of, cx)?;
 	let mut out = vec![Client13::NamedEntitySpawn(
 		v1_13_2::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -1626,44 +1384,6 @@ pub fn village_named_entity_spawn_1_13_2(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			metadata,
-		},
-	)];
-	out.extend(extra);
-	Ok(out)
-}
-
-pub fn village_entity_metadata_1_14(
-	p: v1_13_2::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client14>> {
-	let name = cx.entity(NEW, p.entity_id);
-	let mut extra = Vec::new();
-	let metadata =
-		cx.state::<State14>()
-			.metadata_1_14(p.entity_id, name, p.metadata, &mut extra)?;
-	let mut out = vec![Client14::EntityMetadata(
-		v1_14::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
-			metadata,
-		},
-	)];
-	out.extend(extra);
-	Ok(out)
-}
-
-pub fn village_entity_metadata_1_13_2(
-	p: v1_14::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client13>> {
-	let name = cx.entity(NEW, p.entity_id);
-	let mut extra = Vec::new();
-	let metadata =
-		cx.state::<State14>()
-			.metadata_1_13_2(p.entity_id, name, p.metadata, &mut extra)?;
-	let mut out = vec![Client13::EntityMetadata(
-		v1_13_2::play_to_client_packet_entity_metadata::Ty {
-			entity_id: p.entity_id,
 			metadata,
 		},
 	)];
@@ -1696,7 +1416,7 @@ pub fn village_entity_equipment_1_13_2(
 	Ok(vec![Client13::EntityMetadata(
 		v1_13_2::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
-			metadata: vec![entry_13(16, M13::V1(armor))],
+			metadata: vec![E13::new(16, M13::Int(armor))],
 		},
 	)])
 }
@@ -1856,9 +1576,14 @@ pub fn village_bed_1_14(
 ) -> Result<Vec<Client14>> {
 	let st = cx.state::<State14>();
 	st.sleeping.insert(p.entity_id);
-	let mut metadata = vec![entry_14(12, M14::V10(Some(pos14(p.location))))];
+	let location = v1_14::position::Ty {
+		x: p.location.x,
+		y: p.location.y,
+		z: p.location.z,
+	};
+	let mut metadata = vec![E14::new(12, M14::OptionalBlockPos(Some(location)))];
 	if p.entity_id != st.self_id {
-		metadata.push(entry_14(6, M14::V18(st.pose(p.entity_id))));
+		metadata.push(E14::new(6, M14::Pose(st.pose(p.entity_id))));
 	}
 	Ok(vec![Client14::EntityMetadata(
 		v1_14::play_to_client_packet_entity_metadata::Ty {
@@ -1878,9 +1603,9 @@ pub fn village_animation_1_14(
 	if wake {
 		let st = cx.state::<State14>();
 		st.sleeping.remove(&id);
-		let mut metadata = vec![entry_14(12, M14::V10(None))];
+		let mut metadata = vec![E14::new(12, M14::OptionalBlockPos(None))];
 		if id != st.self_id {
-			metadata.push(entry_14(6, M14::V18(st.pose(id))));
+			metadata.push(E14::new(6, M14::Pose(st.pose(id))));
 		}
 		out.push(Client14::EntityMetadata(
 			v1_14::play_to_client_packet_entity_metadata::Ty {

@@ -12,6 +12,21 @@ updated(command_node) {
 	};
 };
 
+updated(particle, up: custom(caves_particle_1_19_4), down: custom(caves_particle_down_1_19_3));
+
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+	added(block_state, down: drop);
+	added(quaternion, down: drop);
+	added(sniffer_state, down: drop);
+	added(vector3, down: drop);
+	converted(optional_global_pos, both: drop);
+};
+
+metadata(boat) {
+	converted(type, up: match(bool(self > 4)) { true => self + 1; false => self; }, down: match(self) { 5 => 0; _ => match(bool(self > 5)) { true => self - 1; false => self; }; });
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
@@ -56,10 +71,6 @@ namespace(play) {
 			removed(icon, down: custom(caves_icon_down_1_19_3));
 			added(iconBytes, up: custom(caves_icon_up_1_19_4));
 			converted(motd, up: match(./motd) { none => "{\"text\":\"\"}"; $motd => ./$motd; }, down: ./motd);
-		};
-
-		updated(packet_entity_metadata) {
-			converted(metadata, up: custom(caves_metadata_up_1_19_4), down: custom(caves_metadata_down_1_19_3));
 		};
 
 		updated(packet_multi_block_change) {

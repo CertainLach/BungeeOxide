@@ -950,7 +950,7 @@ fn item_display_rotates_both_ways() {
 			velocity: v1_20::vec3i16::Ty { x: 0, y: 0, z: 0 },
 		},
 	);
-	convert(
+	let spawned = convert(
 		Root::PlayToClient,
 		Version::V1_20,
 		Version::V1_19_4,
@@ -983,17 +983,7 @@ fn item_display_rotates_both_ways() {
 			})
 			.collect()
 	};
-	let out = convert(
-		Root::PlayToClient,
-		Version::V1_20,
-		Version::V1_19_4,
-		&meta(vec![decode(&[0, 0, 0], |input| {
-			v1_20::entity_metadata_items::deserialize(input)
-		})]),
-		&mut cx,
-	)
-	.unwrap();
-	assert_eq!(rotations(&out), [(12, [0.0, 1.0, 0.0, 0.0])]);
+	assert_eq!(rotations(&spawned[1..]), [(12, [0.0, 1.0, 0.0, 0.0])]);
 	let mut q = vec![12, 27];
 	for f in [0.0f32, 0.0, 0.0, 1.0] {
 		q.extend(f.to_be_bytes());
@@ -1254,6 +1244,14 @@ fn optional_block_states_have_plain_ids() {
 		assert_eq!(name.as_deref(), Ok("entity_metadata"));
 		data
 	};
+	let enderman = |version: Version| {
+		let ty = RegistryKey::EntityType.id_of(version, "enderman").unwrap() as u8;
+		let mut data = vec![1, 5];
+		data.extend([0; 16]);
+		data.push(ty);
+		data.extend([0; 34]);
+		data
+	};
 	let mut moved = 0;
 	for pair in versions.windows(2) {
 		for (from, to) in [(pair[0], pair[1]), (pair[1], pair[0])] {
@@ -1263,7 +1261,9 @@ fn optional_block_states_have_plain_ids() {
 			for state in (1..states).filter(|s| remap(*s) != remap(s - 1) + 1) {
 				moved += 1;
 				let data = packet(from, state);
-				let out = convert(Root::PlayToClient, from.0, to.0, &data, &mut Session::new());
+				let mut cx = Session::new();
+				convert(Root::PlayToClient, from.0, to.0, &enderman(from.0), &mut cx).unwrap();
+				let out = convert(Root::PlayToClient, from.0, to.0, &data, &mut cx);
 				let expected = packet(to, remap(state));
 				assert_eq!(out.unwrap(), [expected], "{state}: {} -> {}", from.0, to.0);
 			}

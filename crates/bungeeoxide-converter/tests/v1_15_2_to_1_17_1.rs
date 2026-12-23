@@ -726,9 +726,9 @@ fn entities_and_metadata() {
 	let meta = C15::EntityMetadata(v1_15_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 50,
 		metadata: vec![
-			entry(0, 0, M::V0(0x20)),
-			entry(8, 12, M::V12(Some(9))),
-			entry(9, 0, M::V0(3)),
+			entry(0, 0, M::Byte(0x20)),
+			entry(8, 12, M::OptionalUuid(Some(9))),
+			entry(9, 0, M::Byte(3)),
 		],
 	});
 	let C16::EntityMetadata(m) = one(up_15(&meta, Version::V1_16, &mut cx, |input| {
@@ -767,11 +767,30 @@ fn entities_and_metadata() {
 		EntityType(entity(Version::V1_17, "zombified_piglin"))
 	);
 
+	let item = C15::SpawnEntity(v1_15_2::play_to_client_packet_spawn_entity::Ty {
+		entity_id: 52,
+		object_uuid: 2,
+		r#type: EntityType(entity(Version::V1_15_2, "item")),
+		x: 0.5,
+		y: 65.0,
+		z: 0.5,
+		pitch: 0,
+		yaw: 0,
+		object_data: 1,
+		velocity: v1_15_2::vec3i16::Ty { x: 0, y: 0, z: 0 },
+	});
+	up_15(&item, Version::V1_17, &mut cx, |input| {
+		v1_17::play_to_client_packet::deserialize(input)
+	});
 	let item_entity = C15::EntityMetadata(v1_15_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 52,
 		metadata: vec![
-			entry(7, 6, M::V6(slot(Version::V1_15_2, "diamond_sword", 1))),
-			entry(6, 18, M::V18(6)),
+			entry(
+				7,
+				6,
+				M::ItemStack(slot(Version::V1_15_2, "diamond_sword", 1)),
+			),
+			entry(6, 18, M::Pose(6)),
 		],
 	});
 	let C17::EntityMetadata(m) = one(up_15(&item_entity, Version::V1_17, &mut cx, |input| {
@@ -781,9 +800,9 @@ fn entities_and_metadata() {
 	};
 	use v1_17::entity_metadata_item::Ty as M17;
 	assert!(
-		matches!(&m.metadata[0], e if e.key == 8 && matches!(&e.value, M17::V6(s) if slot_name(Version::V1_17, s) == "diamond_sword"))
+		matches!(&m.metadata[0], e if e.key == 8 && matches!(&e.value, M17::ItemStack(s) if slot_name(Version::V1_17, s) == "diamond_sword"))
 	);
-	assert!(matches!(&m.metadata[1], e if e.key == 6 && matches!(e.value, M17::V18(7))));
+	assert!(matches!(&m.metadata[1], e if e.key == 6 && matches!(e.value, M17::Pose(7))));
 
 	let wolf = C15::SpawnEntityLiving(v1_15_2::play_to_client_packet_spawn_entity_living::Ty {
 		entity_id: 53,
@@ -802,7 +821,7 @@ fn entities_and_metadata() {
 	});
 	let angry = C15::EntityMetadata(v1_15_2::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 53,
-		metadata: vec![entry(16, 0, M::V0(2))],
+		metadata: vec![entry(16, 0, M::Byte(2))],
 	});
 	let C16::EntityMetadata(m) = one(up_15(&angry, Version::V1_16, &mut cx, |input| {
 		v1_16::play_to_client_packet::deserialize(input)
@@ -812,7 +831,7 @@ fn entities_and_metadata() {
 	assert!(
 		m.metadata
 			.iter()
-			.any(|e| e.key == 20 && e.value == v1_16::entity_metadata_item::Ty::V1(i32::MAX))
+			.any(|e| e.key == 20 && e.value == v1_16::entity_metadata_item::Ty::Int(i32::MAX))
 	);
 }
 
@@ -2249,15 +2268,18 @@ fn newer_entities_are_substituted() {
 	let meta = C17::EntityMetadata(v1_17::play_to_client_packet_entity_metadata::Ty {
 		entity_id: 80,
 		metadata: vec![
-			entry(0, 0, M::V0(0)),
-			entry(16, 7, M::V7(true)),
-			entry(17, 7, M::V7(true)),
+			entry(0, 0, M::Byte(0)),
+			entry(16, 7, M::Boolean(true)),
+			entry(17, 7, M::Boolean(true)),
 		],
 	});
 	let C162::EntityMetadata(m) = one(down_17(&meta, &mut cx)) else {
 		panic!()
 	};
-	assert_eq!(m.metadata.iter().map(|e| e.key).collect::<Vec<_>>(), [0]);
+	assert_eq!(
+		m.metadata.iter().map(|e| e.key).collect::<Vec<_>>(),
+		[0, 15]
+	);
 	let marker = C17::SpawnEntity(v1_17::play_to_client_packet_spawn_entity::Ty {
 		entity_id: 81,
 		object_uuid: 4,

@@ -1,5 +1,4 @@
-use super::meta::{self, Kind, MINECARTS, Meta};
-use super::s1_19::{dropped_keys, minecart_block, world_particles};
+use super::s1_19::world_particles;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
 
@@ -220,70 +219,7 @@ pub fn caves_icon_down_1_19_3(
 		.map(|b| format!("{ICON_PREFIX}{}", base64_encode(b))))
 }
 
-const HORSES: &[&str] = &[
-	"horse",
-	"donkey",
-	"mule",
-	"llama",
-	"trader_llama",
-	"skeleton_horse",
-	"zombie_horse",
-	"camel",
-];
-
-pub fn caves_metadata_up_1_19_4(
-	src: &v1_19_3::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_4::entity_metadata::Ty> {
-	let name = cx.entity(OLD, src.entity_id);
-	let (horse, boat) = (
-		HORSES.contains(&name),
-		matches!(name, "boat" | "chest_boat"),
-	);
-	let mut minecart = minecart_block(OLD, NEW, MINECARTS.contains(&name));
-	let bytes = meta::convert(
-		OLD,
-		NEW,
-		&encode(&src.metadata, v1_19_3::entity_metadata::serialize)?,
-		|m| match m.key {
-			18 if horse => Ok(None),
-			k if horse && k > 18 => Ok(Some(Meta { key: k - 1, ..m })),
-			11 if boat => Ok(Some(match m.int() {
-				Some(t) if t > 4 => Meta::varint(11, m.kind, t + 1),
-				_ => m,
-			})),
-			_ => minecart(m),
-		},
-	)?;
-	decode(&bytes, |input| v1_19_4::entity_metadata::deserialize(input))
-}
-
-pub fn caves_metadata_down_1_19_3(
-	src: &v1_19_4::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::entity_metadata::Ty> {
-	let name = cx.entity(NEW, src.entity_id);
-	let (horse, boat) = (
-		HORSES.contains(&name),
-		matches!(name, "boat" | "chest_boat"),
-	);
-	let dropped = dropped_keys(name, &[("sniffer", &[17, 18])]);
-	let mut minecart = minecart_block(NEW, OLD, MINECARTS.contains(&name));
-	let bytes = meta::convert(
-		NEW,
-		OLD,
-		&encode(&src.metadata, v1_19_4::entity_metadata::serialize)?,
-		|m| match (m.key, m.kind) {
-			(_, Kind::BlockState | Kind::Sniffer | Kind::Vector3 | Kind::Quaternion) => Ok(None),
-			(k, _) if dropped.contains(&k) => Ok(None),
-			(k, _) if horse && k >= 18 => Ok(Some(Meta { key: k + 1, ..m })),
-			(11, _) if boat => Ok(Some(match m.int() {
-				Some(5) => Meta::varint(11, m.kind, 0),
-				Some(t) if t > 5 => Meta::varint(11, m.kind, t - 1),
-				_ => m,
-			})),
-			_ => minecart(m),
-		},
-	)?;
-	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
+particles! {
+	caves_particle_1_19_4: v1_19_3 => v1_19_4, OLD => NEW;
+	caves_particle_down_1_19_3: v1_19_4 => v1_19_3, NEW => OLD;
 }

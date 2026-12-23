@@ -452,7 +452,7 @@ def(entityMetadataItem) {
 => union(tag: ./$compareTo) {
 	variant(block_pos, match: "block_pos") => position;
 
-	variant(block_state, match: "block_state") => varint;
+	variant(block_state, match: "block_state") => BlockState;
 
 	variant(boolean, match: "boolean") => bool;
 
@@ -478,7 +478,7 @@ def(entityMetadataItem) {
 
 	variant(optional_block_pos, match: "optional_block_pos") => option => position;
 
-	variant(optional_block_state, match: "optional_block_state") => optvarint;
+	variant(optional_block_state, match: "optional_block_state") => BlockState;
 
 	variant(optional_component, match: "optional_component") => option => string;
 

@@ -1,6 +1,15 @@
 updated(slot, both: custom(trails_slot_1_20_3));
 
-updated(entityMetadata, up: custom(trails_metadata_1_20_2_to_1_20_3), down: custom(trails_metadata_1_20_3_to_1_20_2));
+updated(particle, up: custom(trails_particle_1_20_2_to_1_20_3), down: custom(trails_particle_1_20_3_to_1_20_2));
+
+updated(entityMetadataItem) {
+	converted(default, both: drop);
+	updated(particle, up: custom(trails_particle_1_20_2_to_1_20_3), down: custom(trails_particle_1_20_3_to_1_20_2));
+	updated(component, up: custom(trails_component_1_20_3), down: custom(trails_component_1_20_2));
+	updated(optional_component) {
+		updated(value, up: custom(trails_component_1_20_3), down: custom(trails_component_1_20_2));
+	};
+};
 
 updated(command_node) {
 	updated(extraNodeData) {

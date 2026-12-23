@@ -1,5 +1,4 @@
-use super::meta::{self, Kind, MINECARTS, Meta};
-use super::s1_19::{dropped_keys, minecart_block, world_particles};
+use super::s1_19::world_particles;
 use super::*;
 use crate::custom::ids::SoundId;
 use crate::generated::convert::{v1_19_2, v1_19_3};
@@ -420,57 +419,6 @@ pub fn caves_player_info_down_1_19_2(p: Info193, _cx: &mut Session) -> Result<Ve
 	Ok(out)
 }
 
-fn pose(up: bool, m: Meta) -> Meta {
-	match (m.key, m.kind, m.int()) {
-		(6, Kind::Pose, Some(p)) if p >= 10 => Meta::varint(
-			6,
-			Kind::Pose,
-			if up {
-				p + 1
-			} else if p == 10 {
-				0
-			} else {
-				p - 1
-			},
-		),
-		_ => m,
-	}
-}
-
-pub fn caves_metadata_1_19_3(
-	src: &v1_19_2::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::entity_metadata::Ty> {
-	let mut minecart = minecart_block(OLD, NEW, MINECARTS.contains(&cx.entity(OLD, src.entity_id)));
-	let bytes = meta::convert(
-		OLD,
-		NEW,
-		&encode(&src.metadata, v1_19_2::entity_metadata::serialize)?,
-		|m| minecart(pose(true, m)),
-	)?;
-	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
-}
-
-pub fn caves_metadata_down_1_19_2(
-	src: &v1_19_3::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_2::entity_metadata::Ty> {
-	let name = cx.entity(NEW, src.entity_id);
-	let dropped = dropped_keys(name, &[("camel", &[19, 20])]);
-	let mut minecart = minecart_block(NEW, OLD, MINECARTS.contains(&name));
-	let bytes = meta::convert(
-		NEW,
-		OLD,
-		&encode(&src.metadata, v1_19_3::entity_metadata::serialize)?,
-		|m| match m.kind {
-			Kind::Long => Ok(None),
-			_ if dropped.contains(&m.key) => Ok(None),
-			_ => minecart(pose(false, m)),
-		},
-	)?;
-	decode(&bytes, |input| v1_19_2::entity_metadata::deserialize(input))
-}
-
 fn removed_event_sound(effect: i32) -> Option<&'static str> {
 	Some(match effect {
 		1005 => "minecraft:block.iron_door.open",
@@ -512,4 +460,9 @@ pub fn caves_removed_event_1_19_3(
 			seed,
 		},
 	)])
+}
+
+particles! {
+	caves_particle_1_19_3: v1_19_2 => v1_19_3, OLD => NEW;
+	caves_particle_down_1_19_2: v1_19_3 => v1_19_2, NEW => OLD;
 }

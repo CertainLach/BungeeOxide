@@ -51,7 +51,6 @@ updated(entityMetadata) {
 	updated(items) {
 		updated(value) {
 			hooked(v4, down: custom(localize));
-			hooked(v5, down: custom(localize));
 			hooked(component, down: custom(localize));
 			hooked(optional_component, down: custom(localize));
 		};
