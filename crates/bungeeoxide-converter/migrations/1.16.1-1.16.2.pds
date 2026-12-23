@@ -1,5 +1,14 @@
 updated(slot, both: custom(nether_slot));
 
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			converted(parser, down: match(./parser) { "minecraft:angle" => "brigadier:string"; _ => ./parser; });
+			converted(properties, down: match(./parser) { "minecraft:angle" => (brigadier_string: SINGLE_WORD); _ => ./properties; });
+		};
+	};
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {

@@ -7,6 +7,7 @@ pub mod ids;
 mod json;
 pub mod localize;
 mod new_tags;
+mod parsers;
 mod prenetty;
 mod rewind;
 pub(crate) mod sections;
@@ -59,6 +60,7 @@ pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32
 pub(crate) use entities::forget_destroyed;
 pub use flattening::*;
 pub use localize::{localize, localize_nbt, localize_status, names_translation};
+pub use parsers::*;
 pub use prenetty::*;
 pub use rewind::*;
 pub use sections::*;

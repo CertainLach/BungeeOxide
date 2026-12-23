@@ -39,6 +39,15 @@ fn strip(name: &str) -> &str {
 	name.strip_prefix("minecraft:").unwrap_or(name)
 }
 
+const BUILT_IN: &[&str] = &["attribute", "point_of_interest_type"];
+
+pub fn client_has(version: Version, registry: &str) -> bool {
+	let name = strip(registry);
+	BUILT_IN.contains(&name)
+		|| RegistryKey::of(name)
+			.is_some_and(|k| k.list(version).is_some() || k.contents(version).is_some())
+}
+
 fn table(
 	tables: &'static LazyLock<Tables>,
 	from: Version,

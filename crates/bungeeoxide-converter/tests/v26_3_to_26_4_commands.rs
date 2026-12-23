@@ -367,10 +367,14 @@ fn command_tree_goes_up_and_back() {
 				None
 			),
 			("greedy", Props3::BrigadierString(Mode::GreedyPhrase), None),
-			("feature", Props3::MinecraftResource(FEATURE.into()), None),
+			(
+				"feature",
+				Props3::MinecraftResourceKey(FEATURE.into()),
+				None
+			),
 			(
 				"structure",
-				Props3::MinecraftResourceOrTag(STRUCTURE.into()),
+				Props3::MinecraftResourceOrTagKey(STRUCTURE.into()),
 				None
 			),
 			(
@@ -515,5 +519,63 @@ fn unknown_string_mode_is_unconvertible() {
 			&mut Session::new(),
 		)
 		.is_err()
+	);
+}
+
+#[test]
+fn registries_a_client_lacks_are_only_named() {
+	use bungeeoxide_converter::generated::convert::{v1_19_3, v1_21_4};
+	let registries = [
+		"minecraft:advancement",
+		"minecraft:timeline",
+		"minecraft:world_clock",
+		"minecraft:damage_type",
+		"minecraft:attribute",
+	];
+	let tree = tree_26_4(
+		registries
+			.iter()
+			.map(|r| (*r, Props4::MinecraftResource((*r).into()), None))
+			.collect(),
+	);
+	let bytes = encode(&tree, w::play_to_client_packet::serialize);
+	let down = |to| {
+		convert(
+			Root::PlayToClient,
+			Version::V26_4,
+			to,
+			&bytes,
+			&mut Session::new(),
+		)
+		.unwrap()
+		.remove(0)
+	};
+	macro_rules! named {
+		($m:ident, $bytes:expr) => {{
+			let bytes = $bytes;
+			let $m::play_to_client_packet::Ty::DeclareCommands(p) =
+				decode(&bytes, |input| $m::play_to_client_packet::deserialize(input))
+			else {
+				panic!()
+			};
+			p.nodes
+				.into_iter()
+				.filter_map(|n| match n.extra_node_data {
+					$m::command_node_extra_node_data::Ty::V2(a) => Some(matches!(
+						a.properties,
+						$m::command_node_extra_node_data_v2_properties::Ty::MinecraftResourceKey(_)
+					)),
+					_ => None,
+				})
+				.collect::<Vec<_>>()
+		}};
+	}
+	assert_eq!(
+		named!(v1_21_4, down(Version::V1_21_4)),
+		[true, true, true, false, false]
+	);
+	assert_eq!(
+		named!(v1_19_3, down(Version::V1_19_3)),
+		[true, true, true, true, false]
 	);
 }

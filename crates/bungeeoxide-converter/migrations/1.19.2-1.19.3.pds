@@ -6,6 +6,8 @@ updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
 			updated(properties) {
+				converted(minecraft_resource, up: custom(resource_parser_1_19_3));
+				converted(minecraft_resource_or_tag, up: custom(resource_or_tag_parser_1_19_3));
 				removed(minecraft_entity_summon, up: (minecraft_resource: "minecraft:entity_type"));
 				removed(minecraft_item_enchantment, up: (minecraft_resource: "minecraft:enchantment"));
 				removed(minecraft_mob_effect, up: (minecraft_resource: "minecraft:mob_effect"));

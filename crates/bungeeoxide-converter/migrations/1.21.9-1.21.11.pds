@@ -1,3 +1,13 @@
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			updated(properties) {
+				converted(minecraft_resource, down: custom(resource_parser_1_21_9));
+			};
+		};
+	};
+};
+
 updated(UntrustedSlot, up: custom(late_untrusted_up_1_21_11), down: custom(late_untrusted_down_1_21_9));
 
 updated(DataComponentMatchers) {

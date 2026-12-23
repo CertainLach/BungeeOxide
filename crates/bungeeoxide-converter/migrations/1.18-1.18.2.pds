@@ -1,3 +1,12 @@
+updated(command_node) {
+	updated(extraNodeData) {
+		updated(v2) {
+			converted(parser, down: match(./parser) { ["minecraft:resource", "minecraft:resource_or_tag"] => "minecraft:resource_location"; _ => ./parser; });
+			converted(properties, down: match(./parser) { ["minecraft:resource", "minecraft:resource_or_tag"] => minecraft_resource_location; _ => ./properties; });
+		};
+	};
+};
+
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {

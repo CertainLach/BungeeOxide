@@ -55,6 +55,8 @@ updated(command_node) {
 				removed(brigadier_string, up: match(self) { SINGLE_WORD => minecraft_word; QUOTABLE_PHRASE => minecraft_quoted_string; GREEDY_PHRASE => minecraft_greedy_string; _ => unsupported; });
 				removed(minecraft_resource_key, up: (minecraft_resource: self));
 				removed(minecraft_resource_or_tag_key, up: (minecraft_resource_or_tag: self));
+				converted(minecraft_resource, down: custom(resource_parser_26_3));
+				converted(minecraft_resource_or_tag, down: custom(resource_or_tag_parser_26_3));
 				added(minecraft_word, down: (brigadier_string: SINGLE_WORD));
 				added(minecraft_quoted_string, down: (brigadier_string: QUOTABLE_PHRASE));
 				added(minecraft_greedy_string, down: (brigadier_string: GREEDY_PHRASE));

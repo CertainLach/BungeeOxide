@@ -6,6 +6,7 @@ updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
 			updated(properties) {
+				converted(minecraft_resource, down: custom(resource_parser_1_19_3));
 				added(minecraft_heightmap, down: (brigadier_string: SINGLE_WORD));
 				converted(minecraft_time, up: 0, down: ());
 			};
