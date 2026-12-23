@@ -8,6 +8,8 @@ pub use ::bungeeoxide_minecraft_v1_12::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v1_9::registry::MOB_EFFECT;
 
+pub use ::bungeeoxide_minecraft_v1_9::registry::POTION;
+
 pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
 	(1, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_ITEM),
 	(2, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_EXPERIENCE_ORB),

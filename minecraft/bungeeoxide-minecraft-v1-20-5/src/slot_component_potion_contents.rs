@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentPotionContents {
-	pub potion_id: Option<::bungeeoxide_minecraft_root::Varint>,
+	pub potion_id: Option<super::PotionId>,
 	pub custom_color: Option<::bungeeoxide_minecraft_root::I32>,
 	pub custom_effects: Vec<super::ItemPotionEffect>,
 	pub custom_name: Option<String>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.potion_id, output)?;
+	super::potion_id_option::serialize_bytes(&_0.potion_id, output)?;
 	::bungeeoxide_minecraft_root::i32_option::serialize_bytes(&_0.custom_color, output)?;
 	super::item_potion_effect_array_inline_varint::serialize_bytes(&_0.custom_effects, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.custom_name, output)?;
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_potionId = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let f_potionId = super::potion_id_option::deserialize_bytes(input)?;
 	let f_customColor = ::bungeeoxide_minecraft_root::i32_option::deserialize_bytes(input)?;
 	let f_customEffects = super::item_potion_effect_array_inline_varint::deserialize_bytes(input)?;
 	let f_customName = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
@@ -33,7 +33,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.potion_id)
+	super::potion_id_option::size_of_bytes(&_0.potion_id)
 		+ ::bungeeoxide_minecraft_root::i32_option::size_of_bytes(&_0.custom_color)
 		+ super::item_potion_effect_array_inline_varint::size_of_bytes(&_0.custom_effects)
 		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.custom_name)

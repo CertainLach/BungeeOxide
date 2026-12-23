@@ -452,3 +452,7 @@ registry(item, metadata: true) => [
 	record_ward,
 	record_11,
 ];
+
+registry(potion, metadata: true) => [
+	potion,
+];

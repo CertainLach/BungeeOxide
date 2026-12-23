@@ -10,6 +10,8 @@ pub use ::bungeeoxide_minecraft_v26_4::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v26_4::registry::MOB_EFFECT;
 
+pub use ::bungeeoxide_minecraft_v26_4::registry::POTION;
+
 pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_21_3::registry::ENTITY_TYPE_ACACIA_BOAT),
 	(1, &::bungeeoxide_minecraft_v1_21_3::registry::ENTITY_TYPE_ACACIA_CHEST_BOAT),

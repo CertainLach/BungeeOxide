@@ -160,15 +160,6 @@ fn effect_down(id: i32) -> Result<i32> {
 		.ok_or(Error::Dropped)
 }
 
-const OLD_POTIONS: i32 = 46;
-
-pub fn late_potion_down_26_3(
-	v: &b::slot_component_potion_contents::Ty,
-	_cx: &mut Session,
-) -> Result<Option<i32>> {
-	Ok(v.potion_id.filter(|p| *p < OLD_POTIONS))
-}
-
 pub fn late_remove_effects_down_26_3(
 	v: b::id_set::Ty,
 	_cx: &mut Session,

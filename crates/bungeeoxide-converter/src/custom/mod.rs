@@ -51,7 +51,7 @@ pub use carried::*;
 pub use flattening::*;
 pub use ids::{
 	block_id, block_state, effect_id, entity_type, item_id, legacy_block, legacy_item, plain_block,
-	sound_id, undamaged_item,
+	potion_id, sound_id, undamaged_item,
 };
 pub use localize::{localize, localize_nbt, localize_status};
 pub use prenetty::*;

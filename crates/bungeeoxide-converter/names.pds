@@ -110,6 +110,10 @@ type(EffectId) => [
 	"SlotComponent/suspicious_stew_effects/items/effect",
 ];
 
+type(PotionId) => [
+	"SlotComponent/potion_contents/potionId/value",
+];
+
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 type(GridSize, until: "1.21.1") => [

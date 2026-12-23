@@ -453,3 +453,7 @@ registry(item, metadata: true) => [
 	record_11,
 	record_wait,
 ];
+
+registry(potion, metadata: true) => [
+	potion,
+];

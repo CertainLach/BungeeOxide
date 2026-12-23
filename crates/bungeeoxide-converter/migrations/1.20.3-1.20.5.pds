@@ -275,6 +275,14 @@ registry(mob_effect) {
 	added(wind_charged, down: drop);
 };
 
+registry(potion) {
+	added(infested, down: drop);
+	added(oozing, down: drop);
+	added(weaving, down: drop);
+	added(wind_charged, down: drop);
+	removed(empty, up: drop);
+};
+
 registry(entity_type) {
 	added(armadillo, down: pig);
 	added(bogged, down: stray);

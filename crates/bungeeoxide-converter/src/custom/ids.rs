@@ -8,6 +8,7 @@ pub(crate) use crate::generated::convert::v1_13::block_state::BlockState;
 pub(crate) use crate::generated::convert::v1_13_2::item_id::ItemId;
 pub(crate) use crate::generated::convert::v1_14::entity_type::EntityType;
 pub(crate) use crate::generated::convert::v1_18_2::effect_id::EffectId;
+pub(crate) use crate::generated::convert::v1_20_5::potion_id::PotionId;
 use crate::pds::convert::{Error, Result};
 
 pub fn item_id(id: i32, from: Version, to: Version, cx: &mut Session) -> Result<i32> {
@@ -128,6 +129,12 @@ pub fn effect_id(id: i32, from: Version, to: Version, cx: &mut Session) -> Resul
 	}
 	cx.registries
 		.remap("mob_effect", from, to, id)
+		.ok_or(Error::Dropped)
+}
+
+pub fn potion_id(id: i32, from: Version, to: Version, cx: &mut Session) -> Result<i32> {
+	cx.registries
+		.remap("potion", from, to, id)
 		.ok_or(Error::Dropped)
 }
 

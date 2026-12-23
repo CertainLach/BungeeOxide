@@ -8,6 +8,8 @@ pub use ::bungeeoxide_minecraft_v1_9::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v1_9::registry::MOB_EFFECT;
 
+pub use ::bungeeoxide_minecraft_v1_9::registry::POTION;
+
 pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
 	(48, &::bungeeoxide_minecraft_v1_8::registry::ENTITY_TYPE_MOB),
 	(49, &::bungeeoxide_minecraft_v1_8::registry::ENTITY_TYPE_MONSTER),

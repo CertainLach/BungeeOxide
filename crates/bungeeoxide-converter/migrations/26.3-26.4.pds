@@ -48,9 +48,6 @@ updated(SlotComponent) {
 		added(splitLines, up: true);
 		converted(hiddenComponents, up: custom(late_hidden_up_26_4), down: custom(late_hidden_down_26_3));
 	};
-	updated(potion_contents) {
-		converted(potionId, down: custom(late_potion_down_26_3));
-	};
 };
 
 updated(ItemConsumeEffect) {
@@ -288,6 +285,11 @@ registry(item) {
 
 registry(mob_effect) {
 	added(freezing, down: drop);
+};
+
+registry(potion) {
+	added(freezing, down: drop);
+	added(long_freezing, down: drop);
 };
 
 registry(entity_type) {

@@ -50,6 +50,13 @@ import(
 
 import("specializer:generic", assert);
 
+def(PotionId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(EffectId) {
@@ -675,7 +682,7 @@ def(SlotComponent) => union(Tag: varint) {
 	variant(bundle_contents, match: 30) => array(Count: varint) => Slot;
 
 	variant(potion_contents, match: 31) => container {
-		field(potionId) => option => varint;
+		field(potionId) => option => PotionId;
 
 		field(customColor) => option => i32;
 

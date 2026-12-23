@@ -611,6 +611,10 @@ registry(mob_effect) => [
 	saturation,
 ];
 
+registry(potion, metadata: true) => [
+	potion,
+];
+
 registry(entity_type) => [
 	48,
 	mob,

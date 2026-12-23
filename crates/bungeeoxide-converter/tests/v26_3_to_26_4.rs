@@ -6,6 +6,7 @@ use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::v1_18_2::effect_id::EffectId;
+use bungeeoxide_converter::generated::convert::v1_20_5::potion_id::PotionId;
 use bungeeoxide_converter::generated::convert::{Root, convert, v26_3 as a, v26_4 as b};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::pds_native::pds_entityDelta::{self, Step};
@@ -893,7 +894,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 		"potion",
 		vec![b::slot_component::Ty::PotionContents(
 			b::slot_component_potion_contents::Ty {
-				potion_id: Some(46),
+				potion_id: Some(PotionId(id(NEW, RegistryKey::Potion, "freezing"))),
 				custom_color: None,
 				custom_effects: vec![
 					b::item_potion_effect::Ty {

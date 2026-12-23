@@ -10,6 +10,8 @@ pub use ::bungeeoxide_minecraft_v1_19::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v1_19::registry::MOB_EFFECT;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::POTION;
+
 pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_19::registry::ENTITY_TYPE_ALLAY),
 	(1, &::bungeeoxide_minecraft_v1_17::registry::ENTITY_TYPE_AREA_EFFECT_CLOUD),
@@ -239,7 +241,7 @@ pub static CHAT_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 ];
 
 pub static CHAT_TYPE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
-	names: &[1310, 4441, 3726, 3727, 4769, 4770, 1719],
+	names: &[1311, 4461, 3745, 3746, 4799, 4800, 1720],
 	ids: &[0, 6, 2, 3, 1, 4, 5],
 };
 

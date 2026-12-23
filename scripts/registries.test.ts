@@ -228,6 +228,7 @@ Deno.test("server reports become registry data", async () => {
 		"minecraft:entity_type": entries("cushion", "pig"),
 		"minecraft:particle_type": entries("flame"),
 		"minecraft:mob_effect": entries("speed", "night_vision"),
+		"minecraft:potion": entries("water", "swiftness"),
 		"minecraft:sound_event": entries("entity.pig.ambient"),
 	}));
 	const states = ["true", "false"].flatMap((lit) => ["1", "2"].map((level) => ({ lit, level })));
@@ -250,9 +251,10 @@ Deno.test("server reports become registry data", async () => {
 	const text = await Deno.readTextFile(`${lists}/2.pds`);
 	equal(text.endsWith("registry(entity_type, data: true) => (\n" + PIG + ");\n"), true);
 	const list = parseLists(text);
-	equal([...list.keys()], ["block", "item", "mob_effect", "entity_type", "particle_type", "sound_event"]);
+	equal([...list.keys()], ["block", "item", "mob_effect", "potion", "entity_type", "particle_type", "sound_event"]);
 	equal([...list.get("entity_type")!.entries.keys()], ["cushion", "pig"]);
 	equal([...list.get("mob_effect")!.entries.keys()], ["speed", "night_vision"]);
+	equal([...list.get("potion")!.entries.keys()], ["water", "swiftness"]);
 	equal([...list.get("block")!.entries.get("lamp")!], [["lit", ["true", "false"]], ["level", ["1", "2"]]]);
 	await Deno.remove(dir, { recursive: true });
 });

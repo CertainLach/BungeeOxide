@@ -191,6 +191,46 @@ registry(mob_effect) {
 	added(unluck, down: drop);
 };
 
+registry(potion) {
+	renamed(potion(metadata: 0), to: water);
+	renamed(potion(metadata: 64), to: mundane);
+	renamed(potion(metadata: 32), to: thick);
+	renamed(potion(metadata: 16), to: awkward);
+	renamed(potion(metadata: 8198), to: night_vision);
+	renamed(potion(metadata: 8262), to: long_night_vision);
+	renamed(potion(metadata: 8206), to: invisibility);
+	renamed(potion(metadata: 8270), to: long_invisibility);
+	renamed(potion(metadata: 8203), to: leaping);
+	renamed(potion(metadata: 8267), to: long_leaping);
+	renamed(potion(metadata: 8235), to: strong_leaping);
+	renamed(potion(metadata: 8195), to: fire_resistance);
+	renamed(potion(metadata: 8259), to: long_fire_resistance);
+	renamed(potion(metadata: 8194), to: swiftness);
+	renamed(potion(metadata: 8258), to: long_swiftness);
+	renamed(potion(metadata: 8226), to: strong_swiftness);
+	renamed(potion(metadata: 8202), to: slowness);
+	renamed(potion(metadata: 8266), to: long_slowness);
+	renamed(potion(metadata: 8205), to: water_breathing);
+	renamed(potion(metadata: 8269), to: long_water_breathing);
+	renamed(potion(metadata: [8197, 8261]), to: healing);
+	renamed(potion(metadata: 8229), to: strong_healing);
+	renamed(potion(metadata: 8204), to: harming);
+	renamed(potion(metadata: 8236), to: strong_harming);
+	renamed(potion(metadata: 8196), to: poison);
+	renamed(potion(metadata: 8260), to: long_poison);
+	renamed(potion(metadata: 8228), to: strong_poison);
+	renamed(potion(metadata: 8193), to: regeneration);
+	renamed(potion(metadata: 8257), to: long_regeneration);
+	renamed(potion(metadata: 8225), to: strong_regeneration);
+	renamed(potion(metadata: 8201), to: strength);
+	renamed(potion(metadata: 8265), to: long_strength);
+	renamed(potion(metadata: 8233), to: strong_strength);
+	renamed(potion(metadata: 8200), to: weakness);
+	renamed(potion(metadata: 8264), to: long_weakness);
+	added(empty, down: water);
+	added(luck, down: leaping);
+};
+
 registry(entity_type) {
 	added(shulker, down: magma_cube);
 };

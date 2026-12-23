@@ -10,6 +10,8 @@ pub use ::bungeeoxide_minecraft_v1_14::registry::ITEM;
 
 pub use ::bungeeoxide_minecraft_v1_14::registry::MOB_EFFECT;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::POTION;
+
 pub static ENTITY_TYPE_DATA: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_AREA_EFFECT_CLOUD),
 	(1, &::bungeeoxide_minecraft_v1_11::registry::ENTITY_TYPE_ARMOR_STAND),

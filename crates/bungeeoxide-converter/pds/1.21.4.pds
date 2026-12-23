@@ -34,6 +34,13 @@ import(
 	union,
 );
 
+def(PotionId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(EffectId) {
 	derive(Copy, Eq, Hash);
 
@@ -807,7 +814,7 @@ def(SlotComponent) => union(Tag: varint) {
 	variant(bundle_contents, match: 40) => array(Count: varint) => Slot;
 
 	variant(potion_contents, match: 41) => container {
-		field(potionId) => option => varint;
+		field(potionId) => option => PotionId;
 
 		field(customColor) => option => i32;
 

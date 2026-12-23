@@ -199,6 +199,15 @@ registry(mob_effect) {
 	added(slow_falling, down: drop);
 };
 
+registry(potion) {
+	added(long_slow_falling, down: drop);
+	added(long_turtle_master, down: drop);
+	added(slow_falling, down: drop);
+	added(strong_slowness, down: drop);
+	added(strong_turtle_master, down: drop);
+	added(turtle_master, down: drop);
+};
+
 registry(entity_type) {
 	added(cod, down: squid);
 	added(dolphin, down: squid);

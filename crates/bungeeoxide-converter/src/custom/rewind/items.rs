@@ -1,5 +1,6 @@
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
+use crate::custom::flattening::{flattening, substitute};
 use crate::custom::ids::{LegacyItem, replaced_item};
 use crate::generated::convert::{RegistryKey, Version, v1_8};
 use crate::registry::numeric;
@@ -30,98 +31,34 @@ pub(super) fn item_pair_back(target: Version, [id, damage]: [i32; 2]) -> [i32; 2
 	[id as i32, damage as i32]
 }
 
-const POTIONS: [(i16, &str); 36] = [
-	(0, "water"),
-	(64, "mundane"),
-	(32, "thick"),
-	(16, "awkward"),
-	(8198, "night_vision"),
-	(8262, "long_night_vision"),
-	(8206, "invisibility"),
-	(8270, "long_invisibility"),
-	(8203, "leaping"),
-	(8267, "long_leaping"),
-	(8235, "strong_leaping"),
-	(8195, "fire_resistance"),
-	(8259, "long_fire_resistance"),
-	(8194, "swiftness"),
-	(8258, "long_swiftness"),
-	(8226, "strong_swiftness"),
-	(8202, "slowness"),
-	(8266, "long_slowness"),
-	(8205, "water_breathing"),
-	(8269, "long_water_breathing"),
-	(8261, "healing"),
-	(8229, "strong_healing"),
-	(8204, "harming"),
-	(8236, "strong_harming"),
-	(8196, "poison"),
-	(8260, "long_poison"),
-	(8228, "strong_poison"),
-	(8193, "regeneration"),
-	(8257, "long_regeneration"),
-	(8225, "strong_regeneration"),
-	(8201, "strength"),
-	(8265, "long_strength"),
-	(8233, "strong_strength"),
-	(8200, "weakness"),
-	(8264, "long_weakness"),
-	(8203, "luck"),
-];
-
 fn potion_damage(name: &str) -> i16 {
-	let name = name.strip_prefix("minecraft:").unwrap_or(name);
-	POTIONS
-		.iter()
-		.find(|(_, n)| *n == name)
-		.map_or(0, |(d, _)| *d)
+	let Some(id) = RegistryKey::Potion.id_of(Version::V1_9, name) else {
+		return 0;
+	};
+	let id = substitute(RegistryKey::Potion, id as u32).unwrap_or(id as u32);
+	let mut pairs = flattening(RegistryKey::Potion).pairs.iter().rev();
+	pairs
+		.find(|(_, _, to)| u32::from(*to) == id)
+		.map_or(0, |(_, damage, _)| *damage as i16)
 }
 
 fn potion_name(damage: i16) -> &'static str {
-	if let Some((_, n)) = POTIONS.iter().find(|(d, _)| *d == damage) {
-		return n;
-	}
-	let (effect, enhanced, extended) = (damage & 15, damage & 0x20 != 0, damage & 0x40 != 0);
-	let base: [(&str, bool, bool); 16] = [
-		("", false, false),
-		("regeneration", true, true),
-		("swiftness", true, true),
-		("fire_resistance", false, true),
-		("poison", true, true),
-		("healing", true, false),
-		("night_vision", false, true),
-		("", false, false),
-		("weakness", false, true),
-		("strength", true, true),
-		("slowness", false, true),
-		("leaping", true, true),
-		("harming", true, false),
-		("water_breathing", false, true),
-		("invisibility", false, true),
-		("", false, false),
-	];
-	match base[effect as usize] {
-		("", ..) => match damage & 0x3f {
-			0 => "mundane",
-			16 => "awkward",
-			32 => "thick",
-			_ => "empty",
-		},
-		(name, can_enhance, can_extend) => {
-			let key = if can_enhance && enhanced {
-				format!("strong_{name}")
-			} else if can_extend && extended {
-				format!("long_{name}")
-			} else {
-				name.to_owned()
-			};
-			POTIONS
-				.iter()
-				.map(|(_, n)| *n)
-				.find(|n| *n == key)
-				.unwrap_or(name)
-		}
-	}
+	const BREWED: i16 = 8192;
+	const MUNDANE: i16 = 64;
+	let (effect, stronger, longer) = (damage & 15, damage & 0x2f, damage & 0x4f);
+	let candidates = match (effect, damage & 0x3f) {
+		_ if damage == 0 => [0; 3],
+		(0, 0) => [MUNDANE; 3],
+		(0, base) => [base; 3],
+		_ if stronger != effect => [stronger, longer, effect].map(|d| BREWED | d),
+		_ => [longer, effect, effect].map(|d| BREWED | d),
+	};
+	let pairs = flattening(RegistryKey::Potion).pairs;
+	candidates
+		.into_iter()
+		.find_map(|damage| pairs.iter().find(|(_, d, _)| *d == damage as u16))
+		.and_then(|(_, _, id)| RegistryKey::Potion.name_of(Version::V1_9, (*id).into()))
+		.unwrap_or("empty")
 }
 
 pub(super) fn mob_name(version: Version, id: u32) -> Option<&'static str> {
@@ -400,6 +337,42 @@ mod tests {
 	}
 
 	#[test]
+	fn every_potion_damage_has_a_name() {
+		for damage in i16::MIN..=i16::MAX {
+			let name = potion_name(damage);
+			assert!(RegistryKey::Potion.id_of(Version::V1_9, name).is_some());
+		}
+		assert_eq!(
+			[0, 64, 8192, 16].map(potion_name),
+			["water", "mundane", "mundane", "awkward"]
+		);
+		assert_eq!([7, 15, 48].map(potion_name), ["empty"; 3]);
+		assert_eq!(
+			[8197, 8261, 8229].map(potion_name),
+			["healing", "healing", "strong_healing"]
+		);
+		assert_eq!(
+			[8225, 8257, 8289].map(potion_name),
+			[
+				"strong_regeneration",
+				"long_regeneration",
+				"strong_regeneration"
+			]
+		);
+		for (_, name) in RegistryKey::Potion.list(Version::V1_9).unwrap().iter() {
+			let back = potion_name(potion_damage(name));
+			let expected = match name {
+				"luck" => "leaping",
+				"empty" => "water",
+				name => name,
+			};
+			assert_eq!(back, expected);
+		}
+		assert_eq!(potion_damage("minecraft:healing"), 8261);
+		assert_eq!(potion_damage("turtle_master"), 0);
+	}
+
+	#[test]
 	fn blocks_fall_back_per_target() {
 		assert_eq!(block_back(Version::V1_8, 251, 3), (159, 3));
 		assert_eq!(block_back(Version::V1_11, 251, 3), (159, 3));
@@ -419,14 +392,5 @@ mod tests {
 		assert_eq!(item_back(Version::V1_8, 397, 5), Some((397, 0)));
 		assert_eq!(item_back(Version::V1_8, 427, 0), None);
 		assert_eq!(item_back(Version::V1_8, 450, 0), Some((393, 0)));
-	}
-
-	#[test]
-	fn every_potion_damage_has_a_name() {
-		for damage in i16::MIN..=i16::MAX {
-			assert!(!potion_name(damage).is_empty());
-		}
-		assert_eq!(potion_name(8207), "empty");
-		assert_eq!(potion_name(8193), "regeneration");
 	}
 }

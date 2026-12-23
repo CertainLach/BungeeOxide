@@ -20,11 +20,11 @@ pub(super) fn new_items() -> &'static Registry {
 	RegistryKey::Item.list(FLAT).expect("1.13 items")
 }
 
-pub(super) fn flattening(key: RegistryKey) -> &'static Flattening {
-	key.flattening().expect("the step to 1.13")
+pub(in crate::custom) fn flattening(key: RegistryKey) -> &'static Flattening {
+	key.flattening().expect("a step losing the metadata")
 }
 
-pub(super) fn substitute(key: RegistryKey, id: u32) -> Option<u32> {
+pub(in crate::custom) fn substitute(key: RegistryKey, id: u32) -> Option<u32> {
 	let substitutes = flattening(key).substitutes.iter();
 	let mut found = substitutes.filter(|(from, _)| u32::from(*from) == id);
 	found.next().map(|(_, to)| (*to).into())

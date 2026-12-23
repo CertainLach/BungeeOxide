@@ -20,6 +20,7 @@ pub(crate) fn flattened_state(to: Version, state: u32) -> u32 {
 	}
 }
 
+pub(super) use self::blocks::{flattening, substitute};
 pub use self::chunk::*;
 pub use self::entities::*;
 pub use self::items::*;

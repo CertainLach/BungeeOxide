@@ -2,7 +2,7 @@ import type { Source } from "./mcdata.ts";
 import { Contents, loginContents, Nbt, parseContents, withContents, withData } from "./registry-contents.ts";
 import { Doc, format, NAME, quoted, showValues, split, unquoted, Values } from "./registry-syntax.ts";
 
-type List = { name: string; kind: string; from?: string; until?: string };
+type List = { name: string; kind: string; from?: string; until?: string; flat?: string };
 type Properties = [name: string, values: string[]][];
 type Entry = [id: number, name: string, properties?: Properties, defaults?: Values];
 export type Named = { id: number; name: string; type?: string; metadataKeys?: string[] };
@@ -16,9 +16,10 @@ export type Registered = { metadata: boolean; entries: Entries };
 const FLAT = "1.13";
 
 export const LISTS: List[] = [
-	{ name: "block", kind: "blocks", from: "1.7" },
-	{ name: "item", kind: "items", from: "1.7" },
+	{ name: "block", kind: "blocks", from: "1.7", flat: FLAT },
+	{ name: "item", kind: "items", from: "1.7", flat: FLAT },
 	{ name: "mob_effect", kind: "effects" },
+	{ name: "potion", kind: "potions", flat: "1.9" },
 	{ name: "entity_type", kind: "entities" },
 	{ name: "object", kind: "objects" },
 	{ name: "particle_type", kind: "particles" },
@@ -106,7 +107,7 @@ export function writeLists(dir: string, version: string, entries: (list: List) =
 	update(dir, version, (text) => {
 		for (const list of LISTS) {
 			const found = listed(list, version) ? entries(list) : undefined;
-			const metadata = (list.name === "block" || list.name === "item") && compareVersions(version, FLAT) < 0;
+			const metadata = !!list.flat && compareVersions(version, list.flat) < 0;
 			if (found?.length) text = withList(text, list.name, found, metadata);
 		}
 		return text;

@@ -6,6 +6,7 @@ updated(BlockId, up: custom(block_id), down: custom(block_id));
 updated(EntityType, up: custom(entity_type), down: custom(entity_type));
 updated(SoundId, up: custom(sound_id), down: custom(sound_id));
 updated(EffectId, up: custom(effect_id), down: custom(effect_id));
+updated(PotionId, up: custom(potion_id), down: custom(potion_id));
 
 updated(slot) {
 	updated(true) {

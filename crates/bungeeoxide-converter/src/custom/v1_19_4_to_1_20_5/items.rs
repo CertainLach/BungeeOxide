@@ -1,6 +1,6 @@
 use super::common::{decode, effect_name};
 use super::text;
-use crate::custom::ids::{EffectId, ItemId};
+use crate::custom::ids::{EffectId, ItemId, PotionId};
 use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_20_2 as legacy, v1_20_5 as new};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
@@ -23,55 +23,6 @@ const HIDE_ADDITIONAL: i32 = 32;
 const HIDE_DYE: i32 = 64;
 const HIDE_TRIM: i32 = 128;
 const BACKUP: &str = "pds2:components";
-
-pub const POTIONS: &[&str] = &[
-	"water",
-	"mundane",
-	"thick",
-	"awkward",
-	"night_vision",
-	"long_night_vision",
-	"invisibility",
-	"long_invisibility",
-	"leaping",
-	"long_leaping",
-	"strong_leaping",
-	"fire_resistance",
-	"long_fire_resistance",
-	"swiftness",
-	"long_swiftness",
-	"strong_swiftness",
-	"slowness",
-	"long_slowness",
-	"strong_slowness",
-	"turtle_master",
-	"long_turtle_master",
-	"strong_turtle_master",
-	"water_breathing",
-	"long_water_breathing",
-	"healing",
-	"strong_healing",
-	"harming",
-	"strong_harming",
-	"poison",
-	"long_poison",
-	"strong_poison",
-	"regeneration",
-	"long_regeneration",
-	"strong_regeneration",
-	"strength",
-	"long_strength",
-	"strong_strength",
-	"weakness",
-	"long_weakness",
-	"luck",
-	"slow_falling",
-	"long_slow_falling",
-	"wind_charged",
-	"weaving",
-	"oozing",
-	"infested",
-];
 
 pub const ATTRIBUTES: &[&str] = &[
 	"generic.armor",
@@ -562,8 +513,8 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 	if potion.is_some() || color.is_some() || !effects.is_empty() {
 		out.push(C::PotionContents(new::slot_component_potion_contents::Ty {
 			potion_id: potion
-				.and_then(|p| POTIONS.iter().position(|x| *x == p))
-				.map(|i| i as i32),
+				.and_then(|p| RegistryKey::Potion.id_of(NEW, p))
+				.map(PotionId),
 			custom_color: color,
 			custom_effects: effects,
 			custom_name: None,
@@ -819,7 +770,10 @@ fn legacy_tag(components: Vec<C>) -> Option<Tag> {
 			C::HideAdditionalTooltip => hide(&mut c, HIDE_ADDITIONAL, false),
 			C::MapId(m) => c.put("map", Payload::Int(m)),
 			C::PotionContents(p) => {
-				if let Some(potion) = p.potion_id.and_then(|i| POTIONS.get(i as usize)) {
+				if let Some(potion) = p
+					.potion_id
+					.and_then(|i| RegistryKey::Potion.name_of(NEW, i.0))
+				{
 					c.put("Potion", Payload::String(format!("minecraft:{potion}")));
 				}
 				if let Some(color) = p.custom_color {

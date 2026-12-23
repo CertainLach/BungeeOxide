@@ -177,6 +177,7 @@ pub use self::particle_vibration::ParticleVibration;
 pub use self::particle_vibration_position::ParticleVibrationPosition;
 pub use self::particle_vibration_position_entity::ParticleVibrationPositionEntity;
 pub use self::position::Ty as Position;
+pub use self::potion_id::Ty as PotionId;
 pub use self::previous_messages::Ty as PreviousMessages;
 pub use self::server_link_type::ServerLinkType;
 pub use self::slot::Slot;
@@ -285,3 +286,4 @@ pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_settings;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_store_cookie;
 pub use ::bungeeoxide_minecraft_v1_20_5::packet_common_transfer;
+pub use ::bungeeoxide_minecraft_v1_20_5::potion_id;
