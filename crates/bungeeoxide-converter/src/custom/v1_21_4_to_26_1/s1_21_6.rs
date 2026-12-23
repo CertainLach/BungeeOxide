@@ -1,6 +1,6 @@
 use super::remap;
 use super::rules::{entities, tags};
-use super::shared::{self, same_bytes, text_down};
+use super::shared::{self, same_bytes};
 use super::slots::{self, untrusted_step};
 use super::text;
 use crate::Session;
@@ -161,33 +161,17 @@ pub fn late_registry_data_down_1_21_5(
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(p)])
 }
 
-text_down!(b => a, text::undialog, {
-	tag: late_undialog_down_1_21_5,
-	links: [late_config_links_down_1_21_5, late_links_down_1_21_5],
-	window: late_open_window_down_1_21_5,
-	chat: late_player_chat_down_1_21_5,
-	packets: [
-		play_to_client_packet_system_chat: system_chat => late_system_chat_down_1_21_5,
-		play_to_client_packet_playerlist_header: header => late_header_down_1_21_5,
-		play_to_client_packet_death_combat_event: death => late_death_down_1_21_5,
-		play_to_client_packet_profileless_chat: profileless => late_profileless_down_1_21_5,
-		play_to_client_packet_scoreboard_objective: objective => late_objective_down_1_21_5,
-		play_to_client_packet_scoreboard_score: score => late_score_down_1_21_5,
-		play_to_client_packet_player_info: player_info => late_player_info_down_1_21_5,
-		play_to_client_packet_boss_bar: boss_bar => late_boss_bar_down_1_21_5,
-		play_to_client_packet_map: map => late_map_down_1_21_5,
-		play_to_client_packet_tab_complete: tab_complete => late_tab_complete_down_1_21_5,
-		play_to_client_packet_server_data: server_data => late_server_data_down_1_21_5,
-		packet_common_add_resource_pack: resource_pack => late_resource_pack_down_1_21_5,
-	],
-	arms: [
-		play_to_client_packet: ActionBar => late_action_bar_down_1_21_5,
-		play_to_client_packet: SetTitleText => late_title_down_1_21_5,
-		play_to_client_packet: SetTitleSubtitle => late_subtitle_down_1_21_5,
-		play_to_client_packet: KickDisconnect => late_kick_down_1_21_5,
-		configuration_to_client_packet: Disconnect => late_config_disconnect_down_1_21_5,
-	],
-});
+pub fn late_text_down(
+	v: bungeeoxide_nbt::Tag,
+	_from: Version,
+	to: Version,
+	_cx: &mut Session,
+) -> Result<bungeeoxide_nbt::Tag> {
+	Ok(match to {
+		Version::V1_21_5 => text::undialog(v),
+		_ => text::unobject(v),
+	})
+}
 
 fn living(name: &str) -> bool {
 	RegistryKey::EntityType

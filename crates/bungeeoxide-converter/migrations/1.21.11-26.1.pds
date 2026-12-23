@@ -42,10 +42,10 @@ updated(SlotComponent) {
 	converted(jukebox_playable, up: custom(late_jukebox_up_26_1), down: custom(late_jukebox_down_1_21_11));
 	converted(instrument, up: custom(late_instrument_up_26_1), down: custom(late_instrument_down_1_21_11));
 	converted(provides_trim_material, up: custom(late_trim_material_up_26_1), down: custom(late_trim_material_down_1_21_11));
-	converted(provides_banner_patterns, up: custom(late_banner_patterns_up_26_1), down: custom(late_banner_patterns_down_1_21_11));
-	converted(damage_resistant, up: custom(late_damage_resistant_up_26_1), down: custom(late_damage_resistant_down_1_21_11));
+	converted(provides_banner_patterns, up: (name: strip(self, "#")), down: custom(late_banner_patterns_down_1_21_11));
+	converted(damage_resistant, up: (name: strip(self, "#")), down: custom(late_damage_resistant_down_1_21_11));
 	updated(blocks_attacks) {
-		converted(bypassedBy, up: custom(late_bypassed_up_26_1), down: custom(late_bypassed_down_1_21_11));
+		converted(bypassedBy, up: match(./bypassedBy) { none => none; $tag => (name: strip(./$tag, "#")); }, down: custom(late_bypassed_down_1_21_11));
 	};
 };
 

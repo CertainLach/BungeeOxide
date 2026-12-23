@@ -148,10 +148,29 @@ namespace(play) {
 		updated(packet) {
 			added(add_entity_motion, down: custom(late_entity_motion_down_26_3));
 			converted(explosion, up: [custom(late_explosion_motion_up_26_4), converted(self)]);
-			converted(rel_entity_move, up: custom(late_rel_move_up_26_4), down: custom(late_rel_move_down_26_3));
-			converted(entity_move_look, up: custom(late_move_look_up_26_4), down: custom(late_move_look_down_26_3));
-			converted(sync_entity_position, up: custom(late_sync_position_up_26_4), down: custom(late_sync_position_down_26_3));
+			converted(sync_entity_position, up: custom(late_sync_position_up_26_4), down: [
+				(sync_entity_position: (
+					entityId: ./entityId,
+					ANON: match(./ANON) {
+						(linear: $p) => (linear: converted(./$p));
+						(stepped: $s) => (stepped: for(./$s/steps) { $p => (x: ./$p/x, y: ./$p/y, z: ./$p/z, tickOffset: ./$p/tickOffset); });
+						(default: $t) => (default: ./$t);
+					},
+					yaw: ./yaw,
+					pitch: ./pitch,
+					onGround: ./onGround,
+				)),
+				(entity_head_rotation: (entityId: ./entityId, headYaw: i8(i32(floor(./headYaw * 256.0 / 360.0))))),
+			]);
 			converted(tags, up: custom(late_play_tags_up_26_4), down: custom(late_play_tags_down_26_3));
+		};
+
+		updated(packet_rel_entity_move) {
+			updated(move, up: custom(late_delta_up_26_4), down: custom(late_delta_down_26_3));
+		};
+
+		updated(packet_entity_move_look) {
+			updated(move, up: custom(late_delta_up_26_4), down: custom(late_delta_down_26_3));
 		};
 
 		updated(packet_login) {

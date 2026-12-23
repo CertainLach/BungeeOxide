@@ -296,8 +296,8 @@ pub fn late_explosion_sound_down_26_3(
 	Ok(sound_down(&v.sound))
 }
 
-fn delta_up(d: pds_entityDelta::Ty) -> pds_vecDelta::Ty {
-	pds_vecDelta::Ty {
+pub fn late_delta_up_26_4(d: pds_entityDelta::Ty, _cx: &mut Session) -> Result<pds_vecDelta::Ty> {
+	Ok(pds_vecDelta::Ty {
 		onGround: d.onGround,
 		delta: match d.delta {
 			pds_entityDelta::Delta::Linear { dX, dY, dZ } => {
@@ -308,11 +308,11 @@ fn delta_up(d: pds_entityDelta::Ty) -> pds_vecDelta::Ty {
 				steps,
 			},
 		},
-	}
+	})
 }
 
-fn delta_down(d: pds_vecDelta::Ty) -> pds_entityDelta::Ty {
-	pds_entityDelta::Ty {
+pub fn late_delta_down_26_3(d: pds_vecDelta::Ty, _cx: &mut Session) -> Result<pds_entityDelta::Ty> {
+	Ok(pds_entityDelta::Ty {
 		onGround: d.onGround,
 		delta: match d.delta {
 			pds_vecDelta::Delta::Linear { dX, dY, dZ } => {
@@ -320,59 +320,7 @@ fn delta_down(d: pds_vecDelta::Ty) -> pds_entityDelta::Ty {
 			}
 			pds_vecDelta::Delta::Stepped { steps, .. } => pds_entityDelta::Delta::Stepped(steps),
 		},
-	}
-}
-
-pub fn late_rel_move_up_26_4(
-	v: a::play_to_client_packet_rel_entity_move::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	Ok(vec![b::play_to_client_packet::Ty::RelEntityMove(
-		b::play_to_client_packet_rel_entity_move::Ty {
-			entity_id: v.entity_id,
-			r#move: delta_up(v.r#move),
-		},
-	)])
-}
-
-pub fn late_rel_move_down_26_3(
-	v: b::play_to_client_packet_rel_entity_move::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::RelEntityMove(
-		a::play_to_client_packet_rel_entity_move::Ty {
-			entity_id: v.entity_id,
-			r#move: delta_down(v.r#move),
-		},
-	)])
-}
-
-pub fn late_move_look_up_26_4(
-	v: a::play_to_client_packet_entity_move_look::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	Ok(vec![b::play_to_client_packet::Ty::EntityMoveLook(
-		b::play_to_client_packet_entity_move_look::Ty {
-			entity_id: v.entity_id,
-			r#move: delta_up(v.r#move),
-			yaw: v.yaw,
-			pitch: v.pitch,
-		},
-	)])
-}
-
-pub fn late_move_look_down_26_3(
-	v: b::play_to_client_packet_entity_move_look::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	Ok(vec![a::play_to_client_packet::Ty::EntityMoveLook(
-		a::play_to_client_packet_entity_move_look::Ty {
-			entity_id: v.entity_id,
-			r#move: delta_down(v.r#move),
-			yaw: v.yaw,
-			pitch: v.pitch,
-		},
-	)])
+	})
 }
 
 #[derive(Default)]
@@ -386,10 +334,6 @@ pub(super) fn forget(cx: &mut Session, id: i32) {
 
 fn unpack_degrees(v: i8) -> f32 {
 	v as f32 * 360.0 / 256.0
-}
-
-fn pack_degrees(v: f32) -> i8 {
-	(v * 256.0 / 360.0).floor() as i32 as i8
 }
 
 pub fn late_spawn_head_up_26_4(
@@ -455,54 +399,6 @@ pub fn late_sync_position_up_26_4(
 			on_ground: v.on_ground,
 		},
 	)])
-}
-
-pub fn late_sync_position_down_26_3(
-	v: b::play_to_client_packet_sync_entity_position::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	use a::play_to_client_packet_sync_entity_position_anon::Ty as To;
-	use b::play_to_client_packet_sync_entity_position_anon::Ty as From;
-	let anon = match v.anon {
-		From::Linear(p) => To::Linear(
-			a::play_to_client_packet_sync_entity_position_anon_linear::Ty {
-				x: p.x,
-				y: p.y,
-				z: p.z,
-			},
-		),
-		From::Stepped(s) => To::Stepped(
-			s.steps
-				.into_iter()
-				.map(
-					|s| a::play_to_client_packet_sync_entity_position_anon_stepped_items::Ty {
-						x: s.x,
-						y: s.y,
-						z: s.z,
-						tick_offset: s.tick_offset,
-					},
-				)
-				.collect(),
-		),
-		From::Default(t) => To::Default(t),
-	};
-	Ok(vec![
-		a::play_to_client_packet::Ty::SyncEntityPosition(
-			a::play_to_client_packet_sync_entity_position::Ty {
-				entity_id: v.entity_id,
-				anon,
-				yaw: v.yaw,
-				pitch: v.pitch,
-				on_ground: v.on_ground,
-			},
-		),
-		a::play_to_client_packet::Ty::EntityHeadRotation(
-			a::play_to_client_packet_entity_head_rotation::Ty {
-				entity_id: v.entity_id,
-				head_yaw: pack_degrees(v.head_yaw),
-			},
-		),
-	])
 }
 
 const WATER: [i32; 2] = [2, 1];

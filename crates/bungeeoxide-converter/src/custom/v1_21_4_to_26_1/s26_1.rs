@@ -319,19 +319,11 @@ either_holders! {
 	ProvidesTrimMaterial, "trim_material", slot_component_provides_trim_material, slot_component_provides_trim_material_true: late_trim_material_up_26_1, late_trim_material_down_1_21_11;
 }
 
-fn tag_set(key: String) -> b::id_set::Ty {
-	b::id_set::Ty::Named(key.trim_start_matches('#').to_owned())
-}
-
 fn set_tag(v: b::id_set::Ty) -> Result<String> {
 	match v {
 		b::id_set::Ty::Named(n) => Ok(n),
 		b::id_set::Ty::Ids(_) => Err(Error::Dropped),
 	}
-}
-
-pub fn late_banner_patterns_up_26_1(v: String, _cx: &mut Session) -> Result<b::slot_component::Ty> {
-	Ok(b::slot_component::Ty::ProvidesBannerPatterns(tag_set(v)))
 }
 
 pub fn late_banner_patterns_down_1_21_11(
@@ -341,25 +333,11 @@ pub fn late_banner_patterns_down_1_21_11(
 	Ok(a::slot_component::Ty::ProvidesBannerPatterns(set_tag(v)?))
 }
 
-pub fn late_damage_resistant_up_26_1(
-	v: String,
-	_cx: &mut Session,
-) -> Result<b::slot_component::Ty> {
-	Ok(b::slot_component::Ty::DamageResistant(tag_set(v)))
-}
-
 pub fn late_damage_resistant_down_1_21_11(
 	v: b::id_set::Ty,
 	_cx: &mut Session,
 ) -> Result<a::slot_component::Ty> {
 	Ok(a::slot_component::Ty::DamageResistant(set_tag(v)?))
-}
-
-pub fn late_bypassed_up_26_1(
-	v: &a::slot_component_blocks_attacks::Ty,
-	_cx: &mut Session,
-) -> Result<Option<b::id_set::Ty>> {
-	Ok(v.bypassed_by.clone().map(tag_set))
 }
 
 pub fn late_bypassed_down_1_21_11(

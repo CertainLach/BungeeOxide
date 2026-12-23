@@ -1,0 +1,150 @@
+updated(packet_common_add_resource_pack) {
+	updated(promptMessage) {
+		updated(value, down: custom(late_text_down));
+	};
+};
+
+namespace(configuration) {
+	namespace(toClient) {
+		updated(packet) {
+			updated(disconnect, down: custom(late_text_down));
+			updated(server_links) {
+				updated(items) {
+					updated(hasKnownType) {
+						updated(false, down: custom(late_text_down));
+					};
+				};
+			};
+		};
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		updated(packet) {
+			updated(action_bar, down: custom(late_text_down));
+			updated(kick_disconnect, down: custom(late_text_down));
+			updated(set_title_subtitle, down: custom(late_text_down));
+			updated(set_title_text, down: custom(late_text_down));
+			updated(server_links) {
+				updated(items) {
+					updated(hasKnownType) {
+						updated(false, down: custom(late_text_down));
+					};
+				};
+			};
+		};
+		updated(packet_advancements) {
+			updated(advancementMapping) {
+				updated(items) {
+					updated(value) {
+						updated(displayData) {
+							updated(value) {
+								updated(title, down: custom(late_text_down));
+								updated(description, down: custom(late_text_down));
+							};
+						};
+					};
+				};
+			};
+		};
+		updated(packet_boss_bar) {
+			updated(action) {
+				updated(v0) {
+					updated(title, down: custom(late_text_down));
+				};
+				updated(v3, down: custom(late_text_down));
+			};
+		};
+		updated(packet_death_combat_event) {
+			updated(message, down: custom(late_text_down));
+		};
+		updated(packet_map) {
+			updated(icons) {
+				updated(value) {
+					updated(items) {
+						updated(displayName) {
+							updated(value, down: custom(late_text_down));
+						};
+					};
+				};
+			};
+		};
+		updated(packet_open_window) {
+			updated(windowTitle, down: custom(late_text_down));
+		};
+		updated(packet_player_chat) {
+			updated(unsignedChatContent) {
+				updated(value, down: custom(late_text_down));
+			};
+			updated(networkName, down: custom(late_text_down));
+			updated(networkTargetName) {
+				updated(value, down: custom(late_text_down));
+			};
+		};
+		updated(packet_player_info) {
+			updated(data) {
+				updated(items) {
+					updated(displayName) {
+						updated(true) {
+							updated(value, down: custom(late_text_down));
+						};
+					};
+				};
+			};
+		};
+		updated(packet_playerlist_header) {
+			updated(header, down: custom(late_text_down));
+			updated(footer, down: custom(late_text_down));
+		};
+		updated(packet_profileless_chat) {
+			updated(message, down: custom(late_text_down));
+			updated(name, down: custom(late_text_down));
+			updated(target) {
+				updated(value, down: custom(late_text_down));
+			};
+		};
+		updated(packet_scoreboard_objective) {
+			updated(action) {
+				updated(v0) {
+					updated(displayText, down: custom(late_text_down));
+					updated(styling) {
+						updated(v1, down: custom(late_text_down));
+						updated(v2, down: custom(late_text_down));
+					};
+				};
+				updated(v2) {
+					updated(displayText, down: custom(late_text_down));
+					updated(styling) {
+						updated(v1, down: custom(late_text_down));
+						updated(v2, down: custom(late_text_down));
+					};
+				};
+			};
+		};
+		updated(packet_scoreboard_score) {
+			updated(display_name) {
+				updated(value, down: custom(late_text_down));
+			};
+			updated(styling) {
+				updated(v1, down: custom(late_text_down));
+				updated(v2, down: custom(late_text_down));
+			};
+		};
+		updated(packet_server_data) {
+			updated(motd, down: custom(late_text_down));
+		};
+		updated(packet_system_chat) {
+			updated(content, down: custom(late_text_down));
+		};
+		updated(packet_tab_complete) {
+			updated(matches) {
+				updated(items) {
+					updated(tooltip) {
+						updated(value, down: custom(late_text_down));
+					};
+				};
+			};
+		};
+	};
+};

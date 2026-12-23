@@ -360,38 +360,6 @@ pub fn late_progress_bar_down_26_2(
 	Ok(vec![a::play_to_client_packet::Ty::CraftProgressBar(v)])
 }
 
-const MAIN_HAND: i32 = 0;
-const WHACK: i32 = 1;
-const SWING_TICKS: i32 = 6;
-
-pub fn late_animation_up_26_3(
-	v: a::play_to_client_packet_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let animate = |animation| {
-		vec![b::play_to_client_packet::Ty::Animation(
-			b::play_to_client_packet_animation::Ty {
-				entity_id: v.entity_id,
-				animation,
-			},
-		)]
-	};
-	Ok(match v.animation {
-		hand @ (0 | 3) => vec![b::play_to_client_packet::Ty::SwingAnimation(
-			b::play_to_client_packet_swing_animation::Ty {
-				entity_id: v.entity_id,
-				hand: if hand == 0 { MAIN_HAND } else { 1 },
-				animation_type: WHACK,
-				duration: SWING_TICKS,
-			},
-		)],
-		2 => animate(0),
-		4 => animate(1),
-		5 => animate(2),
-		_ => Vec::new(),
-	})
-}
-
 const STEP_TICKS: i32 = 3;
 
 fn delta_up(dx: i16, dy: i16, dz: i16, on_ground: bool) -> EntityDelta {

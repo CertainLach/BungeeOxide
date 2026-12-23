@@ -113,7 +113,7 @@ namespace(play) {
 			added(add_transient_block, down: drop);
 			added(post_effects, down: drop);
 			added(swing_animation, down: match(./animationType) { 0 => drop; _ => (animation: (entityId: ./entityId, animation: match(./hand) { 0 => 0; _ => 3; })); });
-			converted(animation, up: custom(late_animation_up_26_3), down: (entityId: ./entityId, animation: match(./animation) { 0 => 2; 1 => 4; 2 => 5; $v => ./$v; }));
+			converted(animation, up: match(./animation) { 0 => (swing_animation: (entityId: ./entityId, hand: 0, animationType: 1, duration: 6)); 3 => (swing_animation: (entityId: ./entityId, hand: 1, animationType: 1, duration: 6)); 2 => (entityId: ./entityId, animation: 0); 4 => (entityId: ./entityId, animation: 1); 5 => (entityId: ./entityId, animation: 2); _ => drop; }, down: (entityId: ./entityId, animation: match(./animation) { 0 => 2; 1 => 4; 2 => 5; $v => ./$v; }));
 			converted(rel_entity_move, up: custom(late_rel_move_up_26_3), down: custom(late_rel_move_down_26_2));
 			converted(entity_move_look, up: custom(late_move_look_up_26_3), down: custom(late_move_look_down_26_2));
 			converted(sync_entity_position, up: (entityId: ./entityId, ANON: (stepped: [(x: ./x, y: ./y, z: ./z, tickOffset: 3)]), yaw: ./yaw, pitch: ./pitch, onGround: ./onGround), down: custom(late_sync_position_down_26_2));

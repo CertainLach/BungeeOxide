@@ -12,8 +12,6 @@ updated(SlotComponent) {
 	};
 };
 
-updated(packet_common_add_resource_pack, down: custom(late_resource_pack_down_1_21_5));
-
 updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {
@@ -42,8 +40,6 @@ namespace(configuration) {
 			added(clear_dialog, down: drop);
 			added(show_dialog, down: drop);
 			converted(registry_data, up: custom(late_registry_data_up_1_21_6), down: custom(late_registry_data_down_1_21_5));
-			converted(disconnect, down: custom(late_config_disconnect_down_1_21_5));
-			converted(server_links, down: custom(late_config_links_down_1_21_5));
 			converted(tags, up: custom(late_config_tags_up_1_21_6), down: custom(late_config_tags_down_1_21_5));
 		};
 	};
@@ -61,7 +57,6 @@ namespace(configuration) {
 
 namespace(play) {
 	namespace(toClient) {
-
 		updated(packet) {
 			updated(statistics) {
 				updated(items) {
@@ -71,54 +66,8 @@ namespace(play) {
 			added(clear_dialog, down: drop);
 			added(show_dialog, down: drop);
 			added(tracked_waypoint, down: drop);
-			converted(action_bar, down: custom(late_action_bar_down_1_21_5));
-			converted(set_title_text, down: custom(late_title_down_1_21_5));
-			converted(set_title_subtitle, down: custom(late_subtitle_down_1_21_5));
-			converted(kick_disconnect, down: custom(late_kick_down_1_21_5));
-			converted(server_links, down: custom(late_links_down_1_21_5));
 			converted(spawn_entity, down: custom(late_spawn_entity_down_1_21_5));
 			converted(tags, up: custom(late_play_tags_up_1_21_6), down: custom(late_play_tags_down_1_21_5));
-		};
-
-		updated(packet_system_chat, down: custom(late_system_chat_down_1_21_5));
-
-		updated(packet_playerlist_header, down: custom(late_header_down_1_21_5));
-
-		updated(packet_death_combat_event, down: custom(late_death_down_1_21_5));
-
-		updated(packet_profileless_chat, down: custom(late_profileless_down_1_21_5));
-
-		updated(packet_scoreboard_objective, down: custom(late_objective_down_1_21_5));
-
-		updated(packet_scoreboard_score, down: custom(late_score_down_1_21_5));
-
-		updated(packet_player_info, down: custom(late_player_info_down_1_21_5));
-
-		updated(packet_boss_bar, down: custom(late_boss_bar_down_1_21_5));
-
-		updated(packet_map, down: custom(late_map_down_1_21_5));
-
-		updated(packet_tab_complete, down: custom(late_tab_complete_down_1_21_5));
-
-		updated(packet_server_data, down: custom(late_server_data_down_1_21_5));
-
-		updated(packet_open_window, down: custom(late_open_window_down_1_21_5));
-
-		updated(packet_player_chat, down: custom(late_player_chat_down_1_21_5));
-
-		updated(packet_advancements) {
-			updated(advancementMapping) {
-				updated(items) {
-					updated(value) {
-						updated(displayData) {
-							updated(value) {
-								updated(title, up: self, down: custom(late_undialog_down_1_21_5));
-								updated(description, up: self, down: custom(late_undialog_down_1_21_5));
-							};
-						};
-					};
-				};
-			};
 		};
 
 		updated(packet_map_chunk) {
@@ -148,7 +97,6 @@ namespace(play) {
 		updated(packet_respawn) {
 			converted(copyMetadata, up: custom(late_respawn_up_1_21_6));
 		};
-
 	};
 };
 
