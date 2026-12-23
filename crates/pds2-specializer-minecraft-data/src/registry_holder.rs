@@ -658,11 +658,7 @@ mod manual {
 					Ok(if n == 0 {
 						Ty::Named($read_named)
 					} else {
-						let mut ids = Vec::with_capacity((n - 1).min(input.remaining()));
-						for _ in 0..n - 1 {
-							ids.push($(ctx.core.names.deserialize(varint))(input)?);
-						}
-						Ty::Ids(ids)
+						Ty::Ids(input.list(n - 1, 1, $(ctx.core.names.deserialize(varint)))?)
 					})
 				}
 
