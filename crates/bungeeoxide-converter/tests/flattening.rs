@@ -1715,3 +1715,55 @@ fn step_1_13_1_down_rewrites_commands_titles_and_effects() {
 	};
 	assert_eq!((e.location.y, e.data), (69, 4));
 }
+
+#[test]
+fn deeply_nested_names_do_not_overflow_the_stack() {
+	let mut cx = Session::new();
+	let items = Client12::WindowItems(a::play_to_client_packet_window_items::Ty {
+		window_id: 0,
+		items: vec![sword()],
+	});
+	let out = to_1_13_2(items, &mut cx);
+	let [Client132::WindowItems(w)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let d::slot::Ty::True(mut item) = w.items[0].clone() else {
+		panic!("{w:?}")
+	};
+	for bracket in ["[", "{\"extra\":["] {
+		let display = compound(vec![named(
+			"Name",
+			Payload::String(bracket.repeat(60_000 / bracket.len())),
+		)]);
+		item.nbt_data = Some(named("", compound(vec![named("display", display)])));
+		let item = d::slot::Ty::True(item.clone());
+		let mut creative = Output::new();
+		d::play_to_server_packet::serialize(
+			&d::play_to_server_packet::Ty::SetCreativeSlot(
+				d::play_to_server_packet_set_creative_slot::Ty {
+					slot: 36,
+					item: item.clone(),
+				},
+			),
+			&mut creative,
+		)
+		.unwrap();
+		let mut set = Output::new();
+		d::play_to_client_packet::serialize(
+			&Client132::SetSlot(d::play_to_client_packet_set_slot::Ty {
+				window_id: 0,
+				slot: 36,
+				item,
+			}),
+			&mut set,
+		)
+		.unwrap();
+		for (root, data) in [
+			(Root::PlayToServer, creative.into_inner()),
+			(Root::PlayToClient, set.into_inner()),
+		] {
+			let back = convert(root, Version::V1_13_2, Version::V1_12_2, &data, &mut cx);
+			assert_eq!(back.unwrap().len(), 1, "{root:?}");
+		}
+	}
+}

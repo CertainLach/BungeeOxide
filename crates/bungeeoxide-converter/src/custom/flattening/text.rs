@@ -1,3 +1,5 @@
+use crate::custom::json::{Json, parse};
+
 const COLORS: [&str; 16] = [
 	"black",
 	"dark_blue",
@@ -123,183 +125,20 @@ pub(super) fn legacy_to_json(s: &str, item: bool) -> String {
 	out
 }
 
-#[derive(Debug, Clone, PartialEq)]
-pub(super) enum Json {
-	Null,
-	Bool(bool),
-	Number(f64),
-	Str(String),
-	Array(Vec<Json>),
-	Object(Vec<(String, Json)>),
-}
-
-impl Json {
-	pub fn get(&self, key: &str) -> Option<&Json> {
-		match self {
-			Json::Object(fields) => fields.iter().find(|(k, _)| k == key).map(|(_, v)| v),
-			_ => None,
-		}
-	}
-
-	pub fn str(&self) -> Option<&str> {
-		match self {
-			Json::Str(s) => Some(s),
-			_ => None,
-		}
-	}
-}
-
-struct Parser<'a> {
-	s: &'a [u8],
-	at: usize,
-}
-
-impl Parser<'_> {
-	fn ws(&mut self) {
-		while self.s.get(self.at).is_some_and(u8::is_ascii_whitespace) {
-			self.at += 1;
-		}
-	}
-
-	fn eat(&mut self, c: u8) -> Option<()> {
-		self.ws();
-		(self.s.get(self.at) == Some(&c)).then(|| self.at += 1)
-	}
-
-	fn value(&mut self) -> Option<Json> {
-		self.ws();
-		match *self.s.get(self.at)? {
-			b'{' => {
-				self.at += 1;
-				let mut fields = Vec::new();
-				if self.eat(b'}').is_some() {
-					return Some(Json::Object(fields));
-				}
-				loop {
-					self.ws();
-					let key = self.string()?;
-					self.eat(b':')?;
-					fields.push((key, self.value()?));
-					if self.eat(b',').is_none() {
-						self.eat(b'}')?;
-						return Some(Json::Object(fields));
-					}
-				}
-			}
-			b'[' => {
-				self.at += 1;
-				let mut items = Vec::new();
-				if self.eat(b']').is_some() {
-					return Some(Json::Array(items));
-				}
-				loop {
-					items.push(self.value()?);
-					if self.eat(b',').is_none() {
-						self.eat(b']')?;
-						return Some(Json::Array(items));
-					}
-				}
-			}
-			b'"' => self.string().map(Json::Str),
-			b't' => self.word("true", Json::Bool(true)),
-			b'f' => self.word("false", Json::Bool(false)),
-			b'n' => self.word("null", Json::Null),
-			_ => {
-				let start = self.at;
-				while self
-					.s
-					.get(self.at)
-					.is_some_and(|c| c.is_ascii_digit() || b"+-.eE".contains(c))
-				{
-					self.at += 1;
-				}
-				std::str::from_utf8(&self.s[start..self.at])
-					.ok()?
-					.parse()
-					.ok()
-					.map(Json::Number)
-			}
-		}
-	}
-
-	fn word(&mut self, w: &str, v: Json) -> Option<Json> {
-		self.s[self.at..].starts_with(w.as_bytes()).then(|| {
-			self.at += w.len();
-			v
-		})
-	}
-
-	fn string(&mut self) -> Option<String> {
-		if self.s.get(self.at) != Some(&b'"') {
-			return None;
-		}
-		self.at += 1;
-		let mut out = Vec::new();
-		loop {
-			let c = *self.s.get(self.at)?;
-			self.at += 1;
-			match c {
-				b'"' => return String::from_utf8(out).ok(),
-				b'\\' => {
-					let e = *self.s.get(self.at)?;
-					self.at += 1;
-					let ch = match e {
-						b'n' => '\n',
-						b't' => '\t',
-						b'r' => '\r',
-						b'b' => '\u{8}',
-						b'f' => '\u{c}',
-						b'u' => {
-							let mut code = self.hex()?;
-							if (0xd800..0xdc00).contains(&code)
-								&& self.s[self.at..].starts_with(b"\\u")
-							{
-								self.at += 2;
-								let low = self.hex()?;
-								code = 0x10000
-									+ ((code - 0xd800) << 10) + (low.wrapping_sub(0xdc00)
-									& 0x3ff);
-							}
-							char::from_u32(code).unwrap_or('\u{fffd}')
-						}
-						c => c as char,
-					};
-					let mut buf = [0; 4];
-					out.extend_from_slice(ch.encode_utf8(&mut buf).as_bytes());
-				}
-				c => out.push(c),
-			}
-		}
-	}
-
-	fn hex(&mut self) -> Option<u32> {
-		let digits = std::str::from_utf8(self.s.get(self.at..self.at + 4)?).ok()?;
-		self.at += 4;
-		u32::from_str_radix(digits, 16).ok()
-	}
-}
-
-pub(super) fn parse(s: &str) -> Option<Json> {
-	let mut p = Parser {
-		s: s.as_bytes(),
-		at: 0,
-	};
-	let v = p.value()?;
-	p.ws();
-	(p.at == s.len()).then_some(v)
-}
-
 fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 	match c {
 		Json::Str(s) => out.push((parent.clone(), s.clone())),
-		Json::Number(n) => out.push((parent.clone(), n.to_string())),
+		Json::Num(n) => {
+			let n: f64 = n.parse().unwrap_or_default();
+			out.push((parent.clone(), n.to_string()));
+		}
 		Json::Bool(b) => out.push((parent.clone(), b.to_string())),
-		Json::Array(items) => {
+		Json::Arr(items) => {
 			let mut it = items.iter();
 			if let Some(first) = it.next() {
 				flatten(first, parent, out);
 				let base = match first {
-					Json::Object(_) => style_of(first, parent),
+					Json::Obj(_) => style_of(first, parent),
 					_ => parent.clone(),
 				};
 				for i in it {
@@ -307,7 +146,7 @@ fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 				}
 			}
 		}
-		Json::Object(_) => {
+		Json::Obj(_) => {
 			let style = style_of(c, parent);
 			let pattern = match (c.get("text"), c.get("translate").and_then(Json::str)) {
 				(None, Some(key)) => c
@@ -319,7 +158,7 @@ fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 			match pattern {
 				Some(pattern) => {
 					let args = match c.get("with") {
-						Some(Json::Array(args)) => args.as_slice(),
+						Some(Json::Arr(args)) => args.as_slice(),
 						_ => &[],
 					};
 					for piece in crate::languages::pieces(pattern) {
@@ -345,7 +184,7 @@ fn flatten(c: &Json, parent: &Style, out: &mut Vec<(Style, String)>) {
 					out.push((style.clone(), text.to_owned()));
 				}
 			}
-			if let Some(Json::Array(extra)) = c.get("extra") {
+			if let Some(Json::Arr(extra)) = c.get("extra") {
 				for e in extra {
 					flatten(e, &style, out);
 				}
@@ -399,7 +238,7 @@ pub(super) fn json_to_legacy(s: &str) -> String {
 }
 
 pub(super) fn legacy_title(s: &str) -> String {
-	if matches!(parse(s), Some(Json::Object(fields)) if fields.len() == 1 && fields[0].0 == "translate")
+	if matches!(parse(s), Some(Json::Obj(fields)) if fields.len() == 1 && fields[0].0 == "translate")
 	{
 		return s.to_owned();
 	}

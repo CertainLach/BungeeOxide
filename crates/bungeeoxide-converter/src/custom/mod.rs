@@ -3,6 +3,7 @@ mod chat_types;
 pub mod chunks;
 mod flattening;
 pub mod ids;
+mod json;
 pub mod localize;
 mod prenetty;
 mod rewind;
