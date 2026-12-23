@@ -2402,9 +2402,9 @@ def(entityMetadataEntry) => container {
 
 		variant(optional_living_entity_reference, match: 13) => option => UUID;
 
-		variant(block_state, match: 14) => varint;
+		variant(block_state, match: 14) => BlockState;
 
-		variant(optional_block_state, match: 15) => optvarint;
+		variant(optional_block_state, match: 15) => BlockState;
 
 		variant(particle, match: 16) => Particle;
 

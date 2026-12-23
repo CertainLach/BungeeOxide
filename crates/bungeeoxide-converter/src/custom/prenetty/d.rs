@@ -1,8 +1,7 @@
 use super::c::{blocks, remap_bulk};
 use super::ids;
 use super::text;
-use super::{Kind, falling_block, state};
-use crate::custom::ids::undamaged_item;
+use super::{Kind, falling_block, older_id, state};
 use crate::generated::convert::{Root, Version, v1_5_2, v1_6_1, v1_6_2};
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -226,7 +225,7 @@ pub fn prenetty_named_entity_spawn_1_5_2(
 ) -> Result<Vec<Client152>> {
 	super::entities::track(cx, p.entity_id, Kind::Player);
 	p.metadata = remap_metadata(Some(Kind::Player), p.metadata, false);
-	p.item = undamaged_item(p.item, Version::V1_6_1, TO, cx)?;
+	p.current_item = older_id(p.current_item, TO);
 	Ok(vec![Client152::NamedEntitySpawn(p)])
 }
 

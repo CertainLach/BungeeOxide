@@ -17,11 +17,11 @@ remaps!(Version::V1_21_11 => Version::V1_21_9 { late_sound_down_1_21_9: a::item_
 
 items!(a => b, Version::V1_21_9 => Version::V1_21_11 {
 	stonecutter: late_stonecutter_up_1_21_11,
-	requirements: late_requirements_up_1_21_11, repairable: late_repairable_up_1_21_11, pots: late_pots_up_1_21_11,
+	requirements: late_requirements_up_1_21_11, repairable: late_repairable_up_1_21_11,
 });
 items!(b => a, Version::V1_21_11 => Version::V1_21_9 {
 	stonecutter: late_stonecutter_down_1_21_9,
-	requirements: late_requirements_down_1_21_9, repairable: late_repairable_down_1_21_9, pots: late_pots_down_1_21_9,
+	requirements: late_requirements_down_1_21_9, repairable: late_repairable_down_1_21_9,
 });
 
 entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { object: late_object_data_up_1_21_11, equippable: late_equip_entities_up_1_21_11, });

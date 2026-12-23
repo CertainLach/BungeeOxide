@@ -10,6 +10,7 @@ use super::text::{
 use super::wire::{Reader, put as put_value, put_string, put_varint};
 use super::world::{item_of_legacy, sound_name_down};
 use crate::custom::ids::{ItemId, LegacyItem};
+use crate::generated::convert::v1_9::legacy_item_id::LegacyItemId;
 use crate::generated::convert::{RegistryKey, Root, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
 use crate::session::Session;
@@ -1552,7 +1553,7 @@ pub fn flattening_set_cooldown_1_13(
 	p: a::play_to_client_packet_set_cooldown::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	Ok(item_of_legacy(p.item.id as i32)
+	Ok(item_of_legacy(p.item_id.0)
 		.into_iter()
 		.map(|item_id| {
 			Client13::SetCooldown(b::play_to_client_packet_set_cooldown::Ty {
@@ -1572,10 +1573,7 @@ pub fn flattening_set_cooldown_1_12_2(
 	};
 	Ok(vec![Client12::SetCooldown(
 		a::play_to_client_packet_set_cooldown::Ty {
-			item: LegacyItem {
-				id: id as i16,
-				damage: 0,
-			},
+			item_id: LegacyItemId(id as i32),
 			cooldown_ticks: p.cooldown_ticks,
 		},
 	)])

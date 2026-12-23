@@ -1,6 +1,6 @@
-use super::items;
 use crate::generated::convert::{Version, v1_8, v1_9};
 use crate::pds::convert::{Result, unconvertible};
+use crate::registry::remap_state;
 use crate::session::Session;
 
 type C8 = v1_8::play_to_client_packet::Ty;
@@ -67,7 +67,7 @@ fn sections_1_9(data: &[u8], count: usize, sky: bool) -> Option<(Vec<Section8>, 
 				} else {
 					palette.get(v as usize).copied().unwrap_or(0)
 				};
-				items::packed_back(Version::V1_8, state as i32) as u16
+				remap_state(Version::V1_9, Version::V1_8, state) as u16
 			})
 			.collect();
 		let block_light = data.get(at..at + SECTION_LIGHT)?.to_vec();

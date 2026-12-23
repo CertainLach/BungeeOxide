@@ -14,9 +14,10 @@ mod text;
 use crate::generated::convert::Version;
 use std::collections::{HashMap, HashSet};
 
-use crate::custom::ids::older_item as older;
+use crate::custom::ids::{LegacyBlock, LegacyItem, LegacyItemId};
 use crate::generated::convert::{v1_0_1, v1_4_2, v1_6_4};
 use crate::pds_native::pds_legacySlot;
+use crate::registry;
 use crate::session::Session;
 
 pub use a::*;
@@ -27,7 +28,6 @@ pub use e::*;
 pub use entities::*;
 pub use f::*;
 pub use heights::*;
-pub(super) use ids::{block as older_block, item as older_item};
 
 type LegacySlot = pds_legacySlot::Ty;
 type Slot = v1_6_4::slot::Ty;
@@ -72,9 +72,23 @@ fn state(cx: &mut Session) -> &mut State {
 	cx.state::<State>()
 }
 
+fn older(item: LegacyItem, to: Version) -> LegacyItem {
+	let (id, damage) = registry::older_item(to, item.id, item.damage);
+	LegacyItem { id, damage }
+}
+
+fn older_id(item: LegacyItemId, to: Version) -> LegacyItemId {
+	LegacyItemId(registry::older_item(to, item.0, 0).0)
+}
+
+fn older_block(block: LegacyBlock, to: Version) -> LegacyBlock {
+	let (id, metadata) = registry::older_block(to, block.id, block.metadata);
+	LegacyBlock { id, metadata }
+}
+
 fn legacy_slot(v: LegacySlot, to: Version) -> LegacySlot {
 	v.map(|mut item| {
-		let (id, damage) = ids::item(item.id, item.itemDamage, to);
+		let (id, damage) = registry::older_item(to, item.id, item.itemDamage);
 		if id != item.id && !pds_legacySlot::has_nbt(id) {
 			item.nbtData = None;
 		}
@@ -101,7 +115,7 @@ fn falling_block(data: i32, to: Version, packed: bool) -> i32 {
 	} else {
 		(data as u16, 0)
 	};
-	let (id, meta) = ids::block(id, meta, to);
+	let (id, meta) = registry::older_block(to, id, meta);
 	if packed {
 		id as i32 | (meta as i32) << 16
 	} else {
@@ -113,7 +127,7 @@ fn world_event_data(effect: i32, data: i32, to: Version) -> i32 {
 	if effect != 2001 {
 		return data;
 	}
-	let (id, meta) = ids::block((data & 4095) as u16, (data >> 12 & 255) as u8, to);
+	let (id, meta) = registry::older_block(to, (data & 4095) as u16, (data >> 12 & 255) as u8);
 	id as i32 | (meta as i32) << 12
 }
 

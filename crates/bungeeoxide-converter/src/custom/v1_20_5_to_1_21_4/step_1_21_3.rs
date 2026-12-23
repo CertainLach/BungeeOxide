@@ -595,18 +595,6 @@ pub fn tricky_instrument_down_1_21_1(
 	}))
 }
 
-pub fn tricky_pot_decorations_1_21_3(p: Vec<i32>, _cx: &mut Session) -> Result<ComponentB> {
-	Ok(ComponentB::PotDecorations(
-		p.into_iter().map(item_up).collect(),
-	))
-}
-
-pub fn tricky_pot_decorations_down_1_21_1(p: Vec<i32>, _cx: &mut Session) -> Result<ComponentA> {
-	Ok(ComponentA::PotDecorations(
-		p.into_iter().map(item_down).collect(),
-	))
-}
-
 pub fn tricky_attribute_type_1_21_3(
 	src: &a::slot_component_attribute_modifiers_attributes_items::Ty,
 	_cx: &mut Session,
@@ -829,22 +817,6 @@ pub fn tricky_meta_key_down_1_21_1(
 		Some("salmon") if key == 17 => Err(Error::Dropped),
 		_ => Ok(key),
 	}
-}
-
-pub fn tricky_meta_block_1_21_3(state: i32, _cx: &mut Session) -> Result<MetaB> {
-	Ok(MetaB::BlockState(state_up(state)))
-}
-
-pub fn tricky_meta_block_down_1_21_1(state: i32, _cx: &mut Session) -> Result<MetaA> {
-	Ok(MetaA::BlockState(state_down(state)))
-}
-
-pub fn tricky_meta_optional_block_1_21_3(state: i32, _cx: &mut Session) -> Result<MetaB> {
-	Ok(MetaB::OptionalBlockState(state_up(state)))
-}
-
-pub fn tricky_meta_optional_block_down_1_21_1(state: i32, _cx: &mut Session) -> Result<MetaA> {
-	Ok(MetaA::OptionalBlockState(state_down(state)))
 }
 
 pub fn tricky_meta_int_1_21_3(v: i32, cx: &mut Session) -> Result<MetaB> {

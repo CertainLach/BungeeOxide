@@ -8,6 +8,20 @@ import("specializer:protodef", array, bitfield, buffer, container, union);
 
 def_native(compressedNbt);
 
+def(LegacyItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> i16;
+
+def(LegacyBlockId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> i16;
+
 def(LegacyBlock) {
 	derive(Copy, Eq, Hash);
 }
@@ -309,9 +323,7 @@ namespace(play) {
 
 			field(byte2) => u8;
 
-			virtual_field(blockId, value: i16(./block/id)) => i16;
-
-			computed_field(block, value: (id: u16(./blockId), metadata: 0)) => LegacyBlock;
+			field(blockId) => LegacyBlockId;
 		};
 
 		def(packet_block_break_animation) => container {
@@ -606,9 +618,7 @@ namespace(play) {
 
 			field(pitch) => i8;
 
-			virtual_field(currentItem, value: ./item/id) => i16;
-
-			computed_field(item, value: (id: ./currentItem, damage: 0)) => LegacyItem;
+			field(currentItem) => LegacyItemId;
 
 			field(metadata) => entityMetadata;
 		};

@@ -783,7 +783,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(custom_name, match: 5) => anonymousNbt;
 
-	variant(pot_decorations, match: 50) => array(Count: varint) => varint;
+	variant(pot_decorations, match: 50) => array(Count: varint) => ItemId;
 
 	variant(container, match: 51) => array(Count: varint) => Slot;
 
@@ -1250,9 +1250,9 @@ def(entityMetadataEntry) => container {
 
 		variant(optional_uuid, match: 13) => option => UUID;
 
-		variant(block_state, match: 14) => varint;
+		variant(block_state, match: 14) => BlockState;
 
-		variant(optional_block_state, match: 15) => optvarint;
+		variant(optional_block_state, match: 15) => BlockState;
 
 		variant(compound_tag, match: 16) => anonymousNbt;
 

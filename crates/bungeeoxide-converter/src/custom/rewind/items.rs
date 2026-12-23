@@ -1,33 +1,19 @@
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use crate::custom::flattening::{flattening, substitute};
-use crate::custom::ids::{LegacyItem, replaced_item};
+use crate::custom::ids::LegacyItem;
 use crate::generated::convert::{RegistryKey, Version, v1_8};
-use crate::registry::numeric;
+use crate::registry::{older_block, older_item};
 
 pub(super) type Slot = v1_8::slot::Ty;
 
-pub(super) fn block_back(target: Version, id: u16, meta: u8) -> (u16, u8) {
-	numeric::older_block(Version::V1_12_2, target, id, meta).unwrap_or((id, meta))
-}
-
 pub(super) fn state_back(target: Version, state: i32) -> i32 {
-	let (id, meta) = block_back(target, (state & 0xfff) as u16, (state >> 12 & 15) as u8);
+	let (id, meta) = older_block(target, (state & 0xfff) as u16, (state >> 12 & 15) as u8);
 	id as i32 | (meta as i32) << 12
 }
 
-pub(super) fn packed_back(target: Version, state: i32) -> i32 {
-	let (id, meta) = block_back(target, (state >> 4 & 0xfff) as u16, (state & 15) as u8);
-	(id as i32) << 4 | meta as i32
-}
-
-pub(in crate::custom) fn item_back(target: Version, id: i16, damage: i16) -> Option<(i16, i16)> {
-	numeric::older_item(Version::V1_12_2, target, id, damage).filter(|older| *older != (id, damage))
-}
-
 pub(super) fn item_pair_back(target: Version, [id, damage]: [i32; 2]) -> [i32; 2] {
-	let (id, damage) = (id as i16, damage as i16);
-	let (id, damage) = item_back(target, id, damage).unwrap_or((id, damage));
+	let (id, damage) = older_item(target, id as i16, damage as i16);
 	[id as i32, damage as i32]
 }
 
@@ -126,8 +112,9 @@ pub(super) fn down(target: Version, newer: Version, slot: Slot, mob: impl Fn(u32
 	let original = s.item;
 	let LegacyItem { id, damage } = original;
 	let mut named = None;
-	if let Some(older) = replaced_item(original, target) {
-		s.item = older;
+	let older = older_item(target, id, damage);
+	if older != (id, damage) {
+		(s.item.id, s.item.damage) = older;
 		named = Some(format!("\u{a7}r{} {}", newer, pretty(newer, id)));
 	}
 	if target == Version::V1_8 {
@@ -373,24 +360,7 @@ mod tests {
 	}
 
 	#[test]
-	fn blocks_fall_back_per_target() {
-		assert_eq!(block_back(Version::V1_8, 251, 3), (159, 3));
-		assert_eq!(block_back(Version::V1_11, 251, 3), (159, 3));
-		assert_eq!(block_back(Version::V1_12, 251, 3), (251, 3));
-		assert_eq!(block_back(Version::V1_9_4, 201, 0), (201, 0));
+	fn block_states_fall_back() {
 		assert_eq!(state_back(Version::V1_8, 205 | 8 << 12), 44 | 15 << 12);
-		assert_eq!(block_back(Version::V1_8, 137, 3), (137, 0));
-		assert_eq!(block_back(Version::V1_9, 137, 3), (137, 3));
-	}
-
-	#[test]
-	fn items_fall_back_per_target() {
-		assert_eq!(item_back(Version::V1_10, 229, 0), Some((158, 0)));
-		assert_eq!(item_back(Version::V1_11, 243, 0), Some((159, 8)));
-		assert_eq!(item_back(Version::V1_11, 355, 14), Some((355, 0)));
-		assert_eq!(item_back(Version::V1_12, 355, 14), None);
-		assert_eq!(item_back(Version::V1_8, 397, 5), Some((397, 0)));
-		assert_eq!(item_back(Version::V1_8, 427, 0), None);
-		assert_eq!(item_back(Version::V1_8, 450, 0), Some((393, 0)));
 	}
 }

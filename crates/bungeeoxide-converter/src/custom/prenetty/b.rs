@@ -544,10 +544,7 @@ pub fn prenetty_block_action_1_3_2(
 			location: p.location,
 			byte1: p.byte1,
 			byte2: p.byte2,
-			block: LegacyBlock {
-				id: block,
-				metadata: 0,
-			},
+			block_id: v1_3_2::legacy_block_id::LegacyBlockId(block as i16),
 		},
 	)])
 }

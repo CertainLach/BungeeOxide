@@ -1274,7 +1274,7 @@ old_client!(handle_1_0_1, walk_1_0_1, v1_0_1, w, meta, strings, {
 	}
 	P::NamedEntitySpawn(s) => {
 		string_limit(w, "player name", &s.player_name, 16);
-		old_item(w, "held", s.item.id);
+		old_item(w, "held", s.current_item.0);
 		w.spawn(s.entity_id, "Player");
 	}
 	P::OpenWindow(s) => old_window(w, s.inventory_type, &s.window_title),
@@ -1316,7 +1316,7 @@ old_client!(handle_1_2_5, walk_1_2_5, v1_2_5, w, meta, strings, {
 	}
 	P::NamedEntitySpawn(s) => {
 		string_limit(w, "player name", &s.player_name, 16);
-		old_item(w, "held", s.item.id);
+		old_item(w, "held", s.current_item.0);
 		w.spawn(s.entity_id, "Player");
 	}
 	P::OpenWindow(s) => old_window(w, s.inventory_type, &s.window_title),
@@ -1371,7 +1371,7 @@ macro_rules! after_1_3 {
 			}
 			P::NamedEntitySpawn(s) => {
 				string_limit($w, "player name", &s.player_name, 16);
-				old_item($w, "held", s.item.id);
+				old_item($w, "held", s.current_item.0);
 				$w.spawn(s.entity_id, "Player");
 				$w.metadata("named_entity_spawn", s.entity_id, Some("Player"), &$meta(&s.metadata));
 			}

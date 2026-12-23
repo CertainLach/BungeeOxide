@@ -8,7 +8,7 @@ pub use sounds::*;
 
 use std::collections::{HashMap, VecDeque};
 
-use crate::custom::ids::LegacyItem;
+use crate::custom::ids::LegacyItemId;
 use crate::generated::convert::{
 	RegistryKey, Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
@@ -121,12 +121,6 @@ fn boat(cx: &mut Session, id: i32) -> bool {
 	kind(cx, Version::V1_9, id) == Kind::Object(1)
 }
 
-pub(super) use items::item_back as older_item;
-
-pub(super) fn older_block(id: u16, metadata: u8, to: Version) -> (u16, u8) {
-	items::block_back(to, id, metadata)
-}
-
 pub fn legacy_down_slot_1_8(v: Slot, _cx: &mut Session) -> Result<Slot> {
 	Ok(items::down(Version::V1_8, Version::V1_9, v, meta::mob_1_8))
 }
@@ -175,10 +169,6 @@ fn slots_down(target: Version, newer: Version, metadata: &mut [meta::E9]) {
 			e.value = meta::M9::V5(items::down(target, newer, s.clone(), mob));
 		}
 	}
-}
-
-pub(crate) fn raw_state_back(to: Version, state: u32) -> u32 {
-	items::packed_back(to, state as i32) as u32
 }
 
 fn object_back(from: Version, to: Version, ty: i8) -> Option<i8> {
@@ -284,7 +274,7 @@ pub fn legacy_down_named_entity_spawn_1_8(
 			z: fixed(p.z),
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: LegacyItem { id: 0, damage: 0 },
+			current_item: LegacyItemId(0),
 			metadata,
 		},
 	)])
@@ -826,8 +816,8 @@ pub fn legacy_down_block_action_1_10(
 	mut p: v1_11::play_to_client_packet_block_action::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C10>> {
-	if (219..=234).contains(&p.block.id) {
-		p.block.id = 130;
+	if (219..=234).contains(&p.block_id.0) {
+		p.block_id.0 = 130;
 	}
 	Ok(vec![C10::BlockAction(p)])
 }

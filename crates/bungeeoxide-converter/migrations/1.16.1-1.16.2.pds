@@ -25,7 +25,6 @@ namespace(play) {
 		updated(packet_spawn_entity_living, up: custom(nether_spawn_entity_living_up_1_16_2), down: custom(nether_spawn_entity_living_1_16_1));
 		updated(packet_world_particles, up: custom(nether_world_particles_up_1_16_2), down: custom(nether_world_particles_1_16_1));
 		updated(packet_world_event, up: custom(nether_world_event_up_1_16_2), down: custom(nether_world_event_1_16_1));
-		updated(packet_set_cooldown, up: custom(nether_set_cooldown_up_1_16_2), down: custom(nether_set_cooldown_1_16_1));
 		updated(packet_tags, up: custom(nether_tags_up_1_16_2), down: custom(nether_tags_1_16_1));
 	};
 

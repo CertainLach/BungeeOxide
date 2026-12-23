@@ -1,6 +1,7 @@
 use super::item;
-use crate::generated::convert::{v1_7, v1_8};
+use crate::generated::convert::{Version, v1_7, v1_8};
 use crate::pds::convert::Result;
+use crate::registry::older_block;
 use crate::session::Kind;
 
 type M7 = v1_7::entity_metadata_item::Ty;
@@ -110,7 +111,7 @@ fn key_down(kind: Kind, key: u8, v: M8) -> Result<Option<(u8, M7)>> {
 		(Kind::Mob(_), 3) => keep(11, v),
 		(Kind::Mob(t), 12) if AGEABLE.contains(&t) => Ok(int8(&v).map(|n| (12, M7::V2(n)))),
 		(Kind::Mob(58), 16) => {
-			Ok(int8(&v).map(|id| (16, M7::V0(item::block_1_7(id as u16, 0).0 as i8))))
+			Ok(int8(&v).map(|id| (16, M7::V0(older_block(Version::V1_7, id as u16, 0).0 as i8))))
 		}
 		(Kind::Mob(t), k) if mob_keys(t).contains(&k) => keep(k, v),
 		(Kind::Object(71), 8) => keep(2, v),

@@ -10,8 +10,8 @@ pub enum EntityMetadataEntryValue {
 	OptionalBlockPos(Option<::bungeeoxide_minecraft_v1_14::Position>),
 	Direction(::bungeeoxide_minecraft_root::Varint),
 	OptionalUuid(Option<::bungeeoxide_minecraft_root::Uuid>),
-	BlockState(::bungeeoxide_minecraft_root::Varint),
-	OptionalBlockState(::bungeeoxide_minecraft_root::Varint),
+	BlockState(::bungeeoxide_minecraft_v1_13::BlockState),
+	OptionalBlockState(::bungeeoxide_minecraft_v1_13::BlockState),
 	CompoundTag(::bungeeoxide_minecraft_root::AnonymousNbt),
 	Particle(super::Particle),
 	Particles(Vec<super::Particle>),
@@ -125,9 +125,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::OptionalUuid(__v) => {
 			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(__v, output)
 		}
-		Ty::BlockState(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+		Ty::BlockState(__v) => {
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		}
 		Ty::OptionalBlockState(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
 		}
 		Ty::CompoundTag(__v) => {
 			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
@@ -201,10 +203,10 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			plain(::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes)(input)?,
 		)),
 		14_i32 => Ok(Ty::BlockState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
 		)),
 		15_i32 => Ok(Ty::OptionalBlockState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
 		)),
 		16_i32 => Ok(Ty::CompoundTag(
 			plain(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes)(input)?,
@@ -292,8 +294,10 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			}
 			Ty::Direction(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::OptionalUuid(__v) => ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(__v),
-			Ty::BlockState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::OptionalBlockState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+			Ty::BlockState(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
+			Ty::OptionalBlockState(__v) => {
+				::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v)
+			}
 			Ty::CompoundTag(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
 			Ty::Particle(__v) => super::particle::size_of_bytes(__v),
 			Ty::Particles(__v) => super::particle_array_inline_varint::size_of_bytes(__v),

@@ -407,7 +407,7 @@ fn players_get_names_and_skins_from_the_tab_list() {
 		z: 3,
 		yaw: 0,
 		pitch: 0,
-		item: LegacyItem { id: 0, damage: 0 },
+		current_item: v1_8::legacy_item_id::LegacyItemId(0),
 		metadata: vec![],
 	});
 	let C7::NamedEntitySpawn(s) = one(down(spawn, &mut cx)) else {

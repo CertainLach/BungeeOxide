@@ -38,7 +38,7 @@ fn item(id: i16, damage: i16) -> LegacyItem {
 fn cooldowns_of_substitutes_have_no_damage() {
 	let p = v1_12_2::play_to_client_packet::Ty::SetCooldown(
 		v1_12_2::play_to_client_packet_set_cooldown::Ty {
-			item: item(235, 0),
+			item_id: v1_12_2::legacy_item_id::LegacyItemId(235),
 			cooldown_ticks: 20,
 		},
 	);
@@ -47,7 +47,7 @@ fn cooldowns_of_substitutes_have_no_damage() {
 	else {
 		panic!()
 	};
-	assert_eq!((p.item, p.cooldown_ticks), (item(159, 0), 20));
+	assert_eq!((p.item_id.0, p.cooldown_ticks), (159, 20));
 }
 
 #[test]
@@ -62,7 +62,7 @@ fn held_substitutes_have_no_damage() {
 				z: 0,
 				yaw: 0,
 				pitch: 0,
-				item: item(id, 0),
+				current_item: v1_8::legacy_item_id::LegacyItemId(id),
 				metadata: vec![],
 			},
 		)
@@ -72,19 +72,19 @@ fn held_substitutes_have_no_damage() {
 	else {
 		panic!()
 	};
-	assert_eq!(p.item, item(35, 0));
+	assert_eq!(p.current_item.0, 35);
 	let v1_2_5::play_to_client_packet::Ty::NamedEntitySpawn(p) =
 		step!(spawn(126), v1_8 => v1_2_5, V1_8 => V1_2_5)
 	else {
 		panic!()
 	};
-	assert_eq!(p.item, item(44, 0));
+	assert_eq!(p.current_item.0, 44);
 	let v1_1::play_to_client_packet::Ty::NamedEntitySpawn(p) =
 		step!(spawn(126), v1_8 => v1_1, V1_8 => V1_1)
 	else {
 		panic!()
 	};
-	assert_eq!(p.item, item(44, 0));
+	assert_eq!(p.current_item.0, 44);
 }
 
 #[test]
@@ -172,7 +172,7 @@ fn actions_name_the_block_that_is_shown() {
 				location: v1_11::position::Ty { x: 1, y: 2, z: 3 },
 				byte1: 1,
 				byte2: 1,
-				block: block(id, 0),
+				block_id: v1_11::legacy_block_id::LegacyBlockId(id),
 			},
 		)
 	};
@@ -181,13 +181,13 @@ fn actions_name_the_block_that_is_shown() {
 	else {
 		panic!()
 	};
-	assert_eq!(a.block, block(130, 0));
+	assert_eq!(a.block_id.0, 130);
 	let v1_4_7::play_to_client_packet::Ty::BlockAction(a) =
 		step!(action(146), v1_11 => v1_4_7, V1_11 => V1_4_7)
 	else {
 		panic!()
 	};
-	assert_eq!(a.block, block(54, 0));
+	assert_eq!(a.block_id.0, 54);
 }
 
 #[test]

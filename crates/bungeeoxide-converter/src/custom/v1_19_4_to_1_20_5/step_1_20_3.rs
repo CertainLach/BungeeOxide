@@ -665,28 +665,6 @@ object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
 object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);
 
 arm!(
-	trails_set_cooldown_1_20_2_to_1_20_3,
-	Client,
-	SetCooldown,
-	old::play_to_client_packet_set_cooldown::Ty,
-	|mut p, _cx| {
-		p.item_id = item(OLD, NEW, p.item_id)?;
-		p
-	}
-);
-
-arm!(
-	trails_set_cooldown_1_20_3_to_1_20_2,
-	ClientOld,
-	SetCooldown,
-	new::play_to_client_packet_set_cooldown::Ty,
-	|mut p, _cx| {
-		p.item_id = item(NEW, OLD, p.item_id)?;
-		p
-	}
-);
-
-arm!(
 	trails_sound_effect_1_20_2_to_1_20_3,
 	Client,
 	SoundEffect,

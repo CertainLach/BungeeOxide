@@ -84,7 +84,6 @@ namespace(play) {
 			converted(location, up: custom(nether_action_location_1_17), down: custom(nether_action_location_1_16_2));
 		};
 		updated(packet_world_event, up: custom(nether_world_event_1_17), down: custom(nether_world_event_1_16_2));
-		updated(packet_set_cooldown, up: custom(nether_set_cooldown_1_17), down: custom(nether_set_cooldown_1_16_2));
 	};
 
 	namespace(toServer) {

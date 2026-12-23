@@ -864,7 +864,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 		| C::ShulkerColor(v)
 		| C::TropicalFishBaseColor(v)
 		| C::TropicalFishPatternColor(v) => pick(DYES, *v)?,
-		C::PotDecorations(v) => list(v, |i| name(RegistryKey::Item, *i))?,
+		C::PotDecorations(v) => list(v, |i| name(RegistryKey::Item, i.0))?,
 		C::BlockState(v) => H::Map(v.iter().map(|p| (p.name.clone(), str(&p.value))).collect()),
 		C::Bees(v) => list(v, |bee| {
 			let empty = matches!(&bee.nbt_data.value, Payload::Compound(e) if e.is_empty());

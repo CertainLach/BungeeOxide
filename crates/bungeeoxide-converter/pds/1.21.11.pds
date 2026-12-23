@@ -1512,7 +1512,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(base_color, match: 71) => varint;
 
-	variant(pot_decorations, match: 72) => array(Count: varint) => varint;
+	variant(pot_decorations, match: 72) => array(Count: varint) => ItemId;
 
 	variant(container, match: 73) => array(Count: varint) => Slot;
 
@@ -2147,9 +2147,9 @@ def(entityMetadataEntry) => container {
 
 		variant(optional_uuid, match: 13) => option => UUID;
 
-		variant(block_state, match: 14) => varint;
+		variant(block_state, match: 14) => BlockState;
 
-		variant(optional_block_state, match: 15) => optvarint;
+		variant(optional_block_state, match: 15) => BlockState;
 
 		variant(particle, match: 16) => Particle;
 

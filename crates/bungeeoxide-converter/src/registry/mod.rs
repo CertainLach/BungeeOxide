@@ -1,7 +1,6 @@
 use std::sync::{LazyLock, OnceLock};
 
 mod keys;
-pub(crate) mod numeric;
 pub mod session;
 pub mod synced;
 
@@ -84,4 +83,19 @@ pub fn remap_state(from: Version, to: Version, state: u32) -> u32 {
 	state_table(from, to)
 		.and_then(|t| t.get(state as usize).copied())
 		.unwrap_or(0)
+}
+
+pub fn older_block(to: Version, id: u16, metadata: u8) -> (u16, u8) {
+	let from = to.next().expect("a newer version");
+	let state = remap_state(from, to, u32::from(id) << 4 | u32::from(metadata & 15));
+	((state >> 4) as u16, (state & 15) as u8)
+}
+
+pub fn older_item(to: Version, id: i16, damage: i16) -> (i16, i16) {
+	let from = to.next().expect("a newer version");
+	match RegistryKey::Item.remap_metadata(from, to, u32::from(id as u16), damage as u16) {
+		Some((id, damage)) => (id as i16, damage as i16),
+		None if to == Version::V1_7 => (1, 0),
+		None => (id, damage),
+	}
 }

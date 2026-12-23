@@ -366,18 +366,6 @@ pub fn tricky_custom_model_data_down_1_21_3(
 		.ok_or(Error::Dropped)
 }
 
-pub fn tricky_pot_decorations_up_1_21_4(p: Vec<i32>, _cx: &mut Session) -> Result<ComponentC> {
-	Ok(ComponentC::PotDecorations(
-		p.into_iter().map(item_up).collect(),
-	))
-}
-
-pub fn tricky_pot_decorations_down_1_21_3(p: Vec<i32>, _cx: &mut Session) -> Result<ComponentB> {
-	Ok(ComponentB::PotDecorations(
-		p.into_iter().map(item_down).collect(),
-	))
-}
-
 pub fn tricky_repairable_up_1_21_4(set: IdSet, _cx: &mut Session) -> Result<ComponentC> {
 	Ok(ComponentC::Repairable(items_up(set)))
 }
@@ -609,22 +597,6 @@ pub fn tricky_meta_int_down_1_21_3(v: i32, cx: &mut Session) -> Result<MetaB> {
 		(ty, 11) if is_minecart(ty) => MetaB::Int(state_down(v)),
 		_ => MetaB::Int(v),
 	})
-}
-
-pub fn tricky_meta_block_up_1_21_4(state: i32, _cx: &mut Session) -> Result<MetaC> {
-	Ok(MetaC::BlockState(state_up(state)))
-}
-
-pub fn tricky_meta_block_down_1_21_3(state: i32, _cx: &mut Session) -> Result<MetaB> {
-	Ok(MetaB::BlockState(state_down(state)))
-}
-
-pub fn tricky_meta_optional_block_up_1_21_4(state: i32, _cx: &mut Session) -> Result<MetaC> {
-	Ok(MetaC::OptionalBlockState(state_up(state)))
-}
-
-pub fn tricky_meta_optional_block_down_1_21_3(state: i32, _cx: &mut Session) -> Result<MetaB> {
-	Ok(MetaB::OptionalBlockState(state_down(state)))
 }
 
 pub fn tricky_object_data_up_1_21_4(

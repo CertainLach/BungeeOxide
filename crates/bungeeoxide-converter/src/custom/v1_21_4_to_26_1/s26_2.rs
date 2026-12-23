@@ -17,22 +17,20 @@ remaps!(Version::V26_2 => Version::V26_1 { late_sound_down_26_1: a::item_sound_h
 
 items!(a => b, Version::V26_1 => Version::V26_2 {
 	stonecutter: late_stonecutter_up_26_2,
-	requirements: late_requirements_up_26_2, repairable: late_repairable_up_26_2, pots: late_pots_up_26_2,
+	requirements: late_requirements_up_26_2, repairable: late_repairable_up_26_2,
 });
 items!(b => a, Version::V26_2 => Version::V26_1 {
 	stonecutter: late_stonecutter_down_26_1,
-	requirements: late_requirements_down_26_1, repairable: late_repairable_down_26_1, pots: late_pots_down_26_1,
+	requirements: late_requirements_down_26_1, repairable: late_repairable_down_26_1,
 });
 
 blocks!(a => b, Version::V26_1 => Version::V26_2 {
 	multi_block: late_multi_block_up_26_2,
 	world_event: late_world_event_up_26_2, chunk: late_chunk_up_26_2, tool: late_tool_up_26_2, predicate: late_predicate_up_26_2,
-	meta: [late_meta_state_up_26_2, late_meta_optional_state_up_26_2],
 });
 blocks!(b => a, Version::V26_2 => Version::V26_1 {
 	multi_block: late_multi_block_down_26_1,
 	world_event: late_world_event_down_26_1, chunk: late_chunk_down_26_1, tool: late_tool_down_26_1, predicate: late_predicate_down_26_1,
-	meta: [late_meta_state_down_26_1, late_meta_optional_state_down_26_1],
 });
 
 entities!(a => b, Version::V26_1 => Version::V26_2 { object: object_data_up_26_2, equippable: late_equip_entities_up_26_2, });

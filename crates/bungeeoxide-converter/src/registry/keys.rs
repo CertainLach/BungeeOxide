@@ -159,4 +159,70 @@ mod tests {
 			"minecraft:oak_log[axis=x]"
 		);
 	}
+
+	#[test]
+	fn blocks_pick_variants_and_carry_metadata() {
+		for (from, id, meta, to, shown) in [
+			(Version::V1_8, 168, 0, Version::V1_7, (1, 0)),
+			(Version::V1_8, 168, 1, Version::V1_7, (98, 0)),
+			(Version::V1_8, 168, 2, Version::V1_7, (98, 1)),
+			(Version::V1_8, 1, 0, Version::V1_7, (1, 0)),
+			(Version::V1_12, 251, 3, Version::V1_11, (159, 3)),
+			(Version::V1_12_2, 251, 3, Version::V1_8, (159, 3)),
+			(Version::V1_12_2, 251, 3, Version::V1_12, (251, 3)),
+			(Version::V1_12_2, 201, 0, Version::V1_9_4, (201, 0)),
+			(Version::V1_12_2, 137, 3, Version::V1_8, (137, 0)),
+			(Version::V1_12_2, 137, 3, Version::V1_9, (137, 3)),
+			(Version::V1_7, 5, 4, Version::V1_6_4, (5, 0)),
+			(Version::V1_7, 5, 2, Version::V1_2_5, (5, 2)),
+			(Version::V1_7, 5, 2, Version::V1_2_3, (5, 0)),
+			(Version::V1_7, 6, 13, Version::V1_6_4, (6, 8)),
+			(Version::V1_7, 12, 1, Version::V1_6_4, (12, 0)),
+			(Version::V1_7, 17, 5, Version::V1_3_2, (17, 5)),
+			(Version::V1_7, 17, 5, Version::V1_2_5, (17, 1)),
+			(Version::V1_7, 17, 7, Version::V1_1, (17, 0)),
+			(Version::V1_7, 18, 11, Version::V1_1, (18, 8)),
+			(Version::V1_7, 44, 14, Version::V1_4_5, (44, 8)),
+			(Version::V1_7, 44, 15, Version::V1_4_7, (44, 8)),
+			(Version::V1_7, 126, 13, Version::V1_6_4, (126, 8)),
+			(Version::V1_7, 126, 13, Version::V1_2_5, (44, 10)),
+			(Version::V1_7, 161, 9, Version::V1_6_4, (18, 8)),
+			(Version::V1_7, 162, 5, Version::V1_6_4, (17, 4)),
+			(Version::V1_7, 171, 3, Version::V1_5_2, (0, 0)),
+			(Version::V1_7, 171, 3, Version::V1_6_4, (171, 3)),
+		] {
+			let found = BLOCK.remap_metadata(from, to, id, meta);
+			assert_eq!(found, Some(shown), "{id}:{meta} of {from} on {to}");
+		}
+		assert_eq!(
+			BLOCK.remap_metadata(Version::V1_8, Version::V1_7, 3000, 0),
+			None
+		);
+	}
+
+	#[test]
+	fn items_pick_variants_and_substitutes() {
+		for (from, id, damage, to, shown) in [
+			(Version::V1_8, 430, 2, Version::V1_7, (324, 2)),
+			(Version::V1_12_2, 229, 0, Version::V1_10, (158, 0)),
+			(Version::V1_12_2, 243, 0, Version::V1_11, (159, 8)),
+			(Version::V1_12_2, 355, 14, Version::V1_11, (355, 0)),
+			(Version::V1_12_2, 355, 14, Version::V1_12, (355, 14)),
+			(Version::V1_12_2, 397, 5, Version::V1_8, (397, 0)),
+			(Version::V1_12_2, 427, 0, Version::V1_8, (427, 0)),
+			(Version::V1_12_2, 450, 0, Version::V1_8, (393, 0)),
+			(Version::V1_9, 200, 0, Version::V1_8, (35, 2)),
+			(Version::V1_9, 198, 0, Version::V1_8, (50, 0)),
+			(Version::V1_3_2, 127, 0, Version::V1_2_5, (351, 3)),
+			(Version::V1_8, 276, 1500, Version::V1_0_1, (276, 1500)),
+			(Version::V1_7, 383, 100, Version::V1_6_4, (383, 100)),
+			(Version::V1_7, 383, 100, Version::V1_5_2, (383, 90)),
+			(Version::V1_7, 383, 100, Version::V1_0_1, (344, 0)),
+			(Version::V1_7, 156, 2, Version::V1_4_7, (128, 0)),
+			(Version::V1_7, 156, 2, Version::V1_2_5, (67, 0)),
+		] {
+			let found = RegistryKey::Item.remap_metadata(from, to, id, damage);
+			assert_eq!(found, Some(shown), "{id}:{damage} of {from} on {to}");
+		}
+	}
 }

@@ -31,7 +31,6 @@ updated(SlotComponent) {
 	added(use_cooldown, down: drop);
 	added(use_remainder, down: drop);
 	converted(enchantments, up: custom(tricky_enchantments_1_21_3));
-	converted(pot_decorations, up: custom(tricky_pot_decorations_1_21_3), down: custom(tricky_pot_decorations_down_1_21_1));
 	converted(instrument, up: custom(tricky_instrument_1_21_3), down: custom(tricky_instrument_down_1_21_1));
 	updated(potion_contents) {
 		added(customName, up: none);
@@ -90,8 +89,6 @@ updated(chunkBlockEntity) {
 updated(entityMetadataEntry) {
 	converted(key, up: custom(tricky_meta_key_1_21_3), down: custom(tricky_meta_key_down_1_21_1));
 	updated(value) {
-		converted(block_state, up: custom(tricky_meta_block_1_21_3), down: custom(tricky_meta_block_down_1_21_1));
-		converted(optional_block_state, up: custom(tricky_meta_optional_block_1_21_3), down: custom(tricky_meta_optional_block_down_1_21_1));
 		converted(int, up: custom(tricky_meta_int_1_21_3), down: custom(tricky_meta_int_down_1_21_1));
 	};
 };

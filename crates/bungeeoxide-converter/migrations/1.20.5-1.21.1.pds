@@ -7,7 +7,6 @@ updated(Slot) {
 
 updated(SlotComponent) {
 	added(jukebox_playable, down: drop);
-	converted(pot_decorations, up: custom(tricky_pot_decorations_1_21_1), down: custom(tricky_pot_decorations_down_1_20_5));
 	updated(enchantments) {
 		updated(enchantments) {
 			updated(items) {

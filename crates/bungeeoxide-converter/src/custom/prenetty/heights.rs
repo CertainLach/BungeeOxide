@@ -1,8 +1,9 @@
 use std::collections::{HashMap, VecDeque};
 
 use super::chunk::{self, Shape};
+use super::older_block;
 use crate::custom::chunks::{Column, legacy_column, legacy_data};
-use crate::custom::ids::{LegacyBlock, older_block, packed_block, split_block};
+use crate::custom::ids::{LegacyBlock, packed_block, split_block};
 use crate::custom::window::{Dialect, Emit, Teleport, Window};
 use crate::generated::convert::{Root, Version, v1_1, v1_2_3};
 use crate::pds::convert::Result;

@@ -1,12 +1,18 @@
-updated(ItemId, up: custom(item_id), down: custom(item_id));
-updated(LegacyItem, up: custom(legacy_item), down: custom(legacy_item));
-updated(LegacyBlock, up: custom(legacy_block), down: custom(legacy_block));
-updated(BlockState, up: custom(block_state), down: custom(block_state));
-updated(BlockId, up: custom(block_id), down: custom(block_id));
-updated(EntityType, up: custom(entity_type), down: custom(entity_type));
-updated(SoundId, up: custom(sound_id), down: custom(sound_id));
-updated(EffectId, up: custom(effect_id), down: custom(effect_id));
-updated(PotionId, up: custom(potion_id), down: custom(potion_id));
+updated(ItemId, up: registry(item, missing: 0), down: registry(item, missing: 0));
+updated(LegacyItem, up: registry(item, missing: self), down: registry(item, missing: self));
+updated(LegacyItemId, up: registry(item, missing: self), down: registry(item, missing: self));
+updated(LegacyBlock, up: registry(block, missing: self), down: registry(block, missing: self));
+updated(LegacyBlockId, up: registry(block, missing: self), down: registry(block, missing: self));
+updated(
+	BlockState,
+	up: registry(block, states: true, missing: 0),
+	down: registry(block, states: true, missing: 0),
+);
+updated(BlockId, up: registry(block), down: registry(block));
+updated(EntityType, up: registry(entity_type), down: registry(entity_type));
+updated(SoundId, up: registry(sound_event), down: registry(sound_event));
+updated(EffectId, up: registry(mob_effect), down: registry(mob_effect));
+updated(PotionId, up: registry(potion), down: registry(potion));
 
 updated(slot) {
 	updated(true) {
@@ -70,18 +76,6 @@ namespace(configuration) {
 
 namespace(play) {
 	namespace(toClient) {
-		updated(packet_named_entity_spawn) {
-			updated(item, up: custom(undamaged_item), down: custom(undamaged_item));
-		};
-
-		updated(packet_block_action) {
-			updated(block, up: custom(plain_block), down: custom(plain_block));
-		};
-
-		updated(packet_set_cooldown) {
-			updated(item, up: custom(undamaged_item), down: custom(undamaged_item));
-		};
-
 		updated(packet) {
 			hooked(kick_disconnect, down: custom(localize));
 			hooked(action_bar, down: custom(localize));

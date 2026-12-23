@@ -458,8 +458,8 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 				varint_bytes(if color == -1 { -1 } else { color & 0xff_ffff }),
 			),
 			V::ItemStack(s) => (7, encode(&to_legacy(s), old::slot::serialize)?),
-			V::BlockState(s) => (14, varint_bytes(block_state(NEW, OLD, s))),
-			V::OptionalBlockState(s) => (15, varint_bytes(optional_state(NEW, OLD, s))),
+			V::BlockState(s) => (14, varint_bytes(block_state(NEW, OLD, s.0))),
+			V::OptionalBlockState(s) => (15, varint_bytes(optional_state(NEW, OLD, s.0))),
 			V::Particle(particle) => {
 				let Ok((id, _, payload, _)) = old_particle(&particle) else {
 					continue;
@@ -1396,28 +1396,6 @@ arm!(
 
 object_data!(trails_object_data_1_20_3_to_1_20_5, old, OLD, NEW);
 object_data!(trails_object_data_1_20_5_to_1_20_3, new, NEW, OLD);
-
-arm!(
-	trails_set_cooldown_1_20_3_to_1_20_5,
-	Client,
-	SetCooldown,
-	old::play_to_client_packet_set_cooldown::Ty,
-	|mut p, _cx| {
-		p.item_id = item(OLD, NEW, p.item_id)?;
-		p
-	}
-);
-
-arm!(
-	trails_set_cooldown_1_20_5_to_1_20_3,
-	ClientOld,
-	SetCooldown,
-	new::play_to_client_packet_set_cooldown::Ty,
-	|mut p, _cx| {
-		p.item_id = item(NEW, OLD, p.item_id)?;
-		p
-	}
-);
 
 const RECIPE_TYPES: &[&str] = &[
 	"crafting_shaped",

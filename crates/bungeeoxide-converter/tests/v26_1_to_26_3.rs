@@ -394,8 +394,12 @@ fn swing_animation_becomes_attack_animation() {
 #[test]
 fn pot_decorations_become_templates() {
 	let mut cx = Session::new();
-	let sherd = id(Version::V26_2, RegistryKey::Item, "angler_pottery_sherd");
-	let brick = id(Version::V26_2, RegistryKey::Item, "brick");
+	let sherd = ItemId(id(
+		Version::V26_2,
+		RegistryKey::Item,
+		"angler_pottery_sherd",
+	));
+	let brick = ItemId(id(Version::V26_2, RegistryKey::Item, "brick"));
 	let out = up(
 		&cursor_26_2(vec![y::slot_component::Ty::PotDecorations(vec![
 			sherd, brick, brick, sherd,

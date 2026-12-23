@@ -118,8 +118,6 @@ updated(entityMetadataEntry) {
 	updated(value) {
 		added(dye_color, down: drop);
 		renamed(optional_uuid, to: optional_living_entity_reference);
-		converted(block_state, up: custom(late_meta_state_up_26_3), down: custom(late_meta_state_down_26_2));
-		converted(optional_block_state, up: custom(late_meta_optional_state_up_26_3), down: custom(late_meta_optional_state_down_26_2));
 	};
 };
 

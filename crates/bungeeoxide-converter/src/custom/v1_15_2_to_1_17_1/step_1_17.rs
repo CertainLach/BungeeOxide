@@ -825,14 +825,6 @@ pub fn nether_world_event_1_16_2(v: WorldEvent, cx: &mut Session) -> Result<Worl
 	Ok(v)
 }
 
-pub fn nether_set_cooldown_1_17(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {
-	cooldown(v, FROM, TO)
-}
-
-pub fn nether_set_cooldown_1_16_2(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {
-	cooldown(v, TO, FROM)
-}
-
 pub fn nether_statistics_1_17(p: Vec<Stat>, _cx: &mut Session) -> Result<Vec<NewRoot>> {
 	Ok(vec![NewRoot::Statistics(statistics(p, FROM, TO))])
 }

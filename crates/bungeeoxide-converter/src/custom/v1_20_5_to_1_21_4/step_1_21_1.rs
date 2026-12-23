@@ -532,24 +532,6 @@ pub fn tricky_stored_enchantment_down_1_20_5(
 	enchantment_down(cx, src.id).ok_or(Error::Dropped)
 }
 
-pub fn tricky_pot_decorations_1_21_1(
-	p: Vec<i32>,
-	_cx: &mut Session,
-) -> Result<b::slot_component::Ty> {
-	Ok(b::slot_component::Ty::PotDecorations(
-		p.into_iter().map(|i| item(FROM, TO, i)).collect(),
-	))
-}
-
-pub fn tricky_pot_decorations_down_1_20_5(
-	p: Vec<i32>,
-	_cx: &mut Session,
-) -> Result<a::slot_component::Ty> {
-	Ok(a::slot_component::Ty::PotDecorations(
-		p.into_iter().map(|i| item(TO, FROM, i)).collect(),
-	))
-}
-
 pub fn tricky_food_remainder_1_21_1(
 	_src: &a::slot_component_food::Ty,
 	_cx: &mut Session,

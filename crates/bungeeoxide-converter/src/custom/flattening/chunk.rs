@@ -1,4 +1,5 @@
 use crate::custom::ids::{BlockId, BlockState, LegacyBlock, packed_block, split_block};
+use crate::generated::convert::v1_7::legacy_block_id::LegacyBlockId;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -1088,9 +1089,9 @@ pub fn flattening_block_action_1_13(
 	p: a::play_to_client_packet_block_action::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let block = block_of_legacy(p.block.id.into());
+	let block = block_of_legacy(p.block_id.0);
 	let mut out = Vec::new();
-	if p.block.id == 25 {
+	if p.block_id.0 == 25 {
 		let note = RegistryKey::Block.entry(FLAT, "note_block").map(|n| {
 			n.state(&[
 				(
@@ -1125,10 +1126,7 @@ pub fn flattening_block_action_1_12_2(
 	p: b::play_to_client_packet_block_action::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client12>> {
-	let block = LegacyBlock {
-		id: legacy_of_block(p.block_id.0) as u16,
-		metadata: 0,
-	};
+	let block_id = LegacyBlockId(legacy_of_block(p.block_id.0));
 	let state = cx
 		.state::<Backwards>()
 		.blocks
@@ -1150,7 +1148,7 @@ pub fn flattening_block_action_1_12_2(
 			location: p.location,
 			byte1,
 			byte2,
-			block,
+			block_id,
 		},
 	)])
 }

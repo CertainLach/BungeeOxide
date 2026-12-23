@@ -26,7 +26,6 @@ updated(SlotComponent) {
 		converted(allowedEntities, up: custom(late_equip_entities_up_1_21_11), down: custom(late_equip_entities_down_1_21_9));
 	};
 	converted(repairable, up: custom(late_repairable_up_1_21_11), down: custom(late_repairable_down_1_21_9));
-	converted(pot_decorations, up: custom(late_pots_up_1_21_11), down: custom(late_pots_down_1_21_9));
 	updated(tooltip_display) {
 		converted(hiddenComponents, up: custom(late_hidden_up_1_21_11), down: custom(late_hidden_down_1_21_9));
 	};

@@ -980,7 +980,7 @@ fn note_blocks_and_block_entities_use_stored_states() {
 	let [Client12::BlockAction(b)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	assert_eq!((b.byte1, b.byte2, b.block.id), (6, 7, 25));
+	assert_eq!((b.byte1, b.byte2, b.block_id.0), (6, 7, 25));
 
 	place(
 		"minecraft:red_bed[facing=north,occupied=false,part=head]",

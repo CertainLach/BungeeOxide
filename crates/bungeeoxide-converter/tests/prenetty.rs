@@ -550,7 +550,7 @@ fn metadata_with_nbt_slots_1_4_5_to_1_6_4() {
 	assert_eq!(
 		(
 			player.player_name.as_str(),
-			player.item.id,
+			player.current_item.0,
 			player.metadata.len()
 		),
 		("Notch", 276, 1)

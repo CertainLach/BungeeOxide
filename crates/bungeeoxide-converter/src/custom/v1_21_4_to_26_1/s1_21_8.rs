@@ -11,11 +11,11 @@ remaps!(Version::V1_21_8 => Version::V1_21_6 { late_sound_down_1_21_6: a::item_s
 
 items!(a => b, Version::V1_21_6 => Version::V1_21_8 {
 	stonecutter: late_stonecutter_up_1_21_8,
-	requirements: late_requirements_up_1_21_8, repairable: late_repairable_up_1_21_8, pots: late_pots_up_1_21_8,
+	requirements: late_requirements_up_1_21_8, repairable: late_repairable_up_1_21_8,
 });
 items!(b => a, Version::V1_21_8 => Version::V1_21_6 {
 	stonecutter: late_stonecutter_down_1_21_6,
-	requirements: late_requirements_down_1_21_6, repairable: late_repairable_down_1_21_6, pots: late_pots_down_1_21_6,
+	requirements: late_requirements_down_1_21_6, repairable: late_repairable_down_1_21_6,
 });
 
 statistics!(a => b, Version::V1_21_6 => Version::V1_21_8 { late_statistics_up_1_21_8 });

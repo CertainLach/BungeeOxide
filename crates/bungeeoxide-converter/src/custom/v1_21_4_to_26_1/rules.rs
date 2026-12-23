@@ -1,7 +1,7 @@
 macro_rules! items {
 	($a:ident => $b:ident, $from:path => $to:path {
 		stonecutter: $stonecutter:ident,
-		requirements: $requirements:ident, repairable: $repairable:ident, $(pots: $pots:ident,)?
+		requirements: $requirements:ident, repairable: $repairable:ident,
 	}) => {
 		pub fn $stonecutter(
 			v: &$a::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty,
@@ -32,17 +32,6 @@ macro_rules! items {
 				$from, $to, v,
 			)?))
 		}
-
-		$(
-			pub fn $pots(
-				v: Vec<i32>,
-				_cx: &mut crate::Session,
-			) -> crate::pds::convert::Result<$b::slot_component::Ty> {
-				Ok($b::slot_component::Ty::PotDecorations(super::remap::items(
-					$from, $to, v,
-				)?))
-			}
-		)?
 	};
 }
 
@@ -50,7 +39,6 @@ macro_rules! blocks {
 	($a:ident => $b:ident, $from:path => $to:path {
 		multi_block: $multi_block:ident,
 		world_event: $world_event:ident, chunk: $chunk:ident, tool: $tool:ident, predicate: $predicate:ident,
-		meta: [$m_state:ident, $m_optional:ident],
 	}) => {
 		pub fn $multi_block(
 			v: &$a::play_to_client_packet_multi_block_change::Ty,
@@ -105,24 +93,6 @@ macro_rules! blocks {
 					)
 				}
 			}))
-		}
-
-		pub fn $m_state(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::entity_metadata_entry_value::Ty> {
-			Ok($b::entity_metadata_entry_value::Ty::BlockState(
-				super::remap::state($from, $to, v)?,
-			))
-		}
-
-		pub fn $m_optional(
-			v: i32,
-			_cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<$b::entity_metadata_entry_value::Ty> {
-			Ok($b::entity_metadata_entry_value::Ty::OptionalBlockState(
-				super::remap::state($from, $to, v)?,
-			))
 		}
 	};
 }

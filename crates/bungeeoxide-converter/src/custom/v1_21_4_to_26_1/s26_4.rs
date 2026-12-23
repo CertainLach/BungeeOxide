@@ -34,12 +34,10 @@ items!(b => a, Version::V26_4 => Version::V26_3 {
 blocks!(a => b, Version::V26_3 => Version::V26_4 {
 	multi_block: late_multi_block_up_26_4,
 	world_event: late_world_event_up_26_4, chunk: late_chunk_up_26_4, tool: late_tool_up_26_4, predicate: late_predicate_up_26_4,
-	meta: [late_meta_state_up_26_4, late_meta_optional_state_up_26_4],
 });
 blocks!(b => a, Version::V26_4 => Version::V26_3 {
 	multi_block: late_multi_block_down_26_3,
 	world_event: late_world_event_down_26_3, chunk: late_chunk_down_26_3, tool: late_tool_down_26_3, predicate: late_predicate_down_26_3,
-	meta: [late_meta_state_down_26_3, late_meta_optional_state_down_26_3],
 });
 
 entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, equippable: late_equip_entities_up_26_4, });

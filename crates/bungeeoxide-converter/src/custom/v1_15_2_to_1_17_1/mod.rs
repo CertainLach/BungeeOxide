@@ -221,7 +221,6 @@ fn statistics(list: Vec<Stat>, from: Version, to: Version) -> Vec<Stat> {
 }
 
 type WorldEvent = crate::generated::convert::v1_16::play_to_client_packet_world_event::Ty;
-type Cooldown = crate::generated::convert::v1_16::play_to_client_packet_set_cooldown::Ty;
 type Tags = crate::generated::convert::v1_16::play_to_client_packet_tags::Ty;
 
 fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEvent> {
@@ -230,11 +229,6 @@ fn world_event(mut v: WorldEvent, from: Version, to: Version) -> Result<WorldEve
 		1010 if v.data != 0 => v.data = kept(RegistryKey::Item.remap_id(from, to, v.data))?,
 		_ => {}
 	}
-	Ok(v)
-}
-
-fn cooldown(mut v: Cooldown, from: Version, to: Version) -> Result<Cooldown> {
-	v.item_id = ItemId(kept(RegistryKey::Item.remap_id(from, to, v.item_id.0))?);
 	Ok(v)
 }
 

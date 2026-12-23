@@ -20,12 +20,10 @@ remaps!(Version::V1_21_5 => Version::V1_21_4 { late_sound_down_1_21_4: a::item_s
 blocks!(a => b, Version::V1_21_4 => Version::V1_21_5 {
 	multi_block: late_multi_block_up_1_21_5,
 	world_event: late_world_event_up_1_21_5, chunk: late_chunk_data_up_1_21_5, tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
-	meta: [late_meta_state_up_1_21_5, late_meta_optional_state_up_1_21_5],
 });
 blocks!(b => a, Version::V1_21_5 => Version::V1_21_4 {
 	multi_block: late_multi_block_down_1_21_4,
 	world_event: late_world_event_down_1_21_4, chunk: late_chunk_data_down_1_21_4, tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
-	meta: [late_meta_state_down_1_21_4, late_meta_optional_state_down_1_21_4],
 });
 
 statistics!(a => b, Version::V1_21_4 => Version::V1_21_5 { late_statistics_up_1_21_5 });
@@ -1198,8 +1196,8 @@ fn value_up(v: a::entity_metadata_entry_value::Ty) -> Result<b::entity_metadata_
 		A::OptionalBlockPos(x) => B::OptionalBlockPos(x),
 		A::Direction(x) => B::Direction(x),
 		A::OptionalUuid(x) => B::OptionalUuid(x),
-		A::BlockState(x) => B::BlockState(remap::state(OLD, NEW, x)?),
-		A::OptionalBlockState(x) => B::OptionalBlockState(remap::state(OLD, NEW, x)?),
+		A::BlockState(x) => B::BlockState(BlockState(remap::state(OLD, NEW, x.0)?)),
+		A::OptionalBlockState(x) => B::OptionalBlockState(BlockState(remap::state(OLD, NEW, x.0)?)),
 		A::CompoundTag(x) => B::CompoundTag(x),
 		A::Particle(x) => B::Particle(particle_up(x)?),
 		A::Particles(x) => B::Particles(x.into_iter().map(particle_up).collect::<Result<_>>()?),
@@ -1268,7 +1266,7 @@ pub fn late_metadata_up_1_21_5(
 			(k, 11, A::Int(state)) if MINECARTS.contains(&k) => {
 				match remap::state(OLD, NEW, state)? {
 					0 => continue,
-					s => b::entity_metadata_entry_value::Ty::OptionalBlockState(s),
+					s => b::entity_metadata_entry_value::Ty::OptionalBlockState(BlockState(s)),
 				}
 			}
 			(k, 13, _) if MINECARTS.contains(&k) => continue,
@@ -1522,8 +1520,8 @@ fn value_down(
 		B::OptionalBlockPos(x) => A::OptionalBlockPos(x),
 		B::Direction(x) => A::Direction(x),
 		B::OptionalUuid(x) => A::OptionalUuid(x),
-		B::BlockState(x) => A::BlockState(remap::state(NEW, OLD, x)?),
-		B::OptionalBlockState(x) => A::OptionalBlockState(remap::state(NEW, OLD, x)?),
+		B::BlockState(x) => A::BlockState(BlockState(remap::state(NEW, OLD, x.0)?)),
+		B::OptionalBlockState(x) => A::OptionalBlockState(BlockState(remap::state(NEW, OLD, x.0)?)),
 		B::CompoundTag(x) => A::CompoundTag(x),
 		B::Particle(x) => A::Particle(particle_down(x)?),
 		B::Particles(x) => A::Particles(
@@ -1581,7 +1579,7 @@ pub fn late_metadata_down_1_21_4(
 	for e in p.metadata {
 		let mut key = e.key;
 		let v = match (kind, key, e.value) {
-			(k, 11, B::OptionalBlockState(s)) if MINECARTS.contains(&k) => {
+			(k, 11, B::OptionalBlockState(BlockState(s))) if MINECARTS.contains(&k) => {
 				if s != 0 {
 					out.push(entry(11, A::Int(remap::state(NEW, OLD, s)?)));
 					out.push(entry(13, A::Boolean(true)));

@@ -1,12 +1,10 @@
-use std::sync::OnceLock;
-
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload};
 
 use super::text;
-use crate::custom::ids::{LegacyItem, replaced_item};
+use crate::custom::ids::LegacyItem;
 use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
-use crate::registry::numeric;
+use crate::registry::{older_item, remap_state};
 use crate::session::Session;
 
 type Slot7 = v1_7::slot::Ty;
@@ -14,26 +12,8 @@ type Slot8 = v1_8::slot::Ty;
 
 const MARK: &str = "pds2|1.8";
 
-pub(super) fn block_1_7(id: u16, meta: u8) -> (u16, u8) {
-	numeric::older_block(Version::V1_8, Version::V1_7, id, meta).unwrap_or((0, 0))
-}
-
 pub(super) fn state_1_7(state: u16) -> u16 {
-	static TABLE: OnceLock<Vec<u16>> = OnceLock::new();
-	let table = TABLE.get_or_init(|| {
-		(0..=u16::MAX)
-			.map(|s| {
-				let (id, meta) = block_1_7(s >> 4, (s & 15) as u8);
-				id << 4 | meta as u16
-			})
-			.collect()
-	});
-	table[state as usize]
-}
-
-pub(in crate::custom) fn item_1_7(id: i16, damage: i16) -> Option<(i16, i16)> {
-	let older = numeric::older_item(Version::V1_8, Version::V1_7, id, damage).unwrap_or((1, 0));
-	(older != (id, damage)).then_some(older)
+	remap_state(Version::V1_8, Version::V1_7, state.into()) as u16
 }
 
 fn encoding(e: impl std::fmt::Debug) -> Error {
@@ -77,8 +57,8 @@ pub(super) fn down(v: Slot8) -> Result<Slot7> {
 	let LegacyItem { id, damage } = s.item;
 	let mut tag = s.nbt_data;
 	let mut mark = Vec::new();
-	let older = replaced_item(s.item, Version::V1_7);
-	if older.is_some() {
+	let older = older_item(Version::V1_7, id, damage);
+	if older != (id, damage) {
 		mark.push(Entry::new("id", Payload::Short(id)));
 		mark.push(Entry::new("Damage", Payload::Short(damage)));
 		let c = Entry::root(&mut tag);
@@ -117,7 +97,10 @@ pub(super) fn down(v: Slot8) -> Result<Slot7> {
 	}
 	Ok(Slot7::Default(v1_7::slot_default::Ty {
 		item_count: s.item_count,
-		item: older.unwrap_or(s.item),
+		item: LegacyItem {
+			id: older.0,
+			damage: older.1,
+		},
 		nbt_data: compress(&tag)?,
 	}))
 }
@@ -203,8 +186,8 @@ pub(super) fn flower_pot_1_7(tag: &mut Option<Entry>) {
 	};
 	if let Some(Payload::String(name)) = c.field("Item") {
 		let id = RegistryKey::Item.wire_id(Version::V1_8, name).unwrap_or(0);
-		let id = item_1_7(id as i16, 0).map_or(id as i32, |(i, _)| i as i32);
-		c.put_last("Item", Payload::Int(id));
+		let (id, _) = older_item(Version::V1_7, id as i16, 0);
+		c.put_last("Item", Payload::Int(id.into()));
 	}
 }
 
@@ -291,11 +274,15 @@ mod tests {
 
 	#[test]
 	fn items_without_1_7_ids_are_replaced() {
-		assert_eq!(item_1_7(165, 0), Some((95, 5)));
-		assert_eq!(item_1_7(168, 2), Some((98, 1)));
-		assert_eq!(item_1_7(182, 8), Some((44, 1)));
-		assert_eq!(item_1_7(383, 101), Some((383, 0)));
-		assert_eq!(item_1_7(383, 100), None);
-		assert_eq!(item_1_7(3000, 7), Some((1, 0)));
+		for (id, damage, older) in [
+			(165, 0, (95, 5)),
+			(168, 2, (98, 1)),
+			(182, 8, (44, 1)),
+			(383, 101, (383, 0)),
+			(383, 100, (383, 100)),
+			(3000, 7, (1, 0)),
+		] {
+			assert_eq!(older_item(Version::V1_7, id, damage), older);
+		}
 	}
 }

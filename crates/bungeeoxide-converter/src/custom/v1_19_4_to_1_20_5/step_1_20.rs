@@ -746,22 +746,6 @@ pub(super) use object_data;
 object_data!(trails_object_data_1_19_4_to_1_20, old, OLD, NEW);
 object_data!(trails_object_data_1_20_to_1_19_4, new, NEW, OLD);
 
-pub fn trails_set_cooldown_1_19_4_to_1_20(
-	mut p: old::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Client>> {
-	p.item_id = item(OLD, NEW, p.item_id)?;
-	Ok(vec![Client::SetCooldown(p)])
-}
-
-pub fn trails_set_cooldown_1_20_to_1_19_4(
-	mut p: new::play_to_client_packet_set_cooldown::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	p.item_id = item(NEW, OLD, p.item_id)?;
-	Ok(vec![ClientOld::SetCooldown(p)])
-}
-
 pub(super) fn sound_holder(
 	from: Version,
 	to: Version,

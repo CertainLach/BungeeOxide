@@ -2,9 +2,9 @@ use super::chunk::{self, Shape};
 use super::ids;
 use super::{
 	Kind, MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, mid_meta_item, older,
-	state, world_event_data,
+	older_id, state, world_event_data,
 };
-use crate::custom::ids::{LegacyItem, undamaged_item};
+use crate::custom::ids::LegacyItem;
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_3_2, v1_4_2, v1_4_5, v1_4_7, v1_5_1};
 use crate::pds::convert::Result;
@@ -122,7 +122,7 @@ pub fn prenetty_named_entity_spawn_1_3_2_down(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: undamaged_item(p.item, Version::V1_4_2, Version::V1_3_2, cx)?,
+			current_item: older_id(p.current_item, Version::V1_3_2),
 			metadata: meta_1_3_2(p.metadata),
 		},
 	)])

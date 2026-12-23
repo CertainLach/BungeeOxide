@@ -18,7 +18,6 @@ namespace(play) {
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_19_4_to_1_20), down: custom(trails_tile_entity_data_1_20_to_1_19_4));
 			converted(world_event, up: custom(trails_world_event_1_19_4_to_1_20), down: custom(trails_world_event_1_20_to_1_19_4));
 			converted(world_particles, up: custom(trails_world_particles_1_19_4_to_1_20), down: custom(trails_world_particles_1_20_to_1_19_4));
-			converted(set_cooldown, up: custom(trails_set_cooldown_1_19_4_to_1_20), down: custom(trails_set_cooldown_1_20_to_1_19_4));
 			converted(sound_effect, up: custom(trails_sound_effect_1_19_4_to_1_20), down: custom(trails_sound_effect_1_20_to_1_19_4));
 			converted(entity_sound_effect, up: custom(trails_entity_sound_effect_1_19_4_to_1_20), down: custom(trails_entity_sound_effect_1_20_to_1_19_4));
 			converted(tags, up: custom(trails_tags_1_19_4_to_1_20), down: custom(trails_tags_1_20_to_1_19_4));

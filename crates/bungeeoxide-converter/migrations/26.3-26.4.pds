@@ -113,8 +113,6 @@ updated(command_node) {
 updated(entityMetadataEntry) {
 	converted(key, up: custom(late_meta_key_up_26_4), down: custom(late_meta_key_down_26_3));
 	updated(value) {
-		converted(block_state, up: custom(late_meta_state_up_26_4), down: custom(late_meta_state_down_26_3));
-		converted(optional_block_state, up: custom(late_meta_optional_state_up_26_4), down: custom(late_meta_optional_state_down_26_3));
 	};
 };
 

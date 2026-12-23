@@ -17,6 +17,20 @@ import(
 	union,
 );
 
+def(LegacyItemId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(LegacyBlockId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(LegacyBlock) {
 	derive(Copy, Eq, Hash);
 }
@@ -427,9 +441,7 @@ namespace(play) {
 
 			field(byte2) => u8;
 
-			virtual_field(blockId, value: varint(./block/id)) => varint;
-
-			computed_field(block, value: (id: u16(./blockId), metadata: 0)) => LegacyBlock;
+			field(blockId) => LegacyBlockId;
 		};
 
 		def(packet_block_break_animation) => container {
@@ -994,9 +1006,7 @@ namespace(play) {
 		};
 
 		def(packet_set_cooldown) => container {
-			virtual_field(itemID, value: varint(./item/id)) => varint;
-
-			computed_field(item, value: (id: i16(./itemID), damage: 0)) => LegacyItem;
+			field(itemID) => LegacyItemId;
 
 			field(cooldownTicks) => varint;
 		};

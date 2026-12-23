@@ -1,8 +1,8 @@
 use super::chunk::{self, Old, Shape};
 use super::heights;
 use super::ids;
-use super::{Kind, entities, legacy_slot, older};
-use crate::custom::ids::{LegacyBlock, older_block, undamaged_item};
+use super::{Kind, entities, legacy_slot, older, older_block, older_id};
+use crate::custom::ids::LegacyBlock;
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3};
 use crate::pds::convert::Result;
@@ -97,7 +97,7 @@ pub fn prenetty_named_entity_spawn_1_1(
 	mut p: v1_1::play_to_client_packet_named_entity_spawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<v1_1::play_to_client_packet::Ty>> {
-	p.item = undamaged_item(p.item, Version::V1_2_3, Version::V1_1, cx)?;
+	p.current_item = older_id(p.current_item, Version::V1_1);
 	heights::spawned(
 		cx,
 		p.entity_id,

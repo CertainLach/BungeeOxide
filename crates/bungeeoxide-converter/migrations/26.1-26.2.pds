@@ -68,7 +68,6 @@ updated(SlotComponent) {
 		};
 	};
 	converted(repairable, up: custom(late_repairable_up_26_2), down: custom(late_repairable_down_26_1));
-	converted(pot_decorations, up: custom(late_pots_up_26_2), down: custom(late_pots_down_26_1));
 	updated(tooltip_display) {
 		converted(hiddenComponents, up: custom(late_hidden_up_26_2), down: custom(late_hidden_down_26_1));
 	};
@@ -81,8 +80,6 @@ updated(SlotComponentType) {
 updated(entityMetadataEntry) {
 	converted(key, up: custom(late_meta_key_up_26_2), down: custom(late_meta_key_down_26_1));
 	updated(value) {
-		converted(block_state, up: custom(late_meta_state_up_26_2), down: custom(late_meta_state_down_26_1));
-		converted(optional_block_state, up: custom(late_meta_optional_state_up_26_2), down: custom(late_meta_optional_state_down_26_1));
 		converted(optional_unsigned_int, up: custom(late_meta_target_up_26_2));
 	};
 };

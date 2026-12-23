@@ -5,17 +5,12 @@ pub(super) mod text;
 
 use std::collections::{HashMap, HashSet};
 
-use crate::custom::ids::{LegacyItem, undamaged_item};
+use crate::custom::ids::{LegacyItem, LegacyItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
 use crate::pds::convert::Result;
 use crate::pds::{Input, Output};
+use crate::registry::older_item;
 use crate::session::{Kind, Session};
-
-pub(super) use item::item_1_7 as older_item;
-
-pub(super) fn older_block(id: u16, metadata: u8, _to: Version) -> (u16, u8) {
-	item::block_1_7(id, metadata)
-}
 
 pub use item::{legacy_slot_1_8, slot_1_7};
 
@@ -61,10 +56,6 @@ struct Legacy {
 
 fn state(cx: &mut Session) -> &mut Legacy {
 	cx.state::<Legacy>()
-}
-
-pub(crate) fn raw_state_1_7(state: u32) -> u32 {
-	item::state_1_7(state as u16).into()
 }
 
 fn uuid_string(u: u128) -> String {
@@ -327,7 +318,7 @@ pub fn world_particles_1_7(
 				d.first().copied().unwrap_or(1) as i16,
 				d.get(1).copied().unwrap_or(0) as i16,
 			);
-			let (id, damage) = item::item_1_7(id, damage).unwrap_or((id, damage));
+			let (id, damage) = older_item(Version::V1_7, id, damage);
 			format!("iconcrack_{id}_{damage}")
 		}
 		D::V37(d) => block("blockcrack", d),
@@ -616,7 +607,7 @@ pub fn named_entity_spawn_1_7(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: undamaged_item(p.item, Version::V1_8, Version::V1_7, cx)?,
+			current_item: LegacyItemId(older_item(Version::V1_7, p.current_item.0, 0).0),
 			metadata: meta::down(Kind::Player, p.metadata)?,
 		},
 	)])
@@ -655,7 +646,7 @@ pub fn legacy_named_entity_spawn_1_8(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: p.item,
+			current_item: p.current_item,
 			metadata: meta::up(Kind::Player, p.metadata)?,
 		},
 	));

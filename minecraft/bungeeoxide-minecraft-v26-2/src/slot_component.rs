@@ -88,7 +88,7 @@ pub enum SlotComponent {
 	NoteBlockSound(String),
 	BannerPatterns(Vec<::bungeeoxide_minecraft_v1_20_5::BannerPatternLayer>),
 	BaseColor(::bungeeoxide_minecraft_v26_1::DyeColor),
-	PotDecorations(Vec<::bungeeoxide_minecraft_root::Varint>),
+	PotDecorations(Vec<::bungeeoxide_minecraft_v1_13::ItemId>),
 	Container(Vec<Option<super::ItemStackTemplate>>),
 	BlockState(Vec<super::SlotComponentBlockStateValue>),
 	Bees(Vec<super::SlotComponentBeesValue>),
@@ -546,7 +546,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_v26_1::dye_color::serialize_bytes(__v, output)
 		}
 		Ty::PotDecorations(__v) => {
-			::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(__v, output)
 		}
 		Ty::Container(__v) => {
 			super::item_stack_template_option_array_inline_varint::serialize_bytes(__v, output)
@@ -836,7 +836,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v26_1::dye_color::deserialize_bytes(input)?,
 		)),
 		74_i32 => Ok(Ty::PotDecorations(
-			::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		75_i32 => Ok(Ty::Container(
 			super::item_stack_template_option_array_inline_varint::deserialize_bytes(input)?,
@@ -1066,7 +1066,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			}
 			Ty::BaseColor(__v) => ::bungeeoxide_minecraft_v26_1::dye_color::size_of_bytes(__v),
 			Ty::PotDecorations(__v) => {
-				::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::Container(__v) => {
 				super::item_stack_template_option_array_inline_varint::size_of_bytes(__v)

@@ -1,5 +1,5 @@
+use super::strip;
 use super::synced::vanilla;
-use super::{remap_state, strip};
 use crate::generated::convert::{Registry as Generated, RegistryKey, Version};
 use bungeeoxide_nbt::Tag;
 use std::collections::HashMap;
@@ -86,10 +86,9 @@ impl Registries {
 		Some(value)
 	}
 
-	pub fn remap(&self, registry: &str, from: Version, to: Version, id: i32) -> Option<i32> {
-		if let Some(key) = RegistryKey::of(strip(registry))
-			&& let (Some(old), Some(new)) = (key.list(from), key.list(to))
-		{
+	pub fn remap(&self, key: RegistryKey, from: Version, to: Version, id: i32) -> Option<i32> {
+		let registry = key.name();
+		if let (Some(old), Some(new)) = (key.list(from), key.list(to)) {
 			if !self.learned(from, registry) && !self.learned(to, registry) {
 				let found = key.remap(from, to, u32::try_from(id).ok()?);
 				if let Some(id) = found {
@@ -105,8 +104,31 @@ impl Registries {
 		self.id(to, registry, self.name(from, registry, id)?)
 	}
 
-	pub fn remap_state(&self, from: Version, to: Version, id: i32) -> i32 {
-		remap_state(from, to, id.max(0) as u32) as i32
+	pub fn remap_state(
+		&self,
+		key: RegistryKey,
+		from: Version,
+		to: Version,
+		state: i32,
+	) -> Option<i32> {
+		key.remap_state(from, to, u32::try_from(state).ok()?)
+			.map(|state| state as i32)
+	}
+
+	pub fn remap_metadata(
+		&self,
+		key: RegistryKey,
+		from: Version,
+		to: Version,
+		id: i32,
+		metadata: i32,
+	) -> Option<(i32, i32)> {
+		let metadata = match key {
+			RegistryKey::Block => metadata & 15,
+			_ => metadata,
+		};
+		key.remap_metadata(from, to, u32::try_from(id).ok()?, metadata as u16)
+			.map(|(id, metadata)| (id as i32, metadata.into()))
 	}
 }
 
@@ -164,10 +186,13 @@ mod tests {
 		let (old, new) = (Version::V1_21_9, Version::V1_21_11);
 		assert_ne!(id(old, "mending"), id(new, "mending"));
 		assert_eq!(
-			r.remap("enchantment", new, old, id(new, "mending")),
+			r.remap(RegistryKey::Enchantment, new, old, id(new, "mending")),
 			Some(id(old, "mending"))
 		);
-		assert_eq!(r.remap("enchantment", new, old, id(new, "lunge")), None);
+		assert_eq!(
+			r.remap(RegistryKey::Enchantment, new, old, id(new, "lunge")),
+			None
+		);
 	}
 
 	#[test]
@@ -175,10 +200,22 @@ mod tests {
 		let mut r = Registries::default();
 		r.learn(NEW, "jukebox_song", list(&["a:one", "b:two", "13"]));
 		r.learn(OLD, "jukebox_song", list(&["13", "a:one"]));
-		assert_eq!(r.remap("jukebox_song", NEW, OLD, 0), Some(1));
-		assert_eq!(r.remap("jukebox_song", NEW, OLD, 2), Some(0));
-		assert_eq!(r.remap("jukebox_song", NEW, OLD, 1), None);
-		assert_eq!(r.remap("jukebox_song", NEW, OLD, 9), None);
+		assert_eq!(r.remap(RegistryKey::JukeboxSong, NEW, OLD, 0), Some(1));
+		assert_eq!(r.remap(RegistryKey::JukeboxSong, NEW, OLD, 2), Some(0));
+		assert_eq!(r.remap(RegistryKey::JukeboxSong, NEW, OLD, 1), None);
+		assert_eq!(r.remap(RegistryKey::JukeboxSong, NEW, OLD, 9), None);
+	}
+
+	#[test]
+	fn effects_follow_the_registry() {
+		let r = Registries::default();
+		for (from, id, to, shown) in [
+			(Version::V1_9, 24, Version::V1_8, None),
+			(Version::V1_19, 33, Version::V1_18_2, Some(15)),
+			(Version::V1_20, 1, Version::V1_20_2, Some(0)),
+		] {
+			assert_eq!(r.remap(RegistryKey::MobEffect, from, to, id), shown);
+		}
 	}
 
 	#[test]
@@ -186,10 +223,7 @@ mod tests {
 		let r = Registries::default();
 		for key in [RegistryKey::Item, RegistryKey::EntityType] {
 			for id in 0..key.list(NEW).unwrap().len() as i32 {
-				assert_eq!(
-					r.remap(key.name(), NEW, OLD, id),
-					key.remap_id(NEW, OLD, id)
-				);
+				assert_eq!(r.remap(key, NEW, OLD, id), key.remap_id(NEW, OLD, id));
 			}
 		}
 	}
@@ -210,12 +244,14 @@ mod tests {
 		};
 		r.learn(NEW, "item", extended(NEW));
 		r.learn(OLD, "item", extended(OLD));
-		assert_eq!(r.remap("item", NEW, OLD, 0), Some(0));
+		assert_eq!(r.remap(RegistryKey::Item, NEW, OLD, 0), Some(0));
 		let plain = Registries::default();
 		for id in 0..vanilla(NEW).count() as i32 {
 			assert_eq!(
-				r.remap("item", NEW, OLD, id + 1),
-				plain.remap("item", NEW, OLD, id).map(|id| id + 1)
+				r.remap(RegistryKey::Item, NEW, OLD, id + 1),
+				plain
+					.remap(RegistryKey::Item, NEW, OLD, id)
+					.map(|id| id + 1)
 			);
 		}
 	}

@@ -5,8 +5,8 @@ use flate2::Compression;
 use flate2::read::ZlibDecoder;
 use flate2::write::ZlibEncoder;
 
-use super::ids;
 use crate::pds::convert::{Error, Result, unconvertible};
+use crate::registry;
 
 pub const BLOCKS: usize = 4096;
 pub const HALF: usize = 2048;
@@ -81,14 +81,14 @@ pub fn remap(data: &mut [u8], shape: Shape, to: Version) -> Result<()> {
 	shape.check(data)?;
 	let n = shape.sections();
 	let needs: Vec<bool> = (0..256u16)
-		.map(|id| ids::block(id, 0, to).0 != id)
+		.map(|id| registry::older_block(to, id, 0).0 != id)
 		.collect();
 	let (blocks, rest) = data.split_at_mut(n * BLOCKS);
 	let metas = &mut rest[..n * HALF];
 	for i in 0..blocks.len() {
 		let id = blocks[i];
 		if needs[id as usize] {
-			let (nid, nmeta) = ids::block(id as u16, nibble(metas, i), to);
+			let (nid, nmeta) = registry::older_block(to, id as u16, nibble(metas, i));
 			blocks[i] = nid as u8;
 			set_nibble(metas, i, nmeta);
 		}
@@ -191,7 +191,7 @@ pub fn old_full(chunk_x: i32, chunk_z: i32, data: &[u8], shape: Shape, to: Versi
 			let (x, z, y) = (i & 15, i >> 4 & 15, s * 16 + (i >> 8));
 			let o = old_index(x, y, z);
 			let j = k * BLOCKS + i;
-			let (id, m) = ids::block(ids[j] as u16, nibble(meta, j), to);
+			let (id, m) = registry::older_block(to, ids[j] as u16, nibble(meta, j));
 			blocks[o] = id as u8;
 			set_nibble(&mut metas, o, m);
 			set_nibble(&mut block_light, o, nibble(light, j));
@@ -245,7 +245,7 @@ pub fn old_sections(
 			let (x, z, y) = (i & 15, i >> 4 & 15, i >> 8);
 			let o = x << 8 | z << 4 | y;
 			let j = k * BLOCKS + i;
-			let (id, m) = ids::block(ids[j] as u16, nibble(meta, j), to);
+			let (id, m) = registry::older_block(to, ids[j] as u16, nibble(meta, j));
 			blocks[o] = id as u8;
 			set_nibble(&mut metas, o, m);
 			set_nibble(&mut block_light, o, nibble(light, j));

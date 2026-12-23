@@ -30,12 +30,10 @@ items!(b => a, Version::V26_3 => Version::V26_2 {
 blocks!(a => b, Version::V26_2 => Version::V26_3 {
 	multi_block: late_multi_block_up_26_3,
 	world_event: late_world_event_data_up_26_3, chunk: late_chunk_up_26_3, tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
-	meta: [late_meta_state_up_26_3, late_meta_optional_state_up_26_3],
 });
 blocks!(b => a, Version::V26_3 => Version::V26_2 {
 	multi_block: late_multi_block_down_26_2,
 	world_event: late_world_event_data_down_26_2, chunk: late_chunk_down_26_2, tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
-	meta: [late_meta_state_down_26_2, late_meta_optional_state_down_26_2],
 });
 
 entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
@@ -197,8 +195,8 @@ fn pot(id: i32) -> Option<b::item_stack_template::Ty> {
 	})
 }
 
-pub fn late_pots_up_26_3(v: Vec<i32>, _cx: &mut Session) -> Result<b::slot_component::Ty> {
-	let side = |i: usize| v.get(i).copied().and_then(pot);
+pub fn late_pots_up_26_3(v: Vec<ItemId>, _cx: &mut Session) -> Result<b::slot_component::Ty> {
+	let side = |i: usize| v.get(i).and_then(|item| pot(item.0));
 	Ok(b::slot_component::Ty::PotDecorations(
 		b::slot_component_pot_decorations::Ty {
 			back: side(0),
@@ -216,10 +214,11 @@ pub fn late_pots_down_26_2(
 	let brick = RegistryKey::Item
 		.id_of(Version::V26_2, "brick")
 		.unwrap_or(0);
-	let side = |t: Option<b::item_stack_template::Ty>| -> Result<i32> {
-		t.map_or(Ok(brick), |t| {
+	let side = |t: Option<b::item_stack_template::Ty>| -> Result<ItemId> {
+		let id = t.map_or(Ok(brick), |t| {
 			remap::item(Version::V26_3, Version::V26_2, t.item_id.0)
-		})
+		})?;
+		Ok(ItemId(id))
 	};
 	Ok(a::slot_component::Ty::PotDecorations(vec![
 		side(v.back)?,

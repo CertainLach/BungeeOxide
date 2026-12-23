@@ -1,11 +1,10 @@
 use super::c::{remap_bulk, remap_single};
-use super::ids;
 use super::tables::{SOUNDS_1_4_2, SOUNDS_1_6_1, SOUNDS_1_7, STATS_1_7};
 use super::text;
-use super::{falling_block, state, world_event_data};
-use crate::custom::ids::undamaged_item;
+use super::{falling_block, older_id, state, world_event_data};
 use crate::generated::convert::{Root, Version, v1_6_4, v1_7};
 use crate::pds::convert::Result;
+use crate::registry;
 use crate::session::Session;
 
 type Client164 = v1_6_4::play_to_client_packet::Ty;
@@ -547,7 +546,7 @@ pub fn prenetty_named_entity_spawn_1_7(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: p.item,
+			current_item: p.current_item,
 			metadata: metadata_up(p.metadata),
 		},
 	)])
@@ -567,7 +566,7 @@ pub fn prenetty_named_entity_spawn_1_6_4(
 			z: p.z,
 			yaw: p.yaw,
 			pitch: p.pitch,
-			item: undamaged_item(p.item, Version::V1_7, TO, cx)?,
+			current_item: older_id(p.current_item, TO),
 			metadata: metadata_down(p.metadata),
 		},
 	)])
@@ -707,7 +706,7 @@ fn particle(name: &str, up: bool) -> String {
 	if !up && parts.len() == 3 && (parts[0] == "blockcrack" || parts[0] == "blockdust") {
 		parts[0] = "tilecrack".to_owned();
 		if let (Ok(id), Ok(meta)) = (parts[1].parse::<u16>(), parts[2].parse::<u8>()) {
-			let (id, meta) = ids::block(id, meta, TO);
+			let (id, meta) = registry::older_block(TO, id, meta);
 			parts[1] = id.to_string();
 			parts[2] = meta.to_string();
 		}

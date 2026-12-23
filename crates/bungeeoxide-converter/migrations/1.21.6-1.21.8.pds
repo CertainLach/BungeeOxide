@@ -8,7 +8,6 @@ updated(ItemBlockPredicate) {
 
 updated(SlotComponent) {
 	converted(repairable, up: custom(late_repairable_up_1_21_8), down: custom(late_repairable_down_1_21_6));
-	converted(pot_decorations, up: custom(late_pots_up_1_21_8), down: custom(late_pots_down_1_21_6));
 };
 
 namespace(configuration) {

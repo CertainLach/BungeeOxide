@@ -441,14 +441,6 @@ pub fn nether_world_event_1_16_1(v: WorldEvent, _cx: &mut Session) -> Result<Wor
 	world_event(v, TO, FROM)
 }
 
-pub fn nether_set_cooldown_up_1_16_2(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {
-	cooldown(v, FROM, TO)
-}
-
-pub fn nether_set_cooldown_1_16_1(v: Cooldown, _cx: &mut Session) -> Result<Cooldown> {
-	cooldown(v, TO, FROM)
-}
-
 pub fn nether_tags_up_1_16_2(v: Tags, _cx: &mut Session) -> Result<Tags> {
 	Ok(all_tags(
 		v,

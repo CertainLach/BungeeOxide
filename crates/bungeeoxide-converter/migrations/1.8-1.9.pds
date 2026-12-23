@@ -83,7 +83,7 @@ namespace(play) {
 			converted(x, up: f64(./x) / 32.0);
 			converted(y, up: f64(./y) / 32.0);
 			converted(z, up: f64(./z) / 32.0);
-			removed(item, down: (id: 0, damage: 0));
+			removed(currentItem, down: 0);
 			converted(metadata, up: custom(player_metadata_1_9));
 		};
 

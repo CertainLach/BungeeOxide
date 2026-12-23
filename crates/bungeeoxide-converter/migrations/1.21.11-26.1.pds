@@ -69,7 +69,6 @@ updated(SlotComponent) {
 		};
 	};
 	converted(repairable, up: custom(late_repairable_up_26_1), down: custom(late_repairable_down_1_21_11));
-	converted(pot_decorations, up: custom(late_pots_up_26_1), down: custom(late_pots_down_1_21_11));
 	updated(tooltip_display) {
 		converted(hiddenComponents, up: custom(late_hidden_up_26_1), down: custom(late_hidden_down_1_21_11));
 	};
@@ -91,8 +90,6 @@ updated(entityMetadataEntry) {
 		added(chicken_sound_variant, down: drop);
 		added(cow_sound_variant, down: drop);
 		added(pig_sound_variant, down: drop);
-		converted(block_state, up: custom(late_meta_state_up_26_1), down: custom(late_meta_state_down_1_21_11));
-		converted(optional_block_state, up: custom(late_meta_optional_state_up_26_1), down: custom(late_meta_optional_state_down_1_21_11));
 	};
 };
 
