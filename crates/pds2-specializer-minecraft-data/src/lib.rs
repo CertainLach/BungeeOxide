@@ -3,6 +3,7 @@ use pds2_specializer_bytes::Bytes;
 use pds2_specializer_protodef::UpgradeRegistry;
 
 mod chunks;
+mod metadata;
 pub mod migrations;
 pub mod named;
 pub mod registries;
@@ -17,7 +18,7 @@ use upgraders::{AnonOptionalNbt, AnonymousNbt, EntityMetadataLoop, LpVec3, Opaqu
 fn register_facets(reg: &mut Facets) {
 	chunks::register(reg);
 
-	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop");
+	pds2_specializer_generic::register_terminated(reg, "entityMetadataLoop", metadata::keys);
 
 	reg.register_struct_lowering("topBitSetTerminatedArray", TopBitSetTerminatedArray);
 	reg.register_rust_functions::<Bytes>("topBitSetTerminatedArray", TopBitSetTerminatedArray);
