@@ -204,6 +204,16 @@ fn texts_are_objects_before_1_12() {
 	);
 }
 
+#[test]
+fn hovered_entities_of_old_servers_have_valid_types() {
+	let message = r#"{"text":"a","extra":[{"text":"b","hoverEvent":{"action":"show_entity","value":"{name:\"Wither\",id:\"1\",type:\"WitherBoss\"}"}}]}"#;
+	let kick = v1_8::play_to_client_packet::Ty::KickDisconnect(message.to_owned());
+	let out = run!(PlayToClient, v1_8 V1_8 => v1_20_3 V1_20_3, play_to_client_packet, kick, &mut Session::new());
+	let out = format!("{out:?}");
+	assert!(out.contains("minecraft:wither"), "{out}");
+	assert!(!out.contains("WitherBoss"));
+}
+
 fn registry_id(version: Version, name: &str) -> i32 {
 	use bungeeoxide_converter::generated::convert::RegistryKey;
 	RegistryKey::BlockEntityType.id_of(version, name).unwrap()

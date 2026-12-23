@@ -60,6 +60,60 @@ fn hover(p: &mut Payload, up: bool) {
 	}
 }
 
+pub fn entity_names(p: &mut Payload) {
+	match p {
+		Payload::Compound(c) => {
+			for e in c.iter_mut() {
+				if e.name == "hoverEvent" {
+					entity_name(&mut e.value);
+				}
+				entity_names(&mut e.value);
+			}
+		}
+		Payload::List(List {
+			items: ListItems::Compound(list),
+			..
+		}) => {
+			for e in list.iter_mut().flatten() {
+				if e.name == "hoverEvent" {
+					entity_name(&mut e.value);
+				}
+				entity_names(&mut e.value);
+			}
+		}
+		_ => {}
+	}
+}
+
+fn entity_name(hover: &mut Payload) {
+	if hover.field("action").and_then(Payload::as_str) != Some("show_entity") {
+		return;
+	}
+	let Some(c) = hover.as_compound_mut() else {
+		return;
+	};
+	let Some(mut value) = c.field_mut("value") else {
+		return;
+	};
+	let Some(text) = value.as_str() else { return };
+	let Some(name) = snbt::parse(text)
+		.and_then(|entity| Some(entity.field("type")?.as_str()?.to_owned()))
+		.filter(|name| name.contains(|c: char| c.is_ascii_uppercase()))
+	else {
+		return;
+	};
+	let new = RegistryKey::EntityType
+		.wire_id(Version::V1_10, &name)
+		.and_then(|id| RegistryKey::EntityType.remap(Version::V1_10, OLD, id))
+		.and_then(|id| RegistryKey::EntityType.list(OLD)?.name(id))
+		.unwrap_or("pig");
+	let text = text.replace(
+		&format!("type:\"{name}\""),
+		&format!("type:\"minecraft:{new}\""),
+	);
+	*value = Payload::String(text);
+}
+
 fn rename(id: &str, up: bool) -> String {
 	let name = id.strip_prefix("minecraft:").unwrap_or(id);
 	let (from, to) = if up { (OLD, NEW) } else { (NEW, OLD) };
