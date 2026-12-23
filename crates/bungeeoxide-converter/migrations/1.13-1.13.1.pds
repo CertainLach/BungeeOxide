@@ -6,8 +6,11 @@ namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			converted(statistics, up: custom(flattening_statistic_ids_1_13_1), down: custom(flattening_statistic_ids_1_13));
-			converted(entity_destroy, up: custom(flattening_forget_entities_1_13_1), down: custom(flattening_forget_entities_1_13));
-			converted(respawn, up: custom(flattening_dimension_change_1_13_1), down: custom(flattening_dimension_change_1_13));
+			hooked(entity_destroy, up: custom(flattening_forget_entities), down: custom(flattening_forget_entities));
+		};
+
+		updated(packet_respawn) {
+			hooked(dimension, up: custom(flattening_dimension_change), down: custom(flattening_dimension_change));
 		};
 
 		updated(packet_declare_commands, down: custom(flattening_declare_commands_1_13));
@@ -18,7 +21,7 @@ namespace(play) {
 
 		updated(packet_world_event) {
 			converted(data, up: custom(flattening_event_data_1_13_1), down: custom(flattening_event_data_1_13));
-			converted(location, down: custom(flattening_event_location_1_13));
+			converted(location, down: match(./effectId) { 2000 => match(./data) { 0 => (x: ./location/x, y: ./location/y - 1, z: ./location/z); 1 => (x: ./location/x, y: ./location/y + 1, z: ./location/z); _ => ./location; }; _ => ./location; });
 		};
 
 		updated(packet_spawn_entity) {
@@ -44,9 +47,9 @@ namespace(play) {
 		updated(packet_boss_bar) {
 			updated(action) {
 				updated(v0) {
-					converted(flags, up: custom(flattening_boss_bar_flags_1_13_1), down: custom(flattening_boss_bar_flags_1_13));
+					converted(flags, up: match(bool(./flags / 2 % 4 == 1)) { true => ./flags + 4; false => ./flags; }, down: match(bool(./flags / 2 % 4 == 2)) { true => ./flags + 2; false => ./flags; });
 				};
-				converted(v5, up: custom(flattening_boss_bar_update_1_13_1), down: custom(flattening_boss_bar_update_1_13));
+				converted(v5, up: match(bool(self / 2 % 4 == 1)) { true => self + 4; false => self; }, down: match(bool(self / 2 % 4 == 2)) { true => self + 2; false => self; });
 			};
 		};
 

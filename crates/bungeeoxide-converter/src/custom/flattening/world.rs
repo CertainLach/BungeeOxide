@@ -4,7 +4,7 @@ use super::blocks::{
 };
 use super::items::{item_down, item_up, legacy_item, legacy_of_item, slot_earlier, slot_later};
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
 use crate::session::Session;
 
@@ -236,18 +236,6 @@ pub fn flattening_event_data_1_13(src: &Event, _cx: &mut Session) -> Result<i32>
 	})
 }
 
-pub fn flattening_event_location_1_13(src: &Event, _cx: &mut Session) -> Result<b::position::Ty> {
-	let mut at = src.location.clone();
-	if src.effect_id == 2000 {
-		match src.data {
-			0 => at.y -= 1,
-			1 => at.y += 1,
-			_ => {}
-		}
-	}
-	Ok(at)
-}
-
 fn sound_up(name: &str) -> String {
 	RegistryKey::SoundEvent
 		.translate(OLD, FLAT, name)
@@ -272,32 +260,17 @@ pub(super) fn sound_name_down(name: &str) -> String {
 	sound_down(name)
 }
 
-pub fn flattening_sound_name_1_13(
-	src: &a::play_to_client_packet_named_sound_effect::Ty,
+pub fn flattening_sound_name(
+	name: &mut String,
+	from: Version,
+	to: Version,
 	_cx: &mut Session,
-) -> Result<String> {
-	Ok(sound_up(&src.sound_name))
-}
-
-pub fn flattening_sound_name_1_12_2(
-	src: &b::play_to_client_packet_named_sound_effect::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Ok(sound_down(&src.sound_name))
-}
-
-pub fn flattening_effect_flags_1_13(
-	src: &a::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(src.hide_particles | 4)
-}
-
-pub fn flattening_effect_flags_1_12_2(
-	src: &b::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<i8> {
-	Ok(src.hide_particles & 3)
+) -> Result<()> {
+	*name = match from < to {
+		true => sound_up(name),
+		false => sound_down(name),
+	};
+	Ok(())
 }
 
 fn enchantment(
@@ -386,19 +359,6 @@ pub fn flattening_painting_1_12_2(
 		.copied()
 		.unwrap_or("Kebab")
 		.to_owned())
-}
-
-pub fn flattening_map_icon_1_13(
-	v: a::play_to_client_packet_map_icons_items::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_map_icons_items::Ty> {
-	Ok(b::play_to_client_packet_map_icons_items::Ty {
-		r#type: (v.direction_and_type as u8 >> 4) as i32,
-		x: v.x,
-		z: v.z,
-		direction: v.direction_and_type as u8 & 15,
-		display_name: None,
-	})
 }
 
 pub fn flattening_map_icon_1_12_2(

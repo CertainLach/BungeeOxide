@@ -2,7 +2,7 @@ use super::blocks::{block_earlier, block_later, item_earlier, item_later};
 use super::entities::forget_later;
 use super::items::slot_earlier;
 use super::text::legacy_title;
-use crate::generated::convert::{v1_13 as b, v1_13_1 as c};
+use crate::generated::convert::{Version, v1_13 as b, v1_13_1 as c};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
@@ -51,44 +51,6 @@ pub fn flattening_tag_ids_1_13(
 	_cx: &mut Session,
 ) -> Result<b::play_to_client_packet_tags::Ty> {
 	Ok(retag(p, block_earlier, item_earlier))
-}
-
-fn fog(flags: u8) -> u8 {
-	if flags & 2 != 0 { flags | 4 } else { flags }
-}
-
-pub fn flattening_boss_bar_flags_1_13_1(
-	src: &b::play_to_client_packet_boss_bar_action_v0::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(fog(src.flags))
-}
-
-fn dragon(flags: u8) -> u8 {
-	if flags & 4 != 0 { flags | 2 } else { flags }
-}
-
-pub fn flattening_boss_bar_flags_1_13(
-	src: &c::play_to_client_packet_boss_bar_action_v0::Ty,
-	_cx: &mut Session,
-) -> Result<u8> {
-	Ok(dragon(src.flags))
-}
-
-pub fn flattening_boss_bar_update_1_13_1(
-	flags: u8,
-	_cx: &mut Session,
-) -> Result<c::play_to_client_packet_boss_bar_action::Ty> {
-	Ok(c::play_to_client_packet_boss_bar_action::Ty::V5(fog(flags)))
-}
-
-pub fn flattening_boss_bar_update_1_13(
-	flags: u8,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_boss_bar_action::Ty> {
-	Ok(b::play_to_client_packet_boss_bar_action::Ty::V5(dragon(
-		flags,
-	)))
 }
 
 pub fn flattening_window_title_1_13(
@@ -189,20 +151,14 @@ fn dimension_change(cx: &mut Session, dimension: i32) {
 	}
 }
 
-pub fn flattening_dimension_change_1_13_1(
-	p: b::play_to_client_packet_respawn::Ty,
+pub fn flattening_dimension_change(
+	dimension: &mut i32,
+	_from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<Vec<c::play_to_client_packet::Ty>> {
-	dimension_change(cx, p.dimension);
-	Ok(vec![c::play_to_client_packet::Ty::Respawn(p)])
-}
-
-pub fn flattening_dimension_change_1_13(
-	p: c::play_to_client_packet_respawn::Ty,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	dimension_change(cx, p.dimension);
-	Ok(vec![b::play_to_client_packet::Ty::Respawn(p)])
+) -> Result<()> {
+	dimension_change(cx, *dimension);
+	Ok(())
 }
 
 pub fn flattening_edit_book_hand_1_13(

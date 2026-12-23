@@ -21,7 +21,7 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet) {
-			converted(resource_pack_receive, up: custom(resource_pack_receive_1_10), down: custom(resource_pack_receive_1_9_4));
+			converted(resource_pack_receive, up: ./result, down: (hash: "", result: self));
 		};
 	};
 };

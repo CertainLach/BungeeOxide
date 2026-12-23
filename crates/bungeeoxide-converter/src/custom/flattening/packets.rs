@@ -2156,44 +2156,11 @@ pub fn flattening_ghost_recipe_1_12_2(
 	recipe_down(&src.recipe).ok_or(Error::Dropped)
 }
 
-pub fn flattening_recipe_request_1_13(
-	_src: &a::play_to_server_packet_craft_recipe_request::Ty,
-	_cx: &mut Session,
-) -> Result<String> {
-	Err(Error::Dropped)
-}
-
 pub fn flattening_recipe_request_1_12_2(
 	src: &b::play_to_server_packet_craft_recipe_request::Ty,
 	_cx: &mut Session,
 ) -> Result<i32> {
 	recipe_down(&src.recipe).ok_or(Error::Dropped)
-}
-
-pub fn flattening_recipe_seen_1_13(
-	_id: i32,
-	_cx: &mut Session,
-) -> Result<b::play_to_server_packet_crafting_book_data::Ty> {
-	Err(Error::Dropped)
-}
-
-pub fn flattening_book_settings_1_13(
-	_v: a::play_to_server_packet_crafting_book_data_v1::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_server_packet_crafting_book_data::Ty> {
-	Err(Error::Dropped)
-}
-
-pub fn flattening_book_settings_1_12_2(
-	v: b::play_to_server_packet_crafting_book_data_v1::Ty,
-	_cx: &mut Session,
-) -> Result<a::play_to_server_packet_crafting_book_data::Ty> {
-	Ok(a::play_to_server_packet_crafting_book_data::Ty::V1(
-		a::play_to_server_packet_crafting_book_data_v1::Ty {
-			crafting_book_open: v.crafting_book_open,
-			crafting_filter: v.crafting_filter,
-		},
-	))
 }
 
 pub fn flattening_recipe_seen_1_12_2(

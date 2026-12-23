@@ -11,10 +11,6 @@ type Entry9 = v1_9::entity_metadata_items::Ty;
 type Client9 = v1_9::play_to_client_packet::Ty;
 type Client94 = v1_9_4::play_to_client_packet::Ty;
 type Server8 = v1_8::play_to_server_packet::Ty;
-type Server9 = v1_9::play_to_server_packet::Ty;
-type Server94 = v1_9_4::play_to_server_packet::Ty;
-type Server10 = v1_10::play_to_server_packet::Ty;
-
 fn uuid_of(entity: i32) -> u128 {
 	(0x7064_7332_0000_4000_8000_0000_0000_0000u128) | (entity as u32 as u128)
 }
@@ -164,13 +160,6 @@ pub fn painting_uuid_1_9(
 	Ok(uuid_of(src.entity_id))
 }
 
-pub fn object_data_1_9(
-	src: &v1_8::play_to_client_packet_spawn_entity::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	Ok(v1_8::play_to_client_packet_spawn_entity_velocity::virtual_tag(&src.velocity))
-}
-
 pub fn object_velocity_1_9(
 	src: &v1_8::play_to_client_packet_spawn_entity::Ty,
 	_cx: &mut Session,
@@ -188,13 +177,6 @@ pub fn teleport_id_1_9(
 	cx: &mut Session,
 ) -> Result<i32> {
 	Ok(cx.next_teleport_id())
-}
-
-pub fn effect_hide_particles_1_8(
-	src: &v1_9::play_to_client_packet_entity_effect::Ty,
-	_cx: &mut Session,
-) -> Result<bool> {
-	Ok(src.hide_particles & 2 == 0)
 }
 
 pub fn equipment_slot_1_8(
@@ -436,13 +418,6 @@ pub fn title_1_10(
 	})
 }
 
-pub fn arm_animation_1_9(
-	_p: v1_8::play_to_server_packet_arm_animation::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server9>> {
-	Ok(vec![Server9::ArmAnimation(0)])
-}
-
 pub fn arm_animation_1_8(hand: i32, _cx: &mut Session) -> Result<Vec<Server8>> {
 	Ok(match hand {
 		0 => vec![Server8::ArmAnimation(
@@ -468,29 +443,6 @@ pub fn use_item_1_8(hand: i32, _cx: &mut Session) -> Result<Vec<Server8>> {
 			cursor_x: 0,
 			cursor_y: 0,
 			cursor_z: 0,
-		},
-	)])
-}
-
-pub fn held_item_1_8(
-	_src: &v1_9::play_to_server_packet_block_place::Ty,
-	_cx: &mut Session,
-) -> Result<v1_8::slot::Ty> {
-	Ok(v1_8::slot::Ty::_1)
-}
-
-pub fn resource_pack_receive_1_10(
-	p: v1_9_4::play_to_server_packet_resource_pack_receive::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<Server10>> {
-	Ok(vec![Server10::ResourcePackReceive(p.result)])
-}
-
-pub fn resource_pack_receive_1_9_4(result: i32, _cx: &mut Session) -> Result<Vec<Server94>> {
-	Ok(vec![Server94::ResourcePackReceive(
-		v1_9_4::play_to_server_packet_resource_pack_receive::Ty {
-			hash: String::new(),
-			result,
 		},
 	)])
 }

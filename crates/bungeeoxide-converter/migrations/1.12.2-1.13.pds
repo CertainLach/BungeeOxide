@@ -78,11 +78,11 @@ namespace(play) {
 		};
 
 		updated(packet_named_sound_effect) {
-			converted(soundName, up: custom(flattening_sound_name_1_13), down: custom(flattening_sound_name_1_12_2));
+			hooked(soundName, up: custom(flattening_sound_name), down: custom(flattening_sound_name));
 		};
 
 		updated(packet_entity_effect) {
-			converted(hideParticles, up: custom(flattening_effect_flags_1_13), down: custom(flattening_effect_flags_1_12_2));
+			converted(hideParticles, up: match(bool(u8(./hideParticles) / 4 % 2 == 0)) { true => ./hideParticles + 4; false => ./hideParticles; }, down: i8(u8(./hideParticles) % 4));
 		};
 
 		updated(packet_craft_progress_bar) {
@@ -97,7 +97,7 @@ namespace(play) {
 
 		updated(packet_map) {
 			updated(icons) {
-				updated(items, up: custom(flattening_map_icon_1_13), down: custom(flattening_map_icon_1_12_2));
+				updated(items, up: (type: varint(u8(./directionAndType) / 16), x: ./x, z: ./z, direction: u8(./directionAndType) % 16, displayName: none), down: custom(flattening_map_icon_1_12_2));
 			};
 		};
 
@@ -183,12 +183,12 @@ namespace(play) {
 		};
 
 		updated(packet_craft_recipe_request) {
-			converted(recipe, up: custom(flattening_recipe_request_1_13), down: custom(flattening_recipe_request_1_12_2));
+			converted(recipe, up: drop, down: custom(flattening_recipe_request_1_12_2));
 		};
 
 		updated(packet_crafting_book_data) {
-			converted(v0, up: custom(flattening_recipe_seen_1_13), down: custom(flattening_recipe_seen_1_12_2));
-			converted(v1, up: custom(flattening_book_settings_1_13), down: custom(flattening_book_settings_1_12_2));
+			converted(v0, up: drop, down: custom(flattening_recipe_seen_1_12_2));
+			converted(v1, up: drop, down: (craftingBookOpen: ./craftingBookOpen, craftingFilter: ./craftingFilter));
 		};
 	};
 };

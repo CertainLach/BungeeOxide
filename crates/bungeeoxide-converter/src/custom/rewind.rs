@@ -595,9 +595,14 @@ pub fn legacy_up_window_click_1_9(
 	Ok(vec![S9::WindowClick(p)])
 }
 
-pub fn legacy_up_close_window_1_9(window: u8, cx: &mut Session) -> Result<Vec<S9>> {
-	state(cx).windows.remove(&window);
-	Ok(vec![S9::CloseWindow(window)])
+pub fn legacy_close_window(
+	window: &mut u8,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	state(cx).windows.remove(window);
+	Ok(())
 }
 
 pub fn legacy_down_open_window_1_8(
@@ -608,11 +613,6 @@ pub fn legacy_down_open_window_1_8(
 		.windows
 		.insert(p.window_id, p.inventory_type.clone());
 	Ok(vec![C8::OpenWindow(p)])
-}
-
-pub fn legacy_down_close_window_1_8(window: u8, cx: &mut Session) -> Result<Vec<C8>> {
-	state(cx).windows.remove(&window);
-	Ok(vec![C8::CloseWindow(window)])
 }
 
 fn slot_down_1_8(s: Slot) -> Slot {
@@ -816,28 +816,6 @@ pub fn legacy_down_world_event_1_8(
 		_ => {}
 	}
 	Ok(vec![C8::WorldEvent(p)])
-}
-
-pub fn legacy_down_block_action_1_10(
-	mut p: v1_11::play_to_client_packet_block_action::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C10>> {
-	if (219..=234).contains(&p.block_id.0) {
-		p.block_id.0 = 130;
-	}
-	Ok(vec![C10::BlockAction(p)])
-}
-
-pub fn legacy_down_open_window_1_10(
-	mut p: v1_11::play_to_client_packet_open_window::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<C10>> {
-	use v1_8::play_to_client_packet_open_window_entity_id::Ty as E;
-	if p.inventory_type == "minecraft:shulker_box" {
-		p.inventory_type = "minecraft:chest".to_owned();
-		p.entity_id = E::Default(p.inventory_type.clone());
-	}
-	Ok(vec![C10::OpenWindow(p)])
 }
 
 pub fn legacy_down_tile_entity_data_1_9_2(

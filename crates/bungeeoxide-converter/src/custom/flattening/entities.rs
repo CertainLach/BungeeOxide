@@ -535,22 +535,17 @@ pub fn flattening_update_metadata_1_13(
 	Ok(meta_later(o, src.metadata.clone(), false))
 }
 
-pub fn flattening_forget_entities_1_13_1(
-	ids: Vec<i32>,
+pub fn flattening_forget_entities(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
+) -> Result<()> {
 	let objects = &mut cx.state::<LaterEntities>().objects;
-	for id in &ids {
+	for id in ids {
 		objects.remove(id);
 	}
-	Ok(vec![b::play_to_client_packet::Ty::EntityDestroy(ids)])
-}
-
-pub fn flattening_forget_entities_1_13(
-	ids: Vec<i32>,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	flattening_forget_entities_1_13_1(ids, cx)
+	Ok(())
 }
 
 pub(super) fn forget_later(cx: &mut Session) {

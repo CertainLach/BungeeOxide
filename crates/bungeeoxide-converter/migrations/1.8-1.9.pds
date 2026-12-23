@@ -25,7 +25,7 @@ namespace(play) {
 			converted(entity_destroy, down: custom(legacy_down_entity_destroy_1_8));
 			converted(position, down: custom(legacy_down_position_1_8));
 			converted(open_window, down: custom(legacy_down_open_window_1_8));
-			converted(close_window, down: custom(legacy_down_close_window_1_8));
+			hooked(close_window, down: custom(legacy_close_window));
 			converted(window_items, down: custom(legacy_down_window_items_1_8));
 			converted(set_slot, down: custom(legacy_down_set_slot_1_8));
 			converted(craft_progress_bar, down: custom(legacy_down_craft_progress_bar_1_8));
@@ -46,7 +46,7 @@ namespace(play) {
 		};
 
 		updated(packet_entity_effect) {
-			converted(hideParticles, up: match(./hideParticles) { true => 0; false => 2; }, down: custom(effect_hide_particles_1_8));
+			converted(hideParticles, up: match(./hideParticles) { true => 0; false => 2; }, down: u8(./hideParticles) / 2 % 2 == 0);
 		};
 
 		updated(packet_entity_equipment) {
@@ -101,7 +101,7 @@ namespace(play) {
 			converted(x, up: f64be(./x) / 32.0);
 			converted(y, up: f64be(./y) / 32.0);
 			converted(z, up: f64be(./z) / 32.0);
-			added(objectData, up: custom(object_data_1_9));
+			added(objectData, up: i32be(./velocity));
 			converted(velocity, up: custom(object_velocity_1_9));
 		};
 
@@ -143,14 +143,14 @@ namespace(play) {
 			converted(look, up: custom(legacy_up_look_1_9));
 			converted(position_look, up: custom(legacy_up_position_look_1_9));
 			converted(window_click, up: custom(legacy_up_window_click_1_9));
-			converted(close_window, up: custom(legacy_up_close_window_1_9));
+			hooked(close_window, up: custom(legacy_close_window));
 			converted(update_sign, up: custom(legacy_up_update_sign_1_9));
 		};
 
 		updated(packet_block_place) {
 			converted(direction);
 			added(hand, up: 0);
-			removed(heldItem, down: custom(held_item_1_8));
+			removed(heldItem, down: _1);
 		};
 
 		updated(packet_entity_action) {
