@@ -120,14 +120,17 @@ mod tests {
 	#[test]
 	fn modified_utf8() {
 		let s = "a\u{0}\u{e9}\u{1f600}";
-		let bytes = pds_string::encode(s);
+		let mut out = Output::new();
+		pds_string::write(s, &mut out).unwrap();
+		let bytes = out.into_inner();
+		assert_eq!(pds_string::encoded_len(s) + 2, bytes.len());
 		assert_eq!(
 			bytes,
 			[
-				0x61, 0xc0, 0x80, 0xc3, 0xa9, 0xed, 0xa0, 0xbd, 0xed, 0xb8, 0x80
+				0, 11, 0x61, 0xc0, 0x80, 0xc3, 0xa9, 0xed, 0xa0, 0xbd, 0xed, 0xb8, 0x80
 			]
 		);
-		assert_eq!(pds_string::decode(&bytes).unwrap(), s);
+		assert_eq!(pds_string::decode(&bytes[2..]).unwrap(), s);
 	}
 
 	#[test]

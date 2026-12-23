@@ -12,10 +12,33 @@ pub mod pds_string {
 	}
 
 	pub fn write(s: &str, output: &mut Output) -> Result<()> {
-		let bytes = encode(s);
-		let len = u16::try_from(bytes.len()).map_err(|_| IntegerOverflow {})?;
+		let size = encoded_len(s);
+		let len = u16::try_from(size).map_err(|_| IntegerOverflow {})?;
 		output.write(&len.to_be_bytes());
-		output.write(&bytes);
+		if size == s.len() {
+			output.write(s.as_bytes());
+			return Ok(());
+		}
+		let mut rest = s;
+		while let Some(at) = rest.find(|c| c == '\0' || c > '\u{ffff}') {
+			let (plain, special) = rest.split_at(at);
+			output.write(plain.as_bytes());
+			let mut chars = special.chars();
+			match chars.next() {
+				Some('\0') | None => output.write(&[0xc0, 0x80]),
+				Some(c) => {
+					for unit in c.encode_utf16(&mut [0; 2]) {
+						output.write(&[
+							0xe0 | (*unit >> 12) as u8,
+							0x80 | ((*unit >> 6) & 0x3f) as u8,
+							0x80 | (*unit & 0x3f) as u8,
+						]);
+					}
+				}
+			}
+			rest = chars.as_str();
+		}
+		output.write(rest.as_bytes());
 		Ok(())
 	}
 
@@ -25,26 +48,18 @@ pub mod pds_string {
 	}
 
 	pub fn size_of(_0: &Ty) -> usize {
-		2 + encode(_0).len()
+		2 + encoded_len(_0)
 	}
 
-	pub fn encode(s: &str) -> Vec<u8> {
-		let mut out = Vec::with_capacity(s.len());
-		for unit in s.encode_utf16() {
-			match unit {
-				0x0001..=0x007f => out.push(unit as u8),
-				0x0000 | 0x0080..=0x07ff => {
-					out.push(0xc0 | (unit >> 6) as u8);
-					out.push(0x80 | (unit & 0x3f) as u8);
-				}
-				_ => {
-					out.push(0xe0 | (unit >> 12) as u8);
-					out.push(0x80 | ((unit >> 6) & 0x3f) as u8);
-					out.push(0x80 | (unit & 0x3f) as u8);
-				}
-			}
-		}
-		out
+	pub fn encoded_len(s: &str) -> usize {
+		s.len()
+			+ s.bytes()
+				.map(|b| match b {
+					0 => 1,
+					0xf0.. => 2,
+					_ => 0,
+				})
+				.sum::<usize>()
 	}
 
 	pub fn decode(b: &[u8]) -> Result<String> {
@@ -80,7 +95,7 @@ pub mod view {
 		use std::borrow::Cow;
 
 		use crate::pds::{Input, Output, Result};
-		use crate::pds_native::pds_string::{decode, encode, write};
+		use crate::pds_native::pds_string::{decode, encoded_len, write};
 
 		pub type Ty<'i> = Cow<'i, str>;
 
@@ -98,7 +113,7 @@ pub mod view {
 		}
 
 		pub fn size_of(_0: &Ty) -> usize {
-			2 + encode(_0).len()
+			2 + encoded_len(_0)
 		}
 
 		pub fn view(_0: &String) -> Ty<'_> {
