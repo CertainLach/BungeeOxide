@@ -11,6 +11,7 @@ use pds2_core::specializer::{
 	AstHir,
 	CodecCx, Direction, Embed, Facets, FunctionCodegen, NativeCx, NativeLayout, RustCx,
 	RustDefault, RustRepr, RustShared, RustView, RustWireCodec, SlotVisitor, StructCodegen, VALUE,
+	WorkModel, WorkShape,
 };
 use pds2_specializer_bytes::Bytes;
 
@@ -75,6 +76,72 @@ fn value_slot(native: &mir::NativeType, v: &mut dyn SlotVisitor) {
 	}
 }
 
+fn varint_work() -> WorkShape {
+	WorkShape::Seq(vec![WorkShape::Read(1), WorkShape::Read(1).many()])
+}
+
+fn format(native: &mir::NativeType) -> Result<&str> {
+	match argument(native, "format")? {
+		Value::String(format) => Ok(format),
+		_ => bail!("`format` has to be a string"),
+	}
+}
+
+fn paletted_work(native: &mir::NativeType) -> Result<WorkShape> {
+	let entries = u64::from(entries(native)?);
+	let bare = format(native)? == "bare";
+	let words = entries.div_ceil(64);
+	let single = WorkShape::Seq(vec![varint_work(), WorkShape::Take.optional()]);
+	let palette = WorkShape::Seq(vec![varint_work(), WorkShape::Steps(1)]).many();
+	let count = match bare {
+		true => WorkShape::Skip,
+		false => varint_work(),
+	};
+	let packed = WorkShape::Seq(vec![
+		WorkShape::Seq(vec![varint_work(), palette]).optional(),
+		count,
+		WorkShape::Read(8 * words),
+		WorkShape::Steps(words + 2 * entries),
+		WorkShape::Read(8).many(),
+	]);
+	Ok(WorkShape::Seq(vec![
+		WorkShape::Read(1),
+		WorkShape::Any(vec![single, packed, WorkShape::Fail]),
+	]))
+}
+
+impl WorkModel for Paletted {
+	fn decode(&self, native: &mir::NativeType) -> Result<WorkShape> {
+		if self.ty == "Paletted" {
+			return paletted_work(native);
+		}
+		let light = WorkShape::Seq(vec![
+			WorkShape::Read(2048),
+			WorkShape::Read(2048).optional(),
+		]);
+		let section = WorkShape::Seq(vec![
+			WorkShape::Read(2).optional(),
+			paletted_work(native)?,
+			light.optional(),
+		]);
+		let numbers = WorkShape::Seq(vec![WorkShape::Read(1024), WorkShape::Steps(256)]);
+		let bytes = WorkShape::Seq(vec![WorkShape::Read(256), WorkShape::Steps(256)]);
+		let biomes = WorkShape::Any(vec![WorkShape::Skip, numbers, bytes, WorkShape::Fail]);
+		let column = WorkShape::Seq(vec![section.many(), biomes]);
+		Ok(WorkShape::Seq(vec![varint_work(), column.twice()]))
+	}
+}
+
+impl WorkModel for Sections {
+	fn decode(&self, native: &mir::NativeType) -> Result<WorkShape> {
+		let section = WorkShape::Type(use_of(native, VALUE)?.target);
+		Ok(WorkShape::Seq(vec![
+			WorkShape::Type(use_of(native, "Count")?.target),
+			section.many().sub(),
+		]))
+	}
+}
+
 struct Constant;
 
 impl AstHir for Constant {}
@@ -128,10 +195,7 @@ impl<R: RustRepr, C: RustWireCodec<R>> FunctionCodegen<Rust, C, R> for Paletted 
 			true => 0,
 			false => number::<u8>(native, "bits")?,
 		};
-		let Value::String(format) = argument(native, "format")? else {
-			bail!("`format` has to be a string");
-		};
-		let mut format = format.clone();
+		let mut format = format(native)?.to_owned();
 		format[..1].make_ascii_uppercase();
 		let ty = quote!(crate::pds_native::PaletteLayout);
 		let layout = &layout::record(
@@ -228,12 +292,14 @@ pub(crate) fn register(reg: &mut Facets) {
 		let paletted = Paletted { ty, min };
 		reg.register_asthir(name, Constant);
 		reg.register_layout(name, paletted);
+		reg.register_work_model(name, paletted);
 		reg.register_rust_codegen(name, paletted);
 		reg.register_rust_functions::<Bytes>(name, paletted);
 		reg.register_codec_lowering(name, "bytes", RuntimeOnly);
 	}
 	reg.register_asthir(SECTIONS, Constant);
 	reg.register_layout(SECTIONS, Sections);
+	reg.register_work_model(SECTIONS, Sections);
 	reg.register_rust_codegen(SECTIONS, Sections);
 	reg.register_rust_functions::<Bytes>(SECTIONS, Sections);
 	reg.register_codec_lowering(SECTIONS, "bytes", RuntimeOnly);
