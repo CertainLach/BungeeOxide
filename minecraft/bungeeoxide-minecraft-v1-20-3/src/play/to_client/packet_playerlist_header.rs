@@ -15,6 +15,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
+	input.expect(2)?;
 	let f_header = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	let f_footer = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {

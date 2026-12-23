@@ -50,7 +50,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(27)?;
+	input.expect(30)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_isHardcore = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_gameMode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;

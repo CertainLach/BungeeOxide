@@ -42,23 +42,19 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
 		.try_into()
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::packet_player_info_data_value::deserialize_bytes(
-			input,
-			super::packet_player_info_data_value::Args {
-				action_add_player: args.action_add_player,
-				action_initialize_chat: args.action_initialize_chat,
-				action_update_game_mode: args.action_update_game_mode,
-				action_update_listed: args.action_update_listed,
-				action_update_latency: args.action_update_latency,
-				action_update_display_name: args.action_update_display_name,
-				action_update_list_order: args.action_update_list_order,
-				action_update_hat: args.action_update_hat,
-			},
-		)?);
-	}
-	Ok(out)
+	input.list(count, 16, |input| super::packet_player_info_data_value::deserialize_bytes(
+		input,
+		super::packet_player_info_data_value::Args {
+			action_add_player: args.action_add_player,
+			action_initialize_chat: args.action_initialize_chat,
+			action_update_game_mode: args.action_update_game_mode,
+			action_update_listed: args.action_update_listed,
+			action_update_latency: args.action_update_latency,
+			action_update_display_name: args.action_update_display_name,
+			action_update_list_order: args.action_update_list_order,
+			action_update_hat: args.action_update_hat,
+		},
+	))
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

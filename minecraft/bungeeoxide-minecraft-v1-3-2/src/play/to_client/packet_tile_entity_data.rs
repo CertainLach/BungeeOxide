@@ -17,7 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(11)?;
+	input.expect(13)?;
 	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_isi::deserialize_bytes(input)?;
 	let f_action = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::compressed_nbt::deserialize_bytes(input)?;

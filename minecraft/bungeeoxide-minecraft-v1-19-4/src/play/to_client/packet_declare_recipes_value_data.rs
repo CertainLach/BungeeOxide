@@ -84,65 +84,59 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	debug_assert!(
 		match _0 {
-			Ty::MinecraftBlasting(_) => *__tag == String::from("minecraft:blasting"),
-			Ty::MinecraftCampfireCooking(_) => *__tag == String::from("minecraft:campfire_cooking"),
-			Ty::MinecraftCraftingDecoratedPot(_) => {
-				*__tag == String::from("minecraft:crafting_decorated_pot")
-			}
-			Ty::MinecraftCraftingShaped(_) => *__tag == String::from("minecraft:crafting_shaped"),
-			Ty::MinecraftCraftingShapeless(_) => {
-				*__tag == String::from("minecraft:crafting_shapeless")
-			}
+			Ty::MinecraftBlasting(_) => *__tag == "minecraft:blasting",
+			Ty::MinecraftCampfireCooking(_) => *__tag == "minecraft:campfire_cooking",
+			Ty::MinecraftCraftingDecoratedPot(_) => *__tag == "minecraft:crafting_decorated_pot",
+			Ty::MinecraftCraftingShaped(_) => *__tag == "minecraft:crafting_shaped",
+			Ty::MinecraftCraftingShapeless(_) => *__tag == "minecraft:crafting_shapeless",
 			Ty::MinecraftCraftingSpecialArmordye(_) => {
-				*__tag == String::from("minecraft:crafting_special_armordye")
+				*__tag == "minecraft:crafting_special_armordye"
 			}
 			Ty::MinecraftCraftingSpecialBanneraddpattern(_) => {
-				*__tag == String::from("minecraft:crafting_special_banneraddpattern")
+				*__tag == "minecraft:crafting_special_banneraddpattern"
 			}
 			Ty::MinecraftCraftingSpecialBannerduplicate(_) => {
-				*__tag == String::from("minecraft:crafting_special_bannerduplicate")
+				*__tag == "minecraft:crafting_special_bannerduplicate"
 			}
 			Ty::MinecraftCraftingSpecialBookcloning(_) => {
-				*__tag == String::from("minecraft:crafting_special_bookcloning")
+				*__tag == "minecraft:crafting_special_bookcloning"
 			}
 			Ty::MinecraftCraftingSpecialFireworkRocket(_) => {
-				*__tag == String::from("minecraft:crafting_special_firework_rocket")
+				*__tag == "minecraft:crafting_special_firework_rocket"
 			}
 			Ty::MinecraftCraftingSpecialFireworkStar(_) => {
-				*__tag == String::from("minecraft:crafting_special_firework_star")
+				*__tag == "minecraft:crafting_special_firework_star"
 			}
 			Ty::MinecraftCraftingSpecialFireworkStarFade(_) => {
-				*__tag == String::from("minecraft:crafting_special_firework_star_fade")
+				*__tag == "minecraft:crafting_special_firework_star_fade"
 			}
 			Ty::MinecraftCraftingSpecialMapcloning(_) => {
-				*__tag == String::from("minecraft:crafting_special_mapcloning")
+				*__tag == "minecraft:crafting_special_mapcloning"
 			}
 			Ty::MinecraftCraftingSpecialMapextending(_) => {
-				*__tag == String::from("minecraft:crafting_special_mapextending")
+				*__tag == "minecraft:crafting_special_mapextending"
 			}
 			Ty::MinecraftCraftingSpecialRepairitem(_) => {
-				*__tag == String::from("minecraft:crafting_special_repairitem")
+				*__tag == "minecraft:crafting_special_repairitem"
 			}
 			Ty::MinecraftCraftingSpecialShielddecoration(_) => {
-				*__tag == String::from("minecraft:crafting_special_shielddecoration")
+				*__tag == "minecraft:crafting_special_shielddecoration"
 			}
 			Ty::MinecraftCraftingSpecialShulkerboxcoloring(_) => {
-				*__tag == String::from("minecraft:crafting_special_shulkerboxcoloring")
+				*__tag == "minecraft:crafting_special_shulkerboxcoloring"
 			}
 			Ty::MinecraftCraftingSpecialSuspiciousstew(_) => {
-				*__tag == String::from("minecraft:crafting_special_suspiciousstew")
+				*__tag == "minecraft:crafting_special_suspiciousstew"
 			}
 			Ty::MinecraftCraftingSpecialTippedarrow(_) => {
-				*__tag == String::from("minecraft:crafting_special_tippedarrow")
+				*__tag == "minecraft:crafting_special_tippedarrow"
 			}
-			Ty::MinecraftSmelting(_) => *__tag == String::from("minecraft:smelting"),
-			Ty::MinecraftSmithing(_) => *__tag == String::from("minecraft:smithing"),
-			Ty::MinecraftSmithingTransform(_) => {
-				*__tag == String::from("minecraft:smithing_transform")
-			}
-			Ty::MinecraftSmithingTrim(_) => *__tag == String::from("minecraft:smithing_trim"),
-			Ty::MinecraftSmoking(_) => *__tag == String::from("minecraft:smoking"),
-			Ty::MinecraftStonecutting(_) => *__tag == String::from("minecraft:stonecutting"),
+			Ty::MinecraftSmelting(_) => *__tag == "minecraft:smelting",
+			Ty::MinecraftSmithing(_) => *__tag == "minecraft:smithing",
+			Ty::MinecraftSmithingTransform(_) => *__tag == "minecraft:smithing_transform",
+			Ty::MinecraftSmithingTrim(_) => *__tag == "minecraft:smithing_trim",
+			Ty::MinecraftSmoking(_) => *__tag == "minecraft:smoking",
+			Ty::MinecraftStonecutting(_) => *__tag == "minecraft:stonecutting",
 			Ty::Default(_) => true,
 		},
 		"union variant does not match its external tag",
@@ -232,140 +226,106 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.r#type;
-	if *__tag == String::from("minecraft:blasting") {
-		return Ok(Ty::MinecraftBlasting(
+	match __tag.as_str() {
+		"minecraft:blasting" => Ok(Ty::MinecraftBlasting(
 			Box::new(::bungeeoxide_minecraft_v1_19_3::minecraft_smelting_format::deserialize_bytes(input)?),
-		));
-	}
-	if *__tag == String::from("minecraft:campfire_cooking") {
-		return Ok(Ty::MinecraftCampfireCooking(
+		)),
+		"minecraft:campfire_cooking" => Ok(Ty::MinecraftCampfireCooking(
 			Box::new(::bungeeoxide_minecraft_v1_19_3::minecraft_smelting_format::deserialize_bytes(input)?),
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_decorated_pot") {
-		return Ok(Ty::MinecraftCraftingDecoratedPot(
+		)),
+		"minecraft:crafting_decorated_pot" => Ok(Ty::MinecraftCraftingDecoratedPot(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_shaped") {
-		return Ok(Ty::MinecraftCraftingShaped(
+		)),
+		"minecraft:crafting_shaped" => Ok(Ty::MinecraftCraftingShaped(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(
 				input,
 			)?),
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_shapeless") {
-		return Ok(Ty::MinecraftCraftingShapeless(
+		)),
+		"minecraft:crafting_shapeless" => Ok(Ty::MinecraftCraftingShapeless(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(
 				input,
 			)?),
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_armordye") {
-		return Ok(Ty::MinecraftCraftingSpecialArmordye(
+		)),
+		"minecraft:crafting_special_armordye" => Ok(Ty::MinecraftCraftingSpecialArmordye(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_banneraddpattern") {
-		return Ok(Ty::MinecraftCraftingSpecialBanneraddpattern(
+		)),
+		"minecraft:crafting_special_banneraddpattern" => {
+			Ok(Ty::MinecraftCraftingSpecialBanneraddpattern(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_bannerduplicate" => {
+			Ok(Ty::MinecraftCraftingSpecialBannerduplicate(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_bookcloning" => Ok(Ty::MinecraftCraftingSpecialBookcloning(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_bannerduplicate") {
-		return Ok(Ty::MinecraftCraftingSpecialBannerduplicate(
+		)),
+		"minecraft:crafting_special_firework_rocket" => {
+			Ok(Ty::MinecraftCraftingSpecialFireworkRocket(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_firework_star" => Ok(Ty::MinecraftCraftingSpecialFireworkStar(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_bookcloning") {
-		return Ok(Ty::MinecraftCraftingSpecialBookcloning(
+		)),
+		"minecraft:crafting_special_firework_star_fade" => {
+			Ok(Ty::MinecraftCraftingSpecialFireworkStarFade(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_mapcloning" => Ok(Ty::MinecraftCraftingSpecialMapcloning(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_firework_rocket") {
-		return Ok(Ty::MinecraftCraftingSpecialFireworkRocket(
+		)),
+		"minecraft:crafting_special_mapextending" => Ok(Ty::MinecraftCraftingSpecialMapextending(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_firework_star") {
-		return Ok(Ty::MinecraftCraftingSpecialFireworkStar(
+		)),
+		"minecraft:crafting_special_repairitem" => Ok(Ty::MinecraftCraftingSpecialRepairitem(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_firework_star_fade") {
-		return Ok(Ty::MinecraftCraftingSpecialFireworkStarFade(
+		)),
+		"minecraft:crafting_special_shielddecoration" => {
+			Ok(Ty::MinecraftCraftingSpecialShielddecoration(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_shulkerboxcoloring" => {
+			Ok(Ty::MinecraftCraftingSpecialShulkerboxcoloring(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_suspiciousstew" => {
+			Ok(Ty::MinecraftCraftingSpecialSuspiciousstew(
+				::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+			))
+		}
+		"minecraft:crafting_special_tippedarrow" => Ok(Ty::MinecraftCraftingSpecialTippedarrow(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_mapcloning") {
-		return Ok(Ty::MinecraftCraftingSpecialMapcloning(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_mapextending") {
-		return Ok(Ty::MinecraftCraftingSpecialMapextending(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_repairitem") {
-		return Ok(Ty::MinecraftCraftingSpecialRepairitem(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_shielddecoration") {
-		return Ok(Ty::MinecraftCraftingSpecialShielddecoration(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_shulkerboxcoloring") {
-		return Ok(Ty::MinecraftCraftingSpecialShulkerboxcoloring(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_suspiciousstew") {
-		return Ok(Ty::MinecraftCraftingSpecialSuspiciousstew(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:crafting_special_tippedarrow") {
-		return Ok(Ty::MinecraftCraftingSpecialTippedarrow(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:smelting") {
-		return Ok(Ty::MinecraftSmelting(
+		)),
+		"minecraft:smelting" => Ok(Ty::MinecraftSmelting(
 			Box::new(::bungeeoxide_minecraft_v1_19_3::minecraft_smelting_format::deserialize_bytes(input)?),
-		));
-	}
-	if *__tag == String::from("minecraft:smithing") {
-		return Ok(Ty::MinecraftSmithing(
+		)),
+		"minecraft:smithing" => Ok(Ty::MinecraftSmithing(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing::deserialize_bytes(input)?),
-		));
-	}
-	if *__tag == String::from("minecraft:smithing_transform") {
-		return Ok(Ty::MinecraftSmithingTransform(
+		)),
+		"minecraft:smithing_transform" => Ok(Ty::MinecraftSmithingTransform(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_transform::deserialize_bytes(
 				input,
 			)?),
-		));
-	}
-	if *__tag == String::from("minecraft:smithing_trim") {
-		return Ok(Ty::MinecraftSmithingTrim(
+		)),
+		"minecraft:smithing_trim" => Ok(Ty::MinecraftSmithingTrim(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_trim::deserialize_bytes(
 				input,
 			)?),
-		));
-	}
-	if *__tag == String::from("minecraft:smoking") {
-		return Ok(Ty::MinecraftSmoking(
+		)),
+		"minecraft:smoking" => Ok(Ty::MinecraftSmoking(
 			Box::new(::bungeeoxide_minecraft_v1_19_3::minecraft_smelting_format::deserialize_bytes(input)?),
-		));
-	}
-	if *__tag == String::from("minecraft:stonecutting") {
-		return Ok(Ty::MinecraftStonecutting(
+		)),
+		"minecraft:stonecutting" => Ok(Ty::MinecraftStonecutting(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
-		));
+		)),
+		_ => Ok(Ty::Default(__tag.clone())),
 	}
-	Ok(Ty::Default(__tag.clone()))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

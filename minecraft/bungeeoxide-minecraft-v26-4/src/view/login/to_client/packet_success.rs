@@ -37,7 +37,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(3)?;
+	input.expect(35)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_username = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_properties =

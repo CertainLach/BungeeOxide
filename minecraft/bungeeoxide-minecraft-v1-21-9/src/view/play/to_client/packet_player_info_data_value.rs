@@ -83,6 +83,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
+	input.expect(16)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_player = super::packet_player_info_data_value_player::deserialize_bytes(
 		input,

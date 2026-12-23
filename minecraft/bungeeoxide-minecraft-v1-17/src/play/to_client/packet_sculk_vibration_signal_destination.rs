@@ -24,8 +24,8 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	debug_assert!(
 		match _0 {
-			Ty::Block(_) => *__tag == String::from("block"),
-			Ty::EntityId(_) => *__tag == String::from("entityId"),
+			Ty::Block(_) => *__tag == "block",
+			Ty::EntityId(_) => *__tag == "entityId",
 			Ty::Default(_) => true,
 		},
 		"union variant does not match its external tag",
@@ -42,13 +42,15 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.destination_identifier;
-	if *__tag == String::from("block") {
-		return Ok(Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?));
+	match __tag.as_str() {
+		"block" => {
+			Ok(Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?))
+		}
+		"entityId" => {
+			Ok(Ty::EntityId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
+		}
+		_ => Ok(Ty::Default(__tag.clone())),
 	}
-	if *__tag == String::from("entityId") {
-		return Ok(Ty::EntityId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?));
-	}
-	Ok(Ty::Default(__tag.clone()))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

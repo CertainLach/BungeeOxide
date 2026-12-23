@@ -114,55 +114,53 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	debug_assert!(
 		match _0 {
-			Ty::BrigadierBool => *__tag == String::from("brigadier:bool"),
-			Ty::BrigadierDouble(_) => *__tag == String::from("brigadier:double"),
-			Ty::BrigadierFloat(_) => *__tag == String::from("brigadier:float"),
-			Ty::BrigadierInteger(_) => *__tag == String::from("brigadier:integer"),
-			Ty::BrigadierLong(_) => *__tag == String::from("brigadier:long"),
-			Ty::BrigadierString(_) => *__tag == String::from("brigadier:string"),
-			Ty::MinecraftAngle => *__tag == String::from("minecraft:angle"),
-			Ty::MinecraftBlockPos => *__tag == String::from("minecraft:block_pos"),
-			Ty::MinecraftBlockPredicate => *__tag == String::from("minecraft:block_predicate"),
-			Ty::MinecraftBlockState => *__tag == String::from("minecraft:block_state"),
-			Ty::MinecraftColor => *__tag == String::from("minecraft:color"),
-			Ty::MinecraftColumnPos => *__tag == String::from("minecraft:column_pos"),
-			Ty::MinecraftComponent => *__tag == String::from("minecraft:component"),
-			Ty::MinecraftDimension => *__tag == String::from("minecraft:dimension"),
-			Ty::MinecraftEntity(_) => *__tag == String::from("minecraft:entity"),
-			Ty::MinecraftEntityAnchor => *__tag == String::from("minecraft:entity_anchor"),
-			Ty::MinecraftEntitySummon => *__tag == String::from("minecraft:entity_summon"),
-			Ty::MinecraftFloatRange => *__tag == String::from("minecraft:float_range"),
-			Ty::MinecraftFunction => *__tag == String::from("minecraft:function"),
-			Ty::MinecraftGameProfile => *__tag == String::from("minecraft:game_profile"),
-			Ty::MinecraftIntRange => *__tag == String::from("minecraft:int_range"),
-			Ty::MinecraftItemEnchantment => *__tag == String::from("minecraft:item_enchantment"),
-			Ty::MinecraftItemPredicate => *__tag == String::from("minecraft:item_predicate"),
-			Ty::MinecraftItemSlot => *__tag == String::from("minecraft:item_slot"),
-			Ty::MinecraftItemStack => *__tag == String::from("minecraft:item_stack"),
-			Ty::MinecraftMessage => *__tag == String::from("minecraft:message"),
-			Ty::MinecraftMobEffect => *__tag == String::from("minecraft:mob_effect"),
-			Ty::MinecraftNbt => *__tag == String::from("minecraft:nbt"),
-			Ty::MinecraftNbtCompoundTag => *__tag == String::from("minecraft:nbt_compound_tag"),
-			Ty::MinecraftNbtPath => *__tag == String::from("minecraft:nbt_path"),
-			Ty::MinecraftObjective => *__tag == String::from("minecraft:objective"),
-			Ty::MinecraftObjectiveCriteria => {
-				*__tag == String::from("minecraft:objective_criteria")
-			}
-			Ty::MinecraftOperation => *__tag == String::from("minecraft:operation"),
-			Ty::MinecraftParticle => *__tag == String::from("minecraft:particle"),
-			Ty::MinecraftRange(_) => *__tag == String::from("minecraft:range"),
-			Ty::MinecraftResource(_) => *__tag == String::from("minecraft:resource"),
-			Ty::MinecraftResourceLocation => *__tag == String::from("minecraft:resource_location"),
-			Ty::MinecraftResourceOrTag(_) => *__tag == String::from("minecraft:resource_or_tag"),
-			Ty::MinecraftRotation => *__tag == String::from("minecraft:rotation"),
-			Ty::MinecraftScoreHolder(_) => *__tag == String::from("minecraft:score_holder"),
-			Ty::MinecraftScoreboardSlot => *__tag == String::from("minecraft:scoreboard_slot"),
-			Ty::MinecraftSwizzle => *__tag == String::from("minecraft:swizzle"),
-			Ty::MinecraftTeam => *__tag == String::from("minecraft:team"),
-			Ty::MinecraftTime => *__tag == String::from("minecraft:time"),
-			Ty::MinecraftUuid => *__tag == String::from("minecraft:uuid"),
-			Ty::MinecraftVec2 => *__tag == String::from("minecraft:vec2"),
-			Ty::MinecraftVec3 => *__tag == String::from("minecraft:vec3"),
+			Ty::BrigadierBool => *__tag == "brigadier:bool",
+			Ty::BrigadierDouble(_) => *__tag == "brigadier:double",
+			Ty::BrigadierFloat(_) => *__tag == "brigadier:float",
+			Ty::BrigadierInteger(_) => *__tag == "brigadier:integer",
+			Ty::BrigadierLong(_) => *__tag == "brigadier:long",
+			Ty::BrigadierString(_) => *__tag == "brigadier:string",
+			Ty::MinecraftAngle => *__tag == "minecraft:angle",
+			Ty::MinecraftBlockPos => *__tag == "minecraft:block_pos",
+			Ty::MinecraftBlockPredicate => *__tag == "minecraft:block_predicate",
+			Ty::MinecraftBlockState => *__tag == "minecraft:block_state",
+			Ty::MinecraftColor => *__tag == "minecraft:color",
+			Ty::MinecraftColumnPos => *__tag == "minecraft:column_pos",
+			Ty::MinecraftComponent => *__tag == "minecraft:component",
+			Ty::MinecraftDimension => *__tag == "minecraft:dimension",
+			Ty::MinecraftEntity(_) => *__tag == "minecraft:entity",
+			Ty::MinecraftEntityAnchor => *__tag == "minecraft:entity_anchor",
+			Ty::MinecraftEntitySummon => *__tag == "minecraft:entity_summon",
+			Ty::MinecraftFloatRange => *__tag == "minecraft:float_range",
+			Ty::MinecraftFunction => *__tag == "minecraft:function",
+			Ty::MinecraftGameProfile => *__tag == "minecraft:game_profile",
+			Ty::MinecraftIntRange => *__tag == "minecraft:int_range",
+			Ty::MinecraftItemEnchantment => *__tag == "minecraft:item_enchantment",
+			Ty::MinecraftItemPredicate => *__tag == "minecraft:item_predicate",
+			Ty::MinecraftItemSlot => *__tag == "minecraft:item_slot",
+			Ty::MinecraftItemStack => *__tag == "minecraft:item_stack",
+			Ty::MinecraftMessage => *__tag == "minecraft:message",
+			Ty::MinecraftMobEffect => *__tag == "minecraft:mob_effect",
+			Ty::MinecraftNbt => *__tag == "minecraft:nbt",
+			Ty::MinecraftNbtCompoundTag => *__tag == "minecraft:nbt_compound_tag",
+			Ty::MinecraftNbtPath => *__tag == "minecraft:nbt_path",
+			Ty::MinecraftObjective => *__tag == "minecraft:objective",
+			Ty::MinecraftObjectiveCriteria => *__tag == "minecraft:objective_criteria",
+			Ty::MinecraftOperation => *__tag == "minecraft:operation",
+			Ty::MinecraftParticle => *__tag == "minecraft:particle",
+			Ty::MinecraftRange(_) => *__tag == "minecraft:range",
+			Ty::MinecraftResource(_) => *__tag == "minecraft:resource",
+			Ty::MinecraftResourceLocation => *__tag == "minecraft:resource_location",
+			Ty::MinecraftResourceOrTag(_) => *__tag == "minecraft:resource_or_tag",
+			Ty::MinecraftRotation => *__tag == "minecraft:rotation",
+			Ty::MinecraftScoreHolder(_) => *__tag == "minecraft:score_holder",
+			Ty::MinecraftScoreboardSlot => *__tag == "minecraft:scoreboard_slot",
+			Ty::MinecraftSwizzle => *__tag == "minecraft:swizzle",
+			Ty::MinecraftTeam => *__tag == "minecraft:team",
+			Ty::MinecraftTime => *__tag == "minecraft:time",
+			Ty::MinecraftUuid => *__tag == "minecraft:uuid",
+			Ty::MinecraftVec2 => *__tag == "minecraft:vec2",
+			Ty::MinecraftVec3 => *__tag == "minecraft:vec3",
 			Ty::Default(_) => true,
 		},
 		"union variant does not match its external tag",
@@ -242,170 +240,78 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.parser;
-	if *__tag == String::from("brigadier:bool") {
-		return Ok(Ty::BrigadierBool);
-	}
-	if *__tag == String::from("brigadier:double") {
-		return Ok(Ty::BrigadierDouble(
+	match __tag.as_str() {
+		"brigadier:bool" => Ok(Ty::BrigadierBool),
+		"brigadier:double" => Ok(Ty::BrigadierDouble(
 			super::command_node_extra_node_data_v2_properties_brigadier_double::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("brigadier:float") {
-		return Ok(Ty::BrigadierFloat(
+		)),
+		"brigadier:float" => Ok(Ty::BrigadierFloat(
 			super::command_node_extra_node_data_v2_properties_brigadier_float::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("brigadier:integer") {
-		return Ok(Ty::BrigadierInteger(
+		)),
+		"brigadier:integer" => Ok(Ty::BrigadierInteger(
 			super::command_node_extra_node_data_v2_properties_brigadier_integer::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("brigadier:long") {
-		return Ok(Ty::BrigadierLong(
+		)),
+		"brigadier:long" => Ok(Ty::BrigadierLong(
 			super::command_node_extra_node_data_v2_properties_brigadier_long::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("brigadier:string") {
-		return Ok(Ty::BrigadierString(
+		)),
+		"brigadier:string" => Ok(Ty::BrigadierString(
 			super::command_node_extra_node_data_v2_properties_brigadier_string::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:angle") {
-		return Ok(Ty::MinecraftAngle);
-	}
-	if *__tag == String::from("minecraft:block_pos") {
-		return Ok(Ty::MinecraftBlockPos);
-	}
-	if *__tag == String::from("minecraft:block_predicate") {
-		return Ok(Ty::MinecraftBlockPredicate);
-	}
-	if *__tag == String::from("minecraft:block_state") {
-		return Ok(Ty::MinecraftBlockState);
-	}
-	if *__tag == String::from("minecraft:color") {
-		return Ok(Ty::MinecraftColor);
-	}
-	if *__tag == String::from("minecraft:column_pos") {
-		return Ok(Ty::MinecraftColumnPos);
-	}
-	if *__tag == String::from("minecraft:component") {
-		return Ok(Ty::MinecraftComponent);
-	}
-	if *__tag == String::from("minecraft:dimension") {
-		return Ok(Ty::MinecraftDimension);
-	}
-	if *__tag == String::from("minecraft:entity") {
-		return Ok(Ty::MinecraftEntity(
+		)),
+		"minecraft:angle" => Ok(Ty::MinecraftAngle),
+		"minecraft:block_pos" => Ok(Ty::MinecraftBlockPos),
+		"minecraft:block_predicate" => Ok(Ty::MinecraftBlockPredicate),
+		"minecraft:block_state" => Ok(Ty::MinecraftBlockState),
+		"minecraft:color" => Ok(Ty::MinecraftColor),
+		"minecraft:column_pos" => Ok(Ty::MinecraftColumnPos),
+		"minecraft:component" => Ok(Ty::MinecraftComponent),
+		"minecraft:dimension" => Ok(Ty::MinecraftDimension),
+		"minecraft:entity" => Ok(Ty::MinecraftEntity(
 			super::command_node_extra_node_data_v2_properties_minecraft_entity::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:entity_anchor") {
-		return Ok(Ty::MinecraftEntityAnchor);
-	}
-	if *__tag == String::from("minecraft:entity_summon") {
-		return Ok(Ty::MinecraftEntitySummon);
-	}
-	if *__tag == String::from("minecraft:float_range") {
-		return Ok(Ty::MinecraftFloatRange);
-	}
-	if *__tag == String::from("minecraft:function") {
-		return Ok(Ty::MinecraftFunction);
-	}
-	if *__tag == String::from("minecraft:game_profile") {
-		return Ok(Ty::MinecraftGameProfile);
-	}
-	if *__tag == String::from("minecraft:int_range") {
-		return Ok(Ty::MinecraftIntRange);
-	}
-	if *__tag == String::from("minecraft:item_enchantment") {
-		return Ok(Ty::MinecraftItemEnchantment);
-	}
-	if *__tag == String::from("minecraft:item_predicate") {
-		return Ok(Ty::MinecraftItemPredicate);
-	}
-	if *__tag == String::from("minecraft:item_slot") {
-		return Ok(Ty::MinecraftItemSlot);
-	}
-	if *__tag == String::from("minecraft:item_stack") {
-		return Ok(Ty::MinecraftItemStack);
-	}
-	if *__tag == String::from("minecraft:message") {
-		return Ok(Ty::MinecraftMessage);
-	}
-	if *__tag == String::from("minecraft:mob_effect") {
-		return Ok(Ty::MinecraftMobEffect);
-	}
-	if *__tag == String::from("minecraft:nbt") {
-		return Ok(Ty::MinecraftNbt);
-	}
-	if *__tag == String::from("minecraft:nbt_compound_tag") {
-		return Ok(Ty::MinecraftNbtCompoundTag);
-	}
-	if *__tag == String::from("minecraft:nbt_path") {
-		return Ok(Ty::MinecraftNbtPath);
-	}
-	if *__tag == String::from("minecraft:objective") {
-		return Ok(Ty::MinecraftObjective);
-	}
-	if *__tag == String::from("minecraft:objective_criteria") {
-		return Ok(Ty::MinecraftObjectiveCriteria);
-	}
-	if *__tag == String::from("minecraft:operation") {
-		return Ok(Ty::MinecraftOperation);
-	}
-	if *__tag == String::from("minecraft:particle") {
-		return Ok(Ty::MinecraftParticle);
-	}
-	if *__tag == String::from("minecraft:range") {
-		return Ok(Ty::MinecraftRange(
+		)),
+		"minecraft:entity_anchor" => Ok(Ty::MinecraftEntityAnchor),
+		"minecraft:entity_summon" => Ok(Ty::MinecraftEntitySummon),
+		"minecraft:float_range" => Ok(Ty::MinecraftFloatRange),
+		"minecraft:function" => Ok(Ty::MinecraftFunction),
+		"minecraft:game_profile" => Ok(Ty::MinecraftGameProfile),
+		"minecraft:int_range" => Ok(Ty::MinecraftIntRange),
+		"minecraft:item_enchantment" => Ok(Ty::MinecraftItemEnchantment),
+		"minecraft:item_predicate" => Ok(Ty::MinecraftItemPredicate),
+		"minecraft:item_slot" => Ok(Ty::MinecraftItemSlot),
+		"minecraft:item_stack" => Ok(Ty::MinecraftItemStack),
+		"minecraft:message" => Ok(Ty::MinecraftMessage),
+		"minecraft:mob_effect" => Ok(Ty::MinecraftMobEffect),
+		"minecraft:nbt" => Ok(Ty::MinecraftNbt),
+		"minecraft:nbt_compound_tag" => Ok(Ty::MinecraftNbtCompoundTag),
+		"minecraft:nbt_path" => Ok(Ty::MinecraftNbtPath),
+		"minecraft:objective" => Ok(Ty::MinecraftObjective),
+		"minecraft:objective_criteria" => Ok(Ty::MinecraftObjectiveCriteria),
+		"minecraft:operation" => Ok(Ty::MinecraftOperation),
+		"minecraft:particle" => Ok(Ty::MinecraftParticle),
+		"minecraft:range" => Ok(Ty::MinecraftRange(
 			::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:resource") {
-		return Ok(Ty::MinecraftResource(
+		)),
+		"minecraft:resource" => Ok(Ty::MinecraftResource(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:resource_location") {
-		return Ok(Ty::MinecraftResourceLocation);
-	}
-	if *__tag == String::from("minecraft:resource_or_tag") {
-		return Ok(Ty::MinecraftResourceOrTag(
+		)),
+		"minecraft:resource_location" => Ok(Ty::MinecraftResourceLocation),
+		"minecraft:resource_or_tag" => Ok(Ty::MinecraftResourceOrTag(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		));
-	}
-	if *__tag == String::from("minecraft:rotation") {
-		return Ok(Ty::MinecraftRotation);
-	}
-	if *__tag == String::from("minecraft:score_holder") {
-		return Ok(Ty::MinecraftScoreHolder(
+		)),
+		"minecraft:rotation" => Ok(Ty::MinecraftRotation),
+		"minecraft:score_holder" => Ok(Ty::MinecraftScoreHolder(
 			super::command_node_extra_node_data_v2_properties_minecraft_score_holder::deserialize_bytes(
 				input,
 			)?,
-		));
+		)),
+		"minecraft:scoreboard_slot" => Ok(Ty::MinecraftScoreboardSlot),
+		"minecraft:swizzle" => Ok(Ty::MinecraftSwizzle),
+		"minecraft:team" => Ok(Ty::MinecraftTeam),
+		"minecraft:time" => Ok(Ty::MinecraftTime),
+		"minecraft:uuid" => Ok(Ty::MinecraftUuid),
+		"minecraft:vec2" => Ok(Ty::MinecraftVec2),
+		"minecraft:vec3" => Ok(Ty::MinecraftVec3),
+		_ => Ok(Ty::Default(__tag.clone())),
 	}
-	if *__tag == String::from("minecraft:scoreboard_slot") {
-		return Ok(Ty::MinecraftScoreboardSlot);
-	}
-	if *__tag == String::from("minecraft:swizzle") {
-		return Ok(Ty::MinecraftSwizzle);
-	}
-	if *__tag == String::from("minecraft:team") {
-		return Ok(Ty::MinecraftTeam);
-	}
-	if *__tag == String::from("minecraft:time") {
-		return Ok(Ty::MinecraftTime);
-	}
-	if *__tag == String::from("minecraft:uuid") {
-		return Ok(Ty::MinecraftUuid);
-	}
-	if *__tag == String::from("minecraft:vec2") {
-		return Ok(Ty::MinecraftVec2);
-	}
-	if *__tag == String::from("minecraft:vec3") {
-		return Ok(Ty::MinecraftVec3);
-	}
-	Ok(Ty::Default(__tag.clone()))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

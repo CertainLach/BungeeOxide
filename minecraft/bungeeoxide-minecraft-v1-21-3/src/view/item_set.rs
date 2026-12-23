@@ -52,11 +52,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	Ok(if n == 0 {
 		Ty::Named(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?)
 	} else {
-		let mut ids = Vec::with_capacity((n - 1).min(input.remaining()));
-		for _ in 0..n - 1 {
-			ids.push(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?);
-		}
-		Ty::Ids(ids)
+		Ty::Ids(input.list(n - 1, 1, ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes)?)
 	})
 }
 

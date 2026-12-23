@@ -22,7 +22,7 @@ pub fn name(_0: &Ty) -> &'static str {
 pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	debug_assert!(
 		match _0 {
-			Ty::MinecraftEntity(_) => *__tag == String::from("minecraft:entity"),
+			Ty::MinecraftEntity(_) => *__tag == "minecraft:entity",
 			Ty::Default(_) => true,
 		},
 		"union variant does not match its external tag",
@@ -40,12 +40,12 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.position_type;
-	if *__tag == String::from("minecraft:entity") {
-		return Ok(Ty::MinecraftEntity(
+	match __tag.as_str() {
+		"minecraft:entity" => Ok(Ty::MinecraftEntity(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		));
+		)),
+		_ => Ok(Ty::Default(__tag.clone())),
 	}
-	Ok(Ty::Default(__tag.clone()))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

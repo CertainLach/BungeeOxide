@@ -58,7 +58,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(4)?;
+	input.expect(7)?;
 	let f_name = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	let f_prefix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	let f_suffix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;

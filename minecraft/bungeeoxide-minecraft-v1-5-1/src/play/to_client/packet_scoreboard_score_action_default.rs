@@ -15,7 +15,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(4)?;
+	input.expect(6)?;
 	let f_scoreName = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_value = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {

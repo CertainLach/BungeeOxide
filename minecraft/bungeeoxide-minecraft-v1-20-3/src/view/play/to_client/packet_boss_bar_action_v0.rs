@@ -41,7 +41,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(7)?;
+	input.expect(8)?;
 	let f_title = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	let f_health = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;

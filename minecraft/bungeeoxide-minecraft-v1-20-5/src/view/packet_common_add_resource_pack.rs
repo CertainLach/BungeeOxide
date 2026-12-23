@@ -44,7 +44,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(4)?;
+	input.expect(20)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_url = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_hash = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;

@@ -22,7 +22,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(3)?;
+	input.expect(5)?;
 	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = ::bungeeoxide_minecraft_v1_0_1::LegacyItem {

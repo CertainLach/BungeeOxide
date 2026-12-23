@@ -22,7 +22,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(10)?;
+	input.expect(26)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_publicKey = super::chat_session_value_public_key::deserialize_bytes(input)?;
 	Ok(Ty {

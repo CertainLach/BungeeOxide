@@ -19,11 +19,7 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	let count: usize = super::varint::deserialize_bytes(input)?
 		.try_into()
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::uuid::deserialize_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 16, super::uuid::deserialize_bytes)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

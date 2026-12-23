@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(3)?;
+	input.expect(4)?;
 	let f_target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_hand = super::packet_use_entity_hand::deserialize_bytes(input)?;
 	let f_location = ::bungeeoxide_minecraft_root::lp_vec3::deserialize_bytes(input)?;

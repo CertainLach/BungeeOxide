@@ -43,7 +43,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(2)?;
+	input.expect(10)?;
 	let f_messages =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_array_sized_4::deserialize_bytes(input)?;
 	let f_filteredMessages =

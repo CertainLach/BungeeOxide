@@ -29,7 +29,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(1)?;
+	input.expect(2)?;
 	let f_playerId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_message = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {

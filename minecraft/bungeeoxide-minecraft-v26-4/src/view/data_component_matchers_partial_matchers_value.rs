@@ -32,7 +32,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(1)?;
+	input.expect(2)?;
 	let f_type = super::super::data_component_matchers_partial_matchers_value_type::deserialize_bytes(
 		input,
 	)?;

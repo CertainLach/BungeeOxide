@@ -37,7 +37,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(3)?;
+	input.expect(4)?;
 	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	let f_ticksInHive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;

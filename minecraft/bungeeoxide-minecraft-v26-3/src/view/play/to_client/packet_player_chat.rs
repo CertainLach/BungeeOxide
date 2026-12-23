@@ -85,7 +85,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(25)?;
+	input.expect(42)?;
 	let f_globalIndex = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_senderUuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;

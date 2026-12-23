@@ -21,7 +21,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(10)?;
+	input.expect(18)?;
 	let f_location = super::super::super::position_isi::deserialize_bytes(input)?;
 	let f_text1 = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_text2 = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;

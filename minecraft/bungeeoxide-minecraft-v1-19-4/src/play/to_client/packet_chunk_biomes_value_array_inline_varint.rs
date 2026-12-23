@@ -19,12 +19,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 	let count: usize = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?
 		.try_into()
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.expect(count.saturating_mul(8))?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::packet_chunk_biomes_value::deserialize_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 8, super::packet_chunk_biomes_value::deserialize_bytes)
 }
 
 pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {

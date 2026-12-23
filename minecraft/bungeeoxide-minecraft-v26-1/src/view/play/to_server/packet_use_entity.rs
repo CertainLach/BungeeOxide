@@ -31,7 +31,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(3)?;
+	input.expect(4)?;
 	let f_target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_hand = super::super::super::super::play::to_server::packet_use_entity_hand::deserialize_bytes(
 		input,

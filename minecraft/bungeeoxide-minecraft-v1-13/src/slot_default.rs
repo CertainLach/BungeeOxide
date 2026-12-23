@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(1)?;
+	input.expect(2)?;
 	let f_itemId = super::item_id::ItemId(*args.tag_0 as ::bungeeoxide_minecraft_root::Varint);
 	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;

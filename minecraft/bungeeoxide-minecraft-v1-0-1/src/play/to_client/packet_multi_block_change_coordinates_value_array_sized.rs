@@ -29,12 +29,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	input.expect(count.saturating_mul(2))?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::packet_multi_block_change_coordinates_value::deserialize_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 2, |input| super::packet_multi_block_change_coordinates_value::deserialize_bytes(
+		input,
+	))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

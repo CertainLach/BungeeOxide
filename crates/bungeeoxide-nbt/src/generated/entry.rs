@@ -17,7 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
-	input.expect(1)?;
+	input.expect(3)?;
 	let f_type = super::u8::deserialize_bytes(input)?;
 	let f_name = super::string::deserialize_bytes(input)?;
 	let f_value =

@@ -39,12 +39,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	input.expect(count)?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::slot_component::deserialize_guarded_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 1, super::slot_component::deserialize_guarded_bytes)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

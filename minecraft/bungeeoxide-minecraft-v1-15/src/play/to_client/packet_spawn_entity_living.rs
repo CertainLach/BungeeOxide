@@ -31,7 +31,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(35)?;
+	input.expect(51)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_entityUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;

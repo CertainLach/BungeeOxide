@@ -56,7 +56,7 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
-	input.expect(16)?;
+	input.expect(19)?;
 	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_heightmaps = plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?;

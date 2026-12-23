@@ -17,7 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
+	input.expect(18)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;

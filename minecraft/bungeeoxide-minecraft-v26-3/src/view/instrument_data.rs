@@ -44,7 +44,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(10)?;
+	input.expect(11)?;
 	let f_soundEvent =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::deserialize_bytes(input)?;
 	let f_useDuration = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;

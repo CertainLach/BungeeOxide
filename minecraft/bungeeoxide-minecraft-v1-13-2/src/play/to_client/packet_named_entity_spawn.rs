@@ -27,7 +27,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
-	input.expect(28)?;
+	input.expect(44)?;
 	let f_entityId = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
 	let f_playerUUID = plain(::bungeeoxide_minecraft_root::uuid::deserialize_bytes)(input)?;
 	let f_x = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;

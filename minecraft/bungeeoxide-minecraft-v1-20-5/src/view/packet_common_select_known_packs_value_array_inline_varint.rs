@@ -25,12 +25,9 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
 		.try_into()
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.expect(count.saturating_mul(3))?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::packet_common_select_known_packs_value::deserialize_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 3, |input| super::packet_common_select_known_packs_value::deserialize_bytes(
+		input,
+	))
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

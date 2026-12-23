@@ -17,7 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(4)?;
+	input.expect(6)?;
 	let f_serverId = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
 	let f_verifyToken =

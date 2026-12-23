@@ -19,12 +19,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
 		.try_into()
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.expect(count)?;
-	let mut out = Vec::with_capacity(count.min(input.remaining()));
-	for _ in 0..count {
-		out.push(super::packet_chat_command_argument_signatures_value::deserialize_bytes(input)?);
-	}
-	Ok(out)
+	input.list(count, 1, |input| super::packet_chat_command_argument_signatures_value::deserialize_bytes(
+		input,
+	))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

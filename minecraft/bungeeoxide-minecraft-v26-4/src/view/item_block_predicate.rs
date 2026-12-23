@@ -40,7 +40,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(4)?;
+	input.expect(5)?;
 	let f_blockSet =
 		::bungeeoxide_minecraft_v1_20_5::view::block_set_option::deserialize_bytes(input)?;
 	let f_properties = ::bungeeoxide_minecraft_v1_20_5::view::item_block_property_array_inline_varint_option::deserialize_bytes(

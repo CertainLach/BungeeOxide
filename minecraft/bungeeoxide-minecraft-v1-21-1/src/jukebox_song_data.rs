@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(6)?;
+	input.expect(7)?;
 	let f_soundEvent =
 		::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
 	let f_description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;

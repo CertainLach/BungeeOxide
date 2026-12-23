@@ -24,6 +24,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::By
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
+	input.expect(4)?;
 	try_array(|| super::anonymous_nbt::deserialize_bytes(input))
 }
 

@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(5)?;
+	input.expect(9)?;
 	let f_protocolVersion = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_serverHost = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;

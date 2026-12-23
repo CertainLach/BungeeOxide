@@ -36,7 +36,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(2)?;
+	input.expect(3)?;
 	let f_translationKey =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_parameters = super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::deserialize_bytes(

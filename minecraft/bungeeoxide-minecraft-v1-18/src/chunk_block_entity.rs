@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(4)?;
+	input.expect(5)?;
 	let f_ANON = super::chunk_block_entity_anon::deserialize_bytes(input)?;
 	let f_y = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_type = super::block_entity_type::deserialize_bytes(input)?;

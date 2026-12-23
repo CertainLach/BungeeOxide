@@ -31,7 +31,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::By
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	input.expect(1)?;
+	input.expect(3)?;
 	let f_type = super::super::u8::deserialize_bytes(input)?;
 	let f_name = super::string::deserialize_bytes(input)?;
 	let f_value =

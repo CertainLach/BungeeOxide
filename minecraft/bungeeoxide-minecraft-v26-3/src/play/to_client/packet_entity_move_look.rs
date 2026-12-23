@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(3)?;
+	input.expect(4)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_move = ::bungeeoxide_minecraft_root::entity_delta::deserialize_bytes(input)?;
 	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;

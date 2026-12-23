@@ -29,7 +29,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(1)?;
+	input.expect(17)?;
 	let f_entityUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_action = super::packet_boss_bar_action::deserialize_bytes(input)?;
 	Ok(Ty {

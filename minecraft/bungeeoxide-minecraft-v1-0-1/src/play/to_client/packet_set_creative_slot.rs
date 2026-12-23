@@ -15,7 +15,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
+	input.expect(4)?;
 	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
 	Ok(Ty {
