@@ -517,6 +517,35 @@ fn a_rule_reaches_items_split_on_the_wire() {
 }
 
 #[test]
+fn required_context_comes_from_the_session() {
+	let schema = schema(CONVERT_X)
+		.replace(
+			"def_native(void)",
+			r#"def_native(keyed) {
+				repr(rust::default) { codec(bytes) { input("crate::Keys"); output("crate::Marks"); }; };
+			};
+			def_native(void)"#,
+		)
+		.replace(
+			"namespace(play) {",
+			r#"output() { repr(rust::default) { codec(bytes) { namespace(login::toClient); namespace(play::toClient); }; }; };
+			namespace(login) { namespace(toClient) { def(packet) => union(Tag: varint) { variant(key, match: 0) => keyed; }; }; };
+			namespace(play) {"#,
+		);
+	let out = compile(&schema).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	let part = |from: &str, to: &str| {
+		let start = convert.find(from).unwrap();
+		&convert[start..start + convert[start..].find(to).unwrap()]
+	};
+	insta::assert_snapshot!(format!(
+		"{}{}",
+		part("impl Packet", "pub fn name"),
+		part("pub fn carry", "pub mod")
+	));
+}
+
+#[test]
 fn every_step_overrides_the_rule_of_a_field_type() {
 	let version = |v: &str, protocol: i32| {
 		format!(

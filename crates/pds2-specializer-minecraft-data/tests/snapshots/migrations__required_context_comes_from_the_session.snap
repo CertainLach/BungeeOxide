@@ -1,0 +1,110 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"{}{}\", part(\"impl Packet\", \"pub fn name\"),\npart(\"pub fn carry\", \"pub mod\"))"
+---
+impl Packet {
+	pub fn read<'i, B>(
+		root: Root,
+		version: Version,
+		input: &mut crate::pds::Input<'i, B>,
+	) -> crate::pds::convert::Result<Packet>
+	where
+		B: crate::pds::Backing<'i, Slice = &'i [u8]> + crate::Keys,
+	{
+		match (root, version) {
+			(Root::LoginToClient, Version::V1) => decoded(
+				::mc::v1::login::to_client::packet::deserialize(input),
+				Packet::LoginToClientV1,
+			),
+			(Root::PlayToClient, Version::V1) => decoded(
+				input.plain(::mc::v1::play::to_client::packet::deserialize),
+				Packet::PlayToClientV1,
+			),
+			(Root::LoginToClient, Version::V2) => decoded(
+				::mc::v1::login::to_client::packet::deserialize(input),
+				Packet::LoginToClientV1,
+			),
+			(Root::PlayToClient, Version::V2) => decoded(
+				input.plain(::mc::v2::play::to_client::packet::deserialize),
+				Packet::PlayToClientV2,
+			),
+			(Root::LoginToClient, Version::V3) => decoded(
+				::mc::v1::login::to_client::packet::deserialize(input),
+				Packet::LoginToClientV1,
+			),
+			(Root::PlayToClient, Version::V3) => decoded(
+				input.plain(::mc::v2::play::to_client::packet::deserialize),
+				Packet::PlayToClientV2,
+			),
+			_ => crate::pds::convert::unconvertible(format!("{root:?} does not exist in {version}")),
+		}
+	}
+
+	pub fn decode(
+		root: Root,
+		version: Version,
+		data: &[u8],
+	) -> crate::pds::convert::Result<Packet> {
+		Packet::read(root, version, &mut crate::pds::Input::new(data))
+	}
+
+	pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
+		self.encode_to(crate::pds::Output::new())
+	}
+
+	pub fn encode_to<S>(
+		&self,
+		mut output: crate::pds::Output<S>,
+	) -> crate::pds::convert::Result<Vec<u8>>
+	where
+		S: crate::Marks,
+	{
+		let out = &mut output;
+		match self {
+			Packet::LoginToClientV1(p) => {
+				encoded(::mc::v1::login::to_client::packet::serialize(p, out))
+			}
+			Packet::PlayToClientV1(p) => {
+				encoded(out.plain(|out| ::mc::v1::play::to_client::packet::serialize(p, out)))
+			}
+			Packet::PlayToClientV2(p) => {
+				encoded(out.plain(|out| ::mc::v2::play::to_client::packet::serialize(p, out)))
+			}
+		}?;
+		Ok(output.into_inner())
+	}
+
+	pub fn carry(
+	root: Root,
+	from: Version,
+	to: Version,
+	mut packets: Vec<Carrier>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		let mut out = Vec::new();
+		for p in packets {
+			let packet = match p {
+				Carrier::Wire(bytes) if unchanged(root, at, next) => {
+					out.push(Carrier::Wire(bytes));
+					continue;
+				}
+				Carrier::Wire(bytes) => Packet::read(root, at, &mut cx.input(&bytes))?,
+				Carrier::Packet(packet) => packet,
+			};
+			out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
+		}
+		packets = out;
+		at = next;
+	}
+	let mut wire = Vec::new();
+	for p in packets {
+		match p {
+			Carrier::Wire(bytes) => wire.push(bytes),
+			Carrier::Packet(packet) => wire.push(packet.encode_to(cx.output())?),
+		}
+	}
+	Ok(wire)
+}

@@ -13,7 +13,7 @@ use pds2_core::generator::rust::{DefinitionRustCtx, RustNames};
 use pds2_core::hir::{TypeId, match_arms};
 use pds2_core::mir::{self, Expr, FieldItem, TypeKind, TypeMap};
 use pds2_core::specializer::expr::Elaborator;
-use pds2_core::specializer::{Scalar, VALUE, specialization_use};
+use pds2_core::specializer::{Direction, Scalar, VALUE, specialization_use};
 use pds2_specializer_protodef::{container, union};
 
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
@@ -2103,6 +2103,16 @@ pub fn generate(
 		.iter()
 		.map(|r| root_variant(r.trim_end_matches("::packet")))
 		.collect();
+	let required = |direction: Direction| -> Vec<rust::Tokens> {
+		let mut seen = BTreeSet::new();
+		tags.iter()
+			.flat_map(|tag| roots_of(tag))
+			.filter(|(root, _)| root_names.contains(root))
+			.flat_map(|(_, id)| g.names.requirements(id, direction))
+			.filter(|bound| seen.insert(layout::text(bound)))
+			.collect()
+	};
+	let (input_bounds, output_bounds) = (required(Direction::Input), required(Direction::Output));
 	let mut reads = Vec::new();
 	let mut names = Vec::new();
 	for (i, tag) in tags.iter().enumerate() {
@@ -2146,13 +2156,20 @@ pub fn generate(
 					}
 				});
 			}
+			let de = g.names.item(id, "deserialize");
+			let plain = !input_bounds.is_empty()
+				&& g.names.requirements(id, Direction::Input).is_empty();
 			reads.push(layout::arm(
 				quote!((Root::$(&variant), Version::$(&variant_names[i]))),
 				vec![],
 				layout::call_at(
 					quote!(decoded),
 					vec![
-						quote!($(g.names.item(id, "deserialize"))(input)),
+						if plain {
+							quote!(input.plain($de))
+						} else {
+							quote!($de(input))
+						},
 						quote!(Packet::$(&packets[&id])),
 					],
 					3 * layout::TAB,
@@ -2179,12 +2196,21 @@ pub fn generate(
 	for (id, variant) in packet_types {
 		let ty = g.names.ty(*id);
 		variants_of_packet.push(quote!($variant($(&ty)),));
+		let ser = g.names.item(*id, "serialize");
 		writes.push(layout::arm(
 			quote!(Packet::$variant(p)),
 			vec![],
 			layout::call_at(
 				quote!(encoded),
-				vec![quote!($(g.names.item(*id, "serialize"))(p, &mut out))],
+				vec![
+					if output_bounds.is_empty() {
+						quote!($ser(p, &mut out))
+					} else if g.names.requirements(*id, Direction::Output).is_empty() {
+						quote!(out.plain(|out| $ser(p, out)))
+					} else {
+						quote!($ser(p, out))
+					},
+				],
 				3 * layout::TAB,
 			),
 			2,
@@ -2318,6 +2344,73 @@ pub fn generate(
 			}
 		}
 	};
+	let read_body = quote! {
+		match (root, version) {
+			$(for r in reads join($['\r']) => $r)
+			_ => crate::pds::convert::unconvertible(format!("{root:?} does not exist in {version}")),
+		}
+	};
+	let read = match input_bounds.is_empty() {
+		true => quote! {
+			pub fn read(
+				root: Root,
+				version: Version,
+				input: &mut crate::pds::Input,
+			) -> crate::pds::convert::Result<Packet> {
+				$read_body
+			}
+		},
+		false => quote! {
+			pub fn read<'i, B>(
+				root: Root,
+				version: Version,
+				input: &mut crate::pds::Input<'i, B>,
+			) -> crate::pds::convert::Result<Packet>
+			where
+				B: crate::pds::Backing<'i, Slice = &'i [u8]>$(for b in &input_bounds => $[' ']+ $b),
+			{
+				$read_body
+			}
+		},
+	};
+	let encode = match output_bounds.is_empty() {
+		true => quote! {
+			pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
+				let mut out = crate::pds::Output::new();
+				match self {
+					$(for w in writes join($['\r']) => $w)
+				}?;
+				Ok(out.into_inner())
+			}
+		},
+		false => quote! {
+			pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
+				self.encode_to(crate::pds::Output::new())
+			}
+
+			pub fn encode_to<S>(
+				&self,
+				mut output: crate::pds::Output<S>,
+			) -> crate::pds::convert::Result<Vec<u8>>
+			where
+				S: $(for b in &output_bounds join( + ) => $b),
+			{
+				let out = &mut output;
+				match self {
+					$(for w in writes join($['\r']) => $w)
+				}?;
+				Ok(output.into_inner())
+			}
+		},
+	};
+	let decode_in = match input_bounds.is_empty() {
+		true => quote!(Packet::decode(root, at, &bytes)?),
+		false => quote!(Packet::read(root, at, &mut cx.input(&bytes))?),
+	};
+	let encode_in = match output_bounds.is_empty() {
+		true => quote!(packet.encode()?),
+		false => quote!(packet.encode_to(cx.output())?),
+	};
 	let file: rust::Tokens = quote! {
 		pub const VERSIONS: &[&str] = $versions_list;
 
@@ -2432,16 +2525,7 @@ pub fn generate(
 		pub enum Packet $(layout::block(variants_of_packet))
 
 		impl Packet {
-			pub fn read(
-				root: Root,
-				version: Version,
-				input: &mut crate::pds::Input,
-			) -> crate::pds::convert::Result<Packet> {
-				match (root, version) {
-					$(for r in reads join($['\r']) => $r)
-					_ => crate::pds::convert::unconvertible(format!("{root:?} does not exist in {version}")),
-				}
-			}
+			$read
 
 			pub fn decode(
 				root: Root,
@@ -2451,13 +2535,7 @@ pub fn generate(
 				Packet::read(root, version, &mut crate::pds::Input::new(data))
 			}
 
-			pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
-				let mut out = crate::pds::Output::new();
-				match self {
-					$(for w in writes join($['\r']) => $w)
-				}?;
-				Ok(out.into_inner())
-			}
+			$encode
 
 			pub fn name(&self) -> String {
 				match self {
@@ -2593,7 +2671,7 @@ pub fn generate(
 							out.push(Carrier::Wire(bytes));
 							continue;
 						}
-						Carrier::Wire(bytes) => Packet::decode(root, at, &bytes)?,
+						Carrier::Wire(bytes) => $decode_in,
 						Carrier::Packet(packet) => packet,
 						$(if virtual_packets {
 							Carrier::Virtual(model) => {
@@ -2615,7 +2693,7 @@ pub fn generate(
 			for p in packets {
 				match p {
 					Carrier::Wire(bytes) => wire.push(bytes),
-					Carrier::Packet(packet) => wire.push(packet.encode()?),
+					Carrier::Packet(packet) => wire.push($encode_in),
 					$(if virtual_packets {
 						Carrier::Virtual(model) => {
 							wire.extend(crate::custom::virtual_finish(root, to, model, cx)?)
