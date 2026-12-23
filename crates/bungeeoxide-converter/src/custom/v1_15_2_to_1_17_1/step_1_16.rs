@@ -307,7 +307,7 @@ pub fn nether_chat_1_16(
 
 pub fn nether_spawn_entity_weather_1_16(
 	p: old::play_to_client_packet_spawn_entity_weather::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<new::play_to_client_packet::Ty>> {
 	let Some(ty) = RegistryKey::EntityType
 		.id_of(TO, "lightning_bolt")
@@ -315,16 +315,6 @@ pub fn nether_spawn_entity_weather_1_16(
 	else {
 		return Ok(vec![]);
 	};
-	track(
-		cx,
-		TO,
-		p.entity_id,
-		Some(Kind {
-			name: "lightning_bolt",
-			original: "lightning_bolt",
-			substitute: false,
-		}),
-	);
 	Ok(vec![new::play_to_client_packet::Ty::SpawnEntity(
 		new::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -341,61 +331,10 @@ pub fn nether_spawn_entity_weather_1_16(
 	)])
 }
 
-pub fn nether_spawn_entity_1_16(
-	p: SpawnObject,
-	cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(spawn_object(p, FROM, TO, cx)
-		.map(new::play_to_client_packet::Ty::SpawnEntity)
-		.into_iter()
-		.collect())
-}
-
-pub fn nether_spawn_entity_1_15_2(
-	p: SpawnObject,
-	cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	if RegistryKey::EntityType.name_of(TO, p.r#type.0) == Some("lightning_bolt") {
-		track(cx, TO, p.entity_id, None);
-		return Ok(vec![old::play_to_client_packet::Ty::SpawnEntityWeather(
-			old::play_to_client_packet_spawn_entity_weather::Ty {
-				entity_id: p.entity_id,
-				r#type: 1,
-				x: p.x,
-				y: p.y,
-				z: p.z,
-			},
-		)]);
-	}
-	Ok(spawn_object(p, TO, FROM, cx)
-		.map(old::play_to_client_packet::Ty::SpawnEntity)
-		.into_iter()
-		.collect())
-}
-
-pub fn nether_named_entity_spawn_1_16(
-	p: new::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
-) -> Result<new::play_to_client_packet_named_entity_spawn::Ty> {
-	player(cx, TO, p.entity_id);
-	Ok(p)
-}
-
-pub fn nether_entity_destroy(
-	ids: &mut Vec<i32>,
-	_from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	untrack(cx, ids);
-	Ok(())
-}
-
 pub fn nether_login_1_16(
 	v: old::play_to_client_packet_login::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<new::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	let name = dimension_name(v.dimension).to_owned();
 	Ok(new::play_to_client_packet_login::Ty {
 		entity_id: v.entity_id,
@@ -431,7 +370,6 @@ pub fn nether_login_1_15_2(
 	v: new::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	*cx.state::<Client15>() = Client15 {
 		entity: v.entity_id,
 		dimension: Some(dimension_id(&v.dimension)),
@@ -630,7 +568,7 @@ pub fn nether_entity_metadata_1_16(
 	v: old::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<new::play_to_client_packet_entity_metadata::Ty> {
-	let kind = kind_of(cx, TO, v.entity_id).name;
+	let kind = cx.entity(TO, v.entity_id);
 	let mut items = meta::remap_values(meta::decode_15(v.metadata), FROM, TO, &mut slot_up);
 	if meta::is_arrow(kind) {
 		items.retain(|(k, _)| *k != 8);
@@ -657,7 +595,7 @@ pub fn nether_entity_metadata_1_15_2(
 	v: new::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_entity_metadata::Ty> {
-	let tracked = kind_of(cx, TO, v.entity_id);
+	let tracked = kind_of(cx, TO, FROM, v.entity_id);
 	let kind = tracked.name;
 	let mut items = meta::remap_values(meta::decode_16(v.metadata), TO, FROM, &mut slot_down);
 	if meta::is_arrow(kind) {
@@ -734,7 +672,7 @@ pub fn nether_entity_update_attributes_1_15_2(
 	mut v: Attributes,
 	cx: &mut Session,
 ) -> Result<Attributes> {
-	let horse = HORSES.contains(&kind_of(cx, TO, v.entity_id).name);
+	let horse = HORSES.contains(&cx.entity(FROM, v.entity_id));
 	for p in &mut v.properties {
 		p.key = attribute_down(&p.key);
 	}

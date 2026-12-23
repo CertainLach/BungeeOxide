@@ -1,7 +1,7 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::s1_19::{dropped_keys, minecart_block, world_particles};
 use super::*;
-use crate::custom::ids::{EntityType, SoundId};
+use crate::custom::ids::SoundId;
 use crate::generated::convert::{v1_19_2, v1_19_3};
 
 type Client192 = v1_19_2::play_to_client_packet::Ty;
@@ -420,39 +420,6 @@ pub fn caves_player_info_down_1_19_2(p: Info193, _cx: &mut Session) -> Result<Ve
 	Ok(out)
 }
 
-pub(super) fn spawn(
-	from: V,
-	to: V,
-	mut p: v1_19_3::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
-	let w = world(cx);
-	w.spawned(p.entity_id, from, p.r#type.0);
-	if w.is(p.entity_id, &["falling_block"]) {
-		p.object_data = state(from, to, p.object_data);
-	}
-	p.r#type = EntityType(
-		RegistryKey::EntityType
-			.remap_id(from, to, p.r#type.0)
-			.ok_or(Error::Dropped)?,
-	);
-	Ok(p)
-}
-
-pub fn caves_spawn_entity_1_19_3(
-	p: v1_19_2::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
-	spawn(OLD, NEW, p, cx)
-}
-
-pub fn caves_spawn_entity_down_1_19_2(
-	p: v1_19_3::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_2::play_to_client_packet_spawn_entity::Ty> {
-	spawn(NEW, OLD, p, cx)
-}
-
 fn pose(up: bool, m: Meta) -> Meta {
 	match (m.key, m.kind, m.int()) {
 		(6, Kind::Pose, Some(p)) if p >= 10 => Meta::varint(
@@ -474,7 +441,7 @@ pub fn caves_metadata_1_19_3(
 	src: &v1_19_2::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19_3::entity_metadata::Ty> {
-	let mut minecart = minecart_block(OLD, NEW, world(cx).is(src.entity_id, MINECARTS));
+	let mut minecart = minecart_block(OLD, NEW, MINECARTS.contains(&cx.entity(OLD, src.entity_id)));
 	let bytes = meta::convert(
 		OLD,
 		NEW,
@@ -488,9 +455,9 @@ pub fn caves_metadata_down_1_19_2(
 	src: &v1_19_3::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19_2::entity_metadata::Ty> {
-	let w = world(cx);
-	let dropped = dropped_keys(w.name(src.entity_id), &[("camel", &[19, 20])]);
-	let mut minecart = minecart_block(NEW, OLD, w.is(src.entity_id, MINECARTS));
+	let name = cx.entity(NEW, src.entity_id);
+	let dropped = dropped_keys(name, &[("camel", &[19, 20])]);
+	let mut minecart = minecart_block(NEW, OLD, MINECARTS.contains(&name));
 	let bytes = meta::convert(
 		NEW,
 		OLD,

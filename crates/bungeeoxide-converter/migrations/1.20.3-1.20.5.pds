@@ -80,10 +80,6 @@ namespace(play) {
 			updated(set_title_text, both: custom(trails_text_1_20_5));
 		};
 
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(trails_object_data_1_20_3_to_1_20_5), down: custom(trails_object_data_1_20_5_to_1_20_3));
-		};
-
 		updated(packet_boss_bar) {
 			updated(action) {
 				updated(v0) {

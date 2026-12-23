@@ -43,7 +43,6 @@ struct World {
 	loaded: HashSet<(i32, i32)>,
 	dimensions: Vec<(String, Vec<Entry>)>,
 	ack: Option<(i32, bool)>,
-	entities: HashMap<i32, String>,
 	paintings: HashMap<i32, Painting>,
 	player: i32,
 	vehicle: Option<i32>,
@@ -149,22 +148,6 @@ impl World {
 		self.light.clear();
 		self.loaded.clear();
 	}
-
-	fn spawned(&mut self, entity: i32, version: V, ty: i32) {
-		if let Some(name) = RegistryKey::EntityType.name_of(version, ty) {
-			self.entities.insert(entity, name.to_owned());
-		}
-	}
-
-	fn is(&self, entity: i32, names: &[&str]) -> bool {
-		self.entities
-			.get(&entity)
-			.is_some_and(|n| names.contains(&n.as_str()))
-	}
-
-	fn name(&self, entity: i32) -> Option<&str> {
-		self.entities.get(&entity).map(String::as_str)
-	}
 }
 
 fn world(cx: &mut Session) -> &mut World {
@@ -172,9 +155,7 @@ fn world(cx: &mut Session) -> &mut World {
 }
 
 pub(super) fn forget(cx: &mut Session, id: i32) {
-	let w = world(cx);
-	w.entities.remove(&id);
-	w.paintings.remove(&id);
+	world(cx).paintings.remove(&id);
 }
 
 pub fn caves_known_sections(cx: &Session) -> Option<usize> {

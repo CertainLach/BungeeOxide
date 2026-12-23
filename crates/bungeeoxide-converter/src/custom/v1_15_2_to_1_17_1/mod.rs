@@ -27,48 +27,17 @@ struct Kind {
 	substitute: bool,
 }
 
-#[derive(Default)]
-struct Entities {
-	kinds: HashMap<i32, [Option<Kind>; 3]>,
-}
-
-fn step(v: Version) -> usize {
-	match v {
-		Version::V1_16 => 0,
-		Version::V1_16_2 => 1,
-		_ => 2,
-	}
-}
-
-fn track(cx: &mut Session, at: Version, entity: i32, kind: Option<Kind>) {
-	cx.state::<Entities>().kinds.entry(entity).or_default()[step(at)] = kind;
-}
-
-fn player(cx: &mut Session, at: Version, entity: i32) {
-	track(
-		cx,
-		at,
-		entity,
-		Some(Kind {
-			name: "player",
-			original: "player",
-			substitute: false,
-		}),
-	);
-}
-
-fn kind_of(cx: &mut Session, at: Version, entity: i32) -> Kind {
-	cx.state::<Entities>()
-		.kinds
-		.get(&entity)
-		.and_then(|k| k[step(at)])
-		.unwrap_or_default()
-}
-
-fn untrack(cx: &mut Session, entities: &[i32]) {
-	let kinds = &mut cx.state::<Entities>().kinds;
-	for e in entities {
-		kinds.remove(e);
+fn kind_of(cx: &Session, from: Version, to: Version, entity: i32) -> Kind {
+	let name = cx.entity(to, entity);
+	let Some(own) = cx.known.entities.get(entity, from) else {
+		return Kind::default();
+	};
+	let back = own.next(from, to).and_then(|name| name.next(to, from));
+	let substitute = back != Some(own);
+	Kind {
+		name,
+		original: if substitute { own.name() } else { name },
+		substitute,
 	}
 }
 
@@ -98,55 +67,28 @@ fn codec(version: Version) -> Result<::bungeeoxide_nbt::Entry> {
 	}
 }
 
-type SpawnObject = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity::Ty;
-type SpawnMob = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity_living::Ty;
-fn strip(name: &str) -> &str {
-	name.strip_prefix("minecraft:").unwrap_or(name)
-}
-
-fn spawned(from: Version, to: Version, id: i32) -> Option<(i32, Kind)> {
-	let original = RegistryKey::EntityType.name_of(from, id)?;
-	let ty = RegistryKey::EntityType.remap_id(from, to, id)?;
-	let name = RegistryKey::EntityType.name_of(to, ty)?;
-	let substitute = RegistryKey::EntityType.exact(from, to, id as u32).is_none();
-	Some((
-		ty,
-		Kind {
-			name,
-			original: if substitute { original } else { name },
-			substitute,
-		},
-	))
-}
-
 fn spawn_object(
 	mut p: SpawnObject,
 	from: Version,
 	to: Version,
-	cx: &mut Session,
+	cx: &Session,
 ) -> Result<SpawnObject> {
-	let at = from.max(to);
-	let Some((ty, kind)) = spawned(from, to, p.r#type.0) else {
-		track(cx, at, p.entity_id, None);
-		return dropped();
-	};
-	if kind.name == "falling_block" {
+	if cx.entity(from, p.entity_id) == "falling_block" {
 		p.object_data = state(from, to, p.object_data);
 	}
-	p.r#type = EntityType(ty);
-	track(cx, at, p.entity_id, Some(kind));
+	p.r#type = entity_type(p.r#type, from, to)?;
 	Ok(p)
 }
 
-fn spawn_mob(mut p: SpawnMob, from: Version, to: Version, cx: &mut Session) -> Result<SpawnMob> {
-	let at = from.max(to);
-	let Some((ty, kind)) = spawned(from, to, p.r#type.0) else {
-		track(cx, at, p.entity_id, None);
-		return dropped();
-	};
-	p.r#type = EntityType(ty);
-	track(cx, at, p.entity_id, Some(kind));
-	Ok(p)
+fn entity_type(ty: EntityType, from: Version, to: Version) -> Result<EntityType> {
+	let id = RegistryKey::EntityType.remap_id(from, to, ty.0);
+	id.map(EntityType).ok_or(Error::Dropped)
+}
+
+type SpawnObject = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity::Ty;
+type SpawnMob = crate::generated::convert::v1_16::play_to_client_packet_spawn_entity_living::Ty;
+fn strip(name: &str) -> &str {
+	name.strip_prefix("minecraft:").unwrap_or(name)
 }
 
 fn dropped<T>() -> Result<T> {
@@ -164,13 +106,4 @@ pub fn nether_slot(
 	_cx: &mut Session,
 ) -> Result<meta::Slot> {
 	Ok(meta::slot(v, from, to, |_, _| {}))
-}
-
-pub fn nether_spawn_entity_living(
-	p: SpawnMob,
-	from: Version,
-	to: Version,
-	cx: &mut Session,
-) -> Result<SpawnMob> {
-	spawn_mob(p, from, to, cx)
 }

@@ -1,14 +1,8 @@
 use super::blocks::{block_earlier, block_later, item_earlier, item_later};
-use super::entities::forget_later;
 use super::text::legacy_title;
-use crate::generated::convert::{Version, v1_13 as b, v1_13_1 as c};
+use crate::generated::convert::{v1_13 as b, v1_13_1 as c};
 use crate::pds::convert::Result;
 use crate::session::Session;
-
-#[derive(Default)]
-struct Later {
-	dimension: i32,
-}
 
 pub fn flattening_window_title_1_13(
 	src: &c::play_to_client_packet_open_window::Ty,
@@ -67,22 +61,4 @@ pub fn flattening_statistic_ids_1_13(
 	Ok(vec![b::play_to_client_packet::Ty::Statistics(restat(
 		stats, false,
 	))])
-}
-
-fn dimension_change(cx: &mut Session, dimension: i32) {
-	let later = cx.state::<Later>();
-	if later.dimension != dimension {
-		later.dimension = dimension;
-		forget_later(cx);
-	}
-}
-
-pub fn flattening_dimension_change(
-	dimension: &mut i32,
-	_from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	dimension_change(cx, *dimension);
-	Ok(())
 }

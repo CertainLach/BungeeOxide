@@ -1,6 +1,5 @@
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::s1_19::{dropped_keys, minecart_block, world_particles};
-use super::s1_19_3::spawn;
 use super::*;
 use crate::generated::convert::{v1_19_3, v1_19_4};
 
@@ -236,12 +235,12 @@ pub fn caves_metadata_up_1_19_4(
 	src: &v1_19_3::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19_4::entity_metadata::Ty> {
-	let w = world(cx);
+	let name = cx.entity(OLD, src.entity_id);
 	let (horse, boat) = (
-		w.is(src.entity_id, HORSES),
-		w.is(src.entity_id, &["boat", "chest_boat"]),
+		HORSES.contains(&name),
+		matches!(name, "boat" | "chest_boat"),
 	);
-	let mut minecart = minecart_block(OLD, NEW, w.is(src.entity_id, MINECARTS));
+	let mut minecart = minecart_block(OLD, NEW, MINECARTS.contains(&name));
 	let bytes = meta::convert(
 		OLD,
 		NEW,
@@ -263,13 +262,13 @@ pub fn caves_metadata_down_1_19_3(
 	src: &v1_19_4::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19_3::entity_metadata::Ty> {
-	let w = world(cx);
+	let name = cx.entity(NEW, src.entity_id);
 	let (horse, boat) = (
-		w.is(src.entity_id, HORSES),
-		w.is(src.entity_id, &["boat", "chest_boat"]),
+		HORSES.contains(&name),
+		matches!(name, "boat" | "chest_boat"),
 	);
-	let dropped = dropped_keys(w.name(src.entity_id), &[("sniffer", &[17, 18])]);
-	let mut minecart = minecart_block(NEW, OLD, w.is(src.entity_id, MINECARTS));
+	let dropped = dropped_keys(name, &[("sniffer", &[17, 18])]);
+	let mut minecart = minecart_block(NEW, OLD, MINECARTS.contains(&name));
 	let bytes = meta::convert(
 		NEW,
 		OLD,
@@ -287,18 +286,4 @@ pub fn caves_metadata_down_1_19_3(
 		},
 	)?;
 	decode(&bytes, |input| v1_19_3::entity_metadata::deserialize(input))
-}
-
-pub fn caves_spawn_entity_up_1_19_4(
-	p: v1_19_3::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_4::play_to_client_packet_spawn_entity::Ty> {
-	spawn(OLD, NEW, p, cx)
-}
-
-pub fn caves_spawn_entity_down_1_19_3(
-	p: v1_19_4::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::play_to_client_packet_spawn_entity::Ty> {
-	spawn(NEW, OLD, p, cx)
 }

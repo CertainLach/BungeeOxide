@@ -2,7 +2,6 @@ use super::common::{
 	self, BLOCK_PARTICLES, block_state, decode, encode, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::object_data;
 use crate::Session;
 use crate::custom::ids::DYES;
 use crate::custom::ids::{AttributeId, ItemId};
@@ -250,13 +249,13 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 	cx: &mut Session,
 ) -> Result<Vec<Client>> {
 	use old::entity_metadata_item::Ty as V;
-	let kind = common::entity_kind(cx, OLD, p.entity_id).unwrap_or_default();
+	let kind = cx.entity(OLD, p.entity_id);
 	let target_keys = keys(
 		NEW,
-		common::translate(RegistryKey::EntityType, OLD, NEW, &kind),
+		common::translate(RegistryKey::EntityType, OLD, NEW, kind),
 	)
 	.unwrap_or_default();
-	let source_keys = keys(OLD, &kind).unwrap_or_default();
+	let source_keys = keys(OLD, kind).unwrap_or_default();
 	let name_of = |key: u8| source_keys.get(key as usize).copied();
 	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
 	let cloud_color = p
@@ -276,7 +275,7 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 		)?)?
 		.0;
 		let name = name_of(e.key);
-		match (kind.as_str(), name, &e.value) {
+		match (kind, name, &e.value) {
 			(_, Some("effect_color"), V::Int(color)) if key_of("effect_particles").is_some() => {
 				out.push(meta_entry(
 					key_of("effect_particles").expect("checked"),
@@ -369,11 +368,11 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
 	use new::entity_metadata_entry_value::Ty as V;
-	let kind = common::entity_kind(cx, NEW, p.entity_id).unwrap_or_default();
-	let source_keys = keys(NEW, &kind).unwrap_or_default();
+	let kind = cx.entity(NEW, p.entity_id);
+	let source_keys = keys(NEW, kind).unwrap_or_default();
 	let target_keys = keys(
 		OLD,
-		common::translate(RegistryKey::EntityType, NEW, OLD, &kind),
+		common::translate(RegistryKey::EntityType, NEW, OLD, kind),
 	)
 	.unwrap_or_default();
 	let key_of = |name: &str| target_keys.iter().position(|k| *k == name).map(|i| i as u8);
@@ -763,7 +762,6 @@ pub fn trails_login_1_20_3_to_1_20_5(
 	cx: &mut Session,
 ) -> Result<Vec<Client>> {
 	let s = common::state(cx);
-	s.player = Some(p.entity_id);
 	let secure = s.secure_chat.unwrap_or(false);
 	let dimension = dimension_id(cx, &p.world_type);
 	let creative = p.game_mode & 3 == 1;
@@ -805,7 +803,6 @@ pub fn trails_login_1_20_5_to_1_20_3(
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
 	let w = p.world_state;
-	common::state(cx).player = Some(p.entity_id);
 	Ok(vec![ClientOld::Login(
 		old::play_to_client_packet_login::Ty {
 			entity_id: p.entity_id,
@@ -840,7 +837,7 @@ pub fn trails_respawn_1_20_3_to_1_20_5(
 	cx: &mut Session,
 ) -> Result<Vec<Client>> {
 	let dimension = dimension_id(cx, &p.dimension);
-	let player = common::state(cx).player;
+	let player = cx.known.player.get(OLD);
 	let mut out = vec![Client::Respawn(new::play_to_client_packet_respawn::Ty {
 		world_state: new::play_to_client_spawn_info::Ty {
 			dimension,
@@ -901,7 +898,7 @@ pub fn trails_game_state_change_1_20_3_to_1_20_5(
 		old::play_to_client_packet_game_state_change_reason::Ty::ChangeGameMode
 	);
 	let creative = (p.game_mode + 0.5).floor() as i32 == 1;
-	let player = common::state(cx).player;
+	let player = cx.known.player.get(OLD);
 	let mut out = vec![Client::GameStateChange(p)];
 	if let (true, Some(player)) = (mode, player) {
 		out.push(range_attributes(player, creative)?);
@@ -1199,9 +1196,6 @@ arm!(
 	}
 );
 
-object_data!(trails_object_data_1_20_3_to_1_20_5, old, OLD, NEW);
-object_data!(trails_object_data_1_20_5_to_1_20_3, new, NEW, OLD);
-
 fn up_list(v: Vec<old::slot::Ty>) -> Vec<Slot> {
 	v.into_iter()
 		.map(to_components)
@@ -1404,8 +1398,7 @@ arm!(
 	EntityEquipment,
 	old::play_to_client_packet_entity_equipment::Ty,
 	|p, cx| {
-		let horse =
-			common::entity_kind(cx, OLD, p.entity_id).is_some_and(|k| HORSES.contains(&k.as_str()));
+		let horse = HORSES.contains(&cx.entity(OLD, p.entity_id));
 		new::play_to_client_packet_entity_equipment::Ty {
 			entity_id: p.entity_id,
 			equipments: p
@@ -1467,11 +1460,11 @@ pub fn trails_entity_equipment_1_20_5_to_1_20_3(
 	p: new::play_to_client_packet_entity_equipment::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	let kind = common::entity_kind(cx, NEW, p.entity_id).unwrap_or_default();
+	let kind = cx.entity(NEW, p.entity_id);
 	let mut out = Vec::new();
 	let mut equipments = Vec::new();
 	for e in p.equipments {
-		if e.slot == 6 && LLAMAS.contains(&kind.as_str()) {
+		if e.slot == 6 && LLAMAS.contains(&kind) {
 			out.push(swag(p.entity_id, &e.item)?);
 			continue;
 		}

@@ -1,7 +1,7 @@
 use super::chunk::{self, Shape};
 use super::ids;
 use super::{
-	Kind, MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, mid_meta_item, older,
+	MidMetaItem, OldMetaItem, Pending, Slot, entities, falling_block, mid_meta_item, older,
 	older_id, state, world_event_data,
 };
 use crate::custom::ids::LegacyItem;
@@ -105,9 +105,8 @@ pub(super) fn meta_1_3_2(m: v1_4_2::entity_metadata::Ty) -> v1_3_2::entity_metad
 
 pub fn prenetty_named_entity_spawn_1_3_2_down(
 	p: v1_4_2::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<v1_3_2::play_to_client_packet::Ty>> {
-	entities::track(cx, p.entity_id, Kind::Player);
 	Ok(vec![v1_3_2::play_to_client_packet::Ty::NamedEntitySpawn(
 		v1_3_2::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -128,14 +127,8 @@ pub fn prenetty_spawn_entity_living_1_3_2_down(
 	cx: &mut Session,
 ) -> Result<Vec<v1_3_2::play_to_client_packet::Ty>> {
 	let ty = match entities::mob_stand_in(p.r#type, Version::V1_3_2) {
-		Some(with) => {
-			entities::stand_in(cx, p.entity_id, Kind::Mob(with));
-			with
-		}
-		None if ids::mob_exists(p.r#type, Version::V1_3_2) => {
-			entities::track(cx, p.entity_id, Kind::Mob(p.r#type));
-			p.r#type
-		}
+		Some(with) => with,
+		None if ids::mob_exists(p.r#type, Version::V1_3_2) => p.r#type,
 		None => return Ok(vec![]),
 	};
 	let metadata = meta_1_3_2(p.metadata)
@@ -198,20 +191,11 @@ pub fn prenetty_map_chunk_bulk_1_4_7_down(
 
 pub fn prenetty_spawn_entity_1_3_2_down(
 	mut p: v1_4_2::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<v1_3_2::play_to_client_packet::Ty>> {
-	let data = match &p.object_data {
-		v1_4_2::play_to_client_packet_spawn_entity_object_data::Ty::Default(d, _) => *d,
-		_ => 0,
-	};
 	match entities::object_stand_in(p.r#type, Version::V1_3_2) {
-		Some(with) => {
-			entities::stand_in(cx, p.entity_id, Kind::Object(with, data));
-			p.r#type = with;
-		}
-		None if ids::object_exists(p.r#type, Version::V1_3_2) => {
-			entities::track(cx, p.entity_id, Kind::Object(p.r#type, data))
-		}
+		Some(with) => p.r#type = with,
+		None if ids::object_exists(p.r#type, Version::V1_3_2) => {}
 		None => return Ok(vec![]),
 	}
 	if p.r#type == 70 {
@@ -551,7 +535,6 @@ pub fn prenetty_entity_destroy_1_4_5(
 	let st = state(cx);
 	for id in &ids {
 		st.pending.remove(id);
-		st.stand_ins.remove(id);
 	}
 	Ok(vec![v1_4_5::play_to_client_packet::Ty::EntityDestroy(ids)])
 }

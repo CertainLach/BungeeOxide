@@ -1,5 +1,4 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
-use super::step_1_20::{object_data, spawn_data};
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{RegistryKey, Root, TagGroup, Version, tag_groups, vanilla_tags};
@@ -273,9 +272,7 @@ arm!(
 	Login,
 	old::play_to_client_packet_login::Ty,
 	|p, cx| {
-		let s = common::state(cx);
-		s.player = Some(p.entity_id);
-		s.codec = Some(Tag::from(p.dimension_codec));
+		common::state(cx).codec = Some(Tag::from(p.dimension_codec));
 		new::play_to_client_packet_login::Ty {
 			entity_id: p.entity_id,
 			is_hardcore: p.is_hardcore,
@@ -309,7 +306,6 @@ pub fn trails_login_1_20_2_to_1_20(
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
 	let s = common::state(cx);
-	s.player = Some(p.entity_id);
 	let codec = s.codec.clone();
 	let features = s.features.clone();
 	let tags = s.tags.clone();
@@ -401,9 +397,8 @@ fn player_id(version: Version) -> Result<i32> {
 
 pub fn trails_named_entity_spawn_1_20_to_1_20_2(
 	p: old::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client>> {
-	common::named(cx, OLD, p.entity_id, "player");
 	Ok(vec![Client::SpawnEntity(
 		new::play_to_client_packet_spawn_entity::Ty {
 			entity_id: p.entity_id,
@@ -421,14 +416,11 @@ pub fn trails_named_entity_spawn_1_20_to_1_20_2(
 	)])
 }
 
-object_data!(trails_object_data_1_20_to_1_20_2, old, OLD, NEW);
-
 pub fn trails_spawn_entity_1_20_2_to_1_20(
 	mut p: new::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
 	if p.r#type.0 == player_id(NEW)? {
-		common::spawned(cx, NEW, p.entity_id, p.r#type.0);
 		return Ok(vec![ClientOld::NamedEntitySpawn(
 			old::play_to_client_packet_named_entity_spawn::Ty {
 				entity_id: p.entity_id,
@@ -441,7 +433,9 @@ pub fn trails_spawn_entity_1_20_2_to_1_20(
 			},
 		)]);
 	}
-	p.object_data = spawn_data(NEW, OLD, p.entity_id, p.r#type, p.object_data, cx);
+	if cx.entity(NEW, p.entity_id) == "falling_block" {
+		p.object_data = common::block_state(NEW, OLD, p.object_data);
+	}
 	Ok(vec![ClientOld::SpawnEntity(p)])
 }
 

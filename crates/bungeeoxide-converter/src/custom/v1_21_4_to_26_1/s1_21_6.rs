@@ -1,5 +1,4 @@
 use super::remap;
-use super::rules::entities;
 use super::shared::{self, same_bytes};
 use super::slots::{self, untrusted_step};
 use super::text;
@@ -8,9 +7,6 @@ use crate::custom::ids::EntityType;
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as a, v1_21_6 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::Payload;
-
-entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, });
-entities!(b => a, Version::V1_21_6 => Version::V1_21_5 { object: late_object_data_down_1_21_5, });
 
 pub fn late_registry_data_up_1_21_6(
 	mut p: a::configuration_to_client_packet_registry_data::Ty,
@@ -79,7 +75,6 @@ pub fn late_meta_key_down_1_21_5(e: &b::entity_metadata_entry::Ty, cx: &mut Sess
 
 #[derive(Default)]
 struct Sneak {
-	player: i32,
 	sneaking: bool,
 }
 
@@ -87,10 +82,7 @@ pub fn late_login_up_1_21_6(
 	p: &a::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<i32> {
-	*cx.state::<Sneak>() = Sneak {
-		player: p.entity_id,
-		sneaking: false,
-	};
+	*cx.state::<Sneak>() = Sneak { sneaking: false };
 	Ok(p.entity_id)
 }
 
@@ -106,6 +98,7 @@ pub fn late_player_input_down_1_21_5(
 	p: b::play_to_server_packet_player_input::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_server_packet::Ty>> {
+	let player = cx.known.player.get(Version::V1_21_5);
 	let state = cx.state::<Sneak>();
 	let mut out = Vec::new();
 	if p.shift != state.sneaking {
@@ -113,7 +106,7 @@ pub fn late_player_input_down_1_21_5(
 		use a::play_to_server_packet_entity_action_action_id::Ty as Action;
 		out.push(a::play_to_server_packet::Ty::EntityAction(
 			a::play_to_server_packet_entity_action::Ty {
-				entity_id: state.player,
+				entity_id: player.unwrap_or_default(),
 				action_id: if p.shift {
 					Action::StartSneaking
 				} else {
@@ -172,7 +165,10 @@ pub fn late_spawn_entity_down_1_21_5(
 		Version::V1_21_5,
 		p.r#type.0,
 	)?);
-	let object_data = late_object_data_down_1_21_5(&p, cx)?;
+	let object_data = match cx.entity(Version::V1_21_6, p.entity_id) {
+		"falling_block" => remap::state(Version::V1_21_6, Version::V1_21_5, p.object_data)?,
+		_ => p.object_data,
+	};
 	let name = RegistryKey::EntityType
 		.name_of(Version::V1_21_6, p.r#type.0.max(0))
 		.unwrap_or_default();

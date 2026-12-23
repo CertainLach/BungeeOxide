@@ -1,10 +1,8 @@
 use super::registries;
 use super::remap;
-use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::util::{lp_vec3, read_lp_vec3};
-use super::world;
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version, missing_tags, v26_3 as a, v26_4 as b};
@@ -15,9 +13,6 @@ use std::collections::{HashMap, HashSet};
 
 const OLD: Version = Version::V26_3;
 const NEW: Version = Version::V26_4;
-
-entities!(a => b, Version::V26_3 => Version::V26_4 { object: late_object_data_up_26_4, });
-entities!(b => a, Version::V26_4 => Version::V26_3 { object: late_object_data_down_26_3, });
 
 untrusted_step!(late_untrusted_up_26_4: a => b, Version::V26_3 => Version::V26_4, slots::late_to_slot_26_3, slots::late_to_untrusted_26_4);
 untrusted_step!(late_untrusted_down_26_3: b => a, Version::V26_4 => Version::V26_3, slots::late_to_slot_26_4, slots::late_to_untrusted_26_3);
@@ -104,10 +99,8 @@ fn meta_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Result<u8>
 		return mapped;
 	}
 	meta(cx).key = key;
-	let Some(name) = meta(cx).entity.clone() else {
-		return Ok(key);
-	};
-	let keys = |v: Version| RegistryKey::EntityType.metadata_keys(v, &name);
+	let name = meta(cx).entity;
+	let keys = |v: Version| RegistryKey::EntityType.metadata_keys(v, name);
 	let (Some(source), Some(target)) = (keys(from), keys(to)) else {
 		return Ok(key);
 	};
@@ -247,7 +240,7 @@ pub fn late_entity_motion_down_26_3(
 	v: b::play_to_client_packet_add_entity_motion::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	if world::world(cx).player == Some(v.entity_id) {
+	if cx.known.player.get(NEW) == Some(v.entity_id) {
 		cx.state::<Knockback>().pending = Some(read_lp_vec3(&v.impulse)?);
 	}
 	Ok(Vec::new())
@@ -260,7 +253,7 @@ pub fn late_explosion_motion_up_26_4(
 	v: &ExplosionOld,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let (Some(k), Some(entity_id)) = (&v.player_knockback, world::world(cx).player) else {
+	let (Some(k), Some(entity_id)) = (&v.player_knockback, cx.known.player.get(NEW)) else {
 		return Ok(vec![]);
 	};
 	Ok(vec![b::play_to_client_packet::Ty::AddEntityMotion(

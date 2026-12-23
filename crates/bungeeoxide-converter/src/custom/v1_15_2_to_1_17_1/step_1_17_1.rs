@@ -7,16 +7,6 @@ use crate::generated::convert::{v1_17 as old, v1_17_1 as new};
 use crate::pds::convert::Result;
 use crate::session::Session;
 
-pub fn nether_destroy_entity_1_17_1(
-	id: i32,
-	cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	untrack(cx, &[id]);
-	Ok(vec![new::play_to_client_packet::Ty::EntityDestroy(vec![
-		id,
-	])])
-}
-
 #[derive(Default)]
 struct StateIds(std::collections::HashMap<i32, i32>);
 

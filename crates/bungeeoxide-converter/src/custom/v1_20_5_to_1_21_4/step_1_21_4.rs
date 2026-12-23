@@ -380,20 +380,6 @@ pub fn tricky_meta_int_down_1_21_3(v: i32, cx: &mut Session) -> Result<MetaB> {
 	})
 }
 
-pub fn tricky_object_data_up_1_21_4(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	spawn_data(FROM, TO, src.entity_id, src.r#type, src.object_data, cx)
-}
-
-pub fn tricky_object_data_down_1_21_3(
-	src: &c::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	spawn_data(TO, FROM, src.entity_id, src.r#type, src.object_data, cx)
-}
-
 pub fn tricky_window_items_up_1_21_4(
 	p: b::play_to_client_packet_window_items::Ty,
 	cx: &mut Session,

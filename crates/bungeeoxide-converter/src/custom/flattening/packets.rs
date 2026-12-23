@@ -2,7 +2,6 @@ use std::collections::{HashMap, HashSet};
 
 use super::blocks::{FLAT, OLD, block_of_legacy, legacy_of_block, new_blocks};
 use super::chunk::reset_world;
-use super::entities::forget_flat;
 use super::items::{legacy_of_item, slot_down, slot_up, trader_down, trader_up};
 use super::text::{
 	color_ordinal, json_to_legacy, last_color, legacy_to_json, strip_colors, truncate_legacy,
@@ -77,7 +76,6 @@ pub fn flattening_login_1_13(
 ) -> Result<Vec<Client13>> {
 	cx.state::<Flat>().dimension = p.dimension;
 	reset_world(cx);
-	forget_flat(cx);
 	Ok(vec![
 		Client13::Login(p),
 		Client13::DeclareCommands(commands()),
@@ -97,7 +95,6 @@ pub fn flattening_respawn_1_13(
 	if flat.dimension != p.dimension {
 		flat.dimension = p.dimension;
 		reset_world(cx);
-		forget_flat(cx);
 	}
 	Ok(vec![Client13::Respawn(p)])
 }
@@ -110,7 +107,6 @@ pub fn flattening_login_1_12_2(
 	legacy.dimension = p.dimension;
 	legacy.commands.clear();
 	reset_world(cx);
-	forget_flat(cx);
 	Ok(vec![Client12::Login(p)])
 }
 
@@ -122,7 +118,6 @@ pub fn flattening_respawn_1_12_2(
 	if legacy.dimension != p.dimension {
 		legacy.dimension = p.dimension;
 		reset_world(cx);
-		forget_flat(cx);
 	}
 	Ok(vec![Client12::Respawn(p)])
 }

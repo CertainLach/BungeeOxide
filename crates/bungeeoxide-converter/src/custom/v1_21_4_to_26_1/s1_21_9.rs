@@ -1,5 +1,4 @@
 use super::remap;
-use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use super::text;
@@ -11,9 +10,6 @@ use crate::generated::convert::{RegistryKey, Version, v1_21_8 as a, v1_21_9 as b
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Entry, Payload, Tag};
 use std::collections::HashMap;
-
-entities!(a => b, Version::V1_21_8 => Version::V1_21_9 { object: late_object_data_up_1_21_9, });
-entities!(b => a, Version::V1_21_9 => Version::V1_21_8 { object: late_object_data_down_1_21_8, });
 
 untrusted_step!(late_untrusted_up_1_21_9: a => b, Version::V1_21_8 => Version::V1_21_9, slots::late_to_slot_1_21_8, slots::late_to_untrusted_1_21_9);
 untrusted_step!(late_untrusted_down_1_21_8: b => a, Version::V1_21_9 => Version::V1_21_8, slots::late_to_slot_1_21_9, slots::late_to_untrusted_1_21_8);
@@ -783,7 +779,10 @@ pub fn late_spawn_entity_down_1_21_8(
 		pitch: p.pitch,
 		yaw: p.yaw,
 		head_pitch: p.head_pitch,
-		object_data: late_object_data_down_1_21_8(&p, cx)?,
+		object_data: match cx.entity(Version::V1_21_9, p.entity_id) {
+			"falling_block" => remap::state(Version::V1_21_9, Version::V1_21_8, p.object_data)?,
+			_ => p.object_data,
+		},
 		velocity: late_spawn_velocity_down_1_21_8(&p, cx)?,
 	};
 	let mut out = Vec::new();

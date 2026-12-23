@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use super::blocks::{FLAT, OLD, packed_of_state, state_earlier, state_later, state_of_packed};
 use super::items::{slot_down, slot_earlier, slot_later, slot_up};
 use super::text::{json_to_legacy, legacy_to_json};
@@ -56,19 +54,20 @@ enum Kind {
 	Object(i8),
 }
 
-#[derive(Default)]
-pub(super) struct Entities {
-	kinds: HashMap<i32, Kind>,
+fn kind(cx: &Session, version: Version, id: i32) -> Option<Kind> {
+	use crate::session::Kind as Any;
+	Some(match cx.kind(version, id)? {
+		Any::Player => Kind::Player,
+		Any::Mob(ty) => Kind::Mob(ty.into()),
+		Any::Object(ty) => Kind::Object(ty as i8),
+	})
 }
 
-#[derive(Default)]
-pub(super) struct FlatEntities {
-	kinds: HashMap<i32, Kind>,
-}
-
-#[derive(Default)]
-pub(super) struct LaterEntities {
-	objects: HashMap<i32, i8>,
+fn object(cx: &Session, version: Version, id: i32) -> Option<i8> {
+	match kind(cx, version, id)? {
+		Kind::Object(ty) => Some(ty),
+		_ => None,
+	}
 }
 
 #[derive(Default)]
@@ -76,22 +75,6 @@ pub(super) struct Position {
 	pub x: f64,
 	pub y: f64,
 	pub z: f64,
-}
-
-fn kind(cx: &mut Session, id: i32) -> Option<Kind> {
-	cx.state::<Entities>().kinds.get(&id).copied()
-}
-
-fn remember(cx: &mut Session, id: i32, k: Kind) {
-	cx.state::<Entities>().kinds.insert(id, k);
-}
-
-fn flat_kind(cx: &mut Session, id: i32) -> Option<Kind> {
-	cx.state::<FlatEntities>().kinds.get(&id).copied()
-}
-
-fn remember_flat(cx: &mut Session, id: i32, k: Kind) {
-	cx.state::<FlatEntities>().kinds.insert(id, k);
 }
 
 fn type_13(v: &M13) -> i32 {
@@ -306,9 +289,8 @@ fn meta_down(kind: Option<Kind>, items: Meta13) -> Meta12 {
 
 pub fn flattening_object_data_1_13(
 	src: &a::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<i32> {
-	remember(cx, src.entity_id, Kind::Object(src.r#type));
 	Ok(match (src.r#type, src.object_data) {
 		(70, data) => state_of_packed(data) as i32,
 		(71, 0) => 3,
@@ -320,9 +302,8 @@ pub fn flattening_object_data_1_13(
 
 pub fn flattening_object_data_1_12_2(
 	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<i32> {
-	remember_flat(cx, src.entity_id, Kind::Object(src.r#type));
 	Ok(match (src.r#type, src.object_data) {
 		(70, data) => packed_of_state(data.max(0) as u32),
 		(71, 3) => 0,
@@ -334,17 +315,15 @@ pub fn flattening_object_data_1_12_2(
 
 pub fn flattening_mob_type_1_13(
 	src: &a::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<i32> {
-	remember(cx, src.entity_id, Kind::Mob(src.r#type));
 	mob(OLD, FLAT, src.r#type)
 }
 
 pub fn flattening_mob_type_1_12_2(
 	src: &b::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<i32> {
-	remember_flat(cx, src.entity_id, Kind::Mob(src.r#type));
 	mob(FLAT, OLD, src.r#type)
 }
 
@@ -368,17 +347,15 @@ pub fn flattening_mob_metadata_1_12_2(
 
 pub fn flattening_player_metadata_1_13(
 	src: &a::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Meta13> {
-	remember(cx, src.entity_id, Kind::Player);
 	Ok(meta_up(Some(Kind::Player), src.metadata.clone()))
 }
 
 pub fn flattening_player_metadata_1_12_2(
 	src: &b::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Meta12> {
-	remember_flat(cx, src.entity_id, Kind::Player);
 	Ok(meta_down(Some(Kind::Player), src.metadata.clone()))
 }
 
@@ -386,7 +363,7 @@ pub fn flattening_entity_metadata_1_13(
 	src: &a::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Meta13> {
-	let k = kind(cx, src.entity_id);
+	let k = kind(cx, OLD, src.entity_id);
 	Ok(meta_up(k, src.metadata.clone()))
 }
 
@@ -394,30 +371,8 @@ pub fn flattening_entity_metadata_1_12_2(
 	src: &b::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Meta12> {
-	let k = flat_kind(cx, src.entity_id);
+	let k = kind(cx, FLAT, src.entity_id);
 	Ok(meta_down(k, src.metadata.clone()))
-}
-
-pub fn flattening_entity_destroy_1_13(
-	ids: Vec<i32>,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let kinds = &mut cx.state::<Entities>().kinds;
-	for id in &ids {
-		kinds.remove(id);
-	}
-	Ok(vec![b::play_to_client_packet::Ty::EntityDestroy(ids)])
-}
-
-pub fn flattening_entity_destroy_1_12_2(
-	ids: Vec<i32>,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let kinds = &mut cx.state::<FlatEntities>().kinds;
-	for id in &ids {
-		kinds.remove(id);
-	}
-	Ok(vec![a::play_to_client_packet::Ty::EntityDestroy(ids)])
 }
 
 const ARROWS: [i8; 3] = [60, 91, 94];
@@ -459,38 +414,6 @@ fn meta_later(object: Option<i8>, items: Meta13, up: bool) -> Meta13 {
 	out
 }
 
-fn object(cx: &mut Session, id: i32) -> Option<i8> {
-	cx.state::<LaterEntities>().objects.get(&id).copied()
-}
-
-fn spawn_object(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-	f: fn(u32) -> u32,
-) -> i32 {
-	cx.state::<LaterEntities>()
-		.objects
-		.insert(src.entity_id, src.r#type);
-	match src.r#type {
-		70 => f(src.object_data.max(0) as u32) as i32,
-		_ => src.object_data,
-	}
-}
-
-pub fn flattening_spawn_object_data_1_13_1(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	Ok(spawn_object(src, cx, state_later))
-}
-
-pub fn flattening_spawn_object_data_1_13(
-	src: &b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	Ok(spawn_object(src, cx, state_earlier))
-}
-
 pub fn flattening_spawn_mob_metadata_1_13_1(
 	src: &b::play_to_client_packet_spawn_entity_living::Ty,
 	_cx: &mut Session,
@@ -523,7 +446,7 @@ pub fn flattening_update_metadata_1_13_1(
 	src: &b::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Meta13> {
-	let o = object(cx, src.entity_id);
+	let o = object(cx, FLAT, src.entity_id);
 	Ok(meta_later(o, src.metadata.clone(), true))
 }
 
@@ -531,30 +454,8 @@ pub fn flattening_update_metadata_1_13(
 	src: &b::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Meta13> {
-	let o = object(cx, src.entity_id);
+	let o = object(cx, Version::V1_13_1, src.entity_id);
 	Ok(meta_later(o, src.metadata.clone(), false))
-}
-
-pub fn flattening_forget_entities(
-	ids: &mut Vec<i32>,
-	_from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	let objects = &mut cx.state::<LaterEntities>().objects;
-	for id in ids {
-		objects.remove(id);
-	}
-	Ok(())
-}
-
-pub(super) fn forget_later(cx: &mut Session) {
-	cx.state::<LaterEntities>().objects.clear();
-}
-
-pub(super) fn forget_flat(cx: &mut Session) {
-	cx.state::<Entities>().kinds.clear();
-	cx.state::<FlatEntities>().kinds.clear();
 }
 
 fn track(cx: &mut Session, x: f64, y: f64, z: f64) {

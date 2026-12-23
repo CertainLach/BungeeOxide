@@ -66,8 +66,6 @@ namespace(play) {
 			converted(records, up: for(./records) { $r => varint(moved_state(./$r)); }, down: for(./records) { $r => moved_state(varlong(u32(./$r))); });
 		};
 
-		updated(packet_spawn_entity, up: custom(caves_spawn_entity_up_1_19_4), down: custom(caves_spawn_entity_down_1_19_3));
-
 		updated(packet_world_particles, up: custom(caves_world_particles_up_1_19_4), down: custom(caves_world_particles_down_1_19_3));
 
 		updated(packet_initialize_world_border) {

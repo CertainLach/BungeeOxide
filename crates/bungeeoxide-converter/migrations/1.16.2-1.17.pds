@@ -91,7 +91,7 @@ namespace(play) {
 
 		updated(packet_update_light, up: custom(nether_update_light_1_17), down: custom(nether_update_light_1_16_2));
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_17), down: custom(nether_entity_metadata_1_16_2));
-		updated(packet_spawn_entity_living, up: custom(nether_spawn_entity_living_1_17), down: custom(nether_spawn_entity_living_1_16_2));
+		updated(packet_spawn_entity_living, down: custom(nether_spawn_entity_living_1_16_2));
 		updated(packet_spawn_entity_experience_orb, up: self, down: custom(nether_spawn_entity_experience_orb_1_16_2));
 		updated(packet_spawn_entity_painting, up: self, down: custom(nether_spawn_entity_painting_1_16_2));
 		updated(packet_named_entity_spawn, up: self, down: custom(nether_named_entity_spawn_1_16_2));

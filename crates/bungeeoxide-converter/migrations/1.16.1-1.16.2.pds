@@ -14,7 +14,6 @@ namespace(play) {
 		updated(packet) {
 			converted(multi_block_change, up: custom(nether_multi_block_change_up_1_16_2), down: custom(nether_multi_block_change_1_16_1));
 			hooked(held_item_slot, up: custom(nether_client_held_item_slot), down: custom(nether_client_held_item_slot));
-			converted(spawn_entity, up: custom(nether_spawn_entity_up_1_16_2), down: custom(nether_spawn_entity_1_16_1));
 		};
 
 		updated(packet_login, up: custom(nether_login_up_1_16_2), down: custom(nether_login_1_16_1));
@@ -30,7 +29,6 @@ namespace(play) {
 		};
 
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_up_1_16_2), down: custom(nether_entity_metadata_1_16_1));
-		updated(packet_spawn_entity_living, both: custom(nether_spawn_entity_living));
 		updated(packet_world_particles, up: custom(nether_world_particles_up_1_16_2), down: custom(nether_world_particles_1_16_1));
 	};
 

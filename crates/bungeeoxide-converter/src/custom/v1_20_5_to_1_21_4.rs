@@ -1,4 +1,3 @@
-use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Payload, Tag};
@@ -303,46 +302,8 @@ fn carry<A: TryFrom<Packet, Error = Error>, T>(
 
 #[derive(Default)]
 struct Tracker {
-	types: HashMap<i32, Vec<(Version, &'static str)>>,
 	entity: HashMap<Version, i32>,
 	key: HashMap<Version, u8>,
-}
-
-impl Tracker {
-	fn kind(&self, version: Version, entity: i32) -> Option<&'static str> {
-		let types = self.types.get(&entity)?;
-		types.iter().find(|(v, _)| *v == version).map(|(_, ty)| *ty)
-	}
-}
-
-fn spawned(cx: &mut Session, version: Version, entity: i32, ty: Option<&'static str>) {
-	let types = cx.state::<Tracker>().types.entry(entity).or_default();
-	types.retain(|(v, _)| *v != version);
-	types.extend(ty.map(|ty| (version, ty)));
-}
-
-pub(super) fn forget(cx: &mut Session, id: i32) {
-	cx.state::<Tracker>().types.remove(&id);
-}
-
-fn spawn_data(
-	from: Version,
-	to: Version,
-	entity: i32,
-	ty: EntityType,
-	data: i32,
-	cx: &mut Session,
-) -> Result<i32> {
-	let name = RegistryKey::EntityType.name_of(from, ty.0);
-	let id = RegistryKey::EntityType
-		.remap_id(from, to, ty.0)
-		.ok_or(Error::Dropped)?;
-	spawned(cx, from, entity, name);
-	spawned(cx, to, entity, RegistryKey::EntityType.name_of(to, id));
-	Ok(match name {
-		Some("falling_block") => state(from, to, data),
-		_ => data,
-	})
 }
 
 fn metadata_of(cx: &mut Session, version: Version, entity: i32) {
@@ -353,13 +314,14 @@ fn metadata_key(cx: &mut Session, version: Version, key: u8) -> Option<&'static 
 	let t = cx.state::<Tracker>();
 	t.key.insert(version, key);
 	let entity = *t.entity.get(&version)?;
-	t.kind(version, entity)
+	Some(cx.entity(version, entity))
 }
 
 fn current_entry(cx: &mut Session, version: Version) -> (Option<&'static str>, u8) {
 	let t = cx.state::<Tracker>();
-	let ty = t.entity.get(&version).and_then(|e| t.kind(version, *e));
-	(ty, t.key.get(&version).copied().unwrap_or(u8::MAX))
+	let key = t.key.get(&version).copied().unwrap_or(u8::MAX);
+	let entity = t.entity.get(&version).copied();
+	(entity.map(|e| cx.entity(version, e)), key)
 }
 
 fn is_minecart(ty: Option<&str>) -> bool {

@@ -111,8 +111,6 @@ namespace(play) {
 			hooked(dimension, up: custom(caves_track_dimension_key), down: custom(caves_track_dimension_key));
 		};
 
-		updated(packet_spawn_entity, up: custom(caves_spawn_entity_1_19_3), down: custom(caves_spawn_entity_down_1_19_2));
-
 		updated(packet_world_particles, up: custom(caves_world_particles_1_19_3), down: custom(caves_world_particles_down_1_19_2));
 
 	};

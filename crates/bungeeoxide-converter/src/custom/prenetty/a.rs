@@ -1,7 +1,7 @@
 use super::chunk::{self, Old, Shape};
 use super::heights;
 use super::ids;
-use super::{Kind, LegacySlot, entities, legacy_slot, older, older_block, older_id};
+use super::{LegacySlot, entities, legacy_slot, older, older_block, older_id};
 use crate::custom::ids::LegacyBlock;
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_1, v1_2_3};
@@ -222,13 +222,8 @@ pub fn prenetty_spawn_entity_living_1_1(
 	cx: &mut Session,
 ) -> Result<Vec<Client11>> {
 	match entities::mob_stand_in(p.r#type, Version::V1_1) {
-		Some(with) => {
-			entities::stand_in(cx, p.entity_id, Kind::Mob(with));
-			p.r#type = with;
-		}
-		None if ids::mob_exists(p.r#type, Version::V1_1) => {
-			entities::track(cx, p.entity_id, Kind::Mob(p.r#type))
-		}
+		Some(with) => p.r#type = with,
+		None if ids::mob_exists(p.r#type, Version::V1_1) => {}
 		None => return Ok(vec![]),
 	}
 	heights::spawned(
@@ -257,10 +252,7 @@ pub fn prenetty_spawn_entity_1_1(
 	cx: &mut Session,
 ) -> Result<Vec<Client11>> {
 	match entities::object_stand_in(p.r#type, Version::V1_1) {
-		Some(with) => {
-			entities::stand_in(cx, p.entity_id, Kind::Object(with, 0));
-			p.r#type = with;
-		}
+		Some(with) => p.r#type = with,
 		None if ids::object_exists(p.r#type, Version::V1_1) => {}
 		None => return Ok(vec![]),
 	}

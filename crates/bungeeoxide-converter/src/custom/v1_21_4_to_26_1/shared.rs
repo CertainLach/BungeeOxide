@@ -1,6 +1,4 @@
-use super::world;
 use crate::Session;
-use crate::custom::ids::EntityType;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
 use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -9,7 +7,7 @@ use bungeeoxide_nbt::Payload;
 
 #[derive(Default)]
 pub struct Meta {
-	pub entity: Option<String>,
+	pub entity: &'static str,
 	pub key: u8,
 }
 
@@ -18,19 +16,18 @@ pub fn meta(cx: &mut Session) -> &mut Meta {
 }
 
 pub fn meta_entity(cx: &mut Session, version: Version, id: i32) {
-	let entity = world::kind(cx, version, id);
-	meta(cx).entity = entity;
+	meta(cx).entity = cx.entity(version, id);
 }
 
 pub fn fallback_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Option<Result<u8>> {
-	let name = meta(cx).entity.clone()?;
+	let name = meta(cx).entity;
 	let entity = RegistryKey::EntityType;
-	entity.list(from)?.id(&name)?;
-	if entity.list(to)?.id(&name).is_some() {
+	entity.list(from)?.id(name)?;
+	if entity.list(to)?.id(name).is_some() {
 		return None;
 	}
-	let mapped = entity.translate(from, to, &name).and_then(|target| {
-		let field = *entity.metadata_keys(from, &name)?.get(key as usize)?;
+	let mapped = entity.translate(from, to, name).and_then(|target| {
+		let field = *entity.metadata_keys(from, name)?.get(key as usize)?;
 		let keys = entity.metadata_keys(to, target)?;
 		keys.iter().position(|k| *k == field)
 	});
@@ -38,29 +35,7 @@ pub fn fallback_key(cx: &mut Session, from: Version, to: Version, key: u8) -> Op
 }
 
 pub fn is(cx: &mut Session, names: &[&str]) -> bool {
-	meta(cx)
-		.entity
-		.as_deref()
-		.is_some_and(|e| names.contains(&e))
-}
-
-pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) -> Option<&'static str> {
-	world::spawned(cx, id, version, ty);
-	RegistryKey::EntityType.name_of(version, ty.max(0))
-}
-
-pub fn object_data(
-	from: Version,
-	to: Version,
-	entity: i32,
-	ty: EntityType,
-	data: i32,
-	cx: &mut Session,
-) -> Result<i32> {
-	match spawned(cx, entity, from, ty.0) {
-		Some("falling_block") => super::remap::state(from, to, data),
-		_ => Ok(data),
-	}
+	names.contains(&meta(cx).entity)
 }
 
 use crate::custom::nested;

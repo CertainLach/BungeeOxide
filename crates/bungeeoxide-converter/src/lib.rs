@@ -55,11 +55,15 @@ pub fn step(
 	data: &[u8],
 	cx: &mut Session,
 ) -> pds::convert::Result<Vec<Vec<u8>>> {
+	use generated::convert::{observe, step};
 	let packet = Packet::read(root, from, &mut cx.input(from, data))?;
-	generated::convert::step(root, from, to, packet, cx)?
-		.iter()
-		.map(|p| p.encode_to(cx.output(to)))
-		.collect()
+	observe(&packet, from, None, cx)?;
+	let packets = step(root, from, to, packet, cx)?;
+	for packet in &packets {
+		observe(packet, to, Some(from), cx)?;
+	}
+	let encoded = packets.iter().map(|p| p.encode_to(cx.output(to)));
+	encoded.collect()
 }
 
 pub fn inspect(root: Root, version: Version, data: &[u8]) -> Result<String, String> {

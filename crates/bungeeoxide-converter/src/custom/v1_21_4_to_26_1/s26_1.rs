@@ -367,7 +367,7 @@ pub fn late_tick_day_time_down_1_21_11(
 }
 
 fn age_locked(cx: &mut Session) -> Option<u8> {
-	let entity = meta(cx).entity.as_deref()?;
+	let entity = meta(cx).entity;
 	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity)?;
 	let at = keys.iter().position(|k| *k == "age_locked")?;
 	u8::try_from(at).ok()
@@ -813,7 +813,7 @@ mod tests {
 	fn age_locked_is_left_out_for_every_mob_that_has_it() {
 		let mut cx = Session::new();
 		for (entity, dropped) in [("tadpole", true), ("cow", true), ("zombie", false)] {
-			meta(&mut cx).entity = Some(entity.to_owned());
+			meta(&mut cx).entity = entity;
 			let mut down = |key| {
 				let value = b::entity_metadata_entry_value::Ty::Boolean(true);
 				let entry = b::entity_metadata_entry::Ty { key, value };

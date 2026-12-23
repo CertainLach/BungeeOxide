@@ -40,7 +40,6 @@ pub(crate) fn forget_destroyed(version: Version, data: &[u8], cx: &mut Session) 
 		super::prenetty::forget(cx, id);
 		super::v1_17_1_to_1_19_4::forget(cx, id);
 		super::v1_19_4_to_1_20_5::forget(cx, id);
-		super::v1_20_5_to_1_21_4::forget(cx, id);
 		super::v1_21_4_to_26_1::forget(cx, id);
 	}
 }
@@ -78,14 +77,16 @@ mod tests {
 
 	#[test]
 	fn destroyed_entities_are_forgotten() {
-		use crate::session::Kind;
 		let mut cx = Session::new();
-		cx.spawned(7, Kind::Object(1));
-		cx.spawned(8, Kind::Object(1));
-		cx.mount(8, 7);
 		let (old, new) = (Version::V1_8, Version::V1_9);
+		for id in [7, 8] {
+			let mut boat = vec![14, id, 1];
+			boat.resize(21, 0);
+			crate::convert(Root::PlayToClient, old, new, &boat, &mut cx).unwrap();
+		}
+		cx.mount(8, 7);
 		crate::convert(Root::PlayToClient, old, new, &[19, 1, 7], &mut cx).unwrap();
-		assert_eq!((cx.kind(7), cx.kind(8)), (Kind::Player, Kind::Object(1)));
+		assert_eq!((cx.entity(new, 7), cx.entity(new, 8)), ("", "boat"));
 		assert!(cx.passengers(7).is_empty() && cx.dismount(8).is_none());
 	}
 }

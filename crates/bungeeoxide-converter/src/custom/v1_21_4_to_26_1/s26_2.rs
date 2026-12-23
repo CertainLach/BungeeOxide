@@ -1,15 +1,11 @@
-use super::registries;
-use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
+use super::{registries, remap};
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Version, missing_tags, v26_1 as a, v26_2 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
-
-entities!(a => b, Version::V26_1 => Version::V26_2 { object: object_data_up_26_2, });
-entities!(b => a, Version::V26_2 => Version::V26_1 { object: late_object_data_down_26_1, });
 
 untrusted_step!(late_untrusted_up_26_2: a => b, Version::V26_1 => Version::V26_2, slots::late_to_slot_26_1, slots::late_to_untrusted_26_2);
 untrusted_step!(late_untrusted_down_26_1: b => a, Version::V26_2 => Version::V26_1, slots::late_to_slot_26_2, slots::late_to_untrusted_26_1);
@@ -181,7 +177,10 @@ pub fn late_object_data_up_26_2(
 	v: &a::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<i32> {
-	let data = object_data_up_26_2(v, cx)?;
+	let data = match RegistryKey::EntityType.name_of(Version::V26_1, v.r#type.0) {
+		Some("falling_block") => remap::state(Version::V26_1, Version::V26_2, v.object_data)?,
+		_ => v.object_data,
+	};
 	let projectile = RegistryKey::EntityType.category(Version::V26_1, v.r#type.0.max(0) as u32)
 		== Some("projectile");
 	Ok(if projectile { fake(cx, data) } else { data })
@@ -193,13 +192,11 @@ const ENTITY_TARGETS: &[(&str, &str)] = &[
 ];
 
 fn targets_entity(cx: &mut Session) -> bool {
-	let Some(entity) = meta(cx).entity.clone() else {
-		return false;
-	};
+	let entity = meta(cx).entity;
 	let key = meta(cx).key as usize;
-	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, &entity);
+	let keys = RegistryKey::EntityType.metadata_keys(Version::V26_1, entity);
 	keys.and_then(|keys| keys.get(key).copied())
-		.is_some_and(|field| ENTITY_TARGETS.contains(&(entity.as_str(), field)))
+		.is_some_and(|field| ENTITY_TARGETS.contains(&(entity, field)))
 }
 
 pub fn late_meta_target_up_26_2(

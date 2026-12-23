@@ -1,7 +1,7 @@
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			removed(destroy_entity, up: custom(nether_destroy_entity_1_17_1));
+			removed(destroy_entity, up: (entity_destroy: [self]));
 			added(entity_destroy, down: custom(nether_entity_destroy_1_17));
 			converted(window_items, down: custom(nether_window_items_1_17));
 		};

@@ -508,7 +508,6 @@ struct State14 {
 	no_sky: bool,
 	center: Option<(i32, i32)>,
 	pos: Option<(f64, f64)>,
-	types: HashMap<i32, &'static str>,
 	mob_flags: HashMap<i32, i8>,
 	player_flags: HashMap<i32, i8>,
 	sleeping: HashSet<i32>,
@@ -517,7 +516,6 @@ struct State14 {
 	actions: i16,
 	difficulty: u8,
 	light: HashMap<(i32, i32), Light13>,
-	down_types: HashMap<i32, &'static str>,
 	positions: HashMap<i32, (f64, f64, f64)>,
 }
 
@@ -550,27 +548,21 @@ impl State14 {
 	}
 
 	fn forget(&mut self, id: i32) {
-		self.types.remove(&id);
 		self.mob_flags.remove(&id);
 		self.player_flags.remove(&id);
 		self.sleeping.remove(&id);
 		self.riptide.remove(&id);
-		self.down_types.remove(&id);
 		self.positions.remove(&id);
 	}
 
 	fn reset(&mut self, self_id: i32, dimension: i32) {
-		self.types.clear();
 		self.mob_flags.clear();
 		self.player_flags.clear();
 		self.sleeping.clear();
 		self.riptide.clear();
-		self.down_types.clear();
 		self.light.clear();
 		self.positions.clear();
 		self.self_id = self_id;
-		self.types.insert(self_id, "player");
-		self.down_types.insert(self_id, "player");
 		self.no_sky = dimension != 0;
 		self.center = None;
 		self.pos = None;
@@ -596,10 +588,10 @@ impl State14 {
 	fn metadata_1_14(
 		&mut self,
 		id: i32,
+		name: &str,
 		items: Vec<E13>,
 		extra: &mut Vec<Client14>,
 	) -> Result<Vec<E14>> {
-		let name = self.types.get(&id).copied().unwrap_or("");
 		let mut out = Vec::with_capacity(items.len() + 2);
 		let (mut flags, mut pose) = (false, false);
 		for e in items {
@@ -666,10 +658,10 @@ impl State14 {
 	fn metadata_1_13_2(
 		&mut self,
 		id: i32,
+		name: &str,
 		items: Vec<E14>,
 		extra: &mut Vec<Client13>,
 	) -> Result<Vec<E13>> {
-		let name = self.down_types.get(&id).copied().unwrap_or("");
 		let mut out = Vec::with_capacity(items.len() + 1);
 		for e in items {
 			let k = e.key;
@@ -1450,7 +1442,7 @@ fn is_arrow(name: &str) -> bool {
 
 pub fn village_spawn_entity_1_14(
 	p: v1_13_2::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client14>> {
 	let Some(name) = object_1_14(p.r#type, p.object_data) else {
 		return Ok(vec![]);
@@ -1458,7 +1450,6 @@ pub fn village_spawn_entity_1_14(
 	let Some(ty) = RegistryKey::EntityType.id_of(NEW, name) else {
 		return Ok(vec![]);
 	};
-	cx.state::<State14>().types.insert(p.entity_id, name);
 	let data = match name {
 		"falling_block" => state(OLD, NEW, p.object_data),
 		n if is_arrow(n) => p.object_data - 1,
@@ -1497,7 +1488,6 @@ pub fn village_spawn_entity_1_13_2(
 		return Ok(vec![]);
 	};
 	let st = cx.state::<State14>();
-	st.down_types.insert(p.entity_id, name);
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
 	let data = match name {
 		"falling_block" => state(NEW, OLD, p.object_data),
@@ -1540,9 +1530,8 @@ pub fn village_spawn_entity_living_1_14(
 	}
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
-	st.types.insert(p.entity_id, name);
 	let mut extra = Vec::new();
-	let metadata = st.metadata_1_14(p.entity_id, p.metadata, &mut extra)?;
+	let metadata = st.metadata_1_14(p.entity_id, name, p.metadata, &mut extra)?;
 	let mut out = vec![Client14::SpawnEntityLiving(
 		v1_14::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -1572,10 +1561,9 @@ pub fn village_spawn_entity_living_1_13_2(
 	let name = entity_name(NEW, p.r#type.0);
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
-	st.down_types.insert(p.entity_id, name);
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
 	let mut extra = Vec::new();
-	let mut metadata = st.metadata_1_13_2(p.entity_id, p.metadata, &mut extra)?;
+	let mut metadata = st.metadata_1_13_2(p.entity_id, name, p.metadata, &mut extra)?;
 	metadata.extend(replacement_name(name, &metadata));
 	let mut out = vec![Client13::SpawnEntityLiving(
 		v1_13_2::play_to_client_packet_spawn_entity_living::Ty {
@@ -1602,9 +1590,8 @@ pub fn village_named_entity_spawn_1_14(
 ) -> Result<Vec<Client14>> {
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
-	st.types.insert(p.entity_id, "player");
 	let mut extra = Vec::new();
-	let metadata = st.metadata_1_14(p.entity_id, p.metadata, &mut extra)?;
+	let metadata = st.metadata_1_14(p.entity_id, "player", p.metadata, &mut extra)?;
 	let mut out = vec![Client14::NamedEntitySpawn(
 		v1_14::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -1627,10 +1614,9 @@ pub fn village_named_entity_spawn_1_13_2(
 ) -> Result<Vec<Client13>> {
 	let st = cx.state::<State14>();
 	st.forget(p.entity_id);
-	st.down_types.insert(p.entity_id, "player");
 	st.positions.insert(p.entity_id, (p.x, p.y, p.z));
 	let mut extra = Vec::new();
-	let metadata = st.metadata_1_13_2(p.entity_id, p.metadata, &mut extra)?;
+	let metadata = st.metadata_1_13_2(p.entity_id, "player", p.metadata, &mut extra)?;
 	let mut out = vec![Client13::NamedEntitySpawn(
 		v1_13_2::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -1651,10 +1637,11 @@ pub fn village_entity_metadata_1_14(
 	p: v1_13_2::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client14>> {
+	let name = cx.entity(NEW, p.entity_id);
 	let mut extra = Vec::new();
-	let metadata = cx
-		.state::<State14>()
-		.metadata_1_14(p.entity_id, p.metadata, &mut extra)?;
+	let metadata =
+		cx.state::<State14>()
+			.metadata_1_14(p.entity_id, name, p.metadata, &mut extra)?;
 	let mut out = vec![Client14::EntityMetadata(
 		v1_14::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
@@ -1669,10 +1656,11 @@ pub fn village_entity_metadata_1_13_2(
 	p: v1_14::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
+	let name = cx.entity(NEW, p.entity_id);
 	let mut extra = Vec::new();
-	let metadata = cx
-		.state::<State14>()
-		.metadata_1_13_2(p.entity_id, p.metadata, &mut extra)?;
+	let metadata =
+		cx.state::<State14>()
+			.metadata_1_13_2(p.entity_id, name, p.metadata, &mut extra)?;
 	let mut out = vec![Client13::EntityMetadata(
 		v1_13_2::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
@@ -1688,7 +1676,7 @@ pub fn village_entity_equipment_1_13_2(
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
 	let item = slot13(p.item);
-	let horse = cx.state::<State14>().down_types.get(&p.entity_id).copied() == Some("horse");
+	let horse = cx.entity(NEW, p.entity_id) == "horse";
 	if !horse {
 		return Ok(vec![Client13::EntityEquipment(
 			v1_13_2::play_to_client_packet_entity_equipment::Ty {
@@ -1717,14 +1705,13 @@ pub fn village_entity_status_1_13_2(
 	p: v1_14::play_to_client_packet_entity_status::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let st = cx.state::<State14>();
 	if p.entity_status != 3 {
 		return Ok(vec![Client13::EntityStatus(p)]);
 	}
-	if p.entity_id == st.self_id {
+	if Some(p.entity_id) == cx.known.player.get(NEW) {
 		return Ok(vec![]);
 	}
-	let player = st.down_types.get(&p.entity_id).copied() == Some("player");
+	let player = cx.entity(NEW, p.entity_id) == "player";
 	let id = p.entity_id;
 	let mut out = vec![Client13::EntityStatus(p)];
 	if player {

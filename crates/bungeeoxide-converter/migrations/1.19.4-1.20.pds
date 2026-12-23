@@ -22,10 +22,6 @@ namespace(play) {
 			converted(feature_flags, up: for(self) { "minecraft:update_1_20" => drop; $flag => ./$flag; }, down: custom(trails_feature_flags_1_20_to_1_19_4));
 		};
 
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(trails_object_data_1_19_4_to_1_20), down: custom(trails_object_data_1_20_to_1_19_4));
-		};
-
 		updated(packet_advancements) {
 			updated(advancementMapping) {
 				updated(items) {

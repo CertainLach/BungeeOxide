@@ -1,6 +1,5 @@
 use super::registries;
 use super::remap;
-use super::rules::entities;
 use super::shared;
 use super::slots::{self, untrusted_step};
 
@@ -11,9 +10,6 @@ use crate::pds::convert::Result;
 use crate::pds_native::pds_entityDelta::{Delta, Step, Ty as EntityDelta};
 use bungeeoxide_nbt::{Payload, Tag};
 use std::collections::HashSet;
-
-entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, });
-entities!(b => a, Version::V26_3 => Version::V26_2 { object: late_object_data_down_26_2, });
 
 untrusted_step!(late_untrusted_up_26_3: a => b, Version::V26_2 => Version::V26_3, slots::late_to_slot_26_2, slots::late_to_untrusted_26_3);
 untrusted_step!(late_untrusted_down_26_2: b => a, Version::V26_3 => Version::V26_2, slots::late_to_slot_26_3, slots::late_to_untrusted_26_2);

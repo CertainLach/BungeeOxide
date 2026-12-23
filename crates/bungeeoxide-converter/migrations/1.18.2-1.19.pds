@@ -46,7 +46,6 @@ namespace(play) {
 			converted(multi_block_change, up: [converted(self), custom(caves_block_change_acknowledged_1_19)]);
 			converted(update_time, up: custom(caves_update_time_1_19));
 			converted(keep_alive, up: custom(caves_keep_alive_1_19));
-			converted(entity_destroy, up: custom(caves_entity_destroy_1_19));
 			converted(entity_metadata, down: custom(caves_entity_metadata_down_1_18_2));
 		};
 

@@ -3,7 +3,6 @@ mod ids;
 mod items5;
 mod registries;
 mod remap;
-mod rules;
 mod shared;
 mod slots;
 mod text;
@@ -22,7 +21,6 @@ mod s26_4;
 mod s26_4_1;
 
 pub(super) fn forget(cx: &mut crate::Session, id: i32) {
-	world::world(cx).entities.remove(&id);
 	s1_21_5::forget(cx, id);
 	s26_4::forget(cx, id);
 }

@@ -1,6 +1,6 @@
 use super::common::{self, ParticleMap, block_state, encode};
 use crate::Session;
-use crate::custom::ids::{EntityType, ItemId};
+use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_19_4 as old, v1_20 as new};
 use crate::pds::convert::{Error, Result};
@@ -126,11 +126,11 @@ fn rotate_y180(q: old::vec4f::Ty) -> old::vec4f::Ty {
 }
 
 fn display_rotation(cx: &mut Session, version: Version, entity: i32) -> Option<(u8, bool)> {
-	let kind = common::entity_kind(cx, version, entity)?;
+	let kind = cx.entity(version, entity);
 	if kind != "item_display" {
 		return None;
 	}
-	let key = common::meta_index(version, &kind, "left_rotation")?;
+	let key = common::meta_index(version, kind, "left_rotation")?;
 	Some((key, common::state(cx).displays.insert(entity)))
 }
 
@@ -511,44 +511,6 @@ pub fn trails_world_particles_1_20_to_1_19_4(
 		},
 	)])
 }
-
-pub(super) fn spawn_data(
-	from: Version,
-	to: Version,
-	entity: i32,
-	ty: EntityType,
-	data: i32,
-	cx: &mut Session,
-) -> i32 {
-	common::spawned(cx, from, entity, ty.0);
-	match RegistryKey::EntityType.name_of(from, ty.0) {
-		Some("falling_block") => block_state(from, to, data),
-		_ => data,
-	}
-}
-
-macro_rules! object_data {
-	($name:ident, $src:ident, $from:expr_2021, $to:expr_2021) => {
-		pub fn $name(
-			p: &$src::play_to_client_packet_spawn_entity::Ty,
-			cx: &mut Session,
-		) -> Result<i32> {
-			Ok(super::step_1_20::spawn_data(
-				$from,
-				$to,
-				p.entity_id,
-				p.r#type,
-				p.object_data,
-				cx,
-			))
-		}
-	};
-}
-
-pub(super) use object_data;
-
-object_data!(trails_object_data_1_19_4_to_1_20, old, OLD, NEW);
-object_data!(trails_object_data_1_20_to_1_19_4, new, NEW, OLD);
 
 pub fn trails_open_sign_entity_1_20_to_1_19_4(
 	p: new::play_to_client_packet_open_sign_entity::Ty,

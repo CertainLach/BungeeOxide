@@ -1,6 +1,5 @@
 use super::c::meta_1_3_2;
-use super::d::kind;
-use super::{Kind, OldMetaItem, older, state, text};
+use super::{Kind, OldMetaItem, older, text};
 use crate::generated::convert::Version;
 use crate::generated::convert::{v1_0_1, v1_1, v1_2_3, v1_3_2, v1_4_2, v1_5_2, v1_6_4, v1_7};
 use crate::pds::convert::Result;
@@ -53,33 +52,12 @@ effects!(
 	prenetty_remove_entity_effect_1_3_2
 );
 
-pub(super) fn track(cx: &mut Session, id: i32, kind: Kind) {
-	let st = state(cx);
-	if st.kinds.insert(id, kind) != Some(kind) {
-		st.stand_ins.remove(&id);
-	}
+fn player(cx: &Session, from: Version, id: i32) -> bool {
+	cx.kind(from, id) == Some(Kind::Player)
 }
 
-pub(super) fn stand_in(cx: &mut Session, id: i32, kind: Kind) {
-	let st = state(cx);
-	st.kinds.insert(id, kind);
-	st.stand_ins.insert(id);
-}
-
-pub(super) fn joined(cx: &mut Session, player: i32) {
-	let st = state(cx);
-	st.player = player;
-	st.joined = true;
-	st.kinds.clear();
-	st.stand_ins.clear();
-}
-
-fn player(cx: &mut Session, id: i32) -> bool {
-	kind(cx, id) == Some(Kind::Player)
-}
-
-fn object(cx: &mut Session, id: i32) -> bool {
-	matches!(kind(cx, id), Some(Kind::Object(..)))
+fn object(cx: &Session, from: Version, id: i32) -> bool {
+	matches!(cx.kind(from, id), Some(Kind::Object(_)))
 }
 
 pub(super) fn mob_stand_in(ty: u8, to: Version) -> Option<u8> {
@@ -116,12 +94,13 @@ fn base_entry(living: bool, key: u8, ty: u8, to: Version) -> bool {
 	}
 }
 
-pub(super) fn keeps(cx: &mut Session, id: i32, key: u8, ty: u8, to: Version) -> bool {
-	let st = state(cx);
-	if !st.stand_ins.contains(&id) {
+pub(super) fn keeps(cx: &Session, id: i32, key: u8, ty: u8, to: Version) -> bool {
+	let from = to.next().expect("metadata goes down");
+	let own = cx.known.entities.get(id, from);
+	if own.is_none_or(|own| own.next(from, to) == Some(own)) {
 		return true;
 	}
-	let living = matches!(st.kinds.get(&id), Some(Kind::Mob(_)));
+	let living = matches!(cx.kind(from, id), Some(Kind::Mob(_)));
 	base_entry(living, key, ty, to)
 }
 
@@ -129,7 +108,7 @@ pub fn prenetty_collect_1_6_4(
 	p: v1_7::play_to_client_packet_collect::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<v1_6_4::play_to_client_packet::Ty>> {
-	if object(cx, p.collector_entity_id) {
+	if object(cx, Version::V1_7, p.collector_entity_id) {
 		return Ok(vec![]);
 	}
 	Ok(vec![v1_6_4::play_to_client_packet::Ty::Collect(
@@ -140,16 +119,16 @@ pub fn prenetty_collect_1_6_4(
 	)])
 }
 
-pub(super) fn animation_reaches_1_6_4(cx: &mut Session, id: i32, animation: u8) -> bool {
+pub(super) fn animation_reaches_1_6_4(cx: &Session, id: i32, animation: u8) -> bool {
 	match animation {
-		1 => !object(cx, id),
-		3 => player(cx, id),
+		1 => !object(cx, Version::V1_7, id),
+		3 => player(cx, Version::V1_7, id),
 		_ => true,
 	}
 }
 
-pub(super) fn bed_reaches_1_6_4(cx: &mut Session, id: i32) -> bool {
-	player(cx, id)
+pub(super) fn bed_reaches_1_6_4(cx: &Session, id: i32) -> bool {
+	player(cx, Version::V1_7, id)
 }
 
 type Client132 = v1_3_2::play_to_client_packet::Ty;
@@ -158,7 +137,7 @@ pub fn prenetty_animation_1_3_2(
 	p: v1_4_2::play_to_client_packet_animation::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client132>> {
-	if matches!(p.animation, 1 | 3 | 4) && !player(cx, p.entity_id) {
+	if matches!(p.animation, 1 | 3 | 4) && !player(cx, Version::V1_4_2, p.entity_id) {
 		return Ok(vec![]);
 	}
 	Ok(vec![Client132::Animation(p)])
@@ -168,7 +147,7 @@ pub fn prenetty_bed_1_3_2(
 	p: v1_4_2::play_to_client_packet_bed::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client132>> {
-	if p.action == 0 && !player(cx, p.entity_id) {
+	if p.action == 0 && !player(cx, Version::V1_4_2, p.entity_id) {
 		return Ok(vec![]);
 	}
 	Ok(vec![Client132::Bed(p)])
@@ -178,7 +157,7 @@ pub fn prenetty_collect_1_3_2(
 	p: v1_4_2::play_to_client_packet_collect::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client132>> {
-	if object(cx, p.collector_entity_id) {
+	if object(cx, Version::V1_4_2, p.collector_entity_id) {
 		return Ok(vec![]);
 	}
 	Ok(vec![Client132::Collect(p)])

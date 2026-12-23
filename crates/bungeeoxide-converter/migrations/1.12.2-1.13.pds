@@ -46,7 +46,6 @@ namespace(play) {
 			converted(set_cooldown, up: custom(flattening_set_cooldown_1_13), down: custom(flattening_set_cooldown_1_12_2));
 			converted(statistics, up: custom(flattening_statistics_1_13), down: custom(flattening_statistics_1_12_2));
 			converted(tab_complete, up: custom(flattening_tab_complete_1_13), down: custom(flattening_tab_complete_1_12_2));
-			converted(entity_destroy, up: custom(flattening_entity_destroy_1_13), down: custom(flattening_entity_destroy_1_12_2));
 		};
 
 		updated(packet_spawn_entity) {

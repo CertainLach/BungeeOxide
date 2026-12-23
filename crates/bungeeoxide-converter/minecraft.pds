@@ -869,6 +869,7 @@ package(convert) {
 			include("migrations/26.4-26.4.1.pds");
 		};
 
+		include("migrations/entities.pds");
 		every(until: "1.2.5") {
 			include("migrations/slots.pds");
 		};

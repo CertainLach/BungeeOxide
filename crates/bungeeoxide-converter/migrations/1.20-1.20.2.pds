@@ -31,10 +31,6 @@ namespace(play) {
 			converted(heightmaps, up: custom(trails_heightmaps_1_20_2), down: custom(trails_heightmaps_1_20));
 		};
 
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(trails_object_data_1_20_to_1_20_2));
-		};
-
 		updated(packet_advancements) {
 			updated(advancementMapping) {
 				updated(items) {

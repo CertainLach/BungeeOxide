@@ -94,8 +94,8 @@ fn rule(kind: Option<Kind>, key: u8, up: bool) -> Option<Option<(Slot, u8, Slot)
 		(Some(Kind::Mob(95)), false, 18) => Some((Slot::Float, 18, Slot::Int)),
 		(Some(Kind::Player), true, 17) => Some((Slot::Byte, 17, Slot::Float)),
 		(Some(Kind::Player), false, 17) => Some((Slot::Float, 17, Slot::Byte)),
-		(Some(Kind::Object(1 | 10..=12, _)), true, 19) => Some((Slot::Int, 19, Slot::Float)),
-		(Some(Kind::Object(1 | 10..=12, _)), false, 19) => Some((Slot::Float, 19, Slot::Int)),
+		(Some(Kind::Object(1 | 10)), true, 19) => Some((Slot::Int, 19, Slot::Float)),
+		(Some(Kind::Object(1 | 10)), false, 19) => Some((Slot::Float, 19, Slot::Int)),
 		_ => None,
 	};
 	if special.is_some() {
@@ -146,19 +146,11 @@ fn remap_metadata(kind: Option<Kind>, entries: Vec<Entry>, up: bool) -> Vec<Entr
 	out
 }
 
-pub(super) fn kind(cx: &mut Session, id: i32) -> Option<Kind> {
-	let st = state(cx);
-	if st.joined && id == st.player {
-		return Some(Kind::Player);
-	}
-	st.kinds.get(&id).copied()
-}
-
 pub fn prenetty_entity_metadata_1_6_1(
 	mut p: v1_5_2::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client161>> {
-	let k = kind(cx, p.entity_id);
+	let k = cx.kind(TO, p.entity_id);
 	p.metadata = remap_metadata(k, p.metadata, true);
 	Ok(vec![Client161::EntityMetadata(p)])
 }
@@ -167,7 +159,7 @@ pub fn prenetty_entity_metadata_1_5_2(
 	mut p: v1_6_1::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client152>> {
-	let k = kind(cx, p.entity_id);
+	let k = cx.kind(TO, p.entity_id);
 	p.metadata = remap_metadata(k, p.metadata, false)
 		.into_iter()
 		.filter(|e| super::entities::keeps(cx, p.entity_id, e.anon.key, e.anon.r#type, TO))
@@ -185,9 +177,8 @@ pub fn prenetty_entity_metadata_1_5_2(
 
 pub fn prenetty_spawn_entity_living_1_6_1(
 	mut p: v1_5_2::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client161>> {
-	state(cx).kinds.insert(p.entity_id, Kind::Mob(p.r#type));
 	p.metadata = remap_metadata(Some(Kind::Mob(p.r#type)), p.metadata, true);
 	Ok(vec![Client161::SpawnEntityLiving(p)])
 }
@@ -197,16 +188,9 @@ pub fn prenetty_spawn_entity_living_1_5_2(
 	cx: &mut Session,
 ) -> Result<Vec<Client152>> {
 	match super::entities::mob_stand_in(p.r#type, TO) {
-		Some(with) => {
-			super::entities::stand_in(cx, p.entity_id, Kind::Mob(with));
-			p.r#type = with;
-		}
-		None => {
-			super::entities::track(cx, p.entity_id, Kind::Mob(p.r#type));
-			if !ids::mob_exists(p.r#type, TO) {
-				return Ok(vec![]);
-			}
-		}
+		Some(with) => p.r#type = with,
+		None if ids::mob_exists(p.r#type, TO) => {}
+		None => return Ok(vec![]),
 	}
 	p.metadata = remap_metadata(Some(Kind::Mob(p.r#type)), p.metadata, false)
 		.into_iter()
@@ -223,47 +207,25 @@ pub fn prenetty_spawn_entity_living_1_5_2(
 
 pub fn prenetty_named_entity_spawn_1_6_1(
 	mut p: v1_5_2::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client161>> {
-	state(cx).kinds.insert(p.entity_id, Kind::Player);
 	p.metadata = remap_metadata(Some(Kind::Player), p.metadata, true);
 	Ok(vec![Client161::NamedEntitySpawn(p)])
 }
 
 pub fn prenetty_named_entity_spawn_1_5_2(
 	mut p: v1_6_1::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client152>> {
-	super::entities::track(cx, p.entity_id, Kind::Player);
 	p.metadata = remap_metadata(Some(Kind::Player), p.metadata, false);
 	p.current_item = older_id(p.current_item, TO);
 	Ok(vec![Client152::NamedEntitySpawn(p)])
 }
 
-fn object_data(p: &v1_6_1::play_to_client_packet_spawn_entity::Ty) -> i32 {
-	match &p.object_data {
-		v1_6_1::play_to_client_packet_spawn_entity_object_data::Ty::Default(data, _) => *data,
-		_ => 0,
-	}
-}
-
-pub fn prenetty_spawn_entity_1_6_1(
-	p: v1_5_2::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client161>> {
-	let data = object_data(&p);
-	state(cx)
-		.kinds
-		.insert(p.entity_id, Kind::Object(p.r#type, data));
-	Ok(vec![Client161::SpawnEntity(p)])
-}
-
 pub fn prenetty_spawn_entity_1_5_2(
 	mut p: v1_6_1::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client152>> {
-	let data = object_data(&p);
-	super::entities::track(cx, p.entity_id, Kind::Object(p.r#type, data));
 	if !ids::object_exists(p.r#type, TO) {
 		return Ok(vec![]);
 	}
@@ -280,32 +242,12 @@ pub fn prenetty_spawn_entity_1_5_2(
 	Ok(vec![Client152::SpawnEntity(p)])
 }
 
-pub fn prenetty_login_1_6_1(
-	p: v1_5_2::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client161>> {
-	let st = state(cx);
-	st.player = p.entity_id;
-	st.joined = true;
-	st.kinds.clear();
-	Ok(vec![Client161::Login(p)])
-}
-
-pub fn prenetty_login_1_5_2(
-	p: v1_6_1::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client152>> {
-	super::entities::joined(cx, p.entity_id);
-	Ok(vec![Client152::Login(p)])
-}
-
 pub fn prenetty_attach_entity_1_6_1(
 	p: v1_5_2::play_to_client_packet_attach_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client161>> {
-	let st = state(cx);
-	if p.entity_id == st.player {
-		st.vehicle = (p.vehicle_id >= 0).then_some(p.vehicle_id);
+	if Some(p.entity_id) == cx.known.player.get(TO) {
+		state(cx).vehicle = (p.vehicle_id >= 0).then_some(p.vehicle_id);
 	}
 	Ok(vec![Client161::AttachEntity(
 		v1_6_1::play_to_client_packet_attach_entity::Ty {
@@ -348,13 +290,14 @@ pub fn prenetty_steer_vehicle_1_5_2(
 	p: v1_6_1::play_to_server_packet_steer_vehicle::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Server152>> {
+	let player = cx.known.player.get(TO);
 	let st = state(cx);
 	let pressed = p.unmount && !st.sneaking;
 	st.sneaking = p.unmount;
 	match (pressed, st.vehicle) {
 		(true, Some(vehicle)) => Ok(vec![Server152::UseEntity(
 			v1_5_2::play_to_server_packet_use_entity::Ty {
-				user: st.player,
+				user: player.unwrap_or_default(),
 				target: vehicle,
 				mouse: 0,
 			},

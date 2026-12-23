@@ -15,13 +15,7 @@ namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
 			converted(statistics, up: custom(flattening_statistic_ids_1_13_1), down: custom(flattening_statistic_ids_1_13));
-			hooked(entity_destroy, up: custom(flattening_forget_entities), down: custom(flattening_forget_entities));
 		};
-
-		updated(packet_respawn) {
-			hooked(dimension, up: custom(flattening_dimension_change), down: custom(flattening_dimension_change));
-		};
-
 
 		updated(packet_open_window) {
 			converted(windowTitle, down: custom(flattening_window_title_1_13));
@@ -30,10 +24,6 @@ namespace(play) {
 		updated(packet_world_event) {
 			converted(data, up: custom(flattening_event_data_1_13_1), down: custom(flattening_event_data_1_13));
 			converted(location, down: match(./effectId) { 2000 => match(./data) { 0 => (x: ./location/x, y: ./location/y - 1, z: ./location/z); 1 => (x: ./location/x, y: ./location/y + 1, z: ./location/z); _ => ./location; }; _ => ./location; });
-		};
-
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(flattening_spawn_object_data_1_13_1), down: custom(flattening_spawn_object_data_1_13));
 		};
 
 		updated(packet_spawn_entity_living) {

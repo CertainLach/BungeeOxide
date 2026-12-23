@@ -132,9 +132,8 @@ fn dimension_down(mut d: Entry, cx: &mut Session) -> Result<Entry> {
 
 pub fn nether_login_1_17(
 	v: old::play_to_client_packet_login::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<new::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	Ok(new::play_to_client_packet_login::Ty {
 		entity_id: v.entity_id,
 		is_hardcore: v.is_hardcore,
@@ -158,7 +157,6 @@ pub fn nether_login_1_16_2(
 	v: new::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	Ok(old::play_to_client_packet_login::Ty {
 		entity_id: v.entity_id,
 		is_hardcore: v.is_hardcore,
@@ -426,12 +424,8 @@ pub fn nether_spawn_entity_1_16_2(p: SpawnObject, cx: &mut Session) -> Result<Ve
 	Ok(vec![OldRoot::SpawnEntity(p)])
 }
 
-pub fn nether_spawn_entity_living_1_17(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	spawn_mob(p, FROM, TO, cx)
-}
-
-pub fn nether_spawn_entity_living_1_16_2(p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
-	let mut p = spawn_mob(p, TO, FROM, cx)?;
+pub fn nether_spawn_entity_living_1_16_2(mut p: SpawnMob, cx: &mut Session) -> Result<SpawnMob> {
+	p.r#type = entity_type(p.r#type, TO, FROM)?;
 	let t = tall_state(cx);
 	t.moved(p.entity_id, p.x, p.y, p.z, Some((p.yaw, p.pitch)), None);
 	p.y -= t.view() as f64;
@@ -461,7 +455,6 @@ pub fn nether_named_entity_spawn_1_16_2(
 	mut p: PlayerSpawn,
 	cx: &mut Session,
 ) -> Result<PlayerSpawn> {
-	player(cx, TO, p.entity_id);
 	let t = tall_state(cx);
 	t.moved(p.entity_id, p.x, p.y, p.z, Some((p.yaw, p.pitch)), None);
 	p.y -= t.view() as f64;
@@ -525,7 +518,6 @@ pub fn nether_entity_look_1_16_2(p: Look, cx: &mut Session) -> Result<Look> {
 }
 
 pub fn nether_entity_destroy_1_17(p: Vec<i32>, cx: &mut Session) -> Result<Vec<NewRoot>> {
-	untrack(cx, &p);
 	let t = tall_state(cx);
 	for id in &p {
 		t.forget(*id);
@@ -534,7 +526,6 @@ pub fn nether_entity_destroy_1_17(p: Vec<i32>, cx: &mut Session) -> Result<Vec<N
 }
 
 pub fn nether_destroy_entity_1_16_2(id: i32, cx: &mut Session) -> Result<Vec<OldRoot>> {
-	untrack(cx, &[id]);
 	tall_state(cx).forget(id);
 	Ok(vec![OldRoot::EntityDestroy(vec![id])])
 }
@@ -784,10 +775,6 @@ pub fn nether_action_location_1_16_2(v: &BlockAction, cx: &mut Session) -> Resul
 	Ok(shifted(v.location.clone(), -view_base(cx)))
 }
 
-fn metadata_kind(cx: &mut Session, entity: i32) -> &'static str {
-	kind_of(cx, TO, entity).name
-}
-
 fn shift_positions(items: &mut [(u8, Meta)], dy: i32) {
 	for (_, m) in items.iter_mut() {
 		match m {
@@ -802,7 +789,7 @@ pub fn nether_entity_metadata_1_17(
 	v: old::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<new::play_to_client_packet_entity_metadata::Ty> {
-	let kind = metadata_kind(cx, v.entity_id);
+	let kind = cx.entity(TO, v.entity_id);
 	let mut items = meta::remap_values(meta::decode_16(v.metadata), FROM, TO, &mut slot_up);
 	for (k, m) in items.iter_mut() {
 		if *k >= 7 {
@@ -833,7 +820,8 @@ pub fn nether_entity_metadata_1_16_2(
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_entity_metadata::Ty> {
 	drain(cx)?;
-	let kind = metadata_kind(cx, v.entity_id);
+	let tracked = kind_of(cx, TO, FROM, v.entity_id);
+	let kind = tracked.name;
 	let mut items = meta::remap_values(meta::decode_17(v.metadata), TO, FROM, &mut slot_down);
 	meta::minecart_block(&mut items, kind, 11, TO, FROM);
 	items.retain(|(k, _)| *k != 7);
@@ -854,7 +842,7 @@ pub fn nether_entity_metadata_1_16_2(
 			*k += 1;
 		}
 	}
-	meta::substituted(&mut items, kind_of(cx, TO, v.entity_id));
+	meta::substituted(&mut items, tracked);
 	shift_positions(&mut items, -view_base(cx));
 	Ok(old::play_to_client_packet_entity_metadata::Ty {
 		entity_id: v.entity_id,

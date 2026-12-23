@@ -190,10 +190,6 @@ namespace(play) {
 			hooked(entityId, up: custom(tricky_meta_entity), down: custom(tricky_meta_entity));
 		};
 
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(tricky_object_data_1_21_3));
-		};
-
 		updated(packet_respawn) {
 			converted(copyMetadata, up: custom(tricky_respawn_1_21_3));
 		};

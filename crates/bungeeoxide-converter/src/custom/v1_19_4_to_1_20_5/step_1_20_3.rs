@@ -1,5 +1,4 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, varint};
-use super::step_1_20::object_data;
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -295,21 +294,6 @@ pub fn trails_feet_eyes_1_20_2_to_1_20_3(v: String, _cx: &mut Session) -> Result
 	})
 }
 
-fn level_chunks_load_start() -> Client {
-	Client::GameStateChange(new::play_to_client_packet_game_state_change::Ty {
-		reason: new::play_to_client_packet_game_state_change_reason::Ty::LevelChunksLoadStart,
-		game_mode: 0.0,
-	})
-}
-
-pub fn trails_login_1_20_2_to_1_20_3(
-	p: old::play_to_client_packet_login::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client>> {
-	common::state(cx).player = Some(p.entity_id);
-	Ok(vec![Client::Login(p), level_chunks_load_start()])
-}
-
 pub fn trails_scoreboard_score_1_20_2_to_1_20_3(
 	p: old::play_to_client_packet_scoreboard_score::Ty,
 	_cx: &mut Session,
@@ -490,6 +474,3 @@ arm!(
 		}
 	}
 );
-
-object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
-object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);

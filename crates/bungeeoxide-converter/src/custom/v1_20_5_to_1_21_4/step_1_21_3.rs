@@ -603,19 +603,14 @@ pub fn tricky_meta_int_down_1_21_1(v: i32, cx: &mut Session) -> Result<MetaA> {
 	}))
 }
 
-pub fn tricky_object_data_1_21_3(
-	src: &a::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	spawn_data(FROM, TO, src.entity_id, src.r#type, src.object_data, cx)
-}
-
 pub fn tricky_spawn_entity_down_1_21_1(
 	mut p: b::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
 	let name = RegistryKey::EntityType.name_of(TO, p.r#type.0);
-	p.object_data = spawn_data(TO, FROM, p.entity_id, p.r#type, p.object_data, cx)?;
+	if name == Some("falling_block") {
+		p.object_data = state_down(p.object_data);
+	}
 	p.r#type = EntityType(
 		RegistryKey::EntityType
 			.remap_id(TO, FROM, p.r#type.0)

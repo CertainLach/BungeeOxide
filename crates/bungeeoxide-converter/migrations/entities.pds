@@ -1,0 +1,149 @@
+state(player) => varint;
+
+state(entities, key: varint) => registry(entity_type);
+
+fn(
+	cart,
+	data,
+) => match(data) {
+	1 => chest_minecart;
+	2 => furnace_minecart;
+	3 => tnt_minecart;
+	4 => spawner_minecart;
+	5 => hopper_minecart;
+	6 => command_block_minecart;
+	_ => minecart;
+};
+
+every {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(login) {
+					clears(entities);
+					sets(player, ./entityId);
+					sets(entities(./entityId), player);
+				};
+
+				updated(respawn) {
+					clears(entities);
+					sets(entities($player), player);
+				};
+
+				updated(named_entity_spawn) {
+					sets(entities(./entityId), player);
+				};
+
+				updated(spawn_entity_item) {
+					sets(entities(./entityId), item);
+				};
+
+				updated(spawn_entity_painting) {
+					sets(entities(./entityId), painting);
+				};
+
+				updated(spawn_entity_experience_orb) {
+					sets(entities(./entityId), experience_orb);
+				};
+
+				updated(spawn_entity_weather) {
+					sets(entities(./entityId), lightning_bolt);
+				};
+
+				updated(spawn_entity_living) {
+					sets(entities(./entityId), entry(entity_type, ./type));
+				};
+
+				updated(entity_destroy) {
+					forgets(entities(self));
+				};
+
+				updated(destroy_entity) {
+					forgets(entities(self));
+				};
+			};
+		};
+	};
+};
+
+every(until: "1.5.2") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), entry(object, ./type));
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.6.1", until: "1.7") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), match(./type) {
+						10 => cart(./objectData/$tag);
+						_ => entry(object, ./type);
+					});
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.8", until: "1.8") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), match(./type) {
+						10 => cart(./velocity/$tag);
+						_ => entry(object, ./type);
+					});
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.9", until: "1.13.2") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), match(./type) {
+						10 => cart(./objectData);
+						_ => entry(object, ./type);
+					});
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.14") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet) {
+				updated(spawn_entity) {
+					sets(entities(./entityId), entry(entity_type, ./type));
+				};
+			};
+		};
+	};
+};
+
+every(from: "1.13") {
+	namespace(play) {
+		namespace(toClient) {
+			updated(packet_spawn_entity) {
+				converted(objectData, both: match(entities(./entityId)) {
+					falling_block => converted(BlockState(./objectData));
+					_ => ./objectData;
+				});
+			};
+		};
+	};
+};

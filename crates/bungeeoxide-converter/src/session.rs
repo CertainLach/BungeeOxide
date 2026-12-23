@@ -1,7 +1,7 @@
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
 
-use crate::generated::convert::Version;
+use crate::generated::convert::{EntityTypeName, Known, RegistryKey, Version};
 use crate::registry::session::Registries;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,11 +23,11 @@ pub struct Session {
 	outgoing: Vec<Outgoing>,
 	versions: Option<(Version, Version)>,
 	teleport_id: i32,
-	kinds: HashMap<i32, Kind>,
 	vehicles: HashMap<i32, i32>,
 	passengers: HashMap<i32, Vec<i32>>,
 	states: HashMap<TypeId, Box<dyn Any + Send>>,
 	pub registries: Registries,
+	pub known: Known,
 }
 
 impl Session {
@@ -52,12 +52,22 @@ impl Session {
 		self.teleport_id
 	}
 
-	pub fn spawned(&mut self, entity: i32, kind: Kind) {
-		self.kinds.insert(entity, kind);
+	pub fn entity(&self, version: Version, id: i32) -> &'static str {
+		let name = self.known.entities.get(id, version);
+		name.map_or("", EntityTypeName::name)
 	}
 
-	pub fn kind(&self, entity: i32) -> Kind {
-		self.kinds.get(&entity).copied().unwrap_or(Kind::Player)
+	pub fn kind(&self, version: Version, entity: i32) -> Option<Kind> {
+		let id = |key: RegistryKey, name| Some(key.list(version)?.id(name)? as u8);
+		match self.known.entities.get(entity, version)?.name() {
+			"player" => Some(Kind::Player),
+			"painting" => Some(Kind::Object(83)),
+			name if name.ends_with("minecart") => Some(Kind::Object(10)),
+			name => match id(RegistryKey::Object, name) {
+				Some(id) => Some(Kind::Object(id)),
+				None => id(RegistryKey::EntityType, name).map(Kind::Mob),
+			},
+		}
 	}
 
 	pub fn passengers(&self, vehicle: i32) -> Vec<i32> {
@@ -78,7 +88,6 @@ impl Session {
 	}
 
 	pub(crate) fn forget(&mut self, entity: i32) {
-		self.kinds.remove(&entity);
 		self.dismount(entity);
 		for passenger in self.passengers.remove(&entity).unwrap_or_default() {
 			self.vehicles.remove(&passenger);

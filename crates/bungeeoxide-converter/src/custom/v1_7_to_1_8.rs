@@ -526,7 +526,6 @@ pub fn named_entity_spawn_1_7(
 	p: v1_8::play_to_client_packet_named_entity_spawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client7>> {
-	cx.spawned(p.entity_id, Kind::Player);
 	let (player_name, data) = match state(cx).profiles.get(&p.player_uuid) {
 		Some(pr) => (
 			text::truncate(&pr.name, 16),
@@ -566,7 +565,6 @@ pub fn legacy_named_entity_spawn_1_8(
 ) -> Result<Vec<Client8>> {
 	use v1_8::play_to_client_packet_player_info_action::Ty as Action;
 	use v1_8::play_to_client_packet_player_info_data_items_anon::Ty as A;
-	cx.spawned(p.entity_id, Kind::Player);
 	let uuid = parse_uuid(&p.player_uuid).unwrap_or_else(|| name_uuid(&p.player_name));
 	let mut out = Vec::new();
 	let st = state(cx);
@@ -632,7 +630,6 @@ pub fn spawn_entity_1_7(
 		state(cx).hidden.insert(p.entity_id);
 		return Ok(vec![]);
 	}
-	cx.spawned(p.entity_id, Kind::Object(ty));
 	let (mut data, velocity) = match p.velocity {
 		V8::V0 => (0, None),
 		V8::Default(d, v) => (d, Some(v)),
@@ -690,7 +687,6 @@ pub fn legacy_spawn_entity_1_8(
 	use v1_7::play_to_client_packet_spawn_entity_object_data::Ty as V7;
 	use v1_8::play_to_client_packet_spawn_entity_velocity::Ty as V8;
 	let ty = p.r#type as u8;
-	cx.spawned(p.entity_id, Kind::Object(ty));
 	let (mut data, velocity) = match p.object_data {
 		V7::V0 => (0, None),
 		V7::Default(d, v) => (
@@ -746,7 +742,6 @@ pub fn spawn_entity_living_1_7(
 		state(cx).hidden.insert(p.entity_id);
 		return Ok(vec![]);
 	}
-	cx.spawned(p.entity_id, Kind::Mob(p.r#type));
 	let r#type = RegistryKey::EntityType
 		.remap(Version::V1_8, Version::V1_7, p.r#type.into())
 		.map_or(p.r#type, |t| t as u8);
@@ -768,9 +763,8 @@ pub fn spawn_entity_living_1_7(
 
 pub fn legacy_spawn_entity_living_1_8(
 	p: v1_7::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client8>> {
-	cx.spawned(p.entity_id, Kind::Mob(p.r#type));
 	Ok(vec![Client8::SpawnEntityLiving(
 		v1_8::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -799,9 +793,8 @@ fn painting_offset(direction: i32) -> (i32, i32) {
 
 pub fn spawn_entity_painting_1_7(
 	p: v1_8::play_to_client_packet_spawn_entity_painting::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client7>> {
-	cx.spawned(p.entity_id, Kind::Object(83));
 	let (dx, dz) = painting_offset(p.direction as i32);
 	Ok(vec![Client7::SpawnEntityPainting(
 		v1_7::play_to_client_packet_spawn_entity_painting::Ty {
@@ -819,9 +812,8 @@ pub fn spawn_entity_painting_1_7(
 
 pub fn legacy_spawn_entity_painting_1_8(
 	p: v1_7::play_to_client_packet_spawn_entity_painting::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client8>> {
-	cx.spawned(p.entity_id, Kind::Object(83));
 	let (dx, dz) = painting_offset(p.direction);
 	Ok(vec![Client8::SpawnEntityPainting(
 		v1_8::play_to_client_packet_spawn_entity_painting::Ty {
@@ -897,7 +889,8 @@ pub fn entity_metadata_1_7(
 	if state(cx).hidden.contains(&p.entity_id) {
 		return Ok(vec![]);
 	}
-	let metadata = meta::down(cx.kind(p.entity_id), p.metadata)?;
+	let kind = cx.kind(Version::V1_8, p.entity_id).unwrap_or(Kind::Player);
+	let metadata = meta::down(kind, p.metadata)?;
 	if metadata.is_empty() {
 		return Ok(vec![]);
 	}
@@ -913,7 +906,8 @@ pub fn legacy_entity_metadata_1_8(
 	p: v1_7::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client8>> {
-	let metadata = meta::up(cx.kind(p.entity_id), p.metadata)?;
+	let kind = cx.kind(Version::V1_7, p.entity_id).unwrap_or(Kind::Player);
+	let metadata = meta::up(kind, p.metadata)?;
 	Ok(vec![Client8::EntityMetadata(
 		v1_8::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,

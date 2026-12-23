@@ -76,9 +76,8 @@ fn element(name: &str) -> Result<Entry> {
 
 pub fn nether_login_up_1_16_2(
 	v: old::play_to_client_packet_login::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<new::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	Ok(new::play_to_client_packet_login::Ty {
 		entity_id: v.entity_id,
 		is_hardcore: v.game_mode & 8 != 0,
@@ -126,7 +125,6 @@ pub fn nether_login_1_16_1(
 	v: new::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_login::Ty> {
-	player(cx, TO, v.entity_id);
 	cx.state::<Biomes>().0 = biome_ids(&v.dimension_codec);
 	Ok(old::play_to_client_packet_login::Ty {
 		entity_id: v.entity_id,
@@ -338,26 +336,6 @@ pub fn nether_multi_block_change_1_16_1(
 	)])
 }
 
-pub fn nether_spawn_entity_up_1_16_2(
-	p: SpawnObject,
-	cx: &mut Session,
-) -> Result<Vec<new::play_to_client_packet::Ty>> {
-	Ok(spawn_object(p, FROM, TO, cx)
-		.map(new::play_to_client_packet::Ty::SpawnEntity)
-		.into_iter()
-		.collect())
-}
-
-pub fn nether_spawn_entity_1_16_1(
-	p: SpawnObject,
-	cx: &mut Session,
-) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	Ok(spawn_object(p, TO, FROM, cx)
-		.map(old::play_to_client_packet::Ty::SpawnEntity)
-		.into_iter()
-		.collect())
-}
-
 fn piglin_swap(items: &mut [(u8, Meta)], kind: &str) {
 	if matches!(kind, "piglin" | "piglin_brute") {
 		for (k, _) in items.iter_mut() {
@@ -373,7 +351,7 @@ fn piglin_swap(items: &mut [(u8, Meta)], kind: &str) {
 type Metadata = t16::play_to_client_packet_entity_metadata::Ty;
 
 pub fn nether_entity_metadata_up_1_16_2(v: Metadata, cx: &mut Session) -> Result<Metadata> {
-	let kind = kind_of(cx, TO, v.entity_id).name;
+	let kind = cx.entity(TO, v.entity_id);
 	let mut items = meta::remap_values(meta::decode_16(v.metadata), FROM, TO, &mut slot_up);
 	meta::minecart_block(&mut items, kind, 10, FROM, TO);
 	piglin_swap(&mut items, kind);
@@ -384,7 +362,7 @@ pub fn nether_entity_metadata_up_1_16_2(v: Metadata, cx: &mut Session) -> Result
 }
 
 pub fn nether_entity_metadata_1_16_1(v: Metadata, cx: &mut Session) -> Result<Metadata> {
-	let tracked = kind_of(cx, TO, v.entity_id);
+	let tracked = kind_of(cx, TO, FROM, v.entity_id);
 	let kind = tracked.name;
 	let mut items = meta::remap_values(meta::decode_16(v.metadata), TO, FROM, &mut slot_down);
 	meta::minecart_block(&mut items, kind, 10, TO, FROM);

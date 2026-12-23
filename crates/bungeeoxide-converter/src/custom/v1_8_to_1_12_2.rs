@@ -1,5 +1,5 @@
 use super::sections::LegacyState;
-use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4};
+use crate::generated::convert::{Version, v1_8, v1_9, v1_9_2, v1_9_4};
 use crate::pds::convert::{Result, unconvertible};
 use crate::session::{Kind, Session};
 use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, Paletted, SectionLight};
@@ -117,22 +117,21 @@ pub fn entity_metadata_1_9(
 	src: &v1_8::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_9::entity_metadata::Ty> {
-	Ok(remap_1_9(cx.kind(src.entity_id), &src.metadata))
+	let kind = cx.kind(Version::V1_8, src.entity_id);
+	Ok(remap_1_9(kind.unwrap_or(Kind::Player), &src.metadata))
 }
 
 pub fn player_metadata_1_9(
 	src: &v1_8::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<v1_9::entity_metadata::Ty> {
-	cx.spawned(src.entity_id, Kind::Player);
 	Ok(remap_1_9(Kind::Player, &src.metadata))
 }
 
 pub fn mob_uuid_1_9(
 	src: &v1_8::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<u128> {
-	cx.spawned(src.entity_id, Kind::Mob(src.r#type));
 	Ok(uuid_of(src.entity_id))
 }
 
@@ -145,17 +144,15 @@ pub fn mob_metadata_1_9(
 
 pub fn object_uuid_1_9(
 	src: &v1_8::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<u128> {
-	cx.spawned(src.entity_id, Kind::Object(src.r#type as u8));
 	Ok(uuid_of(src.entity_id))
 }
 
 pub fn painting_uuid_1_9(
 	src: &v1_8::play_to_client_packet_spawn_entity_painting::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<u128> {
-	cx.spawned(src.entity_id, Kind::Object(83));
 	Ok(uuid_of(src.entity_id))
 }
 

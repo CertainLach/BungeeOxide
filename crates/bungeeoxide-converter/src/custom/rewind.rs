@@ -61,7 +61,6 @@ impl Teleport {
 
 #[derive(Default)]
 struct Rewind {
-	kinds: HashMap<(Version, i32), Kind>,
 	moves: HashMap<i32, [i32; 3]>,
 	status: HashMap<i32, meta::Status>,
 	horses: HashMap<i32, meta::Horse>,
@@ -81,18 +80,15 @@ fn state(cx: &mut Session) -> &mut Rewind {
 
 pub(super) fn forget(cx: &mut Session, id: i32) {
 	let st = state(cx);
-	for step in [Version::V1_10, Version::V1_11, Version::V1_12] {
-		st.kinds.remove(&(step, id));
-	}
 	st.horses.remove(&id);
 }
 
 fn kind(cx: &mut Session, step: Version, id: i32) -> Kind {
-	state(cx)
-		.kinds
-		.get(&(step, id))
-		.copied()
-		.unwrap_or(Kind::Player)
+	let kind = match cx.kind(step, id) {
+		Some(Kind::Object(_)) if step == Version::V1_9 => cx.kind(Version::V1_8, id),
+		kind => kind,
+	};
+	kind.unwrap_or(Kind::Player)
 }
 
 fn fixed(v: f64) -> i32 {
@@ -172,9 +168,6 @@ pub fn legacy_down_spawn_entity_1_8(
 		return Ok(vec![]);
 	};
 	let ty = ty as u8;
-	state(cx)
-		.kinds
-		.insert((Version::V1_9, p.entity_id), Kind::Object(ty));
 	tracked(cx, p.entity_id, p.x, p.y, p.z);
 	let (mut y, mut yaw, mut data) = (fixed(p.y), p.yaw, p.object_data);
 	match ty {
@@ -221,7 +214,6 @@ pub fn legacy_down_spawn_entity_living_1_8(
 	cx: &mut Session,
 ) -> Result<Vec<C8>> {
 	let kind = Kind::Mob(p.r#type);
-	state(cx).kinds.insert((Version::V1_9, p.entity_id), kind);
 	tracked(cx, p.entity_id, p.x, p.y, p.z);
 	let status = state(cx).status.entry(p.entity_id).or_default();
 	let metadata = meta::down_1_8(kind, p.metadata, status);
@@ -245,9 +237,6 @@ pub fn legacy_down_named_entity_spawn_1_8(
 	p: v1_9::play_to_client_packet_named_entity_spawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	state(cx)
-		.kinds
-		.insert((Version::V1_9, p.entity_id), Kind::Player);
 	tracked(cx, p.entity_id, p.x, p.y, p.z);
 	let status = state(cx).status.entry(p.entity_id).or_default();
 	let metadata = meta::down_1_8(Kind::Player, p.metadata, status);
@@ -363,14 +352,6 @@ pub fn legacy_down_entity_teleport_1_8(
 pub fn legacy_down_entity_destroy_1_8(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<C8>> {
 	let st = state(cx);
 	for id in &ids {
-		for step in [
-			Version::V1_9,
-			Version::V1_10,
-			Version::V1_11,
-			Version::V1_12,
-		] {
-			st.kinds.remove(&(step, *id));
-		}
 		st.moves.remove(id);
 		st.status.remove(id);
 		st.horses.remove(id);
@@ -847,7 +828,6 @@ pub fn legacy_down_spawn_entity_living_1_9_4(
 	cx: &mut Session,
 ) -> Result<Vec<C94>> {
 	let kind = Kind::Mob(p.r#type);
-	state(cx).kinds.insert((Version::V1_10, p.entity_id), kind);
 	meta::fix_1_10(kind, &mut p.metadata);
 	slots_down(Version::V1_9_4, Version::V1_10, &mut p.metadata);
 	p.metadata = crate::custom::metadata_1_9_4(p.metadata, cx)?;
@@ -888,9 +868,6 @@ pub fn legacy_down_spawn_entity_living_1_10(
 	cx: &mut Session,
 ) -> Result<Vec<C10>> {
 	let ty = p.r#type as u32;
-	state(cx)
-		.kinds
-		.insert((Version::V1_11, p.entity_id), Kind::Mob(ty as u8));
 	let (new, extra) = meta::mob_1_10(ty);
 	let horse = state(cx).horses.entry(p.entity_id).or_default();
 	let mut metadata = meta::fix_1_11(ty, p.metadata, horse);
@@ -934,12 +911,9 @@ pub fn legacy_down_entity_metadata_1_10(
 
 pub fn legacy_mob_type_1_11(
 	p: &v1_10::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<i32> {
 	let ty = meta::split_1_11(p.r#type, &p.metadata);
-	state(cx)
-		.kinds
-		.insert((Version::V1_11, p.entity_id), Kind::Mob(ty));
 	Ok(ty.into())
 }
 
@@ -984,12 +958,9 @@ pub fn legacy_down_named_entity_spawn_1_10(
 
 pub fn legacy_down_spawn_entity_living_1_11(
 	p: v1_12::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<C11>> {
 	let ty = p.r#type as u32;
-	state(cx)
-		.kinds
-		.insert((Version::V1_12, p.entity_id), Kind::Mob(ty as u8));
 	let (new, extra) = meta::mob_1_11(ty);
 	let mut metadata = meta::fix_1_12(Some(ty), p.metadata);
 	if let Some((key, value)) = extra {

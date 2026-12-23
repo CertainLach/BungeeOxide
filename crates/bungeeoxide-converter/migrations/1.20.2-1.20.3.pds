@@ -40,7 +40,7 @@ namespace(play) {
 			added(step_tick, down: drop);
 			converted(scoreboard_score, up: custom(trails_scoreboard_score_1_20_2_to_1_20_3), down: custom(trails_scoreboard_score_1_20_3_to_1_20_2));
 			converted(explosion, up: custom(trails_explosion_1_20_2_to_1_20_3));
-			converted(login, up: custom(trails_login_1_20_2_to_1_20_3));
+			converted(login, up: [converted(self), (game_state_change: (reason: level_chunks_load_start, gameMode: 0.0))]);
 			converted(respawn, up: [converted(self), (game_state_change: (reason: level_chunks_load_start, gameMode: 0.0))]);
 			converted(open_window, up: custom(trails_open_window_1_20_2_to_1_20_3), down: custom(trails_open_window_1_20_3_to_1_20_2));
 			converted(world_particles, up: custom(trails_world_particles_1_20_2_to_1_20_3), down: custom(trails_world_particles_1_20_3_to_1_20_2));
@@ -48,10 +48,6 @@ namespace(play) {
 			updated(kick_disconnect, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(set_title_subtitle, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
 			updated(set_title_text, up: custom(trails_text_1_20_2_to_1_20_3), down: custom(trails_text_1_20_3_to_1_20_2));
-		};
-
-		updated(packet_spawn_entity) {
-			converted(objectData, up: custom(trails_object_data_1_20_2_to_1_20_3), down: custom(trails_object_data_1_20_3_to_1_20_2));
 		};
 
 		updated(packet_advancements) {

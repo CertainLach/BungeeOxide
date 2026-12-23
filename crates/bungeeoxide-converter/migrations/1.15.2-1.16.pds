@@ -27,8 +27,7 @@ namespace(play) {
 			};
 			removed(spawn_entity_weather, up: custom(nether_spawn_entity_weather_1_16));
 			converted(entity_equipment, up: (entity_equipment: (entityId: ./entityId, equipments: [(slot: i8(./slot), item: converted(./item))])), down: [for(./equipments) { $e => (entity_equipment: (entityId: ./entityId, slot: varint(./$e/slot), item: converted(./$e/item))); }]);
-			hooked(entity_destroy, up: custom(nether_entity_destroy), down: custom(nether_entity_destroy));
-			converted(spawn_entity, up: custom(nether_spawn_entity_1_16), down: custom(nether_spawn_entity_1_15_2));
+			converted(spawn_entity, down: match(entities(./entityId)) { lightning_bolt => (spawn_entity_weather: (entityId: ./entityId, type: 1, x: ./x, y: ./y, z: ./z)); _ => converted(self); });
 			converted(respawn, up: (dimension: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, worldName: match(./dimension) { -1 => "minecraft:the_nether"; 1 => "minecraft:the_end"; _ => "minecraft:overworld"; }, hashedSeed: ./hashedSeed, gamemode: ./gamemode, previousGamemode: 255, isDebug: false, isFlat: match(./levelType) { "flat" => true; _ => false; }, copyMetadata: true), down: custom(nether_respawn_1_15_2));
 			updated(declare_recipes) {
 				updated(items) {
@@ -59,8 +58,6 @@ namespace(play) {
 
 		updated(packet_world_particles, up: custom(nether_world_particles_1_16), down: custom(nether_world_particles_1_15_2));
 		updated(packet_entity_metadata, up: custom(nether_entity_metadata_1_16), down: custom(nether_entity_metadata_1_15_2));
-		updated(packet_spawn_entity_living, both: custom(nether_spawn_entity_living));
-		updated(packet_named_entity_spawn, up: custom(nether_named_entity_spawn_1_16), down: custom(nether_named_entity_spawn_1_16));
 		updated(packet_open_window) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 20)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: match(bool(./inventoryType > 20)) { true => ./inventoryType - 1; false => match(./inventoryType) { 20 => 7; $v => ./$v; }; });
 		};

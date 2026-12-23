@@ -5,12 +5,10 @@ use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
 use bungeeoxide_pds_natives::pds_varint;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 #[derive(Default)]
 pub struct State {
-	pub entities: HashMap<i32, Vec<(Version, String)>>,
-	pub player: Option<i32>,
 	pub codec: Option<bungeeoxide_nbt::Tag>,
 	pub dimensions: Vec<String>,
 	pub secure_chat: Option<bool>,
@@ -95,33 +93,6 @@ pub fn md5(data: &[u8]) -> [u8; 16] {
 
 pub fn later(from: Version, to: Version) -> bool {
 	from < to
-}
-
-pub fn spawned(cx: &mut Session, version: Version, entity: i32, kind: i32) {
-	if let Some(name) = RegistryKey::EntityType.name_of(version, kind) {
-		named(cx, version, entity, name);
-		state(cx).displays.remove(&entity);
-	}
-}
-
-pub fn named(cx: &mut Session, version: Version, entity: i32, name: &str) {
-	let names = state(cx).entities.entry(entity).or_default();
-	names.retain(|(v, _)| *v != version);
-	names.push((version, name.to_owned()));
-}
-
-pub fn entity_kind(cx: &mut Session, version: Version, entity: i32) -> Option<String> {
-	let s = state(cx);
-	let nearest = s.entities.get(&entity).and_then(|names| {
-		names
-			.iter()
-			.min_by_key(|(v, _)| v.index().abs_diff(version.index()))
-	});
-	match nearest {
-		Some((_, k)) => Some(k.clone()),
-		None if s.player == Some(entity) => Some("player".to_owned()),
-		None => None,
-	}
 }
 
 pub fn translate<'a>(key: RegistryKey, from: Version, to: Version, name: &'a str) -> &'a str {
@@ -257,11 +228,12 @@ pub fn meta_key(
 	key: u8,
 	renames: &[(&str, &str)],
 ) -> Option<u8> {
-	let Some(kind) = entity_kind(cx, from, entity) else {
+	let kind = cx.entity(from, entity);
+	if kind.is_empty() {
 		return Some(key);
-	};
+	}
 	let keys = |version: Version| {
-		let kind = translate(RegistryKey::EntityType, from, version, &kind);
+		let kind = translate(RegistryKey::EntityType, from, version, kind);
 		RegistryKey::EntityType.metadata_keys(version, kind)
 	};
 	let (Some(a), Some(b)) = (keys(from), keys(to)) else {

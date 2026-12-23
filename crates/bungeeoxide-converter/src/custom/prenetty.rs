@@ -11,14 +11,14 @@ mod tables;
 mod text;
 
 use crate::generated::convert::Version;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use crate::custom::ids::{LegacyBlock, LegacyItem, LegacyItemId};
 use crate::custom::tracked::TrackedBlocks;
 use crate::generated::convert::{v1_0_1, v1_4_2, v1_6_4};
 use crate::pds_native::pds_legacySlot;
 use crate::registry;
-use crate::session::Session;
+use crate::session::{Kind, Session};
 
 pub use a::*;
 pub use b::*;
@@ -33,13 +33,6 @@ type Slot = v1_6_4::slot::Ty;
 type OldMetaItem = v1_0_1::entity_metadata_item::Ty;
 type MidMetaItem = v1_4_2::entity_metadata_item::Ty;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Kind {
-	Player,
-	Mob(u8),
-	Object(i8, i32),
-}
-
 #[derive(Default)]
 struct Pending {
 	x: i32,
@@ -50,10 +43,6 @@ struct Pending {
 
 #[derive(Default)]
 struct State {
-	player: i32,
-	joined: bool,
-	kinds: HashMap<i32, Kind>,
-	stand_ins: HashSet<i32>,
 	x: f64,
 	y: f64,
 	z: f64,
@@ -72,10 +61,7 @@ fn state(cx: &mut Session) -> &mut State {
 }
 
 pub(super) fn forget(cx: &mut Session, id: i32) {
-	let st = state(cx);
-	st.kinds.remove(&id);
-	st.stand_ins.remove(&id);
-	st.pending.remove(&id);
+	state(cx).pending.remove(&id);
 }
 
 fn older(item: LegacyItem, to: Version) -> LegacyItem {

@@ -138,9 +138,8 @@ pub fn caves_player_chat_down_1_18_2(
 
 pub fn caves_spawn_entity_living_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client19>> {
-	world(cx).spawned(p.entity_id, OLD, p.r#type.0);
 	let ty = RegistryKey::EntityType
 		.remap_id(OLD, NEW, p.r#type.0)
 		.ok_or(Error::Dropped)?;
@@ -181,12 +180,11 @@ fn painting_motive_1_18_2(variant: i32) -> i32 {
 
 pub fn caves_spawn_entity_painting_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity_painting::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client19>> {
 	let ty = RegistryKey::EntityType
 		.id_of(NEW, "painting")
 		.ok_or(Error::Dropped)?;
-	world(cx).entities.insert(p.entity_id, "painting".into());
 	let data = match p.direction {
 		2 => 2,
 		0 => 3,
@@ -228,9 +226,7 @@ pub fn caves_spawn_entity_1_19(
 	p: v1_18_2::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
-	let w = world(cx);
-	w.spawned(p.entity_id, OLD, p.r#type.0);
-	let falling = w.is(p.entity_id, &["falling_block"]);
+	let falling = cx.entity(OLD, p.entity_id) == "falling_block";
 	let ty = RegistryKey::EntityType
 		.remap_id(OLD, NEW, p.r#type.0)
 		.ok_or(Error::Dropped)?;
@@ -259,7 +255,6 @@ pub fn caves_spawn_entity_down_1_18_2(
 	p: v1_19::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client18>> {
-	world(cx).spawned(p.entity_id, NEW, p.r#type.0);
 	let name = RegistryKey::EntityType
 		.name_of(NEW, p.r#type.0)
 		.ok_or(Error::Dropped)?;
@@ -382,14 +377,6 @@ pub fn caves_keep_alive_1_19(p: i64, cx: &mut Session) -> Result<Vec<Client19>> 
 	Ok(acknowledge(cx, vec![Client19::KeepAlive(p)], false))
 }
 
-pub fn caves_entity_destroy_1_19(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<Client19>> {
-	let w = world(cx);
-	for id in &ids {
-		w.entities.remove(id);
-	}
-	Ok(vec![Client19::EntityDestroy(ids)])
-}
-
 fn monster_spawning(c: &mut Vec<Entry>) {
 	if c.field("monster_spawn_light_level").is_none() {
 		c.put("monster_spawn_light_level", Payload::Int(11));
@@ -406,7 +393,6 @@ pub fn caves_codec_1_19(
 	let w = world(cx);
 	w.track_codec(&src.dimension_codec);
 	w.track_dimension(&src.dimension);
-	w.entities.clear();
 	w.ack = None;
 	let key = w.dimension_key(&src.dimension);
 	let mut codec = src.dimension_codec.clone();
@@ -435,7 +421,6 @@ pub fn caves_codec_down_1_18_2(
 	chat_types::track(cx, NEW, &src.dimension_codec);
 	let w = world(cx);
 	w.track_codec(&src.dimension_codec);
-	w.entities.clear();
 	w.paintings.clear();
 	let mut codec = src.dimension_codec.clone();
 	if let Payload::Compound(root) = &mut codec.value {
@@ -510,11 +495,8 @@ pub fn caves_metadata_1_19(
 	src: &v1_18_2::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19::entity_metadata::Ty> {
-	let w = world(cx);
-	let (minecart, cat) = (
-		w.is(src.entity_id, MINECARTS),
-		w.is(src.entity_id, &["cat"]),
-	);
+	let name = cx.entity(OLD, src.entity_id);
+	let (minecart, cat) = (MINECARTS.contains(&name), name == "cat");
 	let mut minecart = minecart_block(OLD, NEW, minecart);
 	let bytes = meta::convert(
 		OLD,
@@ -531,8 +513,7 @@ pub fn caves_metadata_1_19(
 	decode(&bytes, v1_19::entity_metadata::deserialize)
 }
 
-pub(super) fn dropped_keys(name: Option<&str>, keys: &[(&str, &'static [u8])]) -> &'static [u8] {
-	let name = name.unwrap_or_default();
+pub(super) fn dropped_keys(name: &str, keys: &[(&str, &'static [u8])]) -> &'static [u8] {
 	keys.iter()
 		.find(|(n, _)| *n == name)
 		.map_or(&[], |(_, k)| k)
@@ -548,9 +529,9 @@ pub fn caves_entity_metadata_down_1_18_2(
 	p: v1_19::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client18>> {
-	let w = world(cx);
-	let (minecart, cat) = (w.is(p.entity_id, MINECARTS), w.is(p.entity_id, &["cat"]));
-	let dropped = dropped_keys(w.name(p.entity_id), NEW_KEYS_1_19);
+	let name = cx.entity(NEW, p.entity_id);
+	let (minecart, cat) = (MINECARTS.contains(&name), name == "cat");
+	let dropped = dropped_keys(name, NEW_KEYS_1_19);
 	let mut painting = None;
 	let mut minecart = minecart_block(NEW, OLD, minecart);
 	let bytes = meta::convert(
@@ -850,7 +831,7 @@ pub fn caves_metadata_down_1_19(
 	src: &v1_19_2::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<v1_19::entity_metadata::Ty> {
-	let dropped = dropped_keys(world(cx).name(src.entity_id), &[("allay", &[16, 17])]);
+	let dropped = dropped_keys(cx.entity(NEWER, src.entity_id), &[("allay", &[16, 17])]);
 	let bytes = meta::convert(
 		NEWER,
 		NEW,

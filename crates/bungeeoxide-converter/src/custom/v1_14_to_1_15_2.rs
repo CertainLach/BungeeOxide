@@ -1,8 +1,6 @@
-use crate::custom::ids::EntityType;
-use std::collections::{HashMap, HashSet};
-
 use super::sections::{Section15, remap};
 use super::v1_13_2_to_1_14::{entity_name, entry_14, is_living, item, state};
+use crate::custom::ids::EntityType;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_4, v1_15};
 use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -19,14 +17,9 @@ type E14 = v1_14::entity_metadata_items::Ty;
 type P14 = v1_14::particle_data::Ty;
 const OLD: Version = Version::V1_14_4;
 const NEW: Version = Version::V1_15;
-#[derive(Default)]
-struct Traders(HashSet<i32>);
 
-fn is_trader(ty: i32) -> bool {
-	matches!(
-		entity_name(Version::V1_14, ty),
-		"villager" | "wandering_trader"
-	)
+fn is_trader(name: &str) -> bool {
+	matches!(name, "villager" | "wandering_trader")
 }
 
 fn head_shake(items: Vec<E14>, up: bool) -> Vec<E14> {
@@ -47,21 +40,13 @@ fn head_shake(items: Vec<E14>, up: bool) -> Vec<E14> {
 fn trader_spawn(
 	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
 	up: bool,
-	cx: &mut Session,
 ) -> v1_14::play_to_client_packet_spawn_entity_living::Ty {
-	let traders = &mut cx.state::<Traders>().0;
-	match is_trader(p.r#type.0) {
-		true => {
-			traders.insert(p.entity_id);
-			v1_14::play_to_client_packet_spawn_entity_living::Ty {
-				metadata: head_shake(p.metadata, up),
-				..p
-			}
-		}
-		false => {
-			traders.remove(&p.entity_id);
-			p
-		}
+	match is_trader(entity_name(Version::V1_14, p.r#type.0)) {
+		true => v1_14::play_to_client_packet_spawn_entity_living::Ty {
+			metadata: head_shake(p.metadata, up),
+			..p
+		},
+		false => p,
 	}
 }
 
@@ -70,7 +55,7 @@ fn trader_metadata(
 	up: bool,
 	cx: &mut Session,
 ) -> v1_14::play_to_client_packet_entity_metadata::Ty {
-	match cx.state::<Traders>().0.contains(&p.entity_id) {
+	match is_trader(cx.entity(Version::V1_14, p.entity_id)) {
 		true => v1_14::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
 			metadata: head_shake(p.metadata, up),
@@ -79,29 +64,18 @@ fn trader_metadata(
 	}
 }
 
-fn forget_traders(ids: &[i32], cx: &mut Session) {
-	let traders = &mut cx.state::<Traders>().0;
-	for id in ids {
-		traders.remove(id);
-	}
-}
-
 pub fn village_trader_spawn_1_14_1(
 	p: v1_14::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client141>> {
-	Ok(vec![Client141::SpawnEntityLiving(trader_spawn(
-		p, true, cx,
-	))])
+	Ok(vec![Client141::SpawnEntityLiving(trader_spawn(p, true))])
 }
 
 pub fn village_trader_spawn_1_14(
 	p: v1_14_1::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client14>> {
-	Ok(vec![Client14::SpawnEntityLiving(trader_spawn(
-		p, false, cx,
-	))])
+	Ok(vec![Client14::SpawnEntityLiving(trader_spawn(p, false))])
 }
 
 pub fn village_trader_metadata_1_14_1(
@@ -122,20 +96,8 @@ pub fn village_trader_metadata_1_14(
 	))])
 }
 
-pub fn village_trader_destroy(
-	ids: &mut Vec<i32>,
-	_from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	forget_traders(ids, cx);
-	Ok(())
-}
-
 #[derive(Default)]
 struct State15 {
-	self_id: i32,
-	types: HashMap<i32, &'static str>,
 	immediate_respawn: bool,
 }
 
@@ -215,14 +177,6 @@ fn custom_name(text: &str) -> E14 {
 	)
 }
 
-fn named(cx: &mut Session, id: i32) -> &'static str {
-	cx.state::<State15>().types.get(&id).copied().unwrap_or("")
-}
-
-fn track(cx: &mut Session, id: i32, name: &'static str) {
-	cx.state::<State15>().types.insert(id, name);
-}
-
 fn metadata_packet_15(entity_id: i32, metadata: Vec<E14>) -> Option<Client15> {
 	(!metadata.is_empty()).then(|| {
 		Client15::EntityMetadata(v1_15::play_to_client_packet_entity_metadata::Ty {
@@ -234,13 +188,12 @@ fn metadata_packet_15(entity_id: i32, metadata: Vec<E14>) -> Option<Client15> {
 
 pub fn village_spawn_entity_living_1_15(
 	p: v1_14_4::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client15>> {
 	let Some(ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, ty);
-	track(cx, p.entity_id, name);
 	let mut out = vec![Client15::SpawnEntityLiving(
 		v1_15::play_to_client_packet_spawn_entity_living::Ty {
 			entity_id: p.entity_id,
@@ -264,9 +217,8 @@ pub fn village_spawn_entity_living_1_15(
 
 pub fn village_named_entity_spawn_1_15(
 	p: v1_14_4::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	track(cx, p.entity_id, "player");
 	let mut out = vec![Client15::NamedEntitySpawn(
 		v1_15::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -287,13 +239,12 @@ pub fn village_named_entity_spawn_1_15(
 
 pub fn village_spawn_entity_living_1_14_4(
 	p: v1_15::play_to_client_packet_spawn_entity_living::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client144>> {
 	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
 		return Ok(vec![]);
 	};
 	let name = entity_name(NEW, p.r#type.0);
-	track(cx, p.entity_id, name);
 	let metadata = match name {
 		"bee" => vec![
 			entry_14(14, M14::V7(false)),
@@ -321,9 +272,8 @@ pub fn village_spawn_entity_living_1_14_4(
 
 pub fn village_named_entity_spawn_1_14_4(
 	p: v1_15::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	track(cx, p.entity_id, "player");
 	Ok(vec![Client144::NamedEntitySpawn(
 		v1_14_4::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -338,55 +288,11 @@ pub fn village_named_entity_spawn_1_14_4(
 	)])
 }
 
-pub fn village_spawn_entity_1_15(
-	p: v1_14_4::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client15>> {
-	let Some(ty) = RegistryKey::EntityType.remap_id(OLD, NEW, p.r#type.0) else {
-		return Ok(vec![]);
-	};
-	let name = entity_name(NEW, ty);
-	track(cx, p.entity_id, name);
-	let object_data = match name {
-		"falling_block" => state(OLD, NEW, p.object_data),
-		_ => p.object_data,
-	};
-	Ok(vec![Client15::SpawnEntity(
-		v1_15::play_to_client_packet_spawn_entity::Ty {
-			r#type: EntityType(ty),
-			object_data,
-			..p
-		},
-	)])
-}
-
-pub fn village_spawn_entity_1_14_4(
-	p: v1_15::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client144>> {
-	let Some(ty) = RegistryKey::EntityType.remap_id(NEW, OLD, p.r#type.0) else {
-		return Ok(vec![]);
-	};
-	let name = entity_name(NEW, p.r#type.0);
-	track(cx, p.entity_id, name);
-	let object_data = match name {
-		"falling_block" => state(NEW, OLD, p.object_data),
-		_ => p.object_data,
-	};
-	Ok(vec![Client144::SpawnEntity(
-		v1_14_4::play_to_client_packet_spawn_entity::Ty {
-			r#type: EntityType(ty),
-			object_data,
-			..p
-		},
-	)])
-}
-
 pub fn village_entity_metadata_1_15(
 	p: v1_14_4::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	let name = named(cx, p.entity_id);
+	let name = cx.entity(NEW, p.entity_id);
 	Ok(vec![Client15::EntityMetadata(
 		v1_15::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
@@ -399,7 +305,7 @@ pub fn village_entity_metadata_1_14_4(
 	p: v1_15::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	let name = named(cx, p.entity_id);
+	let name = cx.entity(NEW, p.entity_id);
 	Ok(vec![Client144::EntityMetadata(
 		v1_14_4::play_to_client_packet_entity_metadata::Ty {
 			entity_id: p.entity_id,
@@ -408,35 +314,10 @@ pub fn village_entity_metadata_1_14_4(
 	)])
 }
 
-fn forget(ids: &[i32], cx: &mut Session) {
-	let types = &mut cx.state::<State15>().types;
-	for id in ids {
-		types.remove(id);
-	}
-}
-
-pub fn village_entity_destroy_1_15(
-	ids: &mut Vec<i32>,
-	_from: Version,
-	_to: Version,
-	cx: &mut Session,
-) -> Result<()> {
-	forget(ids, cx);
-	Ok(())
-}
-
-fn reset(cx: &mut Session, self_id: Option<i32>) {
-	let st = cx.state::<State15>();
-	st.self_id = self_id.unwrap_or(st.self_id);
-	st.types.clear();
-	st.types.insert(st.self_id, "player");
-}
-
 pub fn village_login_1_15(
 	p: v1_14_4::play_to_client_packet_login::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client15>> {
-	reset(cx, Some(p.entity_id));
 	Ok(vec![Client15::Login(
 		v1_15::play_to_client_packet_login::Ty {
 			entity_id: p.entity_id,
@@ -491,7 +372,6 @@ pub fn village_login_1_14_4(
 	p: v1_15::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
-	reset(cx, Some(p.entity_id));
 	cx.state::<State15>().immediate_respawn = !p.enable_respawn_screen;
 	Ok(vec![Client144::Login(
 		v1_14_4::play_to_client_packet_login::Ty {
@@ -502,35 +382,6 @@ pub fn village_login_1_14_4(
 			level_type: p.level_type,
 			view_distance: p.view_distance,
 			reduced_debug_info: p.reduced_debug_info,
-		},
-	)])
-}
-
-pub fn village_respawn_1_15(
-	p: v1_14_4::play_to_client_packet_respawn::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client15>> {
-	reset(cx, None);
-	Ok(vec![Client15::Respawn(
-		v1_15::play_to_client_packet_respawn::Ty {
-			dimension: p.dimension,
-			hashed_seed: 0,
-			gamemode: p.gamemode,
-			level_type: p.level_type,
-		},
-	)])
-}
-
-pub fn village_respawn_1_14_4(
-	p: v1_15::play_to_client_packet_respawn::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client144>> {
-	reset(cx, None);
-	Ok(vec![Client144::Respawn(
-		v1_14_4::play_to_client_packet_respawn::Ty {
-			dimension: p.dimension,
-			gamemode: p.gamemode,
-			level_type: p.level_type,
 		},
 	)])
 }

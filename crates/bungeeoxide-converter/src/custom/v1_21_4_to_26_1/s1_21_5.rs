@@ -2,7 +2,7 @@ use super::items5::{components_down, components_up, slot_down, slot_up, slots_up
 use super::remap;
 use super::shared;
 use super::util::{encode, recode};
-use super::{hash, text, world};
+use super::{hash, text};
 use crate::Session;
 use crate::custom::ids::{BlockState, EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
@@ -109,21 +109,13 @@ pub fn late_trade_input2_down_1_21_4(
 		.transpose()
 }
 
-pub fn late_object_data_up_1_21_5(
-	v: &a::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	shared::object_data(OLD, NEW, v.entity_id, v.r#type, v.object_data, cx)
-}
-
 pub fn late_experience_orb_up_1_21_5(
 	p: a::play_to_client_packet_spawn_entity_experience_orb::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
 	let r#type = RegistryKey::EntityType
 		.id_of(NEW, "experience_orb")
 		.unwrap_or(0);
-	world::spawned(cx, p.entity_id, NEW, r#type);
 	let uuid = 0x7064_7332_0000_4000_8000_0000_0000_0000u128
 		| (p.entity_id as u32 as u128)
 		| 0x0001_0000_0000u128;
@@ -259,13 +251,7 @@ pub fn late_login_up_1_21_5(
 	cx: &mut Session,
 ) -> Result<i32> {
 	cx.state::<Chat>().index = 0;
-	world::world(cx).player = Some(p.entity_id);
 	Ok(p.entity_id)
-}
-
-pub fn late_player(entity: &mut i32, _from: Version, _to: Version, cx: &mut Session) -> Result<()> {
-	world::world(cx).player = Some(*entity);
-	Ok(())
 }
 
 pub fn late_chat_index_up_1_21_5(
@@ -752,8 +738,7 @@ pub fn late_metadata_up_1_21_5(
 	p: a::play_to_client_packet_entity_metadata::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let kind = world::kind(cx, OLD, p.entity_id).unwrap_or_default();
-	let kind = kind.as_str();
+	let kind = cx.entity(OLD, p.entity_id);
 	let mut extra = Vec::new();
 	let mut out = Vec::new();
 	for e in p.metadata {
@@ -1061,8 +1046,7 @@ pub fn late_metadata_down_1_21_4(
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
 	use a::entity_metadata_entry_value::Ty as A;
 	use b::entity_metadata_entry_value::Ty as B;
-	let kind = world::kind(cx, NEW, p.entity_id).unwrap_or_default();
-	let kind = kind.as_str();
+	let kind = cx.entity(NEW, p.entity_id);
 	let mut out = Vec::new();
 	for e in p.metadata {
 		let mut key = e.key;
@@ -1120,7 +1104,7 @@ pub fn late_equipment_down_1_21_4(
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
 	use a::entity_metadata_entry_value::Ty as A;
-	let kind = world::kind(cx, NEW, p.entity_id).unwrap_or_default();
+	let kind = cx.entity(NEW, p.entity_id);
 	let mut equipments = Vec::new();
 	let mut metadata = Vec::new();
 	for e in p.equipments {
@@ -1134,7 +1118,7 @@ pub fn late_equipment_down_1_21_4(
 			continue;
 		}
 		let on = !matches!(e.item, b::slot::Ty::V0);
-		match kind.as_str() {
+		match kind {
 			"pig" => metadata.push(entry(17, A::Boolean(on))),
 			"strider" => metadata.push(entry(19, A::Boolean(on))),
 			k if HORSES.contains(&k) => {
@@ -1172,8 +1156,8 @@ pub fn late_spawn_entity_down_1_21_4(
 	p: b::play_to_client_packet_spawn_entity::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let name = shared::spawned(cx, p.entity_id, NEW, p.r#type.0);
-	if name == Some("experience_orb") {
+	let name = cx.entity(NEW, p.entity_id);
+	if name == "experience_orb" {
 		let mut out = vec![a::play_to_client_packet::Ty::SpawnEntityExperienceOrb(
 			a::play_to_client_packet_spawn_entity_experience_orb::Ty {
 				entity_id: p.entity_id,
@@ -1194,7 +1178,7 @@ pub fn late_spawn_entity_down_1_21_4(
 		}
 		return Ok(out);
 	}
-	let object_data = if name == Some("falling_block") {
+	let object_data = if name == "falling_block" {
 		remap::state(NEW, OLD, p.object_data)?
 	} else {
 		p.object_data

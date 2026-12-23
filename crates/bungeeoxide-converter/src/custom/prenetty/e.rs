@@ -145,9 +145,7 @@ pub fn prenetty_login_1_7(
 	p: v1_6_4::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client17>> {
-	let st = state(cx);
-	st.player = p.entity_id;
-	st.stats.clear();
+	state(cx).stats.clear();
 	Ok(vec![Client17::Login(
 		v1_7::play_to_client_packet_login::Ty {
 			entity_id: p.entity_id,
@@ -164,7 +162,6 @@ pub fn prenetty_login_1_6_4(
 	p: v1_7::play_to_client_packet_login::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client164>> {
-	super::entities::joined(cx, p.entity_id);
 	state(cx).stat_values.clear();
 	Ok(vec![Client164::Login(
 		v1_6_4::play_to_client_packet_login::Ty {
@@ -489,9 +486,8 @@ pub fn prenetty_named_entity_spawn_1_7(
 
 pub fn prenetty_named_entity_spawn_1_6_4(
 	p: v1_7::play_to_client_packet_named_entity_spawn::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client164>> {
-	super::entities::track(cx, p.entity_id, super::Kind::Player);
 	Ok(vec![Client164::NamedEntitySpawn(
 		v1_6_4::play_to_client_packet_named_entity_spawn::Ty {
 			entity_id: p.entity_id,
@@ -594,15 +590,10 @@ pub fn prenetty_map_chunk_bulk_1_6_4_down(
 
 pub fn prenetty_spawn_entity_1_6_4(
 	mut p: v1_7::play_to_client_packet_spawn_entity::Ty,
-	cx: &mut Session,
+	_cx: &mut Session,
 ) -> Result<Vec<Client164>> {
 	type Data = v1_7::play_to_client_packet_spawn_entity_object_data::Ty;
 	type Old = v1_6_4::play_to_client_packet_spawn_entity_object_data::Ty;
-	let data = match &p.object_data {
-		Data::Default(d, _) => *d,
-		Data::V0 => 0,
-	};
-	super::entities::track(cx, p.entity_id, super::Kind::Object(p.r#type, data));
 	if p.r#type == 70 {
 		if let Data::Default(data, v) = p.object_data {
 			p.object_data = Data::Default(falling_block(data, TO, true), v);
@@ -725,7 +716,7 @@ pub fn prenetty_use_entity_1_6_4(
 	};
 	Ok(vec![Server164::UseEntity(
 		v1_6_4::play_to_server_packet_use_entity::Ty {
-			user: state(cx).player,
+			user: cx.known.player.get(TO).unwrap_or_default(),
 			target: p.target,
 			mouse,
 		},

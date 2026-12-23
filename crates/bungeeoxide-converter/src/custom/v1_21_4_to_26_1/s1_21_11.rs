@@ -1,5 +1,4 @@
 use super::registries;
-use super::rules::entities;
 use super::shared::{self, meta};
 use super::slots::{self, untrusted_step};
 use crate::Session;
@@ -7,9 +6,6 @@ use crate::generated::convert::{Version, missing_tags, v1_21_9 as a, v1_21_11 as
 use crate::pds::convert::Result;
 use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
 use std::collections::HashSet;
-
-entities!(a => b, Version::V1_21_9 => Version::V1_21_11 { object: late_object_data_up_1_21_11, });
-entities!(b => a, Version::V1_21_11 => Version::V1_21_9 { object: late_object_data_down_1_21_9, });
 
 untrusted_step!(late_untrusted_up_1_21_11: a => b, Version::V1_21_9 => Version::V1_21_11, slots::late_to_slot_1_21_9, slots::late_to_untrusted_1_21_11);
 untrusted_step!(late_untrusted_down_1_21_9: b => a, Version::V1_21_11 => Version::V1_21_9, slots::late_to_slot_1_21_11, slots::late_to_untrusted_1_21_9);
