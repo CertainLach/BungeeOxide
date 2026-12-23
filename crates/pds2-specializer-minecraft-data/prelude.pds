@@ -59,6 +59,9 @@ def_native(palettedContainer) {
 	argument(format);
 	type(Value);
 	body;
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
 };
 
 @specializer biomeContainer
@@ -67,6 +70,9 @@ def_native(biomeContainer) {
 	argument(format);
 	type(Value);
 	body;
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
 };
 
 @specializer chunkSections
@@ -75,6 +81,9 @@ def_native(chunkSections) {
 	type(Count);
 	type(Value);
 	body;
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
 };
 
 @specializer chunkColumn
@@ -83,4 +92,7 @@ def_native(chunkColumn) {
 	argument(format);
 	type(Value);
 	body;
+	repr(rust::default) {
+		layout(size: 48, niche: true);
+	};
 };

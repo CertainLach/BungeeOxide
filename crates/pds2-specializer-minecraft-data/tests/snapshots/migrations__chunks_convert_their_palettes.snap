@@ -176,6 +176,11 @@ pub use self::{
 	size_of_bytes as size_of,
 };
 
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 56 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 56);
+
 === chunk_section_biomes ===
 use crate::pds::{Input, Output};
 
@@ -206,6 +211,11 @@ pub use self::{
 	size_of_bytes as size_of,
 };
 
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 56 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 56);
+
 === packet_column ===
 use crate::pds::{Input, Output};
 
@@ -235,6 +245,11 @@ pub use self::{
 	deserialize_bytes as deserialize, serialize_bytes as serialize,
 	size_of_bytes as size_of,
 };
+
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 48 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 48);
 
 === packet_map_chunk ===
 use crate::pds::{Backing, Input, Output, plain, plain_output};
@@ -274,3 +289,8 @@ pub use self::{
 	deserialize_bytes as deserialize, serialize_bytes as serialize,
 	size_of_bytes as size_of,
 };
+
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 24 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 24);
