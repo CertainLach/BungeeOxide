@@ -1,6 +1,6 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_8, v1_9, v1_11, v1_12, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2,
-	v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
+	Root, Version, convert, v1_0_1, v1_7, v1_8, v1_9, v1_11, v1_12, v1_12_2, v1_15_2, v1_16,
+	v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, registry};
@@ -495,6 +495,40 @@ fn explosions_name_their_sound_in_1_20_3() {
 	)
 	.unwrap();
 	assert_eq!(again, out);
+}
+
+#[test]
+fn effects_of_potions_have_byte_ids_before_1_8() {
+	use bungeeoxide_nbt::{Entry, ListItems, Payload, gzip};
+	use v1_0_1::legacy_item::LegacyItem;
+	use v1_7::play_to_client_packet::Ty as P7;
+	use v1_8::play_to_client_packet::Ty as P8;
+	let tag = |id| {
+		let effect = vec![
+			Entry::new("Id", id),
+			Entry::new("Duration", Payload::Int(200)),
+		];
+		let effects = ListItems::Compound(vec![effect]);
+		Entry::new("", vec![Entry::new("CustomPotionEffects", effects)])
+	};
+	let potion = P8::SetSlot(v1_8::play_to_client_packet_set_slot::Ty {
+		window_id: 0,
+		slot: 5,
+		item: v1_8::slot::Ty::Default(Box::new(v1_8::slot_default::Ty {
+			item_count: 1,
+			item: LegacyItem { id: 373, damage: 0 },
+			nbt_data: Some(tag(Payload::Int(1))),
+		})),
+	});
+	let out = run!(PlayToClient, v1_8 V1_8 => v1_7 V1_7, play_to_client_packet, potion, &mut Session::new());
+	let [P7::SetSlot(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let v1_7::slot::Ty::Default(item) = &p.item else {
+		panic!()
+	};
+	let nbt = gzip::read(item.nbt_data.as_deref().unwrap()).unwrap();
+	assert_eq!(nbt, tag(Payload::Byte(1)));
 }
 
 #[test]

@@ -49,6 +49,25 @@ fn pretty(id: i16) -> String {
 		.join(" ")
 }
 
+fn byte_effect_ids(tag: &mut Entry) {
+	let Some(Payload::List(List {
+		items: ListItems::Compound(effects),
+		..
+	})) = tag
+		.value
+		.as_compound_mut()
+		.and_then(|c| c.iter_mut().find(|e| e.name == "CustomPotionEffects"))
+		.map(|e| &mut e.value)
+	else {
+		return;
+	};
+	for e in effects.iter_mut().flatten().filter(|e| e.name == "Id") {
+		if let Some(id) = e.value.to_i32().and_then(|id| i8::try_from(id).ok()) {
+			e.value = Payload::Byte(id);
+		}
+	}
+}
+
 pub(super) fn down(v: Slot8) -> Result<Slot7> {
 	let s = match v {
 		Slot8::_1 => return Ok(Slot7::_1),
@@ -91,6 +110,9 @@ pub(super) fn down(v: Slot8) -> Result<Slot7> {
 				}
 			}
 		}
+	}
+	if let Some(tag) = &mut tag {
+		byte_effect_ids(tag);
 	}
 	if !mark.is_empty() {
 		Entry::root(&mut tag).push(Entry::new(MARK, Payload::Compound(mark)));
