@@ -10311,7 +10311,6 @@ pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u3
 		(Root::StatusToClient, Version::V1_8, Version::V1_7) => &[(0, 0, 2)],
 		(Root::LoginToClient, Version::V1_9, Version::V1_8) => &[(0, 0, 2)],
 		(Root::PlayToClient, Version::V1_9, Version::V1_8) => &[
-			(9, 53, 2),
 			(14, 58, 2),
 			(15, 2, 2),
 			(26, 64, 2),
@@ -67749,7 +67748,7 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_686(
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::BlockBreakAnimation(p)]
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::TileEntityData(p) => {
-			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::TileEntityData(p)]
+			return crate::custom::legacy_down_tile_entity_data_1_8(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::BlockAction(p) => vec![
 			::bungeeoxide_minecraft::v1_8::play::to_client::Packet::BlockAction(

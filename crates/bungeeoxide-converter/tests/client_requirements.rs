@@ -1,5 +1,5 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_8, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2,
+	Root, Version, convert, v1_8, v1_9, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2,
 	v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
@@ -149,6 +149,29 @@ fn block_entity_updates_name_the_block_entity_before_1_18() {
 	let nbt = format!("{:?}", p.nbt_data);
 	for field in ["\"id\"", "Int(5)", "Int(70)", "Int(-6)"] {
 		assert!(nbt.contains(field), "{nbt}");
+	}
+}
+
+#[test]
+fn spawners_name_an_entity_the_client_can_create() {
+	use bungeeoxide_nbt::Entry;
+	use v1_9::play_to_client_packet_tile_entity_data as data;
+	for (new, old) in [
+		("minecraft:zombie_pigman", "PigZombie"),
+		("minecraft:parrot", "Pig"),
+	] {
+		let spawn = vec![Entry::new("id", new)];
+		let update = v1_9::play_to_client_packet::Ty::TileEntityData(data::Ty {
+			location: v1_9::position::Ty { x: 5, z: -6, y: 70 },
+			action: 1,
+			nbt_data: Some(Entry::new("", vec![Entry::new("SpawnData", spawn)])),
+		});
+		let out = run!(PlayToClient, v1_9 V1_9 => v1_8 V1_8, play_to_client_packet, update, &mut Session::new());
+		let [v1_8::play_to_client_packet::Ty::TileEntityData(p)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		let nbt = &p.nbt_data.as_ref().unwrap().value;
+		assert_eq!(nbt.field("EntityId").and_then(|e| e.as_str()), Some(old));
 	}
 }
 

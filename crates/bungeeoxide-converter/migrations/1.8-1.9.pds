@@ -28,6 +28,7 @@ namespace(play) {
 			converted(open_window, down: custom(legacy_down_open_window_1_8));
 			hooked(close_window, down: custom(legacy_close_window));
 			converted(window_items, down: custom(legacy_down_window_items_1_8));
+			converted(tile_entity_data, down: custom(legacy_down_tile_entity_data_1_8));
 			converted(set_slot, down: custom(legacy_down_set_slot_1_8));
 			converted(craft_progress_bar, down: custom(legacy_down_craft_progress_bar_1_8));
 			converted(world_particles, down: custom(legacy_down_world_particles_1_8));

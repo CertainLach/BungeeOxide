@@ -781,6 +781,29 @@ pub fn legacy_down_world_event_1_8(
 	Ok(vec![C8::WorldEvent(p)])
 }
 
+const SPAWNER: u8 = 1;
+
+pub fn legacy_down_tile_entity_data_1_8(
+	mut p: v1_9::play_to_client_packet_tile_entity_data::Ty,
+	_cx: &mut Session,
+) -> Result<Vec<C8>> {
+	use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Payload};
+	if p.action == SPAWNER {
+		if let Some(c) = p.nbt_data.as_mut().and_then(|e| e.value.as_compound_mut()) {
+			let name = c
+				.compound_mut("SpawnData")
+				.and_then(|spawn| Some(spawn.field("id")?.as_str()?.to_owned()));
+			let old = name.and_then(|name| {
+				let id = RegistryKey::EntityType.wire_id(Version::V1_11, &name)?;
+				let id = RegistryKey::EntityType.remap(Version::V1_11, Version::V1_8, id)?;
+				RegistryKey::EntityType.wire_name(Version::V1_8, id)
+			});
+			c.put("EntityId", old.unwrap_or("Pig"));
+		}
+	}
+	Ok(vec![C8::TileEntityData(p)])
+}
+
 pub fn legacy_down_tile_entity_data_1_9_2(
 	p: v1_9_4::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
