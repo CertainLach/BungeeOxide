@@ -14,6 +14,12 @@ struct List {
 	ids: HashMap<String, i32>,
 }
 
+impl List {
+	fn names(&self) -> impl Iterator<Item = &str> {
+		self.entries.iter().map(|(name, _)| name.as_str())
+	}
+}
+
 #[derive(Default)]
 pub struct Registries {
 	learned: HashMap<Version, HashMap<String, List>>,
@@ -26,6 +32,7 @@ impl Registries {
 		registry: &str,
 		entries: impl IntoIterator<Item = (String, Option<Tag>)>,
 	) {
+		let registry = strip(registry);
 		let mut list = List::default();
 		for (name, value) in entries {
 			let name = strip(&name).to_owned();
@@ -34,10 +41,18 @@ impl Registries {
 				.or_insert(list.entries.len() as i32);
 			list.entries.push((name, value));
 		}
+		if self
+			.list(version, registry)
+			.is_some_and(|old| !old.names().eq(list.names()))
+		{
+			for lists in self.learned.values_mut() {
+				lists.remove(registry);
+			}
+		}
 		self.learned
 			.entry(version)
 			.or_default()
-			.insert(strip(registry).to_owned(), list);
+			.insert(registry.to_owned(), list);
 	}
 
 	fn list(&self, version: Version, registry: &str) -> Option<&List> {
@@ -228,6 +243,17 @@ mod tests {
 		] {
 			assert_eq!(r.remap(RegistryKey::MobEffect, from, to, id), shown);
 		}
+	}
+
+	#[test]
+	fn a_registry_sent_again_replaces_what_other_versions_learned() {
+		let mut r = Registries::default();
+		r.learn(OLD, "timeline", list(&["day", "moon"]));
+		r.learn(NEW, "timeline", list(&["moon"]));
+		r.learn(OLD, "timeline", list(&["day", "moon"]));
+		assert!(r.learned(NEW, "timeline"));
+		r.learn(OLD, "timeline", list(&["moon"]));
+		assert!(!r.learned(NEW, "timeline"));
 	}
 
 	#[test]
