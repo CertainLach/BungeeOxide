@@ -496,7 +496,10 @@ struct Client15 {
 	entity: i32,
 	dimension: Option<i32>,
 	world: String,
-	attributes: Vec<new::play_to_client_packet_entity_update_attributes_properties_items::Ty>,
+	attributes: std::collections::BTreeMap<
+		String,
+		new::play_to_client_packet_entity_update_attributes_properties_items::Ty,
+	>,
 	sneaking: bool,
 }
 
@@ -570,7 +573,7 @@ pub fn nether_respawn_1_15_2(
 		out.push(old::play_to_client_packet::Ty::EntityUpdateAttributes(
 			old::play_to_client_packet_entity_update_attributes::Ty {
 				entity_id: state.entity,
-				properties: state.attributes.clone(),
+				properties: state.attributes.values().cloned().collect(),
 			},
 		));
 	} else {
@@ -833,6 +836,8 @@ pub fn nether_craft_progress_bar_1_15_2(
 	Ok(enchantment_hint(v, TO, FROM))
 }
 
+const TRACKED_ATTRIBUTES: usize = 1024;
+
 type Attributes = new::play_to_client_packet_entity_update_attributes::Ty;
 
 pub fn nether_entity_update_attributes_1_16(
@@ -860,8 +865,10 @@ pub fn nether_entity_update_attributes_1_15_2(
 	let state = cx.state::<Client15>();
 	if v.entity_id == state.entity {
 		for p in &v.properties {
-			state.attributes.retain(|a| a.key != p.key);
-			state.attributes.push(p.clone());
+			if state.attributes.len() < TRACKED_ATTRIBUTES || state.attributes.contains_key(&p.key)
+			{
+				state.attributes.insert(p.key.clone(), p.clone());
+			}
 		}
 	}
 	Ok(v)
@@ -1099,4 +1106,34 @@ pub fn nether_sneaking_1_16(
 	cx: &mut Session,
 ) -> Result<bool> {
 	Ok(cx.state::<Client15>().sneaking)
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn tracked_attributes_are_bounded() {
+		let attribute = |n: usize, value| {
+			new::play_to_client_packet_entity_update_attributes_properties_items::Ty {
+				key: format!("minecraft:a{n}"),
+				value,
+				modifiers: vec![],
+			}
+		};
+		let mut cx = Session::new();
+		let mut update = |properties| {
+			let entity_id = 0;
+			let p = Attributes {
+				entity_id,
+				properties,
+			};
+			nether_entity_update_attributes_1_15_2(p, &mut cx).unwrap();
+			let tracked = &cx.state::<Client15>().attributes;
+			(tracked.len(), tracked["a0"].value)
+		};
+		let all = (0..2 * TRACKED_ATTRIBUTES).map(|n| attribute(n, 1.0));
+		assert_eq!(update(all.collect()), (TRACKED_ATTRIBUTES, 1.0));
+		assert_eq!(update(vec![attribute(0, 2.0)]), (TRACKED_ATTRIBUTES, 2.0));
+	}
 }

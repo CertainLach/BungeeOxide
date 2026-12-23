@@ -7,7 +7,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::custom::ids::{LegacyItem, LegacyItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
-use crate::pds::convert::Result;
+use crate::pds::convert::{Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry::older_item;
 use crate::session::{Kind, Session};
@@ -216,6 +216,7 @@ pub fn legacy_entity_destroy_1_8(ids: Vec<i32>, cx: &mut Session) -> Result<Vec<
 	let st = state(cx);
 	for id in &ids {
 		st.offsets.remove(id);
+		st.hidden.remove(id);
 	}
 	Ok(vec![Client8::EntityDestroy(ids)])
 }
@@ -395,6 +396,9 @@ pub fn map_1_7(p: v1_8::play_to_client_packet_map::Ty, _cx: &mut Session) -> Res
 	let mut out = Vec::new();
 	if let C::Default(columns, c) = &p.columns {
 		let (n, rows) = (*columns as u8 as usize, c.rows as u8 as usize);
+		if c.data.len() < n * rows {
+			return unconvertible(format!("a map of {n}x{rows} pixels has {}", c.data.len()));
+		}
 		for col in 0..n {
 			let mut data = vec![0, (c.x as u8).wrapping_add(col as u8), c.y as u8];
 			data.extend((0..rows).map(|r| c.data.get(col + r * n).copied().unwrap_or(0)));

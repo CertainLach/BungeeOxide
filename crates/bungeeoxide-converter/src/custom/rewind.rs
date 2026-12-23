@@ -12,7 +12,7 @@ use crate::custom::ids::LegacyItemId;
 use crate::generated::convert::{
 	RegistryKey, Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
-use crate::pds::convert::Result;
+use crate::pds::convert::{Result, unconvertible};
 use crate::session::{Kind, Session};
 
 type C8 = v1_8::play_to_client_packet::Ty;
@@ -43,6 +43,7 @@ struct Teleport {
 
 const RELATIVE_SLACK: f64 = 16.0;
 const UNANSWERED: u32 = 60;
+const MAX_PASSENGERS: usize = 4096;
 
 impl Teleport {
 	fn answered_by(&self, (x, y, z): (f64, f64, f64), look: bool) -> bool {
@@ -405,11 +406,15 @@ pub fn legacy_down_set_passengers_1_8(
 	p: v1_9::play_to_client_packet_set_passengers::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	let old = state(cx)
-		.passengers
-		.insert(p.entity_id, p.passengers.clone())
-		.unwrap_or_default();
-	let kept: HashSet<&i32> = p.passengers.iter().collect();
+	if p.passengers.len() > MAX_PASSENGERS {
+		return unconvertible(format!("{} passengers on one entity", p.passengers.len()));
+	}
+	let vehicles = &mut state(cx).passengers;
+	let old = vehicles.remove(&p.entity_id).unwrap_or_default();
+	if !p.passengers.is_empty() && vehicles.len() < MAX_PASSENGERS {
+		vehicles.insert(p.entity_id, p.passengers.clone());
+	}
+	let kept: HashSet<i32> = p.passengers.iter().copied().collect();
 	let mut out: Vec<C8> = old
 		.iter()
 		.filter(|o| !kept.contains(o))

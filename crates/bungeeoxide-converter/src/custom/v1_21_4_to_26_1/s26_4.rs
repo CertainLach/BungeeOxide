@@ -685,13 +685,14 @@ fn fluids_up(tags: Vec<tag::Ty>) -> Vec<tag::Ty> {
 	tags.into_iter()
 		.map(|t| {
 			let mut entries = Vec::new();
+			let mut seen = std::collections::HashSet::new();
 			for id in t.entries {
 				let id = match id {
 					1 | 2 => 1,
 					3 | 4 => 2,
 					other => other,
 				};
-				if !entries.contains(&id) {
+				if seen.insert(id) {
 					entries.push(id);
 				}
 			}
@@ -1070,4 +1071,18 @@ pub fn late_finish_configuration_up_26_4(
 		p,
 	));
 	Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn fluid_tags_list_a_fluid_once() {
+		let tag = tag::Ty {
+			tag_name: "minecraft:all".to_owned(),
+			entries: vec![4, 2, 1, 0, 3, 9, 9],
+		};
+		assert_eq!(fluids_up(vec![tag])[0].entries, [2, 1, 0, 9]);
+	}
 }

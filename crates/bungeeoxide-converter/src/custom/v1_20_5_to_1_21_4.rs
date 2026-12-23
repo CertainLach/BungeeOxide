@@ -94,10 +94,10 @@ fn store_item_tags(cx: &mut Session, version: Version, registry: &str, tags: &[T
 	if strip(registry) != "item" {
 		return;
 	}
-	let stored = cx.state::<ItemTags>().0.entry(version).or_default();
-	for t in tags {
-		stored.insert(strip(&t.tag_name).to_owned(), t.entries.clone());
-	}
+	let tags = (tags.iter())
+		.map(|t| (strip(&t.tag_name).to_owned(), t.entries.clone()))
+		.collect();
+	cx.state::<ItemTags>().0.insert(version, tags);
 }
 
 fn item_tag(cx: &mut Session, version: Version, name: &str) -> Vec<i32> {

@@ -1,6 +1,8 @@
 use super::*;
 use crate::custom::ids::{BlockState, EntityType, ItemId};
 use crate::generated::convert::{v1_21_1 as a, v1_21_3 as b};
+use crate::pds::convert::unconvertible;
+use std::collections::{BTreeMap, BTreeSet};
 
 const FROM: Version = Version::V1_21_1;
 const TO: Version = Version::V1_21_3;
@@ -1283,14 +1285,23 @@ pub fn tricky_explosion_1_21_3(
 		sound: sound(FROM, TO, p.sound),
 	})];
 	if matches!(p.block_interaction_type, 1 | 2) {
-		out.extend(p.affected_block_offsets.iter().map(|o| {
-			ClientB::BlockChange(b::play_to_client_packet_block_change::Ty {
-				location: b::position::Ty {
-					x: x + o.x as i32,
-					y: (y + o.y as i32) as i16,
-					z: z + o.z as i32,
-				},
-				r#type: BlockState(0),
+		let mut sections: BTreeMap<(i32, i32, i32), BTreeSet<i32>> = BTreeMap::new();
+		for o in &p.affected_block_offsets {
+			let (x, y, z) = (
+				x.wrapping_add(o.x.into()),
+				y.wrapping_add(o.y.into()),
+				z.wrapping_add(o.z.into()),
+			);
+			sections
+				.entry((x >> 4, z >> 4, y >> 4))
+				.or_default()
+				.insert((x & 15) << 8 | (z & 15) << 4 | (y & 15));
+		}
+		out.extend(sections.into_iter().map(|((x, z, y), records)| {
+			ClientB::MultiBlockChange(b::play_to_client_packet_multi_block_change::Ty {
+				chunk_coordinates:
+					b::play_to_client_packet_multi_block_change_chunk_coordinates::Ty { x, z, y },
+				records: records.into_iter().collect(),
 			})
 		}));
 	}
@@ -1347,6 +1358,7 @@ pub fn tricky_declare_recipes_1_21_3(p: Vec<RecipeA>, cx: &mut Session) -> Resul
 		"minecraft:smithing_addition",
 	];
 	let mut sets: Vec<Vec<i32>> = vec![vec![]; names.len()];
+	let mut seen = HashSet::new();
 	let mut stonecutter = Vec::new();
 	for recipe in p {
 		let found: Vec<(usize, Vec<i32>)> = match recipe.data {
@@ -1372,7 +1384,7 @@ pub fn tricky_declare_recipes_1_21_3(p: Vec<RecipeA>, cx: &mut Session) -> Resul
 		};
 		for (set, items) in found {
 			for i in items {
-				if !sets[set].contains(&i) {
+				if seen.insert((set, i)) {
 					sets[set].push(i);
 				}
 			}
@@ -1406,9 +1418,10 @@ pub fn tricky_declare_recipes_1_21_3(p: Vec<RecipeA>, cx: &mut Session) -> Resul
 
 #[derive(Default)]
 struct Recipes {
-	stonecutter: Vec<RecipeA>,
-	book: Vec<(i32, RecipeA)>,
+	stonecutter: (usize, Vec<RecipeA>),
+	book: BTreeMap<i32, (usize, RecipeA)>,
 	settings: [bool; 8],
+	spent: usize,
 }
 
 fn plain(item: i32, count: i32) -> a::slot::Ty {
@@ -1425,24 +1438,47 @@ fn plain(item: i32, count: i32) -> a::slot::Ty {
 	)
 }
 
+const MAX_ITEMS: usize = (1 << 23) / 4;
+
 fn display_items(d: &Display, cx: &mut Session) -> Result<Vec<a::slot::Ty>> {
-	Ok(match d {
-		Display::Item(id) => vec![plain(item_down((*id).0), 1)],
-		Display::ItemStack(s) => vec![slot_down(s.clone(), cx)?],
-		Display::Tag(t) => item_tag(cx, TO, t)
-			.into_iter()
-			.map(|i| plain(item_down(i), 1))
-			.collect(),
-		Display::WithRemainder(r) => display_items(&r.input, cx)?,
-		Display::Composite(list) => {
-			let mut out = Vec::new();
-			for d in list {
-				out.extend(display_items(d, cx)?);
-			}
-			out
+	let mut out = Vec::new();
+	add_items(d, &mut out, cx)?;
+	Ok(out)
+}
+
+fn add_items(d: &Display, out: &mut Vec<a::slot::Ty>, cx: &mut Session) -> Result<()> {
+	match d {
+		Display::Item(id) => {
+			spend(1, cx)?;
+			out.push(plain(item_down((*id).0), 1));
 		}
-		_ => vec![],
-	})
+		Display::ItemStack(s) => {
+			spend(1, cx)?;
+			out.push(slot_down(s.clone(), cx)?);
+		}
+		Display::Tag(t) => {
+			let items = item_tag(cx, TO, t);
+			spend(items.len(), cx)?;
+			out.extend(items.into_iter().map(|i| plain(item_down(i), 1)));
+		}
+		Display::WithRemainder(r) => add_items(&r.input, out, cx)?,
+		Display::Composite(list) => {
+			for d in list {
+				add_items(d, out, cx)?;
+			}
+		}
+		_ => {}
+	}
+	Ok(())
+}
+
+fn spend(items: usize, cx: &mut Session) -> Result<()> {
+	let spent = &mut cx.state::<Recipes>().spent;
+	*spent += items;
+	match *spent <= MAX_ITEMS {
+		true => Ok(()),
+		false => unconvertible(format!("recipes list more than {MAX_ITEMS} items")),
+	}
 }
 
 fn display_result(d: &Display, cx: &mut Session) -> Result<a::slot::Ty> {
@@ -1554,9 +1590,10 @@ fn all_recipes(cx: &mut Session) -> ClientA {
 	let r = cx.state::<Recipes>();
 	ClientA::DeclareRecipes(
 		r.stonecutter
+			.1
 			.iter()
 			.cloned()
-			.chain(r.book.iter().map(|(_, r)| r.clone()))
+			.chain(r.book.values().map(|(_, r)| r.clone()))
 			.collect(),
 	)
 }
@@ -1585,12 +1622,17 @@ pub fn tricky_declare_recipes_down_1_21_1(
 	p: b::play_to_client_packet_declare_recipes::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
+	let recipes = cx.state::<Recipes>();
+	recipes.stonecutter = Default::default();
+	recipes.spent = recipes.book.values().map(|(n, _)| n).sum();
+	let kept = recipes.spent;
 	let mut stonecutter = Vec::new();
 	for (i, r) in p.stone_cutter_recipes.into_iter().enumerate() {
 		let input: Vec<i32> = match r.input {
 			IdSet::Ids(ids) => ids,
 			IdSet::Named(tag) => item_tag(cx, TO, &tag),
 		};
+		spend(input.len(), cx)?;
 		let result = display_result(&r.slot_display, cx)?;
 		stonecutter.push(RecipeA {
 			name: format!("minecraft:stonecutter_{i}"),
@@ -1603,7 +1645,8 @@ pub fn tricky_declare_recipes_down_1_21_1(
 			),
 		});
 	}
-	cx.state::<Recipes>().stonecutter = stonecutter;
+	let recipes = cx.state::<Recipes>();
+	recipes.stonecutter = (recipes.spent - kept, stonecutter);
 	Ok(vec![all_recipes(cx)])
 }
 
@@ -1611,14 +1654,17 @@ pub fn tricky_recipe_book_add_down_1_21_1(
 	p: b::play_to_client_packet_recipe_book_add::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientA>> {
+	let recipes = cx.state::<Recipes>();
 	if p.replace {
-		cx.state::<Recipes>().book.clear();
+		recipes.book.clear();
 	}
+	recipes.spent = recipes.stonecutter.0 + recipes.book.values().map(|(n, _)| n).sum::<usize>();
 	let mut added = Vec::new();
 	let mut highlighted = Vec::new();
 	for e in p.entries {
 		let id = e.recipe.display_id;
 		let category = book_category(&e.recipe.category);
+		let before = cx.state::<Recipes>().spent;
 		let Some(recipe) = recipe_down(id, &e.recipe.display, category, cx)? else {
 			continue;
 		};
@@ -1626,16 +1672,18 @@ pub fn tricky_recipe_book_add_down_1_21_1(
 		if e.flags.highlight {
 			highlighted.push(recipe.name.clone());
 		}
-		let book = &mut cx.state::<Recipes>().book;
-		book.retain(|(i, _)| *i != id);
-		book.push((id, recipe));
+		let recipes = cx.state::<Recipes>();
+		let items = recipes.spent - before;
+		if let Some((old, _)) = recipes.book.insert(id, (items, recipe)) {
+			recipes.spent -= old;
+		}
 	}
 	let action = match p.replace {
 		true => {
 			added = cx
 				.state::<Recipes>()
 				.book
-				.iter()
+				.values()
 				.map(|(_, r)| r.name.clone())
 				.collect();
 			a::play_to_client_packet_unlock_recipes_recipes2::Ty::V0(highlighted)

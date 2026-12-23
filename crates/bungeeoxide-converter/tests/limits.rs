@@ -3,7 +3,7 @@ use std::io::Write;
 use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_18::biome_id::BiomeId;
 use bungeeoxide_converter::generated::convert::{
-	Packet, v1_7, v1_13, v1_14, v1_17, v1_18, v1_21_5, v26_4,
+	Packet, v1_7, v1_8, v1_9, v1_13, v1_14, v1_17, v1_18, v1_21_1, v1_21_3, v1_21_5, v26_4,
 };
 use bungeeoxide_converter::pds::convert::Result;
 use bungeeoxide_converter::pds_native::{
@@ -227,4 +227,141 @@ fn light_without_a_chunk_is_not_kept_forever() {
 		kept += usize::from(out.is_empty());
 	}
 	assert_eq!(kept, 64);
+}
+
+#[test]
+fn explosions_become_one_packet_per_section() {
+	let mut offsets = Vec::new();
+	for x in -20..20 {
+		for z in -20..20 {
+			offsets.push(
+				v1_21_1::play_to_client_packet_explosion_affected_block_offsets_items::Ty {
+					x,
+					y: 0,
+					z,
+				},
+			);
+		}
+	}
+	let sound = v1_21_1::item_sound_holder::Ty::Id(1);
+	let explosion = v1_21_1::play_to_client_packet::Ty::Explosion(
+		v1_21_1::play_to_client_packet_explosion::Ty {
+			x: 0.5,
+			y: 70.0,
+			z: 0.5,
+			radius: 4.0,
+			affected_block_offsets: offsets,
+			player_motion_x: 0.0,
+			player_motion_y: 0.0,
+			player_motion_z: 0.0,
+			block_interaction_type: 1,
+			small_explosion_particle: v1_21_1::particle::Ty::Explosion,
+			large_explosion_particle: v1_21_1::particle::Ty::ExplosionEmitter,
+			sound,
+		},
+	);
+	let out = down(
+		Version::V1_21_1,
+		Version::V1_21_3,
+		explosion,
+		&mut Session::new(),
+	)
+	.unwrap();
+	assert_eq!(out.len(), 1 + 16);
+	let blocks: usize = out[1..]
+		.iter()
+		.map(|p| {
+			let Ok(Packet::PlayToClientV1_21_3(
+				v1_21_3::play_to_client_packet::Ty::MultiBlockChange(m),
+			)) = Packet::decode(Root::PlayToClient, Version::V1_21_3, p)
+			else {
+				panic!()
+			};
+			assert_eq!(m.chunk_coordinates.y, 4);
+			assert!(m.records.iter().all(|r| r >> 12 == 0 && r & 15 == 6));
+			m.records.len()
+		})
+		.sum();
+	assert_eq!(blocks, 40 * 40);
+}
+
+#[test]
+fn passenger_lists_are_bounded() {
+	let packet = |n: i32| {
+		v1_9::play_to_client_packet::Ty::SetPassengers(
+			v1_9::play_to_client_packet_set_passengers::Ty {
+				entity_id: 1,
+				passengers: (2..n + 2).collect(),
+			},
+		)
+	};
+	let mut cx = Session::new();
+	let mut run = |n| down(Version::V1_9, Version::V1_8, packet(n), &mut cx);
+	assert_eq!(run(4096).unwrap().len(), 4096);
+	assert_eq!(run(1).unwrap().len(), 4096);
+	assert_eq!(run(0).unwrap().len(), 1);
+	assert!(run(4097).is_err());
+}
+
+fn list_tag(items: usize) -> v1_21_1::play_to_client_packet::Ty {
+	v1_21_1::play_to_client_packet::Ty::Tags(vec![v1_21_1::play_to_client_packet_tags_items::Ty {
+		tag_type: "minecraft:item".to_owned(),
+		tags: vec![
+			v1_21_1::configuration_to_client_packet_tags_items_tags_items::Ty {
+				tag_name: "minecraft:all".to_owned(),
+				entries: vec![1; items],
+			},
+		],
+	}])
+}
+
+#[test]
+fn recipes_do_not_multiply_tags() {
+	use v1_21_3::play_to_client_slot_display::Ty as Display;
+	let recipes = |refs: usize| {
+		v1_21_3::play_to_client_packet::Ty::DeclareRecipes(
+			v1_21_3::play_to_client_packet_declare_recipes::Ty {
+				recipes: vec![],
+				stone_cutter_recipes: (0..refs)
+					.map(|_| {
+						v1_21_3::play_to_client_packet_declare_recipes_stone_cutter_recipes_items::Ty {
+							input: v1_21_3::id_set::Ty::Ids(vec![1]),
+							slot_display: Display::Tag("minecraft:all".to_owned()),
+						}
+					})
+					.collect(),
+			},
+		)
+	};
+	let mut cx = Session::new();
+	let v1_21_1::play_to_client_packet::Ty::Tags(tags) = list_tag(10_000) else {
+		panic!()
+	};
+	let tags = v1_21_3::play_to_client_packet::Ty::Tags(tags);
+	down(Version::V1_21_3, Version::V1_21_1, tags, &mut cx).unwrap();
+	assert!(down(Version::V1_21_3, Version::V1_21_1, recipes(2), &mut cx).is_ok());
+	assert!(down(Version::V1_21_3, Version::V1_21_1, recipes(300), &mut cx).is_err());
+	assert!(down(Version::V1_21_3, Version::V1_21_1, recipes(2), &mut cx).is_ok());
+}
+
+#[test]
+fn maps_have_a_color_for_every_pixel() {
+	let map = |pixels: usize| {
+		let columns = v1_8::play_to_client_packet_map_columns_default::Ty {
+			rows: -128,
+			x: 0,
+			y: 0,
+			data: vec![1; pixels],
+		};
+		let map = v1_8::play_to_client_packet_map::Ty {
+			item_damage: 0,
+			scale: 0,
+			icons: vec![],
+			columns: v1_8::play_to_client_packet_map_columns::Ty::Default(-128, columns),
+		};
+		let packet = v1_8::play_to_client_packet::Ty::Map(map);
+		down(Version::V1_8, Version::V1_7, packet, &mut Session::new())
+	};
+	assert_eq!(map(128 * 128).unwrap().len(), 2 + 128);
+	assert!(map(128 * 128 - 1).is_err());
 }
