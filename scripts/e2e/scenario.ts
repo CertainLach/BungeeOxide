@@ -340,6 +340,9 @@ export class Scenario {
 		await this.display.settle();
 		await this.display.shot("death");
 		await this.respawn();
+		await this.run(`tp ${p} 216.5 120 292.5 0 0`);
+		await this.sync();
+		await this.run("fill 214 100 291 218 100 300 minecraft:stone", "fill 214 101 291 218 103 300 minecraft:air");
 		await this.run(`gamemode ${this.at("1.13") ? "creative" : "1"} ${p}`, `tp ${p} 216.5 101 292.5 0 0`);
 		await this.sync();
 		await this.look("respawned");
