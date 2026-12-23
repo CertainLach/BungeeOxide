@@ -2,28 +2,28 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$pstring_varint from "../../pstring_varint.ts";
-import * as pds$u16 from "../../u16.ts";
+import * as pds$u16be from "../../u16be.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	protocolVersion: pds$varint.Ty;
 	serverHost: string;
-	serverPort: pds$u16.Ty;
+	serverPort: pds$u16be.Ty;
 	nextState: pds$varint.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.protocolVersion, output);
 	pds$pstring_varint.serialize_bytes(_0.serverHost, output);
-	pds$u16.serialize_bytes(_0.serverPort, output);
+	pds$u16be.serialize_bytes(_0.serverPort, output);
 	pds$varint.serialize_bytes(_0.nextState, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_protocolVersion = pds$varint.deserialize_bytes(input);
 	const f_serverHost = pds$pstring_varint.deserialize_bytes(input);
-	const f_serverPort = pds$u16.deserialize_bytes(input);
+	const f_serverPort = pds$u16be.deserialize_bytes(input);
 	const f_nextState = pds$varint.deserialize_bytes(input);
 	return {
 		protocolVersion: f_protocolVersion,
@@ -36,7 +36,7 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.protocolVersion) +
 		pds$pstring_varint.size_of_bytes(_0.serverHost) +
-		pds$u16.size_of_bytes(_0.serverPort) +
+		pds$u16be.size_of_bytes(_0.serverPort) +
 		pds$varint.size_of_bytes(_0.nextState);
 }
 

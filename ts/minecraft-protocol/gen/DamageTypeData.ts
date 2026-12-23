@@ -4,14 +4,14 @@
 import * as pds$DamageTypeData_deathMessageType from "./DamageTypeData_deathMessageType.ts";
 import * as pds$DamageTypeData_effects from "./DamageTypeData_effects.ts";
 import * as pds$DamageTypeData_scaling from "./DamageTypeData_scaling.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	msgId: string;
 	scaling: pds$DamageTypeData_scaling.Ty;
-	exhaustion: pds$f32.Ty;
+	exhaustion: pds$f32be.Ty;
 	effects: pds$DamageTypeData_effects.Ty;
 	deathMessageType: pds$DamageTypeData_deathMessageType.Ty;
 };
@@ -19,7 +19,7 @@ export type Ty = {
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$pstring_varint.serialize_bytes(_0.msgId, output);
 	pds$DamageTypeData_scaling.serialize_bytes(_0.scaling, output);
-	pds$f32.serialize_bytes(_0.exhaustion, output);
+	pds$f32be.serialize_bytes(_0.exhaustion, output);
 	pds$DamageTypeData_effects.serialize_bytes(_0.effects, output);
 	pds$DamageTypeData_deathMessageType.serialize_bytes(
 		_0.deathMessageType,
@@ -30,7 +30,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 export function deserialize_bytes(input: Input): Ty {
 	const f_msgId = pds$pstring_varint.deserialize_bytes(input);
 	const f_scaling = pds$DamageTypeData_scaling.deserialize_bytes(input);
-	const f_exhaustion = pds$f32.deserialize_bytes(input);
+	const f_exhaustion = pds$f32be.deserialize_bytes(input);
 	const f_effects = pds$DamageTypeData_effects.deserialize_bytes(input);
 	const f_deathMessageType = pds$DamageTypeData_deathMessageType.deserialize_bytes(input);
 	return {
@@ -45,7 +45,7 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$pstring_varint.size_of_bytes(_0.msgId) +
 		pds$DamageTypeData_scaling.size_of_bytes(_0.scaling) +
-		pds$f32.size_of_bytes(_0.exhaustion) +
+		pds$f32be.size_of_bytes(_0.exhaustion) +
 		pds$DamageTypeData_effects.size_of_bytes(_0.effects) +
 		pds$DamageTypeData_deathMessageType.size_of_bytes(_0.deathMessageType);
 }

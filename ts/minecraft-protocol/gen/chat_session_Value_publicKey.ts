@@ -2,23 +2,23 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$buffer_inline_varint from "./buffer_inline_varint.ts";
-import * as pds$i64 from "./i64.ts";
+import * as pds$i64be from "./i64be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	expireTime: pds$i64.Ty;
+	expireTime: pds$i64be.Ty;
 	keyBytes: Uint8Array;
 	keySignature: Uint8Array;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i64.serialize_bytes(_0.expireTime, output);
+	pds$i64be.serialize_bytes(_0.expireTime, output);
 	pds$buffer_inline_varint.serialize_bytes(_0.keyBytes, output);
 	pds$buffer_inline_varint.serialize_bytes(_0.keySignature, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_expireTime = pds$i64.deserialize_bytes(input);
+	const f_expireTime = pds$i64be.deserialize_bytes(input);
 	const f_keyBytes = pds$buffer_inline_varint.deserialize_bytes(input);
 	const f_keySignature = pds$buffer_inline_varint.deserialize_bytes(input);
 	return {
@@ -29,7 +29,7 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i64.size_of_bytes(_0.expireTime) +
+	return pds$i64be.size_of_bytes(_0.expireTime) +
 		pds$buffer_inline_varint.size_of_bytes(_0.keyBytes) +
 		pds$buffer_inline_varint.size_of_bytes(_0.keySignature);
 }

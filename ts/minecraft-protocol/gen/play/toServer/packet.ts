@@ -5,10 +5,10 @@ import type * as pds$DebugSubscriptionDataType from "../../DebugSubscriptionData
 import * as pds$DebugSubscriptionDataType_array_inline_varint from "../../DebugSubscriptionDataType_array_inline_varint.ts";
 import * as pds$UUID from "../../UUID.ts";
 import * as pds$bool from "../../bool.ts";
-import * as pds$f32 from "../../f32.ts";
-import * as pds$i16 from "../../i16.ts";
-import * as pds$i32 from "../../i32.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$f32be from "../../f32be.ts";
+import * as pds$i16be from "../../i16be.ts";
+import * as pds$i32be from "../../i32be.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$i8 from "../../i8.ts";
 import * as pds$packet_common_cookie_response from "../../packet_common_cookie_response.ts";
 import * as pds$packet_common_custom_click_action from "../../packet_common_custom_click_action.ts";
@@ -91,7 +91,7 @@ export type Ty =
 		kind: "chat_session_update";
 		value: pds$play$toServer$packet_chat_session_update.Ty;
 	}
-	| { kind: "chunk_batch_received"; value: pds$f32.Ty }
+	| { kind: "chunk_batch_received"; value: pds$f32be.Ty }
 	| { kind: "client_command"; value: pds$varint.Ty }
 	| { kind: "tick_end"; value: pds$play$toServer$packet_tick_end.Ty }
 	| { kind: "settings"; value: pds$packet_common_settings.Ty }
@@ -126,7 +126,7 @@ export type Ty =
 		kind: "generate_structure";
 		value: pds$play$toServer$packet_generate_structure.Ty;
 	}
-	| { kind: "keep_alive"; value: pds$i64.Ty }
+	| { kind: "keep_alive"; value: pds$i64be.Ty }
 	| { kind: "lock_difficulty"; value: pds$bool.Ty }
 	| { kind: "position"; value: pds$play$toServer$packet_position.Ty }
 	| { kind: "position_look"; value: pds$play$toServer$packet_position_look.Ty }
@@ -142,7 +142,7 @@ export type Ty =
 		kind: "pick_item_from_entity";
 		value: pds$play$toServer$packet_pick_item_from_entity.Ty;
 	}
-	| { kind: "ping_request"; value: pds$i64.Ty }
+	| { kind: "ping_request"; value: pds$i64be.Ty }
 	| {
 		kind: "craft_recipe_request";
 		value: pds$play$toServer$packet_craft_recipe_request.Ty;
@@ -152,7 +152,7 @@ export type Ty =
 	| { kind: "entity_action"; value: pds$play$toServer$packet_entity_action.Ty }
 	| { kind: "player_input"; value: pds$play$toServer$packet_player_input.Ty }
 	| { kind: "player_loaded"; value: pds$play$toServer$packet_player_loaded.Ty }
-	| { kind: "pong"; value: pds$i32.Ty }
+	| { kind: "pong"; value: pds$i32be.Ty }
 	| { kind: "recipe_book"; value: pds$play$toServer$packet_recipe_book.Ty }
 	| { kind: "displayed_recipe"; value: pds$varint.Ty }
 	| { kind: "name_item"; value: string }
@@ -169,7 +169,7 @@ export type Ty =
 		kind: "set_beacon_effect";
 		value: pds$play$toServer$packet_set_beacon_effect.Ty;
 	}
-	| { kind: "held_item_slot"; value: pds$i16.Ty }
+	| { kind: "held_item_slot"; value: pds$i16be.Ty }
 	| {
 		kind: "update_command_block";
 		value: pds$play$toServer$packet_update_command_block.Ty;
@@ -382,7 +382,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toServer$packet_chat_session_update.serialize_bytes(_0.value, output);
 			return;
 		case "chunk_batch_received":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "client_command":
 			pds$varint.serialize_bytes(_0.value, output);
@@ -433,7 +433,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toServer$packet_generate_structure.serialize_bytes(_0.value, output);
 			return;
 		case "keep_alive":
-			pds$i64.serialize_bytes(_0.value, output);
+			pds$i64be.serialize_bytes(_0.value, output);
 			return;
 		case "lock_difficulty":
 			pds$bool.serialize_bytes(_0.value, output);
@@ -463,7 +463,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toServer$packet_pick_item_from_entity.serialize_bytes(_0.value, output);
 			return;
 		case "ping_request":
-			pds$i64.serialize_bytes(_0.value, output);
+			pds$i64be.serialize_bytes(_0.value, output);
 			return;
 		case "craft_recipe_request":
 			pds$play$toServer$packet_craft_recipe_request.serialize_bytes(_0.value, output);
@@ -484,7 +484,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toServer$packet_player_loaded.serialize_bytes(_0.value, output);
 			return;
 		case "pong":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "recipe_book":
 			pds$play$toServer$packet_recipe_book.serialize_bytes(_0.value, output);
@@ -508,7 +508,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toServer$packet_set_beacon_effect.serialize_bytes(_0.value, output);
 			return;
 		case "held_item_slot":
-			pds$i16.serialize_bytes(_0.value, output);
+			pds$i16be.serialize_bytes(_0.value, output);
 			return;
 		case "update_command_block":
 			pds$play$toServer$packet_update_command_block.serialize_bytes(_0.value, output);
@@ -619,7 +619,7 @@ export function deserialize_bytes(input: Input): Ty {
 	if (__tag === 10) {
 		return {
 			kind: "chunk_batch_received",
-			value: pds$f32.deserialize_bytes(input),
+			value: pds$f32be.deserialize_bytes(input),
 		};
 	}
 	if (__tag === 11) {
@@ -716,7 +716,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 27) {
-		return { kind: "keep_alive", value: pds$i64.deserialize_bytes(input) };
+		return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
 	}
 	if (__tag === 28) {
 		return {
@@ -773,7 +773,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 37) {
-		return { kind: "ping_request", value: pds$i64.deserialize_bytes(input) };
+		return { kind: "ping_request", value: pds$i64be.deserialize_bytes(input) };
 	}
 	if (__tag === 38) {
 		return {
@@ -809,7 +809,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 44) {
-		return { kind: "pong", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "pong", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 45) {
 		return {
@@ -851,7 +851,10 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 52) {
-		return { kind: "held_item_slot", value: pds$i16.deserialize_bytes(input) };
+		return {
+			kind: "held_item_slot",
+			value: pds$i16be.deserialize_bytes(input),
+		};
 	}
 	if (__tag === 53) {
 		return {
@@ -967,7 +970,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toServer$packet_chat_session_update.size_of_bytes(_0.value);
 		case "chunk_batch_received":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "client_command":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$varint.size_of_bytes(_0.value);
@@ -1018,7 +1021,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toServer$packet_generate_structure.size_of_bytes(_0.value);
 		case "keep_alive":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64.size_of_bytes(_0.value);
+				pds$i64be.size_of_bytes(_0.value);
 		case "lock_difficulty":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$bool.size_of_bytes(_0.value);
@@ -1048,7 +1051,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toServer$packet_pick_item_from_entity.size_of_bytes(_0.value);
 		case "ping_request":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64.size_of_bytes(_0.value);
+				pds$i64be.size_of_bytes(_0.value);
 		case "craft_recipe_request":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$play$toServer$packet_craft_recipe_request.size_of_bytes(_0.value);
@@ -1069,7 +1072,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toServer$packet_player_loaded.size_of_bytes(_0.value);
 		case "pong":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "recipe_book":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$play$toServer$packet_recipe_book.size_of_bytes(_0.value);
@@ -1093,7 +1096,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toServer$packet_set_beacon_effect.size_of_bytes(_0.value);
 		case "held_item_slot":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i16.size_of_bytes(_0.value);
+				pds$i16be.size_of_bytes(_0.value);
 		case "update_command_block":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$play$toServer$packet_update_command_block.size_of_bytes(_0.value);

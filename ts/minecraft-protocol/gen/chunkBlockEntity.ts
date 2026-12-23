@@ -3,27 +3,27 @@
 // deno-lint-ignore-file
 import * as pds$anonOptionalNbt from "./anonOptionalNbt.ts";
 import * as pds$chunkBlockEntity_ANON from "./chunkBlockEntity_ANON.ts";
-import * as pds$i16 from "./i16.ts";
+import * as pds$i16be from "./i16be.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	ANON: pds$chunkBlockEntity_ANON.Ty;
-	y: pds$i16.Ty;
+	y: pds$i16be.Ty;
 	type: pds$varint.Ty;
 	nbtData: pds$anonOptionalNbt.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$chunkBlockEntity_ANON.serialize_bytes(_0.ANON, output);
-	pds$i16.serialize_bytes(_0.y, output);
+	pds$i16be.serialize_bytes(_0.y, output);
 	pds$varint.serialize_bytes(_0.type, output);
 	pds$anonOptionalNbt.serialize_bytes(_0.nbtData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_ANON = pds$chunkBlockEntity_ANON.deserialize_bytes(input);
-	const f_y = pds$i16.deserialize_bytes(input);
+	const f_y = pds$i16be.deserialize_bytes(input);
 	const f_type = pds$varint.deserialize_bytes(input);
 	const f_nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
 	return { ANON: f_ANON, y: f_y, type: f_type, nbtData: f_nbtData };
@@ -31,7 +31,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$chunkBlockEntity_ANON.size_of_bytes(_0.ANON) +
-		pds$i16.size_of_bytes(_0.y) + pds$varint.size_of_bytes(_0.type) +
+		pds$i16be.size_of_bytes(_0.y) + pds$varint.size_of_bytes(_0.type) +
 		pds$anonOptionalNbt.size_of_bytes(_0.nbtData);
 }
 

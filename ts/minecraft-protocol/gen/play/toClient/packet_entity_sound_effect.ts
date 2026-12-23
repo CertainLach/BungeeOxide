@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$ItemSoundHolder from "../../ItemSoundHolder.ts";
-import * as pds$f32 from "../../f32.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$f32be from "../../f32be.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$soundSource from "../../soundSource.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
@@ -12,27 +12,27 @@ export type Ty = {
 	sound: pds$ItemSoundHolder.Ty;
 	soundCategory: pds$soundSource.Ty;
 	entityId: pds$varint.Ty;
-	volume: pds$f32.Ty;
-	pitch: pds$f32.Ty;
-	seed: pds$i64.Ty;
+	volume: pds$f32be.Ty;
+	pitch: pds$f32be.Ty;
+	seed: pds$i64be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
 	pds$soundSource.serialize_bytes(_0.soundCategory, output);
 	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$f32.serialize_bytes(_0.volume, output);
-	pds$f32.serialize_bytes(_0.pitch, output);
-	pds$i64.serialize_bytes(_0.seed, output);
+	pds$f32be.serialize_bytes(_0.volume, output);
+	pds$f32be.serialize_bytes(_0.pitch, output);
+	pds$i64be.serialize_bytes(_0.seed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
 	const f_soundCategory = pds$soundSource.deserialize_bytes(input);
 	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_volume = pds$f32.deserialize_bytes(input);
-	const f_pitch = pds$f32.deserialize_bytes(input);
-	const f_seed = pds$i64.deserialize_bytes(input);
+	const f_volume = pds$f32be.deserialize_bytes(input);
+	const f_pitch = pds$f32be.deserialize_bytes(input);
+	const f_seed = pds$i64be.deserialize_bytes(input);
 	return {
 		sound: f_sound,
 		soundCategory: f_soundCategory,
@@ -46,8 +46,8 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$ItemSoundHolder.size_of_bytes(_0.sound) +
 		pds$soundSource.size_of_bytes(_0.soundCategory) +
-		pds$varint.size_of_bytes(_0.entityId) + pds$f32.size_of_bytes(_0.volume) +
-		pds$f32.size_of_bytes(_0.pitch) + pds$i64.size_of_bytes(_0.seed);
+		pds$varint.size_of_bytes(_0.entityId) + pds$f32be.size_of_bytes(_0.volume) +
+		pds$f32be.size_of_bytes(_0.pitch) + pds$i64be.size_of_bytes(_0.seed);
 }
 
 export {

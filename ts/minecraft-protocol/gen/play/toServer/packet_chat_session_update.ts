@@ -3,26 +3,26 @@
 // deno-lint-ignore-file
 import * as pds$UUID from "../../UUID.ts";
 import * as pds$buffer_inline_varint from "../../buffer_inline_varint.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i64be from "../../i64be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	sessionUUID: pds$UUID.Ty;
-	expireTime: pds$i64.Ty;
+	expireTime: pds$i64be.Ty;
 	publicKey: Uint8Array;
 	signature: Uint8Array;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$UUID.serialize_bytes(_0.sessionUUID, output);
-	pds$i64.serialize_bytes(_0.expireTime, output);
+	pds$i64be.serialize_bytes(_0.expireTime, output);
 	pds$buffer_inline_varint.serialize_bytes(_0.publicKey, output);
 	pds$buffer_inline_varint.serialize_bytes(_0.signature, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_sessionUUID = pds$UUID.deserialize_bytes(input);
-	const f_expireTime = pds$i64.deserialize_bytes(input);
+	const f_expireTime = pds$i64be.deserialize_bytes(input);
 	const f_publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
 	const f_signature = pds$buffer_inline_varint.deserialize_bytes(input);
 	return {
@@ -35,7 +35,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$UUID.size_of_bytes(_0.sessionUUID) +
-		pds$i64.size_of_bytes(_0.expireTime) +
+		pds$i64be.size_of_bytes(_0.expireTime) +
 		pds$buffer_inline_varint.size_of_bytes(_0.publicKey) +
 		pds$buffer_inline_varint.size_of_bytes(_0.signature);
 }

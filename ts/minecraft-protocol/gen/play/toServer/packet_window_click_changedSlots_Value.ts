@@ -3,27 +3,27 @@
 // deno-lint-ignore-file
 import type * as pds$HashedSlot from "../../HashedSlot.ts";
 import * as pds$HashedSlot_option from "../../HashedSlot_option.ts";
-import * as pds$i16 from "../../i16.ts";
+import * as pds$i16be from "../../i16be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	location: pds$i16.Ty;
+	location: pds$i16be.Ty;
 	item: pds$HashedSlot.Ty | null;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i16.serialize_bytes(_0.location, output);
+	pds$i16be.serialize_bytes(_0.location, output);
 	pds$HashedSlot_option.serialize_bytes(_0.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$i16.deserialize_bytes(input);
+	const f_location = pds$i16be.deserialize_bytes(input);
 	const f_item = pds$HashedSlot_option.deserialize_bytes(input);
 	return { location: f_location, item: f_item };
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i16.size_of_bytes(_0.location) +
+	return pds$i16be.size_of_bytes(_0.location) +
 		pds$HashedSlot_option.size_of_bytes(_0.item);
 }
 

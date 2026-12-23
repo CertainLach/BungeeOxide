@@ -2,31 +2,31 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$Particle from "../../Particle.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	particle: pds$Particle.Ty;
-	scaling: pds$f32.Ty;
-	speed: pds$f32.Ty;
+	scaling: pds$f32be.Ty;
+	speed: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$Particle.serialize_bytes(_0.particle, output);
-	pds$f32.serialize_bytes(_0.scaling, output);
-	pds$f32.serialize_bytes(_0.speed, output);
+	pds$f32be.serialize_bytes(_0.scaling, output);
+	pds$f32be.serialize_bytes(_0.speed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_particle = pds$Particle.deserialize_bytes(input);
-	const f_scaling = pds$f32.deserialize_bytes(input);
-	const f_speed = pds$f32.deserialize_bytes(input);
+	const f_scaling = pds$f32be.deserialize_bytes(input);
+	const f_speed = pds$f32be.deserialize_bytes(input);
 	return { particle: f_particle, scaling: f_scaling, speed: f_speed };
 }
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$Particle.size_of_bytes(_0.particle) +
-		pds$f32.size_of_bytes(_0.scaling) + pds$f32.size_of_bytes(_0.speed);
+		pds$f32be.size_of_bytes(_0.scaling) + pds$f32be.size_of_bytes(_0.speed);
 }
 
 export {

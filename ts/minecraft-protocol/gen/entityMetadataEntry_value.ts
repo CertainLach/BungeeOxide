@@ -16,7 +16,7 @@ import * as pds$entityMetadataEntry_value_humanoid_arm from "./entityMetadataEnt
 import * as pds$entityMetadataEntry_value_painting_variant from "./entityMetadataEntry_value_painting_variant.ts";
 import * as pds$entityMetadataEntry_value_rotations from "./entityMetadataEntry_value_rotations.ts";
 import * as pds$entityMetadataEntry_value_villager_data from "./entityMetadataEntry_value_villager_data.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import * as pds$i8 from "./i8.ts";
 import * as pds$position from "./position.ts";
 import * as pds$position_option from "./position_option.ts";
@@ -54,7 +54,7 @@ export type Ty =
 	| { kind: "chicken_variant"; value: pds$varint.Ty }
 	| { kind: "zombie_nautilus_variant"; value: pds$varint.Ty }
 	| { kind: "optional_global_pos"; value: pds$GlobalPos.Ty | null }
-	| { kind: "float"; value: pds$f32.Ty }
+	| { kind: "float"; value: pds$f32be.Ty }
 	| {
 		kind: "painting_variant";
 		value: pds$entityMetadataEntry_value_painting_variant.Ty;
@@ -236,7 +236,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$GlobalPos_option.serialize_bytes(_0.value, output);
 			return;
 		case "float":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "painting_variant":
 			pds$entityMetadataEntry_value_painting_variant.serialize_bytes(_0.value, output);
@@ -390,7 +390,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 3) {
-		return { kind: "float", value: pds$f32.deserialize_bytes(input) };
+		return { kind: "float", value: pds$f32be.deserialize_bytes(input) };
 	}
 	if (__tag === 30) {
 		return {
@@ -546,7 +546,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$GlobalPos_option.size_of_bytes(_0.value);
 		case "float":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "painting_variant":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$entityMetadataEntry_value_painting_variant.size_of_bytes(_0.value);

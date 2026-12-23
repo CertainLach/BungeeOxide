@@ -3,8 +3,8 @@
 // deno-lint-ignore-file
 import * as pds$ItemSoundHolder from "../../ItemSoundHolder.ts";
 import * as pds$Particle from "../../Particle.ts";
-import * as pds$f32 from "../../f32.ts";
-import * as pds$i32 from "../../i32.ts";
+import * as pds$f32be from "../../f32be.ts";
+import * as pds$i32be from "../../i32be.ts";
 import * as pds$vec3f64 from "../../vec3f64.ts";
 import * as pds$vec3f64_option from "../../vec3f64_option.ts";
 import type * as pds$play$toClient$ExplosionParticleEntry from "./ExplosionParticleEntry.ts";
@@ -13,8 +13,8 @@ import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	center: pds$vec3f64.Ty;
-	radius: pds$f32.Ty;
-	blockCount: pds$i32.Ty;
+	radius: pds$f32be.Ty;
+	blockCount: pds$i32be.Ty;
 	playerKnockback: pds$vec3f64.Ty | null;
 	explosionParticle: pds$Particle.Ty;
 	sound: pds$ItemSoundHolder.Ty;
@@ -23,8 +23,8 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$vec3f64.serialize_bytes(_0.center, output);
-	pds$f32.serialize_bytes(_0.radius, output);
-	pds$i32.serialize_bytes(_0.blockCount, output);
+	pds$f32be.serialize_bytes(_0.radius, output);
+	pds$i32be.serialize_bytes(_0.blockCount, output);
 	pds$vec3f64_option.serialize_bytes(_0.playerKnockback, output);
 	pds$Particle.serialize_bytes(_0.explosionParticle, output);
 	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
@@ -36,8 +36,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_center = pds$vec3f64.deserialize_bytes(input);
-	const f_radius = pds$f32.deserialize_bytes(input);
-	const f_blockCount = pds$i32.deserialize_bytes(input);
+	const f_radius = pds$f32be.deserialize_bytes(input);
+	const f_blockCount = pds$i32be.deserialize_bytes(input);
 	const f_playerKnockback = pds$vec3f64_option.deserialize_bytes(input);
 	const f_explosionParticle = pds$Particle.deserialize_bytes(input);
 	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
@@ -57,7 +57,8 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$vec3f64.size_of_bytes(_0.center) +
-		pds$f32.size_of_bytes(_0.radius) + pds$i32.size_of_bytes(_0.blockCount) +
+		pds$f32be.size_of_bytes(_0.radius) +
+		pds$i32be.size_of_bytes(_0.blockCount) +
 		pds$vec3f64_option.size_of_bytes(_0.playerKnockback) +
 		pds$Particle.size_of_bytes(_0.explosionParticle) +
 		pds$ItemSoundHolder.size_of_bytes(_0.sound) +

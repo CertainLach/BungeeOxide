@@ -6,11 +6,11 @@ import * as pds$ItemConsumeEffect_array_inline_varint from "./ItemConsumeEffect_
 import * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$SlotComponent_consumable_animation from "./SlotComponent_consumable_animation.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	consume_seconds: pds$f32.Ty;
+	consume_seconds: pds$f32be.Ty;
 	animation: pds$SlotComponent_consumable_animation.Ty;
 	sound: pds$ItemSoundHolder.Ty;
 	makes_particles: pds$bool.Ty;
@@ -18,7 +18,7 @@ export type Ty = {
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32.serialize_bytes(_0.consume_seconds, output);
+	pds$f32be.serialize_bytes(_0.consume_seconds, output);
 	pds$SlotComponent_consumable_animation.serialize_bytes(_0.animation, output);
 	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
 	pds$bool.serialize_bytes(_0.makes_particles, output);
@@ -29,7 +29,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_consume_seconds = pds$f32.deserialize_bytes(input);
+	const f_consume_seconds = pds$f32be.deserialize_bytes(input);
 	const f_animation = pds$SlotComponent_consumable_animation.deserialize_bytes(input);
 	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
 	const f_makes_particles = pds$bool.deserialize_bytes(input);
@@ -44,7 +44,7 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$f32.size_of_bytes(_0.consume_seconds) +
+	return pds$f32be.size_of_bytes(_0.consume_seconds) +
 		pds$SlotComponent_consumable_animation.size_of_bytes(_0.animation) +
 		pds$ItemSoundHolder.size_of_bytes(_0.sound) +
 		pds$bool.size_of_bytes(_0.makes_particles) +

@@ -2,31 +2,31 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$GlobalPos from "./GlobalPos.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	globalPos: pds$GlobalPos.Ty;
-	yaw: pds$f32.Ty;
-	pitch: pds$f32.Ty;
+	yaw: pds$f32be.Ty;
+	pitch: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$GlobalPos.serialize_bytes(_0.globalPos, output);
-	pds$f32.serialize_bytes(_0.yaw, output);
-	pds$f32.serialize_bytes(_0.pitch, output);
+	pds$f32be.serialize_bytes(_0.yaw, output);
+	pds$f32be.serialize_bytes(_0.pitch, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_globalPos = pds$GlobalPos.deserialize_bytes(input);
-	const f_yaw = pds$f32.deserialize_bytes(input);
-	const f_pitch = pds$f32.deserialize_bytes(input);
+	const f_yaw = pds$f32be.deserialize_bytes(input);
+	const f_pitch = pds$f32be.deserialize_bytes(input);
 	return { globalPos: f_globalPos, yaw: f_yaw, pitch: f_pitch };
 }
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$GlobalPos.size_of_bytes(_0.globalPos) +
-		pds$f32.size_of_bytes(_0.yaw) + pds$f32.size_of_bytes(_0.pitch);
+		pds$f32be.size_of_bytes(_0.yaw) + pds$f32be.size_of_bytes(_0.pitch);
 }
 
 export {

@@ -5,7 +5,7 @@ import * as pds$UUID from "../../UUID.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
 import * as pds$anonymousNbt_option from "../../anonymousNbt_option.ts";
 import * as pds$buffer$sized_option from "../../buffer/sized_option.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i64be from "../../i64be.ts";
 import type * as pds$previousMessages_Value from "../../previousMessages_Value.ts";
 import * as pds$previousMessages_Value_array_inline_varint from "../../previousMessages_Value_array_inline_varint.ts";
 import * as pds$pstring_varint from "../../pstring_varint.ts";
@@ -20,8 +20,8 @@ export type Ty = {
 	index: pds$varint.Ty;
 	signature: Uint8Array | null;
 	plainMessage: string;
-	timestamp: pds$i64.Ty;
-	salt: pds$i64.Ty;
+	timestamp: pds$i64be.Ty;
+	salt: pds$i64be.Ty;
 	previousMessages: Array<pds$previousMessages_Value.Ty>;
 	unsignedChatContent: pds$anonymousNbt.Ty | null;
 	filterTypeMask: pds$play$toClient$packet_player_chat_filterTypeMask.Ty;
@@ -36,8 +36,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.index, output);
 	pds$buffer$sized_option.serialize_bytes(_0.signature, output);
 	pds$pstring_varint.serialize_bytes(_0.plainMessage, output);
-	pds$i64.serialize_bytes(_0.timestamp, output);
-	pds$i64.serialize_bytes(_0.salt, output);
+	pds$i64be.serialize_bytes(_0.timestamp, output);
+	pds$i64be.serialize_bytes(_0.salt, output);
 	pds$previousMessages_Value_array_inline_varint.serialize_bytes(
 		_0.previousMessages,
 		output,
@@ -58,8 +58,8 @@ export function deserialize_bytes(input: Input): Ty {
 	const f_index = pds$varint.deserialize_bytes(input);
 	const f_signature = pds$buffer$sized_option.deserialize_bytes(input);
 	const f_plainMessage = pds$pstring_varint.deserialize_bytes(input);
-	const f_timestamp = pds$i64.deserialize_bytes(input);
-	const f_salt = pds$i64.deserialize_bytes(input);
+	const f_timestamp = pds$i64be.deserialize_bytes(input);
+	const f_salt = pds$i64be.deserialize_bytes(input);
 	const f_previousMessages = pds$previousMessages_Value_array_inline_varint.deserialize_bytes(input);
 	const f_unsignedChatContent = pds$anonymousNbt_option.deserialize_bytes(input);
 	const f_filterTypeMask = pds$play$toClient$packet_player_chat_filterTypeMask.deserialize_bytes(input);
@@ -88,7 +88,7 @@ export function size_of_bytes(_0: Ty): number {
 		pds$UUID.size_of_bytes(_0.senderUuid) + pds$varint.size_of_bytes(_0.index) +
 		pds$buffer$sized_option.size_of_bytes(_0.signature) +
 		pds$pstring_varint.size_of_bytes(_0.plainMessage) +
-		pds$i64.size_of_bytes(_0.timestamp) + pds$i64.size_of_bytes(_0.salt) +
+		pds$i64be.size_of_bytes(_0.timestamp) + pds$i64be.size_of_bytes(_0.salt) +
 		pds$previousMessages_Value_array_inline_varint.size_of_bytes(
 			_0.previousMessages,
 		) +

@@ -3,11 +3,14 @@
 // deno-lint-ignore-file
 import * as pds$entityMetadataEntry from "./entityMetadataEntry.ts";
 import * as pds$u8 from "./u8.ts";
-import type { Input, Output } from "../pds.ts";
+import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Array<pds$entityMetadataEntry.Ty>;
 
 export function serialize_bytes(_0: Ty, output: Output): void {
+	if (_0.length > 255) {
+		throw new errors.InvalidLength.Error();
+	}
 	for (const e of _0) {
 		pds$entityMetadataEntry.serialize_bytes(e, output);
 	}
@@ -22,6 +25,9 @@ export function deserialize_bytes(input: Input): Ty {
 			break;
 		}
 		input.rewind(at);
+		if (out.length === 255) {
+			throw new errors.InvalidLength.Error();
+		}
 		out.push(pds$entityMetadataEntry.deserialize_bytes(input));
 	}
 	return out;

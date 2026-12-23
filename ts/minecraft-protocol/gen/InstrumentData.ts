@@ -3,27 +3,27 @@
 // deno-lint-ignore-file
 import * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$anonymousNbt from "./anonymousNbt.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	soundEvent: pds$ItemSoundHolder.Ty;
-	useDuration: pds$f32.Ty;
-	range: pds$f32.Ty;
+	useDuration: pds$f32be.Ty;
+	range: pds$f32be.Ty;
 	description: pds$anonymousNbt.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$ItemSoundHolder.serialize_bytes(_0.soundEvent, output);
-	pds$f32.serialize_bytes(_0.useDuration, output);
-	pds$f32.serialize_bytes(_0.range, output);
+	pds$f32be.serialize_bytes(_0.useDuration, output);
+	pds$f32be.serialize_bytes(_0.range, output);
 	pds$anonymousNbt.serialize_bytes(_0.description, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_soundEvent = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_useDuration = pds$f32.deserialize_bytes(input);
-	const f_range = pds$f32.deserialize_bytes(input);
+	const f_useDuration = pds$f32be.deserialize_bytes(input);
+	const f_range = pds$f32be.deserialize_bytes(input);
 	const f_description = pds$anonymousNbt.deserialize_bytes(input);
 	return {
 		soundEvent: f_soundEvent,
@@ -35,7 +35,8 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$ItemSoundHolder.size_of_bytes(_0.soundEvent) +
-		pds$f32.size_of_bytes(_0.useDuration) + pds$f32.size_of_bytes(_0.range) +
+		pds$f32be.size_of_bytes(_0.useDuration) +
+		pds$f32be.size_of_bytes(_0.range) +
 		pds$anonymousNbt.size_of_bytes(_0.description);
 }
 

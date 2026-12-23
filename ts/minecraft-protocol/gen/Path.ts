@@ -5,13 +5,13 @@ import type * as pds$Node from "./Node.ts";
 import * as pds$Node_array_inline_varint from "./Node_array_inline_varint.ts";
 import * as pds$PathDebugData from "./PathDebugData.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$i32be from "./i32be.ts";
 import * as pds$position from "./position.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	reached: pds$bool.Ty;
-	nextNodeIndex: pds$i32.Ty;
+	nextNodeIndex: pds$i32be.Ty;
 	target: pds$position.Ty;
 	nodes: Array<pds$Node.Ty>;
 	debugData: pds$PathDebugData.Ty;
@@ -19,7 +19,7 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$bool.serialize_bytes(_0.reached, output);
-	pds$i32.serialize_bytes(_0.nextNodeIndex, output);
+	pds$i32be.serialize_bytes(_0.nextNodeIndex, output);
 	pds$position.serialize_bytes(_0.target, output);
 	pds$Node_array_inline_varint.serialize_bytes(_0.nodes, output);
 	pds$PathDebugData.serialize_bytes(_0.debugData, output);
@@ -27,7 +27,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_reached = pds$bool.deserialize_bytes(input);
-	const f_nextNodeIndex = pds$i32.deserialize_bytes(input);
+	const f_nextNodeIndex = pds$i32be.deserialize_bytes(input);
 	const f_target = pds$position.deserialize_bytes(input);
 	const f_nodes = pds$Node_array_inline_varint.deserialize_bytes(input);
 	const f_debugData = pds$PathDebugData.deserialize_bytes(input);
@@ -42,7 +42,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$bool.size_of_bytes(_0.reached) +
-		pds$i32.size_of_bytes(_0.nextNodeIndex) +
+		pds$i32be.size_of_bytes(_0.nextNodeIndex) +
 		pds$position.size_of_bytes(_0.target) +
 		pds$Node_array_inline_varint.size_of_bytes(_0.nodes) +
 		pds$PathDebugData.size_of_bytes(_0.debugData);

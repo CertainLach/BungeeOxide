@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$bool from "../../bool.ts";
-import * as pds$u32 from "../../u32.ts";
+import * as pds$u32be from "../../u32be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -50,11 +50,11 @@ function pack(_0: Ty): bigint {
 }
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u32.serialize_bytes(Number(pack(_0)), output);
+	pds$u32be.serialize_bytes(Number(pack(_0)), output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const acc = BigInt(pds$u32.deserialize_bytes(input));
+	const acc = BigInt(pds$u32be.deserialize_bytes(input));
 	return {
 		x: (acc & 0x1n) !== 0n,
 		y: (acc & 0x2n) !== 0n,
@@ -69,7 +69,7 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$u32.size_of_bytes(Number(pack(_0)));
+	return pds$u32be.size_of_bytes(Number(pack(_0)));
 }
 
 export {

@@ -4,25 +4,25 @@
 import * as pds$IDSet from "./IDSet.ts";
 import type * as pds$bool from "./bool.ts";
 import * as pds$bool_option from "./bool_option.ts";
-import type * as pds$f32 from "./f32.ts";
-import * as pds$f32_option from "./f32_option.ts";
+import type * as pds$f32be from "./f32be.ts";
+import * as pds$f32be_option from "./f32be_option.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	blocks: pds$IDSet.Ty;
-	speed: pds$f32.Ty | null;
+	speed: pds$f32be.Ty | null;
 	correctDropForBlocks: pds$bool.Ty | null;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$IDSet.serialize_bytes(_0.blocks, output);
-	pds$f32_option.serialize_bytes(_0.speed, output);
+	pds$f32be_option.serialize_bytes(_0.speed, output);
 	pds$bool_option.serialize_bytes(_0.correctDropForBlocks, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_blocks = pds$IDSet.deserialize_bytes(input);
-	const f_speed = pds$f32_option.deserialize_bytes(input);
+	const f_speed = pds$f32be_option.deserialize_bytes(input);
 	const f_correctDropForBlocks = pds$bool_option.deserialize_bytes(input);
 	return {
 		blocks: f_blocks,
@@ -33,7 +33,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$IDSet.size_of_bytes(_0.blocks) +
-		pds$f32_option.size_of_bytes(_0.speed) +
+		pds$f32be_option.size_of_bytes(_0.speed) +
 		pds$bool_option.size_of_bytes(_0.correctDropForBlocks);
 }
 

@@ -2,16 +2,16 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$f64 from "../../f64.ts";
+import * as pds$f64be from "../../f64be.ts";
 import * as pds$i8 from "../../i8.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	entityId: pds$varint.Ty;
-	x: pds$f64.Ty;
-	y: pds$f64.Ty;
-	z: pds$f64.Ty;
+	x: pds$f64be.Ty;
+	y: pds$f64be.Ty;
+	z: pds$f64be.Ty;
 	yaw: pds$i8.Ty;
 	pitch: pds$i8.Ty;
 	onGround: pds$bool.Ty;
@@ -19,9 +19,9 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$f64.serialize_bytes(_0.x, output);
-	pds$f64.serialize_bytes(_0.y, output);
-	pds$f64.serialize_bytes(_0.z, output);
+	pds$f64be.serialize_bytes(_0.x, output);
+	pds$f64be.serialize_bytes(_0.y, output);
+	pds$f64be.serialize_bytes(_0.z, output);
 	pds$i8.serialize_bytes(_0.yaw, output);
 	pds$i8.serialize_bytes(_0.pitch, output);
 	pds$bool.serialize_bytes(_0.onGround, output);
@@ -29,9 +29,9 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_x = pds$f64.deserialize_bytes(input);
-	const f_y = pds$f64.deserialize_bytes(input);
-	const f_z = pds$f64.deserialize_bytes(input);
+	const f_x = pds$f64be.deserialize_bytes(input);
+	const f_y = pds$f64be.deserialize_bytes(input);
+	const f_z = pds$f64be.deserialize_bytes(input);
 	const f_yaw = pds$i8.deserialize_bytes(input);
 	const f_pitch = pds$i8.deserialize_bytes(input);
 	const f_onGround = pds$bool.deserialize_bytes(input);
@@ -47,8 +47,8 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) + pds$f64.size_of_bytes(_0.x) +
-		pds$f64.size_of_bytes(_0.y) + pds$f64.size_of_bytes(_0.z) +
+	return pds$varint.size_of_bytes(_0.entityId) + pds$f64be.size_of_bytes(_0.x) +
+		pds$f64be.size_of_bytes(_0.y) + pds$f64be.size_of_bytes(_0.z) +
 		pds$i8.size_of_bytes(_0.yaw) + pds$i8.size_of_bytes(_0.pitch) +
 		pds$bool.size_of_bytes(_0.onGround);
 }

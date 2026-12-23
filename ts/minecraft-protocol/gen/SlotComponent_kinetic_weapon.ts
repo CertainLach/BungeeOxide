@@ -5,7 +5,7 @@ import type * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$ItemSoundHolder_option from "./ItemSoundHolder_option.ts";
 import type * as pds$KineticWeaponCondition from "./KineticWeaponCondition.ts";
 import * as pds$KineticWeaponCondition_option from "./KineticWeaponCondition_option.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
@@ -15,8 +15,8 @@ export type Ty = {
 	dismountConditions: pds$KineticWeaponCondition.Ty | null;
 	knockbackConditions: pds$KineticWeaponCondition.Ty | null;
 	damageConditions: pds$KineticWeaponCondition.Ty | null;
-	forwardMovement: pds$f32.Ty;
-	damageMultiplier: pds$f32.Ty;
+	forwardMovement: pds$f32be.Ty;
+	damageMultiplier: pds$f32be.Ty;
 	sound: pds$ItemSoundHolder.Ty | null;
 	hitSound: pds$ItemSoundHolder.Ty | null;
 };
@@ -36,8 +36,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		_0.damageConditions,
 		output,
 	);
-	pds$f32.serialize_bytes(_0.forwardMovement, output);
-	pds$f32.serialize_bytes(_0.damageMultiplier, output);
+	pds$f32be.serialize_bytes(_0.forwardMovement, output);
+	pds$f32be.serialize_bytes(_0.damageMultiplier, output);
 	pds$ItemSoundHolder_option.serialize_bytes(_0.sound, output);
 	pds$ItemSoundHolder_option.serialize_bytes(_0.hitSound, output);
 }
@@ -48,8 +48,8 @@ export function deserialize_bytes(input: Input): Ty {
 	const f_dismountConditions = pds$KineticWeaponCondition_option.deserialize_bytes(input);
 	const f_knockbackConditions = pds$KineticWeaponCondition_option.deserialize_bytes(input);
 	const f_damageConditions = pds$KineticWeaponCondition_option.deserialize_bytes(input);
-	const f_forwardMovement = pds$f32.deserialize_bytes(input);
-	const f_damageMultiplier = pds$f32.deserialize_bytes(input);
+	const f_forwardMovement = pds$f32be.deserialize_bytes(input);
+	const f_damageMultiplier = pds$f32be.deserialize_bytes(input);
 	const f_sound = pds$ItemSoundHolder_option.deserialize_bytes(input);
 	const f_hitSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
 	return {
@@ -71,8 +71,8 @@ export function size_of_bytes(_0: Ty): number {
 		pds$KineticWeaponCondition_option.size_of_bytes(_0.dismountConditions) +
 		pds$KineticWeaponCondition_option.size_of_bytes(_0.knockbackConditions) +
 		pds$KineticWeaponCondition_option.size_of_bytes(_0.damageConditions) +
-		pds$f32.size_of_bytes(_0.forwardMovement) +
-		pds$f32.size_of_bytes(_0.damageMultiplier) +
+		pds$f32be.size_of_bytes(_0.forwardMovement) +
+		pds$f32be.size_of_bytes(_0.damageMultiplier) +
 		pds$ItemSoundHolder_option.size_of_bytes(_0.sound) +
 		pds$ItemSoundHolder_option.size_of_bytes(_0.hitSound);
 }

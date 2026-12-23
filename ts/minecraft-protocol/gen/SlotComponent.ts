@@ -59,8 +59,8 @@ import * as pds$Slot_array_inline_varint from "./Slot_array_inline_varint.ts";
 import * as pds$anonymousNbt from "./anonymousNbt.ts";
 import * as pds$anonymousNbt_array_inline_varint from "./anonymousNbt_array_inline_varint.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$f32 from "./f32.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$f32be from "./f32be.ts";
+import * as pds$i32be from "./i32be.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
 import * as pds$varint from "./varint.ts";
 import * as pds$varint_array_inline_varint from "./varint_array_inline_varint.ts";
@@ -120,8 +120,8 @@ export type Ty =
 		kind: "stored_enchantments";
 		value: Array<pds$SlotComponent_stored_enchantments_Value.Ty>;
 	}
-	| { kind: "dyed_color"; value: pds$i32.Ty }
-	| { kind: "map_color"; value: pds$i32.Ty }
+	| { kind: "dyed_color"; value: pds$i32be.Ty }
+	| { kind: "map_color"; value: pds$i32be.Ty }
 	| { kind: "map_id"; value: pds$varint.Ty }
 	| { kind: "map_decorations"; value: pds$anonymousNbt.Ty }
 	| { kind: "map_post_processing"; value: pds$varint.Ty }
@@ -129,7 +129,7 @@ export type Ty =
 	| { kind: "bundle_contents"; value: Array<pds$Slot.Ty> }
 	| { kind: "potion_contents"; value: pds$SlotComponent_potion_contents.Ty }
 	| { kind: "use_effects"; value: pds$SlotComponent_use_effects.Ty }
-	| { kind: "potion_duration_scale"; value: pds$f32.Ty }
+	| { kind: "potion_duration_scale"; value: pds$f32be.Ty }
 	| {
 		kind: "suspicious_stew_effects";
 		value: Array<pds$SlotComponent_suspicious_stew_effects_Value.Ty>;
@@ -165,7 +165,7 @@ export type Ty =
 	| { kind: "fireworks"; value: pds$SlotComponent_fireworks.Ty }
 	| { kind: "profile"; value: pds$ResolvableProfile.Ty }
 	| { kind: "note_block_sound"; value: string }
-	| { kind: "minimum_attack_charge"; value: pds$f32.Ty }
+	| { kind: "minimum_attack_charge"; value: pds$f32be.Ty }
 	| { kind: "banner_patterns"; value: Array<pds$BannerPatternLayer.Ty> }
 	| { kind: "base_color"; value: pds$varint.Ty }
 	| { kind: "pot_decorations"; value: Int32Array }
@@ -544,10 +544,10 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$SlotComponent_stored_enchantments_Value_array_inline_varint.serialize_bytes(_0.value, output);
 			return;
 		case "dyed_color":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "map_color":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "map_id":
 			pds$varint.serialize_bytes(_0.value, output);
@@ -571,7 +571,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$SlotComponent_use_effects.serialize_bytes(_0.value, output);
 			return;
 		case "potion_duration_scale":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "suspicious_stew_effects":
 			pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint.serialize_bytes(_0.value, output);
@@ -634,7 +634,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$pstring_varint.serialize_bytes(_0.value, output);
 			return;
 		case "minimum_attack_charge":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "banner_patterns":
 			pds$BannerPatternLayer_array_inline_varint.serialize_bytes(_0.value, output);
@@ -953,10 +953,10 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 42) {
-		return { kind: "dyed_color", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "dyed_color", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 43) {
-		return { kind: "map_color", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "map_color", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 44) {
 		return { kind: "map_id", value: pds$varint.deserialize_bytes(input) };
@@ -1000,7 +1000,7 @@ export function deserialize_bytes(input: Input): Ty {
 	if (__tag === 50) {
 		return {
 			kind: "potion_duration_scale",
-			value: pds$f32.deserialize_bytes(input),
+			value: pds$f32be.deserialize_bytes(input),
 		};
 	}
 	if (__tag === 51) {
@@ -1128,7 +1128,7 @@ export function deserialize_bytes(input: Input): Ty {
 	if (__tag === 7) {
 		return {
 			kind: "minimum_attack_charge",
-			value: pds$f32.deserialize_bytes(input),
+			value: pds$f32be.deserialize_bytes(input),
 		};
 	}
 	if (__tag === 70) {
@@ -1424,10 +1424,10 @@ export function size_of_bytes(_0: Ty): number {
 				pds$SlotComponent_stored_enchantments_Value_array_inline_varint.size_of_bytes(_0.value);
 		case "dyed_color":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "map_color":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "map_id":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$varint.size_of_bytes(_0.value);
@@ -1451,7 +1451,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$SlotComponent_use_effects.size_of_bytes(_0.value);
 		case "potion_duration_scale":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "suspicious_stew_effects":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$SlotComponent_suspicious_stew_effects_Value_array_inline_varint.size_of_bytes(_0.value);
@@ -1514,7 +1514,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$pstring_varint.size_of_bytes(_0.value);
 		case "minimum_attack_charge":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "banner_patterns":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$BannerPatternLayer_array_inline_varint.size_of_bytes(_0.value);

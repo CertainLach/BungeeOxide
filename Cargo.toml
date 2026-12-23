@@ -88,7 +88,7 @@ bungeeoxide-authlib = { version = "0.2.0", path = "crates/bungeeoxide-authlib" }
 bungeeoxide-converter = { version = "0.2.0", path = "crates/bungeeoxide-converter" }
 bungeeoxide-nbt = { version = "0.2.0", path = "crates/bungeeoxide-nbt" }
 
-pds-bytes-runtime = { version = "0.3.3" }
+pds-bytes-runtime = { version = "0.3.4" }
 phf = "0.13"
 
 aes = "0.8"

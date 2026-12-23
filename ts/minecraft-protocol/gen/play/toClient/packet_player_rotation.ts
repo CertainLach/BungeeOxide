@@ -2,27 +2,27 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	yaw: pds$f32.Ty;
+	yaw: pds$f32be.Ty;
 	relativeYaw: pds$bool.Ty;
-	pitch: pds$f32.Ty;
+	pitch: pds$f32be.Ty;
 	relativePitch: pds$bool.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32.serialize_bytes(_0.yaw, output);
+	pds$f32be.serialize_bytes(_0.yaw, output);
 	pds$bool.serialize_bytes(_0.relativeYaw, output);
-	pds$f32.serialize_bytes(_0.pitch, output);
+	pds$f32be.serialize_bytes(_0.pitch, output);
 	pds$bool.serialize_bytes(_0.relativePitch, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_yaw = pds$f32.deserialize_bytes(input);
+	const f_yaw = pds$f32be.deserialize_bytes(input);
 	const f_relativeYaw = pds$bool.deserialize_bytes(input);
-	const f_pitch = pds$f32.deserialize_bytes(input);
+	const f_pitch = pds$f32be.deserialize_bytes(input);
 	const f_relativePitch = pds$bool.deserialize_bytes(input);
 	return {
 		yaw: f_yaw,
@@ -33,8 +33,8 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$f32.size_of_bytes(_0.yaw) +
-		pds$bool.size_of_bytes(_0.relativeYaw) + pds$f32.size_of_bytes(_0.pitch) +
+	return pds$f32be.size_of_bytes(_0.yaw) +
+		pds$bool.size_of_bytes(_0.relativeYaw) + pds$f32be.size_of_bytes(_0.pitch) +
 		pds$bool.size_of_bytes(_0.relativePitch);
 }
 

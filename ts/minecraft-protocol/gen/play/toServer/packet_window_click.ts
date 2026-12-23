@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import type * as pds$HashedSlot from "../../HashedSlot.ts";
 import * as pds$HashedSlot_option from "../../HashedSlot_option.ts";
-import * as pds$i16 from "../../i16.ts";
+import * as pds$i16be from "../../i16be.ts";
 import * as pds$i8 from "../../i8.ts";
 import * as pds$varint from "../../varint.ts";
 import type * as pds$play$toServer$packet_window_click_changedSlots_Value from "./packet_window_click_changedSlots_Value.ts";
@@ -13,7 +13,7 @@ import type { Input, Output } from "../../../pds.ts";
 export type Ty = {
 	windowId: pds$varint.Ty;
 	stateId: pds$varint.Ty;
-	slot: pds$i16.Ty;
+	slot: pds$i16be.Ty;
 	mouseButton: pds$i8.Ty;
 	mode: pds$varint.Ty;
 	changedSlots: Array<pds$play$toServer$packet_window_click_changedSlots_Value.Ty>;
@@ -23,7 +23,7 @@ export type Ty = {
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.windowId, output);
 	pds$varint.serialize_bytes(_0.stateId, output);
-	pds$i16.serialize_bytes(_0.slot, output);
+	pds$i16be.serialize_bytes(_0.slot, output);
 	pds$i8.serialize_bytes(_0.mouseButton, output);
 	pds$varint.serialize_bytes(_0.mode, output);
 	pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.serialize_bytes(
@@ -36,7 +36,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 export function deserialize_bytes(input: Input): Ty {
 	const f_windowId = pds$varint.deserialize_bytes(input);
 	const f_stateId = pds$varint.deserialize_bytes(input);
-	const f_slot = pds$i16.deserialize_bytes(input);
+	const f_slot = pds$i16be.deserialize_bytes(input);
 	const f_mouseButton = pds$i8.deserialize_bytes(input);
 	const f_mode = pds$varint.deserialize_bytes(input);
 	const f_changedSlots = pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.deserialize_bytes(
@@ -56,7 +56,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.stateId) + pds$i16.size_of_bytes(_0.slot) +
+		pds$varint.size_of_bytes(_0.stateId) + pds$i16be.size_of_bytes(_0.slot) +
 		pds$i8.size_of_bytes(_0.mouseButton) + pds$varint.size_of_bytes(_0.mode) +
 		pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.size_of_bytes(
 			_0.changedSlots,

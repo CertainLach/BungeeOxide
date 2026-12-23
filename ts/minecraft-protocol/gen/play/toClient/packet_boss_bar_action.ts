@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$play$toClient$packet_boss_bar_action_v0 from "./packet_boss_bar_action_v0.ts";
@@ -11,7 +11,7 @@ import type { Input, Output } from "../../../pds.ts";
 
 export type Ty =
 	| { kind: "v0"; value: pds$play$toClient$packet_boss_bar_action_v0.Ty }
-	| { kind: "v2"; value: pds$f32.Ty }
+	| { kind: "v2"; value: pds$f32be.Ty }
 	| { kind: "v3"; value: pds$anonymousNbt.Ty }
 	| { kind: "v4"; value: pds$play$toClient$packet_boss_bar_action_v4.Ty }
 	| { kind: "v5"; value: pds$u8.Ty }
@@ -41,7 +41,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toClient$packet_boss_bar_action_v0.serialize_bytes(_0.value, output);
 			return;
 		case "v2":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "v3":
 			pds$anonymousNbt.serialize_bytes(_0.value, output);
@@ -66,7 +66,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 2) {
-		return { kind: "v2", value: pds$f32.deserialize_bytes(input) };
+		return { kind: "v2", value: pds$f32be.deserialize_bytes(input) };
 	}
 	if (__tag === 3) {
 		return { kind: "v3", value: pds$anonymousNbt.deserialize_bytes(input) };
@@ -90,7 +90,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toClient$packet_boss_bar_action_v0.size_of_bytes(_0.value);
 		case "v2":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "v3":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$anonymousNbt.size_of_bytes(_0.value);

@@ -3,8 +3,8 @@
 // deno-lint-ignore-file
 import type * as pds$bool from "./bool.ts";
 import * as pds$bool_array_inline_varint from "./bool_array_inline_varint.ts";
-import * as pds$f32_array_inline_varint from "./f32_array_inline_varint.ts";
-import * as pds$i32_array_inline_varint from "./i32_array_inline_varint.ts";
+import * as pds$f32be_array_inline_varint from "./f32be_array_inline_varint.ts";
+import * as pds$i32be_array_inline_varint from "./i32be_array_inline_varint.ts";
 import * as pds$string_array_inline_varint from "./string_array_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
@@ -16,25 +16,25 @@ export type Ty = {
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32_array_inline_varint.serialize_bytes(_0.floats, output);
+	pds$f32be_array_inline_varint.serialize_bytes(_0.floats, output);
 	pds$bool_array_inline_varint.serialize_bytes(_0.flags, output);
 	pds$string_array_inline_varint.serialize_bytes(_0.strings, output);
-	pds$i32_array_inline_varint.serialize_bytes(_0.colors, output);
+	pds$i32be_array_inline_varint.serialize_bytes(_0.colors, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_floats = pds$f32_array_inline_varint.deserialize_bytes(input);
+	const f_floats = pds$f32be_array_inline_varint.deserialize_bytes(input);
 	const f_flags = pds$bool_array_inline_varint.deserialize_bytes(input);
 	const f_strings = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_colors = pds$i32_array_inline_varint.deserialize_bytes(input);
+	const f_colors = pds$i32be_array_inline_varint.deserialize_bytes(input);
 	return { floats: f_floats, flags: f_flags, strings: f_strings, colors: f_colors };
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$f32_array_inline_varint.size_of_bytes(_0.floats) +
+	return pds$f32be_array_inline_varint.size_of_bytes(_0.floats) +
 		pds$bool_array_inline_varint.size_of_bytes(_0.flags) +
 		pds$string_array_inline_varint.size_of_bytes(_0.strings) +
-		pds$i32_array_inline_varint.size_of_bytes(_0.colors);
+		pds$i32be_array_inline_varint.size_of_bytes(_0.colors);
 }
 
 export {

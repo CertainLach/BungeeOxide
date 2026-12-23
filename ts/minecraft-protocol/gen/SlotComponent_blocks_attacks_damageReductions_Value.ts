@@ -3,28 +3,28 @@
 // deno-lint-ignore-file
 import type * as pds$IDSet from "./IDSet.ts";
 import * as pds$IDSet_option from "./IDSet_option.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	horizontalBlockingAngle: pds$f32.Ty;
+	horizontalBlockingAngle: pds$f32be.Ty;
 	type: pds$IDSet.Ty | null;
-	base: pds$f32.Ty;
-	factor: pds$f32.Ty;
+	base: pds$f32be.Ty;
+	factor: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32.serialize_bytes(_0.horizontalBlockingAngle, output);
+	pds$f32be.serialize_bytes(_0.horizontalBlockingAngle, output);
 	pds$IDSet_option.serialize_bytes(_0.type, output);
-	pds$f32.serialize_bytes(_0.base, output);
-	pds$f32.serialize_bytes(_0.factor, output);
+	pds$f32be.serialize_bytes(_0.base, output);
+	pds$f32be.serialize_bytes(_0.factor, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_horizontalBlockingAngle = pds$f32.deserialize_bytes(input);
+	const f_horizontalBlockingAngle = pds$f32be.deserialize_bytes(input);
 	const f_type = pds$IDSet_option.deserialize_bytes(input);
-	const f_base = pds$f32.deserialize_bytes(input);
-	const f_factor = pds$f32.deserialize_bytes(input);
+	const f_base = pds$f32be.deserialize_bytes(input);
+	const f_factor = pds$f32be.deserialize_bytes(input);
 	return {
 		horizontalBlockingAngle: f_horizontalBlockingAngle,
 		type: f_type,
@@ -34,9 +34,9 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$f32.size_of_bytes(_0.horizontalBlockingAngle) +
-		pds$IDSet_option.size_of_bytes(_0.type) + pds$f32.size_of_bytes(_0.base) +
-		pds$f32.size_of_bytes(_0.factor);
+	return pds$f32be.size_of_bytes(_0.horizontalBlockingAngle) +
+		pds$IDSet_option.size_of_bytes(_0.type) + pds$f32be.size_of_bytes(_0.base) +
+		pds$f32be.size_of_bytes(_0.factor);
 }
 
 export {

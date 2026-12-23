@@ -2,35 +2,35 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$Slot from "../../Slot.ts";
-import * as pds$i16 from "../../i16.ts";
+import * as pds$i16be from "../../i16be.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	windowId: pds$varint.Ty;
 	stateId: pds$varint.Ty;
-	slot: pds$i16.Ty;
+	slot: pds$i16be.Ty;
 	item: pds$Slot.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.windowId, output);
 	pds$varint.serialize_bytes(_0.stateId, output);
-	pds$i16.serialize_bytes(_0.slot, output);
+	pds$i16be.serialize_bytes(_0.slot, output);
 	pds$Slot.serialize_bytes(_0.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_windowId = pds$varint.deserialize_bytes(input);
 	const f_stateId = pds$varint.deserialize_bytes(input);
-	const f_slot = pds$i16.deserialize_bytes(input);
+	const f_slot = pds$i16be.deserialize_bytes(input);
 	const f_item = pds$Slot.deserialize_bytes(input);
 	return { windowId: f_windowId, stateId: f_stateId, slot: f_slot, item: f_item };
 }
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.stateId) + pds$i16.size_of_bytes(_0.slot) +
+		pds$varint.size_of_bytes(_0.stateId) + pds$i16be.size_of_bytes(_0.slot) +
 		pds$Slot.size_of_bytes(_0.item);
 }
 

@@ -4,7 +4,7 @@
 import type * as pds$GlobalPos from "../../GlobalPos.ts";
 import * as pds$GlobalPos_option from "../../GlobalPos_option.ts";
 import * as pds$bool from "../../bool.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
@@ -14,7 +14,7 @@ import type { Input, Output } from "../../../pds.ts";
 export type Ty = {
 	dimension: pds$varint.Ty;
 	name: string;
-	hashedSeed: pds$i64.Ty;
+	hashedSeed: pds$i64be.Ty;
 	gamemode: pds$play$toClient$SpawnInfo_gamemode.Ty;
 	previousGamemode: pds$u8.Ty;
 	isDebug: pds$bool.Ty;
@@ -27,7 +27,7 @@ export type Ty = {
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.dimension, output);
 	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$i64.serialize_bytes(_0.hashedSeed, output);
+	pds$i64be.serialize_bytes(_0.hashedSeed, output);
 	pds$play$toClient$SpawnInfo_gamemode.serialize_bytes(_0.gamemode, output);
 	pds$u8.serialize_bytes(_0.previousGamemode, output);
 	pds$bool.serialize_bytes(_0.isDebug, output);
@@ -40,7 +40,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 export function deserialize_bytes(input: Input): Ty {
 	const f_dimension = pds$varint.deserialize_bytes(input);
 	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_hashedSeed = pds$i64.deserialize_bytes(input);
+	const f_hashedSeed = pds$i64be.deserialize_bytes(input);
 	const f_gamemode = pds$play$toClient$SpawnInfo_gamemode.deserialize_bytes(input);
 	const f_previousGamemode = pds$u8.deserialize_bytes(input);
 	const f_isDebug = pds$bool.deserialize_bytes(input);
@@ -65,7 +65,7 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.dimension) +
 		pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$i64.size_of_bytes(_0.hashedSeed) +
+		pds$i64be.size_of_bytes(_0.hashedSeed) +
 		pds$play$toClient$SpawnInfo_gamemode.size_of_bytes(_0.gamemode) +
 		pds$u8.size_of_bytes(_0.previousGamemode) +
 		pds$bool.size_of_bytes(_0.isDebug) + pds$bool.size_of_bytes(_0.isFlat) +

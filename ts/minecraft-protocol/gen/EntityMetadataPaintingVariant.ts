@@ -3,29 +3,29 @@
 // deno-lint-ignore-file
 import type * as pds$anonymousNbt from "./anonymousNbt.ts";
 import * as pds$anonymousNbt_option from "./anonymousNbt_option.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$i32be from "./i32be.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	width: pds$i32.Ty;
-	height: pds$i32.Ty;
+	width: pds$i32be.Ty;
+	height: pds$i32be.Ty;
 	assetId: string;
 	title: pds$anonymousNbt.Ty | null;
 	author: pds$anonymousNbt.Ty | null;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32.serialize_bytes(_0.width, output);
-	pds$i32.serialize_bytes(_0.height, output);
+	pds$i32be.serialize_bytes(_0.width, output);
+	pds$i32be.serialize_bytes(_0.height, output);
 	pds$pstring_varint.serialize_bytes(_0.assetId, output);
 	pds$anonymousNbt_option.serialize_bytes(_0.title, output);
 	pds$anonymousNbt_option.serialize_bytes(_0.author, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_width = pds$i32.deserialize_bytes(input);
-	const f_height = pds$i32.deserialize_bytes(input);
+	const f_width = pds$i32be.deserialize_bytes(input);
+	const f_height = pds$i32be.deserialize_bytes(input);
 	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
 	const f_title = pds$anonymousNbt_option.deserialize_bytes(input);
 	const f_author = pds$anonymousNbt_option.deserialize_bytes(input);
@@ -39,7 +39,8 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i32.size_of_bytes(_0.width) + pds$i32.size_of_bytes(_0.height) +
+	return pds$i32be.size_of_bytes(_0.width) +
+		pds$i32be.size_of_bytes(_0.height) +
 		pds$pstring_varint.size_of_bytes(_0.assetId) +
 		pds$anonymousNbt_option.size_of_bytes(_0.title) +
 		pds$anonymousNbt_option.size_of_bytes(_0.author);

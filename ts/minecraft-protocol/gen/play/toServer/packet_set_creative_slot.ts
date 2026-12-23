@@ -2,27 +2,27 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$UntrustedSlot from "../../UntrustedSlot.ts";
-import * as pds$i16 from "../../i16.ts";
+import * as pds$i16be from "../../i16be.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	slot: pds$i16.Ty;
+	slot: pds$i16be.Ty;
 	item: pds$UntrustedSlot.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i16.serialize_bytes(_0.slot, output);
+	pds$i16be.serialize_bytes(_0.slot, output);
 	pds$UntrustedSlot.serialize_bytes(_0.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_slot = pds$i16.deserialize_bytes(input);
+	const f_slot = pds$i16be.deserialize_bytes(input);
 	const f_item = pds$UntrustedSlot.deserialize_bytes(input);
 	return { slot: f_slot, item: f_item };
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i16.size_of_bytes(_0.slot) +
+	return pds$i16be.size_of_bytes(_0.slot) +
 		pds$UntrustedSlot.size_of_bytes(_0.item);
 }
 

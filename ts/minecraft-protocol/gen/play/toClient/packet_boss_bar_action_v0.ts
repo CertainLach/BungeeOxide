@@ -2,14 +2,14 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	title: pds$anonymousNbt.Ty;
-	health: pds$f32.Ty;
+	health: pds$f32be.Ty;
 	color: pds$varint.Ty;
 	dividers: pds$varint.Ty;
 	flags: pds$u8.Ty;
@@ -17,7 +17,7 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$anonymousNbt.serialize_bytes(_0.title, output);
-	pds$f32.serialize_bytes(_0.health, output);
+	pds$f32be.serialize_bytes(_0.health, output);
 	pds$varint.serialize_bytes(_0.color, output);
 	pds$varint.serialize_bytes(_0.dividers, output);
 	pds$u8.serialize_bytes(_0.flags, output);
@@ -25,7 +25,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_title = pds$anonymousNbt.deserialize_bytes(input);
-	const f_health = pds$f32.deserialize_bytes(input);
+	const f_health = pds$f32be.deserialize_bytes(input);
 	const f_color = pds$varint.deserialize_bytes(input);
 	const f_dividers = pds$varint.deserialize_bytes(input);
 	const f_flags = pds$u8.deserialize_bytes(input);
@@ -40,7 +40,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$anonymousNbt.size_of_bytes(_0.title) +
-		pds$f32.size_of_bytes(_0.health) + pds$varint.size_of_bytes(_0.color) +
+		pds$f32be.size_of_bytes(_0.health) + pds$varint.size_of_bytes(_0.color) +
 		pds$varint.size_of_bytes(_0.dividers) + pds$u8.size_of_bytes(_0.flags);
 }
 

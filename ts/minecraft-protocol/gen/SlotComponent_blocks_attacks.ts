@@ -6,13 +6,13 @@ import * as pds$ItemSoundHolder_option from "./ItemSoundHolder_option.ts";
 import type * as pds$SlotComponent_blocks_attacks_damageReductions_Value from "./SlotComponent_blocks_attacks_damageReductions_Value.ts";
 import * as pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint from "./SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.ts";
 import * as pds$SlotComponent_blocks_attacks_itemDamage from "./SlotComponent_blocks_attacks_itemDamage.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import * as pds$string_option from "./string_option.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
-	blockDelaySeconds: pds$f32.Ty;
-	disableCooldownScale: pds$f32.Ty;
+	blockDelaySeconds: pds$f32be.Ty;
+	disableCooldownScale: pds$f32be.Ty;
 	damageReductions: Array<pds$SlotComponent_blocks_attacks_damageReductions_Value.Ty>;
 	itemDamage: pds$SlotComponent_blocks_attacks_itemDamage.Ty;
 	bypassedBy: string | null;
@@ -21,8 +21,8 @@ export type Ty = {
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32.serialize_bytes(_0.blockDelaySeconds, output);
-	pds$f32.serialize_bytes(_0.disableCooldownScale, output);
+	pds$f32be.serialize_bytes(_0.blockDelaySeconds, output);
+	pds$f32be.serialize_bytes(_0.disableCooldownScale, output);
 	pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.serialize_bytes(
 		_0.damageReductions,
 		output,
@@ -37,8 +37,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_blockDelaySeconds = pds$f32.deserialize_bytes(input);
-	const f_disableCooldownScale = pds$f32.deserialize_bytes(input);
+	const f_blockDelaySeconds = pds$f32be.deserialize_bytes(input);
+	const f_disableCooldownScale = pds$f32be.deserialize_bytes(input);
 	const f_damageReductions = pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
@@ -58,8 +58,8 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$f32.size_of_bytes(_0.blockDelaySeconds) +
-		pds$f32.size_of_bytes(_0.disableCooldownScale) +
+	return pds$f32be.size_of_bytes(_0.blockDelaySeconds) +
+		pds$f32be.size_of_bytes(_0.disableCooldownScale) +
 		pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.size_of_bytes(
 			_0.damageReductions,
 		) +

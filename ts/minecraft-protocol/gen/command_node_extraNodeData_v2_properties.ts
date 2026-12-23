@@ -8,7 +8,7 @@ import * as pds$command_node_extraNodeData_v2_properties_brigadier_long from "./
 import * as pds$command_node_extraNodeData_v2_properties_brigadier_string from "./command_node_extraNodeData_v2_properties_brigadier_string.ts";
 import * as pds$command_node_extraNodeData_v2_properties_minecraft_entity from "./command_node_extraNodeData_v2_properties_minecraft_entity.ts";
 import * as pds$command_node_extraNodeData_v2_properties_minecraft_score_holder from "./command_node_extraNodeData_v2_properties_minecraft_score_holder.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$i32be from "./i32be.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
@@ -67,7 +67,7 @@ export type Ty =
 	| { kind: "minecraft_float_range" }
 	| { kind: "minecraft_dimension" }
 	| { kind: "minecraft_gamemode" }
-	| { kind: "minecraft_time"; value: pds$i32.Ty }
+	| { kind: "minecraft_time"; value: pds$i32be.Ty }
 	| { kind: "minecraft_resource_or_tag"; value: string }
 	| { kind: "minecraft_resource_or_tag_key"; value: string }
 	| { kind: "minecraft_resource"; value: string }
@@ -300,7 +300,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "minecraft_gamemode":
 			return;
 		case "minecraft_time":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "minecraft_resource_or_tag":
 			pds$pstring_varint.serialize_bytes(_0.value, output);
@@ -492,7 +492,10 @@ export function deserialize_bytes(input: Input): Ty {
 		return { kind: "minecraft_gamemode" };
 	}
 	if (__tag === 43) {
-		return { kind: "minecraft_time", value: pds$i32.deserialize_bytes(input) };
+		return {
+			kind: "minecraft_time",
+			value: pds$i32be.deserialize_bytes(input),
+		};
 	}
 	if (__tag === 44) {
 		return {
@@ -661,7 +664,7 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "minecraft_time":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "minecraft_resource_or_tag":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$pstring_varint.size_of_bytes(_0.value);

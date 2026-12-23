@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import * as pds$position from "../../position.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
@@ -11,9 +11,9 @@ export type Ty = {
 	hand: pds$varint.Ty;
 	location: pds$position.Ty;
 	direction: pds$varint.Ty;
-	cursorX: pds$f32.Ty;
-	cursorY: pds$f32.Ty;
-	cursorZ: pds$f32.Ty;
+	cursorX: pds$f32be.Ty;
+	cursorY: pds$f32be.Ty;
+	cursorZ: pds$f32be.Ty;
 	insideBlock: pds$bool.Ty;
 	worldBorderHit: pds$bool.Ty;
 	sequence: pds$varint.Ty;
@@ -23,9 +23,9 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.hand, output);
 	pds$position.serialize_bytes(_0.location, output);
 	pds$varint.serialize_bytes(_0.direction, output);
-	pds$f32.serialize_bytes(_0.cursorX, output);
-	pds$f32.serialize_bytes(_0.cursorY, output);
-	pds$f32.serialize_bytes(_0.cursorZ, output);
+	pds$f32be.serialize_bytes(_0.cursorX, output);
+	pds$f32be.serialize_bytes(_0.cursorY, output);
+	pds$f32be.serialize_bytes(_0.cursorZ, output);
 	pds$bool.serialize_bytes(_0.insideBlock, output);
 	pds$bool.serialize_bytes(_0.worldBorderHit, output);
 	pds$varint.serialize_bytes(_0.sequence, output);
@@ -35,9 +35,9 @@ export function deserialize_bytes(input: Input): Ty {
 	const f_hand = pds$varint.deserialize_bytes(input);
 	const f_location = pds$position.deserialize_bytes(input);
 	const f_direction = pds$varint.deserialize_bytes(input);
-	const f_cursorX = pds$f32.deserialize_bytes(input);
-	const f_cursorY = pds$f32.deserialize_bytes(input);
-	const f_cursorZ = pds$f32.deserialize_bytes(input);
+	const f_cursorX = pds$f32be.deserialize_bytes(input);
+	const f_cursorY = pds$f32be.deserialize_bytes(input);
+	const f_cursorZ = pds$f32be.deserialize_bytes(input);
 	const f_insideBlock = pds$bool.deserialize_bytes(input);
 	const f_worldBorderHit = pds$bool.deserialize_bytes(input);
 	const f_sequence = pds$varint.deserialize_bytes(input);
@@ -57,8 +57,9 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.hand) +
 		pds$position.size_of_bytes(_0.location) +
-		pds$varint.size_of_bytes(_0.direction) + pds$f32.size_of_bytes(_0.cursorX) +
-		pds$f32.size_of_bytes(_0.cursorY) + pds$f32.size_of_bytes(_0.cursorZ) +
+		pds$varint.size_of_bytes(_0.direction) +
+		pds$f32be.size_of_bytes(_0.cursorX) + pds$f32be.size_of_bytes(_0.cursorY) +
+		pds$f32be.size_of_bytes(_0.cursorZ) +
 		pds$bool.size_of_bytes(_0.insideBlock) +
 		pds$bool.size_of_bytes(_0.worldBorderHit) +
 		pds$varint.size_of_bytes(_0.sequence);

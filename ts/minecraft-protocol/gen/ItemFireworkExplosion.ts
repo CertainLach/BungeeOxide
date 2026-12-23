@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$ItemFireworkExplosion_shape from "./ItemFireworkExplosion_shape.ts";
 import * as pds$bool from "./bool.ts";
-import * as pds$i32_array_inline_varint from "./i32_array_inline_varint.ts";
+import * as pds$i32be_array_inline_varint from "./i32be_array_inline_varint.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -16,16 +16,16 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$ItemFireworkExplosion_shape.serialize_bytes(_0.shape, output);
-	pds$i32_array_inline_varint.serialize_bytes(_0.colors, output);
-	pds$i32_array_inline_varint.serialize_bytes(_0.fadeColors, output);
+	pds$i32be_array_inline_varint.serialize_bytes(_0.colors, output);
+	pds$i32be_array_inline_varint.serialize_bytes(_0.fadeColors, output);
 	pds$bool.serialize_bytes(_0.hasTrail, output);
 	pds$bool.serialize_bytes(_0.hasTwinkle, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_shape = pds$ItemFireworkExplosion_shape.deserialize_bytes(input);
-	const f_colors = pds$i32_array_inline_varint.deserialize_bytes(input);
-	const f_fadeColors = pds$i32_array_inline_varint.deserialize_bytes(input);
+	const f_colors = pds$i32be_array_inline_varint.deserialize_bytes(input);
+	const f_fadeColors = pds$i32be_array_inline_varint.deserialize_bytes(input);
 	const f_hasTrail = pds$bool.deserialize_bytes(input);
 	const f_hasTwinkle = pds$bool.deserialize_bytes(input);
 	return {
@@ -39,8 +39,8 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$ItemFireworkExplosion_shape.size_of_bytes(_0.shape) +
-		pds$i32_array_inline_varint.size_of_bytes(_0.colors) +
-		pds$i32_array_inline_varint.size_of_bytes(_0.fadeColors) +
+		pds$i32be_array_inline_varint.size_of_bytes(_0.colors) +
+		pds$i32be_array_inline_varint.size_of_bytes(_0.fadeColors) +
 		pds$bool.size_of_bytes(_0.hasTrail) + pds$bool.size_of_bytes(_0.hasTwinkle);
 }
 

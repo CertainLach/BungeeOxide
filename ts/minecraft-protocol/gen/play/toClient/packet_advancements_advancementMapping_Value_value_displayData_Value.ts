@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$Slot from "../../Slot.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$f32 from "../../f32.ts";
+import * as pds$f32be from "../../f32be.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture from "./packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.ts";
 import * as pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags from "./packet_advancements_advancementMapping_Value_value_displayData_Value_flags.ts";
@@ -16,8 +16,8 @@ export type Ty = {
 	frameType: pds$varint.Ty;
 	flags: pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags.Ty;
 	backgroundTexture: pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.Ty;
-	xCord: pds$f32.Ty;
-	yCord: pds$f32.Ty;
+	xCord: pds$f32be.Ty;
+	yCord: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
@@ -37,8 +37,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		_0.backgroundTexture,
 		output,
 	);
-	pds$f32.serialize_bytes(_0.xCord, output);
-	pds$f32.serialize_bytes(_0.yCord, output);
+	pds$f32be.serialize_bytes(_0.xCord, output);
+	pds$f32be.serialize_bytes(_0.yCord, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
@@ -53,8 +53,8 @@ export function deserialize_bytes(input: Input): Ty {
 		input,
 		f_flags.has_background_texture,
 	);
-	const f_xCord = pds$f32.deserialize_bytes(input);
-	const f_yCord = pds$f32.deserialize_bytes(input);
+	const f_xCord = pds$f32be.deserialize_bytes(input);
+	const f_yCord = pds$f32be.deserialize_bytes(input);
 	return {
 		title: f_title,
 		description: f_description,
@@ -77,7 +77,7 @@ export function size_of_bytes(_0: Ty): number {
 		pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.size_of_bytes(
 			_0.backgroundTexture,
 		) +
-		pds$f32.size_of_bytes(_0.xCord) + pds$f32.size_of_bytes(_0.yCord);
+		pds$f32be.size_of_bytes(_0.xCord) + pds$f32be.size_of_bytes(_0.yCord);
 }
 
 export {

@@ -2,28 +2,28 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$i32 from "../../i32.ts";
+import * as pds$i32be from "../../i32be.ts";
 import * as pds$position from "../../position.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	effectId: pds$i32.Ty;
+	effectId: pds$i32be.Ty;
 	location: pds$position.Ty;
-	data: pds$i32.Ty;
+	data: pds$i32be.Ty;
 	global: pds$bool.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32.serialize_bytes(_0.effectId, output);
+	pds$i32be.serialize_bytes(_0.effectId, output);
 	pds$position.serialize_bytes(_0.location, output);
-	pds$i32.serialize_bytes(_0.data, output);
+	pds$i32be.serialize_bytes(_0.data, output);
 	pds$bool.serialize_bytes(_0.global, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_effectId = pds$i32.deserialize_bytes(input);
+	const f_effectId = pds$i32be.deserialize_bytes(input);
 	const f_location = pds$position.deserialize_bytes(input);
-	const f_data = pds$i32.deserialize_bytes(input);
+	const f_data = pds$i32be.deserialize_bytes(input);
 	const f_global = pds$bool.deserialize_bytes(input);
 	return {
 		effectId: f_effectId,
@@ -34,8 +34,8 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i32.size_of_bytes(_0.effectId) +
-		pds$position.size_of_bytes(_0.location) + pds$i32.size_of_bytes(_0.data) +
+	return pds$i32be.size_of_bytes(_0.effectId) +
+		pds$position.size_of_bytes(_0.location) + pds$i32be.size_of_bytes(_0.data) +
 		pds$bool.size_of_bytes(_0.global);
 }
 

@@ -2,6 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import { ThrownError } from "../pds.ts";
+
 export type Ty = {};
 
 export class Error extends ThrownError<unknown> {

@@ -3,8 +3,8 @@
 // deno-lint-ignore-file
 import * as pds$Slot from "../../Slot.ts";
 import * as pds$bool from "../../bool.ts";
-import * as pds$f32 from "../../f32.ts";
-import * as pds$i32 from "../../i32.ts";
+import * as pds$f32be from "../../f32be.ts";
+import * as pds$i32be from "../../i32be.ts";
 import * as pds$play$toClient$packet_trade_list_trades_Value_inputItem1 from "./packet_trade_list_trades_Value_inputItem1.ts";
 import type * as pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value from "./packet_trade_list_trades_Value_inputItem2_Value.ts";
 import * as pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option from "./packet_trade_list_trades_Value_inputItem2_Value_option.ts";
@@ -15,12 +15,12 @@ export type Ty = {
 	outputItem: pds$Slot.Ty;
 	inputItem2: pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value.Ty | null;
 	tradeDisabled: pds$bool.Ty;
-	nbTradeUses: pds$i32.Ty;
-	maximumNbTradeUses: pds$i32.Ty;
-	xp: pds$i32.Ty;
-	specialPrice: pds$i32.Ty;
-	priceMultiplier: pds$f32.Ty;
-	demand: pds$i32.Ty;
+	nbTradeUses: pds$i32be.Ty;
+	maximumNbTradeUses: pds$i32be.Ty;
+	xp: pds$i32be.Ty;
+	specialPrice: pds$i32be.Ty;
+	priceMultiplier: pds$f32be.Ty;
+	demand: pds$i32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
@@ -34,12 +34,12 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		output,
 	);
 	pds$bool.serialize_bytes(_0.tradeDisabled, output);
-	pds$i32.serialize_bytes(_0.nbTradeUses, output);
-	pds$i32.serialize_bytes(_0.maximumNbTradeUses, output);
-	pds$i32.serialize_bytes(_0.xp, output);
-	pds$i32.serialize_bytes(_0.specialPrice, output);
-	pds$f32.serialize_bytes(_0.priceMultiplier, output);
-	pds$i32.serialize_bytes(_0.demand, output);
+	pds$i32be.serialize_bytes(_0.nbTradeUses, output);
+	pds$i32be.serialize_bytes(_0.maximumNbTradeUses, output);
+	pds$i32be.serialize_bytes(_0.xp, output);
+	pds$i32be.serialize_bytes(_0.specialPrice, output);
+	pds$f32be.serialize_bytes(_0.priceMultiplier, output);
+	pds$i32be.serialize_bytes(_0.demand, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
@@ -51,12 +51,12 @@ export function deserialize_bytes(input: Input): Ty {
 		input,
 	);
 	const f_tradeDisabled = pds$bool.deserialize_bytes(input);
-	const f_nbTradeUses = pds$i32.deserialize_bytes(input);
-	const f_maximumNbTradeUses = pds$i32.deserialize_bytes(input);
-	const f_xp = pds$i32.deserialize_bytes(input);
-	const f_specialPrice = pds$i32.deserialize_bytes(input);
-	const f_priceMultiplier = pds$f32.deserialize_bytes(input);
-	const f_demand = pds$i32.deserialize_bytes(input);
+	const f_nbTradeUses = pds$i32be.deserialize_bytes(input);
+	const f_maximumNbTradeUses = pds$i32be.deserialize_bytes(input);
+	const f_xp = pds$i32be.deserialize_bytes(input);
+	const f_specialPrice = pds$i32be.deserialize_bytes(input);
+	const f_priceMultiplier = pds$f32be.deserialize_bytes(input);
+	const f_demand = pds$i32be.deserialize_bytes(input);
 	return {
 		inputItem1: f_inputItem1,
 		outputItem: f_outputItem,
@@ -80,11 +80,11 @@ export function size_of_bytes(_0: Ty): number {
 			_0.inputItem2,
 		) +
 		pds$bool.size_of_bytes(_0.tradeDisabled) +
-		pds$i32.size_of_bytes(_0.nbTradeUses) +
-		pds$i32.size_of_bytes(_0.maximumNbTradeUses) +
-		pds$i32.size_of_bytes(_0.xp) + pds$i32.size_of_bytes(_0.specialPrice) +
-		pds$f32.size_of_bytes(_0.priceMultiplier) +
-		pds$i32.size_of_bytes(_0.demand);
+		pds$i32be.size_of_bytes(_0.nbTradeUses) +
+		pds$i32be.size_of_bytes(_0.maximumNbTradeUses) +
+		pds$i32be.size_of_bytes(_0.xp) + pds$i32be.size_of_bytes(_0.specialPrice) +
+		pds$f32be.size_of_bytes(_0.priceMultiplier) +
+		pds$i32be.size_of_bytes(_0.demand);
 }
 
 export {

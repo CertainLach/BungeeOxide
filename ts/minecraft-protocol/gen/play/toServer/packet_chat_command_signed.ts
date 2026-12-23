@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$buffer$sized from "../../buffer/sized.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
@@ -12,8 +12,8 @@ import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	command: string;
-	timestamp: pds$i64.Ty;
-	salt: pds$i64.Ty;
+	timestamp: pds$i64be.Ty;
+	salt: pds$i64be.Ty;
 	argumentSignatures: Array<pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value.Ty>;
 	messageCount: pds$varint.Ty;
 	acknowledged: Uint8Array;
@@ -22,8 +22,8 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$pstring_varint.serialize_bytes(_0.command, output);
-	pds$i64.serialize_bytes(_0.timestamp, output);
-	pds$i64.serialize_bytes(_0.salt, output);
+	pds$i64be.serialize_bytes(_0.timestamp, output);
+	pds$i64be.serialize_bytes(_0.salt, output);
 	pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.serialize_bytes(
 		_0.argumentSignatures,
 		output,
@@ -36,8 +36,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_command = pds$pstring_varint.deserialize_bytes(input);
-	const f_timestamp = pds$i64.deserialize_bytes(input);
-	const f_salt = pds$i64.deserialize_bytes(input);
+	const f_timestamp = pds$i64be.deserialize_bytes(input);
+	const f_salt = pds$i64be.deserialize_bytes(input);
 	const f_argumentSignatures = pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
@@ -57,7 +57,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$pstring_varint.size_of_bytes(_0.command) +
-		pds$i64.size_of_bytes(_0.timestamp) + pds$i64.size_of_bytes(_0.salt) +
+		pds$i64be.size_of_bytes(_0.timestamp) + pds$i64be.size_of_bytes(_0.salt) +
 		pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.size_of_bytes(
 			_0.argumentSignatures,
 		) +

@@ -3,8 +3,8 @@
 // deno-lint-ignore-file
 import type * as pds$ItemPotionEffect from "./ItemPotionEffect.ts";
 import * as pds$ItemPotionEffect_array_inline_varint from "./ItemPotionEffect_array_inline_varint.ts";
-import type * as pds$i32 from "./i32.ts";
-import * as pds$i32_option from "./i32_option.ts";
+import type * as pds$i32be from "./i32be.ts";
+import * as pds$i32be_option from "./i32be_option.ts";
 import * as pds$string_option from "./string_option.ts";
 import type * as pds$varint from "./varint.ts";
 import * as pds$varint_option from "./varint_option.ts";
@@ -12,14 +12,14 @@ import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	potionId: pds$varint.Ty | null;
-	customColor: pds$i32.Ty | null;
+	customColor: pds$i32be.Ty | null;
 	customEffects: Array<pds$ItemPotionEffect.Ty>;
 	customName: string | null;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint_option.serialize_bytes(_0.potionId, output);
-	pds$i32_option.serialize_bytes(_0.customColor, output);
+	pds$i32be_option.serialize_bytes(_0.customColor, output);
 	pds$ItemPotionEffect_array_inline_varint.serialize_bytes(
 		_0.customEffects,
 		output,
@@ -29,7 +29,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_potionId = pds$varint_option.deserialize_bytes(input);
-	const f_customColor = pds$i32_option.deserialize_bytes(input);
+	const f_customColor = pds$i32be_option.deserialize_bytes(input);
 	const f_customEffects = pds$ItemPotionEffect_array_inline_varint.deserialize_bytes(input);
 	const f_customName = pds$string_option.deserialize_bytes(input);
 	return {
@@ -42,7 +42,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint_option.size_of_bytes(_0.potionId) +
-		pds$i32_option.size_of_bytes(_0.customColor) +
+		pds$i32be_option.size_of_bytes(_0.customColor) +
 		pds$ItemPotionEffect_array_inline_varint.size_of_bytes(_0.customEffects) +
 		pds$string_option.size_of_bytes(_0.customName);
 }

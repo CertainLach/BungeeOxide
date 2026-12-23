@@ -2,28 +2,28 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$SlotComponentType from "./SlotComponentType.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$i32be from "./i32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	type: pds$SlotComponentType.Ty;
-	hash: pds$i32.Ty;
+	hash: pds$i32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$SlotComponentType.serialize_bytes(_0.type, output);
-	pds$i32.serialize_bytes(_0.hash, output);
+	pds$i32be.serialize_bytes(_0.hash, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_type = pds$SlotComponentType.deserialize_bytes(input);
-	const f_hash = pds$i32.deserialize_bytes(input);
+	const f_hash = pds$i32be.deserialize_bytes(input);
 	return { type: f_type, hash: f_hash };
 }
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$SlotComponentType.size_of_bytes(_0.type) +
-		pds$i32.size_of_bytes(_0.hash);
+		pds$i32be.size_of_bytes(_0.hash);
 }
 
 export {

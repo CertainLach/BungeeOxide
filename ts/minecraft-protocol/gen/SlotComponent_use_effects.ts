@@ -2,25 +2,25 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "./bool.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	can_sprint: pds$bool.Ty;
 	interact_vibrations: pds$bool.Ty;
-	speed_multiplier: pds$f32.Ty;
+	speed_multiplier: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$bool.serialize_bytes(_0.can_sprint, output);
 	pds$bool.serialize_bytes(_0.interact_vibrations, output);
-	pds$f32.serialize_bytes(_0.speed_multiplier, output);
+	pds$f32be.serialize_bytes(_0.speed_multiplier, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_can_sprint = pds$bool.deserialize_bytes(input);
 	const f_interact_vibrations = pds$bool.deserialize_bytes(input);
-	const f_speed_multiplier = pds$f32.deserialize_bytes(input);
+	const f_speed_multiplier = pds$f32be.deserialize_bytes(input);
 	return {
 		can_sprint: f_can_sprint,
 		interact_vibrations: f_interact_vibrations,
@@ -31,7 +31,7 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$bool.size_of_bytes(_0.can_sprint) +
 		pds$bool.size_of_bytes(_0.interact_vibrations) +
-		pds$f32.size_of_bytes(_0.speed_multiplier);
+		pds$f32be.size_of_bytes(_0.speed_multiplier);
 }
 
 export {

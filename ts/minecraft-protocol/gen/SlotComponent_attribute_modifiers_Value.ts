@@ -4,7 +4,7 @@
 import * as pds$SlotComponent_attribute_modifiers_Value_display from "./SlotComponent_attribute_modifiers_Value_display.ts";
 import * as pds$SlotComponent_attribute_modifiers_Value_operation from "./SlotComponent_attribute_modifiers_Value_operation.ts";
 import * as pds$SlotComponent_attribute_modifiers_Value_slot from "./SlotComponent_attribute_modifiers_Value_slot.ts";
-import * as pds$f64 from "./f64.ts";
+import * as pds$f64be from "./f64be.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
@@ -12,7 +12,7 @@ import type { Input, Output } from "../pds.ts";
 export type Ty = {
 	typeId: pds$varint.Ty;
 	name: string;
-	value: pds$f64.Ty;
+	value: pds$f64be.Ty;
 	operation: pds$SlotComponent_attribute_modifiers_Value_operation.Ty;
 	slot: pds$SlotComponent_attribute_modifiers_Value_slot.Ty;
 	display: pds$SlotComponent_attribute_modifiers_Value_display.Ty;
@@ -21,7 +21,7 @@ export type Ty = {
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.typeId, output);
 	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$f64.serialize_bytes(_0.value, output);
+	pds$f64be.serialize_bytes(_0.value, output);
 	pds$SlotComponent_attribute_modifiers_Value_operation.serialize_bytes(
 		_0.operation,
 		output,
@@ -39,7 +39,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 export function deserialize_bytes(input: Input): Ty {
 	const f_typeId = pds$varint.deserialize_bytes(input);
 	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_value = pds$f64.deserialize_bytes(input);
+	const f_value = pds$f64be.deserialize_bytes(input);
 	const f_operation = pds$SlotComponent_attribute_modifiers_Value_operation.deserialize_bytes(
 		input,
 	);
@@ -58,7 +58,7 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$varint.size_of_bytes(_0.typeId) +
 		pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$f64.size_of_bytes(_0.value) +
+		pds$f64be.size_of_bytes(_0.value) +
 		pds$SlotComponent_attribute_modifiers_Value_operation.size_of_bytes(
 			_0.operation,
 		) +

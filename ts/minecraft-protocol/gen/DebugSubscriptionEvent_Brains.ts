@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "./bool.ts";
-import * as pds$f32 from "./f32.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$f32be from "./f32be.ts";
+import * as pds$i32be from "./i32be.ts";
 import type * as pds$position from "./position.ts";
 import * as pds$position_array_inline_varint from "./position_array_inline_varint.ts";
 import * as pds$pstring_varint from "./pstring_varint.ts";
@@ -13,12 +13,12 @@ import type { Input, Output } from "../pds.ts";
 export type Ty = {
 	name: string;
 	profession: string;
-	xp: pds$i32.Ty;
-	health: pds$f32.Ty;
-	maxHealth: pds$f32.Ty;
+	xp: pds$i32be.Ty;
+	health: pds$f32be.Ty;
+	maxHealth: pds$f32be.Ty;
 	inventory: string;
 	wantsGolem: pds$bool.Ty;
-	angerLevel: pds$i32.Ty;
+	angerLevel: pds$i32be.Ty;
 	activities: Array<string>;
 	behaviors: Array<string>;
 	memories: Array<string>;
@@ -30,12 +30,12 @@ export type Ty = {
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$pstring_varint.serialize_bytes(_0.name, output);
 	pds$pstring_varint.serialize_bytes(_0.profession, output);
-	pds$i32.serialize_bytes(_0.xp, output);
-	pds$f32.serialize_bytes(_0.health, output);
-	pds$f32.serialize_bytes(_0.maxHealth, output);
+	pds$i32be.serialize_bytes(_0.xp, output);
+	pds$f32be.serialize_bytes(_0.health, output);
+	pds$f32be.serialize_bytes(_0.maxHealth, output);
 	pds$pstring_varint.serialize_bytes(_0.inventory, output);
 	pds$bool.serialize_bytes(_0.wantsGolem, output);
-	pds$i32.serialize_bytes(_0.angerLevel, output);
+	pds$i32be.serialize_bytes(_0.angerLevel, output);
 	pds$string_array_inline_varint.serialize_bytes(_0.activities, output);
 	pds$string_array_inline_varint.serialize_bytes(_0.behaviors, output);
 	pds$string_array_inline_varint.serialize_bytes(_0.memories, output);
@@ -47,12 +47,12 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 export function deserialize_bytes(input: Input): Ty {
 	const f_name = pds$pstring_varint.deserialize_bytes(input);
 	const f_profession = pds$pstring_varint.deserialize_bytes(input);
-	const f_xp = pds$i32.deserialize_bytes(input);
-	const f_health = pds$f32.deserialize_bytes(input);
-	const f_maxHealth = pds$f32.deserialize_bytes(input);
+	const f_xp = pds$i32be.deserialize_bytes(input);
+	const f_health = pds$f32be.deserialize_bytes(input);
+	const f_maxHealth = pds$f32be.deserialize_bytes(input);
 	const f_inventory = pds$pstring_varint.deserialize_bytes(input);
 	const f_wantsGolem = pds$bool.deserialize_bytes(input);
-	const f_angerLevel = pds$i32.deserialize_bytes(input);
+	const f_angerLevel = pds$i32be.deserialize_bytes(input);
 	const f_activities = pds$string_array_inline_varint.deserialize_bytes(input);
 	const f_behaviors = pds$string_array_inline_varint.deserialize_bytes(input);
 	const f_memories = pds$string_array_inline_varint.deserialize_bytes(input);
@@ -80,11 +80,11 @@ export function deserialize_bytes(input: Input): Ty {
 export function size_of_bytes(_0: Ty): number {
 	return pds$pstring_varint.size_of_bytes(_0.name) +
 		pds$pstring_varint.size_of_bytes(_0.profession) +
-		pds$i32.size_of_bytes(_0.xp) + pds$f32.size_of_bytes(_0.health) +
-		pds$f32.size_of_bytes(_0.maxHealth) +
+		pds$i32be.size_of_bytes(_0.xp) + pds$f32be.size_of_bytes(_0.health) +
+		pds$f32be.size_of_bytes(_0.maxHealth) +
 		pds$pstring_varint.size_of_bytes(_0.inventory) +
 		pds$bool.size_of_bytes(_0.wantsGolem) +
-		pds$i32.size_of_bytes(_0.angerLevel) +
+		pds$i32be.size_of_bytes(_0.angerLevel) +
 		pds$string_array_inline_varint.size_of_bytes(_0.activities) +
 		pds$string_array_inline_varint.size_of_bytes(_0.behaviors) +
 		pds$string_array_inline_varint.size_of_bytes(_0.memories) +

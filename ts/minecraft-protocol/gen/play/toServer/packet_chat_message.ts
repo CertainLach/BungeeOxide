@@ -3,7 +3,7 @@
 // deno-lint-ignore-file
 import * as pds$buffer$sized from "../../buffer/sized.ts";
 import * as pds$buffer$sized_option from "../../buffer/sized_option.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$u8 from "../../u8.ts";
 import * as pds$varint from "../../varint.ts";
@@ -11,8 +11,8 @@ import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	message: string;
-	timestamp: pds$i64.Ty;
-	salt: pds$i64.Ty;
+	timestamp: pds$i64be.Ty;
+	salt: pds$i64be.Ty;
 	signature: Uint8Array | null;
 	offset: pds$varint.Ty;
 	acknowledged: Uint8Array;
@@ -21,8 +21,8 @@ export type Ty = {
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$pstring_varint.serialize_bytes(_0.message, output);
-	pds$i64.serialize_bytes(_0.timestamp, output);
-	pds$i64.serialize_bytes(_0.salt, output);
+	pds$i64be.serialize_bytes(_0.timestamp, output);
+	pds$i64be.serialize_bytes(_0.salt, output);
 	pds$buffer$sized_option.serialize_bytes(_0.signature, output);
 	pds$varint.serialize_bytes(_0.offset, output);
 	pds$buffer$sized.check_count(_0.acknowledged, 3);
@@ -32,8 +32,8 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_message = pds$pstring_varint.deserialize_bytes(input);
-	const f_timestamp = pds$i64.deserialize_bytes(input);
-	const f_salt = pds$i64.deserialize_bytes(input);
+	const f_timestamp = pds$i64be.deserialize_bytes(input);
+	const f_salt = pds$i64be.deserialize_bytes(input);
 	const f_signature = pds$buffer$sized_option.deserialize_bytes(input);
 	const f_offset = pds$varint.deserialize_bytes(input);
 	const f_acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
@@ -51,7 +51,7 @@ export function deserialize_bytes(input: Input): Ty {
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$pstring_varint.size_of_bytes(_0.message) +
-		pds$i64.size_of_bytes(_0.timestamp) + pds$i64.size_of_bytes(_0.salt) +
+		pds$i64be.size_of_bytes(_0.timestamp) + pds$i64be.size_of_bytes(_0.salt) +
 		pds$buffer$sized_option.size_of_bytes(_0.signature) +
 		pds$varint.size_of_bytes(_0.offset) +
 		pds$buffer$sized.size_of_bytes(_0.acknowledged) +

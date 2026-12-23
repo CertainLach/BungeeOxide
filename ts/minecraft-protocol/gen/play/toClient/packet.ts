@@ -9,9 +9,9 @@ import * as pds$UUID_array_inline_varint from "../../UUID_array_inline_varint.ts
 import * as pds$UUID_option from "../../UUID_option.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
 import * as pds$bool from "../../bool.ts";
-import * as pds$f64 from "../../f64.ts";
-import * as pds$i32 from "../../i32.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$f64be from "../../f64be.ts";
+import * as pds$i32be from "../../i32be.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$packet_common_add_resource_pack from "../../packet_common_add_resource_pack.ts";
 import * as pds$packet_common_clear_dialog from "../../packet_common_clear_dialog.ts";
 import type * as pds$packet_common_custom_report_details_Value from "../../packet_common_custom_report_details_Value.ts";
@@ -232,7 +232,7 @@ export type Ty =
 		kind: "initialize_world_border";
 		value: pds$play$toClient$packet_initialize_world_border.Ty;
 	}
-	| { kind: "keep_alive"; value: pds$i64.Ty }
+	| { kind: "keep_alive"; value: pds$i64be.Ty }
 	| { kind: "map_chunk"; value: pds$play$toClient$packet_map_chunk.Ty }
 	| { kind: "world_event"; value: pds$play$toClient$packet_world_event.Ty }
 	| {
@@ -260,8 +260,8 @@ export type Ty =
 		kind: "open_sign_entity";
 		value: pds$play$toClient$packet_open_sign_entity.Ty;
 	}
-	| { kind: "ping"; value: pds$i32.Ty }
-	| { kind: "ping_response"; value: pds$i64.Ty }
+	| { kind: "ping"; value: pds$i32be.Ty }
+	| { kind: "ping_response"; value: pds$i64be.Ty }
 	| {
 		kind: "craft_recipe_response";
 		value: pds$play$toClient$packet_craft_recipe_response.Ty;
@@ -325,7 +325,7 @@ export type Ty =
 		kind: "world_border_lerp_size";
 		value: pds$play$toClient$packet_world_border_lerp_size.Ty;
 	}
-	| { kind: "world_border_size"; value: pds$f64.Ty }
+	| { kind: "world_border_size"; value: pds$f64be.Ty }
 	| { kind: "world_border_warning_delay"; value: pds$varint.Ty }
 	| { kind: "world_border_warning_reach"; value: pds$varint.Ty }
 	| { kind: "camera"; value: pds$varint.Ty }
@@ -864,7 +864,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toClient$packet_initialize_world_border.serialize_bytes(_0.value, output);
 			return;
 		case "keep_alive":
-			pds$i64.serialize_bytes(_0.value, output);
+			pds$i64be.serialize_bytes(_0.value, output);
 			return;
 		case "map_chunk":
 			pds$play$toClient$packet_map_chunk.serialize_bytes(_0.value, output);
@@ -912,10 +912,10 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toClient$packet_open_sign_entity.serialize_bytes(_0.value, output);
 			return;
 		case "ping":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "ping_response":
-			pds$i64.serialize_bytes(_0.value, output);
+			pds$i64be.serialize_bytes(_0.value, output);
 			return;
 		case "craft_recipe_response":
 			pds$play$toClient$packet_craft_recipe_response.serialize_bytes(_0.value, output);
@@ -999,7 +999,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$play$toClient$packet_world_border_lerp_size.serialize_bytes(_0.value, output);
 			return;
 		case "world_border_size":
-			pds$f64.serialize_bytes(_0.value, output);
+			pds$f64be.serialize_bytes(_0.value, output);
 			return;
 		case "world_border_warning_delay":
 			pds$varint.serialize_bytes(_0.value, output);
@@ -1412,7 +1412,7 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 43) {
-		return { kind: "keep_alive", value: pds$i64.deserialize_bytes(input) };
+		return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
 	}
 	if (__tag === 44) {
 		return {
@@ -1502,10 +1502,10 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 59) {
-		return { kind: "ping", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "ping", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 60) {
-		return { kind: "ping_response", value: pds$i64.deserialize_bytes(input) };
+		return { kind: "ping_response", value: pds$i64be.deserialize_bytes(input) };
 	}
 	if (__tag === 61) {
 		return {
@@ -1672,7 +1672,7 @@ export function deserialize_bytes(input: Input): Ty {
 	if (__tag === 88) {
 		return {
 			kind: "world_border_size",
-			value: pds$f64.deserialize_bytes(input),
+			value: pds$f64be.deserialize_bytes(input),
 		};
 	}
 	if (__tag === 89) {
@@ -2112,7 +2112,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toClient$packet_initialize_world_border.size_of_bytes(_0.value);
 		case "keep_alive":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64.size_of_bytes(_0.value);
+				pds$i64be.size_of_bytes(_0.value);
 		case "map_chunk":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$play$toClient$packet_map_chunk.size_of_bytes(_0.value);
@@ -2160,10 +2160,10 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toClient$packet_open_sign_entity.size_of_bytes(_0.value);
 		case "ping":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "ping_response":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64.size_of_bytes(_0.value);
+				pds$i64be.size_of_bytes(_0.value);
 		case "craft_recipe_response":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$play$toClient$packet_craft_recipe_response.size_of_bytes(_0.value);
@@ -2247,7 +2247,7 @@ export function size_of_bytes(_0: Ty): number {
 				pds$play$toClient$packet_world_border_lerp_size.size_of_bytes(_0.value);
 		case "world_border_size":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f64.size_of_bytes(_0.value);
+				pds$f64be.size_of_bytes(_0.value);
 		case "world_border_warning_delay":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$varint.size_of_bytes(_0.value);

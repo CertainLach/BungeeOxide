@@ -2,28 +2,28 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "./bool.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
-export type Ty = pds$i32.Ty | null;
+export type Ty = pds$f32be.Ty | null;
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$bool.serialize_bytes(_0 !== null, output);
 	if (_0 !== null) {
-		pds$i32.serialize_bytes(_0, output);
+		pds$f32be.serialize_bytes(_0, output);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	return pds$bool.deserialize_bytes(input)
-		? pds$i32.deserialize_bytes(input)
+		? pds$f32be.deserialize_bytes(input)
 		: null;
 }
 
 export function size_of_bytes(_0: Ty): number {
 	let n = pds$bool.size_of_bytes(_0 !== null);
 	if (_0 !== null) {
-		n += pds$i32.size_of_bytes(_0);
+		n += pds$f32be.size_of_bytes(_0);
 	}
 	return n;
 }

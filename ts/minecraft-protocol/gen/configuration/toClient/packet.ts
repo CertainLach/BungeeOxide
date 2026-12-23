@@ -4,8 +4,8 @@
 import type * as pds$UUID from "../../UUID.ts";
 import * as pds$UUID_option from "../../UUID_option.ts";
 import * as pds$anonymousNbt from "../../anonymousNbt.ts";
-import * as pds$i32 from "../../i32.ts";
-import * as pds$i64 from "../../i64.ts";
+import * as pds$i32be from "../../i32be.ts";
+import * as pds$i64be from "../../i64be.ts";
 import * as pds$packet_common_add_resource_pack from "../../packet_common_add_resource_pack.ts";
 import * as pds$packet_common_clear_dialog from "../../packet_common_clear_dialog.ts";
 import type * as pds$packet_common_custom_report_details_Value from "../../packet_common_custom_report_details_Value.ts";
@@ -38,8 +38,8 @@ export type Ty =
 		kind: "finish_configuration";
 		value: pds$configuration$toClient$packet_finish_configuration.Ty;
 	}
-	| { kind: "keep_alive"; value: pds$i64.Ty }
-	| { kind: "ping"; value: pds$i32.Ty }
+	| { kind: "keep_alive"; value: pds$i64be.Ty }
+	| { kind: "ping"; value: pds$i32be.Ty }
 	| {
 		kind: "reset_chat";
 		value: pds$configuration$toClient$packet_reset_chat.Ty;
@@ -140,10 +140,10 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 			pds$configuration$toClient$packet_finish_configuration.serialize_bytes(_0.value, output);
 			return;
 		case "keep_alive":
-			pds$i64.serialize_bytes(_0.value, output);
+			pds$i64be.serialize_bytes(_0.value, output);
 			return;
 		case "ping":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "reset_chat":
 			pds$configuration$toClient$packet_reset_chat.serialize_bytes(_0.value, output);
@@ -221,10 +221,10 @@ export function deserialize_bytes(input: Input): Ty {
 		};
 	}
 	if (__tag === 4) {
-		return { kind: "keep_alive", value: pds$i64.deserialize_bytes(input) };
+		return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
 	}
 	if (__tag === 5) {
-		return { kind: "ping", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "ping", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 6) {
 		return {
@@ -337,10 +337,10 @@ export function size_of_bytes(_0: Ty): number {
 				pds$configuration$toClient$packet_finish_configuration.size_of_bytes(_0.value);
 		case "keep_alive":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64.size_of_bytes(_0.value);
+				pds$i64be.size_of_bytes(_0.value);
 		case "ping":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "reset_chat":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$configuration$toClient$packet_reset_chat.size_of_bytes(_0.value);

@@ -3,28 +3,28 @@
 // deno-lint-ignore-file
 import type * as pds$ItemPotionEffect from "./ItemPotionEffect.ts";
 import * as pds$ItemPotionEffect_array_inline_varint from "./ItemPotionEffect_array_inline_varint.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	effects: Array<pds$ItemPotionEffect.Ty>;
-	probability: pds$f32.Ty;
+	probability: pds$f32be.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$ItemPotionEffect_array_inline_varint.serialize_bytes(_0.effects, output);
-	pds$f32.serialize_bytes(_0.probability, output);
+	pds$f32be.serialize_bytes(_0.probability, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_effects = pds$ItemPotionEffect_array_inline_varint.deserialize_bytes(input);
-	const f_probability = pds$f32.deserialize_bytes(input);
+	const f_probability = pds$f32be.deserialize_bytes(input);
 	return { effects: f_effects, probability: f_probability };
 }
 
 export function size_of_bytes(_0: Ty): number {
 	return pds$ItemPotionEffect_array_inline_varint.size_of_bytes(_0.effects) +
-		pds$f32.size_of_bytes(_0.probability);
+		pds$f32be.size_of_bytes(_0.probability);
 }
 
 export {

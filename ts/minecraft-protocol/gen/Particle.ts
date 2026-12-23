@@ -8,8 +8,8 @@ import * as pds$Particle_instant_effect from "./Particle_instant_effect.ts";
 import * as pds$Particle_trail from "./Particle_trail.ts";
 import * as pds$Particle_vibration from "./Particle_vibration.ts";
 import * as pds$Slot from "./Slot.ts";
-import * as pds$f32 from "./f32.ts";
-import * as pds$i32 from "./i32.ts";
+import * as pds$f32be from "./f32be.ts";
+import * as pds$i32be from "./i32be.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
@@ -46,7 +46,7 @@ export type Ty =
 	| { kind: "enchant" }
 	| { kind: "block_marker"; value: pds$varint.Ty }
 	| { kind: "end_rod" }
-	| { kind: "entity_effect"; value: pds$i32.Ty }
+	| { kind: "entity_effect"; value: pds$i32be.Ty }
 	| { kind: "explosion_emitter" }
 	| { kind: "explosion" }
 	| { kind: "gust" }
@@ -62,14 +62,14 @@ export type Ty =
 	| { kind: "infested" }
 	| { kind: "cherry_leaves" }
 	| { kind: "pale_oak_leaves" }
-	| { kind: "tinted_leaves"; value: pds$i32.Ty }
+	| { kind: "tinted_leaves"; value: pds$i32be.Ty }
 	| { kind: "sculk_soul" }
-	| { kind: "sculk_charge"; value: pds$f32.Ty }
+	| { kind: "sculk_charge"; value: pds$f32be.Ty }
 	| { kind: "sculk_charge_pop" }
 	| { kind: "cloud" }
 	| { kind: "soul_fire_flame" }
 	| { kind: "soul" }
-	| { kind: "flash"; value: pds$i32.Ty }
+	| { kind: "flash"; value: pds$i32be.Ty }
 	| { kind: "happy_villager" }
 	| { kind: "composter" }
 	| { kind: "heart" }
@@ -110,7 +110,7 @@ export type Ty =
 	| { kind: "dripping_honey" }
 	| { kind: "falling_honey" }
 	| { kind: "landing_honey" }
-	| { kind: "dragon_breath"; value: pds$f32.Ty }
+	| { kind: "dragon_breath"; value: pds$f32be.Ty }
 	| { kind: "falling_nectar" }
 	| { kind: "falling_spore_blossom" }
 	| { kind: "ash" }
@@ -441,7 +441,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "end_rod":
 			return;
 		case "entity_effect":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "explosion_emitter":
 			return;
@@ -475,12 +475,12 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "pale_oak_leaves":
 			return;
 		case "tinted_leaves":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "sculk_soul":
 			return;
 		case "sculk_charge":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "sculk_charge_pop":
 			return;
@@ -491,7 +491,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "soul":
 			return;
 		case "flash":
-			pds$i32.serialize_bytes(_0.value, output);
+			pds$i32be.serialize_bytes(_0.value, output);
 			return;
 		case "happy_villager":
 			return;
@@ -578,7 +578,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "landing_honey":
 			return;
 		case "dragon_breath":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "falling_nectar":
 			return;
@@ -726,7 +726,7 @@ export function deserialize_bytes(input: Input): Ty {
 		return { kind: "end_rod" };
 	}
 	if (__tag === 21) {
-		return { kind: "entity_effect", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "entity_effect", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 22) {
 		return { kind: "explosion_emitter" };
@@ -774,13 +774,13 @@ export function deserialize_bytes(input: Input): Ty {
 		return { kind: "pale_oak_leaves" };
 	}
 	if (__tag === 36) {
-		return { kind: "tinted_leaves", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "tinted_leaves", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 37) {
 		return { kind: "sculk_soul" };
 	}
 	if (__tag === 38) {
-		return { kind: "sculk_charge", value: pds$f32.deserialize_bytes(input) };
+		return { kind: "sculk_charge", value: pds$f32be.deserialize_bytes(input) };
 	}
 	if (__tag === 39) {
 		return { kind: "sculk_charge_pop" };
@@ -795,7 +795,7 @@ export function deserialize_bytes(input: Input): Ty {
 		return { kind: "soul" };
 	}
 	if (__tag === 42) {
-		return { kind: "flash", value: pds$i32.deserialize_bytes(input) };
+		return { kind: "flash", value: pds$i32be.deserialize_bytes(input) };
 	}
 	if (__tag === 43) {
 		return { kind: "happy_villager" };
@@ -927,7 +927,7 @@ export function deserialize_bytes(input: Input): Ty {
 		return { kind: "landing_honey" };
 	}
 	if (__tag === 8) {
-		return { kind: "dragon_breath", value: pds$f32.deserialize_bytes(input) };
+		return { kind: "dragon_breath", value: pds$f32be.deserialize_bytes(input) };
 	}
 	if (__tag === 80) {
 		return { kind: "falling_nectar" };
@@ -1065,7 +1065,7 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "entity_effect":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "explosion_emitter":
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "explosion":
@@ -1099,12 +1099,12 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "tinted_leaves":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "sculk_soul":
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "sculk_charge":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "sculk_charge_pop":
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "cloud":
@@ -1115,7 +1115,7 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "flash":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32.size_of_bytes(_0.value);
+				pds$i32be.size_of_bytes(_0.value);
 		case "happy_villager":
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "composter":
@@ -1202,7 +1202,7 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "dragon_breath":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "falling_nectar":
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "falling_spore_blossom":

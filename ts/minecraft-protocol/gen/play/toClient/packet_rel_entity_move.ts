@@ -2,39 +2,39 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$i16 from "../../i16.ts";
+import * as pds$i16be from "../../i16be.ts";
 import * as pds$varint from "../../varint.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	entityId: pds$varint.Ty;
-	dX: pds$i16.Ty;
-	dY: pds$i16.Ty;
-	dZ: pds$i16.Ty;
+	dX: pds$i16be.Ty;
+	dY: pds$i16be.Ty;
+	dZ: pds$i16be.Ty;
 	onGround: pds$bool.Ty;
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
 	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$i16.serialize_bytes(_0.dX, output);
-	pds$i16.serialize_bytes(_0.dY, output);
-	pds$i16.serialize_bytes(_0.dZ, output);
+	pds$i16be.serialize_bytes(_0.dX, output);
+	pds$i16be.serialize_bytes(_0.dY, output);
+	pds$i16be.serialize_bytes(_0.dZ, output);
 	pds$bool.serialize_bytes(_0.onGround, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
 	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_dX = pds$i16.deserialize_bytes(input);
-	const f_dY = pds$i16.deserialize_bytes(input);
-	const f_dZ = pds$i16.deserialize_bytes(input);
+	const f_dX = pds$i16be.deserialize_bytes(input);
+	const f_dY = pds$i16be.deserialize_bytes(input);
+	const f_dZ = pds$i16be.deserialize_bytes(input);
 	const f_onGround = pds$bool.deserialize_bytes(input);
 	return { entityId: f_entityId, dX: f_dX, dY: f_dY, dZ: f_dZ, onGround: f_onGround };
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) + pds$i16.size_of_bytes(_0.dX) +
-		pds$i16.size_of_bytes(_0.dY) + pds$i16.size_of_bytes(_0.dZ) +
-		pds$bool.size_of_bytes(_0.onGround);
+	return pds$varint.size_of_bytes(_0.entityId) +
+		pds$i16be.size_of_bytes(_0.dX) + pds$i16be.size_of_bytes(_0.dY) +
+		pds$i16be.size_of_bytes(_0.dZ) + pds$bool.size_of_bytes(_0.onGround);
 }
 
 export {

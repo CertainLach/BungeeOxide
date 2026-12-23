@@ -4,7 +4,7 @@
 import * as pds$IDSet from "./IDSet.ts";
 import * as pds$ItemConsumeEffect_apply_effects from "./ItemConsumeEffect_apply_effects.ts";
 import * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
-import * as pds$f32 from "./f32.ts";
+import * as pds$f32be from "./f32be.ts";
 import * as pds$varint from "./varint.ts";
 import type { Input, Output } from "../pds.ts";
 
@@ -12,7 +12,7 @@ export type Ty =
 	| { kind: "apply_effects"; value: pds$ItemConsumeEffect_apply_effects.Ty }
 	| { kind: "remove_effects"; value: pds$IDSet.Ty }
 	| { kind: "clear_all_effects" }
-	| { kind: "teleport_randomly"; value: pds$f32.Ty }
+	| { kind: "teleport_randomly"; value: pds$f32be.Ty }
 	| { kind: "play_sound"; value: pds$ItemSoundHolder.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
@@ -45,7 +45,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 		case "clear_all_effects":
 			return;
 		case "teleport_randomly":
-			pds$f32.serialize_bytes(_0.value, output);
+			pds$f32be.serialize_bytes(_0.value, output);
 			return;
 		case "play_sound":
 			pds$ItemSoundHolder.serialize_bytes(_0.value, output);
@@ -75,7 +75,7 @@ export function deserialize_bytes(input: Input): Ty {
 	if (__tag === 3) {
 		return {
 			kind: "teleport_randomly",
-			value: pds$f32.deserialize_bytes(input),
+			value: pds$f32be.deserialize_bytes(input),
 		};
 	}
 	if (__tag === 4) {
@@ -99,7 +99,7 @@ export function size_of_bytes(_0: Ty): number {
 			return pds$varint.size_of_bytes(virtual_tag(_0));
 		case "teleport_randomly":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32.size_of_bytes(_0.value);
+				pds$f32be.size_of_bytes(_0.value);
 		case "play_sound":
 			return pds$varint.size_of_bytes(virtual_tag(_0)) +
 				pds$ItemSoundHolder.size_of_bytes(_0.value);

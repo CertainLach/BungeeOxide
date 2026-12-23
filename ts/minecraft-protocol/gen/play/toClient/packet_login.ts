@@ -2,14 +2,14 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "../../bool.ts";
-import * as pds$i32 from "../../i32.ts";
+import * as pds$i32be from "../../i32be.ts";
 import * as pds$string_array_inline_varint from "../../string_array_inline_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$play$toClient$SpawnInfo from "./SpawnInfo.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
-	entityId: pds$i32.Ty;
+	entityId: pds$i32be.Ty;
 	isHardcore: pds$bool.Ty;
 	worldNames: Array<string>;
 	maxPlayers: pds$varint.Ty;
@@ -23,7 +23,7 @@ export type Ty = {
 };
 
 export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32.serialize_bytes(_0.entityId, output);
+	pds$i32be.serialize_bytes(_0.entityId, output);
 	pds$bool.serialize_bytes(_0.isHardcore, output);
 	pds$string_array_inline_varint.serialize_bytes(_0.worldNames, output);
 	pds$varint.serialize_bytes(_0.maxPlayers, output);
@@ -37,7 +37,7 @@ export function serialize_bytes(_0: Ty, output: Output): void {
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$i32.deserialize_bytes(input);
+	const f_entityId = pds$i32be.deserialize_bytes(input);
 	const f_isHardcore = pds$bool.deserialize_bytes(input);
 	const f_worldNames = pds$string_array_inline_varint.deserialize_bytes(input);
 	const f_maxPlayers = pds$varint.deserialize_bytes(input);
@@ -64,7 +64,7 @@ export function deserialize_bytes(input: Input): Ty {
 }
 
 export function size_of_bytes(_0: Ty): number {
-	return pds$i32.size_of_bytes(_0.entityId) +
+	return pds$i32be.size_of_bytes(_0.entityId) +
 		pds$bool.size_of_bytes(_0.isHardcore) +
 		pds$string_array_inline_varint.size_of_bytes(_0.worldNames) +
 		pds$varint.size_of_bytes(_0.maxPlayers) +
