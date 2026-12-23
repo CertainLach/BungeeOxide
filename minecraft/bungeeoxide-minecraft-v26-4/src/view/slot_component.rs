@@ -112,7 +112,7 @@ pub enum SlotComponent<'i> {
 	Lock(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
 	ContainerLoot(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
 	BreakSound(::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolder<'i>),
-	Compostable(::bungeeoxide_minecraft_v26_3::view::ContextProviderHolder<'i>),
+	Compostable(::bungeeoxide_minecraft_v26_3::view::ResolvableInt<'i>),
 	CookingFuel(Box<super::SlotComponentCookingFuel<'i>>),
 	BrewingFuel(Box<super::SlotComponentBrewingFuel<'i>>),
 	MobVisibility(super::SlotComponentMobVisibility<'i>),
@@ -689,7 +689,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponent) -> Ty<'i> {
 			Ty::BreakSound(::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(__v))
 		}
 		super::super::SlotComponent::Compostable(__v) => {
-			Ty::Compostable(::bungeeoxide_minecraft_v26_3::view::context_provider_holder::view(__v))
+			Ty::Compostable(::bungeeoxide_minecraft_v26_3::view::resolvable_int::view(__v))
 		}
 		super::super::SlotComponent::CookingFuel(__v) => {
 			Ty::CookingFuel(Box::new(super::slot_component_cooking_fuel::view(__v)))
@@ -1042,7 +1042,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponent) -> Ty<'i> {
 			Ty::BreakSound(::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(__v))
 		}
 		super::super::SlotComponent::Compostable(__v) => {
-			Ty::Compostable(::bungeeoxide_minecraft_v26_3::view::context_provider_holder::view(__v))
+			Ty::Compostable(::bungeeoxide_minecraft_v26_3::view::resolvable_int::view(__v))
 		}
 		super::super::SlotComponent::CookingFuel(__v) => {
 			Ty::CookingFuel(Box::new(super::slot_component_cooking_fuel::view(__v)))
@@ -1348,7 +1348,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::serialize_bytes(__v, output)
 		}
 		Ty::Compostable(__v) => {
-			::bungeeoxide_minecraft_v26_3::view::context_provider_holder::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v26_3::view::resolvable_int::serialize_bytes(__v, output)
 		}
 		Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::serialize_bytes(__v, output),
 		Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::serialize_bytes(__v, output),
@@ -1696,7 +1696,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::deserialize_bytes(input)?,
 		)),
 		85_i32 => Ok(Ty::Compostable(
-			::bungeeoxide_minecraft_v26_3::view::context_provider_holder::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v26_3::view::resolvable_int::deserialize_bytes(input)?,
 		)),
 		86_i32 => Ok(Ty::CookingFuel(
 			Box::new(super::slot_component_cooking_fuel::deserialize_bytes(input)?),
@@ -1948,7 +1948,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 				::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::size_of_bytes(__v)
 			}
 			Ty::Compostable(__v) => {
-				::bungeeoxide_minecraft_v26_3::view::context_provider_holder::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v26_3::view::resolvable_int::size_of_bytes(__v)
 			}
 			Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::size_of_bytes(__v),
 			Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::size_of_bytes(__v),

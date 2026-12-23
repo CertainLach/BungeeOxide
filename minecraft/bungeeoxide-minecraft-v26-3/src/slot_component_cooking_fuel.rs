@@ -4,20 +4,20 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentCookingFuel {
-	pub burn_time: super::ContextProviderHolder,
-	pub speed_multiplier: super::ContextProviderHolder,
+	pub burn_time: super::ResolvableInt,
+	pub speed_multiplier: super::ResolvableFloat,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	super::context_provider_holder::serialize_bytes(&_0.burn_time, output)?;
-	super::context_provider_holder::serialize_bytes(&_0.speed_multiplier, output)?;
+	super::resolvable_int::serialize_bytes(&_0.burn_time, output)?;
+	super::resolvable_float::serialize_bytes(&_0.speed_multiplier, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_burnTime = super::context_provider_holder::deserialize_bytes(input)?;
-	let f_speedMultiplier = super::context_provider_holder::deserialize_bytes(input)?;
+	let f_burnTime = super::resolvable_int::deserialize_bytes(input)?;
+	let f_speedMultiplier = super::resolvable_float::deserialize_bytes(input)?;
 	Ok(Ty {
 		burn_time: f_burnTime,
 		speed_multiplier: f_speedMultiplier,
@@ -25,8 +25,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::context_provider_holder::size_of_bytes(&_0.burn_time)
-		+ super::context_provider_holder::size_of_bytes(&_0.speed_multiplier)
+	super::resolvable_int::size_of_bytes(&_0.burn_time)
+		+ super::resolvable_float::size_of_bytes(&_0.speed_multiplier)
 }
 
 pub use self::{

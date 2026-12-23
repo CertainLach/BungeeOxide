@@ -110,7 +110,7 @@ pub enum SlotComponent {
 	Lock(::bungeeoxide_minecraft_root::AnonymousNbt),
 	ContainerLoot(::bungeeoxide_minecraft_root::AnonymousNbt),
 	BreakSound(::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder),
-	Compostable(super::ContextProviderHolder),
+	Compostable(super::ResolvableInt),
 	CookingFuel(Box<super::SlotComponentCookingFuel>),
 	BrewingFuel(Box<super::SlotComponentBrewingFuel>),
 	MobVisibility(super::SlotComponentMobVisibility),
@@ -628,7 +628,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::BreakSound(__v) => {
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(__v, output)
 		}
-		Ty::Compostable(__v) => super::context_provider_holder::serialize_bytes(__v, output),
+		Ty::Compostable(__v) => super::resolvable_int::serialize_bytes(__v, output),
 		Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::serialize_bytes(__v, output),
 		Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::serialize_bytes(__v, output),
 		Ty::MobVisibility(__v) => {
@@ -961,7 +961,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		83_i32 => Ok(Ty::BreakSound(
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?,
 		)),
-		84_i32 => Ok(Ty::Compostable(super::context_provider_holder::deserialize_bytes(input)?)),
+		84_i32 => Ok(Ty::Compostable(super::resolvable_int::deserialize_bytes(input)?)),
 		85_i32 => Ok(Ty::CookingFuel(
 			Box::new(super::slot_component_cooking_fuel::deserialize_bytes(input)?),
 		)),
@@ -1194,7 +1194,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::BreakSound(__v) => {
 				::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(__v)
 			}
-			Ty::Compostable(__v) => super::context_provider_holder::size_of_bytes(__v),
+			Ty::Compostable(__v) => super::resolvable_int::size_of_bytes(__v),
 			Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::size_of_bytes(__v),
 			Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::size_of_bytes(__v),
 			Ty::MobVisibility(__v) => super::slot_component_mob_visibility::size_of_bytes(__v),

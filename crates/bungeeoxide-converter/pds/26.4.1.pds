@@ -168,10 +168,6 @@ def(ByteArray) => buffer(Count: varint);
 
 def(ContainerID) => varint;
 
-def(ContextProviderHolder) => registryEntryHolder(baseName: "id") {
-	field(key) => string;
-};
-
 def(DamageTypeData) => container {
 	field(msgId) => string;
 
@@ -1186,6 +1182,18 @@ def(RespawnData) => container {
 	field(pitch) => f32;
 };
 
+def(ResolvableFloat) => union(Tag: bool) {
+	variant(false, match: false) => string;
+
+	variant(true, match: true) => f32;
+};
+
+def(ResolvableInt) => union(Tag: bool) {
+	variant(false, match: false) => string;
+
+	variant(true, match: true) => i32;
+};
+
 def(ServerLinkType) => union(Tag: varint) {
 	variant(bug_report, match: 0);
 
@@ -1817,18 +1825,18 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(break_sound, match: 84) => ItemSoundHolder;
 
-	variant(compostable, match: 85) => ContextProviderHolder;
+	variant(compostable, match: 85) => ResolvableInt;
 
 	variant(cooking_fuel, match: 86) => container {
-		field(burnTime) => ContextProviderHolder;
+		field(burnTime) => ResolvableInt;
 
-		field(speedMultiplier) => ContextProviderHolder;
+		field(speedMultiplier) => ResolvableFloat;
 	};
 
 	variant(brewing_fuel, match: 87) => container {
-		field(uses) => ContextProviderHolder;
+		field(uses) => ResolvableInt;
 
-		field(speedMultiplier) => ContextProviderHolder;
+		field(speedMultiplier) => ResolvableFloat;
 	};
 
 	variant(mob_visibility, match: 88) => container {

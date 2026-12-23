@@ -4,20 +4,20 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentBrewingFuel<'i> {
-	pub uses: ::bungeeoxide_minecraft_v26_3::view::ContextProviderHolder<'i>,
-	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::ContextProviderHolder<'i>,
+	pub uses: ::bungeeoxide_minecraft_v26_3::view::ResolvableInt<'i>,
+	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::ResolvableFloat<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::SlotComponentBrewingFuel) -> Ty<'i> {
 	Ty {
-		uses: ::bungeeoxide_minecraft_v26_3::view::context_provider_holder::view(&_0.uses),
-		speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::context_provider_holder::view(&_0.speed_multiplier),
+		uses: ::bungeeoxide_minecraft_v26_3::view::resolvable_int::view(&_0.uses),
+		speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::resolvable_float::view(&_0.speed_multiplier),
 	}
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_v26_3::view::context_provider_holder::serialize_bytes(&_0.uses, output)?;
-	::bungeeoxide_minecraft_v26_3::view::context_provider_holder::serialize_bytes(
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::serialize_bytes(&_0.uses, output)?;
+	::bungeeoxide_minecraft_v26_3::view::resolvable_float::serialize_bytes(
 		&_0.speed_multiplier,
 		output,
 	)?;
@@ -26,10 +26,9 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_uses =
-		::bungeeoxide_minecraft_v26_3::view::context_provider_holder::deserialize_bytes(input)?;
+	let f_uses = ::bungeeoxide_minecraft_v26_3::view::resolvable_int::deserialize_bytes(input)?;
 	let f_speedMultiplier =
-		::bungeeoxide_minecraft_v26_3::view::context_provider_holder::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_v26_3::view::resolvable_float::deserialize_bytes(input)?;
 	Ok(Ty {
 		uses: f_uses,
 		speed_multiplier: f_speedMultiplier,
@@ -37,10 +36,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v26_3::view::context_provider_holder::size_of_bytes(&_0.uses)
-		+ ::bungeeoxide_minecraft_v26_3::view::context_provider_holder::size_of_bytes(
-			&_0.speed_multiplier,
-		)
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::size_of_bytes(&_0.uses)
+		+ ::bungeeoxide_minecraft_v26_3::view::resolvable_float::size_of_bytes(&_0.speed_multiplier)
 }
 
 pub use self::{

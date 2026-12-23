@@ -1,0 +1,108 @@
+[
+	{
+		"op": "add",
+		"path": "/types/ResolvableInt",
+		"value": [
+			"container",
+			[
+				{
+					"name": "isConstant",
+					"type": "bool"
+				},
+				{
+					"name": "value",
+					"type": [
+						"switch",
+						{
+							"compareTo": "isConstant",
+							"fields": {
+								"true": "i32",
+								"false": "string"
+							}
+						}
+					]
+				}
+			]
+		]
+	},
+	{
+		"op": "add",
+		"path": "/types/ResolvableFloat",
+		"value": [
+			"container",
+			[
+				{
+					"name": "isConstant",
+					"type": "bool"
+				},
+				{
+					"name": "value",
+					"type": [
+						"switch",
+						{
+							"compareTo": "isConstant",
+							"fields": {
+								"true": "f32",
+								"false": "string"
+							}
+						}
+					]
+				}
+			]
+		]
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/compostable/1/0/type",
+		"value": "ContextProviderHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/compostable/1/0/type",
+		"value": "ResolvableInt"
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/cooking_fuel/1/0/type",
+		"value": "ContextProviderHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/cooking_fuel/1/0/type",
+		"value": "ResolvableInt"
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/cooking_fuel/1/1/type",
+		"value": "ContextProviderHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/cooking_fuel/1/1/type",
+		"value": "ResolvableFloat"
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/brewing_fuel/1/0/type",
+		"value": "ContextProviderHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/brewing_fuel/1/0/type",
+		"value": "ResolvableInt"
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/brewing_fuel/1/1/type",
+		"value": "ContextProviderHolder"
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/brewing_fuel/1/1/type",
+		"value": "ResolvableFloat"
+	},
+	{
+		"op": "remove",
+		"path": "/types/ContextProviderHolder"
+	}
+]

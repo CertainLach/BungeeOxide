@@ -75,3 +75,24 @@ fn clicked_payloads_have_a_length() {
 		read!(v26_4::packet_common_custom_click_action, click);
 	}
 }
+
+#[test]
+fn fuel_and_compost_values_are_numbers_or_keys() {
+	let int = [1, 0, 0, 0, 7];
+	let float = [&[1][..], &1.5f32.to_be_bytes()].concat();
+	let key = [&[0, 3][..], b"a:b"].concat();
+	for (compostable, cooking, brewing) in [(84, 85, 86), (85, 86, 87)] {
+		for component in [
+			[&[compostable][..], &int].concat(),
+			[&[compostable][..], &key].concat(),
+			[&[cooking][..], &int, &float].concat(),
+			[&[cooking][..], &key, &key].concat(),
+			[&[brewing][..], &int, &float].concat(),
+		] {
+			match compostable {
+				84 => drop(read!(v26_3::slot_component, component)),
+				_ => drop(read!(v26_4::slot_component, component)),
+			}
+		}
+	}
+}

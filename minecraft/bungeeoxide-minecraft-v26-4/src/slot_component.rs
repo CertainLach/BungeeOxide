@@ -112,7 +112,7 @@ pub enum SlotComponent {
 	Lock(::bungeeoxide_minecraft_root::AnonymousNbt),
 	ContainerLoot(::bungeeoxide_minecraft_root::AnonymousNbt),
 	BreakSound(::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder),
-	Compostable(::bungeeoxide_minecraft_v26_3::ContextProviderHolder),
+	Compostable(::bungeeoxide_minecraft_v26_3::ResolvableInt),
 	CookingFuel(Box<super::SlotComponentCookingFuel>),
 	BrewingFuel(Box<super::SlotComponentBrewingFuel>),
 	MobVisibility(super::SlotComponentMobVisibility),
@@ -638,7 +638,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(__v, output)
 		}
 		Ty::Compostable(__v) => {
-			::bungeeoxide_minecraft_v26_3::context_provider_holder::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v26_3::resolvable_int::serialize_bytes(__v, output)
 		}
 		Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::serialize_bytes(__v, output),
 		Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::serialize_bytes(__v, output),
@@ -976,7 +976,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?,
 		)),
 		85_i32 => Ok(Ty::Compostable(
-			::bungeeoxide_minecraft_v26_3::context_provider_holder::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_v26_3::resolvable_int::deserialize_bytes(input)?,
 		)),
 		86_i32 => Ok(Ty::CookingFuel(
 			Box::new(super::slot_component_cooking_fuel::deserialize_bytes(input)?),
@@ -1212,7 +1212,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(__v)
 			}
 			Ty::Compostable(__v) => {
-				::bungeeoxide_minecraft_v26_3::context_provider_holder::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v26_3::resolvable_int::size_of_bytes(__v)
 			}
 			Ty::CookingFuel(__v) => super::slot_component_cooking_fuel::size_of_bytes(__v),
 			Ty::BrewingFuel(__v) => super::slot_component_brewing_fuel::size_of_bytes(__v),

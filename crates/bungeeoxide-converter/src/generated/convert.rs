@@ -67605,7 +67605,6 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v26_3::command_node_flags;
 	pub use ::bungeeoxide_minecraft::v26_3::command_node_redirect_node;
 	pub use ::bungeeoxide_minecraft::v26_3::configuration::to_client::packet as configuration_to_client_packet;
-	pub use ::bungeeoxide_minecraft::v26_3::context_provider_holder;
 	pub use ::bungeeoxide_minecraft::v26_3::data_component_matchers;
 	pub use ::bungeeoxide_minecraft::v26_3::data_component_matchers_partial_matchers_value as data_component_matchers_partial_matchers_items;
 	pub use ::bungeeoxide_minecraft::v26_3::data_component_matchers_partial_matchers_value_array_inline_varint as data_component_matchers_partial_matchers;
@@ -67731,6 +67730,8 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_window_click_changed_slots_value as play_to_server_packet_window_click_changed_slots_items;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_window_click_changed_slots_value_array_inline_varint as play_to_server_packet_window_click_changed_slots;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_float;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_int;
 	pub use ::bungeeoxide_minecraft::v26_3::slot;
 	pub use ::bungeeoxide_minecraft::v26_3::slot_array_inline_varint as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v26_3::slot_component;
@@ -68167,7 +68168,6 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v26_2::play::to_client::packet_teams_mode_change_flags as play_to_client_packet_teams_mode_change_flags;
 	pub use ::bungeeoxide_minecraft::v26_2::play::to_client::packet_teams_mode_change_name_tag_visibility as play_to_client_packet_teams_mode_change_name_tag_visibility;
 	pub use ::bungeeoxide_minecraft::v26_3::armor_trim_material;
-	pub use ::bungeeoxide_minecraft::v26_3::context_provider_holder;
 	pub use ::bungeeoxide_minecraft::v26_3::instrument_data;
 	pub use ::bungeeoxide_minecraft::v26_3::item_consume_effect;
 	pub use ::bungeeoxide_minecraft::v26_3::item_consume_effect_apply_effects;
@@ -68181,6 +68181,8 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_client::packet_update_light as play_to_client_packet_update_light;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_teleport_confirm as play_to_server_packet_teleport_confirm;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_update_sign as play_to_server_packet_update_sign;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_float;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_int;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_biomes;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_section;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_section_states;
@@ -68818,7 +68820,6 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v26_2::play::to_client::packet_teams_mode_change_flags as play_to_client_packet_teams_mode_change_flags;
 	pub use ::bungeeoxide_minecraft::v26_2::play::to_client::packet_teams_mode_change_name_tag_visibility as play_to_client_packet_teams_mode_change_name_tag_visibility;
 	pub use ::bungeeoxide_minecraft::v26_3::armor_trim_material;
-	pub use ::bungeeoxide_minecraft::v26_3::context_provider_holder;
 	pub use ::bungeeoxide_minecraft::v26_3::instrument_data;
 	pub use ::bungeeoxide_minecraft::v26_3::item_consume_effect;
 	pub use ::bungeeoxide_minecraft::v26_3::item_consume_effect_apply_effects;
@@ -68832,6 +68833,8 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_client::packet_update_light as play_to_client_packet_update_light;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_teleport_confirm as play_to_server_packet_teleport_confirm;
 	pub use ::bungeeoxide_minecraft::v26_3::play::to_server::packet_update_sign as play_to_server_packet_update_sign;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_float;
+	pub use ::bungeeoxide_minecraft::v26_3::resolvable_int;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_biomes;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_section;
 	pub use ::bungeeoxide_minecraft::v26_4::chunk_section_states;

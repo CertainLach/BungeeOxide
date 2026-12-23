@@ -1,4 +1,5 @@
-+ ContextProviderHolder
++ ResolvableFloat
++ ResolvableInt
 + configuration::toClient::packet_post_effects
 + play::toClient::packet_add_transient_block
 + play::toClient::packet_post_effects

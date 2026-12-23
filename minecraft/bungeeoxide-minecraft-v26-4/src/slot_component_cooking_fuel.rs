@@ -4,25 +4,21 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentCookingFuel {
-	pub burn_time: ::bungeeoxide_minecraft_v26_3::ContextProviderHolder,
-	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::ContextProviderHolder,
+	pub burn_time: ::bungeeoxide_minecraft_v26_3::ResolvableInt,
+	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::ResolvableFloat,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_v26_3::context_provider_holder::serialize_bytes(&_0.burn_time, output)?;
-	::bungeeoxide_minecraft_v26_3::context_provider_holder::serialize_bytes(
-		&_0.speed_multiplier,
-		output,
-	)?;
+	::bungeeoxide_minecraft_v26_3::resolvable_int::serialize_bytes(&_0.burn_time, output)?;
+	::bungeeoxide_minecraft_v26_3::resolvable_float::serialize_bytes(&_0.speed_multiplier, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_burnTime =
-		::bungeeoxide_minecraft_v26_3::context_provider_holder::deserialize_bytes(input)?;
+	let f_burnTime = ::bungeeoxide_minecraft_v26_3::resolvable_int::deserialize_bytes(input)?;
 	let f_speedMultiplier =
-		::bungeeoxide_minecraft_v26_3::context_provider_holder::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_v26_3::resolvable_float::deserialize_bytes(input)?;
 	Ok(Ty {
 		burn_time: f_burnTime,
 		speed_multiplier: f_speedMultiplier,
@@ -30,8 +26,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v26_3::context_provider_holder::size_of_bytes(&_0.burn_time)
-		+ ::bungeeoxide_minecraft_v26_3::context_provider_holder::size_of_bytes(&_0.speed_multiplier)
+	::bungeeoxide_minecraft_v26_3::resolvable_int::size_of_bytes(&_0.burn_time)
+		+ ::bungeeoxide_minecraft_v26_3::resolvable_float::size_of_bytes(&_0.speed_multiplier)
 }
 
 pub use self::{
