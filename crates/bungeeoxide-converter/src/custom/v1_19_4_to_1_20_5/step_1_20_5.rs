@@ -981,6 +981,22 @@ pub fn trails_attribute_key_1_20_3_to_1_20_5(
 	items::attribute(&src.name).ok_or(Error::Dropped)
 }
 
+const ATTRIBUTES_1_20_3: &[&str] = &[
+	"generic.armor",
+	"generic.armor_toughness",
+	"generic.attack_damage",
+	"generic.attack_knockback",
+	"generic.attack_speed",
+	"generic.flying_speed",
+	"generic.follow_range",
+	"generic.knockback_resistance",
+	"generic.luck",
+	"generic.max_absorption",
+	"generic.max_health",
+	"generic.movement_speed",
+	"zombie.spawn_reinforcements",
+];
+
 pub fn trails_attribute_name_1_20_5_to_1_20_3(
 	src: &new::play_to_client_packet_entity_update_attributes_properties_items::Ty,
 	_cx: &mut Session,
@@ -988,6 +1004,11 @@ pub fn trails_attribute_name_1_20_5_to_1_20_3(
 	let name = RegistryKey::Attribute
 		.wire_name(NEW, src.key.0 as u32)
 		.ok_or(Error::Dropped)?;
+	let name = match name {
+		"generic.jump_strength" => "horse.jump_strength",
+		name if ATTRIBUTES_1_20_3.contains(&name) => name,
+		_ => return Err(Error::Dropped),
+	};
 	Ok(format!("minecraft:{name}"))
 }
 

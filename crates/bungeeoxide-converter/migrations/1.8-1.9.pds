@@ -6,7 +6,8 @@ namespace(play) {
 			converted(attach_entity, up: custom(attach_entity_1_9), down: (entityId: ./entityId, vehicleId: ./vehicleId, leash: true));
 			removed(update_entity_nbt, up: drop);
 			removed(set_compression, up: drop);
-			renamed(update_attributes, to: entity_update_attributes);
+			removed(update_attributes, up: (entity_update_attributes: (entityId: ./entityId, properties: for(./properties) { $p => (key: ./$p/key, value: ./$p/value, modifiers: for(./$p/modifiers) { $m => (uuid: ./$m/uuid, amount: ./$m/amount, operation: ./$m/operation); }); })));
+			added(entity_update_attributes, down: custom(legacy_down_attributes_1_8));
 			renamed(scoreboard_team, to: teams);
 			added(boss_bar, down: drop);
 			added(set_cooldown, down: drop);

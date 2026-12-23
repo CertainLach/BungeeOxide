@@ -1,6 +1,6 @@
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_12_2, v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3,
+	Root, Version, convert, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 
@@ -74,6 +74,35 @@ fn clients_of_1_16_get_every_tag_from_servers_without_tags() {
 			);
 		}
 	}
+}
+
+#[test]
+fn attributes_newer_than_1_15_are_left_out() {
+	use v1_16::play_to_client_packet_entity_update_attributes as packet;
+	use v1_16::play_to_client_packet_entity_update_attributes_properties_items as property;
+	let names = [
+		"minecraft:generic.max_health",
+		"minecraft:generic.scale",
+		"minecraft:generic.armor",
+		"minecraft:horse.jump_strength",
+		"minecraft:player.block_interaction_range",
+	];
+	let attributes = v1_16::play_to_client_packet::Ty::EntityUpdateAttributes(packet::Ty {
+		entity_id: 7,
+		properties: names
+			.map(|key| property::Ty {
+				key: key.to_owned(),
+				value: 1.0,
+				modifiers: vec![],
+			})
+			.into(),
+	});
+	let out = run!(PlayToClient, v1_16 V1_16 => v1_15_2 V1_15_2, play_to_client_packet, attributes, &mut Session::new());
+	let [v1_15_2::play_to_client_packet::Ty::EntityUpdateAttributes(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let keys: Vec<&str> = p.properties.iter().map(|p| p.key.as_str()).collect();
+	assert_eq!(keys, ["generic.maxHealth", "generic.armor"]);
 }
 
 macro_rules! commands {

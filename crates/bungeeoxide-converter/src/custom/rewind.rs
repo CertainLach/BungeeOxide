@@ -9,6 +9,7 @@ pub use sounds::*;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 use crate::custom::ids::LegacyItemId;
+use crate::custom::v1_21_4_to_26_1::util::recode;
 use crate::generated::convert::{
 	RegistryKey, Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
@@ -562,6 +563,23 @@ pub fn legacy_down_open_window_1_8(
 
 fn slot_down_1_8(s: Slot) -> Slot {
 	items::down(Version::V1_8, Version::V1_9, s, meta::mob_1_8)
+}
+
+pub fn legacy_down_attributes_1_8(
+	mut p: v1_9::play_to_client_packet_entity_update_attributes::Ty,
+	cx: &mut Session,
+) -> Result<Vec<C8>> {
+	let horse = kind(cx, Version::V1_9, p.entity_id) == Kind::Mob(100);
+	p.properties.retain(|a| match a.key.as_str() {
+		"generic.maxHealth" | "generic.movementSpeed" | "generic.knockbackResistance" => true,
+		"horse.jumpStrength" => horse,
+		_ => false,
+	});
+	Ok(vec![C8::UpdateAttributes(recode(
+		&p,
+		v1_9::play_to_client_packet_entity_update_attributes::serialize,
+		v1_8::play_to_client_packet_update_attributes::deserialize,
+	)?)])
 }
 
 pub fn legacy_down_window_items_1_8(

@@ -14,6 +14,16 @@ use bungeeoxide_pds_natives::{pack, unpack};
 const FROM: Version = Version::V1_15_2;
 const TO: Version = Version::V1_16;
 
+const HORSES: &[&str] = &[
+	"donkey",
+	"horse",
+	"llama",
+	"mule",
+	"skeleton_horse",
+	"trader_llama",
+	"zombie_horse",
+];
+
 const ATTRIBUTES: &[(&str, &str)] = &[
 	("generic.maxHealth", "minecraft:generic.max_health"),
 	(
@@ -705,8 +715,6 @@ pub fn nether_craft_progress_bar_1_15_2(
 	Ok(enchantment_hint(v, TO, FROM))
 }
 
-const TRACKED_ATTRIBUTES: usize = 1024;
-
 type Attributes = new::play_to_client_packet_entity_update_attributes::Ty;
 
 pub fn nether_entity_update_attributes_1_16(
@@ -728,16 +736,19 @@ pub fn nether_entity_update_attributes_1_15_2(
 	mut v: Attributes,
 	cx: &mut Session,
 ) -> Result<Attributes> {
+	let horse = HORSES.contains(&kind_of(cx, TO, v.entity_id).name);
 	for p in &mut v.properties {
 		p.key = attribute_down(&p.key);
 	}
+	v.properties.retain(|p| match p.key.as_str() {
+		"horse.jumpStrength" => horse,
+		"generic.armor" | "generic.luck" => true,
+		key => ATTRIBUTES.iter().any(|(old, _)| *old == key),
+	});
 	let state = cx.state::<Client15>();
 	if v.entity_id == state.entity {
 		for p in &v.properties {
-			if state.attributes.len() < TRACKED_ATTRIBUTES || state.attributes.contains_key(&p.key)
-			{
-				state.attributes.insert(p.key.clone(), p.clone());
-			}
+			state.attributes.insert(p.key.clone(), p.clone());
 		}
 	}
 	Ok(v)
@@ -848,9 +859,9 @@ mod tests {
 
 	#[test]
 	fn tracked_attributes_are_bounded() {
-		let attribute = |n: usize, value| {
+		let attribute = |name: &str, value| {
 			new::play_to_client_packet_entity_update_attributes_properties_items::Ty {
-				key: format!("minecraft:a{n}"),
+				key: format!("minecraft:{name}"),
 				value,
 				modifiers: vec![],
 			}
@@ -864,10 +875,13 @@ mod tests {
 			};
 			nether_entity_update_attributes_1_15_2(p, &mut cx).unwrap();
 			let tracked = &cx.state::<Client15>().attributes;
-			(tracked.len(), tracked["a0"].value)
+			(tracked.len(), tracked["generic.armor"].value)
 		};
-		let all = (0..2 * TRACKED_ATTRIBUTES).map(|n| attribute(n, 1.0));
-		assert_eq!(update(all.collect()), (TRACKED_ATTRIBUTES, 1.0));
-		assert_eq!(update(vec![attribute(0, 2.0)]), (TRACKED_ATTRIBUTES, 2.0));
+		let mut all: Vec<_> = (0..2000)
+			.map(|n| attribute(&format!("a{n}"), 1.0))
+			.collect();
+		all.push(attribute("generic.armor", 1.0));
+		assert_eq!(update(all), (1, 1.0));
+		assert_eq!(update(vec![attribute("generic.armor", 2.0)]), (1, 2.0));
 	}
 }

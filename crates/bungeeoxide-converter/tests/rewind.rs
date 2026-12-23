@@ -103,6 +103,46 @@ fn keep_alive_ids_survive_the_round_trip() {
 }
 
 #[test]
+fn attributes_an_entity_lacks_in_1_8_are_left_out() {
+	use v1_8::play_to_client_packet_update_attributes as old;
+	use v1_12_2::play_to_client_packet_entity_update_attributes as new;
+	use v1_12_2::play_to_client_packet_entity_update_attributes_properties_items as property;
+	let mut cx = Session::new();
+	down(mob(8, 100, vec![]), &mut cx);
+	let mut names = |entity_id| {
+		let properties = [
+			"generic.maxHealth",
+			"generic.armor",
+			"generic.attackSpeed",
+			"horse.jumpStrength",
+			"generic.movementSpeed",
+		]
+		.map(|key| property::Ty {
+			key: key.into(),
+			value: 1.0,
+			modifiers: vec![],
+		});
+		let packet = C12::EntityUpdateAttributes(new::Ty {
+			entity_id,
+			properties: properties.into(),
+		});
+		let C8::UpdateAttributes(old::Ty { properties, .. }) = one(down(packet, &mut cx)) else {
+			panic!()
+		};
+		properties.into_iter().map(|p| p.key).collect::<Vec<_>>()
+	};
+	assert_eq!(names(7), ["generic.maxHealth", "generic.movementSpeed"]);
+	assert_eq!(
+		names(8),
+		[
+			"generic.maxHealth",
+			"horse.jumpStrength",
+			"generic.movementSpeed"
+		]
+	);
+}
+
+#[test]
 fn new_mobs_spawn_as_old_mobs_with_valid_metadata() {
 	let mut cx = Session::new();
 	let husk = mob(
