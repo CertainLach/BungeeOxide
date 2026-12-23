@@ -3,10 +3,10 @@ use std::collections::BTreeMap;
 
 use ::bungeeoxide_nbt::{CompoundExt, Entry, Payload};
 
-use super::chunk::{self, F1_16, F1_16_2};
 use super::meta::{self, Meta, Slot};
 use super::tag_data::NEW_TAGS_1_16_2;
 use super::*;
+use crate::custom::sections::remapped_16;
 use crate::generated::convert::{v1_16 as t16, v1_16_1 as old, v1_16_2 as new};
 use crate::pds::convert::Result;
 use crate::session::Session;
@@ -192,7 +192,6 @@ pub fn nether_map_chunk_up_1_16_2(
 	_cx: &mut Session,
 ) -> Result<new::play_to_client_packet_map_chunk::Ty> {
 	use new::play_to_client_packet_map_chunk_biomes::Ty as B;
-	let present = (v.bit_map as u32).count_ones() as usize;
 	Ok(new::play_to_client_packet_map_chunk::Ty {
 		x: v.x,
 		z: v.z,
@@ -202,7 +201,7 @@ pub fn nether_map_chunk_up_1_16_2(
 			old::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b.to_vec()),
 			old::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
-		chunk_data: chunk::convert_sections(&v.chunk_data, present, F1_16, F1_16_2)?,
+		chunk_data: remapped_16(Version::V1_16_1, Version::V1_16_2, v.chunk_data),
 		block_entities: v.block_entities,
 	})
 }
@@ -220,7 +219,6 @@ pub fn nether_map_chunk_1_16_1(
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_map_chunk::Ty> {
 	use old::play_to_client_packet_map_chunk_biomes::Ty as B;
-	let present = (v.bit_map as u32).count_ones() as usize;
 	let full = matches!(
 		v.biomes,
 		new::play_to_client_packet_map_chunk_biomes::Ty::True(_)
@@ -242,7 +240,7 @@ pub fn nether_map_chunk_1_16_1(
 			}
 			new::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
-		chunk_data: chunk::convert_sections(&v.chunk_data, present, F1_16_2, F1_16)?,
+		chunk_data: remapped_16(Version::V1_16_2, Version::V1_16_1, v.chunk_data),
 		block_entities: v.block_entities,
 	})
 }

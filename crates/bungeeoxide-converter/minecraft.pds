@@ -616,7 +616,7 @@ package(v26_4_1) {
 };
 
 package(convert) {
-	migrations(virtual: true) {
+	migrations {
 		version(v1_0_1, name: "1.0.1");
 
 		version(v1_1, name: "1.1") {

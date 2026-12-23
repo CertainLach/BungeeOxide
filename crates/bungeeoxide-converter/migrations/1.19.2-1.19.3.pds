@@ -110,8 +110,6 @@ namespace(play) {
 			hooked(dimension, up: custom(caves_track_dimension_key), down: custom(caves_track_dimension_key));
 		};
 
-		updated(packet_map_chunk, up: custom(caves_map_chunk_1_19_3), down: custom(caves_map_chunk_down_1_19_2));
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(caves_section_records_1_19_3), down: custom(caves_section_records_down_1_19_2));
 		};

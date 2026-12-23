@@ -53,7 +53,7 @@ impl Shape {
 			+ if self.full { BIOMES } else { 0 }
 	}
 
-	fn check(&self, data: &[u8]) -> Result<()> {
+	pub fn check(&self, data: &[u8]) -> Result<()> {
 		if self.sections() == 0 {
 			return Ok(());
 		}
@@ -68,7 +68,7 @@ impl Shape {
 	}
 }
 
-fn nibble(arr: &[u8], i: usize) -> u8 {
+pub fn nibble(arr: &[u8], i: usize) -> u8 {
 	arr[i / 2] >> ((i & 1) * 4) & 15
 }
 

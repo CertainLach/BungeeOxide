@@ -66,8 +66,6 @@ namespace(play) {
 			converted(dimension, up: custom(caves_respawn_dimension_1_19), down: custom(caves_respawn_dimension_down_1_18_2));
 		};
 
-		updated(packet_map_chunk, up: custom(caves_map_chunk_1_19), down: custom(caves_map_chunk_down_1_18_2));
-
 		updated(packet_entity_metadata) {
 			converted(metadata, up: custom(caves_metadata_1_19));
 		};

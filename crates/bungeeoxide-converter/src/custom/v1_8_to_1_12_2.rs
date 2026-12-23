@@ -1,6 +1,8 @@
+use super::sections::LegacyState;
 use crate::generated::convert::{v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::session::{Kind, Session};
+use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, Paletted, SectionLight};
 
 type Meta8 = v1_8::entity_metadata_item::Ty;
 type Meta9 = v1_9::entity_metadata_item::Ty;
@@ -239,18 +241,12 @@ const BLOCKS: usize = 4096;
 const LIGHT: usize = 2048;
 const BIOMES: usize = 256;
 
-fn write_varint(out: &mut Vec<u8>, mut v: u32) {
-	loop {
-		if v & !0x7f == 0 {
-			out.push(v as u8);
-			return;
-		}
-		out.push((v as u8 & 0x7f) | 0x80);
-		v >>= 7;
-	}
-}
-
-fn sections_1_9(bitmap: u16, sky: bool, full: bool, data: &[u8]) -> Result<Vec<u8>> {
+fn sections_1_9(
+	bitmap: u16,
+	sky: bool,
+	full: bool,
+	data: &[u8],
+) -> Result<ChunkColumn<LegacyState>> {
 	let n = bitmap.count_ones() as usize;
 	let need =
 		n * (BLOCKS * 2 + LIGHT + if sky { LIGHT } else { 0 }) + if full { BIOMES } else { 0 };
@@ -263,60 +259,27 @@ fn sections_1_9(bitmap: u16, sky: bool, full: bool, data: &[u8]) -> Result<Vec<u
 	let (blocks, rest) = data.split_at(n * BLOCKS * 2);
 	let (block_light, rest) = rest.split_at(n * LIGHT);
 	let (sky_light, rest) = rest.split_at(if sky { n * LIGHT } else { 0 });
-	let mut out = Vec::with_capacity(n * (6700 + 2 * LIGHT) + BIOMES);
-	for s in 0..n {
-		let states: Vec<u64> = (0..BLOCKS)
-			.map(|i| {
+	let sections = (0..n)
+		.map(|s| {
+			let state = |i: usize| {
 				let at = (s * BLOCKS + i) * 2;
-				u16::from_le_bytes([blocks[at], blocks[at + 1]]) as u64 & 0x1fff
-			})
-			.collect();
-		let mut palette: Vec<u64> = Vec::new();
-		for state in &states {
-			if palette.len() <= 256 && !palette.contains(state) {
-				palette.push(*state);
-			}
-		}
-		let (bits, values): (usize, Vec<u64>) = if palette.len() <= 256 {
-			let bits = (usize::BITS - (palette.len() - 1).leading_zeros()).max(4) as usize;
-			let index = |v: &u64| {
-				palette
-					.iter()
-					.position(|p| p == v)
-					.expect("state in palette") as u64
+				u16::from_le_bytes([blocks[at], blocks[at + 1]]) as u32 & 0x1fff
 			};
-			(bits, states.iter().map(index).collect())
-		} else {
-			palette.clear();
-			(13, states)
-		};
-		let mut longs = vec![0u64; (BLOCKS * bits).div_ceil(64)];
-		for (i, value) in values.into_iter().enumerate() {
-			let bit = i * bits;
-			let (word, off) = (bit / 64, bit % 64);
-			longs[word] |= value << off;
-			if off + bits > 64 {
-				longs[word + 1] |= value >> (64 - off);
+			let light = |data: &[u8]| data[s * LIGHT..(s + 1) * LIGHT].to_vec();
+			ColumnSection {
+				count: 0,
+				states: Paletted::from_ids((0..BLOCKS).map(state), |s| LegacyState(s as i32)),
+				light: Some(SectionLight {
+					block: light(block_light),
+					sky: sky.then(|| light(sky_light)),
+				}),
 			}
-		}
-		out.push(bits as u8);
-		write_varint(&mut out, palette.len() as u32);
-		for p in &palette {
-			write_varint(&mut out, *p as u32);
-		}
-		write_varint(&mut out, longs.len() as u32);
-		for l in longs {
-			out.extend_from_slice(&l.to_be_bytes());
-		}
-		out.extend_from_slice(&block_light[s * LIGHT..(s + 1) * LIGHT]);
-		if sky {
-			out.extend_from_slice(&sky_light[s * LIGHT..(s + 1) * LIGHT]);
-		}
-	}
-	if full {
-		out.extend_from_slice(&rest[..BIOMES]);
-	}
-	Ok(out)
+		})
+		.collect();
+	Ok(ChunkColumn {
+		sections,
+		biomes: full.then(|| rest[..BIOMES].iter().map(|b| *b as i32).collect()),
+	})
 }
 
 fn column_size(bitmap: u16, sky: bool, full: bool) -> usize {

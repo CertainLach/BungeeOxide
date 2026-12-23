@@ -205,10 +205,6 @@ namespace(play) {
 			converted(records, up: custom(tricky_multi_block_1_21_3), down: custom(tricky_multi_block_down_1_21_1));
 		};
 
-		updated(packet_map_chunk) {
-			converted(chunkData, down: custom(tricky_chunk_down_1_21_1));
-		};
-
 		updated(packet_respawn) {
 			converted(copyMetadata, up: custom(tricky_respawn_1_21_3));
 		};

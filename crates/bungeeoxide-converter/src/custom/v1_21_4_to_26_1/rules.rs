@@ -38,7 +38,7 @@ macro_rules! items {
 macro_rules! blocks {
 	($a:ident => $b:ident, $from:path => $to:path {
 		multi_block: $multi_block:ident,
-		world_event: $world_event:ident, chunk: $chunk:ident, tool: $tool:ident, predicate: $predicate:ident,
+		world_event: $world_event:ident, tool: $tool:ident, predicate: $predicate:ident,
 	}) => {
 		pub fn $multi_block(
 			v: &$a::play_to_client_packet_multi_block_change::Ty,
@@ -61,13 +61,6 @@ macro_rules! blocks {
 				2001 | 2014 | 3008 => super::remap::state($from, $to, v.data),
 				_ => Ok(v.data),
 			}
-		}
-
-		pub fn $chunk(
-			v: &$a::play_to_client_packet_map_chunk::Ty,
-			cx: &mut crate::Session,
-		) -> crate::pds::convert::Result<Vec<u8>> {
-			super::chunk::step($from, $to, &v.chunk_data, super::world::biomes(cx, $from))
 		}
 
 		pub fn $tool(

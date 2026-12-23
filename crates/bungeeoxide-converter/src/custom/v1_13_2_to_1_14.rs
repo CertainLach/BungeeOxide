@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
+use super::sections::{ids, light_arrays, present, remap, signed, states};
 use crate::custom::ids::{EntityType, ItemId, SoundId};
 use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -9,6 +10,7 @@ use crate::pds_native::{pds_bool, pds_i32, pds_u8, pds_varint};
 use crate::registry;
 use crate::session::Session;
 use bungeeoxide_nbt::{CompoundExt, Entry as Nbt, Payload as Tag};
+use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection, SectionLight, pack};
 
 type Client13 = v1_13_2::play_to_client_packet::Ty;
 type Client14 = v1_14::play_to_client_packet::Ty;
@@ -25,7 +27,6 @@ const OLD: Version = Version::V1_13_2;
 const NEW: Version = Version::V1_14;
 const CUSTOM_STATISTICS: i32 = 58;
 pub(super) const VIEW_DISTANCE: i32 = 64;
-const GLOBAL_BITS: usize = 14;
 const FULL_LIGHT: [u8; 2048] = [0xff; 2048];
 
 pub(super) fn state(from: Version, to: Version, id: i32) -> i32 {
@@ -218,42 +219,6 @@ pub fn village_slot_1_13_2(v: Slot, _cx: &mut Session) -> Result<Slot> {
 	Ok(slot13(v))
 }
 
-pub(super) struct Bytes<'a> {
-	data: &'a [u8],
-	at: usize,
-}
-
-impl<'a> Bytes<'a> {
-	pub(super) fn new(data: &'a [u8]) -> Self {
-		Self { data, at: 0 }
-	}
-
-	pub(super) fn take(&mut self, n: usize) -> Result<&'a [u8]> {
-		let out = self
-			.data
-			.get(self.at..self.at.saturating_add(n))
-			.ok_or_else(|| Error::Unconvertible("chunk data ends early".into()))?;
-		self.at += n;
-		Ok(out)
-	}
-
-	pub(super) fn varint(&mut self) -> Result<i32> {
-		let mut v = 0u32;
-		for shift in (0..35).step_by(7) {
-			let b = self.take(1)?[0];
-			v |= ((b & 0x7f) as u32) << shift;
-			if b & 0x80 == 0 {
-				return Ok(v as i32);
-			}
-		}
-		unconvertible("varint is too long")
-	}
-
-	pub(super) fn rest(&self) -> &'a [u8] {
-		&self.data[self.at..]
-	}
-}
-
 pub(super) fn put_varint(out: &mut Vec<u8>, v: i32) {
 	let mut v = v as u32;
 	while v >= 0x80 {
@@ -261,86 +226,6 @@ pub(super) fn put_varint(out: &mut Vec<u8>, v: i32) {
 		v >>= 7;
 	}
 	out.push(v as u8);
-}
-
-pub(super) fn read_states(r: &mut Bytes) -> Result<Vec<u32>> {
-	let bits = r.take(1)?[0] as usize;
-	let palette = if bits <= 8 {
-		let n = r.varint()?;
-		(0..n)
-			.map(|_| r.varint().map(|v| v as u32))
-			.collect::<Result<Vec<_>>>()?
-	} else {
-		Vec::new()
-	};
-	let bits = match bits {
-		0..=4 => 4,
-		5..=8 => bits,
-		_ => GLOBAL_BITS,
-	};
-	let n = r.varint()? as usize;
-	if n != 64 * bits {
-		return unconvertible(format!("a section has {n} longs for {bits} bits"));
-	}
-	let longs: Vec<u64> = r
-		.take(n * 8)?
-		.chunks_exact(8)
-		.map(|c| u64::from_be_bytes(c.try_into().expect("8 bytes")))
-		.collect();
-	let mask = (1u64 << bits) - 1;
-	(0..4096)
-		.map(|i| {
-			let (word, off) = (i * bits / 64, i * bits % 64);
-			let mut v = longs[word] >> off;
-			if off + bits > 64 {
-				v |= longs[word + 1] << (64 - off);
-			}
-			let v = (v & mask) as u32;
-			match palette.is_empty() {
-				true => Ok(v),
-				false => palette
-					.get(v as usize)
-					.copied()
-					.ok_or_else(|| Error::Unconvertible(format!("palette index {v} out of range"))),
-			}
-		})
-		.collect()
-}
-
-pub(super) fn write_states(out: &mut Vec<u8>, states: &[u32]) {
-	let mut palette = Vec::new();
-	let mut index = HashMap::new();
-	for s in states {
-		index.entry(*s).or_insert_with(|| {
-			palette.push(*s);
-			palette.len() as u64 - 1
-		});
-	}
-	let local = palette.len() <= 256;
-	let bits = match local {
-		true => (usize::BITS - (palette.len() - 1).leading_zeros()).max(4) as usize,
-		false => GLOBAL_BITS,
-	};
-	out.push(bits as u8);
-	if local {
-		put_varint(out, palette.len() as i32);
-		for p in &palette {
-			put_varint(out, *p as i32);
-		}
-	}
-	let mut longs = vec![0u64; 64 * bits];
-	for (i, s) in states.iter().enumerate() {
-		let v = if local { index[s] } else { *s as u64 };
-		let (word, off) = (i * bits / 64, i * bits % 64);
-		longs[word] |= v << off;
-		if off + bits > 64 {
-			longs[word + 1] |= v >> (64 - off);
-		}
-	}
-	put_varint(out, longs.len() as i32);
-	for l in longs {
-		out.extend(l.to_be_bytes());
-	}
 }
 
 fn nibble(a: &[u8], i: usize) -> u8 {
@@ -463,47 +348,11 @@ fn flag(s: u32) -> u8 {
 		.unwrap_or(SOLID | MOTION)
 }
 
-pub struct VillageSection {
-	pub y: usize,
-	pub states: Vec<u32>,
-	pub block: Vec<u8>,
-	pub sky: Option<Vec<u8>>,
-}
-
-fn sections_1_13_2(
-	data: &[u8],
-	bitmap: i32,
-	full: bool,
-	sky: bool,
-) -> Result<(Vec<VillageSection>, Vec<u8>)> {
-	let mut r = Bytes::new(data);
-	let mut out = Vec::new();
-	for y in (0..16).filter(|y| bitmap & 1 << y != 0) {
-		let states = read_states(&mut r)?;
-		let block = r.take(2048)?.to_vec();
-		let sky = match sky {
-			true => Some(r.take(2048)?.to_vec()),
-			false => None,
-		};
-		out.push(VillageSection {
-			y,
-			states,
-			block,
-			sky,
-		});
-	}
-	let biomes = if full {
-		r.take(1024)?.to_vec()
-	} else {
-		Vec::new()
-	};
-	if !r.rest().is_empty() {
-		return unconvertible(format!(
-			"{} bytes follow the chunk sections",
-			r.rest().len()
-		));
-	}
-	Ok((out, biomes))
+struct VillageSection {
+	y: usize,
+	states: Vec<u32>,
+	block: Vec<u8>,
+	sky: Option<Vec<u8>>,
 }
 
 const FACES: [(i32, i32, i32); 6] = [
@@ -632,16 +481,7 @@ fn light_1_14(
 }
 
 pub(super) fn pack_heights(h: &[i64; 256]) -> Vec<i64> {
-	let mut longs = vec![0u64; 36];
-	for (i, v) in h.iter().enumerate() {
-		let (v, bit) = (*v as u64 & 0x1ff, i * 9);
-		let (word, off) = (bit / 64, bit % 64);
-		longs[word] |= v << off;
-		if off + 9 > 64 {
-			longs[word + 1] |= v >> (64 - off);
-		}
-	}
-	longs.into_iter().map(|l| l as i64).collect()
+	signed(pack(h.iter().map(|v| *v as u32), 9, true))
 }
 
 fn heightmaps(full: bool, motion: &[i64; 256], surface: &[i64; 256]) -> Nbt {
@@ -1499,29 +1339,30 @@ pub fn village_vehicle_move_1_13_2(
 	Ok(p)
 }
 
-pub struct VillageColumn {
-	pub sections: Vec<VillageSection>,
-	pub counts: Vec<i16>,
-	pub heightmaps: Nbt,
-	pub light: v1_14::play_to_client_packet_update_light::Ty,
-	pub before: Vec<Client14>,
-}
-
-pub fn village_column_1_14(
+pub fn village_map_chunk_1_14(
+	p: v1_13_2::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
-	x: i32,
-	z: i32,
-	full: bool,
-	mut sections: Vec<VillageSection>,
-) -> Result<VillageColumn> {
-	let table = registry::state_table(OLD, NEW)
-		.ok_or_else(|| Error::Unconvertible("no 1.13.2 -> 1.14 block states".into()))?;
+) -> Result<Vec<Client14>> {
 	let (mut surface, mut motion) = ([0i64; 256], [0i64; 256]);
-	let mut counts = Vec::with_capacity(sections.len());
-	for sec in &mut sections {
+	let mut counts = Vec::with_capacity(p.chunk_data.sections.len());
+	let mut sections: Vec<VillageSection> = present(p.bit_map, p.chunk_data.sections.len())?
+		.zip(p.chunk_data.sections)
+		.map(|(y, s)| {
+			let light = s.light.unwrap_or_else(|| SectionLight {
+				block: vec![0; 2048],
+				sky: None,
+			});
+			VillageSection {
+				y,
+				states: ids(&remap(OLD, NEW, s.states)),
+				block: light.block,
+				sky: light.sky,
+			}
+		})
+		.collect();
+	for sec in &sections {
 		let mut count = 0i16;
-		for (i, s) in sec.states.iter_mut().enumerate() {
-			*s = table.get(*s as usize).copied().unwrap_or(0);
+		for (i, s) in sec.states.iter().enumerate() {
 			let f = flag(*s);
 			let top = (sec.y * 16 + i / 256 + 1) as i64;
 			if f & SOLID != 0 {
@@ -1535,42 +1376,29 @@ pub fn village_column_1_14(
 		counts.push(count);
 	}
 	fix_light(&mut sections);
-	let light = light_1_14(x, z, full, &sections, &surface);
-	let mut before = Vec::new();
-	cx.state::<State14>().recenter(Some((x, z)), &mut before);
-	Ok(VillageColumn {
-		sections,
-		counts,
-		heightmaps: heightmaps(full, &motion, &surface),
-		light,
-		before,
-	})
-}
-
-pub fn village_map_chunk_1_14(
-	p: v1_13_2::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client14>> {
-	let sky = !cx.state::<State14>().no_sky;
-	let (sections, biomes) = sections_1_13_2(&p.chunk_data, p.bit_map, p.ground_up, sky)
-		.or_else(|e| sections_1_13_2(&p.chunk_data, p.bit_map, p.ground_up, !sky).map_err(|_| e))?;
-	let column = village_column_1_14(cx, p.x, p.z, p.ground_up, sections)?;
-	let mut data = Vec::new();
-	for (sec, count) in column.sections.iter().zip(&column.counts) {
-		data.extend(count.to_be_bytes());
-		write_states(&mut data, &sec.states);
-	}
-	data.extend(&biomes);
-	let mut out = column.before;
-	out.push(Client14::UpdateLight(column.light));
+	let light = light_1_14(p.x, p.z, p.ground_up, &sections, &surface);
+	let mut out = Vec::new();
+	cx.state::<State14>().recenter(Some((p.x, p.z)), &mut out);
+	out.push(Client14::UpdateLight(light));
 	out.push(Client14::MapChunk(
 		v1_14::play_to_client_packet_map_chunk::Ty {
 			x: p.x,
 			z: p.z,
 			ground_up: p.ground_up,
 			bit_map: p.bit_map,
-			heightmaps: column.heightmaps,
-			chunk_data: data,
+			heightmaps: heightmaps(p.ground_up, &motion, &surface),
+			chunk_data: ChunkColumn {
+				sections: sections
+					.into_iter()
+					.zip(counts)
+					.map(|(s, count)| ColumnSection {
+						count,
+						states: states(s.states.into_iter()),
+						light: None,
+					})
+					.collect(),
+				biomes: p.chunk_data.biomes,
+			},
 			block_entities: p.block_entities,
 		},
 	));
@@ -1588,7 +1416,7 @@ pub fn village_update_light_1_13_2(
 		.or_default();
 	entry.sky.resize(18, None);
 	entry.block.resize(18, None);
-	let mut r = Bytes::new(&p.data);
+	let mut data = Input::new(&p.data);
 	for (mask, empty, arrays) in [
 		(p.sky_light_mask, p.empty_sky_light_mask, &mut entry.sky),
 		(
@@ -1598,11 +1426,13 @@ pub fn village_update_light_1_13_2(
 		),
 	] {
 		for (i, a) in arrays.iter_mut().enumerate() {
-			if mask & 1 << i != 0 {
-				let n = r.varint()? as usize;
-				*a = Some(r.take(n)?.to_vec());
-			} else if empty & 1 << i != 0 {
+			if empty & 1 << i != 0 {
 				*a = Some(vec![0; 2048]);
+			}
+		}
+		for (i, light) in light_arrays(&mut data, mask)? {
+			if let Some(a) = arrays.get_mut(i) {
+				*a = Some(light);
 			}
 		}
 	}
@@ -1617,14 +1447,12 @@ pub fn village_unload_chunk_1_13_2(
 	Ok(vec![Client13::UnloadChunk(p)])
 }
 
-pub fn village_section_light_1_13_2(
+pub fn village_map_chunk_1_13_2(
+	p: v1_14::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
-	x: i32,
-	z: i32,
-	ys: &[usize],
-) -> Vec<(Vec<u8>, Option<Vec<u8>>)> {
+) -> Result<Vec<Client13>> {
 	let st = cx.state::<State14>();
-	let light = st.light.remove(&(x, z)).unwrap_or_default();
+	let light = st.light.remove(&(p.x, p.z)).unwrap_or_default();
 	let array = |arrays: &[Option<Vec<u8>>], y: usize, fill: u8| {
 		arrays
 			.get(y + 1)
@@ -1633,54 +1461,27 @@ pub fn village_section_light_1_13_2(
 			.filter(|a| a.len() == 2048)
 			.unwrap_or_else(|| vec![fill; 2048])
 	};
-	ys.iter()
-		.map(|y| {
-			(
-				array(&light.block, *y, 0),
-				(!st.no_sky).then(|| array(&light.sky, *y, 0xff)),
-			)
+	let sections = present(p.bit_map, p.chunk_data.sections.len())?
+		.zip(p.chunk_data.sections)
+		.map(|(y, s)| ColumnSection {
+			count: 0,
+			states: remap(NEW, OLD, s.states),
+			light: Some(SectionLight {
+				block: array(&light.block, y, 0),
+				sky: (!st.no_sky).then(|| array(&light.sky, y, 0xff)),
+			}),
 		})
-		.collect()
-}
-
-pub fn village_map_chunk_1_13_2(
-	p: v1_14::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client13>> {
-	let ys: Vec<usize> = (0..16).filter(|y| p.bit_map & 1 << y != 0).collect();
-	let light = village_section_light_1_13_2(cx, p.x, p.z, &ys);
-	let table = registry::state_table(NEW, OLD)
-		.ok_or_else(|| Error::Unconvertible("no 1.14 -> 1.13.2 block states".into()))?;
-	let mut r = Bytes::new(&p.chunk_data);
-	let mut data = Vec::new();
-	for (block, sky) in light {
-		r.take(2)?;
-		let mut states = read_states(&mut r)?;
-		for s in &mut states {
-			*s = table.get(*s as usize).copied().unwrap_or(0);
-		}
-		write_states(&mut data, &states);
-		data.extend(block);
-		if let Some(sky) = sky {
-			data.extend(sky);
-		}
-	}
-	if p.ground_up {
-		data.extend(r.take(1024)?);
-	}
-	if !r.rest().is_empty() {
-		return unconvertible(format!(
-			"{} bytes follow the chunk sections",
-			r.rest().len()
-		));
-	}
+		.collect();
 	Ok(vec![Client13::MapChunk(
 		v1_13_2::play_to_client_packet_map_chunk::Ty {
 			x: p.x,
 			z: p.z,
 			ground_up: p.ground_up,
 			bit_map: p.bit_map,
-			chunk_data: data,
+			chunk_data: ChunkColumn {
+				sections,
+				biomes: p.chunk_data.biomes,
+			},
 			block_entities: p.block_entities,
 		},
 	)])

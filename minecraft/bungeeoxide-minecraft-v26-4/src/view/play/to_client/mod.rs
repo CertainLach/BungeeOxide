@@ -33,6 +33,8 @@ pub mod packet_entity_metadata;
 pub mod packet_entity_move_look;
 pub mod packet_explosion;
 pub mod packet_login;
+pub mod packet_map_chunk;
+pub mod packet_map_chunk_heightmaps_value;
 pub mod packet_recipe_book_add;
 pub mod packet_recipe_book_add_entries_value;
 pub mod packet_recipe_book_add_entries_value_array_inline_varint;
@@ -99,6 +101,7 @@ pub use self::packet_entity_equipment_equipments_value_top_bit_set_terminated_ar
 pub use self::packet_entity_metadata::PacketEntityMetadata;
 pub use self::packet_explosion::PacketExplosion;
 pub use self::packet_login::PacketLogin;
+pub use self::packet_map_chunk::PacketMapChunk;
 pub use self::packet_recipe_book_add::PacketRecipeBookAdd;
 pub use self::packet_recipe_book_add_entries_value::PacketRecipeBookAddEntriesValue;
 pub use self::packet_recipe_book_add_entries_value_array_inline_varint::Ty as PacketRecipeBookAddEntriesValueArrayInlineVarint;

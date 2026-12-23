@@ -5,7 +5,6 @@ updated(particleData, up: custom(flattening_particle_data_1_13_1), down: custom(
 namespace(play) {
 	namespace(toClient) {
 		updated(packet) {
-			converted(map_chunk, up: custom(flattening_chunk_states_1_13_1), down: custom(flattening_chunk_states_1_13));
 			converted(statistics, up: custom(flattening_statistic_ids_1_13_1), down: custom(flattening_statistic_ids_1_13));
 			converted(entity_destroy, up: custom(flattening_forget_entities_1_13_1), down: custom(flattening_forget_entities_1_13));
 			converted(respawn, up: custom(flattening_dimension_change_1_13_1), down: custom(flattening_dimension_change_1_13));

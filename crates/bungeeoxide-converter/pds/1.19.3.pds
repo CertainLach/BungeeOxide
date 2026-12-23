@@ -22,6 +22,9 @@ import(
 	registryEntryHolder,
 	registryEntryHolderSet,
 	topBitSetTerminatedArray,
+	biomeContainer,
+	chunkSections,
+	palettedContainer,
 );
 
 import(
@@ -76,6 +79,23 @@ def(EffectId) {
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(BlockEntityType) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(ChunkSection) => container {
+	field(blockCount) => i16;
+
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
+
+	field(biomes) => ChunkBiomes;
+};
+
+def(ChunkBiomes) => biomeContainer(entries: 64, format: "single") => BiomeId;
+
+def(BiomeId) {
 	derive(Copy, Eq, Hash);
 
 	nominal;
@@ -1656,7 +1676,7 @@ namespace(play) {
 
 			field(heightmaps) => nbt;
 
-			field(chunkData) => buffer(Count: varint);
+			field(chunkData) => chunkSections(Count: varint, padded: true) => ChunkSection;
 
 			field(blockEntities) => array(Count: varint) => chunkBlockEntity;
 

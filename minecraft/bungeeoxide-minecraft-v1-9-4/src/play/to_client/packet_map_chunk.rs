@@ -8,7 +8,7 @@ pub struct PacketMapChunk {
 	pub z: ::bungeeoxide_minecraft_root::I32,
 	pub ground_up: ::bungeeoxide_minecraft_root::Bool,
 	pub bit_map: ::bungeeoxide_minecraft_root::Varint,
-	pub chunk_data: Vec<u8>,
+	pub chunk_data: super::PacketMapChunkChunkData,
 	pub block_entities: Vec<::bungeeoxide_minecraft_root::Nbt>,
 }
 
@@ -17,7 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ground_up, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.bit_map, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.chunk_data, output)?;
+	super::packet_map_chunk_chunk_data::serialize_bytes(&_0.chunk_data, output)?;
 	::bungeeoxide_minecraft_root::nbt_array_inline_varint::serialize_bytes(
 		&_0.block_entities,
 		output,
@@ -26,12 +26,12 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(12)?;
+	input.expect(11)?;
 	let f_x = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
 	let f_z = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
 	let f_groundUp = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_bitMap = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_chunkData = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let f_chunkData = super::packet_map_chunk_chunk_data::deserialize_bytes(input)?;
 	let f_blockEntities =
 		::bungeeoxide_minecraft_root::nbt_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -49,7 +49,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.ground_up)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.bit_map)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.chunk_data)
+		+ super::packet_map_chunk_chunk_data::size_of_bytes(&_0.chunk_data)
 		+ ::bungeeoxide_minecraft_root::nbt_array_inline_varint::size_of_bytes(&_0.block_entities)
 }
 

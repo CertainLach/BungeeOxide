@@ -24,10 +24,6 @@ impl<'a> Reader<'a> {
 		Ok(i32::from_be_bytes(self.array()?))
 	}
 
-	pub fn u64(&mut self) -> Result<u64> {
-		Ok(u64::from_be_bytes(self.array()?))
-	}
-
 	pub fn varint(&mut self) -> Result<i32> {
 		crate::pds_native::pds_varint::deserialize(&mut self.0).map_err(encoding)
 	}

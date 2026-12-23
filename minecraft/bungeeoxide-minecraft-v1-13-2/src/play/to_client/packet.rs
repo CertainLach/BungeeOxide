@@ -38,7 +38,7 @@ pub enum Packet {
 	UnloadChunk(::bungeeoxide_minecraft_v1_9::play::to_client::PacketUnloadChunk),
 	GameStateChange(::bungeeoxide_minecraft_v1_13::play::to_client::PacketGameStateChange),
 	KeepAlive(::bungeeoxide_minecraft_root::I64),
-	MapChunk(::bungeeoxide_minecraft_v1_9_4::play::to_client::PacketMapChunk),
+	MapChunk(::bungeeoxide_minecraft_v1_13::play::to_client::PacketMapChunk),
 	WorldEvent(::bungeeoxide_minecraft_v1_8::play::to_client::PacketWorldEvent),
 	WorldParticles(super::PacketWorldParticles),
 	Login(::bungeeoxide_minecraft_v1_9_2::play::to_client::PacketLogin),
@@ -373,7 +373,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		}
 		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
 		Ty::MapChunk(__v) => {
-			::bungeeoxide_minecraft_v1_9_4::play::to_client::packet_map_chunk::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_13::play::to_client::packet_map_chunk::serialize_bytes(__v, output)
 		}
 		Ty::WorldEvent(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_client::packet_world_event::serialize_bytes(__v, output)
@@ -668,7 +668,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			plain(::bungeeoxide_minecraft_root::i64::deserialize_bytes)(input)?,
 		)),
 		34_i32 => Ok(Ty::MapChunk(
-			plain(::bungeeoxide_minecraft_v1_9_4::play::to_client::packet_map_chunk::deserialize_bytes)(
+			plain(::bungeeoxide_minecraft_v1_13::play::to_client::packet_map_chunk::deserialize_bytes)(
 				input,
 			)?,
 		)),
@@ -993,7 +993,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			}
 			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
 			Ty::MapChunk(__v) => {
-				::bungeeoxide_minecraft_v1_9_4::play::to_client::packet_map_chunk::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_13::play::to_client::packet_map_chunk::size_of_bytes(__v)
 			}
 			Ty::WorldEvent(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_client::packet_world_event::size_of_bytes(__v)

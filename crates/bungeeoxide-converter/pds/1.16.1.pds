@@ -3,7 +3,13 @@
 
 import("specializer:bytes", bool, i8, u8, varint, varlong, void);
 
-import("specializer:minecraft_data", entityMetadataLoop, topBitSetTerminatedArray);
+import(
+	"specializer:minecraft_data",
+	entityMetadataLoop,
+	topBitSetTerminatedArray,
+	chunkSections,
+	palettedContainer,
+);
 
 import(
 	"specializer:protodef",
@@ -62,6 +68,12 @@ def(EffectId) {
 => i8;
 
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
+def(ChunkSection) => container {
+	field(blockCount) => i16;
+
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "packed") => BlockState;
+};
 
 def(ByteArray) => buffer(Count: varint);
 
@@ -1431,7 +1443,7 @@ namespace(play) {
 				variant(true, match: true) => array(count: 1024) => i32;
 			};
 
-			field(chunkData) => buffer(Count: varint);
+			field(chunkData) => chunkSections(Count: varint, padded: false) => ChunkSection;
 
 			field(blockEntities) => array(Count: varint) => nbt;
 		};

@@ -2,9 +2,6 @@ use std::io::Read;
 
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
-use bungeeoxide_converter::custom::chunks::{
-	Biomes, Column, Light, Nibbles, Section, encode_chunk,
-};
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
 use bungeeoxide_converter::generated::convert::{Root, convert, v1_0_1, v1_8};
 use bungeeoxide_converter::pds::{Input, Output};
@@ -78,19 +75,24 @@ fn up(p: S0, cx: &mut Session) -> (Vec<S8>, Vec<C0>) {
 }
 
 fn column(x: i32, z: i32) -> Vec<u8> {
-	let mut col = Column::new(x, z, true, Version::V1_8);
-	col.sections = IDS
-		.iter()
-		.map(|id| Some(Section::new(vec![id << 4; 4096], None)))
-		.collect();
-	let mut light = Light::new(16, true);
-	for s in 0..16 {
-		light.block[s + 1] = Nibbles::Data(vec![0; 2048]);
-		light.sky[s + 1] = Nibbles::Data(vec![if s >= 12 { 0xff } else { 0 }; 2048]);
+	let mut chunk_data = Vec::new();
+	for id in IDS {
+		chunk_data.extend((id as u16 * 16).to_le_bytes().repeat(4096));
 	}
-	col.light = Some(light);
-	col.biomes = Biomes::Flat(vec![1; 256]);
-	encode_chunk(Version::V1_8, &col).unwrap().remove(0)
+	chunk_data.extend([0; 2048 * 16]);
+	chunk_data.extend([0; 2048 * 12]);
+	chunk_data.extend([0xff; 2048 * 4]);
+	chunk_data.extend([1; 256]);
+	let mut o = Output::new();
+	let chunk = C8::MapChunk(v1_8::play_to_client_packet_map_chunk::Ty {
+		x,
+		z,
+		ground_up: true,
+		bit_map: 0xffff,
+		chunk_data,
+	});
+	v1_8::play_to_client_packet::serialize(&chunk, &mut o).unwrap();
+	o.into_inner()
 }
 
 fn login() -> C8 {

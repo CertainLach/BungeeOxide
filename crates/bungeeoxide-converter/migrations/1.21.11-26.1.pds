@@ -134,10 +134,6 @@ namespace(play) {
 			converted(entityId, up: custom(late_meta_entity_up_26_1), down: custom(late_meta_entity_down_1_21_11));
 		};
 
-		updated(packet_map_chunk) {
-			converted(chunkData, up: custom(late_chunk_up_26_1), down: custom(late_chunk_down_1_21_11));
-		};
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_26_1), down: custom(late_multi_block_down_1_21_11));
 		};
@@ -268,4 +264,8 @@ registry(block) {
 	added(golden_dandelion, down: dandelion);
 	added(potted_golden_dandelion, down: potted_dandelion);
 	converted(instrument, down: (trumpet: harp, trumpet_exposed: harp, trumpet_oxidized: harp, trumpet_weathered: harp));
+};
+
+updated(ChunkSection) {
+	added(fluidCount, up: custom(late_fluid_count_26_1));
 };

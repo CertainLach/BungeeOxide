@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::generated::convert::RegistryKey;
@@ -12,6 +14,7 @@ use bungeeoxide_nbt::CompoundExt;
 use bungeeoxide_nbt::generated::entry::Ty as Entry;
 use bungeeoxide_nbt::generated::list_items::Ty as Items;
 use bungeeoxide_nbt::generated::payload::Ty as P;
+use chunk_data::{chunk_bytes, chunk_data};
 
 type C15 = v1_15_2::play_to_client_packet::Ty;
 type C16 = v1_16::play_to_client_packet::Ty;
@@ -458,7 +461,7 @@ fn chunk_15(full: bool) -> (C15, Vec<Vec<u32>>) {
 		} else {
 			v1_15_2::play_to_client_packet_map_chunk_biomes::Ty::False
 		},
-		chunk_data: data,
+		chunk_data: chunk_data!(v1_15_2, data),
 		block_entities: vec![],
 	});
 	(p, vec![many, few])
@@ -502,10 +505,10 @@ fn chunks_keep_blocks_through_1_17() {
 		(c.x, c.z, c.bit_map.as_slice(), c.biomes.len()),
 		(4, -9, &[0b101i64][..], 1024)
 	);
+	let data = chunk_bytes!(v1_17, &c.chunk_data);
 	let mut at = 0;
 	for (n, src) in sections.iter().enumerate() {
-		let (count, palette, states) =
-			read_section(&c.chunk_data, &mut at, global_bits(Version::V1_17));
+		let (count, palette, states) = read_section(&data, &mut at, global_bits(Version::V1_17));
 		assert_eq!(palette.is_none(), n == 0, "section {n} palette kind");
 		let air = state(Version::V1_17, "minecraft:air");
 		assert_eq!(count as usize, states.iter().filter(|s| **s != air).count());
@@ -515,15 +518,15 @@ fn chunks_keep_blocks_through_1_17() {
 			}
 		}
 	}
-	assert_eq!(at, c.chunk_data.len());
+	assert_eq!(at, data.len());
 	let stairs = state(
 		Version::V1_17,
 		"minecraft:oak_stairs[facing=east,half=top,shape=outer_left,waterlogged=true]",
 	);
 	let mut at = 0;
-	read_section(&c.chunk_data, &mut at, global_bits(Version::V1_17));
+	read_section(&data, &mut at, global_bits(Version::V1_17));
 	assert!(
-		read_section(&c.chunk_data, &mut at, global_bits(Version::V1_17))
+		read_section(&data, &mut at, global_bits(Version::V1_17))
 			.2
 			.contains(&stairs)
 	);
@@ -1395,7 +1398,7 @@ fn filled_chunk(x: i32, z: i32, blocks: &[Option<u32>]) -> C17 {
 			)]),
 		),
 		biomes: (0..sections as i32 * 64).map(|i| i / 64).collect(),
-		chunk_data: data,
+		chunk_data: chunk_data!(v1_17, data),
 		block_entities: [-60, 300]
 			.iter()
 			.map(|y| {
@@ -1414,8 +1417,9 @@ fn filled_chunk(x: i32, z: i32, blocks: &[Option<u32>]) -> C17 {
 }
 
 fn first_section_block(c: &v1_16_2::play_to_client_packet_map_chunk::Ty) -> String {
+	let data = chunk_bytes!(v1_16_2, &c.chunk_data);
 	let mut at = 0;
-	let (_, _, states) = read_section(&c.chunk_data, &mut at, global_bits(Version::V1_16_2));
+	let (_, _, states) = read_section(&data, &mut at, global_bits(Version::V1_16_2));
 	describe(Version::V1_16_2, states[0])
 }
 
@@ -1543,9 +1547,10 @@ fn order(out: &[C162], f: fn(&C162) -> bool) -> usize {
 }
 
 fn sections(c: &v1_16_2::play_to_client_packet_map_chunk::Ty) -> Vec<Vec<u32>> {
+	let data = chunk_bytes!(v1_16_2, &c.chunk_data);
 	let mut at = 0;
 	(0..(c.bit_map as u32).count_ones())
-		.map(|_| read_section(&c.chunk_data, &mut at, global_bits(Version::V1_16_2)).2)
+		.map(|_| read_section(&data, &mut at, global_bits(Version::V1_16_2)).2)
 		.collect()
 }
 

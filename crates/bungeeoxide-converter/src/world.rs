@@ -13,11 +13,10 @@ use flate2::read::{GzDecoder, ZlibDecoder};
 use flate2::write::ZlibEncoder;
 
 use crate::STACK_BUDGET;
-use crate::custom::chunks::bits::{bits_for, pack, unpack};
-use crate::custom::chunks::composed;
 use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::{Input, Output, stack};
 use crate::registry;
+use bungeeoxide_pds_natives::{bits_for, pack, unpack};
 
 const SECTOR: usize = 4096;
 const SLOTS: usize = 1024;
@@ -666,7 +665,8 @@ fn write(source: &Source) -> Result<Entry> {
 		return bad(format!("no data version for {}", Version::LATEST));
 	};
 	let air = air(Version::LATEST);
-	let table = (source.space != Version::LATEST).then(|| composed(source.space, Version::LATEST));
+	let table = (source.space != Version::LATEST)
+		.then(|| registry::states_through(source.space, Version::LATEST));
 	let mut ordered: Vec<&Section> = source.sections.iter().collect();
 	ordered.sort_by_key(|s| s.y);
 	let sections: Vec<Payload> = ordered

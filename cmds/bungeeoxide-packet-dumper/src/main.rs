@@ -261,7 +261,10 @@ fn check<'i, T: Debug, E: std::fmt::Debug, F: std::fmt::Debug>(
 
 macro_rules! check {
 	($m:ident, $data:expr_2021, $opts:expr_2021) => {
-		check($data, $m::deserialize, $m::serialize, $m::size_of, $opts)
+		check!($m, $data, $opts, $m::size_of)
+	};
+	($m:ident, $data:expr, $opts:expr, $size_of:expr) => {
+		check($data, $m::deserialize, $m::serialize, $size_of, $opts)
 	};
 }
 
@@ -339,7 +342,7 @@ fn inspect(dir: Dir, state: State, data: &[u8], opts: &Opts) -> (Report, Effect)
 		}
 		(Dir::S2c, State::Play) => {
 			use generated::play::to_client::packet as p;
-			let (v, r) = check!(p, data, opts);
+			let (v, r) = check!(p, data, opts, |v| p::size_of(v, &mut ()));
 			if let Some(p::Ty::StartConfiguration(_)) = v {
 				fx.s2c = Some(State::Configuration);
 			}

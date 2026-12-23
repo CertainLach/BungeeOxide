@@ -3,7 +3,7 @@
 
 import("specializer:bytes", bool, i8, u8, varint, varlong, void);
 
-import("specializer:minecraft_data", entityMetadataLoop);
+import("specializer:minecraft_data", entityMetadataLoop, chunkColumn);
 
 import(
 	"specializer:protodef",
@@ -62,6 +62,13 @@ def(EffectId) {
 	nominal;
 }
 => i8;
+
+def(LegacyState) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
 
 def(ByteArray) => buffer(Count: varint);
 
@@ -862,7 +869,7 @@ namespace(play) {
 
 			field(bitMap) => varint;
 
-			field(chunkData) => buffer(Count: varint);
+			field(chunkData) => chunkColumn(bits: 13, format: "listed") => LegacyState;
 
 			field(blockEntities) => array(Count: varint) => nbt;
 		};

@@ -18,20 +18,9 @@ pub struct Outgoing {
 	pub data: Vec<u8>,
 }
 
-enum Payload {
-	Bytes(Vec<u8>),
-	Model(crate::custom::Virtual),
-}
-
-struct Queued {
-	root: crate::generated::convert::Root,
-	version: Version,
-	payload: Payload,
-}
-
 #[derive(Default)]
 pub struct Session {
-	outgoing: Vec<Queued>,
+	outgoing: Vec<Outgoing>,
 	versions: Option<(Version, Version)>,
 	teleport_id: i32,
 	kinds: HashMap<i32, Kind>,
@@ -96,6 +85,10 @@ impl Session {
 			.expect("states are keyed by their type")
 	}
 
+	pub fn peek<T: 'static>(&self) -> Option<&T> {
+		self.states.get(&TypeId::of::<T>())?.downcast_ref()
+	}
+
 	pub fn send(
 		&mut self,
 		root: crate::generated::convert::Root,
@@ -103,46 +96,16 @@ impl Session {
 		packet: impl Into<crate::generated::convert::Packet>,
 	) -> crate::pds::convert::Result<()> {
 		let data = packet.into().encode()?;
-		self.outgoing.push(Queued {
+		self.outgoing.push(Outgoing {
 			root,
 			version,
-			payload: Payload::Bytes(data),
+			data,
 		});
 		Ok(())
 	}
 
-	pub fn send_model(
-		&mut self,
-		root: crate::generated::convert::Root,
-		version: Version,
-		model: crate::custom::Virtual,
-	) {
-		self.outgoing.push(Queued {
-			root,
-			version,
-			payload: Payload::Model(model),
-		});
-	}
-
 	pub fn take_outgoing(&mut self) -> Vec<Outgoing> {
-		crate::custom::copies::scope(|| self.deliver_outgoing())
-	}
-
-	fn deliver_outgoing(&mut self) -> Vec<Outgoing> {
-		let mut out = Vec::new();
-		for q in std::mem::take(&mut self.outgoing) {
-			match q.payload {
-				Payload::Bytes(data) => out.push(Outgoing {
-					root: q.root,
-					version: q.version,
-					data,
-				}),
-				Payload::Model(model) => out.extend(crate::custom::chunks::deliver(
-					q.root, q.version, model, self,
-				)),
-			}
-		}
-		out
+		std::mem::take(&mut self.outgoing)
 	}
 
 	pub fn reset(&mut self) {

@@ -1,6 +1,5 @@
-mod carried;
 mod chat_types;
-pub mod chunks;
+mod chunks;
 pub(crate) mod copies;
 mod flattening;
 pub mod ids;
@@ -8,6 +7,7 @@ mod json;
 pub mod localize;
 mod prenetty;
 mod rewind;
+pub(crate) mod sections;
 mod sound_refs;
 mod v1_13_2_to_1_14;
 mod v1_14_to_1_15_2;
@@ -52,11 +52,11 @@ pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32
 	}
 }
 
-pub use carried::*;
 pub use flattening::*;
 pub use localize::{localize, localize_nbt, localize_status};
 pub use prenetty::*;
 pub use rewind::*;
+pub use sections::*;
 pub use v1_7_to_1_8::*;
 pub use v1_8_to_1_12_2::*;
 pub use v1_13_2_to_1_14::*;

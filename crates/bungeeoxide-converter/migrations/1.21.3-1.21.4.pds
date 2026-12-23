@@ -115,10 +115,6 @@ namespace(play) {
 			converted(records, up: custom(tricky_multi_block_up_1_21_4), down: custom(tricky_multi_block_down_1_21_3));
 		};
 
-		updated(packet_map_chunk) {
-			converted(chunkData, up: custom(tricky_chunk_up_1_21_4), down: custom(tricky_chunk_down_1_21_3));
-		};
-
 		updated(packet_world_event) {
 			converted(data, up: custom(tricky_world_event_up_1_21_4), down: custom(tricky_world_event_down_1_21_3));
 		};

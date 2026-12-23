@@ -432,97 +432,6 @@ pub fn trails_block_entity_nbt_1_20(kind: i32, nbt: &mut Option<Entry>, up: bool
 	}
 }
 
-fn block_entities(up: bool, list: &mut Vec<new::chunk_block_entity::Ty>) {
-	let (from, to) = if up { (OLD, NEW) } else { (NEW, OLD) };
-	list.retain_mut(|b| {
-		trails_block_entity_nbt_1_20(b.r#type.0, &mut b.nbt_data, up);
-		let id = RegistryKey::BlockEntityType.remap_id(from, to, b.r#type.0);
-		id.map(|id| b.r#type.0 = id).is_some()
-	});
-}
-
-fn map_chunk(
-	from: Version,
-	to: Version,
-	p: old::play_to_client_packet_map_chunk::Ty,
-	known: Option<usize>,
-) -> Result<new::play_to_client_packet_map_chunk::Ty> {
-	let state = |s: u32| block_state(from, to, s as i32) as u32;
-	let biome = |b: u32| b;
-	let remap = super::chunk::Remap {
-		state: &state,
-		states: common::states(to),
-		biome: &biome,
-		biomes: None,
-	};
-	let chunk_data = super::chunk::sections(&p.chunk_data, &remap, from, known)?;
-	let mut block_entities = p.block_entities;
-	self::block_entities((from, to) == (OLD, NEW), &mut block_entities);
-	Ok(new::play_to_client_packet_map_chunk::Ty {
-		x: p.x,
-		z: p.z,
-		heightmaps: p.heightmaps,
-		chunk_data,
-		block_entities,
-		sky_light_mask: p.sky_light_mask,
-		block_light_mask: p.block_light_mask,
-		empty_sky_light_mask: p.empty_sky_light_mask,
-		empty_block_light_mask: p.empty_block_light_mask,
-		sky_light: p.sky_light,
-		block_light: p.block_light,
-	})
-}
-
-pub fn trails_map_chunk_1_19_4_to_1_20(
-	p: old::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Client>> {
-	Ok(vec![Client::MapChunk(map_chunk(
-		OLD,
-		NEW,
-		p,
-		crate::custom::caves_known_sections(cx),
-	)?)])
-}
-
-pub fn trails_map_chunk_1_20_to_1_19_4(
-	p: new::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<Vec<ClientOld>> {
-	let state = |s: u32| block_state(NEW, OLD, s as i32) as u32;
-	let biome = |b: u32| b;
-	let remap = super::chunk::Remap {
-		state: &state,
-		states: common::states(OLD),
-		biome: &biome,
-		biomes: None,
-	};
-	let chunk_data = super::chunk::sections(
-		&p.chunk_data,
-		&remap,
-		NEW,
-		crate::custom::caves_known_sections(cx),
-	)?;
-	let mut block_entities = p.block_entities;
-	self::block_entities(false, &mut block_entities);
-	Ok(vec![ClientOld::MapChunk(
-		old::play_to_client_packet_map_chunk::Ty {
-			x: p.x,
-			z: p.z,
-			heightmaps: p.heightmaps,
-			chunk_data,
-			block_entities,
-			trust_edges: true,
-			sky_light_mask: p.sky_light_mask,
-			block_light_mask: p.block_light_mask,
-			empty_sky_light_mask: p.empty_sky_light_mask,
-			empty_block_light_mask: p.empty_block_light_mask,
-			sky_light: p.sky_light,
-			block_light: p.block_light,
-		},
-	)])
-}
-
 pub(super) fn record(from: Version, to: Version, r: i64) -> i64 {
 	let s = block_state(from, to, (r >> 12) as i32) as i64;
 	(s << 12) | (r & 0xfff)
@@ -928,4 +837,22 @@ pub fn trails_update_sign_1_20_to_1_19_4(
 		)],
 		false => vec![],
 	})
+}
+
+pub fn trails_chunk_entity_1_20(
+	src: &old::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Entry>> {
+	let mut nbt = src.nbt_data.clone();
+	trails_block_entity_nbt_1_20(src.r#type.0, &mut nbt, true);
+	Ok(nbt)
+}
+
+pub fn trails_chunk_entity_1_19_4(
+	src: &new::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Entry>> {
+	let mut nbt = src.nbt_data.clone();
+	trails_block_entity_nbt_1_20(src.r#type.0, &mut nbt, false);
+	Ok(nbt)
 }

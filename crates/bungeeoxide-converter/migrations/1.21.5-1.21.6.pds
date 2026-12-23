@@ -137,7 +137,6 @@ namespace(play) {
 
 		updated(packet_map_chunk) {
 			converted(heightmaps, up: custom(late_heightmaps_up_1_21_6), down: custom(late_heightmaps_down_1_21_5));
-			converted(chunkData, up: custom(late_chunk_up_1_21_6), down: custom(late_chunk_down_1_21_5));
 		};
 
 		updated(packet_recipe_book_settings, up: custom(late_recipe_settings_up_1_21_6), down: custom(late_recipe_settings_down_1_21_5));

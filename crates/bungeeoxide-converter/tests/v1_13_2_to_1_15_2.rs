@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::Version::{self, *};
@@ -11,6 +13,7 @@ use bungeeoxide_nbt::generated::entry::Ty as Nbt;
 use bungeeoxide_nbt::generated::list::Ty as NbtList;
 use bungeeoxide_nbt::generated::list_items::Ty as NbtItems;
 use bungeeoxide_nbt::generated::payload::Ty as Tag;
+use chunk_data::{chunk_bytes, chunk_data};
 use v1_13_2::play_to_client_packet::Ty as C13;
 use v1_14::play_to_client_packet::Ty as C14;
 use v1_15_2::play_to_client_packet::Ty as C15;
@@ -279,7 +282,7 @@ fn chunk_1_13_2(c: &Column) -> C13 {
 		z: -3,
 		ground_up: true,
 		bit_map: 0b101,
-		chunk_data: data,
+		chunk_data: chunk_data!(v1_13_2, data),
 		block_entities: Vec::new(),
 	})
 }
@@ -438,7 +441,7 @@ fn chunk_moves_light_out_and_computes_heightmaps() {
 		),
 		(41, 6, 5, 5)
 	);
-	let d = &chunk.chunk_data;
+	let d = &chunk_bytes!(v1_14, &chunk.chunk_data);
 	let mut at = 0;
 	let (count, bits, low) = read_section_bits(d, &mut at, true);
 	assert_eq!((count, bits), (Some(16 * 16 * 5 + 3), 4));
@@ -492,18 +495,19 @@ fn chunk_reaches_1_15_2_with_biome_volume() {
 			column.biomes[((i >> 2 & 3) * 4 + 2) * 16 + (i & 3) * 4 + 2]
 		);
 	}
+	let data = chunk_bytes!(v1_15_2, &chunk.chunk_data);
 	let mut at = 0;
-	let (_, low) = read_section(&chunk.chunk_data, &mut at, true);
+	let (_, low) = read_section(&data, &mut at, true);
 	assert_eq!(
 		describe(V1_15_2, low[idx(2, 5, 2)]),
 		"minecraft:oak_sign[rotation=4,waterlogged=false]"
 	);
-	let (_, high) = read_section(&chunk.chunk_data, &mut at, true);
+	let (_, high) = read_section(&data, &mut at, true);
 	assert_eq!(
 		describe(V1_15_2, high[idx(0, 8, 0)]),
 		"minecraft:diamond_block"
 	);
-	assert_eq!(at, chunk.chunk_data.len());
+	assert_eq!(at, data.len());
 }
 
 #[test]
@@ -535,15 +539,16 @@ fn chunk_round_trips_back_to_1_13_2() {
 	else {
 		panic!()
 	};
+	let data = chunk_bytes!(v1_13_2, &chunk.chunk_data);
 	let mut at = 0;
 	for (_, states, block, sky) in &column.sections {
-		let (_, read) = read_section(&chunk.chunk_data, &mut at, false);
+		let (_, read) = read_section(&data, &mut at, false);
 		assert_eq!(&read, states);
-		assert_eq!(&chunk.chunk_data[at..at + 2048], block.as_slice());
-		assert_eq!(&chunk.chunk_data[at + 2048..at + 4096], sky.as_slice());
+		assert_eq!(&data[at..at + 2048], block.as_slice());
+		assert_eq!(&data[at + 2048..at + 4096], sky.as_slice());
 		at += 4096;
 	}
-	let biomes: Vec<i32> = chunk.chunk_data[at..]
+	let biomes: Vec<i32> = data[at..]
 		.chunks(4)
 		.map(|c| i32::from_be_bytes(c.try_into().unwrap()))
 		.collect();

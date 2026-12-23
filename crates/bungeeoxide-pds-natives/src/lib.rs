@@ -6,8 +6,10 @@ use pds_bytes_runtime::{
 
 pub use bungeeoxide_nbt::natives::*;
 
+mod chunk;
 mod classic;
 mod extension;
+pub use chunk::*;
 pub use classic::*;
 pub use extension::*;
 

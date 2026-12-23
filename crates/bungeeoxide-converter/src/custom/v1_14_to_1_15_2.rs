@@ -1,17 +1,17 @@
 use crate::custom::ids::EntityType;
 use std::collections::{HashMap, HashSet};
 
+use super::sections::{Section15, remap};
 use super::v1_13_2_to_1_14::{
-	Bytes, entity_name, entry_14, is_living, item, read_states, state, statistic, world_event,
-	write_states,
+	entity_name, entry_14, is_living, item, state, statistic, world_event,
 };
 use crate::generated::convert::{
 	RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_3, v1_14_4, v1_15,
 };
 use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::registry;
 use crate::session::Session;
+use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection};
 
 type Client14 = v1_14::play_to_client_packet::Ty;
 type Client141 = v1_14_1::play_to_client_packet::Ty;
@@ -575,29 +575,13 @@ pub fn village_respawn_1_14_4(
 	)])
 }
 
-fn sections(data: &[u8], bitmap: i32, from: Version, to: Version) -> Result<(Vec<u8>, Vec<u8>)> {
-	let table = registry::state_table(from, to)
-		.ok_or_else(|| Error::Unconvertible(format!("no {from:?} -> {to:?} block states")))?;
-	let mut r = Bytes::new(data);
-	let mut out = Vec::with_capacity(data.len());
-	for _ in (0..16).filter(|y| bitmap & 1 << y != 0) {
-		out.extend(r.take(2)?);
-		let mut states = read_states(&mut r)?;
-		for s in &mut states {
-			*s = table.get(*s as usize).copied().unwrap_or(0);
-		}
-		write_states(&mut out, &states);
-	}
-	Ok((out, r.rest().to_vec()))
-}
-
-pub fn village_biomes_1_15(old: &[i32]) -> Vec<i32> {
+fn village_biomes_1_15(old: &[i32]) -> Vec<i32> {
 	(0..1024)
 		.map(|i| old[((i >> 2 & 3) * 4 + 2) * 16 + (i & 3) * 4 + 2])
 		.collect()
 }
 
-pub fn village_biomes_1_14_4(new: &[i32]) -> Vec<i32> {
+fn village_biomes_1_14_4(new: &[i32]) -> Vec<i32> {
 	(0..256).map(|i| new[(i >> 6) * 4 + (i & 15) / 4]).collect()
 }
 
@@ -606,17 +590,10 @@ pub fn village_map_chunk_1_15(
 	_cx: &mut Session,
 ) -> Result<Vec<Client15>> {
 	use v1_15::play_to_client_packet_map_chunk_biomes::Ty as Biomes;
-	let (chunk_data, rest) = sections(&p.chunk_data, p.bit_map, OLD, NEW)?;
-	let biomes = match (p.ground_up, rest.len()) {
-		(true, 1024) => {
-			let old: Vec<i32> = rest
-				.chunks_exact(4)
-				.map(|c| i32::from_be_bytes(c.try_into().expect("4 bytes")))
-				.collect();
-			Biomes::True(village_biomes_1_15(&old).try_into().expect("1024 cells"))
-		}
-		(false, 0) => Biomes::False,
-		(_, n) => return unconvertible(format!("{n} bytes follow the chunk sections")),
+	let biomes = match (p.ground_up, &p.chunk_data.biomes) {
+		(true, Some(old)) => Biomes::True(village_biomes_1_15(old).try_into().expect("1024 cells")),
+		(false, None) => Biomes::False,
+		_ => return unconvertible("biomes don't match the kind of the chunk"),
 	};
 	Ok(vec![Client15::MapChunk(
 		v1_15::play_to_client_packet_map_chunk::Ty {
@@ -625,7 +602,15 @@ pub fn village_map_chunk_1_15(
 			bit_map: p.bit_map,
 			heightmaps: p.heightmaps,
 			biomes,
-			chunk_data,
+			chunk_data: p
+				.chunk_data
+				.sections
+				.into_iter()
+				.map(|s| Section15 {
+					block_count: s.count,
+					states: remap(OLD, NEW, s.states),
+				})
+				.collect(),
 			block_entities: p.block_entities,
 		},
 	)])
@@ -636,27 +621,29 @@ pub fn village_map_chunk_1_14_4(
 	_cx: &mut Session,
 ) -> Result<Vec<Client144>> {
 	use v1_15::play_to_client_packet_map_chunk_biomes::Ty as Biomes;
-	let (mut chunk_data, rest) = sections(&p.chunk_data, p.bit_map, NEW, OLD)?;
-	if !rest.is_empty() {
-		return unconvertible(format!("{} bytes follow the chunk sections", rest.len()));
-	}
-	let ground_up = match p.biomes {
-		Biomes::True(b) => {
-			for v in village_biomes_1_14_4(&b[..]) {
-				chunk_data.extend(v.to_be_bytes());
-			}
-			true
-		}
-		Biomes::False => false,
+	let biomes = match p.biomes {
+		Biomes::True(b) => Some(village_biomes_1_14_4(&b[..])),
+		Biomes::False => None,
 	};
 	Ok(vec![Client144::MapChunk(
 		v1_14_4::play_to_client_packet_map_chunk::Ty {
 			x: p.x,
 			z: p.z,
-			ground_up,
+			ground_up: biomes.is_some(),
 			bit_map: p.bit_map,
 			heightmaps: p.heightmaps,
-			chunk_data,
+			chunk_data: ChunkColumn {
+				sections: p
+					.chunk_data
+					.into_iter()
+					.map(|s| ColumnSection {
+						count: s.block_count,
+						states: remap(NEW, OLD, s.states),
+						light: None,
+					})
+					.collect(),
+				biomes,
+			},
 			block_entities: p.block_entities,
 		},
 	)])

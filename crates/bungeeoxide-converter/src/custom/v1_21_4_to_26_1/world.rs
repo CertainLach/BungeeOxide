@@ -13,12 +13,6 @@ pub fn world(cx: &mut Session) -> &mut World {
 	cx.state::<World>()
 }
 
-pub fn biomes(cx: &Session, version: Version) -> u32 {
-	cx.registries
-		.len(version, "worldgen/biome")
-		.unwrap_or_default() as u32
-}
-
 pub fn spawned(cx: &mut Session, id: i32, version: Version, ty: i32) {
 	if let Some(name) = RegistryKey::EntityType.name_of(version, ty.max(0)) {
 		let names = world(cx).entities.entry(id).or_default();

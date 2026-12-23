@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_9::sound_id::SoundId;
@@ -8,6 +10,7 @@ use bungeeoxide_converter::generated::convert::v1_18::block_entity_type::BlockEn
 use bungeeoxide_converter::generated::convert::{Root, Version, convert, v1_17_1, v1_18};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, Payload};
+use chunk_data::{chunk_bytes, chunk_data};
 
 fn varint(out: &mut Vec<u8>, v: i32) {
 	let mut v = v as u32;
@@ -155,7 +158,7 @@ mod s1_18 {
 			biomes: (0..1024)
 				.map(|i| if i < 128 { 1 } else { 2 + (i % 3) })
 				.collect(),
-			chunk_data: data,
+			chunk_data: chunk_data!(v1_17_1, data),
 			block_entities: vec![compound(vec![
 				named("id", Payload::String("minecraft:chest".into())),
 				named("x", Payload::Int(x * 16 + 3)),
@@ -183,7 +186,7 @@ mod s1_18 {
 			(be.anon.x, be.anon.z, be.y, be.r#type),
 			(3, 5, 20, BlockEntityType(1))
 		);
-		let d = &c.chunk_data;
+		let d = &chunk_bytes!(v1_18, &c.chunk_data);
 		let mut at = 0;
 		for s in 0..16 {
 			let count = i16::from_be_bytes([d[at], d[at + 1]]);
@@ -501,7 +504,7 @@ mod chain {
 			bit_map: vec![1],
 			heightmaps: compound(vec![]),
 			biomes: vec![0; 1024],
-			chunk_data: data,
+			chunk_data: chunk_data!(v1_17_1, data),
 			block_entities: vec![],
 		};
 		let out = up(&old::Ty::MapChunk(chunk), &mut cx);
@@ -510,7 +513,7 @@ mod chain {
 		};
 		let mut at = 0;
 		at += 2;
-		let states = read_container(&c.chunk_data, &mut at, 4096, 4, 8);
+		let states = read_container(&chunk_bytes!(v1_19_4, &c.chunk_data), &mut at, 4096, 4, 8);
 
 		for (i, s) in states.iter().enumerate().take(8) {
 			assert_eq!(
@@ -1522,13 +1525,14 @@ mod padded_chunks {
 			panic!()
 		};
 		assert_eq!((c.x, c.z), (-8, 1));
+		let data = chunk_bytes!(v1_18_2, &c.chunk_data);
 		let mut at = 0;
 		for _ in 0..24 {
 			at += 2;
-			read_container(&c.chunk_data, &mut at, 4096, 4, 8);
-			read_container(&c.chunk_data, &mut at, 64, 1, 3);
+			read_container(&data, &mut at, 4096, 4, 8);
+			read_container(&data, &mut at, 64, 1, 3);
 		}
-		assert_eq!(at, c.chunk_data.len());
+		assert_eq!(at, data.len());
 		let chunks = |packets: Vec<Vec<u8>>, de: fn(&[u8]) -> Option<(i32, i32)>| {
 			packets.iter().filter_map(|b| de(b)).collect::<Vec<_>>()
 		};

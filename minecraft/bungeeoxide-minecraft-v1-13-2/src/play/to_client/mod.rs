@@ -189,7 +189,6 @@ pub use ::bungeeoxide_minecraft_v1_9::play::to_client::packet_spawn_entity_weath
 pub use ::bungeeoxide_minecraft_v1_9::play::to_client::packet_unload_chunk;
 pub use ::bungeeoxide_minecraft_v1_9::play::to_client::packet_vehicle_move;
 pub use ::bungeeoxide_minecraft_v1_9_2::play::to_client::packet_login;
-pub use ::bungeeoxide_minecraft_v1_9_4::play::to_client::packet_map_chunk;
 pub use ::bungeeoxide_minecraft_v1_10::play::to_client::packet_named_sound_effect;
 pub use ::bungeeoxide_minecraft_v1_10::play::to_client::packet_sound_effect;
 pub use ::bungeeoxide_minecraft_v1_11::play::to_client::packet_collect;
@@ -201,6 +200,7 @@ pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_declare_commands;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_face_player;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_game_state_change;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_map;
+pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_map_chunk;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_multi_block_change;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_nbt_query_response;
 pub use ::bungeeoxide_minecraft_v1_13::play::to_client::packet_scoreboard_objective;

@@ -27,6 +27,8 @@ mod pds_native {
 	};
 }
 
+pub mod chunk_section;
+pub mod chunk_section_states;
 pub mod handshaking;
 pub mod login;
 pub mod play;
@@ -36,6 +38,8 @@ pub mod status;
 pub use self::block_id::Ty as BlockId;
 pub use self::block_state::Ty as BlockState;
 pub use self::byte_array::Ty as ByteArray;
+pub use self::chunk_section::ChunkSection;
+pub use self::chunk_section_states::Ty as ChunkSectionStates;
 pub use self::command_node::Ty as CommandNode;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;

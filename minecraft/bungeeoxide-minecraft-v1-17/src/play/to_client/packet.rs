@@ -598,7 +598,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	}
 }
 
-pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
+pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> + crate::pds_native::ChunkContext {
 	input.expect(1)?;
 	match plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)? {
 		0_i32 => Ok(Ty::SpawnEntity(
@@ -751,7 +751,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		33_i32 => Ok(Ty::KeepAlive(
 			plain(::bungeeoxide_minecraft_root::i64::deserialize_bytes)(input)?,
 		)),
-		34_i32 => Ok(Ty::MapChunk(plain(super::packet_map_chunk::deserialize_bytes)(input)?)),
+		34_i32 => Ok(Ty::MapChunk(super::packet_map_chunk::deserialize_bytes(input)?)),
 		35_i32 => Ok(Ty::WorldEvent(
 			plain(::bungeeoxide_minecraft_v1_14::play::to_client::packet_world_event::deserialize_bytes)(
 				input,

@@ -27,10 +27,14 @@ mod pds_native {
 	};
 }
 
+pub mod biome_id;
 pub mod block_entity_type;
+pub mod chunk_biomes;
 pub mod chunk_block_entity;
 pub mod chunk_block_entity_anon;
 pub mod chunk_block_entity_array_inline_varint;
+pub mod chunk_section;
+pub mod chunk_section_states;
 pub mod entity_metadata;
 pub mod entity_metadata_item;
 pub mod entity_metadata_item_v16;
@@ -48,13 +52,17 @@ pub mod play;
 pub mod registry;
 pub mod status;
 
+pub use self::biome_id::BiomeId;
 pub use self::block_entity_type::BlockEntityType;
 pub use self::block_id::Ty as BlockId;
 pub use self::block_state::Ty as BlockState;
 pub use self::byte_array::Ty as ByteArray;
+pub use self::chunk_biomes::Ty as ChunkBiomes;
 pub use self::chunk_block_entity::ChunkBlockEntity;
 pub use self::chunk_block_entity_anon::ChunkBlockEntityAnon;
 pub use self::chunk_block_entity_array_inline_varint::Ty as ChunkBlockEntityArrayInlineVarint;
+pub use self::chunk_section::ChunkSection;
+pub use self::chunk_section_states::Ty as ChunkSectionStates;
 pub use self::command_node::Ty as CommandNode;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;

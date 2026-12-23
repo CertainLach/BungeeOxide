@@ -1,4 +1,4 @@
-use super::step_1_21_3::{block_set, chunk, records};
+use super::step_1_21_3::{block_set, records};
 use super::*;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{v1_21_3 as b, v1_21_4 as c};
@@ -599,20 +599,6 @@ pub fn tricky_multi_block_down_1_21_3(
 	_cx: &mut Session,
 ) -> Result<Vec<i32>> {
 	Ok(records(&src.records, state_down))
-}
-
-pub fn tricky_chunk_up_1_21_4(
-	src: &b::play_to_client_packet_map_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<u8>> {
-	chunk(FROM, TO, &src.chunk_data)
-}
-
-pub fn tricky_chunk_down_1_21_3(
-	src: &c::play_to_client_packet_map_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<u8>> {
-	chunk(TO, FROM, &src.chunk_data)
 }
 
 pub fn tricky_world_event_up_1_21_4(

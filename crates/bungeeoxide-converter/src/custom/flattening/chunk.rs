@@ -7,189 +7,26 @@ use std::sync::OnceLock;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use super::blocks::{
-	FLAT, OLD, block_of_legacy, earlier_states, later_states, legacy_of_block, new_states,
-	raw_of_state, state_of_raw,
+	FLAT, OLD, block_of_legacy, legacy_of_block, new_states, raw_of_state, state_of_raw,
 };
 use super::connect::{self, Columns, block_name, prop};
 use super::items::legacy_item;
 use super::nbtx::{children, invert_colors, root};
 use super::text::legacy_to_json;
-use super::wire::{Reader, put_varint};
-use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b, v1_13_1 as c};
-use crate::pds::convert::{Result, unconvertible};
+use crate::custom::sections::{LegacyState, present, states};
+use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b};
+use crate::pds::convert::Result;
 use crate::session::Session;
+use bungeeoxide_pds_natives::{ChunkColumn, ColumnSection};
 
 type Client12 = a::play_to_client_packet::Ty;
 type Client13 = b::play_to_client_packet::Ty;
 type Chunk = b::play_to_client_packet_map_chunk::Ty;
 type Position = b::position::Ty;
 
-const BLOCKS: usize = 4096;
-const LIGHT: usize = 2048;
-
 struct Section {
 	index: usize,
 	states: Vec<u32>,
-	light: Vec<u8>,
-}
-
-#[derive(Clone, Copy, PartialEq)]
-enum Format {
-	Legacy,
-	Flat,
-}
-
-impl Format {
-	fn global_bits(self) -> usize {
-		match self {
-			Format::Legacy => 13,
-			Format::Flat => 14,
-		}
-	}
-}
-
-struct Column {
-	sections: Vec<Section>,
-	biomes: Option<Vec<i32>>,
-}
-
-fn read_section(r: &mut Reader, format: Format) -> Result<Vec<u32>> {
-	let bits = r.u8()? as usize;
-	let palette: Option<Vec<u32>> = if bits <= 8 || format == Format::Legacy {
-		let n = r.varint()?;
-		let entries = (0..n)
-			.map(|_| r.varint().map(|v| v as u32))
-			.collect::<Result<Vec<_>>>()?;
-		(bits <= 8).then_some(entries)
-	} else {
-		None
-	};
-	if bits == 0 || bits > 32 {
-		return unconvertible(format!("chunk section with {bits} bits per block"));
-	}
-	let longs = r.varint()? as usize;
-	if longs * 64 < BLOCKS * bits {
-		return unconvertible(format!("chunk section has {longs} longs for {bits} bits"));
-	}
-	let data = (0..longs).map(|_| r.u64()).collect::<Result<Vec<_>>>()?;
-	let mask = (1u64 << bits) - 1;
-	(0..BLOCKS)
-		.map(|i| {
-			let bit = i * bits;
-			let (word, off) = (bit / 64, bit % 64);
-			let mut v = data[word] >> off;
-			if off + bits > 64 {
-				v |= data[word + 1] << (64 - off);
-			}
-			let v = (v & mask) as u32;
-			match &palette {
-				Some(p) => p
-					.get(v as usize)
-					.copied()
-					.map_or_else(|| unconvertible("chunk palette index out of range"), Ok),
-				None => Ok(v),
-			}
-		})
-		.collect()
-}
-
-fn write_section(out: &mut Vec<u8>, states: &[u32], format: Format) {
-	let mut palette: Vec<u32> = Vec::new();
-	let mut index: HashMap<u32, u32> = HashMap::new();
-	for s in states {
-		if index.len() > 256 {
-			break;
-		}
-		index.entry(*s).or_insert_with(|| {
-			palette.push(*s);
-			palette.len() as u32 - 1
-		});
-	}
-	let (bits, values): (usize, Vec<u64>) = if palette.len() <= 256 {
-		let bits = (usize::BITS - (palette.len().max(1) - 1).leading_zeros()).max(4) as usize;
-		out.push(bits as u8);
-		put_varint(out, palette.len() as i32);
-		for p in &palette {
-			put_varint(out, *p as i32);
-		}
-		(bits, states.iter().map(|s| index[s] as u64).collect())
-	} else {
-		let bits = format.global_bits();
-		out.push(bits as u8);
-		if format == Format::Legacy {
-			put_varint(out, 0);
-		}
-		(bits, states.iter().map(|s| *s as u64).collect())
-	};
-	let mut longs = vec![0u64; (BLOCKS * bits).div_ceil(64)];
-	for (i, v) in values.into_iter().enumerate() {
-		let bit = i * bits;
-		let (word, off) = (bit / 64, bit % 64);
-		longs[word] |= v << off;
-		if off + bits > 64 {
-			longs[word + 1] |= v >> (64 - off);
-		}
-	}
-	put_varint(out, longs.len() as i32);
-	for l in longs {
-		out.extend_from_slice(&l.to_be_bytes());
-	}
-}
-
-fn parse_with(data: &[u8], bitmap: i32, full: bool, sky: bool, format: Format) -> Result<Column> {
-	let mut r = Reader::new(data);
-	let mut sections = Vec::new();
-	for index in 0..16 {
-		if bitmap & (1 << index) == 0 {
-			continue;
-		}
-		let states = read_section(&mut r, format)?;
-		let light = r.bytes(if sky { LIGHT * 2 } else { LIGHT })?;
-		sections.push(Section {
-			index,
-			states,
-			light,
-		});
-	}
-	let biomes = match (full, format) {
-		(false, _) => None,
-		(true, Format::Legacy) => Some(r.bytes(256)?.into_iter().map(|b| b as i32).collect()),
-		(true, Format::Flat) => Some((0..256).map(|_| r.i32()).collect::<Result<Vec<_>>>()?),
-	};
-	if r.remaining() != 0 {
-		return unconvertible(format!("{} bytes left after chunk data", r.remaining()));
-	}
-	Ok(Column { sections, biomes })
-}
-
-fn parse(data: &[u8], bitmap: i32, full: bool, sky: &mut bool, format: Format) -> Result<Column> {
-	match parse_with(data, bitmap, full, *sky, format) {
-		Ok(c) => Ok(c),
-		Err(e) => match parse_with(data, bitmap, full, !*sky, format) {
-			Ok(c) => {
-				*sky = !*sky;
-				Ok(c)
-			}
-			Err(_) => Err(e),
-		},
-	}
-}
-
-fn write(column: &Column, format: Format) -> Vec<u8> {
-	let mut out = Vec::new();
-	for s in &column.sections {
-		write_section(&mut out, &s.states, format);
-		out.extend_from_slice(&s.light);
-	}
-	if let Some(biomes) = &column.biomes {
-		for b in biomes {
-			match format {
-				Format::Legacy => out.push(*b as u8),
-				Format::Flat => out.extend_from_slice(&b.to_be_bytes()),
-			}
-		}
-	}
-	out
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -366,7 +203,6 @@ struct Stored {
 
 #[derive(Default)]
 pub(super) struct World {
-	pub no_sky: bool,
 	stored: HashMap<(i32, i32), HashMap<(i32, i32, i32), Stored>>,
 	columns: Columns,
 }
@@ -402,28 +238,15 @@ fn position(p: &Position) -> (i32, i32, i32) {
 	(p.x, p.y as i32, p.z)
 }
 
-fn sky_of(cx: &mut Session) -> bool {
-	!cx.state::<World>().no_sky
-}
-
-#[derive(Clone, Copy)]
-pub struct FlatChunk {
-	pub x: i32,
-	pub z: i32,
-	pub full: bool,
-	pub sky: bool,
-}
-
 fn flatten(
 	cx: &mut Session,
-	at: FlatChunk,
+	(x, z): (i32, i32),
+	full: bool,
 	sections: &mut [Section],
 	biomes: Option<&mut Vec<i32>>,
 	block_entities: Vec<Entry>,
 ) -> (Vec<Entry>, Vec<Client13>) {
-	let FlatChunk { x, z, full, sky } = at;
 	let world = cx.state::<World>();
-	world.no_sky = !sky;
 	let key = (x, z);
 	if full {
 		world.stored.remove(&key);
@@ -497,66 +320,45 @@ pub fn flattening_map_chunk_1_13(
 	p: a::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
-	let mut sky = sky_of(cx);
-	let mut column = parse(
-		&p.chunk_data,
-		p.bit_map,
-		p.ground_up,
-		&mut sky,
-		Format::Legacy,
-	)?;
-	let at = FlatChunk {
-		x: p.x,
-		z: p.z,
-		full: p.ground_up,
-		sky,
-	};
-	let (entities, neighbors) = flatten(
+	let mut biomes = p.chunk_data.biomes;
+	let mut lights = Vec::with_capacity(p.chunk_data.sections.len());
+	let mut sections: Vec<Section> = present(p.bit_map, p.chunk_data.sections.len())?
+		.zip(p.chunk_data.sections)
+		.map(|(index, s)| {
+			lights.push(s.light);
+			Section {
+				index,
+				states: s.states.iter().map(|s| s.0 as u32).collect(),
+			}
+		})
+		.collect();
+	let (block_entities, neighbors) = flatten(
 		cx,
-		at,
-		&mut column.sections,
-		column.biomes.as_mut(),
+		(p.x, p.z),
+		p.ground_up,
+		&mut sections,
+		biomes.as_mut(),
 		p.block_entities,
 	);
+	let sections = sections
+		.into_iter()
+		.zip(lights)
+		.map(|(s, light)| ColumnSection {
+			count: 0,
+			states: states(s.states.into_iter()),
+			light,
+		})
+		.collect();
 	let mut out = vec![Client13::MapChunk(Chunk {
 		x: p.x,
 		z: p.z,
 		ground_up: p.ground_up,
 		bit_map: p.bit_map,
-		chunk_data: write(&column, Format::Flat),
-		block_entities: entities,
+		chunk_data: ChunkColumn { sections, biomes },
+		block_entities,
 	})];
 	out.extend(neighbors);
 	Ok(out)
-}
-
-pub struct FlatColumn {
-	pub sections: Vec<(usize, Vec<u32>)>,
-	pub block_entities: Vec<Entry>,
-	pub neighbors: Vec<Client13>,
-}
-
-pub fn flattening_column_1_13(
-	cx: &mut Session,
-	at: FlatChunk,
-	sections: Vec<(usize, Vec<u32>)>,
-	biomes: Option<&mut Vec<i32>>,
-	block_entities: Vec<Entry>,
-) -> FlatColumn {
-	let mut sections: Vec<Section> = sections
-		.into_iter()
-		.map(|(index, states)| Section {
-			index,
-			states,
-			light: Vec::new(),
-		})
-		.collect();
-	let (block_entities, neighbors) = flatten(cx, at, &mut sections, biomes, block_entities);
-	FlatColumn {
-		sections: sections.into_iter().map(|s| (s.index, s.states)).collect(),
-		block_entities,
-		neighbors,
-	}
 }
 
 fn changes(updates: Vec<((i32, i32, i32), u32)>) -> Vec<Client13> {
@@ -675,67 +477,19 @@ pub fn flattening_explosion_1_13(
 	Ok(out)
 }
 
-pub fn flattening_map_chunk_1_12_2(p: Chunk, cx: &mut Session) -> Result<Vec<Client12>> {
-	let mut sky = sky_of(cx);
-	let mut column = parse(
-		&p.chunk_data,
-		p.bit_map,
-		p.ground_up,
-		&mut sky,
-		Format::Flat,
-	)?;
-	cx.state::<World>().no_sky = !sky;
-	for section in &mut column.sections {
-		for s in section.states.iter_mut() {
-			*s = raw_of_state(*s);
-		}
-	}
+pub fn flattening_map_chunk_1_12_2(p: Chunk, _cx: &mut Session) -> Result<Vec<Client12>> {
 	Ok(vec![Client12::MapChunk(
 		a::play_to_client_packet_map_chunk::Ty {
 			x: p.x,
 			z: p.z,
 			ground_up: p.ground_up,
 			bit_map: p.bit_map,
-			chunk_data: write(&column, Format::Legacy),
+			chunk_data: p
+				.chunk_data
+				.map(|s| LegacyState(raw_of_state(s.0 as u32) as i32)),
 			block_entities: p.block_entities,
 		},
 	)])
-}
-
-fn restate(p: Chunk, cx: &mut Session, table: &[u32]) -> Result<Chunk> {
-	let mut sky = sky_of(cx);
-	let mut column = parse(
-		&p.chunk_data,
-		p.bit_map,
-		p.ground_up,
-		&mut sky,
-		Format::Flat,
-	)?;
-	cx.state::<World>().no_sky = !sky;
-	for section in &mut column.sections {
-		for s in section.states.iter_mut() {
-			*s = table.get(*s as usize).copied().unwrap_or(0);
-		}
-	}
-	Ok(Chunk {
-		chunk_data: write(&column, Format::Flat),
-		..p
-	})
-}
-
-pub fn flattening_chunk_states_1_13_1(
-	p: Chunk,
-	cx: &mut Session,
-) -> Result<Vec<c::play_to_client_packet::Ty>> {
-	Ok(vec![c::play_to_client_packet::Ty::MapChunk(restate(
-		p,
-		cx,
-		later_states(),
-	)?)])
-}
-
-pub fn flattening_chunk_states_1_13(p: Chunk, cx: &mut Session) -> Result<Vec<Client13>> {
-	Ok(vec![Client13::MapChunk(restate(p, cx, earlier_states())?)])
 }
 
 pub fn flattening_unload_chunk_1_13(
@@ -1191,9 +945,8 @@ pub fn flattening_tile_entity_data_1_13(
 	Ok(out)
 }
 
-pub(super) fn reset_world(cx: &mut Session, dimension: i32) {
+pub(super) fn reset_world(cx: &mut Session) {
 	let world = cx.state::<World>();
 	world.clear();
-	world.no_sky = dimension != 0;
 	cx.state::<Backwards>().clear();
 }

@@ -2,13 +2,14 @@ use crate::custom::ids::EntityType;
 use ::bungeeoxide_nbt::json::{format_uuid, parse_uuid};
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload, Payload as P};
 
-use super::chunk::{self, F1_15_2, F1_16};
 use super::meta::{self, Meta, Slot};
 use super::tag_data::NEW_TAGS_1_16;
 use super::*;
+use crate::custom::sections::{Section15, Section16, longs, remap, signed};
 use crate::generated::convert::{v1_15_2 as old, v1_16 as new};
 use crate::pds::convert::Result;
 use crate::session::Session;
+use bungeeoxide_pds_natives::{pack, unpack};
 
 const FROM: Version = Version::V1_15_2;
 const TO: Version = Version::V1_16;
@@ -580,14 +581,15 @@ pub fn nether_respawn_1_15_2(
 	Ok(out)
 }
 
-pub fn nether_block_entity_1_16(e: Entry, up: bool) -> Entry {
-	block_entity(e, up)
-}
-
-pub fn nether_heightmaps_1_16(heightmaps: &mut Entry, up: bool) {
-	match up {
-		true => chunk::heightmaps(heightmaps, (9, true), (9, false), 0, 256),
-		false => chunk::heightmaps(heightmaps, (9, false), (9, true), 0, 256),
+fn heightmaps(nbt: &mut Entry, up: bool) {
+	let Payload::Compound(maps) = &mut nbt.value else {
+		return;
+	};
+	for e in maps.iter_mut() {
+		if let Payload::LongArray(data) = &mut e.value {
+			let longs = longs(data);
+			*data = signed(pack(unpack(&longs, 9, 256, up), 9, !up));
+		}
 	}
 }
 
@@ -597,8 +599,7 @@ pub fn nether_map_chunk_1_16(
 ) -> Result<new::play_to_client_packet_map_chunk::Ty> {
 	use new::play_to_client_packet_map_chunk_biomes::Ty as B;
 	let mut heightmaps = v.heightmaps;
-	nether_heightmaps_1_16(&mut heightmaps, true);
-	let present = (v.bit_map as u32).count_ones() as usize;
+	self::heightmaps(&mut heightmaps, true);
 	Ok(new::play_to_client_packet_map_chunk::Ty {
 		x: v.x,
 		z: v.z,
@@ -612,7 +613,14 @@ pub fn nether_map_chunk_1_16(
 			old::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b),
 			old::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
-		chunk_data: chunk::convert_sections(&v.chunk_data, present, F1_15_2, F1_16)?,
+		chunk_data: v
+			.chunk_data
+			.into_iter()
+			.map(|s| Section16 {
+				block_count: s.block_count,
+				states: remap(Version::V1_15_2, Version::V1_16, s.states),
+			})
+			.collect(),
 		block_entities: v
 			.block_entities
 			.into_iter()
@@ -627,8 +635,7 @@ pub fn nether_map_chunk_1_15_2(
 ) -> Result<old::play_to_client_packet_map_chunk::Ty> {
 	use old::play_to_client_packet_map_chunk_biomes::Ty as B;
 	let mut heightmaps = v.heightmaps;
-	nether_heightmaps_1_16(&mut heightmaps, false);
-	let present = (v.bit_map as u32).count_ones() as usize;
+	self::heightmaps(&mut heightmaps, false);
 	Ok(old::play_to_client_packet_map_chunk::Ty {
 		x: v.x,
 		z: v.z,
@@ -638,7 +645,14 @@ pub fn nether_map_chunk_1_15_2(
 			new::play_to_client_packet_map_chunk_biomes::Ty::True(b) => B::True(b),
 			new::play_to_client_packet_map_chunk_biomes::Ty::False => B::False,
 		},
-		chunk_data: chunk::convert_sections(&v.chunk_data, present, F1_16, F1_15_2)?,
+		chunk_data: v
+			.chunk_data
+			.into_iter()
+			.map(|s| Section15 {
+				block_count: s.block_count,
+				states: remap(Version::V1_16, Version::V1_15_2, s.states),
+			})
+			.collect(),
 		block_entities: v
 			.block_entities
 			.into_iter()

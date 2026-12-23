@@ -18,7 +18,6 @@ pub mod session;
 pub mod world;
 
 pub use bungeeoxide_minecraft as minecraft;
-pub use custom::chunks;
 
 pub use session::{Outgoing, Session};
 
@@ -48,10 +47,10 @@ pub fn step(
 	data: &[u8],
 	cx: &mut Session,
 ) -> pds::convert::Result<Vec<Vec<u8>>> {
-	let packet = Packet::decode(root, from, data)?;
+	let packet = Packet::read(root, from, &mut cx.input(from, data))?;
 	generated::convert::step(root, from, to, packet, cx)?
 		.iter()
-		.map(Packet::encode)
+		.map(|p| p.encode_to(cx.output(to)))
 		.collect()
 }
 

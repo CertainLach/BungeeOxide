@@ -455,90 +455,6 @@ pub fn trails_spawn_entity_1_20_2_to_1_20(
 	Ok(vec![ClientOld::SpawnEntity(p)])
 }
 
-fn chunk_data(from: Version, to: Version, data: &[u8]) -> Result<Vec<u8>> {
-	let state = |s: u32| block_state(from, to, s as i32) as u32;
-	let biome = |b: u32| b;
-	super::chunk::sections(
-		data,
-		&super::chunk::Remap {
-			state: &state,
-			states: common::states(to),
-			biome: &biome,
-			biomes: None,
-		},
-		from,
-		None,
-	)
-}
-
-arm!(
-	trails_map_chunk_1_20_to_1_20_2,
-	Client,
-	MapChunk,
-	old::play_to_client_packet_map_chunk::Ty,
-	|p, _cx| {
-		new::play_to_client_packet_map_chunk::Ty {
-			x: p.x,
-			z: p.z,
-			heightmaps: Tag::from(p.heightmaps),
-			chunk_data: chunk_data(OLD, NEW, &p.chunk_data)?,
-			block_entities: p
-				.block_entities
-				.into_iter()
-				.map(|b| new::chunk_block_entity::Ty {
-					anon: new::chunk_block_entity_anon::Ty {
-						x: b.anon.x,
-						z: b.anon.z,
-					},
-					y: b.y,
-					r#type: b.r#type,
-					nbt_data: b.nbt_data.map(Tag::from),
-				})
-				.collect(),
-			sky_light_mask: p.sky_light_mask,
-			block_light_mask: p.block_light_mask,
-			empty_sky_light_mask: p.empty_sky_light_mask,
-			empty_block_light_mask: p.empty_block_light_mask,
-			sky_light: p.sky_light,
-			block_light: p.block_light,
-		}
-	}
-);
-
-arm!(
-	trails_map_chunk_1_20_2_to_1_20,
-	ClientOld,
-	MapChunk,
-	new::play_to_client_packet_map_chunk::Ty,
-	|p, _cx| {
-		old::play_to_client_packet_map_chunk::Ty {
-			x: p.x,
-			z: p.z,
-			heightmaps: p.heightmaps.named(""),
-			chunk_data: chunk_data(NEW, OLD, &p.chunk_data)?,
-			block_entities: p
-				.block_entities
-				.into_iter()
-				.map(|b| old::chunk_block_entity::Ty {
-					anon: old::chunk_block_entity_anon::Ty {
-						x: b.anon.x,
-						z: b.anon.z,
-					},
-					y: b.y,
-					r#type: b.r#type,
-					nbt_data: b.nbt_data.map(Entry::from),
-				})
-				.collect(),
-			sky_light_mask: p.sky_light_mask,
-			block_light_mask: p.block_light_mask,
-			empty_sky_light_mask: p.empty_sky_light_mask,
-			empty_block_light_mask: p.empty_block_light_mask,
-			sky_light: p.sky_light,
-			block_light: p.block_light,
-		}
-	}
-);
-
 arm!(
 	trails_multi_block_change_1_20_to_1_20_2,
 	Client,
@@ -885,4 +801,32 @@ pub fn configuration_1_20_2(cx: &mut Session) -> Result<Vec<Vec<u8>>> {
 	.iter()
 	.map(|p| encode(p, new::configuration_to_client_packet::serialize))
 	.collect()
+}
+
+pub fn trails_heightmaps_1_20_2(
+	src: &old::play_to_client_packet_map_chunk::Ty,
+	_cx: &mut Session,
+) -> Result<Tag> {
+	Ok(Tag::from(src.heightmaps.clone()))
+}
+
+pub fn trails_heightmaps_1_20(
+	src: &new::play_to_client_packet_map_chunk::Ty,
+	_cx: &mut Session,
+) -> Result<Entry> {
+	Ok(src.heightmaps.clone().named(""))
+}
+
+pub fn trails_chunk_entity_1_20_2(
+	src: &old::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Tag>> {
+	Ok(src.nbt_data.clone().map(Tag::from))
+}
+
+pub fn trails_chunk_entity_1_20_2_down(
+	src: &new::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Entry>> {
+	Ok(src.nbt_data.clone().map(Entry::from))
 }

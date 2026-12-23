@@ -1210,13 +1210,6 @@ fn block_entity_name(kind: i32) -> Option<&'static str> {
 	RegistryKey::BlockEntityType.name_of(NEW, kind)
 }
 
-pub fn trails_chunk_entity_nbt_1_20_5(kind: i32, nbt: &mut Option<Tag>, up: bool) {
-	match up {
-		true => block_entity_up(kind, nbt),
-		false => block_entity_down(kind, nbt),
-	}
-}
-
 fn block_entity_up(kind: i32, nbt: &mut Option<Tag>) {
 	if let (
 		Some(name),
@@ -1245,53 +1238,6 @@ fn block_entity_down(kind: i32, nbt: &mut Option<Tag>) {
 		*nbt = None;
 	}
 }
-
-fn chunk_data(from: Version, to: Version, data: &[u8]) -> Result<Vec<u8>> {
-	let table = common::state_map(from, to);
-	let state = |s: u32| common::mapped(table, s as i32) as u32;
-	let biome = |b: u32| b;
-	super::chunk::sections(
-		data,
-		&super::chunk::Remap {
-			state: &state,
-			states: common::states(to),
-			biome: &biome,
-			biomes: None,
-		},
-		from,
-		None,
-	)
-}
-
-arm!(
-	trails_map_chunk_1_20_3_to_1_20_5,
-	Client,
-	MapChunk,
-	old::play_to_client_packet_map_chunk::Ty,
-	|mut p, _cx| {
-		p.chunk_data = chunk_data(OLD, NEW, &p.chunk_data)?;
-		for b in &mut p.block_entities {
-			block_entity_up(b.r#type.0, &mut b.nbt_data);
-		}
-		p
-	}
-);
-
-arm!(
-	trails_map_chunk_1_20_5_to_1_20_3,
-	ClientOld,
-	MapChunk,
-	new::play_to_client_packet_map_chunk::Ty,
-	|mut p, _cx| {
-		p.chunk_data = chunk_data(NEW, OLD, &p.chunk_data)?;
-		p.block_entities
-			.retain(|b| common::has_block_entity(NEW, OLD, b.r#type));
-		for b in &mut p.block_entities {
-			block_entity_down(b.r#type.0, &mut b.nbt_data);
-		}
-		p
-	}
-);
 
 arm!(
 	trails_tile_entity_data_1_20_3_to_1_20_5,
@@ -1782,4 +1728,22 @@ pub fn trails_cookie_request_1_20_5_to_1_20_3(
 		new::play_to_server_packet::Ty::CookieResponse(cookie(key)),
 	)?;
 	Ok(vec![])
+}
+
+pub fn trails_chunk_entity_1_20_5(
+	src: &old::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Tag>> {
+	let mut nbt = src.nbt_data.clone();
+	block_entity_up(src.r#type.0, &mut nbt);
+	Ok(nbt)
+}
+
+pub fn trails_chunk_entity_1_20_3(
+	src: &new::chunk_block_entity::Ty,
+	_cx: &mut Session,
+) -> Result<Option<Tag>> {
+	let mut nbt = src.nbt_data.clone();
+	block_entity_down(src.r#type.0, &mut nbt);
+	Ok(nbt)
 }

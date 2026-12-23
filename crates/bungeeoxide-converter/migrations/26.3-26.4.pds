@@ -175,11 +175,6 @@ namespace(play) {
 			converted(sync_entity_position, up: custom(late_sync_position_up_26_4), down: custom(late_sync_position_down_26_3));
 			converted(statistics, up: custom(late_statistics_up_26_4), down: custom(late_statistics_down_26_3));
 			converted(tags, up: custom(late_play_tags_up_26_4), down: custom(late_play_tags_down_26_3));
-			updated(chunk_biomes) {
-				updated(items) {
-					converted(data, up: custom(late_chunk_biomes_up_26_4), down: custom(late_chunk_biomes_down_26_3));
-				};
-			};
 		};
 
 		updated(packet_login) {
@@ -201,10 +196,6 @@ namespace(play) {
 
 		updated(packet_open_window) {
 			converted(inventoryType, up: match(bool(./inventoryType >= 8)) { true => ./inventoryType + 1; false => ./inventoryType; }, down: custom(late_menu_down_26_3));
-		};
-
-		updated(packet_map_chunk) {
-			converted(chunkData, up: custom(late_chunk_up_26_4), down: custom(late_chunk_down_26_3));
 		};
 
 		updated(packet_multi_block_change) {
@@ -377,3 +368,5 @@ registry(block) {
 	added(snow_brick_wall, down: diorite_wall);
 	added(snow_bricks, down: snow_block);
 };
+
+updated(ChunkBiomes, up: custom(late_biomes_up_26_4), down: custom(late_biomes_down_26_3));

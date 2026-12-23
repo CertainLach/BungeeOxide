@@ -1,13 +1,13 @@
 use crate::custom::ids::BlockState;
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload as P};
 
-use super::chunk::{self, F1_16_2, F1_17};
 use super::meta::{self, Meta, Pos, Slot};
 use super::step_1_16_2::section_y;
 use super::tag_data::NEW_TAGS_1_17;
 use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
-use crate::custom::chunks::{BlockEntity, Column};
+use crate::custom::chunks::BlockEntity;
+use crate::custom::sections::{ids, light_arrays, present, remap, remapped_16};
 use crate::custom::window::{Emit, Teleport as Move};
 use crate::generated::convert::Carrier;
 use crate::generated::convert::{v1_16_2 as old, v1_17 as new};
@@ -231,19 +231,11 @@ pub fn nether_map_chunk_1_17(
 	p: old::play_to_client_packet_map_chunk::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<NewRoot>> {
-	let present = (p.bit_map as u32).count_ones() as usize;
 	let old::play_to_client_packet_map_chunk_biomes::Ty::True(biomes) = p.biomes else {
-		let (sections, _) = chunk::read_sections(&p.chunk_data, present)?;
-		let ys = (0..16).filter(|i| p.bit_map & (1 << i) != 0);
-		return Ok(ys
-			.zip(sections)
+		return Ok(present(p.bit_map, p.chunk_data.len())?
+			.zip(p.chunk_data)
 			.map(|(y, s)| {
-				nether_section_change_1_17(
-					p.x,
-					p.z,
-					y as u32,
-					&s.convert(F1_16_2, F1_17).states(false),
-				)
+				nether_section_change_1_17(p.x, p.z, y as u32, &ids(&remap(FROM, TO, s.states)))
 			})
 			.collect());
 	};
@@ -254,7 +246,7 @@ pub fn nether_map_chunk_1_17(
 			bit_map: mask_longs(p.bit_map),
 			heightmaps: p.heightmaps,
 			biomes,
-			chunk_data: chunk::convert_sections(&p.chunk_data, present, F1_16_2, F1_17)?,
+			chunk_data: remapped_16(FROM, TO, p.chunk_data),
 			block_entities: p.block_entities,
 		},
 	)])
@@ -264,16 +256,16 @@ pub fn nether_map_chunk_1_16_2(
 	p: new::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<OldRoot>> {
-	tall::wire_chunk(p, tall_state(cx))
+	Ok(tall::shift_chunk(p, tall_state(cx)))
 }
 
 pub fn nether_update_light_1_17(
 	v: old::play_to_client_packet_update_light::Ty,
 	_cx: &mut Session,
 ) -> Result<new::play_to_client_packet_update_light::Ty> {
-	let mut r = chunk::Reader::new(&v.data);
-	let sky = chunk::read_light(&mut r, v.sky_light_mask as u32 as u64)?;
-	let block = chunk::read_light(&mut r, v.block_light_mask as u32 as u64)?;
+	let mut data = crate::pds::Input::new(&v.data);
+	let sky = light_arrays(&mut data, v.sky_light_mask)?;
+	let block = light_arrays(&mut data, v.block_light_mask)?;
 	Ok(new::play_to_client_packet_update_light::Ty {
 		chunk_x: v.chunk_x,
 		chunk_z: v.chunk_z,
@@ -291,7 +283,7 @@ pub fn nether_update_light_1_16_2(
 	v: new::play_to_client_packet_update_light::Ty,
 	cx: &mut Session,
 ) -> Result<old::play_to_client_packet_update_light::Ty> {
-	tall::wire_light(v, tall_state(cx))
+	Ok(tall::shift_light(v, tall_state(cx)))
 }
 
 pub fn nether_unload_chunk_1_17(
@@ -338,7 +330,7 @@ pub fn nether_player_position_1_16_2(
 ) -> Result<Vec<OldRoot>> {
 	let t = tall_state(cx);
 	let emits = t.server_teleport(teleport(&p));
-	tall::typed_emits(emits, t.view())
+	Ok(tall::typed_emits(emits, t.view()))
 }
 
 fn teleport(p: &new::play_to_client_packet_position::Ty) -> Move {
@@ -351,19 +343,6 @@ fn teleport(p: &new::play_to_client_packet_position::Ty) -> Move {
 		flags: p.flags,
 		id: p.teleport_id,
 	}
-}
-
-pub fn nether_column_1_16_2(col: Column, cx: &mut Session) -> Result<Vec<Carrier>> {
-	tall::native(col, tall_state(cx))
-}
-
-pub fn nether_position_carriers_1_16_2(
-	p: new::play_to_client_packet_position::Ty,
-	cx: &mut Session,
-) -> Result<Vec<Carrier>> {
-	let t = tall_state(cx);
-	let emits = t.server_teleport(teleport(&p));
-	Ok(tall::carriers(emits, t.view()))
 }
 
 type ServerPosition = old::play_to_server_packet_position::Ty;
@@ -701,19 +680,12 @@ type TileEntity = old::play_to_client_packet_tile_entity_data::Ty;
 
 pub fn nether_tile_entity_data_1_16_2(mut v: TileEntity, cx: &mut Session) -> Result<TileEntity> {
 	let (x, y, z) = (v.location.x, v.location.y as i32, v.location.z);
-	let entity = v.nbt_data.map(|e| BlockEntity {
-		x,
-		y,
-		z,
-		kind: None,
-		name: e.name,
-		nbt: Some(::bungeeoxide_nbt::Tag::new(e.value)),
-	});
+	let entity = v.nbt_data.map(|nbt| BlockEntity { x, y, z, nbt });
 	let Some((y, entity)) = tall_state(cx).block_entity(x, y, z, entity) else {
 		return dropped();
 	};
 	v.location.y = y as i16;
-	v.nbt_data = entity.and_then(|e| e.nbt.map(|t| t.named(e.name)));
+	v.nbt_data = entity.map(|e| e.nbt);
 	Ok(v)
 }
 

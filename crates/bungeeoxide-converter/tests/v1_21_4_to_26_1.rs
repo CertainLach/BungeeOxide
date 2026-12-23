@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::generated::convert::RegistryKey;
@@ -10,6 +12,7 @@ use bungeeoxide_converter::generated::convert::{
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
+use chunk_data::{chunk_bytes, chunk_data};
 
 fn encode<T, E: std::fmt::Debug>(
 	v: &T,
@@ -336,7 +339,7 @@ fn chunk_sections_reach_26_1() {
 		x: 1,
 		z: 2,
 		heightmaps,
-		chunk_data: section_1_21_4(&states),
+		chunk_data: chunk_data!(a, section_1_21_4(&states)),
 		block_entities: vec![],
 		sky_light_mask: vec![],
 		block_light_mask: vec![],
@@ -350,7 +353,7 @@ fn chunk_sections_reach_26_1() {
 		panic!("{out:?}")
 	};
 	assert_eq!(c.heightmaps.len(), 1);
-	let d = &c.chunk_data;
+	let d = &chunk_bytes!(z, &c.chunk_data);
 	assert_eq!(i16::from_be_bytes([d[0], d[1]]), 4096);
 	assert_eq!(i16::from_be_bytes([d[2], d[3]]), 2048);
 	assert_eq!(d[4], 4);
@@ -860,7 +863,10 @@ fn sample_play() -> Vec<a::play_to_client_packet::Ty> {
 				("MOTION_BLOCKING", Payload::LongArray(vec![1; 37])),
 				("WORLD_SURFACE", Payload::LongArray(vec![2; 37])),
 			])),
-			chunk_data: [section_1_21_4(&[1, 9, 2000]), section_1_21_4(&[1])].concat(),
+			chunk_data: chunk_data!(
+				a,
+				[section_1_21_4(&[1, 9, 2000]), section_1_21_4(&[1])].concat()
+			),
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 2 },
 				y: 64,

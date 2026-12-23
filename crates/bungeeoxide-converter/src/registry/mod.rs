@@ -71,6 +71,25 @@ pub fn state_table(from: Version, to: Version) -> Option<&'static [u32]> {
 	})
 }
 
+pub fn states_through(from: Version, to: Version) -> &'static [u32] {
+	static TABLES: LazyLock<Tables> = tables();
+	table(&TABLES, from, to, || {
+		let domain = RegistryKey::Block.states(from).map_or(1 << 16, States::len);
+		let mut states: Vec<u32> = (0..domain).collect();
+		let mut at = from;
+		while let Some(next) = at.next().filter(|_| at < to) {
+			if let Some(step) = state_table(at, next) {
+				for s in &mut states {
+					*s = step.get(*s as usize).copied().unwrap_or(0);
+				}
+			}
+			at = next;
+		}
+		Some(states)
+	})
+	.unwrap_or_default()
+}
+
 pub fn changed_states(from: Version, to: Version) -> Option<&'static [u32]> {
 	let states = |v| RegistryKey::Block.states(v).map(std::ptr::from_ref);
 	match states(from) == states(to) {

@@ -74,7 +74,6 @@ namespace(play) {
 			converted(game_state_change, up: custom(trails_game_state_change_1_20_3_to_1_20_5));
 			converted(server_data, up: custom(trails_server_data_1_20_3_to_1_20_5));
 			converted(world_particles, up: custom(trails_world_particles_1_20_3_to_1_20_5), down: custom(trails_world_particles_1_20_5_to_1_20_3));
-			converted(map_chunk, up: custom(trails_map_chunk_1_20_3_to_1_20_5), down: custom(trails_map_chunk_1_20_5_to_1_20_3));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_20_3_to_1_20_5), down: custom(trails_tile_entity_data_1_20_5_to_1_20_3));
 			converted(open_horse_window, down: custom(trails_open_horse_window_1_20_5_to_1_20_3));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_3_to_1_20_5), down: custom(trails_multi_block_change_1_20_5_to_1_20_3));
@@ -389,4 +388,8 @@ registry(block) {
 
 registry(block_entity_type) {
 	added(vault, down: drop);
+};
+
+updated(chunkBlockEntity) {
+	converted(nbtData, up: custom(trails_chunk_entity_1_20_5), down: custom(trails_chunk_entity_1_20_3));
 };

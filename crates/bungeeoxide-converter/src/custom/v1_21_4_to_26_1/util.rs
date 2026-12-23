@@ -98,10 +98,6 @@ pub fn write_varint(out: &mut Vec<u8>, v: i32) {
 	}
 }
 
-pub fn bits_for(n: u32) -> u8 {
-	(32 - n.saturating_sub(1).leading_zeros()) as u8
-}
-
 const LP_MAX: f64 = 1.7179869183e10;
 const LP_MIN: f64 = 3.051944088384301e-5;
 

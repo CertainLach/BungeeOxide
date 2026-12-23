@@ -3,6 +3,7 @@
 pub mod packet;
 pub mod packet_chunk_biomes_value;
 pub mod packet_chunk_biomes_value_array_inline_varint;
+pub mod packet_chunk_biomes_value_data;
 pub mod packet_damage_event;
 pub mod packet_declare_commands;
 pub mod packet_declare_recipes_value;
@@ -38,6 +39,7 @@ pub use self::packet_camera::Ty as PacketCamera;
 pub use self::packet_chat_suggestions::Ty as PacketChatSuggestions;
 pub use self::packet_chunk_biomes_value::PacketChunkBiomesValue;
 pub use self::packet_chunk_biomes_value_array_inline_varint::Ty as PacketChunkBiomesValueArrayInlineVarint;
+pub use self::packet_chunk_biomes_value_data::Ty as PacketChunkBiomesValueData;
 pub use self::packet_clear_titles::Ty as PacketClearTitles;
 pub use self::packet_close_window::Ty as PacketCloseWindow;
 pub use self::packet_collect::Ty as PacketCollect;

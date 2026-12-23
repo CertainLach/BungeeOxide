@@ -61,7 +61,6 @@ namespace(play) {
 			converted(set_title_subtitle, up: custom(late_subtitle_up_1_21_5), down: custom(late_subtitle_down_1_21_4));
 			converted(kick_disconnect, up: custom(late_kick_up_1_21_5), down: custom(late_kick_down_1_21_4));
 			converted(set_cursor_item, up: custom(late_cursor_up_1_21_5));
-			converted(chunk_biomes, up: custom(late_chunk_biomes_up_1_21_5), down: custom(late_chunk_biomes_down_1_21_4));
 			converted(statistics, up: custom(late_statistics_up_1_21_5), down: custom(late_statistics_down_1_21_4));
 			converted(tags, up: custom(late_play_tags_up_1_21_5), down: custom(late_play_tags_down_1_21_4));
 		};
@@ -111,7 +110,6 @@ namespace(play) {
 
 		updated(packet_map_chunk) {
 			converted(heightmaps, up: custom(late_heightmaps_up_1_21_5), down: custom(late_heightmaps_down_1_21_4));
-			converted(chunkData, up: custom(late_chunk_data_up_1_21_5), down: custom(late_chunk_data_down_1_21_4));
 		};
 
 		updated(packet_tile_entity_data) {

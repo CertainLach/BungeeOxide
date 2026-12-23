@@ -55,6 +55,14 @@ impl Registries {
 		Some(generated(version, registry)?.len())
 	}
 
+	pub fn synced_len(&self, version: Version, registry: &str) -> Option<usize> {
+		let nearest = Version::ALL
+			.iter()
+			.filter(|v| self.learned(**v, registry))
+			.min_by_key(|v| v.index().abs_diff(version.index()));
+		self.len(*nearest?, registry)
+	}
+
 	pub fn name(&self, version: Version, registry: &str, id: i32) -> Option<&str> {
 		let index = usize::try_from(id).ok()?;
 		if let Some(list) = self.list(version, registry) {

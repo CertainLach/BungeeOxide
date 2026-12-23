@@ -1,14 +1,17 @@
 use std::sync::OnceLock;
 
-use super::chunk;
+use bungeeoxide_nbt::{Entry, Payload};
+use bungeeoxide_pds_natives::{bits_for, pack, pds_varint, unpack};
+
 use super::meta::Pos;
-use crate::custom::chunks::{
-	ChunkPacket, Column, Heightmap, Virtual, decode, encode_chunk, encode_light, settle,
-};
+use crate::custom::chunks::{Biomes, BlockEntity, Column, Heightmap, Light, Nibbles};
+use crate::custom::ids::BlockState;
+use crate::custom::sections::{self, Section16, ids, signed, states};
 use crate::custom::window::{Dialect, Emit, Window};
-use crate::generated::convert::{Carrier, Root, Version, v1_16_2, v1_17};
-use crate::pds::convert::{Error, Result, unconvertible};
-use crate::pds::{Input, Output};
+use crate::generated::convert::{RegistryKey, Root, Version, v1_16_2, v1_17};
+use crate::pds::Output;
+use crate::pds::convert::Result;
+use crate::registry::changed_states;
 use crate::session::Session;
 
 const OLD: Version = Version::V1_16_2;
@@ -18,18 +21,25 @@ const LAYER: usize = 256;
 pub(super) type Out = v1_16_2::play_to_client_packet::Ty;
 pub(super) type Painting = v1_16_2::play_to_client_packet_spawn_entity_painting::Ty;
 pub(super) type Tall = Window<Modern>;
-type New = v1_17::play_to_client_packet::Ty;
+type NewChunk = v1_17::play_to_client_packet_map_chunk::Ty;
+type OldChunk = v1_16_2::play_to_client_packet_map_chunk::Ty;
+type NewLight = v1_17::play_to_client_packet_update_light::Ty;
+type OldLight = v1_16_2::play_to_client_packet_update_light::Ty;
 
 pub(super) struct Modern;
 
 fn airs() -> &'static [u32] {
-	static AIRS: OnceLock<&'static [u32]> = OnceLock::new();
-	AIRS.get_or_init(|| chunk::airs(OLD))
+	static AIRS: OnceLock<Vec<u32>> = OnceLock::new();
+	AIRS.get_or_init(|| {
+		["air", "cave_air", "void_air"]
+			.iter()
+			.filter_map(|n| RegistryKey::Block.default_state(OLD, n))
+			.collect()
+	})
 }
 
 impl Dialect for Modern {
 	type Painting = Painting;
-	const AT: Version = OLD;
 
 	fn air() -> u32 {
 		airs().first().copied().unwrap_or(0)
@@ -46,20 +56,17 @@ impl Dialect for Modern {
 		window: i32,
 		floor: &[bool],
 	) -> Vec<Heightmap> {
-		let (from, to) = (chunk::bits_for(height as usize + 1), chunk::bits_for(257));
+		let (from, to) = (bits_for(height as usize + 1), bits_for(257));
 		maps.iter()
 			.map(|h| {
-				let values: Vec<u32> = chunk::unpack(&h.data, from, LAYER, false)
-					.into_iter()
-					.enumerate()
-					.map(|(i, v)| {
-						let v = (v as i32 - shift).clamp(0, window);
-						(if floor[i] { v.max(1) } else { v }) as u32
-					})
-					.collect();
+				let data = sections::longs(&h.data);
+				let values = unpack(&data, from, LAYER, false).enumerate().map(|(i, v)| {
+					let v = (v as i32 - shift).clamp(0, window);
+					(if floor[i] { v.max(1) } else { v }) as u32
+				});
 				Heightmap {
 					kind: h.kind.clone(),
-					data: chunk::pack(&values, to, false),
+					data: signed(pack(values, to, false)),
 				}
 			})
 			.collect()
@@ -73,17 +80,169 @@ pub(super) fn window_for(cx: &Session) -> i32 {
 	}
 }
 
-fn encoding(e: impl std::fmt::Debug) -> Error {
-	Error::Encoding(format!("{e:?}"))
+pub(super) fn shifted_painting(mut p: Painting, view: i32) -> Painting {
+	p.location.y = (p.location.y as i32 - view) as i16;
+	p
 }
 
-fn typed(bytes: &[u8]) -> Result<Out> {
-	v1_16_2::play_to_client_packet::deserialize(&mut Input::new(bytes)).map_err(encoding)
+pub(super) fn typed_emits(emits: Vec<Emit<Painting>>, view: i32) -> Vec<Out> {
+	emits.into_iter().flat_map(|e| packets(e, view)).collect()
+}
+
+pub(super) fn send(cx: &mut Session, emits: Vec<Emit<Painting>>, view: i32) -> Result<()> {
+	for p in typed_emits(emits, view) {
+		cx.send(Root::PlayToClient, OLD, p)?;
+	}
+	Ok(())
+}
+
+fn shown(mask: &[i64], i: usize) -> bool {
+	mask.get(i / 64).is_some_and(|w| w >> (i % 64) & 1 != 0)
+}
+
+fn column(p: NewChunk) -> Column {
+	let table = changed_states(NEW, OLD);
+	let state = |s: BlockState| match table {
+		Some(t) => BlockState(t.get(s.0 as usize).map_or(Modern::air(), |s| *s) as i32),
+		None => s,
+	};
+	let mut read = p.chunk_data.into_iter();
+	let at = |c: &[Entry], k: &str| {
+		let e = c.iter().find(|e| e.name == k);
+		e.and_then(|e| e.value.as_i64()).unwrap_or(0) as i32
+	};
+	Column {
+		x: p.x,
+		z: p.z,
+		full: true,
+		sections: (0..p.biomes.len() / 64)
+			.map(|y| shown(&p.bit_map, y).then(|| read.next()).flatten())
+			.map(|s| s.map(|s| ids(&s.states.map(state))))
+			.collect(),
+		light: None,
+		biomes: Biomes::Cells(p.biomes),
+		heightmaps: match p.heightmaps.value {
+			Payload::Compound(maps) => maps
+				.into_iter()
+				.filter_map(|e| match e.value {
+					Payload::LongArray(data) => Some(Heightmap { kind: e.name, data }),
+					_ => None,
+				})
+				.collect(),
+			_ => Vec::new(),
+		},
+		entities: p
+			.block_entities
+			.into_iter()
+			.map(|nbt| {
+				let c = nbt.value.as_compound().map_or(&[][..], |c| &c[..]);
+				let (x, y, z) = (at(c, "x"), at(c, "y"), at(c, "z"));
+				BlockEntity { x, y, z, nbt }
+			})
+			.collect(),
+	}
+}
+
+fn map_chunk(col: Column) -> OldChunk {
+	use v1_16_2::play_to_client_packet_map_chunk_biomes::Ty as B;
+	let mut bit_map = 0;
+	let mut chunk_data = Vec::new();
+	for (y, s) in col.sections.into_iter().enumerate() {
+		let Some(s) = s else { continue };
+		bit_map |= 1 << y;
+		let states = states(s.into_iter());
+		chunk_data.push(Section16 {
+			block_count: states.count(|s| !Modern::is_air(s.0 as u32)) as i16,
+			states,
+		});
+	}
+	OldChunk {
+		x: col.x,
+		z: col.z,
+		bit_map,
+		heightmaps: Entry::new(
+			"",
+			Payload::Compound(
+				col.heightmaps
+					.into_iter()
+					.map(|h| Entry::new(h.kind, Payload::LongArray(h.data)))
+					.collect(),
+			),
+		),
+		biomes: match col.biomes {
+			Biomes::Cells(cells) if col.full => B::True(cells),
+			_ => B::False,
+		},
+		chunk_data,
+		block_entities: col.entities.into_iter().map(|e| e.nbt).collect(),
+	}
+}
+
+fn arrays(mask: &[i64], empty: &[i64], data: Vec<Vec<u8>>) -> Vec<Nibbles> {
+	let mut data = data.into_iter();
+	(0..mask.len().max(empty.len()) * 64)
+		.map(|i| match (shown(mask, i), shown(empty, i)) {
+			(true, _) => data.next().map_or(Nibbles::Missing, Nibbles::Data),
+			(_, true) => Nibbles::Empty,
+			_ => Nibbles::Missing,
+		})
+		.collect()
+}
+
+fn light(p: NewLight) -> Light {
+	Light {
+		sky: arrays(&p.sky_light_mask, &p.empty_sky_light_mask, p.sky_light),
+		block: arrays(
+			&p.block_light_mask,
+			&p.empty_block_light_mask,
+			p.block_light,
+		),
+		trust: p.trust_edges,
+	}
+}
+
+fn update_light(x: i32, z: i32, light: &Light) -> OldLight {
+	let mut out = Output::new();
+	let mut masks = |arrays: &[Nibbles]| {
+		let (mut mask, mut empty) = (0, 0);
+		for (i, n) in arrays.iter().enumerate() {
+			match n {
+				Nibbles::Data(data) => {
+					mask |= 1 << i;
+					pds_varint::serialize(&(data.len() as i32), &mut out)
+						.expect("a varint always fits");
+					out.write(data);
+				}
+				Nibbles::Empty => empty |= 1 << i,
+				Nibbles::Missing => {}
+			}
+		}
+		(mask, empty)
+	};
+	let (sky_light_mask, empty_sky_light_mask) = masks(&light.sky);
+	let (block_light_mask, empty_block_light_mask) = masks(&light.block);
+	OldLight {
+		chunk_x: x,
+		chunk_z: z,
+		trust_edges: light.trust,
+		sky_light_mask,
+		block_light_mask,
+		empty_sky_light_mask,
+		empty_block_light_mask,
+		data: out.into_inner(),
+	}
 }
 
 fn packets(e: Emit<Painting>, view: i32) -> Vec<Out> {
 	match e {
-		Emit::Column(_) => vec![],
+		Emit::Column(mut col) => {
+			let light = col.light.take();
+			let light = light.map(|l| Out::UpdateLight(update_light(col.x, col.z, &l)));
+			light
+				.into_iter()
+				.chain([Out::MapChunk(map_chunk(col))])
+				.collect()
+		}
 		Emit::Teleport(t) => vec![Out::Position(v1_16_2::play_to_client_packet_position::Ty {
 			x: t.x,
 			y: t.y,
@@ -127,105 +286,12 @@ fn packets(e: Emit<Painting>, view: i32) -> Vec<Out> {
 	}
 }
 
-pub(super) fn shifted_painting(mut p: Painting, view: i32) -> Painting {
-	p.location.y = (p.location.y as i32 - view) as i16;
-	p
+pub(super) fn shift_chunk(p: NewChunk, t: &mut Tall) -> Vec<Out> {
+	let col = t.column(column(p));
+	typed_emits(col.map(Emit::Column).into_iter().collect(), t.view())
 }
 
-pub(super) fn typed_emits(emits: Vec<Emit<Painting>>, view: i32) -> Result<Vec<Out>> {
-	let mut out = Vec::new();
-	for e in emits {
-		match e {
-			Emit::Column(col) => {
-				for bytes in encode_chunk(Modern::AT, &col)? {
-					out.push(typed(&bytes)?);
-				}
-			}
-			e => out.extend(packets(e, view)),
-		}
-	}
-	Ok(out)
-}
-
-pub(super) fn send(cx: &mut Session, emits: Vec<Emit<Painting>>, view: i32) -> Result<()> {
-	for e in emits {
-		match e {
-			Emit::Column(col) => cx.send_model(
-				Root::PlayToClient,
-				Modern::AT,
-				Virtual::Chunk(Box::new(col)),
-			),
-			e => {
-				for p in packets(e, view) {
-					cx.send(Root::PlayToClient, Modern::AT, p)?;
-				}
-			}
-		}
-	}
-	Ok(())
-}
-
-pub(super) fn carriers(emits: Vec<Emit<Painting>>, view: i32) -> Vec<Carrier> {
-	let mut out = Vec::new();
-	for e in emits {
-		match e {
-			Emit::Column(col) => out.push(Carrier::Virtual(Virtual::Chunk(Box::new(col)))),
-			e => out.extend(packets(e, view).into_iter().map(Carrier::from)),
-		}
-	}
-	out
-}
-
-fn remapped(mut col: Column) -> Column {
-	if let Some(t) = chunk::state_table(NEW, OLD) {
-		let air = Modern::air();
-		for s in col.sections.iter_mut().flatten() {
-			for v in s.states.iter_mut() {
-				*v = t.get(*v as usize).copied().unwrap_or(air);
-			}
-		}
-	}
-	col.space = Modern::AT;
-	col.at = Modern::AT;
-	col
-}
-
-pub(super) fn native(mut col: Column, t: &mut Tall) -> Result<Vec<Carrier>> {
-	settle(&mut col, Modern::AT);
-	col.at = Modern::AT;
-	Ok(t.column(col)
-		.map(|c| Carrier::Virtual(Virtual::Chunk(Box::new(c))))
-		.into_iter()
-		.collect())
-}
-
-pub(super) fn wire_chunk(
-	p: v1_17::play_to_client_packet_map_chunk::Ty,
-	t: &mut Tall,
-) -> Result<Vec<Out>> {
-	let mut o = Output::new();
-	v1_17::play_to_client_packet::serialize(&New::MapChunk(p), &mut o).map_err(encoding)?;
-	let Some(ChunkPacket::Chunk(col)) = decode(NEW, &o.into_inner())? else {
-		return unconvertible("1.17 map_chunk does not decode");
-	};
-	match t.column(remapped(col)) {
-		Some(col) => typed_emits(vec![Emit::Column(col)], t.view()),
-		None => Ok(vec![]),
-	}
-}
-
-pub(super) fn wire_light(
-	v: v1_17::play_to_client_packet_update_light::Ty,
-	t: &mut Tall,
-) -> Result<v1_16_2::play_to_client_packet_update_light::Ty> {
-	let mut o = Output::new();
-	v1_17::play_to_client_packet::serialize(&New::UpdateLight(v), &mut o).map_err(encoding)?;
-	let Some(ChunkPacket::Light(x, z, light)) = decode(NEW, &o.into_inner())? else {
-		return unconvertible("1.17 update_light does not decode");
-	};
-	let shown = t.light(x, z, &light);
-	match typed(&encode_light(Modern::AT, x, z, &shown)?)? {
-		Out::UpdateLight(l) => Ok(l),
-		_ => unconvertible("1.16.2 update_light does not decode"),
-	}
+pub(super) fn shift_light(p: NewLight, t: &mut Tall) -> OldLight {
+	let (x, z) = (p.chunk_x, p.chunk_z);
+	update_light(x, z, &t.light(x, z, &light(p)))
 }

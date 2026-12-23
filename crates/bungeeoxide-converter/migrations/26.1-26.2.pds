@@ -243,10 +243,6 @@ namespace(play) {
 			converted(entityId, up: custom(late_meta_entity_up_26_2), down: custom(late_meta_entity_down_26_1));
 		};
 
-		updated(packet_map_chunk) {
-			converted(chunkData, up: custom(late_chunk_up_26_2), down: custom(late_chunk_down_26_1));
-		};
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_26_2), down: custom(late_multi_block_down_26_1));
 		};

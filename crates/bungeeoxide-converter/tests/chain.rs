@@ -1,8 +1,11 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::generated::convert::{Root, convert, packet_name};
 use bungeeoxide_converter::generated::convert::{v1_8, v1_12_2};
 use bungeeoxide_converter::pds::{Input, Output};
+use chunk_data::chunk_bytes;
 use v1_8::{
 	play_to_client_packet as oldest, play_to_client_packet_map_chunk as chunk_1_8,
 	play_to_server_packet as oldest_server,
@@ -81,7 +84,7 @@ fn chunk_sections_keep_block_states() {
 		(3, -7, true, bitmap as i32)
 	);
 	assert!(c.block_entities.is_empty());
-	let d = &c.chunk_data;
+	let d = &chunk_bytes!(v1_12_2, &c.chunk_data);
 	let mut at = 0;
 	for &s in &sections {
 		assert_eq!(d[at], 13);

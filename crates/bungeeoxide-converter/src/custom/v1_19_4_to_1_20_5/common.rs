@@ -4,6 +4,7 @@ use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
+use bungeeoxide_pds_natives::pds_varint;
 use std::collections::{HashMap, HashSet};
 
 #[derive(Default)]
@@ -149,10 +150,6 @@ pub fn block_state(from: Version, to: Version, s: i32) -> i32 {
 	mapped(state_map(from, to), s)
 }
 
-pub fn states(version: Version) -> u32 {
-	RegistryKey::Block.states(version).map_or(1, |b| b.len())
-}
-
 pub enum Sound {
 	Id(i32),
 	Named(String),
@@ -176,18 +173,15 @@ pub fn sound_named(to: Version, name: &str) -> Sound {
 }
 
 pub fn varint(out: &mut Vec<u8>, v: i32) {
-	super::chunk::varint(out, v as u32)
+	let mut o = crate::pds::Output::from_vec(std::mem::take(out));
+	pds_varint::serialize(&v, &mut o).expect("a varint always fits");
+	*out = o.into_inner();
 }
 
 pub fn read_varint(data: &[u8]) -> Result<(i32, &[u8])> {
-	let mut r = super::chunk::Reader::new(data);
-	let v = r.varint()? as i32;
-	let used = {
-		let mut probe = Vec::new();
-		varint(&mut probe, v);
-		probe.len()
-	};
-	Ok((v, &data[used..]))
+	let mut input = crate::pds::Input::new(data);
+	let v = pds_varint::deserialize(&mut input).map_err(|e| Error::Encoding(e.to_string()))?;
+	Ok((v, &data[input.offset()..]))
 }
 
 pub fn mc_string(s: &str) -> Vec<u8> {

@@ -45,7 +45,6 @@ namespace(play) {
 			converted(respawn, up: custom(trails_respawn_1_20_2_to_1_20_3));
 			converted(open_window, up: custom(trails_open_window_1_20_2_to_1_20_3), down: custom(trails_open_window_1_20_3_to_1_20_2));
 			converted(world_particles, up: custom(trails_world_particles_1_20_2_to_1_20_3), down: custom(trails_world_particles_1_20_3_to_1_20_2));
-			converted(map_chunk, up: custom(trails_map_chunk_1_20_2_to_1_20_3), down: custom(trails_map_chunk_1_20_3_to_1_20_2));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_20_2_to_1_20_3), down: custom(trails_multi_block_change_1_20_3_to_1_20_2));
 			converted(world_event, up: custom(trails_world_event_1_20_2_to_1_20_3), down: custom(trails_world_event_1_20_3_to_1_20_2));
 			converted(sound_effect, up: custom(trails_sound_effect_1_20_2_to_1_20_3), down: custom(trails_sound_effect_1_20_3_to_1_20_2));

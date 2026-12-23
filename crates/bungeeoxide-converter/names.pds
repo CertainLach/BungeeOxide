@@ -140,3 +140,64 @@ default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 	"entityMetadataItem",
 	"entityMetadataEntry/value",
 ];
+
+import(
+	"specializer:minecraft_data",
+	biomeContainer,
+	chunkColumn,
+	chunkSections,
+	palettedContainer,
+);
+
+def(LegacyState) {
+	derive(Copy, Eq, Hash);
+	nominal;
+} => varint;
+
+def(BiomeId) {
+	derive(Copy, Eq, Hash);
+	nominal;
+} => varint;
+
+def(ChunkBiomes, until: "1.21.4") => biomeContainer(entries: 64, format: "single") => BiomeId;
+def(ChunkBiomes, from: "1.21.5", until: "26.3") => biomeContainer(entries: 64, format: "bare") => BiomeId;
+def(ChunkBiomes, from: "26.4") => biomeContainer(entries: 4096, format: "bare") => BiomeId;
+
+def(ChunkSection, until: "1.15.2") => container {
+	field(blockCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 14, format: "spanning") => BlockState;
+};
+def(ChunkSection, from: "1.16", until: "1.17.1") => container {
+	field(blockCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "packed") => BlockState;
+};
+def(ChunkSection, from: "1.18", until: "1.21.4") => container {
+	field(blockCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
+	field(biomes) => ChunkBiomes;
+};
+def(ChunkSection, from: "1.21.5", until: "1.21.11") => container {
+	field(blockCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "bare") => BlockState;
+	field(biomes) => ChunkBiomes;
+};
+def(ChunkSection, from: "26.1", until: "26.2") => container {
+	field(blockCount) => i16;
+	field(fluidCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "bare") => BlockState;
+	field(biomes) => ChunkBiomes;
+};
+def(ChunkSection, from: "26.3") => container {
+	field(blockCount) => i16;
+	field(fluidCount) => i16;
+	field(states) => palettedContainer(entries: 4096, bits: 16, format: "bare") => BlockState;
+	field(biomes) => ChunkBiomes;
+};
+
+field("play::toClient::packet_map_chunk/chunkData", from: "1.9", until: "1.12.2") => chunkColumn(bits: 13, format: "listed") => LegacyState;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.13", until: "1.13.2") => chunkColumn(bits: 14, format: "spanning") => BlockState;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.14", until: "1.14.4") => chunkColumn(bits: 14, format: "counted") => BlockState;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.15", until: "1.17.1") => chunkSections(Count: varint, padded: false) => ChunkSection;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.18", until: "1.19.4") => chunkSections(Count: varint, padded: true) => ChunkSection;
+field("play::toClient::packet_map_chunk/chunkData", from: "1.20") => chunkSections(Count: varint, padded: false) => ChunkSection;
+field("play::toClient::packet_chunk_biomes/items/data", from: "1.19.4") => chunkSections(Count: varint, padded: false) => ChunkBiomes;

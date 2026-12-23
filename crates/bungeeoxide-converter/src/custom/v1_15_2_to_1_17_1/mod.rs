@@ -7,7 +7,6 @@ use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry;
 use crate::session::Session;
 
-mod chunk;
 mod meta;
 mod step_1_16;
 mod step_1_16_2;

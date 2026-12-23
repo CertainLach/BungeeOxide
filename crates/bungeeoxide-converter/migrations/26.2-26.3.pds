@@ -183,7 +183,6 @@ namespace(play) {
 			updated(blockLightMask, up: custom(late_mask_up_26_3), down: custom(late_mask_down_26_2));
 			updated(emptySkyLightMask, up: custom(late_mask_up_26_3), down: custom(late_mask_down_26_2));
 			updated(emptyBlockLightMask, up: custom(late_mask_up_26_3), down: custom(late_mask_down_26_2));
-			converted(chunkData, up: custom(late_chunk_up_26_3), down: custom(late_chunk_down_26_2));
 		};
 
 		updated(packet_update_light) {

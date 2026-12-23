@@ -10,7 +10,6 @@ use crate::pds::{Input, Output};
 use crate::registry;
 use crate::session::Session;
 
-mod chunk;
 mod meta;
 mod new_tags;
 mod s1_18;
@@ -82,10 +81,6 @@ impl World {
 
 	fn known_sections(&self) -> Option<usize> {
 		(self.height > 0).then_some((self.height / 16) as usize)
-	}
-
-	fn biome_bits(&self) -> u32 {
-		ceil_log2(if self.biomes > 0 { self.biomes } else { 64 })
 	}
 
 	fn track_dimension(&mut self, dimension: &Entry) {
@@ -169,8 +164,12 @@ fn world(cx: &mut Session) -> &mut World {
 	cx.state::<World>()
 }
 
-pub fn caves_known_sections(cx: &mut Session) -> Option<usize> {
-	world(cx).known_sections()
+pub fn caves_known_sections(cx: &Session) -> Option<usize> {
+	cx.peek::<World>()?.known_sections()
+}
+
+pub fn caves_known_biomes(cx: &Session) -> Option<usize> {
+	Some(cx.peek::<World>()?.biomes).filter(|n| *n > 0)
 }
 
 pub fn caves_track_codec(codec: &mut Entry, _from: V, _to: V, cx: &mut Session) -> Result<()> {
@@ -196,13 +195,6 @@ pub fn caves_track_dimension_key(
 ) -> Result<()> {
 	world(cx).track_dimension_key(key);
 	Ok(())
-}
-
-fn ceil_log2(n: usize) -> u32 {
-	match n {
-		0 | 1 => 0,
-		n => usize::BITS - (n - 1).leading_zeros(),
-	}
 }
 
 fn encoding(e: impl std::fmt::Debug) -> Error {
@@ -546,13 +538,6 @@ fn put_registry(codec: &mut Entry, version: V, name: &str) -> Result<()> {
 	};
 	root.put(name, reg);
 	Ok(())
-}
-
-fn block_entities(from: V, to: V, list: &mut Vec<v1_18::chunk_block_entity::Ty>) {
-	list.retain_mut(|b| {
-		let id = RegistryKey::BlockEntityType.remap_id(from, to, b.r#type.0);
-		id.map(|id| b.r#type.0 = id).is_some()
-	});
 }
 
 fn chat_text(text: &str) -> String {

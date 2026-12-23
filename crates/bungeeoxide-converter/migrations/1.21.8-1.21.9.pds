@@ -226,10 +226,6 @@ namespace(play) {
 			converted(z, up: custom(late_border_center_z_up_1_21_9), down: custom(late_border_center_z_down_1_21_8));
 		};
 
-		updated(packet_map_chunk) {
-			converted(chunkData, up: custom(late_chunk_up_1_21_9), down: custom(late_chunk_down_1_21_8));
-		};
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(late_multi_block_up_1_21_9), down: custom(late_multi_block_down_1_21_8));
 		};

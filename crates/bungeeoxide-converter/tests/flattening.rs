@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
@@ -9,6 +11,7 @@ use bungeeoxide_converter::generated::convert::{Root, Version, convert};
 use bungeeoxide_converter::generated::convert::{v1_12_2 as a, v1_13 as b, v1_13_2 as d};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
+use chunk_data::{chunk_bytes, chunk_data};
 
 type Client12 = a::play_to_client_packet::Ty;
 type Client13 = b::play_to_client_packet::Ty;
@@ -200,7 +203,7 @@ fn legacy_chunk(blocks: &[(usize, usize, usize, u32)], top: &[u32]) -> Client12 
 		z: -3,
 		ground_up: true,
 		bit_map: 0b1001,
-		chunk_data: data,
+		chunk_data: chunk_data!(a, data),
 		block_entities: vec![],
 	})
 }
@@ -225,7 +228,7 @@ fn chunks_flatten_palettes_and_direct_sections() {
 		panic!("{out:?}")
 	};
 	assert_eq!((c.x, c.z, c.bit_map), (2, -3, 0b1001));
-	let flat = read_flat(&c.chunk_data, 2);
+	let flat = read_flat(&chunk_bytes!(b, &c.chunk_data), 2);
 	let low = &flat.sections[0];
 	assert_eq!(
 		describe(Version::V1_13, low[index(0, 0, 0)]),
@@ -280,7 +283,7 @@ fn chunks_and_block_changes_reach_1_13_2() {
 	let [Client132::MapChunk(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	let flat = read_flat(&c.chunk_data, 2);
+	let flat = read_flat(&chunk_bytes!(b, &c.chunk_data), 2);
 	assert_eq!(
 		describe(Version::V1_13_2, flat.sections[0][index(4, 5, 6)]),
 		"minecraft:tnt[unstable=false]"
@@ -319,7 +322,7 @@ fn column(x: i32, z: i32, blocks: &[(usize, usize, usize, u32)]) -> Client12 {
 		z,
 		ground_up: true,
 		bit_map: 1,
-		chunk_data: data,
+		chunk_data: chunk_data!(a, data),
 		block_entities: vec![],
 	})
 }
@@ -345,7 +348,7 @@ fn connections_are_computed_for_flattened_blocks() {
 	let [Client13::MapChunk(c)] = out.as_slice() else {
 		panic!("{out:?}")
 	};
-	let flat = read_flat(&c.chunk_data, 1);
+	let flat = read_flat(&chunk_bytes!(b, &c.chunk_data), 1);
 	let at = |x, y, z| describe(Version::V1_13, flat.sections[0][index(x, y, z)]);
 	assert_eq!(
 		at(5, 4, 5),

@@ -1620,72 +1620,39 @@ fn pot_sherds_become_sides_and_back() {
 
 #[test]
 fn pot_sherds_in_chunks() {
-	use bungeeoxide_converter::custom::chunks::{
-		BlockEntity, ChunkPacket, Column, Light, Section, decode as decode_chunk, encode_chunk,
-	};
 	let mut cx = Session::new();
-	let mut col = Column::new(0, 0, true, Version::V26_2);
-	col.sections = (0..24).map(|_| Some(Section::filled(0, Some(0)))).collect();
-	col.light = Some(Light::new(24, true));
-	col.entities = vec![BlockEntity {
-		x: 1,
-		y: 64,
-		z: 2,
-		kind: Some(0),
-		name: String::new(),
-		nbt: Some(Tag::new(sherd_list(&["minecraft:heart_pottery_sherd"]))),
-	}];
-	let mut converted = Vec::new();
-	for bytes in encode_chunk(Version::V26_2, &col).unwrap() {
-		converted.extend(
-			convert(
-				Root::PlayToClient,
-				Version::V26_2,
-				Version::V26_3,
-				&bytes,
-				&mut cx,
-			)
-			.unwrap(),
-		);
-	}
-	let entities: Vec<BlockEntity> = converted
-		.iter()
-		.filter_map(|b| match decode_chunk(Version::V26_3, b).unwrap() {
-			Some(ChunkPacket::Chunk(c)) => Some(c.entities),
-			_ => None,
-		})
-		.flatten()
-		.collect();
-	let [e] = entities.as_slice() else {
-		panic!("{entities:?}")
+	let chunk = y::play_to_client_packet::Ty::MapChunk(y::play_to_client_packet_map_chunk::Ty {
+		x: 0,
+		z: 0,
+		heightmaps: vec![],
+		chunk_data: vec![],
+		block_entities: vec![y::chunk_block_entity::Ty {
+			anon: y::chunk_block_entity_anon::Ty { x: 1, z: 2 },
+			y: 64,
+			r#type: y::block_entity_type::BlockEntityType(0),
+			nbt_data: Some(Tag::new(sherd_list(&["minecraft:heart_pottery_sherd"]))),
+		}],
+		sky_light_mask: vec![],
+		block_light_mask: vec![],
+		empty_sky_light_mask: vec![],
+		empty_block_light_mask: vec![],
+		sky_light: vec![],
+		block_light: vec![],
+	});
+	let out = up(&chunk, &mut cx);
+	let [z::play_to_client_packet::Ty::MapChunk(c)] = out.as_slice() else {
+		panic!("{out:?}")
 	};
 	assert_eq!(
-		sides_of(&e.nbt.as_ref().unwrap().value)[0],
+		sides_of(&c.block_entities[0].nbt_data.as_ref().unwrap().value)[0],
 		"minecraft:heart_pottery_sherd"
 	);
-	let mut back = Vec::new();
-	for bytes in &converted {
-		back.extend(
-			convert(
-				Root::PlayToClient,
-				Version::V26_3,
-				Version::V26_2,
-				bytes,
-				&mut cx,
-			)
-			.unwrap(),
-		);
-	}
-	let entities: Vec<BlockEntity> = back
-		.iter()
-		.filter_map(|b| match decode_chunk(Version::V26_2, b).unwrap() {
-			Some(ChunkPacket::Chunk(c)) => Some(c.entities),
-			_ => None,
-		})
-		.flatten()
-		.collect();
+	let back = down(&out[0], &mut cx);
+	let [y::play_to_client_packet::Ty::MapChunk(c)] = back.as_slice() else {
+		panic!("{back:?}")
+	};
 	assert_eq!(
-		list_of(&entities[0].nbt.as_ref().unwrap().value)[0],
+		list_of(&c.block_entities[0].nbt_data.as_ref().unwrap().value)[0],
 		"minecraft:heart_pottery_sherd"
 	);
 }

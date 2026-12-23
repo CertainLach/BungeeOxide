@@ -977,7 +977,7 @@ pub fn flattening_login_1_13(
 	cx: &mut Session,
 ) -> Result<Vec<Client13>> {
 	cx.state::<Flat>().dimension = p.dimension;
-	reset_world(cx, p.dimension);
+	reset_world(cx);
 	forget_flat(cx);
 	Ok(vec![
 		Client13::Login(p),
@@ -993,7 +993,7 @@ pub fn flattening_respawn_1_13(
 	let flat = cx.state::<Flat>();
 	if flat.dimension != p.dimension {
 		flat.dimension = p.dimension;
-		reset_world(cx, p.dimension);
+		reset_world(cx);
 		forget_flat(cx);
 	}
 	Ok(vec![Client13::Respawn(p)])
@@ -1006,7 +1006,7 @@ pub fn flattening_login_1_12_2(
 	let legacy = cx.state::<Legacy>();
 	legacy.dimension = p.dimension;
 	legacy.commands.clear();
-	reset_world(cx, p.dimension);
+	reset_world(cx);
 	forget_flat(cx);
 	Ok(vec![Client12::Login(p)])
 }
@@ -1018,7 +1018,7 @@ pub fn flattening_respawn_1_12_2(
 	let legacy = cx.state::<Legacy>();
 	if legacy.dimension != p.dimension {
 		legacy.dimension = p.dimension;
-		reset_world(cx, p.dimension);
+		reset_world(cx);
 		forget_flat(cx);
 	}
 	Ok(vec![Client12::Respawn(p)])

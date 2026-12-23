@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::custom::{configuration_1_20_2, configuration_capture_1_20_2};
@@ -9,6 +11,7 @@ use bungeeoxide_converter::generated::convert::{
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
+use chunk_data::{chunk_bytes, chunk_data};
 use serde_json::Value;
 
 fn encode<T, E: std::fmt::Debug>(
@@ -551,7 +554,7 @@ fn chunk_states_follow_block_renames() {
 			x: 1,
 			z: -1,
 			heightmaps: entry("", Payload::Compound(vec![])),
-			chunk_data: data,
+			chunk_data: chunk_data!(v1_19_4, data),
 			block_entities: vec![],
 			trust_edges: true,
 			sky_light_mask: vec![],
@@ -576,7 +579,8 @@ fn chunk_states_follow_block_renames() {
 		panic!()
 	};
 
-	let described: Vec<String> = first_palette(&c.chunk_data)
+	let data = chunk_bytes!(v1_20_5, &c.chunk_data);
+	let described: Vec<String> = first_palette(&data)
 		.into_iter()
 		.map(|s| RegistryKey::Block.describe(Version::V1_20_5, s).unwrap())
 		.collect();
@@ -584,7 +588,7 @@ fn chunk_states_follow_block_renames() {
 		described,
 		["minecraft:air", "minecraft:stone", "minecraft:short_grass"]
 	);
-	assert_eq!(c.chunk_data.len(), 2 * section(&palette).len());
+	assert_eq!(data.len(), 2 * section(&palette).len());
 }
 
 #[test]

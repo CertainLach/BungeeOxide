@@ -15,7 +15,6 @@ pub(crate) const SYNTHETIC: i32 = 0x4e00_0000;
 
 pub(crate) trait Dialect: 'static {
 	type Painting: Clone + Send + 'static;
-	const AT: Version;
 	fn air() -> u32;
 	fn is_air(state: u32) -> bool;
 	fn heightmaps(
@@ -68,7 +67,7 @@ pub(crate) enum Emit<P> {
 
 struct Cached {
 	sections: Vec<Option<Section>>,
-	heightmaps: Option<Vec<Heightmap>>,
+	heightmaps: Vec<Heightmap>,
 	biomes: Biomes,
 	entities: Vec<BlockEntity>,
 }
@@ -567,7 +566,7 @@ impl<D: Dialect> Window<D> {
 			if stale {
 				return None;
 			}
-			let mut out = Column::new(x, z, false, D::AT);
+			let mut out = Column::new(x, z, false);
 			out.sections = rendered
 				.sections
 				.into_iter()
@@ -580,7 +579,7 @@ impl<D: Dialect> Window<D> {
 			}
 			return Some(out);
 		}
-		let mut out = Column::new(x, z, false, D::AT);
+		let mut out = Column::new(x, z, false);
 		out.sections = (0..n)
 			.map(|k| col.sections.get(s0 + k).cloned().flatten())
 			.collect();
@@ -605,7 +604,7 @@ impl<D: Dialect> Window<D> {
 			.ok()
 			.and_then(|s| cached.sections.get(s))
 		{
-			Some(Some(s)) => s.states[index(x, y, z)],
+			Some(Some(s)) => s[index(x, y, z)],
 			_ => D::air(),
 		}
 	}
@@ -625,8 +624,7 @@ impl<D: Dialect> Window<D> {
 		else {
 			return;
 		};
-		slot.get_or_insert_with(|| Section::filled(D::air(), None))
-			.states[index(x, y, z)] = state;
+		slot.get_or_insert_with(|| vec![D::air(); BLOCKS])[index(x, y, z)] = state;
 	}
 
 	fn floor_state(&self, cached: &Cached, x: i32, z: i32) -> u32 {
@@ -715,7 +713,7 @@ impl<D: Dialect> Window<D> {
 			.collect();
 		let mut floor = [false; LAYER];
 		if self.floored() {
-			let mut states = window[0].as_ref().map(|s| s.states.clone());
+			let mut states = window[0].clone();
 			for (i, f) in floor.iter_mut().enumerate() {
 				let current = states.as_ref().map_or(air, |s| s[i]);
 				if !D::is_air(current) {
@@ -729,7 +727,7 @@ impl<D: Dialect> Window<D> {
 				}
 			}
 			if floor.iter().any(|f| *f) {
-				window[0] = states.map(|s| Section::new(s, None));
+				window[0] = states;
 			}
 		}
 		let mut mask = 0u16;
@@ -739,9 +737,9 @@ impl<D: Dialect> Window<D> {
 			.map(|(k, s)| match s {
 				Some(s) => {
 					mask |= 1 << k;
-					Some(Section::new(s.states, None))
+					Some(s)
 				}
-				None if shown & (1 << k) != 0 => Some(Section::filled(air, Some(0))),
+				None if shown & (1 << k) != 0 => Some(vec![air; BLOCKS]),
 				None => None,
 			})
 			.collect();
@@ -753,13 +751,16 @@ impl<D: Dialect> Window<D> {
 			),
 			other => other.clone(),
 		};
-		let mut out = Column::new(x, z, true, D::AT);
+		let mut out = Column::new(x, z, true);
 		out.sections = sections;
 		out.biomes = biomes;
-		out.heightmaps = cached
-			.heightmaps
-			.as_ref()
-			.map(|m| D::heightmaps(m, self.view - self.min_y, self.height, self.window, &floor));
+		out.heightmaps = D::heightmaps(
+			&cached.heightmaps,
+			self.view - self.min_y,
+			self.height,
+			self.window,
+			&floor,
+		);
 		out.entities = cached
 			.entities
 			.iter()
@@ -785,13 +786,7 @@ impl<D: Dialect> Window<D> {
 		};
 		let sky = window(sky, true);
 		let block = window(block, false);
-		let has_sky = sky.iter().any(|n| !matches!(n, Nibbles::Missing));
-		Light {
-			sky,
-			block,
-			has_sky,
-			trust,
-		}
+		Light { sky, block, trust }
 	}
 
 	fn render_slot(&mut self, key: (i32, i32)) -> Option<Column> {
@@ -890,7 +885,7 @@ fn synthetic(id: i32) -> bool {
 
 fn shifted(mut e: BlockEntity, view: i32) -> BlockEntity {
 	e.y -= view;
-	if let Some(Payload::Compound(c)) = e.nbt.as_mut().map(|t| &mut t.value) {
+	if let Payload::Compound(c) = &mut e.nbt.value {
 		for entry in c.iter_mut().filter(|entry| entry.name == "y") {
 			if let Payload::Int(y) = &mut entry.value {
 				*y -= view;

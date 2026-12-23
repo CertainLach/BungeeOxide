@@ -6,7 +6,6 @@ use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
 use super::util::{decode, recode};
 use crate::Session;
-use crate::custom::chunks::bits::{bitset_bytes, bitset_longs};
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Version, v26_2 as a, v26_3 as b};
 use crate::pds::convert::{Error, Result};
@@ -28,11 +27,11 @@ items!(b => a, Version::V26_3 => Version::V26_2 {
 
 blocks!(a => b, Version::V26_2 => Version::V26_3 {
 	multi_block: late_multi_block_up_26_3,
-	world_event: late_world_event_data_up_26_3, chunk: late_chunk_up_26_3, tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
+	world_event: late_world_event_data_up_26_3, tool: late_tool_up_26_3, predicate: late_predicate_up_26_3,
 });
 blocks!(b => a, Version::V26_3 => Version::V26_2 {
 	multi_block: late_multi_block_down_26_2,
-	world_event: late_world_event_data_down_26_2, chunk: late_chunk_down_26_2, tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
+	world_event: late_world_event_data_down_26_2, tool: late_tool_down_26_2, predicate: late_predicate_down_26_2,
 });
 
 entities!(a => b, Version::V26_2 => Version::V26_3 { object: late_object_data_up_26_3, equippable: late_equip_entities_up_26_3, });
@@ -1554,4 +1553,27 @@ pub fn late_registry_data_down_26_2(
 	Ok(vec![a::configuration_to_client_packet::Ty::RegistryData(
 		shared::registry(&id, entries),
 	)])
+}
+
+fn bitset_bytes(longs: &[i64]) -> Vec<u8> {
+	let mut bytes: Vec<u8> = longs.iter().flat_map(|l| l.to_le_bytes()).collect();
+	while bytes.last() == Some(&0) {
+		bytes.pop();
+	}
+	bytes
+}
+
+fn bitset_longs(bytes: &[u8]) -> Vec<i64> {
+	let mut longs: Vec<i64> = bytes
+		.chunks(8)
+		.map(|c| {
+			let mut b = [0u8; 8];
+			b[..c.len()].copy_from_slice(c);
+			i64::from_le_bytes(b)
+		})
+		.collect();
+	while longs.last() == Some(&0) {
+		longs.pop();
+	}
+	longs
 }

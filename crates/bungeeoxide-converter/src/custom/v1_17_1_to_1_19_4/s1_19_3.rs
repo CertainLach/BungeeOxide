@@ -1,4 +1,3 @@
-use super::chunk;
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::s1_19::{dropped_keys, minecart_block, section_records, world_event, world_particles};
 use super::*;
@@ -591,24 +590,6 @@ pub fn caves_section_records_down_1_19_2(
 	_cx: &mut Session,
 ) -> Result<Vec<i64>> {
 	Ok(section_records(NEW, OLD, &src.records))
-}
-
-pub fn caves_map_chunk_1_19_3(
-	mut p: v1_19_2::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_3::play_to_client_packet_map_chunk::Ty> {
-	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), OLD, NEW)?;
-	block_entities(OLD, NEW, &mut p.block_entities);
-	Ok(p)
-}
-
-pub fn caves_map_chunk_down_1_19_2(
-	mut p: v1_19_3::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<v1_19_2::play_to_client_packet_map_chunk::Ty> {
-	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), NEW, OLD)?;
-	block_entities(NEW, OLD, &mut p.block_entities);
-	Ok(p)
 }
 
 pub(super) fn spawn(

@@ -23,11 +23,11 @@ items!(b => a, Version::V1_21_6 => Version::V1_21_5 {
 
 blocks!(a => b, Version::V1_21_5 => Version::V1_21_6 {
 	multi_block: late_multi_block_up_1_21_6,
-	world_event: late_world_event_up_1_21_6, chunk: late_chunk_up_1_21_6, tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
+	world_event: late_world_event_up_1_21_6, tool: late_tool_up_1_21_6, predicate: late_predicate_up_1_21_6,
 });
 blocks!(b => a, Version::V1_21_6 => Version::V1_21_5 {
 	multi_block: late_multi_block_down_1_21_5,
-	world_event: late_world_event_down_1_21_5, chunk: late_chunk_down_1_21_5, tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
+	world_event: late_world_event_down_1_21_5, tool: late_tool_down_1_21_5, predicate: late_predicate_down_1_21_5,
 });
 
 entities!(a => b, Version::V1_21_5 => Version::V1_21_6 { object: late_object_data_up_1_21_6, equippable: late_equip_entities_up_1_21_6, });

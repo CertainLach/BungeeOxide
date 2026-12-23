@@ -10,7 +10,6 @@ use crate::generated::convert::{RegistryKey, Root, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
 use crate::registry::{self, synced::vanilla};
 
-mod chunk;
 mod step_1_21_1;
 mod step_1_21_3;
 mod step_1_21_4;
@@ -118,31 +117,6 @@ fn features(mut flags: Vec<String>, add: &[&str], remove: &[&str]) -> Vec<String
 		}
 	}
 	flags
-}
-
-fn write_varint(out: &mut Vec<u8>, v: i32) {
-	let mut v = v as u32;
-	loop {
-		if v & !0x7f == 0 {
-			out.push(v as u8);
-			return;
-		}
-		out.push((v as u8 & 0x7f) | 0x80);
-		v >>= 7;
-	}
-}
-
-fn read_varint(data: &[u8], at: &mut usize) -> Option<i32> {
-	let mut v = 0u32;
-	for shift in (0..35).step_by(7) {
-		let b = *data.get(*at)?;
-		*at += 1;
-		v |= ((b & 0x7f) as u32) << shift;
-		if b & 0x80 == 0 {
-			return Some(v as i32);
-		}
-	}
-	None
 }
 
 fn strip(name: &str) -> &str {

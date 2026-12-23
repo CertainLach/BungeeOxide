@@ -1,4 +1,3 @@
-use super::chunk;
 use super::meta::{self, Kind, MINECARTS, Meta};
 use super::*;
 use crate::custom::ids::{BlockState, EffectId, EntityType};
@@ -633,23 +632,6 @@ pub fn caves_respawn_dimension_down_1_18_2(
 	cx: &mut Session,
 ) -> Result<Entry> {
 	known_dimension(cx, &src.dimension)
-}
-
-pub fn caves_map_chunk_1_19(
-	mut p: v1_18_2::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<v1_19::play_to_client_packet_map_chunk::Ty> {
-	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), OLD, NEW)?;
-	Ok(p)
-}
-
-pub fn caves_map_chunk_down_1_18_2(
-	mut p: v1_19::play_to_client_packet_map_chunk::Ty,
-	cx: &mut Session,
-) -> Result<v1_18_2::play_to_client_packet_map_chunk::Ty> {
-	p.chunk_data = chunk::remap_states(&p.chunk_data, world(cx).known_sections(), NEW, OLD)?;
-	block_entities(NEW, OLD, &mut p.block_entities);
-	Ok(p)
 }
 
 pub(super) fn minecart_block(

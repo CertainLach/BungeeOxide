@@ -13,7 +13,6 @@ namespace(play) {
 			};
 			converted(end_combat_event, up: custom(trails_end_combat_event_1_19_4_to_1_20), down: custom(trails_end_combat_event_1_20_to_1_19_4));
 			converted(open_sign_entity, up: custom(trails_open_sign_entity_1_19_4_to_1_20), down: custom(trails_open_sign_entity_1_20_to_1_19_4));
-			converted(map_chunk, up: custom(trails_map_chunk_1_19_4_to_1_20), down: custom(trails_map_chunk_1_20_to_1_19_4));
 			converted(multi_block_change, up: custom(trails_multi_block_change_1_19_4_to_1_20), down: custom(trails_multi_block_change_1_20_to_1_19_4));
 			converted(tile_entity_data, up: custom(trails_tile_entity_data_1_19_4_to_1_20), down: custom(trails_tile_entity_data_1_20_to_1_19_4));
 			converted(world_event, up: custom(trails_world_event_1_19_4_to_1_20), down: custom(trails_world_event_1_20_to_1_19_4));
@@ -52,6 +51,10 @@ namespace(play) {
 		updated(packet_respawn) {
 			added(portalCooldown, up: 0);
 			hooked(dimension, up: custom(caves_track_dimension_key), down: custom(caves_track_dimension_key));
+		};
+
+		updated(packet_map_chunk) {
+			removed(trustEdges, down: true);
 		};
 
 		updated(packet_update_light) {
@@ -151,4 +154,8 @@ registry(block) {
 registry(block_entity_type) {
 	added(calibrated_sculk_sensor, down: drop);
 	renamed(suspicious_sand, to: brushable_block);
+};
+
+updated(chunkBlockEntity) {
+	converted(nbtData, up: custom(trails_chunk_entity_1_20), down: custom(trails_chunk_entity_1_19_4));
 };

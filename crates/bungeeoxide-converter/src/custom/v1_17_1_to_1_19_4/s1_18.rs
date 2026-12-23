@@ -1,5 +1,5 @@
-use super::chunk::{self, Section};
 use super::*;
+use crate::custom::sections::{BLOCKS, BiomeId, Biomes, CELLS, Section16, Section18, states};
 use crate::generated::convert::{v1_18, v1_18_2};
 
 type Client17 = v1_17_1::play_to_client_packet::Ty;
@@ -260,54 +260,40 @@ pub fn caves_block_entities_1_17_1(x: i32, z: i32, list: Vec<BlockEntity18>) -> 
 		.collect()
 }
 
-pub struct CavesColumn {
-	pub sections: usize,
-	pub biome_bits: u32,
-	pub light: Light,
-}
-
-pub fn caves_column_1_18(cx: &mut Session, x: i32, z: i32) -> CavesColumn {
+pub fn caves_map_chunk_1_18(p: Chunk17, cx: &mut Session) -> Result<Vec<Client18>> {
 	let w = world(cx);
-	let sections = w.sections();
+	let n = w.sections();
+	w.loaded.insert((p.x, p.z));
 	let light = w
 		.light
-		.remove(&(x, z))
-		.unwrap_or_else(|| empty_light(x, z, sections));
-	w.loaded.insert((x, z));
-	CavesColumn {
-		sections,
-		biome_bits: w.biome_bits(),
-		light,
-	}
-}
-
-pub fn caves_map_chunk_1_18(p: Chunk17, cx: &mut Session) -> Result<Vec<Client18>> {
-	let n = world(cx).sections();
-	let old = chunk::read_1_17(&p.chunk_data, &p.bit_map, n)?;
-	let biome = |i: usize| p.biomes.get(i).map_or(0, |b| (*b).max(0) as u32);
-	let sections: Vec<Section> = old
-		.into_iter()
-		.enumerate()
-		.map(|(s, blocks)| {
-			let (count, blocks) = blocks.unwrap_or_else(|| (0, vec![0; chunk::BLOCKS]));
-			Section {
-				count,
-				blocks,
-				biomes: (0..chunk::BIOMES)
-					.map(|i| biome(s * chunk::BIOMES + i))
-					.collect(),
-				raw_biomes: vec![],
+		.remove(&(p.x, p.z))
+		.unwrap_or_else(|| empty_light(p.x, p.z, n));
+	let biomes: Vec<u32> = p.biomes.iter().map(|b| (*b).max(0) as u32).collect();
+	let shown = |y: usize| {
+		let mask = p.bit_map.get(y / 64).copied().unwrap_or(0);
+		mask >> (y % 64) & 1 != 0
+	};
+	let mut sections = p.chunk_data.into_iter();
+	let chunk_data = (0..n)
+		.map(|y| {
+			let section = shown(y).then(|| sections.next()).flatten();
+			let (block_count, states) = section.map_or_else(
+				|| (0, states((0..BLOCKS as u32).map(|_| 0))),
+				|s| (s.block_count, s.states),
+			);
+			let cell = |i: usize| biomes.get(y * CELLS as usize + i).copied().unwrap_or(0);
+			Section18 {
+				block_count,
+				states,
+				biomes: Biomes::from_ids((0..CELLS as usize).map(cell), |b| BiomeId(b as i32)),
 			}
 		})
 		.collect();
-	let column = caves_column_1_18(cx, p.x, p.z);
-	let data = chunk::write_1_18(&sections, chunk::global_bits(NEW), column.biome_bits);
-	let light = column.light;
 	Ok(vec![Client18::MapChunk(Chunk18 {
 		x: p.x,
 		z: p.z,
 		heightmaps: p.heightmaps,
-		chunk_data: data,
+		chunk_data,
 		block_entities: caves_block_entities_1_18(p.block_entities),
 		trust_edges: light.trust_edges,
 		sky_light_mask: light.sky_light_mask,
@@ -319,13 +305,26 @@ pub fn caves_map_chunk_1_18(p: Chunk17, cx: &mut Session) -> Result<Vec<Client18
 	})])
 }
 
-pub fn caves_map_chunk_down_1_17_1(p: Chunk18, cx: &mut Session) -> Result<Vec<Client17>> {
-	let sections = chunk::read_1_18(&p.chunk_data, NEW, world(cx).known_sections())?;
-	let biomes = sections
+pub fn caves_map_chunk_down_1_17_1(p: Chunk18, _cx: &mut Session) -> Result<Vec<Client17>> {
+	let biomes = p
+		.chunk_data
 		.iter()
-		.flat_map(|s| s.biomes.iter().map(|b| *b as i32))
+		.flat_map(|s| s.biomes.iter().map(|b| b.0))
 		.collect();
-	let (mask, data) = chunk::write_1_17(&sections, chunk::global_bits(OLD));
+	let mut bit_map = vec![0i64; p.chunk_data.len().div_ceil(64)];
+	let mut chunk_data = Vec::new();
+	for (y, s) in p.chunk_data.into_iter().enumerate() {
+		if s.block_count != 0 {
+			bit_map[y / 64] |= 1 << (y % 64);
+			chunk_data.push(Section16 {
+				block_count: s.block_count,
+				states: s.states,
+			});
+		}
+	}
+	while bit_map.last() == Some(&0) {
+		bit_map.pop();
+	}
 	let light = Light {
 		chunk_x: p.x,
 		chunk_z: p.z,
@@ -342,10 +341,10 @@ pub fn caves_map_chunk_down_1_17_1(p: Chunk18, cx: &mut Session) -> Result<Vec<C
 		Client17::MapChunk(Chunk17 {
 			x: p.x,
 			z: p.z,
-			bit_map: mask,
+			bit_map,
 			heightmaps: p.heightmaps,
 			biomes,
-			chunk_data: data,
+			chunk_data,
 			block_entities: caves_block_entities_1_17_1(p.x, p.z, p.block_entities),
 		}),
 	])

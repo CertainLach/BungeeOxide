@@ -61,8 +61,6 @@ namespace(play) {
 			converted(metadata, up: custom(caves_metadata_up_1_19_4), down: custom(caves_metadata_down_1_19_3));
 		};
 
-		updated(packet_map_chunk, up: custom(caves_map_chunk_up_1_19_4), down: custom(caves_map_chunk_down_1_19_3));
-
 		updated(packet_multi_block_change) {
 			converted(records, up: custom(caves_section_records_up_1_19_4), down: custom(caves_section_records_down_1_19_3));
 		};

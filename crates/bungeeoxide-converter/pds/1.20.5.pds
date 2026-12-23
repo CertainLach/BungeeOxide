@@ -34,6 +34,9 @@ import(
 	registryEntryHolder,
 	registryEntryHolderSet,
 	topBitSetTerminatedArray,
+	biomeContainer,
+	chunkSections,
+	palettedContainer,
 );
 
 import(
@@ -107,6 +110,23 @@ def(BlockEntityType) {
 	nominal;
 }
 => varint;
+
+def(ChunkBiomes) => biomeContainer(entries: 64, format: "single") => BiomeId;
+
+def(BiomeId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
+def(ChunkSection) => container {
+	field(blockCount) => i16;
+
+	field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
+
+	field(biomes) => ChunkBiomes;
+};
 
 def(ArmorTrimMaterial) => container {
 	field(assetName) => string;
@@ -2237,7 +2257,7 @@ namespace(play) {
 		def(packet_chunk_biomes) => array(Count: varint) => container {
 			field(position) => packedChunkPos;
 
-			field(data) => ByteArray;
+			field(data) => chunkSections(Count: varint, padded: false) => ChunkBiomes;
 		};
 
 		def(packet_clear_titles) => bool;
@@ -2756,7 +2776,7 @@ namespace(play) {
 
 			field(heightmaps) => anonymousNbt;
 
-			field(chunkData) => buffer(Count: varint);
+			field(chunkData) => chunkSections(Count: varint, padded: false) => ChunkSection;
 
 			field(blockEntities) => array(Count: varint) => chunkBlockEntity;
 

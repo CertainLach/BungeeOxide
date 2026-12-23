@@ -3,7 +3,7 @@
 
 import("specializer:bytes", bool, i8, u8, varint, varlong, void);
 
-import("specializer:minecraft_data", entityMetadataLoop);
+import("specializer:minecraft_data", entityMetadataLoop, chunkColumn);
 
 import(
 	"specializer:protodef",
@@ -1397,7 +1397,7 @@ namespace(play) {
 
 			field(heightmaps) => nbt;
 
-			field(chunkData) => buffer(Count: varint);
+			field(chunkData) => chunkColumn(bits: 14, format: "counted") => BlockState;
 
 			field(blockEntities) => array(Count: varint) => nbt;
 		};

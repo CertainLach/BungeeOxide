@@ -787,23 +787,6 @@ pub fn tricky_multi_block_down_1_21_1(
 	Ok(records(&src.records, state_down))
 }
 
-pub(super) fn chunk(from: Version, to: Version, data: &[u8]) -> Result<Vec<u8>> {
-	let states = RegistryKey::Block.states(to).map_or(1, |b| b.len());
-	let table = registry::state_table(from, to).unwrap_or_default();
-	chunk::remap_sections(data, states, &|s| {
-		usize::try_from(s)
-			.ok()
-			.and_then(|s| table.get(s))
-			.map_or(0, |v| *v as i32)
-	})
-	.ok_or_else(|| {
-		Error::Encoding(format!(
-			"chunk sections of {} bytes do not parse",
-			data.len()
-		))
-	})
-}
-
 #[derive(Default)]
 struct Chunks {
 	loaded: HashSet<(i32, i32)>,
@@ -819,12 +802,11 @@ pub fn tricky_map_chunk_1_21_3(
 	mut p: a::play_to_client_packet_map_chunk::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<ClientB>> {
-	p.chunk_data = chunk(FROM, TO, &p.chunk_data)?;
-	for e in &mut p.block_entities {
-		e.r#type.0 = RegistryKey::BlockEntityType
-			.remap_id(FROM, TO, e.r#type.0)
-			.unwrap_or(e.r#type.0);
-	}
+	p.chunk_data = crate::custom::sections::remapped(FROM, TO, p.chunk_data);
+	p.block_entities.retain_mut(|e| {
+		let id = RegistryKey::BlockEntityType.remap_id(FROM, TO, e.r#type.0);
+		id.map(|id| e.r#type.0 = id).is_some()
+	});
 	let (x, z) = (p.x, p.z);
 	if !tricky_resend_1_21_3(cx, x, z) {
 		return Ok(vec![ClientB::MapChunk(p)]);
@@ -838,13 +820,6 @@ pub fn tricky_map_chunk_1_21_3(
 		ClientB::MapChunk(p),
 		ClientB::BundleDelimiter,
 	])
-}
-
-pub fn tricky_chunk_down_1_21_1(
-	src: &b::play_to_client_packet_map_chunk::Ty,
-	_cx: &mut Session,
-) -> Result<Vec<u8>> {
-	chunk(TO, FROM, &src.chunk_data)
 }
 
 pub fn tricky_unload_chunk_1_21_3(

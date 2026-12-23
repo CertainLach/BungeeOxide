@@ -2,6 +2,7 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 pub mod packet;
 pub mod packet_map_chunk;
+pub mod packet_map_chunk_chunk_data;
 
 pub use self::packet::Packet;
 pub use self::packet_abilities::Ty as PacketAbilities;
@@ -41,6 +42,7 @@ pub use self::packet_kick_disconnect::Ty as PacketKickDisconnect;
 pub use self::packet_login::Ty as PacketLogin;
 pub use self::packet_map::Ty as PacketMap;
 pub use self::packet_map_chunk::PacketMapChunk;
+pub use self::packet_map_chunk_chunk_data::Ty as PacketMapChunkChunkData;
 pub use self::packet_multi_block_change::Ty as PacketMultiBlockChange;
 pub use self::packet_named_entity_spawn::Ty as PacketNamedEntitySpawn;
 pub use self::packet_named_sound_effect::Ty as PacketNamedSoundEffect;

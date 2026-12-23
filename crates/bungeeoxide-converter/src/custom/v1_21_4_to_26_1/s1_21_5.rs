@@ -3,7 +3,7 @@ use super::remap::{self, remaps};
 use super::rules::{blocks, statistics, tags};
 use super::shared;
 use super::util::{encode, recode};
-use super::{chunk, hash, text, world};
+use super::{hash, text, world};
 use crate::Session;
 use crate::custom::ids::{BlockState, EffectId, EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
@@ -19,11 +19,11 @@ remaps!(Version::V1_21_5 => Version::V1_21_4 { late_sound_down_1_21_4: a::item_s
 
 blocks!(a => b, Version::V1_21_4 => Version::V1_21_5 {
 	multi_block: late_multi_block_up_1_21_5,
-	world_event: late_world_event_up_1_21_5, chunk: late_chunk_data_up_1_21_5, tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
+	world_event: late_world_event_up_1_21_5, tool: late_tool_up_1_21_5, predicate: late_predicate_up_1_21_5,
 });
 blocks!(b => a, Version::V1_21_5 => Version::V1_21_4 {
 	multi_block: late_multi_block_down_1_21_4,
-	world_event: late_world_event_down_1_21_4, chunk: late_chunk_data_down_1_21_4, tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
+	world_event: late_world_event_down_1_21_4, tool: late_tool_down_1_21_4, predicate: late_predicate_down_1_21_4,
 });
 
 statistics!(a => b, Version::V1_21_4 => Version::V1_21_5 { late_statistics_up_1_21_5 });
@@ -319,23 +319,6 @@ pub fn late_tile_entity_up_1_21_5(
 	_cx: &mut Session,
 ) -> Result<Option<bungeeoxide_nbt::Tag>> {
 	Ok(block_entity(v.nbt_data.clone()))
-}
-
-pub fn late_chunk_biomes_up_1_21_5(
-	v: Vec<a::play_to_client_packet_chunk_biomes_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<b::play_to_client_packet::Ty>> {
-	let biomes = world::biomes(cx, OLD);
-	let items = v
-		.into_iter()
-		.map(|c| {
-			Ok(b::play_to_client_packet_chunk_biomes_items::Ty {
-				data: chunk::biomes_step(OLD, NEW, &c.data, biomes)?,
-				position: c.position,
-			})
-		})
-		.collect::<Result<_>>()?;
-	Ok(vec![b::play_to_client_packet::Ty::ChunkBiomes(items)])
 }
 
 #[derive(Default)]
@@ -1704,23 +1687,6 @@ pub fn late_spawn_entity_down_1_21_4(
 			..p
 		},
 	)])
-}
-
-pub fn late_chunk_biomes_down_1_21_4(
-	v: Vec<b::play_to_client_packet_chunk_biomes_items::Ty>,
-	cx: &mut Session,
-) -> Result<Vec<a::play_to_client_packet::Ty>> {
-	let biomes = world::biomes(cx, NEW);
-	let items = v
-		.into_iter()
-		.map(|c| {
-			Ok(a::play_to_client_packet_chunk_biomes_items::Ty {
-				data: chunk::biomes_step(NEW, OLD, &c.data, biomes)?,
-				position: c.position,
-			})
-		})
-		.collect::<Result<_>>()?;
-	Ok(vec![a::play_to_client_packet::Ty::ChunkBiomes(items)])
 }
 
 fn block_entity_down(tag: Option<bungeeoxide_nbt::Tag>) -> Option<bungeeoxide_nbt::Tag> {

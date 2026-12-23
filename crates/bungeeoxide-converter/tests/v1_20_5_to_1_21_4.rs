@@ -1,3 +1,5 @@
+mod chunk_data;
+
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::generated::convert::RegistryKey;
@@ -12,6 +14,7 @@ use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_20_5 as a, v1_21_4 as d,
 };
 use bungeeoxide_converter::pds::{Input, Output};
+use chunk_data::{chunk_bytes, chunk_data};
 
 fn attribute(name: &str) -> AttributeId {
 	let id = RegistryKey::Attribute.id_of(Version::V1_20_5, name);
@@ -555,7 +558,7 @@ fn chunks_keep_block_states() {
 			x: 1,
 			z: 2,
 			heightmaps: tag(vec![]),
-			chunk_data: data,
+			chunk_data: chunk_data!(a, data),
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 2 },
 				y: 64,
@@ -575,7 +578,7 @@ fn chunks_keep_block_states() {
 		panic!("{out:?}")
 	};
 	assert_eq!(c.block_entities[0].r#type, BlockEntityType(1));
-	let d = &c.chunk_data;
+	let d = &chunk_bytes!(d, &c.chunk_data);
 	let mut at = 3;
 	let n = d[at] as usize;
 	at += 1;
@@ -879,7 +882,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			x: 0,
 			z: 0,
 			heightmaps: tag(vec![]),
-			chunk_data: chunk,
+			chunk_data: chunk_data!(a, chunk),
 			block_entities: vec![a::chunk_block_entity::Ty {
 				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 1 },
 				y: 0,

@@ -2,7 +2,7 @@ use std::collections::{HashMap, VecDeque};
 
 use super::chunk::{self, Shape};
 use super::older_block;
-use crate::custom::chunks::{Column, legacy_column, legacy_data};
+use crate::custom::chunks::{BLOCKS, Biomes, Column, Light, NIBBLES, Nibbles};
 use crate::custom::ids::{LegacyBlock, packed_block, split_block};
 use crate::custom::window::{Dialect, Emit, Teleport, Window};
 use crate::generated::convert::{Root, Version, v1_1, v1_2_3};
@@ -25,7 +25,6 @@ pub(super) struct Old;
 
 impl Dialect for Old {
 	type Painting = Painting;
-	const AT: Version = Version::V1_2_3;
 
 	fn air() -> u32 {
 		0
@@ -91,14 +90,95 @@ fn fixed(v: f64) -> i32 {
 	(v * 32.0).floor() as i32
 }
 
-fn column_packets(col: &Column) -> Result<Vec<Client11>> {
-	let (mask, add, sky, raw) = legacy_data(col);
+fn decoded(x: i32, z: i32, data: &[u8], shape: Shape) -> Result<Column> {
+	shape.check(data)?;
+	let n = shape.sections();
+	let (ids, rest) = data.split_at(n * BLOCKS);
+	let (metas, rest) = rest.split_at(n * NIBBLES);
+	let (blocks, rest) = rest.split_at(n * NIBBLES);
+	let (skies, rest) = rest.split_at(if shape.sky { n * NIBBLES } else { 0 });
+	let mut adds = rest.chunks(NIBBLES);
+	let mut light = Light {
+		sky: vec![Nibbles::Missing; 18],
+		block: vec![Nibbles::Missing; 18],
+		trust: false,
+	};
+	let mut col = Column::new(x, z, shape.full);
+	col.sections = vec![None; 16];
+	for (k, s) in (0..16).filter(|s| shape.bitmap & 1 << s != 0).enumerate() {
+		let add = (shape.add & 1 << s != 0).then(|| adds.next()).flatten();
+		let state = |i: usize| {
+			let high = add.map_or(0, |a| chunk::nibble(a, i)) as u32;
+			let at = k * BLOCKS + i;
+			(high << 8 | ids[at] as u32) << 4 | chunk::nibble(metas, at) as u32
+		};
+		col.sections[s] = Some((0..BLOCKS).map(state).collect());
+		let array = |data: &[u8]| Nibbles::Data(data[k * NIBBLES..(k + 1) * NIBBLES].to_vec());
+		light.block[s + 1] = array(blocks);
+		if shape.sky {
+			light.sky[s + 1] = array(skies);
+		}
+	}
+	col.light = Some(light);
+	if shape.full {
+		col.biomes = Biomes::Flat(data[shape.len() - chunk::BIOMES..shape.len()].to_vec());
+	}
+	Ok(col)
+}
+
+fn encoded(col: &Column) -> (Shape, Vec<u8>) {
+	let sections: Vec<(usize, &Vec<u32>)> = col
+		.sections
+		.iter()
+		.enumerate()
+		.filter_map(|(y, s)| Some((y, s.as_ref()?)))
+		.collect();
+	let sky = col
+		.light
+		.as_ref()
+		.is_none_or(|l| l.sky.iter().any(|n| *n != Nibbles::Missing));
 	let shape = Shape {
-		bitmap: mask as u16,
-		add: add as u16,
+		bitmap: sections.iter().fold(0, |m, (y, _)| m | 1 << y),
+		add: 0,
 		sky,
 		full: col.full,
 	};
+	let mut out = Vec::with_capacity(shape.len());
+	for (_, s) in &sections {
+		out.extend(s.iter().map(|v| (v >> 4) as u8));
+	}
+	for (_, s) in &sections {
+		out.extend(
+			s.as_chunks::<2>()
+				.0
+				.iter()
+				.map(|[a, b]| (a & 15 | (b & 15) << 4) as u8),
+		);
+	}
+	let mut lights = |arrays: Option<&Vec<Nibbles>>, fill: u8| {
+		for (y, _) in &sections {
+			match arrays.and_then(|a| a.get(y + 1)) {
+				Some(Nibbles::Data(d)) if d.len() == NIBBLES => out.extend_from_slice(d),
+				Some(Nibbles::Empty) => out.extend_from_slice(&[0; NIBBLES]),
+				_ => out.extend_from_slice(&[fill; NIBBLES]),
+			}
+		}
+	};
+	lights(col.light.as_ref().map(|l| &l.block), 0);
+	if sky {
+		lights(col.light.as_ref().map(|l| &l.sky), 0xff);
+	}
+	if col.full {
+		match &col.biomes {
+			Biomes::Flat(b) => out.extend_from_slice(b),
+			_ => out.extend_from_slice(&[0; chunk::BIOMES]),
+		}
+	}
+	(shape, out)
+}
+
+fn column_packets(col: &Column) -> Result<Vec<Client11>> {
+	let (shape, raw) = encoded(col);
 	let olds = if col.full {
 		vec![chunk::old_full(col.x, col.z, &raw, shape, Version::V1_1)?]
 	} else {
@@ -237,16 +317,7 @@ pub(super) fn map_chunk(
 	if raw.len() < shape.len() {
 		shape.sky = false;
 	}
-	let col = legacy_column(
-		p.x,
-		p.z,
-		p.ground_up,
-		Old::AT,
-		&raw,
-		p.bit_map as u32,
-		p.add_bit_map as u32,
-		shape.sky,
-	)?;
+	let col = decoded(p.x, p.z, &raw, shape)?;
 	let Some(out) = st.w.column(col) else {
 		return Ok(Some(vec![]));
 	};

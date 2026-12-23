@@ -17,7 +17,6 @@ macro_rules! arm {
 	};
 }
 
-mod chunk;
 mod codec;
 mod common;
 mod hover;

@@ -69,7 +69,7 @@ fn latest_views_match_owned_packets() {
 			let mut written = Output::new();
 			view::serialize(&parsed, &mut written).unwrap();
 			assert_eq!(written.into_inner(), bytes, "{}", view::name(&parsed));
-			assert_eq!(view::size_of(&parsed), bytes.len());
+			assert_eq!(view::size_of(&parsed, &mut ()), bytes.len());
 
 			let full = owned::deserialize(&mut Input::new(&bytes)).unwrap();
 			let adapted = view::view(&full);
@@ -87,15 +87,7 @@ fn latest_views_match_owned_packets() {
 			}
 			drop(moved);
 
-			if let view::Ty::MapChunk(c) = &parsed {
-				assert!(bytes.as_ptr_range().contains(&c.chunk_data.as_ptr()));
-				let owned::Ty::MapChunk(o) = &full else {
-					unreachable!()
-				};
-				let view::Ty::MapChunk(a) = &adapted else {
-					unreachable!()
-				};
-				assert_eq!(a.chunk_data.as_ptr(), o.chunk_data.as_ptr());
+			if let view::Ty::MapChunk(_) = &parsed {
 				chunks += 1;
 			}
 			if let view::Ty::SystemChat(c) = &parsed {

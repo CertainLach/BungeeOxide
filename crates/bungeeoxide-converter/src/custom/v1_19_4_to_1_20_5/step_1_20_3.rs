@@ -569,47 +569,6 @@ arm!(
 	}
 );
 
-fn chunk_data(from: Version, to: Version, data: &[u8]) -> Result<Vec<u8>> {
-	let table = common::state_map(from, to);
-	let state = |s: u32| common::mapped(table, s as i32) as u32;
-	let biome = |b: u32| b;
-	super::chunk::sections(
-		data,
-		&super::chunk::Remap {
-			state: &state,
-			states: common::states(to),
-			biome: &biome,
-			biomes: None,
-		},
-		from,
-		None,
-	)
-}
-
-arm!(
-	trails_map_chunk_1_20_2_to_1_20_3,
-	Client,
-	MapChunk,
-	old::play_to_client_packet_map_chunk::Ty,
-	|mut p, _cx| {
-		p.chunk_data = chunk_data(OLD, NEW, &p.chunk_data)?;
-		p
-	}
-);
-
-arm!(
-	trails_map_chunk_1_20_3_to_1_20_2,
-	ClientOld,
-	MapChunk,
-	new::play_to_client_packet_map_chunk::Ty,
-	|mut p, _cx| {
-		p.chunk_data = chunk_data(NEW, OLD, &p.chunk_data)?;
-		p.block_entities
-			.retain(|b| common::has_block_entity(NEW, OLD, b.r#type));
-		p
-	}
-);
-
 arm!(
 	trails_multi_block_change_1_20_2_to_1_20_3,
 	Client,
