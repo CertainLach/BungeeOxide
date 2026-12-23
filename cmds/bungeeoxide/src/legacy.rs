@@ -558,7 +558,8 @@ mod tests {
 		string16(&mut new, "localhost");
 		new.extend_from_slice(&25565i32.to_be_bytes());
 		assert_eq!(handshake_len(&new), Ok(Frame::Complete(new.len())));
-		assert_eq!(handshake_len(&new[..8]), Ok(Frame::Need(14)));
+		assert_eq!(handshake_len(&new[..8]), Ok(Frame::Need(10)));
+		assert_eq!(handshake_len(&new[..10]), Ok(Frame::Need(14)));
 		assert!(handshake_len(&[0x07]).is_err());
 	}
 

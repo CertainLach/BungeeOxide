@@ -329,7 +329,7 @@ mod tests {
 			limit: Some(1000),
 			..Codec::default()
 		};
-		let handshake = [0x02, 78, 0x10, 0, 0, b'a'];
+		let handshake = [0x02, 78, 0x10, 0, 0, b'a', 0, 0, 0, 0];
 		assert!(legacy.decode(&mut BytesMut::from(&handshake[..])).is_err());
 	}
 
