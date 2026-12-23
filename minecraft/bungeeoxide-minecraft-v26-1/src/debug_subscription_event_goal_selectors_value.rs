@@ -3,7 +3,7 @@
 use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
-pub struct DebugSubscriptionEventGoalSelectors {
+pub struct DebugSubscriptionEventGoalSelectorsValue {
 	pub priority: ::bungeeoxide_minecraft_root::Varint,
 	pub running: ::bungeeoxide_minecraft_root::Bool,
 	pub name: String,
@@ -39,4 +39,4 @@ pub use self::{
 	size_of_bytes as size_of,
 };
 
-pub type Ty = DebugSubscriptionEventGoalSelectors;
+pub type Ty = DebugSubscriptionEventGoalSelectorsValue;

@@ -65119,7 +65119,8 @@ pub mod v1_21_9 {
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -65699,7 +65700,8 @@ pub mod v1_21_11 {
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v1_21_9::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -66341,7 +66343,8 @@ pub mod v26_1 {
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -66942,7 +66945,8 @@ pub mod v26_2 {
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -67517,7 +67521,8 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v26_1::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -68230,7 +68235,8 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -68882,7 +68888,8 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_breezes;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_entity_paths;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_game_events;
-	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors;
+	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors_value as debug_subscription_event_goal_selectors_items;
+	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_goal_selectors_value_array_inline_varint as debug_subscription_event_goal_selectors;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_event_pois;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_update;
 	pub use ::bungeeoxide_minecraft::v26_4::debug_subscription_update_bee_hives_value as debug_subscription_update_bee_hives_items;
@@ -293645,7 +293652,7 @@ pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent(
 		}
 		::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEvent::GoalSelectors(p) => {
 			::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::GoalSelectors(
-				up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors(p, cx)?,
+				up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEvent::EntityPaths(p) => {
@@ -293799,21 +293806,38 @@ pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GameEvents(
 	Ok(::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGameEvents { event, pos })
 }
 
-pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors(
-	v: ::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectors,
+pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors_Value(
+	v: ::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors>
-{
-	let ::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectors {
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue,
+> {
+	let ::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue {
 		priority, running, name, ..
 	} = v;
 	Ok(
-		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors {
+		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue {
 			priority,
 			running,
 			name,
 		},
 	)
+}
+
+pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_GoalSelectors_Value(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
 pub fn up_v1_21_11_26_1_v26_1_DebugSubscriptionEvent_Pois(
@@ -305201,7 +305225,7 @@ pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent(
 		}
 		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::GoalSelectors(p) => {
 			::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEvent::GoalSelectors(
-				down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors(p, cx)?,
+				down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::EntityPaths(p) => {
@@ -305358,22 +305382,38 @@ pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GameEvents(
 	Ok(::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGameEvents { event, pos })
 }
 
-pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors(
-	v: ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors,
+pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors_Value(
+	v: ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectors,
+	::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue,
 > {
-	let ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors {
+	let ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue {
 		priority, running, name, ..
 	} = v;
 	Ok(
-		::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectors {
+		::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue {
 			priority,
 			running,
 			name,
 		},
 	)
+}
+
+pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v1_21_9::DebugSubscriptionEventGoalSelectorsValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_GoalSelectors_Value(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
 pub fn down_v1_21_11_26_1_v1_21_9_DebugSubscriptionEvent_Pois(
@@ -336825,7 +336865,7 @@ pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent(
 		}
 		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::GoalSelectors(p) => {
 			::bungeeoxide_minecraft::v26_4::DebugSubscriptionEvent::GoalSelectors(
-				up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors(p, cx)?,
+				up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::EntityPaths(p) => {
@@ -336961,21 +337001,38 @@ pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GameEvents(
 	Ok(::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGameEvents { event, pos })
 }
 
-pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors(
-	v: ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors,
+pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors_Value(
+	v: ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectors>
-{
-	let ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors {
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue,
+> {
+	let ::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue {
 		priority, running, name, ..
 	} = v;
 	Ok(
-		::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectors {
+		::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue {
 			priority,
 			running,
 			name,
 		},
 	)
+}
+
+pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match up_v26_3_26_4_v26_4_DebugSubscriptionEvent_GoalSelectors_Value(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
 pub fn up_v26_3_26_4_v26_4_DebugSubscriptionEvent_Pois(
@@ -345094,7 +345151,7 @@ pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent(
 		}
 		::bungeeoxide_minecraft::v26_4::DebugSubscriptionEvent::GoalSelectors(p) => {
 			::bungeeoxide_minecraft::v26_1::DebugSubscriptionEvent::GoalSelectors(
-				down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors(p, cx)?,
+				down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::DebugSubscriptionEvent::EntityPaths(p) => {
@@ -345230,21 +345287,38 @@ pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GameEvents(
 	Ok(::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGameEvents { event, pos })
 }
 
-pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors(
-	v: ::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectors,
+pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors_Value(
+	v: ::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors>
-{
-	let ::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectors {
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue,
+> {
+	let ::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue {
 		priority, running, name, ..
 	} = v;
 	Ok(
-		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectors {
+		::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue {
 			priority,
 			running,
 			name,
 		},
 	)
+}
+
+pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors_Value_array_inline_varint(
+	v: Vec<::bungeeoxide_minecraft::v26_4::DebugSubscriptionEventGoalSelectorsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	Vec<::bungeeoxide_minecraft::v26_1::DebugSubscriptionEventGoalSelectorsValue>,
+> {
+	v.into_iter()
+		.filter_map(|x| {
+			match down_v26_3_26_4_v26_1_DebugSubscriptionEvent_GoalSelectors_Value(x, cx) {
+				Err(crate::pds::convert::Error::Dropped) => None,
+				r => Some(r),
+			}
+		})
+		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
 pub fn down_v26_3_26_4_v26_1_DebugSubscriptionEvent_Pois(

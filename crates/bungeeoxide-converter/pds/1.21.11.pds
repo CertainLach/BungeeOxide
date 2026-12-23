@@ -317,7 +317,7 @@ def(DebugSubscriptionEvent) => union(Tag: varint) {
 		field(jumpTarget) => option => position;
 	};
 
-	variant(GoalSelectors, match: 4) => container {
+	variant(GoalSelectors, match: 4) => array(Count: varint) => container {
 		field(priority) => varint;
 
 		field(running) => bool;

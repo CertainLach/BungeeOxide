@@ -1,0 +1,50 @@
+[
+	{
+		"op": "test",
+		"path": "/types/DebugSubscriptionEvent/1/1/type/1/fields/GoalSelectors",
+		"value": [
+			"container",
+			[
+				{
+					"name": "priority",
+					"type": "varint"
+				},
+				{
+					"name": "running",
+					"type": "bool"
+				},
+				{
+					"name": "name",
+					"type": "string"
+				}
+			]
+		]
+	},
+	{
+		"op": "replace",
+		"path": "/types/DebugSubscriptionEvent/1/1/type/1/fields/GoalSelectors",
+		"value": [
+			"array",
+			{
+				"countType": "varint",
+				"type": [
+					"container",
+					[
+						{
+							"name": "priority",
+							"type": "varint"
+						},
+						{
+							"name": "running",
+							"type": "bool"
+						},
+						{
+							"name": "name",
+							"type": "string"
+						}
+					]
+				]
+			}
+		]
+	}
+]

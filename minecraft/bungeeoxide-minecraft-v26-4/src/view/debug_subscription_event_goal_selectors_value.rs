@@ -3,13 +3,13 @@
 use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
-pub struct DebugSubscriptionEventGoalSelectors<'i> {
+pub struct DebugSubscriptionEventGoalSelectorsValue<'i> {
 	pub priority: ::bungeeoxide_minecraft_root::Varint,
 	pub running: ::bungeeoxide_minecraft_root::Bool,
 	pub name: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::DebugSubscriptionEventGoalSelectors) -> Ty<'i> {
+pub fn view<'i>(_0: &'i super::super::DebugSubscriptionEventGoalSelectorsValue) -> Ty<'i> {
 	Ty {
 		priority: ::core::clone::Clone::clone(&_0.priority),
 		running: ::core::clone::Clone::clone(&_0.running),
@@ -47,4 +47,4 @@ pub use self::{
 	size_of_bytes as size_of,
 };
 
-pub type Ty<'i> = DebugSubscriptionEventGoalSelectors<'i>;
+pub type Ty<'i> = DebugSubscriptionEventGoalSelectorsValue<'i>;

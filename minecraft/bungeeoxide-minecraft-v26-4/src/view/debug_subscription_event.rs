@@ -14,7 +14,7 @@ pub enum DebugSubscriptionEvent<'i> {
 	GameEvents(super::super::DebugSubscriptionEventGameEvents),
 	Brains(super::DebugSubscriptionEventBrains<'i>),
 	Breezes(super::super::DebugSubscriptionEventBreezes),
-	GoalSelectors(super::DebugSubscriptionEventGoalSelectors<'i>),
+	GoalSelectors(super::DebugSubscriptionEventGoalSelectorsValueArrayInlineVarint<'i>),
 	EntityPaths(super::super::DebugSubscriptionEventEntityPaths),
 	EntityBlockIntersections(::bungeeoxide_minecraft_root::Varint),
 	BeeHives(super::super::DebugSubscriptionEventBeeHives),
@@ -98,7 +98,7 @@ pub fn view<'i>(_0: &'i super::super::DebugSubscriptionEvent) -> Ty<'i> {
 			Ty::Breezes(::core::clone::Clone::clone(__v))
 		}
 		super::super::DebugSubscriptionEvent::GoalSelectors(__v) => {
-			Ty::GoalSelectors(super::debug_subscription_event_goal_selectors::view(__v))
+			Ty::GoalSelectors(super::debug_subscription_event_goal_selectors_value_array_inline_varint::view(__v))
 		}
 		super::super::DebugSubscriptionEvent::EntityPaths(__v) => {
 			Ty::EntityPaths(::core::clone::Clone::clone(__v))
@@ -148,7 +148,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionEvent) -> Ty<'i>
 			Ty::Breezes(::core::clone::Clone::clone(__v))
 		}
 		super::super::DebugSubscriptionEvent::GoalSelectors(__v) => {
-			Ty::GoalSelectors(super::debug_subscription_event_goal_selectors::view(__v))
+			Ty::GoalSelectors(super::debug_subscription_event_goal_selectors_value_array_inline_varint::view(__v))
 		}
 		super::super::DebugSubscriptionEvent::EntityPaths(__v) => {
 			Ty::EntityPaths(super::debug_subscription_event_entity_paths::into_view(__v))
@@ -197,7 +197,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			super::super::debug_subscription_event_breezes::serialize_bytes(__v, output)
 		}
 		Ty::GoalSelectors(__v) => {
-			super::debug_subscription_event_goal_selectors::serialize_bytes(__v, output)
+			super::debug_subscription_event_goal_selectors_value_array_inline_varint::serialize_bytes(__v, output)
 		}
 		Ty::EntityPaths(__v) => {
 			super::super::debug_subscription_event_entity_paths::serialize_bytes(__v, output)
@@ -248,7 +248,9 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			super::super::debug_subscription_event_breezes::deserialize_bytes(input)?,
 		)),
 		4_i32 => Ok(Ty::GoalSelectors(
-			super::debug_subscription_event_goal_selectors::deserialize_bytes(input)?,
+			super::debug_subscription_event_goal_selectors_value_array_inline_varint::deserialize_bytes(
+				input,
+			)?,
 		)),
 		5_i32 => Ok(Ty::EntityPaths(
 			super::super::debug_subscription_event_entity_paths::deserialize_bytes(input)?,
@@ -289,7 +291,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Brains(__v) => super::debug_subscription_event_brains::size_of_bytes(__v),
 			Ty::Breezes(__v) => super::super::debug_subscription_event_breezes::size_of_bytes(__v),
 			Ty::GoalSelectors(__v) => {
-				super::debug_subscription_event_goal_selectors::size_of_bytes(__v)
+				super::debug_subscription_event_goal_selectors_value_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::EntityPaths(__v) => {
 				super::super::debug_subscription_event_entity_paths::size_of_bytes(__v)

@@ -1,5 +1,5 @@
 use bungeeoxide_converter::generated::convert::RegistryKey;
-use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v1_21_6, v26_3, v26_4};
+use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v1_21_6, v1_21_9, v26_3, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Root, Session, Version, convert};
 
@@ -158,4 +158,11 @@ fn painting_sizes_are_varints() {
 	let new = read!(v26_4::entity_metadata_painting_variant, painting);
 	assert_eq!((old.width, old.height), (4, 2));
 	assert_eq!((new.width, new.height), (4, 2));
+}
+
+#[test]
+fn goal_events_hold_a_list() {
+	let goals = [4, 2, 1, 1, 1, b'a', 2, 0, 1, b'b'];
+	read!(v1_21_9::debug_subscription_event, goals.to_vec());
+	read!(v26_4::debug_subscription_event, goals.to_vec());
 }
