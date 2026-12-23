@@ -1,0 +1,769 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"{}{}\", part(\"pub enum MetadataKey\", \"pub mod v1 \"),\npart(\"pub fn up_v1_2_metadata(\", \"pub enum RegistryKey\"),)"
+---
+pub enum MetadataKey {
+	Age,
+	Baby,
+	Block,
+	Critical,
+	Flags,
+	Kind,
+	Milk,
+	MobFlags,
+	Name,
+	NoAi,
+	Silent,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MetadataType {
+	Boolean,
+	Byte,
+	Int,
+	String,
+}
+
+pub trait MetadataEntry: Sized {
+	type Value: MetadataValue;
+
+	fn new(key: u8, value: Self::Value) -> Self;
+
+	fn key(&self) -> u8;
+
+	fn parts(self) -> (u8, Self::Value);
+}
+
+pub trait MetadataValue: Sized {
+	fn ty(&self) -> Option<MetadataType>;
+
+	fn cast(self, to: MetadataType) -> Option<Self>;
+}
+
+pub struct MetadataOf {
+	pub key: i32,
+	pub from: EntityTypeName,
+	pub to: Option<EntityTypeName>,
+	pub first: bool,
+}
+
+impl MetadataOf {
+	pub fn new(known: &Entries, key: i32, from: Version, to: Version, first: bool) -> Self {
+		let own = known.get(key, from);
+		let shown = match own {
+			Some(_) => known.target(key, from, to),
+			None => known.get(key, to),
+		};
+		let (from, to) = match own.or(shown) {
+			Some(name) => (name, shown),
+			None => (EntityTypeName::Thing, Some(EntityTypeName::Thing)),
+		};
+		Self {
+			key,
+			from,
+			to,
+			first,
+		}
+	}
+
+	pub fn fill<E: MetadataEntry>(
+		&self,
+		list: &mut Vec<E>,
+		version: Version,
+		name: MetadataKey,
+		value: E::Value,
+	) {
+		let keys = self.to.map_or(&[][..], |of| metadata_keys(version, of));
+		let key = keys.iter().find(|(_, n, _)| *n == name).map(|(key, ..)| *key);
+		if list.iter().all(|e| Some(e.key()) != key) {
+			self.push(list, version, name, value);
+		}
+	}
+
+	pub fn push<E: MetadataEntry>(
+		&self,
+		list: &mut Vec<E>,
+		version: Version,
+		name: MetadataKey,
+		value: E::Value,
+	) {
+		let Some(of) = self.to else {
+			return;
+		};
+		let keys = metadata_keys(version, of);
+		if let Some((key, _, ty)) = keys.iter().find(|(_, n, _)| *n == name)
+			&& let Some(value) = value.cast(*ty)
+		{
+			list.push(E::new(*key, value));
+		}
+	}
+}
+
+pub fn metadata_keys(
+	version: Version,
+	of: EntityTypeName,
+) -> &'static [(u8, MetadataKey, MetadataType)] {
+	let entities = match version {
+		Version::V1 => METADATA_V1,
+		Version::V2 => METADATA_V2,
+		Version::V3 => METADATA_V2,
+		_ => &[],
+	};
+	match entities.binary_search_by_key(&of, |(name, _)| *name) {
+		Ok(at) => LAYOUTS[entities[at].1 as usize],
+		Err(_) => &[],
+	}
+}
+
+pub fn metadata_name(version: Version, of: EntityTypeName, key: u8) -> Option<MetadataKey> {
+	let keys = metadata_keys(version, of);
+	keys.iter().find(|(at, ..)| *at == key).map(|(_, name, _)| *name)
+}
+
+fn converted_metadata<A: MetadataEntry, B: MetadataEntry>(
+	entries: Vec<A>,
+	(from, to): (Version, Version),
+	of: &MetadataOf,
+	convert: impl Fn(
+		MetadataKey,
+		A::Value,
+		&MetadataOf,
+		&mut crate::Session,
+	) -> crate::pds::convert::Result<(MetadataKey, B::Value)>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<B>> {
+	let mut out = Vec::with_capacity(entries.len());
+	for entry in entries {
+		let (key, value) = entry.parts();
+		let Some(name) = metadata_name(from, of.from, key) else {
+			continue;
+		};
+		match convert(name, value, of, cx) {
+			Ok((name, value)) => of.push(&mut out, to, name, value),
+			Err(crate::pds::convert::Error::Dropped) => {}
+			Err(e) => return Err(e),
+		}
+	}
+	Ok(out)
+}
+
+static LAYOUTS: &[&[(u8, MetadataKey, MetadataType)]] = &[
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(4, MetadataKey::NoAi, MetadataType::Byte),
+		(6, MetadataKey::Age, MetadataType::Byte),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(2, MetadataKey::Critical, MetadataType::Byte),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(2, MetadataKey::Block, MetadataType::Int),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(4, MetadataKey::NoAi, MetadataType::Byte),
+		(6, MetadataKey::Age, MetadataType::Byte),
+		(7, MetadataKey::Milk, MetadataType::Int),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(4, MetadataKey::NoAi, MetadataType::Byte),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Name, MetadataType::String),
+		(4, MetadataKey::NoAi, MetadataType::Byte),
+		(6, MetadataKey::Age, MetadataType::Byte),
+		(7, MetadataKey::Kind, MetadataType::Int),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::MobFlags, MetadataType::Byte),
+		(4, MetadataKey::Baby, MetadataType::Boolean),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::Critical, MetadataType::Boolean),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::Block, MetadataType::Int),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::MobFlags, MetadataType::Byte),
+		(4, MetadataKey::Baby, MetadataType::Boolean),
+		(5, MetadataKey::Milk, MetadataType::Int),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::MobFlags, MetadataType::Byte),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+	],
+	&[
+		(0, MetadataKey::Flags, MetadataType::Byte),
+		(1, MetadataKey::Silent, MetadataType::Boolean),
+		(2, MetadataKey::Name, MetadataType::String),
+		(3, MetadataKey::MobFlags, MetadataType::Byte),
+		(4, MetadataKey::Baby, MetadataType::Boolean),
+		(5, MetadataKey::Kind, MetadataType::Int),
+	],
+];
+
+static METADATA_V1: &[(EntityTypeName, u16)] = &[
+	(EntityTypeName::Ageable, 0),
+	(EntityTypeName::Arrow, 1),
+	(EntityTypeName::Cart, 2),
+	(EntityTypeName::Cow, 3),
+	(EntityTypeName::Mob, 4),
+	(EntityTypeName::Thing, 5),
+	(EntityTypeName::Zombie, 6),
+];
+
+static METADATA_V2: &[(EntityTypeName, u16)] = &[
+	(EntityTypeName::Ageable, 7),
+	(EntityTypeName::Arrow, 8),
+	(EntityTypeName::Cart, 9),
+	(EntityTypeName::Cow, 10),
+	(EntityTypeName::Husk, 7),
+	(EntityTypeName::Mob, 11),
+	(EntityTypeName::Thing, 12),
+	(EntityTypeName::Zombie, 13),
+];
+
+fn down_v1_2_metadata_entry(
+	name: MetadataKey,
+	value: ::mc::v2::EntityMetadataValueValue,
+	of: &MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<(MetadataKey, ::mc::v1::Item)> {
+	match (name, value) {
+		(MetadataKey::MobFlags, ::mc::v2::EntityMetadataValueValue::Byte(p)) => {
+			let _0 = &p;
+			Ok((MetadataKey::NoAi, ::mc::v1::Item::Byte((*_0).wrapping_rem(2_i8))))
+		}
+		(MetadataKey::Baby, ::mc::v2::EntityMetadataValueValue::Boolean(p)) => {
+			let _0 = &p;
+			Ok((MetadataKey::Age, ::mc::v1::Item::Byte(match _0 {
+				true => -1_i8,
+				false => 0_i8,
+				_ => unreachable!("non-exhaustive match"),
+			})))
+		}
+		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
+			let _0 = &p;
+			Ok(
+				(MetadataKey::Block, ::mc::v1::Item::Int(down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+			)
+		}
+		(name, value) => Ok((match name {
+			MetadataKey::Baby => MetadataKey::Age,
+			MetadataKey::MobFlags => MetadataKey::NoAi,
+			_ => name,
+		}, down_v1_2_entityMetadata_items_value(value, cx)?)),
+	}
+}
+
+fn down_v2_3_metadata_entry(
+	name: MetadataKey,
+	value: ::mc::v2::EntityMetadataValueValue,
+	of: &MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
+	match (name, value) {
+		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
+			let _0 = &p;
+			Ok(
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(down_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+			)
+		}
+		(name, value) => Ok((name, value)),
+	}
+}
+
+fn up_v1_2_metadata_entry(
+	name: MetadataKey,
+	value: ::mc::v1::Item,
+	of: &MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
+	match (name, value) {
+		(MetadataKey::NoAi, ::mc::v1::Item::Byte(p)) if matches!((of.from, of.to), (EntityTypeName::Zombie, Some(EntityTypeName::Husk))) => {
+			let _0 = &p;
+			Ok((MetadataKey::MobFlags, ::mc::v2::EntityMetadataValueValue::Byte((*_0).wrapping_rem(4_i8))))
+		}
+		(MetadataKey::Age, ::mc::v1::Item::Byte(p)) => {
+			let _0 = &p;
+			Ok((MetadataKey::Baby, ::mc::v2::EntityMetadataValueValue::Boolean(*_0 < 0_i8)))
+		}
+		(MetadataKey::Block, ::mc::v1::Item::Int(p)) => {
+			let _0 = &p;
+			Ok(
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+			)
+		}
+		(name, value) => Ok((match name {
+			MetadataKey::Age => MetadataKey::Baby,
+			MetadataKey::NoAi => MetadataKey::MobFlags,
+			_ => name,
+		}, up_v1_2_entityMetadata_items_value(value, cx)?)),
+	}
+}
+
+fn up_v2_3_metadata_entry(
+	name: MetadataKey,
+	value: ::mc::v2::EntityMetadataValueValue,
+	of: &MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
+	match (name, value) {
+		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
+			let _0 = &p;
+			Ok(
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+			)
+		}
+		(name, value) => Ok((name, value)),
+	}
+}
+
+impl MetadataEntry for ::mc::v1::EntityMetadataValue {
+	type Value = ::mc::v1::Item;
+
+	fn new(key: u8, value: Self::Value) -> Self {
+		let ty = match &value {
+			::mc::v1::Item::Byte(_) => 0,
+			::mc::v1::Item::Int(_) => 1,
+			::mc::v1::Item::String(_) => 2,
+			::mc::v1::Item::Default(t) => t.clone(),
+		};
+		::mc::v1::EntityMetadataValue {
+			key: key as ::mc::U8,
+			r#type: ty,
+			value,
+		}
+	}
+
+	fn key(&self) -> u8 {
+		self.key as u8
+	}
+
+	fn parts(self) -> (u8, Self::Value) {
+		(self.key as u8, self.value)
+	}
+}
+
+impl MetadataEntry for ::mc::v2::EntityMetadataValue {
+	type Value = ::mc::v2::EntityMetadataValueValue;
+
+	fn new(key: u8, value: Self::Value) -> Self {
+		::mc::v2::EntityMetadataValue {
+			key: key as ::mc::U8,
+			value,
+		}
+	}
+
+	fn key(&self) -> u8 {
+		self.key as u8
+	}
+
+	fn parts(self) -> (u8, Self::Value) {
+		(self.key as u8, self.value)
+	}
+}
+
+impl MetadataValue for ::mc::v1::Item {
+	fn ty(&self) -> Option<MetadataType> {
+		Some(match self {
+			::mc::v1::Item::Byte(_) => MetadataType::Byte,
+			::mc::v1::Item::Int(_) => MetadataType::Int,
+			::mc::v1::Item::String(_) => MetadataType::String,
+			_ => return None,
+		})
+	}
+
+	fn cast(self, to: MetadataType) -> Option<Self> {
+		if self.ty() == Some(to) {
+			return Some(self);
+		}
+		Some(match (self, to) {
+			(::mc::v1::Item::Byte(n), MetadataType::Int) => ::mc::v1::Item::Int((n as i64).clamp(<::mc::Varint>::MIN as i64, <::mc::Varint>::MAX as i64) as ::mc::Varint),
+			(::mc::v1::Item::Int(n), MetadataType::Byte) => ::mc::v1::Item::Byte((n as i64).clamp(<::mc::I8>::MIN as i64, <::mc::I8>::MAX as i64) as ::mc::I8),
+			_ => return None,
+		})
+	}
+}
+
+impl MetadataValue for ::mc::v2::EntityMetadataValueValue {
+	fn ty(&self) -> Option<MetadataType> {
+		Some(match self {
+			::mc::v2::EntityMetadataValueValue::Byte(_) => MetadataType::Byte,
+			::mc::v2::EntityMetadataValueValue::Int(_) => MetadataType::Int,
+			::mc::v2::EntityMetadataValueValue::Boolean(_) => MetadataType::Boolean,
+			::mc::v2::EntityMetadataValueValue::String(_) => MetadataType::String,
+			_ => return None,
+		})
+	}
+
+	fn cast(self, to: MetadataType) -> Option<Self> {
+		if self.ty() == Some(to) {
+			return Some(self);
+		}
+		Some(match (self, to) {
+			(::mc::v2::EntityMetadataValueValue::Byte(n), MetadataType::Int) => ::mc::v2::EntityMetadataValueValue::Int((n as i64).clamp(<::mc::Varint>::MIN as i64, <::mc::Varint>::MAX as i64) as ::mc::Varint),
+			(::mc::v2::EntityMetadataValueValue::Byte(n), MetadataType::Boolean) => ::mc::v2::EntityMetadataValueValue::Boolean(n != 0),
+			(::mc::v2::EntityMetadataValueValue::Int(n), MetadataType::Byte) => ::mc::v2::EntityMetadataValueValue::Byte((n as i64).clamp(<::mc::I8>::MIN as i64, <::mc::I8>::MAX as i64) as ::mc::I8),
+			(::mc::v2::EntityMetadataValueValue::Int(n), MetadataType::Boolean) => ::mc::v2::EntityMetadataValueValue::Boolean(n != 0),
+			(::mc::v2::EntityMetadataValueValue::Boolean(n), MetadataType::Byte) => ::mc::v2::EntityMetadataValueValue::Byte(n as ::mc::I8),
+			(::mc::v2::EntityMetadataValueValue::Boolean(n), MetadataType::Int) => ::mc::v2::EntityMetadataValueValue::Int(n as ::mc::Varint),
+			_ => return None,
+		})
+	}
+}
+
+pub fn up_v1_2_metadata(
+	v: Vec<::mc::v1::EntityMetadataValue>,
+	of: MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::EntityMetadataValue>> {
+	if of.to.is_none() {
+		return Err(crate::pds::convert::Error::Dropped);
+	}
+	let mut more = Vec::new();
+	if matches!(of.from, EntityTypeName::Cow) {
+		more.extend(crate::custom::spots(&v, &of, cx)?);
+	}
+	let mut out = converted_metadata(v, (Version::V1, Version::V2), &of, up_v1_2_metadata_entry, cx)?;
+	out.extend(more);
+	Ok(out)
+}
+
+pub fn up_v1_2_v1_BlockState(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V1, Version::V2, cx)? as ::mc::Varint))
+}
+
+pub fn up_v1_2_v2_play_toClient_packet(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Spawn(p) => {
+			vec![::mc::v2::play::to_client::Packet::Spawn(up_v1_2_v2_play_toClient_packet_spawn(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Metadata(p) => {
+			vec![::mc::v2::play::to_client::Packet::Metadata(up_v1_2_v2_play_toClient_packet_metadata(p, cx)?)]
+		}
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_metadata(
+	v: ::mc::v1::play::to_client::PacketMetadata,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V1,
+		Version::V2,
+		false,
+	);
+	let ::mc::v1::play::to_client::PacketMetadata { id, metadata, .. } = v;
+	Ok(::mc::v2::play::to_client::PacketMetadata {
+		id,
+		metadata: up_v1_2_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_spawn(
+	v: ::mc::v1::play::to_client::PacketSpawn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V1,
+		Version::V2,
+		true,
+	);
+	let ::mc::v1::play::to_client::PacketSpawn {
+		id, r#type, metadata, ..
+	} = v;
+	Ok(::mc::v2::play::to_client::PacketSpawn {
+		id,
+		r#type,
+		metadata: up_v1_2_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn down_v1_2_entityMetadata_items_value(
+	v: ::mc::v2::EntityMetadataValueValue,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Item> {
+	Ok(match v {
+		::mc::v2::EntityMetadataValueValue::Byte(p) => ::mc::v1::Item::Byte(p),
+		::mc::v2::EntityMetadataValueValue::Int(p) => ::mc::v1::Item::Int(p),
+		::mc::v2::EntityMetadataValueValue::Boolean(p) => {
+			let _0 = &p;
+			::mc::v1::Item::Byte(::mc::I8::from(*_0))
+		}
+		::mc::v2::EntityMetadataValueValue::String(p) => ::mc::v1::Item::String(p),
+		_ => return Err(crate::pds::convert::Error::Dropped),
+	})
+}
+
+pub fn down_v1_2_metadata(
+	v: Vec<::mc::v2::EntityMetadataValue>,
+	of: MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::EntityMetadataValue>> {
+	if of.to.is_none() {
+		return Err(crate::pds::convert::Error::Dropped);
+	}
+	let mut out = converted_metadata(v, (Version::V2, Version::V1), &of, down_v1_2_metadata_entry, cx)?;
+	if of.first && matches!(of.from, EntityTypeName::Husk) {
+		of.fill(&mut out, Version::V1, MetadataKey::Kind, ::mc::v1::Item::Int(2_i32));
+	}
+	Ok(out)
+}
+
+pub fn down_v1_2_v1_BlockState(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V2, Version::V1, cx)? as ::mc::Varint))
+}
+
+pub fn down_v1_2_v1_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Spawn(p) => {
+			vec![::mc::v1::play::to_client::Packet::Spawn(down_v1_2_v1_play_toClient_packet_spawn(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Metadata(p) => {
+			vec![::mc::v1::play::to_client::Packet::Metadata(down_v1_2_v1_play_toClient_packet_metadata(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_metadata(
+	v: ::mc::v2::play::to_client::PacketMetadata,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketMetadata> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V2,
+		Version::V1,
+		false,
+	);
+	let ::mc::v2::play::to_client::PacketMetadata { id, metadata, .. } = v;
+	Ok(::mc::v1::play::to_client::PacketMetadata {
+		id,
+		metadata: down_v1_2_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_spawn(
+	v: ::mc::v2::play::to_client::PacketSpawn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketSpawn> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V2,
+		Version::V1,
+		true,
+	);
+	let ::mc::v2::play::to_client::PacketSpawn {
+		id, r#type, metadata, ..
+	} = v;
+	Ok(::mc::v1::play::to_client::PacketSpawn {
+		id,
+		r#type,
+		metadata: down_v1_2_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn up_v2_3_metadata(
+	v: Vec<::mc::v2::EntityMetadataValue>,
+	of: MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::EntityMetadataValue>> {
+	if of.to.is_none() {
+		return Err(crate::pds::convert::Error::Dropped);
+	}
+	converted_metadata(v, (Version::V2, Version::V3), &of, up_v2_3_metadata_entry, cx)
+}
+
+pub fn up_v2_3_v1_BlockState(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V2, Version::V3, cx)? as ::mc::Varint))
+}
+
+pub fn up_v2_3_v2_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Spawn(p) => {
+			vec![::mc::v2::play::to_client::Packet::Spawn(up_v2_3_v2_play_toClient_packet_spawn(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Metadata(p) => {
+			vec![::mc::v2::play::to_client::Packet::Metadata(up_v2_3_v2_play_toClient_packet_metadata(p, cx)?)]
+		}
+	})
+}
+
+pub fn up_v2_3_v2_play_toClient_packet_metadata(
+	v: ::mc::v2::play::to_client::PacketMetadata,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V2,
+		Version::V3,
+		false,
+	);
+	let ::mc::v2::play::to_client::PacketMetadata { id, metadata, .. } = v;
+	Ok(::mc::v2::play::to_client::PacketMetadata {
+		id,
+		metadata: up_v2_3_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn up_v2_3_v2_play_toClient_packet_spawn(
+	v: ::mc::v2::play::to_client::PacketSpawn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V2,
+		Version::V3,
+		true,
+	);
+	let ::mc::v2::play::to_client::PacketSpawn {
+		id, r#type, metadata, ..
+	} = v;
+	Ok(::mc::v2::play::to_client::PacketSpawn {
+		id,
+		r#type,
+		metadata: up_v2_3_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn down_v2_3_metadata(
+	v: Vec<::mc::v2::EntityMetadataValue>,
+	of: MetadataOf,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::EntityMetadataValue>> {
+	if of.to.is_none() {
+		return Err(crate::pds::convert::Error::Dropped);
+	}
+	converted_metadata(v, (Version::V3, Version::V2), &of, down_v2_3_metadata_entry, cx)
+}
+
+pub fn down_v2_3_v1_BlockState(
+	v: ::mc::v1::BlockState,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::BlockState> {
+	Ok(::mc::v1::BlockState(crate::custom::block_state(v.0 as i32, Version::V3, Version::V2, cx)? as ::mc::Varint))
+}
+
+pub fn down_v2_3_v2_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Spawn(p) => {
+			vec![::mc::v2::play::to_client::Packet::Spawn(down_v2_3_v2_play_toClient_packet_spawn(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Metadata(p) => {
+			vec![::mc::v2::play::to_client::Packet::Metadata(down_v2_3_v2_play_toClient_packet_metadata(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v2_3_v2_play_toClient_packet_metadata(
+	v: ::mc::v2::play::to_client::PacketMetadata,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V3,
+		Version::V2,
+		false,
+	);
+	let ::mc::v2::play::to_client::PacketMetadata { id, metadata, .. } = v;
+	Ok(::mc::v2::play::to_client::PacketMetadata {
+		id,
+		metadata: down_v2_3_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub fn down_v2_3_v2_play_toClient_packet_spawn(
+	v: ::mc::v2::play::to_client::PacketSpawn,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
+	let _0 = &v;
+	let __of_metadata = MetadataOf::new(
+		&cx.known.entities,
+		_0.id as i32,
+		Version::V3,
+		Version::V2,
+		true,
+	);
+	let ::mc::v2::play::to_client::PacketSpawn {
+		id, r#type, metadata, ..
+	} = v;
+	Ok(::mc::v2::play::to_client::PacketSpawn {
+		id,
+		r#type,
+		metadata: down_v2_3_metadata(metadata, __of_metadata, cx)?,
+	})
+}
+
+pub use ::mc::registry::Registry;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

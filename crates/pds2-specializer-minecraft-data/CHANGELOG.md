@@ -2,6 +2,41 @@
 
 <!-- bureaucrate goes here -->
 
+## [v0.4.4] 2026-12-23
+
+### Added features
+
+- Sizes of the generated types
+- Packets a step leaves alone are passed on as bytes
+- Upgraded schemas import their numbers
+- Prove how much memory a decoder allocates
+- Chunks pass where ids and outputs stay the same
+- Hooks tell from the bytes that they change nothing
+- Rules convert parts, drop, match tags and send several packets
+- Ids in holders and sets have the types of their registries
+- Registries name the metadata keys of entities
+- Tags of a version and rules converting tag packets
+- State a session keeps, which packets of every version change
+- Entity metadata converts by the names of its keys
+
+### Bugfixes
+
+- Nested lists do not allocate for the same input twice
+- A metadata loop has no more entries than keys
+
+### Other changes
+
+- refactor: Operations and typed calls instead of Rust code in the MIR
+- refactor: Names of conversion functions don't depend on their order
+- refactor: Drop remaining string builders
+
+### Dependencies
+
+- Updated `pds2-core` to 0.4.4
+- Updated `pds2-specializer-bytes` to 0.3.4
+- Updated `pds2-specializer-generic` to 0.3.4
+- Updated `pds2-specializer-protodef` to 0.3.4
+
 ## [v0.4.3] 2026-12-23
 
 ### Added features

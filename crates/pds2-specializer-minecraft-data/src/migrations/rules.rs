@@ -5,6 +5,7 @@ use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
 use super::functions::{self, Functions};
+use super::metadata::{MetadataRules, MetadataUse};
 use super::state::{EFFECTS, Effect};
 use crate::registries::{EntryState, entry_name, metadata_ranges, property_value};
 
@@ -18,6 +19,7 @@ pub enum Action {
 	Both(String),
 	Registry(IdRule),
 	Tags(TagRule),
+	Metadata(MetadataUse),
 	Expr(Value),
 }
 
@@ -214,7 +216,7 @@ impl Rules {
 		for (name, change) in &self.converted {
 			let given: Vec<_> = [&change.up, &change.down].into_iter().flatten().collect();
 			ensure!(
-				!given.is_empty() && given.iter().all(|a| matches!(a, Action::Expr(_))),
+				!given.is_empty() && given.iter().all(|a| matches!(a, Action::Expr(_) | Action::Metadata(_))),
 				"{}: converted({name}) in `every` needs an expression",
 				self.path
 			);
@@ -232,7 +234,7 @@ fn first_name(item: &Item) -> Result<String> {
 	}
 }
 
-fn action(item: &Item, key: &str, fns: &Functions) -> Result<Option<Action>> {
+pub(super) fn action(item: &Item, key: &str, fns: &Functions) -> Result<Option<Action>> {
 	let Some((_, v)) = item.args.named_values().find(|(n, _)| n.as_str() == key) else {
 		return Ok(None);
 	};
@@ -248,11 +250,14 @@ fn action(item: &Item, key: &str, fns: &Functions) -> Result<Option<Action>> {
 		}
 		Value::Item(i) if i.name.item.as_str() == "registry" => Action::Registry(IdRule::parse(i)?),
 		Value::Item(i) if i.name.item.as_str() == "tags" && i.block.is_empty() => Action::Tags(TagRule::parse(i)?),
+		Value::Item(i) if i.name.item.as_str() == "metadata" && i.block.is_empty() => {
+			Action::Metadata(MetadataUse::parse(i, fns)?)
+		}
 		v => Action::Expr(v.clone()),
 	}))
 }
 
-fn change(item: &Item, name: Option<&str>, fns: &Functions) -> Result<Change> {
+pub(super) fn change(item: &Item, name: Option<&str>, fns: &Functions) -> Result<Change> {
 	for (key, _) in item.args.named_values() {
 		ensure!(
 			matches!(key.as_str(), "up" | "down" | "both" | "to"),
@@ -438,9 +443,10 @@ pub struct Migration {
 	pub all: BTreeSet<String>,
 	pub needs: BTreeMap<String, String>,
 	pub effects: Vec<(String, Effect)>,
+	pub metadata: Vec<MetadataRules>,
 }
 
-fn named<'v>(op: &'v Item, key: &str, at: &str) -> Result<&'v Value> {
+pub(super) fn named<'v>(op: &'v Item, key: &str, at: &str) -> Result<&'v Value> {
 	let mut named = op.args.named_values();
 	match (named.next(), named.next()) {
 		(Some((n, v)), None) if n.as_str() == key => Ok(v),
@@ -642,7 +648,13 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 			);
 		}
 	}
-	rest.statements.retain(|s| s.head().and_then(Item::head_name) != Some("tags"));
+	let mut metadata = Vec::new();
+	let mut metadata_heads = Vec::new();
+	for stmt in &block.statements {
+		metadata_heads.extend(stmt.head().filter(|h| h.head_name() == Some("metadata")));
+	}
+	let apart = [Some("tags"), Some("metadata")];
+	rest.statements.retain(|s| !apart.contains(&s.head().and_then(Item::head_name)));
 	let block = &rest;
 	let mut fns = shared.clone();
 	for stmt in &block.statements {
@@ -654,6 +666,9 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 	}
 	let mut rules = BTreeMap::new();
 	let mut all = BTreeSet::new();
+	for head in metadata_heads {
+		metadata.push(MetadataRules::parse(head, &fns, &mut all)?);
+	}
 	let mut registries = BTreeMap::new();
 	walk(
 		block,
@@ -679,6 +694,7 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 		all,
 		needs: BTreeMap::new(),
 		effects,
+		metadata,
 	})
 }
 

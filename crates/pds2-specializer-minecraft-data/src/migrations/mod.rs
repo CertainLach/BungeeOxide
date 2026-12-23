@@ -8,6 +8,7 @@ use pds2_core::generator::rust::DefinitionRustCtx;
 
 mod functions;
 mod lower;
+mod metadata;
 mod rules;
 mod rust;
 mod state;

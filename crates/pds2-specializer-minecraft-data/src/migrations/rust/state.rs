@@ -109,6 +109,7 @@ impl Gen<'_> {
 				self.tags[first]
 			);
 			let ty = self.names.ty(key.0);
+			self.observed_in.replace(versions.clone());
 			let arms: Vec<rust::Tokens> = arms
 				.iter()
 				.filter_map(|(arm, effects)| self.observed_arm(first, key.0, arm, effects))
@@ -337,6 +338,10 @@ impl Gen<'_> {
 						Some(name) => Some(*name),
 						None => self.get(key, from)?.next(from, to),
 					}
+				}
+
+				pub fn became(&mut self, key: i32, from: Version, to: Version, name: EntityTypeName) {
+					self.set(key, to, Some(from), Some(name));
 				}
 
 				fn set(

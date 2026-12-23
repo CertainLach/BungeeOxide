@@ -18,6 +18,8 @@ type Next = BTreeMap<String, Option<String>>;
 
 pub(crate) struct EntryNames {
 	names: Vec<String>,
+	known: Vec<BTreeSet<String>>,
+	pub(crate) keys: Vec<MetadataKeys>,
 	next: Vec<[Next; 2]>,
 }
 
@@ -81,12 +83,33 @@ impl EntryNames {
 		let names: BTreeSet<String> = known.iter().flatten().cloned().collect();
 		Self {
 			names: names.into_iter().collect(),
+			known,
+			keys,
 			next,
 		}
 	}
 
 	pub(crate) fn contains(&self, name: &str) -> bool {
 		self.names.binary_search_by(|n| n.as_str().cmp(name)).is_ok()
+	}
+
+	pub(crate) fn known(&self, version: usize) -> &BTreeSet<String> {
+		&self.known[version]
+	}
+
+	pub(crate) fn next(&self, step: usize, dir: Dir, name: &str) -> Option<&str> {
+		self.next[step][dir as usize].get(name)?.as_deref()
+	}
+
+	pub(crate) fn others<'n>(&'n self, step: usize, dir: Dir, name: &'n str) -> impl Iterator<Item = &'n str> {
+		let back = match dir {
+			Dir::Up => Dir::Down,
+			Dir::Down => Dir::Up,
+		};
+		let usual = self.next(step, dir, name);
+		let others = self.next[step][back as usize].iter();
+		let others = others.filter(move |(_, to)| to.as_deref() == Some(name));
+		others.map(|(other, _)| other.as_str()).filter(move |other| Some(*other) != usual)
 	}
 
 	pub(crate) fn module(&self, data: &MigrationsData) -> Result<rust::Tokens> {

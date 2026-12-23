@@ -296,6 +296,8 @@ impl<'g> Gen<'g> {
 		};
 		for dir in [Dir::Up, Dir::Down] {
 			let active = active(rules, dir);
+			let known = active.iter().map(|name| (step, dir, name.clone()));
+			self.idle_types.borrow_mut().extend(known);
 			let quiet = |name: &str| {
 				let [a, b] = [step, step + 1].map(|v| self.type_named(name, v));
 				a.zip(b).is_some_and(|(a, b)| self.resolve(a) == self.resolve(b))
@@ -353,7 +355,7 @@ impl<'g> Gen<'g> {
 		}
 	}
 
-	fn child(&self, ty: TypeId, name: &str) -> Option<TypeId> {
+	pub(super) fn child(&self, ty: TypeId, name: &str) -> Option<TypeId> {
 		if let Some(fields) = stored_fields(self.types, ty) {
 			return fields.into_iter().find(|(n, _)| n == name).map(|(_, t)| t);
 		}
@@ -665,6 +667,13 @@ impl Rule<'_, '_> {
 			self.g.entry_names.contains(&name),
 			"no version has an entity {name}"
 		);
+		for version in self.g.observed_in.borrow().iter() {
+			ensure!(
+				self.g.entry_names.known(*version).contains(&name),
+				"version {} has no entity {name}",
+				self.g.data.versions[*version].name
+			);
+		}
 		Ok(call(RULE, "named", vec![Expr::Const(mir::Value::String(name))], ty))
 	}
 

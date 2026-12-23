@@ -1276,10 +1276,7 @@ fn metadata_problems(
 			keys.update(changes);
 		}
 		let lists = || LISTS.iter().filter_map(|l| lists.get(l));
-		let named = |facts: &Nbt| {
-			matches!(facts, Nbt::Compound(facts) if facts.iter().any(|(k, _)| k == METADATA))
-		};
-		if keys.names().next().is_none() || lists().any(|l| l.contents.values().any(named)) {
+		if keys.names().next().is_none() {
 			continue;
 		}
 		let listed = lists().flat_map(|l| l.entries.values()).map(String::as_str);

@@ -19,6 +19,7 @@ use pds2_specializer_protodef::{container, union};
 use crate::chunks;
 
 mod expr;
+mod metadata;
 mod state;
 mod tags;
 
@@ -54,13 +55,14 @@ impl Place {
 struct ConvFn {
 	at: (usize, Dir),
 	name: String,
-	from: rust::Tokens,
+	params: Vec<rust::Tokens>,
 	ret: rust::Tokens,
 	body: rust::Tokens,
 }
 impl ConvFn {
 	fn emit(&self, guarded: bool) -> rust::Tokens {
-		let (name, from, ret, body) = (&self.name, &self.from, &self.ret, &self.body);
+		let (name, ret, body) = (&self.name, &self.ret, &self.body);
+		let cx = quote!(cx: &mut crate::Session);
 		let result = "crate::pds::convert::Result";
 		let line = layout::width(ret).map(|w| ") -> ".len() + result.len() + w + "<>".len());
 		let tail = match line {
@@ -78,7 +80,7 @@ impl ConvFn {
 		};
 		let signature = layout::signature(
 			quote!(pub fn $name),
-			vec![quote!(v: $from), quote!(cx: &mut crate::Session)],
+			self.params.iter().cloned().chain([cx]).collect(),
 			tail,
 			0,
 		);
@@ -134,6 +136,11 @@ struct Gen<'a> {
 	entry_names: EntryNames,
 	tag_lists: TagLists,
 	tag_types: RefCell<BTreeSet<(TypeId, [String; 2])>>,
+	metadata: RefCell<BTreeSet<(usize, Dir, TypeId, TypeId)>>,
+	metadata_code: RefCell<Vec<(String, rust::Tokens)>>,
+	observed_in: RefCell<Vec<usize>>,
+	metadata_entries: RefCell<BTreeSet<(TypeId, TypeId)>>,
+	idle_types: RefCell<BTreeSet<(usize, Dir, String)>>,
 	tag_groups: RefCell<BTreeSet<(TypeId, [String; 2], TypeId)>>,
 	tags: Vec<String>,
 	data: &'a MigrationsData,
@@ -605,6 +612,10 @@ impl<'a> Gen<'a> {
 				self.error(format!("{at}: `tags` convert a whole type, write them on `updated`"));
 				None
 			}
+			Action::Metadata(_) => {
+				self.error(format!("{at}: `metadata(...)` converts a field, write it as `converted(field, both: metadata(...))`"));
+				None
+			}
 			Action::Drop => Some(quote!(return Err(crate::pds::convert::Error::Dropped))),
 			Action::Unsupported => Some(self.unsupported(at)),
 			Action::Custom(f) => {
@@ -728,7 +739,7 @@ impl<'a> Gen<'a> {
 		self.code.borrow_mut().push(ConvFn {
 			at: (step.index, dir),
 			name: name.clone(),
-			from: from_ty,
+			params: vec![quote!(v: $from_ty)],
 			ret,
 			body,
 		});
@@ -1549,6 +1560,16 @@ impl<'a> Gen<'a> {
 					self.used(rule_key("converted", &newer));
 				}
 				let value = match rule.and_then(|c| c.get(dir)) {
+					Some(Action::Metadata(used)) => {
+						let place = part_of(step, dir, from, rules, &field_at);
+						let of = self.metadata_of(step, dir, used, &place)?;
+						let f = self.converted_metadata(step, dir, *sty, *dty, &field_at)?;
+						let of_local = format!("__of_{d}");
+						computed.push(quote!(let $(&of_local) = $of;));
+						let field = self.names.field(from, &s);
+						moved.push(field.clone());
+						quote!($f($field, $of_local, cx)?)
+					}
 					Some(action) => {
 						let v = self.field_value(action, &part_of(step, dir, from, rules, &field_at), *dty)?;
 						computed.push(quote!(let $(&local) = $v;));
@@ -1790,7 +1811,7 @@ impl<'a> Gen<'a> {
 					Action::Drop if root => quote!(return Ok(vec![])),
 					Action::Drop => quote!(return Err(crate::pds::convert::Error::Dropped)),
 					Action::Unsupported => self.unsupported(&arm_at),
-					Action::Tags(_) => {
+					Action::Tags(_) | Action::Metadata(_) => {
 						self.field_value(action, &place, to);
 						continue;
 					}
@@ -1973,7 +1994,20 @@ impl<'a> Gen<'a> {
 				}
 			}
 		}
-		if let Some((dname, dty)) = uf.default {
+		let dropped = matches!(
+			r.converted.get("default").and_then(|c| c.get(dir)),
+			Some(Action::Drop)
+		);
+		if dropped {
+			self.used(rule_key("converted", "default"));
+		}
+		if uf.default.is_some() && dropped {
+			let body = match root {
+				true => quote!(return Ok(vec![])),
+				false => quote!(return Err(crate::pds::convert::Error::Dropped)),
+			};
+			arms.push(arm(quote!(_), vec![], body));
+		} else if let Some((dname, dty)) = uf.default {
 			let Some((tname, tty)) = ut.default else {
 				self.error(format!("{at}: the default arm disappeared"));
 				return None;
@@ -2279,6 +2313,11 @@ pub fn generate(
 		entry_names: EntryNames::new(data, &id_lists, ctx),
 		id_lists,
 		tag_types: RefCell::default(),
+		metadata: RefCell::default(),
+		metadata_code: RefCell::default(),
+		observed_in: RefCell::default(),
+		metadata_entries: RefCell::default(),
+		idle_types: RefCell::default(),
 		tag_groups: RefCell::default(),
 		tags: tags.clone(),
 		data,
@@ -2333,6 +2372,18 @@ pub fn generate(
 			}
 		}
 		g.quiet(i, &mut merged);
+		let quiet = g.quiet_metadata(i, &Step {
+			index: i,
+			name: name.clone(),
+			label: String::new(),
+			rules: &merged,
+			registries: &rules.registries,
+			kept: BTreeSet::new(),
+		});
+		for (path, field, dir) in quiet {
+			let rules = merged.get_mut(&path).expect("it was found there");
+			rules.converted.get_mut(&field).expect("it was found there").remove(dir);
+		}
 		let step = Step {
 			index: i,
 			name,
@@ -3271,6 +3322,8 @@ pub fn generate(
 		})
 
 		$(if states { $(g.entry_names.module(data)?) })
+
+		$(if let Some(metadata) = g.metadata_module() { $metadata })
 
 		$(for m in version_mods join($['\n']) => $m)
 

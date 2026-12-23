@@ -95,6 +95,12 @@ struct Replaced {
 	paths: Vec<Pattern>,
 }
 
+struct Arms {
+	names: Vec<Ident>,
+	range: Range,
+	unions: Vec<Pattern>,
+}
+
 struct Def {
 	name: Ident,
 	range: Range,
@@ -139,6 +145,7 @@ pub struct NamedTypes {
 	joins: Vec<Join>,
 	payloads: Vec<Payload>,
 	replaced: Vec<Replaced>,
+	arms: Vec<Arms>,
 	defs: Vec<Def>,
 	imports: Vec<Statement>,
 }
@@ -250,6 +257,7 @@ impl NamedTypes {
 			joins: Vec::new(),
 			payloads: Vec::new(),
 			replaced: Vec::new(),
+			arms: Vec::new(),
 			defs: Vec::new(),
 			imports: Vec::new(),
 		};
@@ -272,6 +280,19 @@ impl NamedTypes {
 					value: value.clone(),
 					range: Range::parse(&head.args)?,
 					unions: paths(&Ident::new("default"), &values)?,
+				});
+				continue;
+			}
+			if head.head_name() == Some("arms") {
+				known_args(&head.args, &["from", "until"])?;
+				let [Value::List(names)] = values.as_slice() else {
+					bail!("expected `arms(\"path\", ...) => [name, ...];`");
+				};
+				let name = |v: &Value| plain(v).map(Ident::new).context("arms: expected a name");
+				out.arms.push(Arms {
+					unions: paths(&Ident::new("arms"), &[Value::List(head.args.positional().to_vec())])?,
+					names: names.iter().map(name).collect::<Result<_>>()?,
+					range: Range::parse(&head.args)?,
 				});
 				continue;
 			}
@@ -319,7 +340,7 @@ impl NamedTypes {
 					});
 				}
 				_ => bail!(
-					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];`, `default(payload) => [\"path\", ...];`, `field(\"path\", ...) => type;` or a `def`"
+					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];`, `default(payload) => [\"path\", ...];`, `field(\"path\", ...) => type;`, `arms(\"path\", ...) => [name, ...];` or a `def`"
 				),
 			}
 		}
@@ -385,6 +406,7 @@ impl NamedTypes {
 			.map(|(name, p)| (name.as_str(), p))
 			.chain(self.payloads.iter().flat_map(|d| d.unions.iter().map(|p| ("default", p))))
 			.chain(self.replaced.iter().flat_map(|d| d.paths.iter().map(|p| ("field", p))))
+			.chain(self.arms.iter().flat_map(|d| d.unions.iter().map(|p| ("arms", p))))
 			.filter(|(_, p)| !p.used.get())
 			.map(|(name, p)| format!("{name}: {}", p.text))
 	}
@@ -401,6 +423,7 @@ impl NamedTypes {
 				encodings.insert(Ident::new(name), (encoding.to_owned(), true));
 			}
 		}
+		self.name_arms(&version, schema)?;
 		let mut used = BTreeSet::new();
 		self.replace(&version, schema, &mut used)?;
 		let mut joined = BTreeSet::new();
@@ -477,6 +500,18 @@ impl NamedTypes {
 		self.defs
 			.iter()
 			.find(|d| d.name == *name && d.range.holds(version))
+	}
+
+	fn name_arms(&self, version: &Release, schema: &mut Block) -> Result<()> {
+		visit(schema, &mut Vec::new(), &mut Vec::new(), &mut |s, path| {
+			for arms in self.arms.iter().filter(|a| a.range.holds(version)) {
+				if arms.unions.iter().filter(|p| p.matches(path)).count() > 0 {
+					let union = s.items.last_mut().expect("visited statements have a type");
+					rename(union, &arms.names).with_context(|| path.join("/"))?;
+				}
+			}
+			Ok(())
+		})
 	}
 
 	fn replace(
@@ -849,6 +884,32 @@ fn fill(union: &mut Value, payload: &Value) -> Result<()> {
 	Ok(())
 }
 
+fn rename(union: &mut Value, names: &[Ident]) -> Result<()> {
+	let Value::Item(union) = union else {
+		bail!("not a union");
+	};
+	for s in &mut union.block.statements {
+		let Some(Value::Item(head)) = s.items.first_mut() else {
+			continue;
+		};
+		if head.head_name() != Some("variant") {
+			continue;
+		}
+		let tag = head.args.named_values().find(|(n, _)| n.as_str() == "match");
+		let Some((_, Value::Int(tag))) = tag else {
+			bail!("only arms of numbers get names");
+		};
+		let tag = *tag;
+		let name = usize::try_from(tag).ok().and_then(|tag| names.get(tag));
+		let name = name.with_context(|| format!("the arm {tag} has no name"))?;
+		head.args = ItemArgs::builder()
+			.arg(Value::new_simple_item(name.clone()))
+			.named("match", Value::Int(tag))
+			.build();
+	}
+	Ok(())
+}
+
 fn step(wrapper: &Value) -> Option<&'static str> {
 	match wrapper.item().and_then(Item::head_name)? {
 		"option" => Some("value"),
@@ -1105,6 +1166,23 @@ field("packet_chunk/data", from: "1.15") => chunkSections(Count: varint) => Sect
 		assert!(error(&old.replace("default;", "")).contains("no `default` arm"));
 		assert!(error(&old.replace("default;", "default => u8;")).contains("another payload"));
 		assert!(error("def(item) => u8;").contains("no `default` arm"));
+	}
+
+	#[test]
+	fn arms_get_the_names_of_their_tags() {
+		let schema = "def(item) { argument(kind) => u8; } => union(tag: ./$kind) {\n\tvariant(v1, match: 1) => i32;\n\n\tvariant(v0, match: 0) => i8;\n\n\tdefault;\n};\n";
+		let schema = &ast::format(&ast::parse(schema).unwrap());
+		let names = NamedTypes::parse("arms(\"item\", until: \"1.8\") => [byte, int, float];").unwrap();
+		let named = |version: &str, text: &str| {
+			let mut schema = ast::parse(text).unwrap();
+			names.apply(version, &mut schema).map(|()| ast::format(&schema))
+		};
+		let out = named("1.8", schema).unwrap();
+		assert_eq!(out, schema.replace("v1", "int").replace("v0", "byte"));
+		assert_eq!(named("1.8", &out).unwrap(), out);
+		assert_eq!(&named("1.9", schema).unwrap(), schema);
+		let e = named("1.8", &schema.replace("match: 1", "match: 7")).unwrap_err();
+		assert!(format!("{e:#}").contains("item: the arm 7 has no name"), "{e:#}");
 	}
 
 	#[test]

@@ -84,18 +84,34 @@ impl MetadataKeys {
 		self.0.keys().map(String::as_str)
 	}
 
-	pub(crate) fn of(&self, name: &str) -> Result<BTreeMap<u16, (&str, &str)>> {
+	pub(crate) fn root(&self) -> Option<&str> {
+		let mut roots = self.0.iter().filter(|(_, e)| e.parent.is_none());
+		roots.next().map(|(name, _)| name.as_str()).filter(|_| roots.next().is_none())
+	}
+
+	fn line(&self, name: &str) -> Result<Vec<(&str, &Entity)>> {
 		let mut line = Vec::new();
 		let mut next = Some(name);
 		while let Some(name) = next {
-			let entity = self.0.get(name).with_context(|| format!("{name} has no metadata keys"))?;
-			line.push(entity);
+			let known = self.0.get_key_value(name);
+			let (name, entity) = known.with_context(|| format!("{name} has no metadata keys"))?;
+			line.push((name.as_str(), entity));
 			ensure!(line.len() <= self.0.len(), "{name} is its own parent");
 			next = entity.parent.as_deref();
 		}
+		Ok(line)
+	}
+
+	pub(crate) fn classes(&self, name: &str) -> Vec<&str> {
+		let line = self.line(name).unwrap_or_default();
+		line.into_iter().map(|(name, _)| name).collect()
+	}
+
+	pub(crate) fn of(&self, name: &str) -> Result<BTreeMap<u16, (&str, &str)>> {
+		let line = self.line(name)?;
 		let mut out = BTreeMap::new();
 		let mut index = 0;
-		for key in line.iter().rev().flat_map(|e| &e.keys) {
+		for key in line.iter().rev().flat_map(|(_, e)| &e.keys) {
 			index = key.index.unwrap_or(index);
 			ensure!(
 				out.values().all(|(name, _)| *name != key.name),

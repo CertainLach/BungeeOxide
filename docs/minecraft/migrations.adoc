@@ -62,6 +62,14 @@ default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 ];
 ----
 
+`arms` names the arms of a union of numbers, by their tags counted from 0, where
+minecraft-data calls them `v0`, `v1` and so on. Equal names in two versions match, whatever their tags are:
+
+[source,pds]
+----
+arms("entityMetadataItem", until: "1.8") => [byte, short, int, float, string, item_stack];
+----
+
 `field` gives the fields at its paths a type, whatever they had before, and with a path to the
 `value` of an option or the `items` of a list only what these hold. The `def`s it
 needs come from the same file, for the versions their own `from` and `until` name, and so
@@ -215,7 +223,8 @@ An action is one of:
 * `drop`: inside a list the element is left out, inside an option it becomes
   empty, anywhere else the packet is not sent;
 * `default`: an arm becomes the target union's payload-less `default` arm with
-  the same tag;
+  the same tag. `converted(default, both: drop)` drops the tags no version names,
+  as it has to when the tags are numbers in one version and names in the other;
 * `unsupported`: conversion fails at runtime.
 
 A `nominal` alias of a number is a type of its own here, so ids of a registry can
@@ -491,6 +500,64 @@ packet is converted too. What the server sent anew, forgot or cleared holds for 
 A packet that only changes a state is read for it, but still passes on as bytes. The state is
 `crate::Session`'s field `known`, a `convert::Known` with a field for each `state`, and `custom`
 functions may read it. `carry` and `observe` do the same for packets that didn't come through `convert`.
+
+=== Metadata of entities
+
+A list of metadata is a list of entries with a `key` and a union as `value`, and what a key means
+depends on the entity. `metadata(state(key))` converts such a field with the keys the entity has in
+the two versions, see `keys: true` in <<Registries>>, and the type a state knows it to have:
+
+[source,pds]
+----
+every {
+    namespace(play) { namespace(toClient) {
+        updated(packet_entity_metadata) { converted(metadata, both: metadata(entities(./entityId))); };
+        updated(packet_spawn_entity_living) {
+            converted(metadata, both: metadata(entities(./entityId), first: true));
+        };
+    }; };
+};
+----
+
+Keys match by their names, and one the target version lacks is left out. The value converts as the
+union does, arm by arm. Where the types of a key differ and both are among `byte`,
+`short`, `int`, `long`, `float` and `boolean` it is cast: a number that doesn't fit becomes the nearest one,
+and `true` is 1. Any other change of type needs a rule, or it is an error.
+
+A step says what else changed, for an entity or everything that extends a class. The names are
+those of either version, and `self` in an expression is the value:
+
+[source,pds]
+----
+metadata(ageable_mob) {
+    renamed(age, to: baby);
+    converted(baby, up: bool(self < 0), down: match(self) { true => -1; false => 0; });
+};
+metadata(husk) { removed(zombie_type, down: 6); };
+metadata(wolf, up: custom(wolf_anger));
+----
+
+[cols="1,3"]
+|===
+| Rule | Meaning
+
+| `renamed(old, to: new)` | the same key under another name
+| `converted(key, up: ..., down: ...)` | the value of the key, called as in the newer version: an expression, `drop`, or `custom(f)` with `fn(&value, cx) -> Result<Value>`. The rules of a step go before those of `every`.
+| `added(key, up: ...)`, `removed(key, down: ...)` | a value for a key of the version it is sent to, added to the packet that is `first: true`, as it brings the entity, unless the list has one
+| `metadata(..., up: custom(f))` | `fn(&[Entry], &MetadataOf, cx) -> Result<Vec<Entry>>` gives entries to add, for keys which depend on several others. `MetadataOf` tells the entity and its names in both versions, and its `push` adds a value under the name of a key.
+|===
+
+What reaches the client always has a key of its version with the type that version gives it, as a client
+since 1.20.5 disconnects otherwise. So these are left out: keys the entity doesn't have, values of
+another type and entries a rule drops. An entity whose type is not known, because the server never spawned it or a mod
+brings it, keeps what every entity has, the keys of the class that extends nothing. The packet of an entity
+which the client doesn't have, as its type has no counterpart, is dropped.
+
+A step where the keys, their types and values are the same passes the packet on. For `custom`
+functions there are `metadata_name(version, entity, key)` and, for lists they make themselves,
+the generated `up_v1_2_metadata(entries, of, cx)`. Where only the metadata tells which of several new types
+an entity has, a `custom` function on a field before the list calls
+`cx.known.entities.became(id, from, to, name)`. A rule for one of these types then holds only for it.
 
 === Actions on whole types
 
@@ -784,7 +851,7 @@ registry(entity_type, keys: true) => (
 
 A version gives only the entities that differ from the version before it. Every entry of
 `registry(entity_type)` and `registry(object)` needs its keys, once a version has given
-some, and until its data has a list `metadata` with the names instead.
+some. The types are arms of the union in the version's list of metadata.
 
 If the ids of a sent registry have gaps, a list of the same registry gives them. Entries of these
 registries keep their names between versions, so they take no rules, and

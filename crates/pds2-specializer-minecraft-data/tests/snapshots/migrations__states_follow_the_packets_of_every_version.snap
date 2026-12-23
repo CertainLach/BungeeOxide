@@ -242,6 +242,10 @@ impl Entries {
 		}
 	}
 
+	pub fn became(&mut self, key: i32, from: Version, to: Version, name: EntityTypeName) {
+		self.set(key, to, Some(from), Some(name));
+	}
+
 	fn set(
 		&mut self,
 		key: i32,

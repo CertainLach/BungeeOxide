@@ -1467,10 +1467,9 @@ fn metadata_keys_are_checked() {
 		for (package, keys) in [("v1", k1), ("v2", k2), ("v3", k3)] {
 			let at = text.find(&format!("package({package}) {{")).unwrap();
 			let at = at + text[at..].find(NATIVES).unwrap();
-			let data = match keys.strip_prefix("metadata") {
-				Some(_) => "registry(entity_type, data: true) => (pig: (metadata: [\"baby\"]));".to_owned(),
-				None if keys.is_empty() => String::new(),
-				None => format!("registry(entity_type, keys: true) => ({keys});"),
+			let data = match keys.is_empty() {
+				true => String::new(),
+				false => format!("registry(entity_type, keys: true) => ({keys});"),
 			};
 			text.insert_str(at, &format!("registry(entity_type) => [pig];\n{data}\n"));
 		}
@@ -1481,7 +1480,6 @@ fn metadata_keys_are_checked() {
 		compile([v1, "pig: (extends: mob, baby: byte(12))", ""]).unwrap(),
 		compile(["", "", ""]).unwrap()
 	);
-	compile([v1, "metadata", "metadata"]).unwrap();
 	let error = |keys: [&str; 3]| format!("{:#}", compile(keys).unwrap_err());
 	for (keys, problem) in [
 		([v1, "", "pig: cow"], "3: cow has no metadata keys"),
@@ -1663,6 +1661,7 @@ fn states_follow_the_packets_of_every_version() {
 	));
 	for (rules, find, with, problem) in [
 		(ENTITY_STATE, "entry(object, 10)", "sheep", "no version has an entity sheep"),
+		(ENTITY_STATE, "2 => chest_cart", "2 => fox", "version 1 has no entity fox"),
 		(ENTITY_STATE, "entry(object, 10)", "entry(item, 10)", "`entry` takes one of the registries entity_type, object"),
 		(ENTITY_STATE, "forgets(entities(self))", "forgets(entities)", "`forgets` takes a key and `clears` none"),
 		(ENTITY_STATE, "sets(player, ./id)", "sets(players, ./id)", "there is no state(players)"),
@@ -1678,4 +1677,116 @@ fn states_follow_the_packets_of_every_version() {
 	let step = format!("{ENTITY_STEP} namespace(play) {{ namespace(toClient) {{ updated(packet) {{ updated(respawn) {{ clears(entities); }}; }}; }}; }};");
 	let e = format!("{:#}", with_entities(&step, ENTITY_STATE).unwrap_err());
 	assert!(e.contains("entities belongs into `every`"), "{e}");
+}
+
+const METADATA_VERSION: &str = r#"package(NAME) {
+	@!protocol [PROTOCOL]
+	import("specializer:bytes", bool, f32be as f32, i8, u8, varint);
+	import("specializer:generic", terminated);
+	import("specializer:protodef", container, pstring, union);
+	def(string) => pstring(Count: varint);
+	def(BlockState) { derive(Copy); nominal; } => varint;
+	LISTS
+	def(entityMetadata) => terminated(end: u8(255)) => ENTRY;
+	namespace(play) { namespace(toClient) {
+		def(packet_spawn) => container { field(id) => varint; field(type) => varint; field(metadata) => entityMetadata; };
+		def(packet_metadata) => container { field(id) => varint; field(metadata) => entityMetadata; };
+		def(packet) => union(Tag: varint) {
+			variant(spawn, match: 0) => packet_spawn;
+			variant(metadata, match: 1) => packet_metadata;
+		};
+	}; };
+};
+"#;
+
+const METADATA_LISTS: [&str; 3] = [
+	"def(item) { argument(kind) => u8; } => union(tag: ./$kind) { variant(byte, match: 0) => i8; variant(int, match: 1) => varint; variant(string, match: 2) => string; default; };
+	registry(entity_type) => [arrow, cow, zombie, cart];
+	registry(entity_type, keys: true) => (thing: (flags: byte, name: string), arrow: (extends: thing, critical: byte), mob: (extends: thing, no_ai: byte(4)), ageable: (extends: mob, age: byte(6)), cow: (extends: ageable, milk: int), zombie: (extends: ageable, kind: int), cart: (extends: thing, block: int));",
+	"registry(entity_type) => [arrow, cow, husk, zombie, cart];
+	registry(entity_type, keys: true) => (arrow: (extends: thing, critical: boolean), mob: (extends: thing, mob_flags: byte), ageable: (extends: mob, baby: boolean), husk: ageable, thing: (flags: byte, silent: boolean, name: string));",
+	"registry(entity_type) => [arrow, cow, husk, zombie, cart];",
+];
+
+const METADATA_STEP: &str = r#"
+	registry(entity_type) { added(husk, down: zombie); };
+	updated(entityMetadata) { updated(items) { updated(value) { added(boolean, down: (byte: i8(self))); converted(default, both: drop); }; }; };
+	metadata(mob) { renamed(no_ai, to: mob_flags); converted(mob_flags, down: self % 2); };
+	metadata(ageable) { renamed(age, to: baby); converted(baby, up: bool(self < 0), down: match(self) { true => -1; false => 0; }); };
+	metadata(husk) { removed(kind, down: 2); converted(mob_flags, up: self % 4); };
+	metadata(cow, up: custom(spots));
+"#;
+
+const METADATA_STATE: &str = r#"
+	state(entities, key: varint) => registry(entity_type);
+	every {
+		updated(BlockState, both: custom(block_state));
+		metadata(cart) { converted(block, both: converted(BlockState(self))); };
+		namespace(play) { namespace(toClient) {
+			updated(packet) { updated(spawn) { sets(entities(./id), entry(entity_type, ./type)); }; };
+			updated(packet_spawn) { converted(metadata, both: metadata(entities(./id), first: true)); };
+			updated(packet_metadata) { converted(metadata, both: metadata(entities(./id))); };
+		}; };
+	};
+"#;
+
+fn with_metadata(step: &str, rules: &str) -> Result<String> {
+	let external = "container { field(key) => u8; field(type) => u8; field(value) => item(kind: ../type); }";
+	let inline = "container { field(key) => u8; field(value) => union(Tag: varint) { variant(byte, match: 0) => i8; variant(int, match: 1) => varint; variant(boolean, match: 2) => bool; variant(string, match: 3) => string; default; }; }";
+	let packages: String = METADATA_LISTS
+		.iter()
+		.zip([external, inline, inline])
+		.zip(1..)
+		.map(|((lists, entry), i)| {
+			METADATA_VERSION
+				.replace("NAME", &format!("v{i}"))
+				.replace("PROTOCOL", &i.to_string())
+				.replace("LISTS", lists)
+				.replace("ENTRY", entry)
+		})
+		.collect();
+	let schema = format!(
+		"@!deduplicate true\n{packages}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {step} }}; version(v3, name: \"3\"); {rules} }}; }};\n"
+	);
+	Ok(compile(&schema)?[&PathBuf::from("/host/src/convert.rs")].clone())
+}
+
+#[test]
+fn metadata_follows_the_names_of_its_keys() {
+	let out = with_metadata(METADATA_STEP, METADATA_STATE).unwrap();
+	let part = |from: &str, to: &str| {
+		let start = out.find(from).unwrap();
+		&out[start..start + out[start..].find(to).unwrap()]
+	};
+	insta::assert_snapshot!(format!(
+		"{}{}",
+		part("pub enum MetadataKey", "pub mod v1 "),
+		part("pub fn up_v1_2_metadata(", "pub enum RegistryKey"),
+	));
+}
+
+#[test]
+fn metadata_that_changes_its_type_needs_a_rule() {
+	for (find, with, problem) in [
+		("renamed(age, to: baby); converted(baby,", "converted(baby,", "metadata(ageable)/converted(baby) is not used"),
+		("removed(kind, down: 2)", "removed(sort, down: 2)", "metadata(husk)/removed(sort): the entities have no key of this name"),
+		("removed(kind, down: 2)", "removed(kind)", "metadata(husk)/removed(kind): needs `down: ...`"),
+		("metadata(husk)", "metadata(fox)", "metadata(fox)/removed(kind): the entities have no key of this name"),
+		("up: custom(spots)", "up: drop", "all the keys take `up: custom(...)`"),
+		("metadata(cow, up: custom(spots));", "metadata(cow) { joined(milk, to: age); };", "unknown rule `joined`"),
+		("converted(mob_flags, down: self % 2);", "converted(mob_flags, down: self % 2); converted(mob_flags, up: self);", "converted(mob_flags) is given twice"),
+	] {
+		assert!(METADATA_STEP.contains(find), "{find}");
+		let e = format!("{:#}", with_metadata(&METADATA_STEP.replace(find, with), METADATA_STATE).unwrap_err());
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
+	for (find, with, problem) in [
+		("metadata(entities(./id), first: true)", "metadata(entities(./id), last: true)", "expected `metadata(state(key))`"),
+		("metadata(entities(./id), first: true)", "metadata(mobs(./id))", "there is no state(mobs) with a key"),
+		("updated(BlockState, both: custom(block_state));", "updated(packet_metadata, both: metadata(entities(./id)));", "can only be"),
+	] {
+		assert!(METADATA_STATE.contains(find), "{find}");
+		let e = format!("{:#}", with_metadata(METADATA_STEP, &METADATA_STATE.replace(find, with)).unwrap_err());
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
 }
