@@ -47,6 +47,18 @@ fn snbt_item(contents: &Value) -> String {
 	format!("{{id:{},Count:{count}b{tag}}}", quote(id))
 }
 
+fn without_events(v: &Value) -> Value {
+	match v {
+		Value::Array(items) => items.iter().map(without_events).collect(),
+		Value::Object(o) => o
+			.iter()
+			.filter(|(k, _)| !matches!(k.as_str(), "hoverEvent" | "clickEvent"))
+			.map(|(k, v)| (k.clone(), without_events(v)))
+			.collect(),
+		v => v.clone(),
+	}
+}
+
 fn snbt_entity(contents: &Value) -> String {
 	let ty = contents
 		.get("type")
@@ -69,7 +81,12 @@ fn snbt_entity(contents: &Value) -> String {
 	};
 	let name = contents
 		.get("name")
-		.map(|n| format!(",name:{}", quote(&legacy_value(n.clone()).to_string())))
+		.map(|n| {
+			format!(
+				",name:{}",
+				quote(&legacy_value(without_events(n)).to_string())
+			)
+		})
 		.unwrap_or_default();
 	format!("{{type:{},id:{}{name}}}", quote(ty), quote(&id))
 }
@@ -127,4 +144,32 @@ pub(super) fn legacy(text: &str) -> String {
 
 pub(super) fn legacy_opt(text: Option<String>) -> Option<String> {
 	text.map(|t| legacy(&t))
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use serde_json::json;
+
+	fn hovered(name: Value) -> Value {
+		let entity = json!({"type": "minecraft:pig", "id": "0-0-0-0-1", "name": name});
+		json!({"text": "a", "hoverEvent": {"action": "show_entity", "contents": entity}})
+	}
+
+	#[test]
+	fn names_in_tooltips_have_no_events() {
+		let name = json!({"text": "b", "color": "#ff5555", "extra": [hovered(json!("c"))]});
+		let entity = r##"{type:"minecraft:pig",id:"0-0-0-0-1",name:"{\"color\":\"red\",\"extra\":[{\"text\":\"a\"}],\"text\":\"b\"}"}"##;
+		assert_eq!(
+			serde_json::from_str::<Value>(&legacy(&hovered(name).to_string())).unwrap(),
+			json!({"text": "a", "hoverEvent": {"action": "show_entity", "value": entity}})
+		);
+	}
+
+	#[test]
+	fn nested_entities_do_not_grow() {
+		let nested = |n: usize| (0..n).fold(json!({"text": "a"}), |name, _| hovered(name));
+		let one = legacy(&nested(2).to_string());
+		assert_eq!(legacy(&nested(30).to_string()), one);
+	}
 }
