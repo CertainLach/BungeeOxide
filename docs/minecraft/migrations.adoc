@@ -329,11 +329,25 @@ The crate's `Justfile` drives the work:
 `pds2 compile ... --check` reports missing and unused rules without writing
 anything.
 
-Steps pass decoded packets on: `convert` decodes the bytes once, before the first
-step that changes the packet, and encodes them once, at the target version. Bytes
-no step changes are never decoded. `convert::Packet` holds a packet of any version
+Steps pass packets on without encoding them. `convert` keeps the bytes of a packet
+until the first step that changes it, decodes them there, once, and encodes the
+packet once, at the target version. A packet no step changes is never decoded: only
+its number is read and, where the versions number it differently, written anew.
+`convert::passed(root, from, to)` lists these packets of a step as runs of `(first,
+last, new)`: the numbers `first..=last` become `new` and the ones after it.
+A step leaves a packet alone if both versions give it the same type and nothing in it
+has a rule, a hook of `every` in that direction or an id whose registry changes, and if
+its encoding needs no `output(...)` context, which belongs to a version. Numbers
+no version lists and unions whose tag is not at the start are decoded.
+
+Bytes passed on are not checked: a malformed packet that no step changes arrives
+as it came, and so do bytes left after a packet and numbers encoded longer than
+necessary. A step that changes the packet rejects or normalizes them.
+
+`convert::Packet` holds a packet of any version
 and root; `decode`, `encode` and `name` work on it, and every packet type
-converts into it and back. `step` does one step. `convert::inspect(root, version,
+converts into it and back. `carry` converts packets which are `Carrier::Wire` (bytes)
+or `Carrier::Packet` (decoded). `step` does one step. `convert::inspect(root, version,
 bytes)` decodes bytes as a version's packet and names it.
 
 When natives of the packets require something of their input or output, `convert`

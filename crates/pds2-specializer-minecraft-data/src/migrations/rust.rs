@@ -107,6 +107,7 @@ struct Gen<'a> {
 	errors: RefCell<BTreeSet<String>>,
 	used: RefCell<BTreeSet<String>>,
 	dirty: RefCell<BTreeMap<(usize, Dir, TypeId), bool>>,
+	passed: RefCell<BTreeMap<(usize, Dir, TypeId, TypeId), Vec<(i64, i64)>>>,
 	counter: Cell<usize>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
@@ -220,22 +221,28 @@ impl<'a> Gen<'a> {
 	}
 
 	fn dirty(&self, step: &Step, dir: Dir, id: TypeId) -> bool {
+		let key = |id: TypeId| (step.index, dir, id);
 		let id = self.resolve(id);
-		if let Some(d) = self.dirty.borrow().get(&(step.index, dir, id)) {
-			return *d;
+		let mut seen = BTreeSet::from([id]);
+		let mut open = vec![id];
+		while let Some(at) = open.pop() {
+			let known = self.dirty.borrow().get(&key(at)).copied();
+			let own = || {
+				self.base_name(at)
+					.and_then(|b| step.rules.get(b))
+					.is_some_and(|r| r.active(dir))
+			};
+			if known.unwrap_or_else(own) {
+				self.dirty.borrow_mut().insert(key(id), true);
+				return true;
+			}
+			if known.is_none() {
+				let children = self.children(at).into_iter().map(|c| self.resolve(c));
+				open.extend(children.filter(|c| seen.insert(*c)));
+			}
 		}
-		self.dirty.borrow_mut().insert((step.index, dir, id), false);
-		let own = self
-			.base_name(id)
-			.and_then(|b| step.rules.get(b))
-			.is_some_and(|r| r.active(dir));
-		let d = own
-			|| self
-				.children(id)
-				.into_iter()
-				.any(|c| self.dirty(step, dir, c));
-		self.dirty.borrow_mut().insert((step.index, dir, id), d);
-		d
+		self.dirty.borrow_mut().extend(seen.into_iter().map(|id| (key(id), false)));
+		false
 	}
 
 	fn leaf(&self, id: TypeId) -> bool {
@@ -1672,10 +1679,39 @@ impl<'a> Gen<'a> {
 				arms.push(arm(src_pat(!void(ty.target)), vec![], body));
 				continue;
 			}
-			let (_, tname, tty) = target.expect("checked above");
+			let (new_tag, tname, tty) = target.expect("checked above");
+			let hooked = |name: &str| {
+				r.hooked.get(name).is_some_and(|c| c.get(dir).is_some())
+					|| r.updated.get(name).is_some_and(|u| u.active(dir))
+			};
+			let pass = |same: bool| {
+				let (union::ArmMatch::Const(mir::Value::Signed(old)), union::ArmMatch::Const(mir::Value::Signed(new))) =
+					(tag_value, new_tag)
+				else {
+					return;
+				};
+				let (Ok(old), Ok(new)) = (i64::try_from(*old), i64::try_from(*new)) else {
+					return;
+				};
+				if root
+					&& same && !hooked(n)
+					&& !hooked(&newer)
+					&& (old == new || ty.args.is_empty())
+					&& self.names.requirements(ty.target, Direction::Output).is_empty()
+				{
+					self.passed
+						.borrow_mut()
+						.entry((step.index, dir, from, to))
+						.or_default()
+						.push((old, new));
+				}
+			};
 			let to_arm = quote!($(&to_ty)::$(self.names.variant(to, tname.as_str())));
 			match (void(ty.target), void(tty.target)) {
-				(true, true) => arms.push(arm(src_pat(false), vec![], one(to_arm))),
+				(true, true) => {
+					pass(true);
+					arms.push(arm(src_pat(false), vec![], one(to_arm)))
+				}
 				(false, false) => {
 					let unbox = if self.names.boxed(from, name) {
 						quote!(*p)
@@ -1708,6 +1744,7 @@ impl<'a> Gen<'a> {
 						} else {
 							Conv::Identity
 						};
+						pass(matches!(conv, Conv::Identity));
 						self.apply(&conv, unbox)
 					};
 					let value = if self.names.boxed(to, tname) {
@@ -1926,6 +1963,21 @@ fn version_range_macro(variants: &[String]) -> rust::Tokens {
 		macro_rules! version_range $(layout::block(arms))
 	}
 }
+
+fn runs(mut numbers: Vec<(i64, i64)>) -> Vec<(i64, i64, i64)> {
+	numbers.sort_unstable();
+	let mut out: Vec<(i64, i64, i64)> = Vec::new();
+	for (old, new) in numbers {
+		match out.last_mut() {
+			Some((first, last, start)) if old == *last + 1 && new - *start == old - *first => {
+				*last = old;
+			}
+			_ => out.push((old, old, new)),
+		}
+	}
+	out
+}
+
 pub fn generate(
 	data: &MigrationsData,
 	ctx: &DefinitionRustCtx,
@@ -2005,6 +2057,7 @@ pub fn generate(
 		errors: RefCell::default(),
 		used: RefCell::default(),
 		dirty: RefCell::default(),
+		passed: RefCell::default(),
 		counter: Cell::new(0),
 		version_variants: variant_names.clone(),
 		id_lists: IdLists::new(data, ctx)?,
@@ -2025,6 +2078,7 @@ pub fn generate(
 	let mut arms = Vec::new();
 	let mut root_names = BTreeSet::new();
 	let mut unchanged = Vec::new();
+	let mut passed = Vec::new();
 	let mut packets: BTreeMap<TypeId, String> = BTreeMap::new();
 	for (tag, version) in tags.iter().zip(&variant_names) {
 		for (root, id) in roots_of(tag) {
@@ -2081,6 +2135,13 @@ pub fn generate(
 				let Conv::Call(f) = g.convert(&step, dir, from, to, None, true, root) else {
 					unreachable!("roots always get a function");
 				};
+				if let Some(numbers) = g.passed.borrow().get(&(i, dir, from, to)) {
+					let runs = runs(numbers.clone())
+						.into_iter()
+						.map(|(first, last, new)| quote!(($first, $last, $new)))
+						.collect();
+					passed.push(layout::arm(at.clone(), vec![], layout::array("&[", runs), 2));
+				}
 				let arm = format!("step_{}_{fi}_{ti}", variant.to_lowercase());
 				dispatch.push(layout::arm(at, vec![], quote!($(&arm)(packet, cx)), 2));
 				let signature = layout::signature(
@@ -2139,6 +2200,8 @@ pub fn generate(
 	let (input_bounds, output_bounds) = (required(Direction::Input), required(Direction::Output));
 	let mut reads = Vec::new();
 	let mut names = Vec::new();
+	let mut tagged: BTreeMap<TypeId, Vec<rust::Tokens>> = BTreeMap::new();
+	let mut untagged = Vec::new();
 	for (i, tag) in tags.iter().enumerate() {
 		for (root, id) in roots_of(tag) {
 			if !root_names.contains(&root) {
@@ -2156,6 +2219,10 @@ pub fn generate(
 						_ => None,
 					})
 					.collect();
+				tagged
+					.entry(u.tag_type)
+					.or_default()
+					.push(quote!((Root::$(&variant), Version::$(&variant_names[i]))));
 				let de = g.names.item(u.tag_type, "deserialize");
 				let table = layout::array(
 					"&[",
@@ -2179,6 +2246,8 @@ pub fn generate(
 						))
 					}
 				});
+			} else {
+				untagged.push(quote!((Root::$(&variant), Version::$(&variant_names[i]))));
 			}
 			let de = g.names.item(id, "deserialize");
 			let plain = !input_bounds.is_empty()
@@ -2329,6 +2398,32 @@ pub fn generate(
 			.map(|m| quote!($(if m.is_some() { true } else { false })))
 			.collect(),
 	);
+	let mut tagged: Vec<(TypeId, Vec<rust::Tokens>)> = tagged.into_iter().collect();
+	tagged.sort_by_key(|(_, at)| std::cmp::Reverse(at.len()));
+	let mut numberings = vec![match tagged.is_empty() {
+		true => quote!(_ => None,),
+		false => quote!(_ => Some(0),),
+	}];
+	if !tagged.is_empty() && !untagged.is_empty() {
+		numberings.insert(0, layout::arm(layout::binary(untagged, "|", 0, quote!()), vec![], quote!(None), 2));
+	}
+	for (n, (_, at)) in tagged.iter().enumerate().skip(1).rev() {
+		let at = layout::binary(at.clone(), "|", 0, quote!());
+		numberings.insert(0, layout::arm(at, vec![], quote!(Some($n)), 2));
+	}
+	let kinds = || tagged.iter().map(|(ty, _)| *ty).enumerate();
+	let number_reads: Vec<rust::Tokens> = kinds()
+		.map(|(n, ty)| {
+			let read = g.names.item(ty, "deserialize");
+			layout::arm(quote!($n), vec![], quote!($read(input).ok().map(|n| n as i64)), 2)
+		})
+		.collect();
+	let number_writes: Vec<rust::Tokens> = kinds()
+		.map(|(n, ty)| {
+			let (write, as_tag) = (g.names.item(ty, "serialize"), g.names.ty(ty));
+			layout::arm(quote!($n), vec![], quote!(encoded($write(&(number as $as_tag), out))), 2)
+		})
+		.collect();
 	let unchanged_list = match unchanged.is_empty() {
 		true => quote!(false),
 		false => {
@@ -2610,6 +2705,13 @@ pub fn generate(
 			$unchanged_list
 		}
 
+		pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i64)] {
+			match (root, from, to) {
+				$(for p in passed join($['\r']) => $p)
+				_ => &[],
+			}
+		}
+
 		pub fn step(
 			root: Root,
 			from: Version,
@@ -2648,12 +2750,95 @@ pub fn generate(
 				.expect("a version between two versions")
 		}
 
-		pub enum Carrier {
-			Wire(Vec<u8>),
+		fn numbering(root: Root, version: Version) -> Option<usize> {
+			match (root, version) {
+				$(for n in numberings join($['\r']) => $n)
+			}
+		}
+
+		fn read_number(numbering: usize, input: &mut crate::pds::Input) -> Option<i64> {
+			match numbering {
+				$(for r in number_reads join($['\r']) => $r)
+				_ => None,
+			}
+		}
+
+		fn write_number(
+			numbering: usize,
+			number: i64,
+			out: &mut crate::pds::Output,
+		) -> crate::pds::convert::Result<()> {
+			match numbering {
+				$(for w in number_writes join($['\r']) => $w)
+				_ => misplaced(),
+			}
+		}
+
+		pub struct Wire<'a> {
+			data: &'a [u8],
+			body: usize,
+			written: Option<(usize, i64)>,
+			number: i64,
+		}
+
+		impl<'a> Wire<'a> {
+			pub fn new(root: Root, version: Version, data: &'a [u8]) -> Self {
+				let mut input = crate::pds::Input::new(data);
+				let written = numbering(root, version)
+					.and_then(|numbering| Some((numbering, read_number(numbering, &mut input)?)));
+				Wire {
+					data,
+					body: input.offset(),
+					written,
+					number: written.map_or(0, |(_, number)| number),
+				}
+			}
+
+			fn pass(&mut self, root: Root, from: Version, to: Version) -> bool {
+				if unchanged(root, from, to) {
+					return true;
+				}
+				if self.written.is_none() {
+					return false;
+				}
+				let runs = passed(root, from, to);
+				let at = runs.partition_point(|(_, last, _)| *last < self.number);
+				match runs.get(at) {
+					Some((first, _, new)) if *first <= self.number => {
+						self.number += new - first;
+						true
+					}
+					_ => false,
+				}
+			}
+
+			fn bytes(
+				&self,
+				root: Root,
+				version: Version,
+			) -> crate::pds::convert::Result<Cow<'a, [u8]>> {
+				match (self.written, numbering(root, version)) {
+					(Some(written), Some(numbering)) if written != (numbering, self.number) => {
+						let mut out = crate::pds::Output::with_capacity(self.data.len() + 9);
+						write_number(numbering, self.number, &mut out)?;
+						out.write(&self.data[self.body..]);
+						Ok(Cow::Owned(out.into_inner()))
+					}
+					_ => Ok(Cow::Borrowed(self.data)),
+				}
+			}
+
+			fn finish(self, root: Root, version: Version) -> crate::pds::convert::Result<Vec<u8>> {
+				Ok(self.bytes(root, version)?.into_owned())
+			}
+		}
+
+		pub enum Carrier<'a> {
+			Wire(Wire<'a>),
 			Packet(Packet),
 		}
 
-		impl<T: Into<Packet>> From<T> for Carrier {
+		impl<T: Into<Packet>> From<T> for Carrier<'_> {
 			fn from(packet: T) -> Self {
 				Carrier::Packet(packet.into())
 			}
@@ -2666,7 +2851,7 @@ pub fn generate(
 			data: &[u8],
 			cx: &mut crate::Session,
 		) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-			carry(root, from, to, vec![Carrier::Wire(data.to_vec())], cx)
+			carry(root, from, to, vec![Carrier::Wire(Wire::new(root, from, data))], cx)
 		}
 
 		pub fn carry(
@@ -2682,11 +2867,14 @@ pub fn generate(
 				let mut out = Vec::new();
 				for p in packets {
 					let packet = match p {
-						Carrier::Wire(bytes) if unchanged(root, at, next) => {
-							out.push(Carrier::Wire(bytes));
-							continue;
+						Carrier::Wire(mut wire) => {
+							if wire.pass(root, at, next) {
+								out.push(Carrier::Wire(wire));
+								continue;
+							}
+							let bytes = wire.bytes(root, at)?;
+							$decode_in
 						}
-						Carrier::Wire(bytes) => $decode_in,
 						Carrier::Packet(packet) => packet,
 					};
 					out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
@@ -2697,7 +2885,7 @@ pub fn generate(
 			let mut wire = Vec::new();
 			for p in packets {
 				match p {
-					Carrier::Wire(bytes) => wire.push(bytes),
+					Carrier::Wire(packet) => wire.push(packet.finish(root, to)?),
 					Carrier::Packet(packet) => wire.push($encode_in),
 				}
 			}
@@ -2713,6 +2901,7 @@ pub fn generate(
 	Ok(quote! {
 		$("#![allow(unreachable_code)]")
 
+		use std::borrow::Cow;
 		use std::fmt;
 		use std::str::FromStr;
 

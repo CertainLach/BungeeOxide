@@ -87,11 +87,14 @@ impl Packet {
 		let mut out = Vec::new();
 		for p in packets {
 			let packet = match p {
-				Carrier::Wire(bytes) if unchanged(root, at, next) => {
-					out.push(Carrier::Wire(bytes));
-					continue;
+				Carrier::Wire(mut wire) => {
+					if wire.pass(root, at, next) {
+						out.push(Carrier::Wire(wire));
+						continue;
+					}
+					let bytes = wire.bytes(root, at)?;
+					Packet::read(root, at, &mut cx.input(at, &bytes))?
 				}
-				Carrier::Wire(bytes) => Packet::read(root, at, &mut cx.input(at, &bytes))?,
 				Carrier::Packet(packet) => packet,
 			};
 			out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
@@ -102,7 +105,7 @@ impl Packet {
 	let mut wire = Vec::new();
 	for p in packets {
 		match p {
-			Carrier::Wire(bytes) => wire.push(bytes),
+			Carrier::Wire(packet) => wire.push(packet.finish(root, to)?),
 			Carrier::Packet(packet) => wire.push(packet.encode_to(cx.output(to))?),
 		}
 	}

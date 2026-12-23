@@ -4,6 +4,7 @@ expression: "out[&PathBuf::from(\"/host/src/convert.rs\")]"
 ---
 #![allow(unreachable_code)]
 
+use std::borrow::Cow;
 use std::fmt;
 use std::str::FromStr;
 
@@ -278,6 +279,14 @@ pub fn unchanged(root: Root, from: Version, to: Version) -> bool {
 	)
 }
 
+pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i64)] {
+	match (root, from, to) {
+		(Root::PlayToClient, Version::V1, Version::V2) => &[(1, 1, 1)],
+		(Root::PlayToClient, Version::V2, Version::V1) => &[(1, 1, 1)],
+		_ => &[],
+	}
+}
+
 pub fn step(
 	root: Root,
 	from: Version,
@@ -331,12 +340,95 @@ fn toward(at: Version, to: Version) -> Version {
 		.expect("a version between two versions")
 }
 
-pub enum Carrier {
-	Wire(Vec<u8>),
+fn numbering(root: Root, version: Version) -> Option<usize> {
+	match (root, version) {
+		_ => Some(0),
+	}
+}
+
+fn read_number(numbering: usize, input: &mut crate::pds::Input) -> Option<i64> {
+	match numbering {
+		0 => ::mc::varint::deserialize(input).ok().map(|n| n as i64),
+		_ => None,
+	}
+}
+
+fn write_number(
+	numbering: usize,
+	number: i64,
+	out: &mut crate::pds::Output,
+) -> crate::pds::convert::Result<()> {
+	match numbering {
+		0 => encoded(::mc::varint::serialize(&(number as ::mc::Varint), out)),
+		_ => misplaced(),
+	}
+}
+
+pub struct Wire<'a> {
+	data: &'a [u8],
+	body: usize,
+	written: Option<(usize, i64)>,
+	number: i64,
+}
+
+impl<'a> Wire<'a> {
+	pub fn new(root: Root, version: Version, data: &'a [u8]) -> Self {
+		let mut input = crate::pds::Input::new(data);
+		let written = numbering(root, version)
+			.and_then(|numbering| Some((numbering, read_number(numbering, &mut input)?)));
+		Wire {
+			data,
+			body: input.offset(),
+			written,
+			number: written.map_or(0, |(_, number)| number),
+		}
+	}
+
+	fn pass(&mut self, root: Root, from: Version, to: Version) -> bool {
+		if unchanged(root, from, to) {
+			return true;
+		}
+		if self.written.is_none() {
+			return false;
+		}
+		let runs = passed(root, from, to);
+		let at = runs.partition_point(|(_, last, _)| *last < self.number);
+		match runs.get(at) {
+			Some((first, _, new)) if *first <= self.number => {
+				self.number += new - first;
+				true
+			}
+			_ => false,
+		}
+	}
+
+	fn bytes(
+		&self,
+		root: Root,
+		version: Version,
+	) -> crate::pds::convert::Result<Cow<'a, [u8]>> {
+		match (self.written, numbering(root, version)) {
+			(Some(written), Some(numbering)) if written != (numbering, self.number) => {
+				let mut out = crate::pds::Output::with_capacity(self.data.len() + 9);
+				write_number(numbering, self.number, &mut out)?;
+				out.write(&self.data[self.body..]);
+				Ok(Cow::Owned(out.into_inner()))
+			}
+			_ => Ok(Cow::Borrowed(self.data)),
+		}
+	}
+
+	fn finish(self, root: Root, version: Version) -> crate::pds::convert::Result<Vec<u8>> {
+		Ok(self.bytes(root, version)?.into_owned())
+	}
+}
+
+pub enum Carrier<'a> {
+	Wire(Wire<'a>),
 	Packet(Packet),
 }
 
-impl<T: Into<Packet>> From<T> for Carrier {
+impl<T: Into<Packet>> From<T> for Carrier<'_> {
 	fn from(packet: T) -> Self {
 		Carrier::Packet(packet.into())
 	}
@@ -349,7 +441,7 @@ pub fn convert(
 	data: &[u8],
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
-	carry(root, from, to, vec![Carrier::Wire(data.to_vec())], cx)
+	carry(root, from, to, vec![Carrier::Wire(Wire::new(root, from, data))], cx)
 }
 
 pub fn carry(
@@ -365,11 +457,14 @@ pub fn carry(
 		let mut out = Vec::new();
 		for p in packets {
 			let packet = match p {
-				Carrier::Wire(bytes) if unchanged(root, at, next) => {
-					out.push(Carrier::Wire(bytes));
-					continue;
+				Carrier::Wire(mut wire) => {
+					if wire.pass(root, at, next) {
+						out.push(Carrier::Wire(wire));
+						continue;
+					}
+					let bytes = wire.bytes(root, at)?;
+					Packet::decode(root, at, &bytes)?
 				}
-				Carrier::Wire(bytes) => Packet::decode(root, at, &bytes)?,
 				Carrier::Packet(packet) => packet,
 			};
 			out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
@@ -380,7 +475,7 @@ pub fn carry(
 	let mut wire = Vec::new();
 	for p in packets {
 		match p {
-			Carrier::Wire(bytes) => wire.push(bytes),
+			Carrier::Wire(packet) => wire.push(packet.finish(root, to)?),
 			Carrier::Packet(packet) => wire.push(packet.encode()?),
 		}
 	}

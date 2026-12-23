@@ -546,6 +546,81 @@ fn required_context_comes_from_the_session() {
 }
 
 #[test]
+fn packets_a_step_leaves_alone_stay_bytes() {
+	let version = |name: &str, protocol: i32, x: &str, tag: &str, arms: &str| {
+		format!(
+			r#"package({name}) {{
+	@!protocol [{protocol}]
+	{NATIVES}
+	def_native(keyed) {{ repr(rust::default) {{ codec(bytes) {{ output("crate::Marks"); }}; }}; }};
+	output() {{ repr(rust::default) {{ codec(bytes) {{ namespace(login::toClient); namespace(play::toClient); }}; }}; }};
+	def(entity) => container {{ field(id) => i32; field(x) => {x}; }};
+	def(holder) => container {{ field(inner) => entity; }};
+	namespace(login) {{ namespace(toClient) {{ def(packet) => union(Tag: {tag}) {{ variant(key, match: 0) => u8; }}; }}; }};
+	namespace(play) {{ namespace(toClient) {{ def(packet) => union(Tag: varint) {{ {arms} }}; }}; }};
+}};
+"#
+		)
+	};
+	let rules = r#"
+		updated(entity) { converted(x, up: f64(./x), down: i32(./x)); };
+		namespace(play) { namespace(toClient) { updated(packet) {
+			added(extra, down: drop);
+			renamed(bell, to: chime);
+			converted(swapped, up: custom(swap), down: custom(swap));
+			hooked(beep, down: custom(quiet));
+		}; }; };
+	"#;
+	let schema = format!(
+		"@!deduplicate true\n{}{}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {rules} }}; }}; }};\n",
+		version(
+			"v1",
+			1,
+			"i32",
+			"u8",
+			"variant(move, match: 0) => entity;
+			variant(ping, match: 1) => u8;
+			variant(pong, match: 2) => u8;
+			variant(empty, match: 3);
+			variant(inside, match: 4) => holder;
+			variant(marked, match: 5) => keyed;
+			variant(bell, match: 6) => u8;
+			variant(swapped, match: 7) => u8;
+			variant(beep, match: 8) => u8;
+			default;",
+		),
+		version(
+			"v2",
+			2,
+			"f64",
+			"varint",
+			"variant(move, match: 0) => entity;
+			variant(extra, match: 1) => u8;
+			variant(ping, match: 2) => u8;
+			variant(pong, match: 3) => u8;
+			variant(empty, match: 4);
+			variant(inside, match: 5) => holder;
+			variant(marked, match: 6) => keyed;
+			variant(chime, match: 9) => u8;
+			variant(swapped, match: 7) => u8;
+			variant(beep, match: 8) => u8;
+			default;",
+		),
+	);
+	let out = compile(&schema).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	let part = |from: &str, to: &str| {
+		let start = convert.find(from).unwrap();
+		&convert[start..start + convert[start..].find(to).unwrap()]
+	};
+	insta::assert_snapshot!(format!(
+		"{}{}",
+		part("pub fn passed", "pub fn step"),
+		part("fn numbering", "pub struct Wire")
+	));
+}
+
+#[test]
 fn chunks_convert_their_palettes() {
 	let version = |v: &str, protocol: i32, padded: bool, format: &str, cells: u32, bits: u32| {
 		format!(

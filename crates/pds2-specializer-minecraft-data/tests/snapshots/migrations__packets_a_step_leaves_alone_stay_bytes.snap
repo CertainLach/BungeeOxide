@@ -1,0 +1,40 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "format!(\"{}{}\", part(\"pub fn passed\", \"pub fn step\"),\npart(\"fn numbering\", \"pub struct Wire\"))"
+---
+pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i64)] {
+	match (root, from, to) {
+		(Root::LoginToClient, Version::V1, Version::V2) => &[(0, 0, 0)],
+		(Root::LoginToClient, Version::V2, Version::V1) => &[(0, 0, 0)],
+		(Root::PlayToClient, Version::V1, Version::V2) => &[(1, 3, 2), (6, 6, 9), (8, 8, 8)],
+		(Root::PlayToClient, Version::V2, Version::V1) => &[(2, 4, 1), (9, 9, 6)],
+		_ => &[],
+	}
+}
+
+fn numbering(root: Root, version: Version) -> Option<usize> {
+	match (root, version) {
+		(Root::LoginToClient, Version::V1) => Some(1),
+		_ => Some(0),
+	}
+}
+
+fn read_number(numbering: usize, input: &mut crate::pds::Input) -> Option<i64> {
+	match numbering {
+		0 => ::mc::varint::deserialize(input).ok().map(|n| n as i64),
+		1 => ::mc::u8::deserialize(input).ok().map(|n| n as i64),
+		_ => None,
+	}
+}
+
+fn write_number(
+	numbering: usize,
+	number: i64,
+	out: &mut crate::pds::Output,
+) -> crate::pds::convert::Result<()> {
+	match numbering {
+		0 => encoded(::mc::varint::serialize(&(number as ::mc::Varint), out)),
+		1 => encoded(::mc::u8::serialize(&(number as ::mc::U8), out)),
+		_ => misplaced(),
+	}
+}
