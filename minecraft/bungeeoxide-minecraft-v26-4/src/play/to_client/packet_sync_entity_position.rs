@@ -6,18 +6,18 @@ use crate::pds::{Input, Output};
 pub struct PacketSyncEntityPosition {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
 	pub anon: super::PacketSyncEntityPositionAnon,
-	pub yaw: ::bungeeoxide_minecraft_root::F32,
-	pub pitch: ::bungeeoxide_minecraft_root::F32,
-	pub head_yaw: ::bungeeoxide_minecraft_root::F32,
+	pub yaw: ::bungeeoxide_minecraft_root::F32be,
+	pub pitch: ::bungeeoxide_minecraft_root::F32be,
+	pub head_yaw: ::bungeeoxide_minecraft_root::F32be,
 	pub on_ground: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_sync_entity_position_anon::serialize_bytes(&_0.anon, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.head_yaw, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.head_yaw, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
 	Ok(())
 }
@@ -26,9 +26,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(15)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_ANON = super::packet_sync_entity_position_anon::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_headYaw = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_headYaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
@@ -43,9 +43,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
 		+ super::packet_sync_entity_position_anon::size_of_bytes(&_0.anon)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.head_yaw)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.head_yaw)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)
 }
 

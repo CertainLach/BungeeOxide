@@ -4,10 +4,10 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentBlocksAttacksDamageReductionsValue<'i> {
-	pub horizontal_blocking_angle: ::bungeeoxide_minecraft_root::F32,
+	pub horizontal_blocking_angle: ::bungeeoxide_minecraft_root::F32be,
 	pub r#type: ::bungeeoxide_minecraft_v1_20_5::view::IdSetOption<'i>,
-	pub base: ::bungeeoxide_minecraft_root::F32,
-	pub factor: ::bungeeoxide_minecraft_root::F32,
+	pub base: ::bungeeoxide_minecraft_root::F32be,
+	pub factor: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn view<'i>(_0: &'i super::super::SlotComponentBlocksAttacksDamageReductionsValue) -> Ty<'i> {
@@ -29,19 +29,19 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentBlocksAttacksDamageR
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.horizontal_blocking_angle, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.horizontal_blocking_angle, output)?;
 	::bungeeoxide_minecraft_v1_20_5::view::id_set_option::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.base, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.factor, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.base, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.factor, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(13)?;
-	let f_horizontalBlockingAngle = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_horizontalBlockingAngle = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_type = ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::deserialize_bytes(input)?;
-	let f_base = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_factor = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_base = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_factor = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		horizontal_blocking_angle: f_horizontalBlockingAngle,
 		r#type: f_type,
@@ -51,10 +51,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.horizontal_blocking_angle)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.horizontal_blocking_angle)
 		+ ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.base)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.factor)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.base)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.factor)
 }
 
 pub use self::{

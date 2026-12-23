@@ -10,15 +10,12 @@
 + login::toServer::packet
 + login::toServer::packet_encryption_begin
 + login::toServer::packet_login_start
-+ restBuffer
 + status::toClient::packet
 + status::toClient::packet_ping
 + status::toClient::packet_server_info
 + status::toServer::packet
 + status::toServer::packet_ping
 + status::toServer::packet_ping_start
-+ u32
-+ u64
 - play::toClient::packet_encryption_begin
 - play::toClient::packet_flying
 - play::toClient::packet_look
@@ -31,7 +28,6 @@
 - play::toServer::packet_login
 - play::toServer::packet_respawn
 - play::toServer::packet_set_protocol
-- string16
 ~ LegacyBlockId [Other]
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]

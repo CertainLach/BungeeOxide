@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketLogin {
-	pub entity_id: ::bungeeoxide_minecraft_root::I32,
+	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 	pub is_hardcore: ::bungeeoxide_minecraft_root::Bool,
 	pub world_names: Vec<String>,
 	pub max_players: ::bungeeoxide_minecraft_root::Varint,
@@ -19,7 +19,7 @@ pub struct PacketLogin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_hardcore, output)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
 		&_0.world_names,
@@ -39,7 +39,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(31)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_isHardcore = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_worldNames =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
@@ -69,7 +69,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_hardcore)
 		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.world_names)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_players)

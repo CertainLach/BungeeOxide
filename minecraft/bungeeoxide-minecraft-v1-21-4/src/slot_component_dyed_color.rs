@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentDyedColor {
-	pub color: ::bungeeoxide_minecraft_root::I32,
+	pub color: ::bungeeoxide_minecraft_root::I32be,
 	pub show_tooltip: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.color, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.color, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_tooltip, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_color = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_color = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_showTooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		color: f_color,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.color)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.color)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_tooltip)
 }
 

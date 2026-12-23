@@ -5,27 +5,27 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketWorldParticles {
 	pub long_distance: ::bungeeoxide_minecraft_root::Bool,
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
-	pub offset_x: ::bungeeoxide_minecraft_root::F32,
-	pub offset_y: ::bungeeoxide_minecraft_root::F32,
-	pub offset_z: ::bungeeoxide_minecraft_root::F32,
-	pub velocity_offset: ::bungeeoxide_minecraft_root::F32,
-	pub amount: ::bungeeoxide_minecraft_root::I32,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
+	pub offset_x: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_y: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_z: ::bungeeoxide_minecraft_root::F32be,
+	pub velocity_offset: ::bungeeoxide_minecraft_root::F32be,
+	pub amount: ::bungeeoxide_minecraft_root::I32be,
 	pub particle: super::super::super::Particle,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.velocity_offset, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.amount, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.velocity_offset, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.amount, output)?;
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
 	Ok(())
 }
@@ -33,14 +33,14 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(46)?;
 	let f_longDistance = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_offsetX = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetY = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetZ = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_velocityOffset = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_amount = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_offsetX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_velocityOffset = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_amount = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_particle = super::super::super::particle::deserialize_bytes(input)?;
 	Ok(Ty {
 		long_distance: f_longDistance,
@@ -58,14 +58,14 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.long_distance)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.velocity_offset)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.amount)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.velocity_offset)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.amount)
 		+ super::super::super::particle::size_of_bytes(&_0.particle)
 }
 

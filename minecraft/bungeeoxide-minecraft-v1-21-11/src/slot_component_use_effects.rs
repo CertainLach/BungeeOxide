@@ -6,13 +6,13 @@ use crate::pds::{Input, Output};
 pub struct SlotComponentUseEffects {
 	pub can_sprint: ::bungeeoxide_minecraft_root::Bool,
 	pub interact_vibrations: ::bungeeoxide_minecraft_root::Bool,
-	pub speed_multiplier: ::bungeeoxide_minecraft_root::F32,
+	pub speed_multiplier: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_sprint, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.interact_vibrations, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.speed_multiplier, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed_multiplier, output)?;
 	Ok(())
 }
 
@@ -20,7 +20,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(6)?;
 	let f_can_sprint = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_interact_vibrations = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_speed_multiplier = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_speed_multiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		can_sprint: f_can_sprint,
 		interact_vibrations: f_interact_vibrations,
@@ -31,7 +31,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.can_sprint)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.interact_vibrations)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.speed_multiplier)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.speed_multiplier)
 }
 
 pub use self::{

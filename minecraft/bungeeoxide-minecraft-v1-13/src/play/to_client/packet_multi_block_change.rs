@@ -4,14 +4,14 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMultiBlockChange {
-	pub chunk_x: ::bungeeoxide_minecraft_root::I32,
-	pub chunk_z: ::bungeeoxide_minecraft_root::I32,
+	pub chunk_x: ::bungeeoxide_minecraft_root::I32be,
+	pub chunk_z: ::bungeeoxide_minecraft_root::I32be,
 	pub records: Vec<super::PacketMultiBlockChangeRecordsValue>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.chunk_x, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.chunk_z, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_x, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_z, output)?;
 	super::packet_multi_block_change_records_value_array_inline_varint::serialize_bytes(
 		&_0.records,
 		output,
@@ -21,8 +21,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_chunkX = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_chunkZ = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_chunkX = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_chunkZ = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_records = super::packet_multi_block_change_records_value_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -34,8 +34,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.chunk_x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.chunk_z)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_z)
 		+ super::packet_multi_block_change_records_value_array_inline_varint::size_of_bytes(&_0.records)
 }
 

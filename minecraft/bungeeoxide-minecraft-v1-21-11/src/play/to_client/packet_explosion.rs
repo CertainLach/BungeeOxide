@@ -5,8 +5,8 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketExplosion {
 	pub center: ::bungeeoxide_minecraft_v1_19_4::Vec3f64,
-	pub radius: ::bungeeoxide_minecraft_root::F32,
-	pub block_count: ::bungeeoxide_minecraft_root::I32,
+	pub radius: ::bungeeoxide_minecraft_root::F32be,
+	pub block_count: ::bungeeoxide_minecraft_root::I32be,
 	pub player_knockback: Option<::bungeeoxide_minecraft_v1_19_4::Vec3f64>,
 	pub explosion_particle: super::super::super::Particle,
 	pub sound: ::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder,
@@ -15,8 +15,8 @@ pub struct PacketExplosion {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.center, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.radius, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.block_count, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.radius, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.block_count, output)?;
 	::bungeeoxide_minecraft_v1_19_4::vec3f64_option::serialize_bytes(&_0.player_knockback, output)?;
 	super::super::super::particle::serialize_bytes(&_0.explosion_particle, output)?;
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
@@ -30,8 +30,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(36)?;
 	let f_center = ::bungeeoxide_minecraft_v1_19_4::vec3f64::deserialize_bytes(input)?;
-	let f_radius = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_blockCount = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_radius = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_blockCount = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_playerKnockback =
 		::bungeeoxide_minecraft_v1_19_4::vec3f64_option::deserialize_bytes(input)?;
 	let f_explosionParticle = super::super::super::particle::deserialize_bytes(input)?;
@@ -51,8 +51,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_19_4::vec3f64::size_of_bytes(&_0.center)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.radius)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.block_count)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.radius)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.block_count)
 		+ ::bungeeoxide_minecraft_v1_19_4::vec3f64_option::size_of_bytes(&_0.player_knockback)
 		+ super::super::super::particle::size_of_bytes(&_0.explosion_particle)
 		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&_0.sound)

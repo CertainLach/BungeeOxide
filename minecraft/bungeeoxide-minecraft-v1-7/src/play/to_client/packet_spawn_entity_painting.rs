@@ -7,14 +7,14 @@ pub struct PacketSpawnEntityPainting {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
 	pub title: String,
 	pub location: ::bungeeoxide_minecraft_v1_0_1::PositionIii,
-	pub direction: ::bungeeoxide_minecraft_root::I32,
+	pub direction: ::bungeeoxide_minecraft_root::I32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.title, output)?;
 	::bungeeoxide_minecraft_v1_0_1::position_iii::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.direction, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.direction, output)?;
 	Ok(())
 }
 
@@ -23,7 +23,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_iii::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_direction = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
 		title: f_title,
@@ -36,7 +36,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.title)
 		+ ::bungeeoxide_minecraft_v1_0_1::position_iii::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.direction)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.direction)
 }
 
 pub use self::{

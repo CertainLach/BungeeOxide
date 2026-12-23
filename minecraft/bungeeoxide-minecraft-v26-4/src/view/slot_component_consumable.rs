@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentConsumable<'i> {
-	pub consume_seconds: ::bungeeoxide_minecraft_root::F32,
+	pub consume_seconds: ::bungeeoxide_minecraft_root::F32be,
 	pub animation: super::super::SlotComponentConsumableAnimation,
 	pub sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 	pub makes_particles: ::bungeeoxide_minecraft_root::Bool,
@@ -32,7 +32,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentConsumable) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.consume_seconds, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.consume_seconds, output)?;
 	super::super::slot_component_consumable_animation::serialize_bytes(&_0.animation, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
 		&_0.sound,
@@ -48,7 +48,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(8)?;
-	let f_consume_seconds = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_consume_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_animation = super::super::slot_component_consumable_animation::deserialize_bytes(input)?;
 	let f_sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
@@ -66,7 +66,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.consume_seconds)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.consume_seconds)
 		+ super::super::slot_component_consumable_animation::size_of_bytes(&_0.animation)
 		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.makes_particles)

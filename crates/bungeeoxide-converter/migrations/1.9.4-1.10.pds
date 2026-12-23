@@ -11,11 +11,11 @@ namespace(play) {
 		};
 
 		updated(packet_named_sound_effect) {
-			converted(pitch, up: f32(./pitch) / 63.0, down: u8(./pitch * 63.0));
+			converted(pitch, up: f32be(./pitch) / 63.0, down: u8(./pitch * 63.0));
 		};
 
 		updated(packet_sound_effect) {
-			converted(pitch, up: f32(./pitch) / 63.0, down: u8(./pitch * 63.0));
+			converted(pitch, up: f32be(./pitch) / 63.0, down: u8(./pitch * 63.0));
 		};
 	};
 

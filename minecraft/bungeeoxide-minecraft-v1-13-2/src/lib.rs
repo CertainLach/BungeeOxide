@@ -21,10 +21,6 @@ mod pds_native {
 		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
 		pds_u32be, pds_u64be, pds_void,
 	};
-	pub use pds_bytes_runtime::natives::{
-		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
-		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
-	};
 }
 
 pub mod entity_metadata;
@@ -42,7 +38,7 @@ pub mod particle_data_v11;
 pub mod play;
 pub mod registry;
 pub mod slot;
-pub mod slot_array_inline_i16;
+pub mod slot_array_inline_i16be;
 pub mod slot_array_inline_varint;
 pub mod slot_option;
 pub mod slot_true;
@@ -67,7 +63,7 @@ pub use self::particle_data::ParticleData;
 pub use self::particle_data_v11::ParticleDataV11;
 pub use self::position::Ty as Position;
 pub use self::slot::Slot;
-pub use self::slot_array_inline_i16::Ty as SlotArrayInlineI16;
+pub use self::slot_array_inline_i16be::Ty as SlotArrayInlineI16be;
 pub use self::slot_array_inline_varint::Ty as SlotArrayInlineVarint;
 pub use self::slot_option::Ty as SlotOption;
 pub use self::slot_true::SlotTrue;

@@ -8,8 +8,8 @@ pub enum Packet<'i> {
 	CustomPayload(::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::PacketCustomPayload<'i>),
 	Disconnect(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
 	FinishConfiguration(::bungeeoxide_minecraft_v1_20_2::configuration::to_client::PacketFinishConfiguration),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
-	Ping(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
+	Ping(::bungeeoxide_minecraft_root::I32be),
 	ResetChat(::bungeeoxide_minecraft_v1_20_5::configuration::to_client::PacketResetChat),
 	RegistryData(::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::PacketRegistryData<'i>),
 	RemoveResourcePack(::bungeeoxide_minecraft_root::UuidOption),
@@ -248,8 +248,8 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::FinishConfiguration(__v) => {
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
-		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
+		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::ResetChat(__v) => {
 			::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::serialize_bytes(__v, output)
 		}
@@ -319,8 +319,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 				input,
 			)?,
 		)),
-		4_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		4_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
+		5_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		6_i32 => Ok(Ty::ResetChat(
 			::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::deserialize_bytes(
 				input,
@@ -400,8 +400,8 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::FinishConfiguration(__v) => {
 				::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
+			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::ResetChat(__v) => {
 				::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::size_of_bytes(__v)
 			}

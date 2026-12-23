@@ -29,7 +29,7 @@ pub enum Particle {
 	Enchant,
 	EndRod,
 	BlockMarker(::bungeeoxide_minecraft_v1_13::BlockState),
-	EntityEffect(::bungeeoxide_minecraft_root::I32),
+	EntityEffect(::bungeeoxide_minecraft_root::I32be),
 	ExplosionEmitter,
 	Explosion,
 	Gust,
@@ -46,7 +46,7 @@ pub enum Particle {
 	CherryLeaves,
 	PaleOakLeaves,
 	SculkSoul,
-	SculkCharge(::bungeeoxide_minecraft_root::F32),
+	SculkCharge(::bungeeoxide_minecraft_root::F32be),
 	SculkChargePop,
 	SoulFireFlame,
 	Soul,
@@ -391,7 +391,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::BlockMarker(__v) => {
 			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
 		}
-		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::ExplosionEmitter => Ok(()),
 		Ty::Explosion => Ok(()),
 		Ty::Gust => Ok(()),
@@ -410,7 +410,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::CherryLeaves => Ok(()),
 		Ty::PaleOakLeaves => Ok(()),
 		Ty::SculkSoul => Ok(()),
-		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::SculkChargePop => Ok(()),
 		Ty::SoulFireFlame => Ok(()),
 		Ty::Soul => Ok(()),
@@ -523,7 +523,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
 		)),
 		20_i32 => {
-			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
+			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
 		}
 		21_i32 => Ok(Ty::ExplosionEmitter),
 		22_i32 => Ok(Ty::Explosion),
@@ -543,7 +543,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		33_i32 => Ok(Ty::CherryLeaves),
 		34_i32 => Ok(Ty::PaleOakLeaves),
 		35_i32 => Ok(Ty::SculkSoul),
-		36_i32 => Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		36_i32 => {
+			Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
+		}
 		37_i32 => Ok(Ty::SculkChargePop),
 		38_i32 => Ok(Ty::SoulFireFlame),
 		39_i32 => Ok(Ty::Soul),
@@ -647,7 +649,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Enchant => 0,
 			Ty::EndRod => 0,
 			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::ExplosionEmitter => 0,
 			Ty::Explosion => 0,
 			Ty::Gust => 0,
@@ -664,7 +666,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::CherryLeaves => 0,
 			Ty::PaleOakLeaves => 0,
 			Ty::SculkSoul => 0,
-			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::SculkChargePop => 0,
 			Ty::SoulFireFlame => 0,
 			Ty::Soul => 0,

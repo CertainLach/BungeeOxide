@@ -15,7 +15,7 @@ pub enum Packet {
 	CloseWindow(::bungeeoxide_minecraft_root::U8),
 	CustomPayload(::bungeeoxide_minecraft_v1_8::play::to_server::PacketCustomPayload),
 	UseEntity(::bungeeoxide_minecraft_v1_9::play::to_server::PacketUseEntity),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
 	Flying(::bungeeoxide_minecraft_root::Bool),
 	Position(::bungeeoxide_minecraft_v1_8::play::to_server::PacketPosition),
 	PositionLook(::bungeeoxide_minecraft_v1_8::play::to_server::PacketPositionLook),
@@ -30,7 +30,7 @@ pub enum Packet {
 	CraftingBookData(::bungeeoxide_minecraft_v1_12::play::to_server::PacketCraftingBookData),
 	ResourcePackReceive(::bungeeoxide_minecraft_root::Varint),
 	AdvancementTab(::bungeeoxide_minecraft_v1_12::play::to_server::PacketAdvancementTab),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	SetCreativeSlot(::bungeeoxide_minecraft_v1_8::play::to_server::PacketSetCreativeSlot),
 	UpdateSign(::bungeeoxide_minecraft_v1_8::play::to_server::PacketUpdateSign),
 	ArmAnimation(::bungeeoxide_minecraft_root::Varint),
@@ -150,7 +150,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::UseEntity(__v) => {
 			::bungeeoxide_minecraft_v1_9::play::to_server::packet_use_entity::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
 		Ty::Position(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::serialize_bytes(__v, output)
@@ -191,7 +191,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::AdvancementTab(__v) => {
 			::bungeeoxide_minecraft_v1_12::play::to_server::packet_advancement_tab::serialize_bytes(__v, output)
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::SetCreativeSlot(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::serialize_bytes(__v, output)
 		}
@@ -242,7 +242,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		10_i32 => Ok(Ty::UseEntity(
 			::bungeeoxide_minecraft_v1_9::play::to_server::packet_use_entity::deserialize_bytes(input)?,
 		)),
-		11_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
+		11_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
 		12_i32 => Ok(Ty::Flying(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?)),
 		13_i32 => Ok(Ty::Position(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::deserialize_bytes(input)?,
@@ -290,7 +290,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v1_12::play::to_server::packet_advancement_tab::deserialize_bytes(input)?,
 		)),
 		26_i32 => {
-			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?))
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
 		}
 		27_i32 => Ok(Ty::SetCreativeSlot(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::deserialize_bytes(
@@ -342,7 +342,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::UseEntity(__v) => {
 				::bungeeoxide_minecraft_v1_9::play::to_server::packet_use_entity::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
 			Ty::Position(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::size_of_bytes(__v)
@@ -383,7 +383,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::AdvancementTab(__v) => {
 				::bungeeoxide_minecraft_v1_12::play::to_server::packet_advancement_tab::size_of_bytes(__v)
 			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::SetCreativeSlot(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::size_of_bytes(__v)
 			}

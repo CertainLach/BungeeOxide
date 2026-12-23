@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentUseCooldown {
-	pub seconds: ::bungeeoxide_minecraft_root::F32,
+	pub seconds: ::bungeeoxide_minecraft_root::F32be,
 	pub cooldown_group: Option<String>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.seconds, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.seconds, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.cooldown_group, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_seconds = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_cooldownGroup = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		seconds: f_seconds,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.seconds)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.seconds)
 		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.cooldown_group)
 }
 

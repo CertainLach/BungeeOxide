@@ -4,10 +4,10 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketInitializeWorldBorder {
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
-	pub old_diameter: ::bungeeoxide_minecraft_root::F64,
-	pub new_diameter: ::bungeeoxide_minecraft_root::F64,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
+	pub old_diameter: ::bungeeoxide_minecraft_root::F64be,
+	pub new_diameter: ::bungeeoxide_minecraft_root::F64be,
 	pub speed: ::bungeeoxide_minecraft_root::Varlong,
 	pub portal_teleport_boundary: ::bungeeoxide_minecraft_root::Varint,
 	pub warning_blocks: ::bungeeoxide_minecraft_root::Varint,
@@ -15,10 +15,10 @@ pub struct PacketInitializeWorldBorder {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.old_diameter, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.new_diameter, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_diameter, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_diameter, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_teleport_boundary, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.warning_blocks, output)?;
@@ -28,10 +28,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(36)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_oldDiameter = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_newDiameter = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_oldDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_newDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
 	let f_portalTeleportBoundary = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_warningBlocks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
@@ -49,10 +49,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.old_diameter)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.new_diameter)
+	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_diameter)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_diameter)
 		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_teleport_boundary)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.warning_blocks)

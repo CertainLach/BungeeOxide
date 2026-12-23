@@ -7,10 +7,10 @@ pub struct PacketUpdateLight {
 	pub chunk_x: ::bungeeoxide_minecraft_root::Varint,
 	pub chunk_z: ::bungeeoxide_minecraft_root::Varint,
 	pub trust_edges: ::bungeeoxide_minecraft_root::Bool,
-	pub sky_light_mask: Vec<::bungeeoxide_minecraft_root::I64>,
-	pub block_light_mask: Vec<::bungeeoxide_minecraft_root::I64>,
-	pub empty_sky_light_mask: Vec<::bungeeoxide_minecraft_root::I64>,
-	pub empty_block_light_mask: Vec<::bungeeoxide_minecraft_root::I64>,
+	pub sky_light_mask: Vec<::bungeeoxide_minecraft_root::I64be>,
+	pub block_light_mask: Vec<::bungeeoxide_minecraft_root::I64be>,
+	pub empty_sky_light_mask: Vec<::bungeeoxide_minecraft_root::I64be>,
+	pub empty_block_light_mask: Vec<::bungeeoxide_minecraft_root::I64be>,
 	pub sky_light: Vec<Vec<::bungeeoxide_minecraft_root::U8>>,
 	pub block_light: Vec<Vec<::bungeeoxide_minecraft_root::U8>>,
 }
@@ -19,19 +19,19 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_x, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.trust_edges, output)?;
-	::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(
 		&_0.sky_light_mask,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(
 		&_0.block_light_mask,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(
 		&_0.empty_sky_light_mask,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(
 		&_0.empty_block_light_mask,
 		output,
 	)?;
@@ -52,13 +52,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_chunkZ = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_trustEdges = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_skyLightMask =
-		::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
 	let f_blockLightMask =
-		::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
 	let f_emptySkyLightMask =
-		::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
 	let f_emptyBlockLightMask =
-		::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
 	let f_skyLight = ::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -82,10 +82,12 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.chunk_x)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.chunk_z)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.trust_edges)
-		+ ::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(&_0.sky_light_mask)
-		+ ::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(&_0.block_light_mask)
-		+ ::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(&_0.empty_sky_light_mask)
-		+ ::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(&_0.empty_block_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.sky_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.block_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.empty_sky_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(
+			&_0.empty_block_light_mask,
+		)
 		+ ::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::size_of_bytes(
 			&_0.sky_light,
 		)

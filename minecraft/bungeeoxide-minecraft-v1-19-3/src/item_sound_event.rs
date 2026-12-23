@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemSoundEvent {
 	pub sound_name: String,
-	pub fixed_range: Option<::bungeeoxide_minecraft_root::F32>,
+	pub fixed_range: Option<::bungeeoxide_minecraft_root::F32be>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.sound_name, output)?;
-	::bungeeoxide_minecraft_root::f32_option::serialize_bytes(&_0.fixed_range, output)?;
+	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.fixed_range, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
 	let f_soundName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_fixedRange = ::bungeeoxide_minecraft_root::f32_option::deserialize_bytes(input)?;
+	let f_fixedRange = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		sound_name: f_soundName,
 		fixed_range: f_fixedRange,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.sound_name)
-		+ ::bungeeoxide_minecraft_root::f32_option::size_of_bytes(&_0.fixed_range)
+		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&_0.fixed_range)
 }
 
 pub use self::{

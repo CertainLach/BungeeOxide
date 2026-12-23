@@ -5,8 +5,8 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketChatCommandSigned<'i> {
 	pub command: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
-	pub timestamp: ::bungeeoxide_minecraft_root::I64,
-	pub salt: ::bungeeoxide_minecraft_root::I64,
+	pub timestamp: ::bungeeoxide_minecraft_root::I64be,
+	pub salt: ::bungeeoxide_minecraft_root::I64be,
 	pub argument_signatures: super::PacketChatCommandSignedArgumentSignaturesValueArrayInlineVarint<'i>,
 	pub message_count: ::bungeeoxide_minecraft_root::Varint,
 	pub acknowledged: ::bungeeoxide_minecraft_root::view::buffer::Sized<'i>,
@@ -27,8 +27,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketChatC
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.command, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.salt, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
 	super::packet_chat_command_signed_argument_signatures_value_array_inline_varint::serialize_bytes(
 		&_0.argument_signatures,
 		output,
@@ -46,8 +46,8 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(20)?;
 	let f_command = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_argumentSignatures = super::packet_chat_command_signed_argument_signatures_value_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -70,8 +70,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.command)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.salt)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
 		+ super::packet_chat_command_signed_argument_signatures_value_array_inline_varint::size_of_bytes(
 			&_0.argument_signatures,
 		)

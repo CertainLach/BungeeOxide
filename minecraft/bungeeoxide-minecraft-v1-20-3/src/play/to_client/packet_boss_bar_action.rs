@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketBossBarAction {
 	V0(super::PacketBossBarActionV0),
-	V2(::bungeeoxide_minecraft_root::F32),
+	V2(::bungeeoxide_minecraft_root::F32be),
 	V3(::bungeeoxide_minecraft_root::AnonymousNbt),
 	V4(super::PacketBossBarActionV4),
 	V5(::bungeeoxide_minecraft_root::U8),
@@ -38,7 +38,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V0(__v) => super::packet_boss_bar_action_v0::serialize_bytes(__v, output),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::V3(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output),
 		Ty::V4(__v) => super::packet_boss_bar_action_v4::serialize_bytes(__v, output),
 		Ty::V5(__v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(__v, output),
@@ -50,7 +50,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::V0(super::packet_boss_bar_action_v0::deserialize_bytes(input)?)),
-		2_i32 => Ok(Ty::V2(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		2_i32 => Ok(Ty::V2(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
 		3_i32 => Ok(Ty::V3(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?)),
 		4_i32 => Ok(Ty::V4(super::packet_boss_bar_action_v4::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::V5(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?)),
@@ -62,7 +62,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::V0(__v) => super::packet_boss_bar_action_v0::size_of_bytes(__v),
-			Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::V3(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
 			Ty::V4(__v) => super::packet_boss_bar_action_v4::size_of_bytes(__v),
 			Ty::V5(__v) => ::bungeeoxide_minecraft_root::u8::size_of_bytes(__v),

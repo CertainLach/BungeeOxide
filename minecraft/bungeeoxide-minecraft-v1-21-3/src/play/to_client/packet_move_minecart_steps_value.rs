@@ -8,7 +8,7 @@ pub struct PacketMoveMinecartStepsValue {
 	pub movement: ::bungeeoxide_minecraft_v1_19_4::Vec3f64,
 	pub yaw: ::bungeeoxide_minecraft_root::I8,
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
-	pub weight: ::bungeeoxide_minecraft_root::F32,
+	pub weight: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -16,7 +16,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.movement, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.weight, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.weight, output)?;
 	Ok(())
 }
 
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_movement = ::bungeeoxide_minecraft_v1_19_4::vec3f64::deserialize_bytes(input)?;
 	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_weight = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_weight = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		position: f_position,
 		movement: f_movement,
@@ -41,7 +41,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_v1_19_4::vec3f64::size_of_bytes(&_0.movement)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.weight)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.weight)
 }
 
 pub use self::{

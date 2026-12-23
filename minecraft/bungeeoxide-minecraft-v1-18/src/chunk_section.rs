@@ -4,13 +4,13 @@ use crate::pds::{Input, Output, plain_output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChunkSection {
-	pub block_count: ::bungeeoxide_minecraft_root::I16,
+	pub block_count: ::bungeeoxide_minecraft_root::I16be,
 	pub states: super::ChunkSectionStates,
 	pub biomes: super::ChunkBiomes,
 }
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	plain_output(::bungeeoxide_minecraft_root::i16::serialize_bytes)(&_0.block_count, output)?;
+	plain_output(::bungeeoxide_minecraft_root::i16be::serialize_bytes)(&_0.block_count, output)?;
 	plain_output(super::chunk_section_states::serialize_bytes)(&_0.states, output)?;
 	super::chunk_biomes::serialize_bytes(&_0.biomes, output)?;
 	Ok(())
@@ -18,7 +18,7 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_blockCount = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_blockCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_states = super::chunk_section_states::deserialize_bytes(input)?;
 	let f_biomes = super::chunk_biomes::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -29,7 +29,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.block_count)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.block_count)
 		+ super::chunk_section_states::size_of_bytes(&_0.states)
 		+ super::chunk_biomes::size_of_bytes(&_0.biomes, context)
 }

@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Packet {
 	PingStart(super::PacketPingStart),
-	Ping(::bungeeoxide_minecraft_root::I64),
+	Ping(::bungeeoxide_minecraft_root::I64be),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
@@ -29,7 +29,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::PingStart(__v) => super::packet_ping_start::serialize_bytes(__v, output),
-		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -38,7 +38,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::PingStart(super::packet_ping_start::deserialize_bytes(input)?)),
-		1_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
+		1_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
 	}
 }
@@ -47,7 +47,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::PingStart(__v) => super::packet_ping_start::size_of_bytes(__v),
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::Default(_) => 0,
 		}
 }

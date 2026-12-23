@@ -4,16 +4,16 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct EntityMetadataPaintingVariant {
-	pub width: ::bungeeoxide_minecraft_root::I32,
-	pub height: ::bungeeoxide_minecraft_root::I32,
+	pub width: ::bungeeoxide_minecraft_root::I32be,
+	pub height: ::bungeeoxide_minecraft_root::I32be,
 	pub asset_id: String,
 	pub title: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 	pub author: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.width, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.height, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.width, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.height, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.title, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.author, output)?;
@@ -22,8 +22,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_width = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_height = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_width = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_height = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_assetId = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_title = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	let f_author = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
@@ -37,8 +37,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.width)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.height)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.width)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.height)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.asset_id)
 		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.title)
 		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.author)

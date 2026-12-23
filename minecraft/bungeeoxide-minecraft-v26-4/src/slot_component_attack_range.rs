@@ -4,32 +4,32 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentAttackRange {
-	pub min_range: ::bungeeoxide_minecraft_root::F32,
-	pub max_range: ::bungeeoxide_minecraft_root::F32,
-	pub min_creative_range: ::bungeeoxide_minecraft_root::F32,
-	pub max_creative_range: ::bungeeoxide_minecraft_root::F32,
-	pub hitbox_margin: ::bungeeoxide_minecraft_root::F32,
-	pub mob_factor: ::bungeeoxide_minecraft_root::F32,
+	pub min_range: ::bungeeoxide_minecraft_root::F32be,
+	pub max_range: ::bungeeoxide_minecraft_root::F32be,
+	pub min_creative_range: ::bungeeoxide_minecraft_root::F32be,
+	pub max_creative_range: ::bungeeoxide_minecraft_root::F32be,
+	pub hitbox_margin: ::bungeeoxide_minecraft_root::F32be,
+	pub mob_factor: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.min_range, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.max_range, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.min_creative_range, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.max_creative_range, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.hitbox_margin, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.mob_factor, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_range, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_range, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_creative_range, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_creative_range, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.hitbox_margin, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.mob_factor, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(24)?;
-	let f_minRange = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_maxRange = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_minCreativeRange = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_maxCreativeRange = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_hitboxMargin = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_mobFactor = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_minRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_maxRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_minCreativeRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_maxCreativeRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_hitboxMargin = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_mobFactor = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		min_range: f_minRange,
 		max_range: f_maxRange,
@@ -41,12 +41,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.min_range)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.max_range)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.min_creative_range)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.max_creative_range)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.hitbox_margin)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.mob_factor)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_range)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_range)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_creative_range)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_creative_range)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.hitbox_margin)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.mob_factor)
 }
 
 pub use self::{

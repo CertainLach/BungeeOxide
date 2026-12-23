@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketWorldBorderV1 {
-	pub old_radius: ::bungeeoxide_minecraft_root::F64,
-	pub new_radius: ::bungeeoxide_minecraft_root::F64,
+	pub old_radius: ::bungeeoxide_minecraft_root::F64be,
+	pub new_radius: ::bungeeoxide_minecraft_root::F64be,
 	pub speed: ::bungeeoxide_minecraft_root::Varlong,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.old_radius, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.new_radius, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_radius, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_radius, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_old_radius = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_new_radius = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_old_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_new_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
 	Ok(Ty {
 		old_radius: f_old_radius,
@@ -29,8 +29,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.old_radius)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.new_radius)
+	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_radius)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_radius)
 		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
 }
 

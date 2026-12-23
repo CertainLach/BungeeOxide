@@ -27,7 +27,7 @@ pub enum EntityMetadataEntryValue {
 	SnifferState(::bungeeoxide_minecraft_root::Varint),
 	ArmadilloState(::bungeeoxide_minecraft_root::Varint),
 	Vector3(::bungeeoxide_minecraft_v1_19_4::Vec3f),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	Quaternion(::bungeeoxide_minecraft_v1_19_4::Vec4f),
 	String(String),
 	Component(::bungeeoxide_minecraft_root::AnonymousNbt),
@@ -158,7 +158,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
 		}
 		Ty::Vector3(__v) => ::bungeeoxide_minecraft_v1_19_4::vec3f::serialize_bytes(__v, output),
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::Quaternion(__v) => ::bungeeoxide_minecraft_v1_19_4::vec4f::serialize_bytes(__v, output),
 		Ty::String(__v) => {
 			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
@@ -251,7 +251,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		29_i32 => Ok(Ty::Vector3(
 			plain(::bungeeoxide_minecraft_v1_19_4::vec3f::deserialize_bytes)(input)?,
 		)),
-		3_i32 => Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => {
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		}
 		30_i32 => Ok(Ty::Quaternion(
 			plain(::bungeeoxide_minecraft_v1_19_4::vec4f::deserialize_bytes)(input)?,
 		)),
@@ -319,7 +321,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::SnifferState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::ArmadilloState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::Vector3(__v) => ::bungeeoxide_minecraft_v1_19_4::vec3f::size_of_bytes(__v),
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::Quaternion(__v) => ::bungeeoxide_minecraft_v1_19_4::vec4f::size_of_bytes(__v),
 			Ty::String(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 			Ty::Component(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),

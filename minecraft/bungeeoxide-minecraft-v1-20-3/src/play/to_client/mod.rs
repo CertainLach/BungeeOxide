@@ -243,11 +243,11 @@ pub use self::packet_world_border_warning_reach::Ty as PacketWorldBorderWarningR
 pub use self::packet_world_event::Ty as PacketWorldEvent;
 pub use self::packet_world_particles::PacketWorldParticles;
 pub use ::bungeeoxide_minecraft_root::bool as packet_clear_titles;
-pub use ::bungeeoxide_minecraft_root::f64 as packet_world_border_size;
+pub use ::bungeeoxide_minecraft_root::f64be as packet_world_border_size;
 pub use ::bungeeoxide_minecraft_root::i8 as packet_held_item_slot;
-pub use ::bungeeoxide_minecraft_root::i32 as packet_ping;
-pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
-pub use ::bungeeoxide_minecraft_root::i64 as packet_ping_response;
+pub use ::bungeeoxide_minecraft_root::i32be as packet_ping;
+pub use ::bungeeoxide_minecraft_root::i64be as packet_keep_alive;
+pub use ::bungeeoxide_minecraft_root::i64be as packet_ping_response;
 pub use ::bungeeoxide_minecraft_root::u8 as packet_close_window;
 pub use ::bungeeoxide_minecraft_root::uuid_array_inline_varint as packet_player_remove;
 pub use ::bungeeoxide_minecraft_root::varint as packet_acknowledge_player_digging;

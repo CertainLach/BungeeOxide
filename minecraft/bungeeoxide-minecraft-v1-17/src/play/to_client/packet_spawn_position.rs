@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSpawnPosition {
 	pub location: ::bungeeoxide_minecraft_v1_14::Position,
-	pub angle: ::bungeeoxide_minecraft_root::F32,
+	pub angle: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.angle, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.angle, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
 	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_angle = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_angle = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		location: f_location,
 		angle: f_angle,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.angle)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.angle)
 }
 
 pub use self::{

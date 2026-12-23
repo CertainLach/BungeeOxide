@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum CommandNodeExtraNodeDataV2PropertiesBrigadierLongMax {
-	V1(::bungeeoxide_minecraft_root::I64),
+	V1(::bungeeoxide_minecraft_root::I64be),
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
@@ -31,7 +31,7 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -39,14 +39,14 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.flags_max_present;
 	match *__tag {
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
+		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 		Ty::Default(_) => 0,
 	}
 }

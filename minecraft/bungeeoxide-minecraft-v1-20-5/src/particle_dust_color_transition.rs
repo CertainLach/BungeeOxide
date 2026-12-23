@@ -4,35 +4,35 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ParticleDustColorTransition {
-	pub from_red: ::bungeeoxide_minecraft_root::F32,
-	pub from_green: ::bungeeoxide_minecraft_root::F32,
-	pub from_blue: ::bungeeoxide_minecraft_root::F32,
-	pub scale: ::bungeeoxide_minecraft_root::F32,
-	pub to_red: ::bungeeoxide_minecraft_root::F32,
-	pub to_green: ::bungeeoxide_minecraft_root::F32,
-	pub to_blue: ::bungeeoxide_minecraft_root::F32,
+	pub from_red: ::bungeeoxide_minecraft_root::F32be,
+	pub from_green: ::bungeeoxide_minecraft_root::F32be,
+	pub from_blue: ::bungeeoxide_minecraft_root::F32be,
+	pub scale: ::bungeeoxide_minecraft_root::F32be,
+	pub to_red: ::bungeeoxide_minecraft_root::F32be,
+	pub to_green: ::bungeeoxide_minecraft_root::F32be,
+	pub to_blue: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.from_red, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.from_green, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.from_blue, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.scale, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.to_red, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.to_green, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.to_blue, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_red, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_green, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_blue, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scale, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_red, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_green, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_blue, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(28)?;
-	let f_fromRed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_fromGreen = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_fromBlue = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_scale = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_toRed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_toGreen = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_toBlue = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_fromRed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_fromGreen = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_fromBlue = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_scale = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_toRed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_toGreen = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_toBlue = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		from_red: f_fromRed,
 		from_green: f_fromGreen,
@@ -45,13 +45,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.from_red)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.from_green)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.from_blue)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.scale)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.to_red)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.to_green)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.to_blue)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_red)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_green)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_blue)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.scale)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_red)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_green)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_blue)
 }
 
 pub use self::{

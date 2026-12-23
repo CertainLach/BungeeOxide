@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketSpawnEntityObjectData {
 	V0,
-	Default(::bungeeoxide_minecraft_root::I32, super::PacketSpawnEntityObjectDataDefault),
+	Default(::bungeeoxide_minecraft_root::I32be, super::PacketSpawnEntityObjectDataDefault),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -15,7 +15,7 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32 {
+pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
 	match _0 {
 		Ty::V0 => 0_i32,
 		Ty::Default(__t, _) => *__t,
@@ -23,7 +23,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&virtual_tag(_0), output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V0 => Ok(()),
 		Ty::Default(_, __v) => {
@@ -34,7 +34,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	match ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)? {
+	match ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::V0),
 		__tagv => Ok(Ty::Default(
 			__tagv,
@@ -46,7 +46,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&virtual_tag(_0))
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::V0 => 0,
 			Ty::Default(_, __v) => {

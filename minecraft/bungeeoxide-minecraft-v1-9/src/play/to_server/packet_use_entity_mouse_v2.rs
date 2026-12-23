@@ -4,25 +4,25 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketUseEntityMouseV2 {
-	pub x: ::bungeeoxide_minecraft_root::F32,
-	pub y: ::bungeeoxide_minecraft_root::F32,
-	pub z: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::F32be,
+	pub y: ::bungeeoxide_minecraft_root::F32be,
+	pub z: ::bungeeoxide_minecraft_root::F32be,
 	pub hand: ::bungeeoxide_minecraft_root::Varint,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		x: f_x,
@@ -33,9 +33,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.z)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
 }
 

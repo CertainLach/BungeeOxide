@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSetCreativeSlot<'i> {
-	pub slot: ::bungeeoxide_minecraft_root::I16,
+	pub slot: ::bungeeoxide_minecraft_root::I16be,
 	pub item: super::super::super::UntrustedSlot<'i>,
 }
 
@@ -23,14 +23,14 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_server::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.slot, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	super::super::super::untrusted_slot::serialize_bytes(&_0.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = super::super::super::untrusted_slot::deserialize_bytes(input)?;
 	Ok(Ty {
 		slot: f_slot,
@@ -39,7 +39,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.slot)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
 		+ super::super::super::untrusted_slot::size_of_bytes(&_0.item)
 }
 

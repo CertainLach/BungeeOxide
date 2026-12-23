@@ -5,22 +5,22 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct KineticWeaponCondition {
 	pub max_duration_ticks: ::bungeeoxide_minecraft_root::Varint,
-	pub min_speed: ::bungeeoxide_minecraft_root::F32,
-	pub min_relative_speed: ::bungeeoxide_minecraft_root::F32,
+	pub min_speed: ::bungeeoxide_minecraft_root::F32be,
+	pub min_relative_speed: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.max_duration_ticks, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.min_speed, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.min_relative_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_relative_speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
 	let f_maxDurationTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_minSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_minRelativeSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_minSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_minRelativeSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		max_duration_ticks: f_maxDurationTicks,
 		min_speed: f_minSpeed,
@@ -30,8 +30,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_duration_ticks)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.min_speed)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.min_relative_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_relative_speed)
 }
 
 pub use self::{

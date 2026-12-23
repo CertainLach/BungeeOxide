@@ -11,12 +11,12 @@ pub struct PacketBlockChange {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::I16 as ::bungeeoxide_minecraft_root::U16 {
+	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::I16be as ::bungeeoxide_minecraft_root::U16be {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
 	::bungeeoxide_minecraft_v1_0_1::position_ibi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(
-		&(_0.block.id as ::bungeeoxide_minecraft_root::I16),
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(
+		&(_0.block.id as ::bungeeoxide_minecraft_root::I16be),
 		output,
 	)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.block.metadata, output)?;
@@ -26,13 +26,13 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
 	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_ibi::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_type = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_metadata = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_block = ::bungeeoxide_minecraft_v1_0_1::LegacyBlock {
-		id: f_type as ::bungeeoxide_minecraft_root::U16,
+		id: f_type as ::bungeeoxide_minecraft_root::U16be,
 		metadata: f_metadata,
 	};
-	if f_type != f_block.id as ::bungeeoxide_minecraft_root::I16 {
+	if f_type != f_block.id as ::bungeeoxide_minecraft_root::I16be {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
 	if f_metadata != f_block.metadata {
@@ -46,8 +46,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_0_1::position_ibi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(
-			&(_0.block.id as ::bungeeoxide_minecraft_root::I16),
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(
+			&(_0.block.id as ::bungeeoxide_minecraft_root::I16be),
 		)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.block.metadata)
 }

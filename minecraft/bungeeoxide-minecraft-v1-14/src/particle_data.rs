@@ -3,7 +3,7 @@
 use crate::pds::{Input, Output};
 
 pub struct Args<'a> {
-	pub compare_to: &'a ::bungeeoxide_minecraft_root::I32,
+	pub compare_to: &'a ::bungeeoxide_minecraft_root::I32be,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -12,7 +12,7 @@ pub enum ParticleData {
 	V23(::bungeeoxide_minecraft_root::Varint),
 	V3(::bungeeoxide_minecraft_root::Varint),
 	V32(::bungeeoxide_minecraft_v1_13_2::Slot),
-	Default(::bungeeoxide_minecraft_root::I32),
+	Default(::bungeeoxide_minecraft_root::I32be),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -25,7 +25,7 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32) {
+pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32be) {
 	debug_assert!(
 		match _0 {
 			Ty::V14(_) => *__tag == 14_i32,

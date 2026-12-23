@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketChatPreview {
-	pub query: ::bungeeoxide_minecraft_root::I32,
+	pub query: ::bungeeoxide_minecraft_root::I32be,
 	pub message: String,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.query, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.query, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_query = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_query = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		query: f_query,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.query)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.query)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
 }
 

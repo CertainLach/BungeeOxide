@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketLogin {
-	pub protocol_version: ::bungeeoxide_minecraft_root::I32,
+	pub protocol_version: ::bungeeoxide_minecraft_root::I32be,
 	pub username: ::bungeeoxide_minecraft_root::String16,
 	pub level_type: ::bungeeoxide_minecraft_root::String16,
-	pub game_mode: ::bungeeoxide_minecraft_root::I32,
-	pub dimension: ::bungeeoxide_minecraft_root::I32,
+	pub game_mode: ::bungeeoxide_minecraft_root::I32be,
+	pub dimension: ::bungeeoxide_minecraft_root::I32be,
 	pub difficulty: ::bungeeoxide_minecraft_root::U8,
 	pub world_height: ::bungeeoxide_minecraft_root::U8,
 	pub max_players: ::bungeeoxide_minecraft_root::U8,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.protocol_version, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.protocol_version, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.username, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.level_type, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.game_mode, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.dimension, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.game_mode, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.world_height, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.max_players, output)?;
@@ -28,11 +28,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(15)?;
-	let f_protocolVersion = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_protocolVersion = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_levelType = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_gameMode = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_dimension = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_worldHeight = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_maxPlayers = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
@@ -49,11 +49,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.protocol_version)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.protocol_version)
 		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.username)
 		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.level_type)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.game_mode)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.dimension)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.game_mode)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.dimension)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.world_height)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.max_players)

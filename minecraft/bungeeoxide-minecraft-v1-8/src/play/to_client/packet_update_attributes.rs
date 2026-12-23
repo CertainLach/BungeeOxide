@@ -10,7 +10,7 @@ pub struct PacketUpdateAttributes {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::packet_update_attributes_properties_value_array_inline_i32::serialize_bytes(
+	super::packet_update_attributes_properties_value_array_inline_i32be::serialize_bytes(
 		&_0.properties,
 		output,
 	)?;
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_properties = super::packet_update_attributes_properties_value_array_inline_i32::deserialize_bytes(
+	let f_properties = super::packet_update_attributes_properties_value_array_inline_i32be::deserialize_bytes(
 		input,
 	)?;
 	Ok(Ty {
@@ -31,7 +31,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::packet_update_attributes_properties_value_array_inline_i32::size_of_bytes(&_0.properties)
+		+ super::packet_update_attributes_properties_value_array_inline_i32be::size_of_bytes(
+			&_0.properties,
+		)
 }
 
 pub use self::{

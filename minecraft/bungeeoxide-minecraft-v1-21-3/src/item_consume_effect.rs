@@ -7,7 +7,7 @@ pub enum ItemConsumeEffect {
 	ApplyEffects(super::ItemConsumeEffectApplyEffects),
 	RemoveEffects(::bungeeoxide_minecraft_v1_20_5::IdSet),
 	ClearAllEffects,
-	TeleportRandomly(::bungeeoxide_minecraft_root::F32),
+	TeleportRandomly(::bungeeoxide_minecraft_root::F32be),
 	PlaySound(::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
@@ -45,7 +45,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		}
 		Ty::ClearAllEffects => Ok(()),
 		Ty::TeleportRandomly(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::PlaySound(__v) => {
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(__v, output)
@@ -65,7 +65,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		)),
 		2_i32 => Ok(Ty::ClearAllEffects),
 		3_i32 => Ok(Ty::TeleportRandomly(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		4_i32 => Ok(Ty::PlaySound(
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?,
@@ -80,7 +80,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::ApplyEffects(__v) => super::item_consume_effect_apply_effects::size_of_bytes(__v),
 			Ty::RemoveEffects(__v) => ::bungeeoxide_minecraft_v1_20_5::id_set::size_of_bytes(__v),
 			Ty::ClearAllEffects => 0,
-			Ty::TeleportRandomly(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::TeleportRandomly(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::PlaySound(__v) => {
 				::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(__v)
 			}

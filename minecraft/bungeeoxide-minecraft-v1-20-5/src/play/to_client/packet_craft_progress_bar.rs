@@ -5,22 +5,22 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketCraftProgressBar {
 	pub window_id: ::bungeeoxide_minecraft_root::U8,
-	pub property: ::bungeeoxide_minecraft_root::I16,
-	pub value: ::bungeeoxide_minecraft_root::I16,
+	pub property: ::bungeeoxide_minecraft_root::I16be,
+	pub value: ::bungeeoxide_minecraft_root::I16be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.property, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.property, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_property = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_property = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_value = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		window_id: f_windowId,
 		property: f_property,
@@ -30,8 +30,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.property)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.value)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.property)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.value)
 }
 
 pub use self::{

@@ -6,13 +6,13 @@ use crate::pds::{Input, Output};
 pub struct PacketPlayerInfo {
 	pub player_name: String,
 	pub online: ::bungeeoxide_minecraft_root::Bool,
-	pub ping: ::bungeeoxide_minecraft_root::I16,
+	pub ping: ::bungeeoxide_minecraft_root::I16be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.player_name, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.online, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.ping, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.ping, output)?;
 	Ok(())
 }
 
@@ -20,7 +20,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(4)?;
 	let f_playerName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_online = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_ping = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_ping = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		player_name: f_playerName,
 		online: f_online,
@@ -31,7 +31,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.player_name)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.online)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.ping)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.ping)
 }
 
 pub use self::{

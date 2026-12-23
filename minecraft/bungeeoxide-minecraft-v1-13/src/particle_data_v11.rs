@@ -4,26 +4,26 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ParticleDataV11 {
-	pub red: ::bungeeoxide_minecraft_root::F32,
-	pub green: ::bungeeoxide_minecraft_root::F32,
-	pub blue: ::bungeeoxide_minecraft_root::F32,
-	pub scale: ::bungeeoxide_minecraft_root::F32,
+	pub red: ::bungeeoxide_minecraft_root::F32be,
+	pub green: ::bungeeoxide_minecraft_root::F32be,
+	pub blue: ::bungeeoxide_minecraft_root::F32be,
+	pub scale: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.red, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.green, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.blue, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.scale, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.red, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.green, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.blue, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scale, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(16)?;
-	let f_red = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_green = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_blue = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_scale = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_red = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_green = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_blue = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_scale = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		red: f_red,
 		green: f_green,
@@ -33,10 +33,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.red)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.green)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.blue)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.scale)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.red)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.green)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.blue)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.scale)
 }
 
 pub use self::{

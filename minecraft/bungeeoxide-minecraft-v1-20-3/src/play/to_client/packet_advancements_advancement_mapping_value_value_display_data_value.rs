@@ -10,8 +10,8 @@ pub struct PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 	pub frame_type: ::bungeeoxide_minecraft_root::Varint,
 	pub flags: super::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueFlags,
 	pub background_texture: super::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroundTexture,
-	pub x_cord: ::bungeeoxide_minecraft_root::F32,
-	pub y_cord: ::bungeeoxide_minecraft_root::F32,
+	pub x_cord: ::bungeeoxide_minecraft_root::F32be,
+	pub y_cord: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -31,8 +31,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		&_0.background_texture,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x_cord, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y_cord, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x_cord, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y_cord, output)?;
 	Ok(())
 }
 
@@ -51,8 +51,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			flags_has_background_texture: &f_flags.has_background_texture,
 		},
 	)?;
-	let f_xCord = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_yCord = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_xCord = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_yCord = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		title: f_title,
 		description: f_description,
@@ -76,8 +76,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::size_of_bytes(
 			&_0.background_texture,
 		)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x_cord)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y_cord)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x_cord)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y_cord)
 }
 
 pub use self::{

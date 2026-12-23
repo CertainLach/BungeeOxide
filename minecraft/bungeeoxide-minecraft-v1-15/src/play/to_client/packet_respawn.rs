@@ -4,15 +4,15 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketRespawn {
-	pub dimension: ::bungeeoxide_minecraft_root::I32,
-	pub hashed_seed: ::bungeeoxide_minecraft_root::I64,
+	pub dimension: ::bungeeoxide_minecraft_root::I32be,
+	pub hashed_seed: ::bungeeoxide_minecraft_root::I64be,
 	pub gamemode: ::bungeeoxide_minecraft_root::U8,
 	pub level_type: String,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.hashed_seed, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.gamemode, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.level_type, output)?;
 	Ok(())
@@ -20,8 +20,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(14)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_dimension = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_gamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_levelType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -33,8 +33,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.hashed_seed)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.dimension)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.gamemode)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.level_type)
 }

@@ -7,15 +7,15 @@ pub struct PacketWorldParticles {
 	pub particle: super::super::super::Particle,
 	pub long_distance: ::bungeeoxide_minecraft_root::Bool,
 	pub always_show: ::bungeeoxide_minecraft_root::Bool,
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
-	pub offset_x: ::bungeeoxide_minecraft_root::F32,
-	pub offset_y: ::bungeeoxide_minecraft_root::F32,
-	pub offset_z: ::bungeeoxide_minecraft_root::F32,
-	pub x_max_speed: ::bungeeoxide_minecraft_root::F32,
-	pub y_max_speed: ::bungeeoxide_minecraft_root::F32,
-	pub z_max_speed: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
+	pub offset_x: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_y: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_z: ::bungeeoxide_minecraft_root::F32be,
+	pub x_max_speed: ::bungeeoxide_minecraft_root::F32be,
+	pub y_max_speed: ::bungeeoxide_minecraft_root::F32be,
+	pub z_max_speed: ::bungeeoxide_minecraft_root::F32be,
 	pub amount: ::bungeeoxide_minecraft_root::Varint,
 	pub randomization_type: super::PacketWorldParticlesRandomizationType,
 }
@@ -24,15 +24,15 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.always_show, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x_max_speed, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y_max_speed, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.z_max_speed, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x_max_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y_max_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z_max_speed, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.amount, output)?;
 	super::packet_world_particles_randomization_type::serialize_bytes(
 		&_0.randomization_type,
@@ -46,15 +46,15 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_particle = super::super::super::particle::deserialize_bytes(input)?;
 	let f_longDistance = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_alwaysShow = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_offsetX = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetY = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetZ = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_xMaxSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_yMaxSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_zMaxSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_offsetX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_xMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_yMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_zMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_amount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_randomizationType =
 		super::packet_world_particles_randomization_type::deserialize_bytes(input)?;
@@ -80,15 +80,15 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::super::super::particle::size_of_bytes(&_0.particle)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.long_distance)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.always_show)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x_max_speed)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y_max_speed)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.z_max_speed)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x_max_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y_max_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z_max_speed)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.amount)
 		+ super::packet_world_particles_randomization_type::size_of_bytes(&_0.randomization_type)
 }

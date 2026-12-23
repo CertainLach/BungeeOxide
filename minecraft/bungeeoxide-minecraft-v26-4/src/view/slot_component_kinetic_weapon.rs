@@ -9,8 +9,8 @@ pub struct SlotComponentKineticWeapon<'i> {
 	pub dismount_conditions: ::bungeeoxide_minecraft_v1_21_11::KineticWeaponConditionOption,
 	pub knockback_conditions: ::bungeeoxide_minecraft_v1_21_11::KineticWeaponConditionOption,
 	pub damage_conditions: ::bungeeoxide_minecraft_v1_21_11::KineticWeaponConditionOption,
-	pub forward_movement: ::bungeeoxide_minecraft_root::F32,
-	pub damage_multiplier: ::bungeeoxide_minecraft_root::F32,
+	pub forward_movement: ::bungeeoxide_minecraft_root::F32be,
+	pub damage_multiplier: ::bungeeoxide_minecraft_root::F32be,
 	pub sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 	pub hit_sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 }
@@ -44,8 +44,8 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		&_0.damage_conditions,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.forward_movement, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.damage_multiplier, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.forward_movement, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.damage_multiplier, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
 		&_0.sound,
 		output,
@@ -70,8 +70,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let f_damageConditions = ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(
 		input,
 	)?;
-	let f_forwardMovement = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_damageMultiplier = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_forwardMovement = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_damageMultiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
 	let f_hitSound =
@@ -101,8 +101,8 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 		+ ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::size_of_bytes(
 			&_0.damage_conditions,
 		)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.forward_movement)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.damage_multiplier)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.forward_movement)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.damage_multiplier)
 		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
 		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.hit_sound)
 }

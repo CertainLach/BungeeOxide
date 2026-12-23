@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketUpdateAttributesPropertiesValue {
 	pub key: ::bungeeoxide_minecraft_root::String16,
-	pub value: ::bungeeoxide_minecraft_root::F64,
+	pub value: ::bungeeoxide_minecraft_root::F64be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
 	let f_key = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	Ok(Ty {
 		key: f_key,
 		value: f_value,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.value)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
 }
 
 pub use self::{

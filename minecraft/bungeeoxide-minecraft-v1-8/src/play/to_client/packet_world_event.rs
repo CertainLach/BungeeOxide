@@ -4,25 +4,25 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketWorldEvent {
-	pub effect_id: ::bungeeoxide_minecraft_root::I32,
+	pub effect_id: ::bungeeoxide_minecraft_root::I32be,
 	pub location: super::super::super::Position,
-	pub data: ::bungeeoxide_minecraft_root::I32,
+	pub data: ::bungeeoxide_minecraft_root::I32be,
 	pub global: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.effect_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.effect_id, output)?;
 	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.data, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.data, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.global, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_effectId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_effectId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_data = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_global = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		effect_id: f_effectId,
@@ -33,9 +33,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.effect_id)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.effect_id)
 		+ super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.data)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.data)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.global)
 }
 

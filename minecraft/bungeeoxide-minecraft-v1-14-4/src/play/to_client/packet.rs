@@ -36,7 +36,7 @@ pub enum Packet {
 	UnloadChunk(::bungeeoxide_minecraft_v1_9::play::to_client::PacketUnloadChunk),
 	GameStateChange(::bungeeoxide_minecraft_v1_13::play::to_client::PacketGameStateChange),
 	OpenHorseWindow(::bungeeoxide_minecraft_v1_14::play::to_client::PacketOpenHorseWindow),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
 	MapChunk(::bungeeoxide_minecraft_v1_14::play::to_client::PacketMapChunk),
 	WorldEvent(::bungeeoxide_minecraft_v1_14::play::to_client::PacketWorldEvent),
 	WorldParticles(::bungeeoxide_minecraft_v1_14::play::to_client::PacketWorldParticles),
@@ -395,7 +395,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::OpenHorseWindow(__v) => {
 			::bungeeoxide_minecraft_v1_14::play::to_client::packet_open_horse_window::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::MapChunk(__v) => {
 			::bungeeoxide_minecraft_v1_14::play::to_client::packet_map_chunk::serialize_bytes(__v, output)
 		}
@@ -724,7 +724,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			)?,
 		)),
 		32_i32 => Ok(Ty::KeepAlive(
-			plain(::bungeeoxide_minecraft_root::i64::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_root::i64be::deserialize_bytes)(input)?,
 		)),
 		33_i32 => Ok(Ty::MapChunk(
 			plain(::bungeeoxide_minecraft_v1_14::play::to_client::packet_map_chunk::deserialize_bytes)(
@@ -1095,7 +1095,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::OpenHorseWindow(__v) => {
 				::bungeeoxide_minecraft_v1_14::play::to_client::packet_open_horse_window::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::MapChunk(__v) => {
 				::bungeeoxide_minecraft_v1_14::play::to_client::packet_map_chunk::size_of_bytes(__v)
 			}

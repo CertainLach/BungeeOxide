@@ -6,17 +6,17 @@ use crate::pds::{Input, Output};
 pub struct PacketTileEntityData {
 	pub location: ::bungeeoxide_minecraft_v1_0_1::PositionIsi,
 	pub action: ::bungeeoxide_minecraft_root::U8,
-	pub custom1: ::bungeeoxide_minecraft_root::I32,
-	pub custom2: ::bungeeoxide_minecraft_root::I32,
-	pub custom3: ::bungeeoxide_minecraft_root::I32,
+	pub custom1: ::bungeeoxide_minecraft_root::I32be,
+	pub custom2: ::bungeeoxide_minecraft_root::I32be,
+	pub custom3: ::bungeeoxide_minecraft_root::I32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.custom1, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.custom2, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.custom3, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom1, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom2, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom3, output)?;
 	Ok(())
 }
 
@@ -24,9 +24,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(23)?;
 	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_isi::deserialize_bytes(input)?;
 	let f_action = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_custom1 = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_custom2 = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_custom3 = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_custom1 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_custom2 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_custom3 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		location: f_location,
 		action: f_action,
@@ -39,9 +39,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_0_1::position_isi::size_of_bytes(&_0.location)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.custom1)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.custom2)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.custom3)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom1)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom2)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom3)
 }
 
 pub use self::{

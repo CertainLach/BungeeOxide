@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub struct PacketRespawn {
 	pub dimension: String,
 	pub world_name: String,
-	pub hashed_seed: ::bungeeoxide_minecraft_root::I64,
+	pub hashed_seed: ::bungeeoxide_minecraft_root::I64be,
 	pub gamemode: ::bungeeoxide_minecraft_root::I8,
 	pub previous_gamemode: ::bungeeoxide_minecraft_root::U8,
 	pub is_debug: ::bungeeoxide_minecraft_root::Bool,
@@ -18,7 +18,7 @@ pub struct PacketRespawn {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_name, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.hashed_seed, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.gamemode, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.previous_gamemode, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_debug, output)?;
@@ -32,7 +32,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(16)?;
 	let f_dimension = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_worldName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_gamemode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_previousGamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_isDebug = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -55,7 +55,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.dimension)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_name)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.hashed_seed)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.gamemode)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.previous_gamemode)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_debug)

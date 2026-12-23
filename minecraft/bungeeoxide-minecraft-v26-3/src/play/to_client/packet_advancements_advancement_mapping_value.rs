@@ -6,15 +6,15 @@ use crate::pds::{Input, Output};
 pub struct PacketAdvancementsAdvancementMappingValue {
 	pub key: String,
 	pub value: super::PacketAdvancementsAdvancementMappingValueValue,
-	pub x: ::bungeeoxide_minecraft_root::F32,
-	pub y: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::F32be,
+	pub y: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
 	super::packet_advancements_advancement_mapping_value_value::serialize_bytes(&_0.value, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
 	Ok(())
 }
 
@@ -23,8 +23,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_value =
 		super::packet_advancements_advancement_mapping_value_value::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		key: f_key,
 		value: f_value,
@@ -36,8 +36,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.key)
 		+ super::packet_advancements_advancement_mapping_value_value::size_of_bytes(&_0.value)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
 }
 
 pub use self::{

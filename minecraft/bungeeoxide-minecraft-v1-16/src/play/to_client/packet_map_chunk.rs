@@ -4,8 +4,8 @@ use crate::pds::{Backing, Input, Output, plain, plain_with};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMapChunk {
-	pub x: ::bungeeoxide_minecraft_root::I32,
-	pub z: ::bungeeoxide_minecraft_root::I32,
+	pub x: ::bungeeoxide_minecraft_root::I32be,
+	pub z: ::bungeeoxide_minecraft_root::I32be,
 	// groundUp - virtual field
 	pub ignore_old_data: ::bungeeoxide_minecraft_root::Bool,
 	pub bit_map: ::bungeeoxide_minecraft_root::Varint,
@@ -16,8 +16,8 @@ pub struct PacketMapChunk {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(
 		&super::packet_map_chunk_biomes::virtual_tag(&_0.biomes),
 		output,
@@ -36,8 +36,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(12)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
+	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
+	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_groundUp = plain(::bungeeoxide_minecraft_root::bool::deserialize_bytes)(input)?;
 	let f_ignoreOldData = plain(::bungeeoxide_minecraft_root::bool::deserialize_bytes)(input)?;
 	let f_bitMap = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
@@ -68,8 +68,8 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(
 			&super::packet_map_chunk_biomes::virtual_tag(&_0.biomes),
 		)

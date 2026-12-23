@@ -13,7 +13,7 @@ pub enum Packet {
 	PositionLook(super::PacketPositionLook),
 	BlockDig(super::PacketBlockDig),
 	BlockPlace(super::PacketBlockPlace),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	ArmAnimation(super::PacketArmAnimation),
 	EntityAction(super::PacketEntityAction),
 	SteerVehicle(super::PacketSteerVehicle),
@@ -111,7 +111,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::PositionLook(__v) => super::packet_position_look::serialize_bytes(__v, output),
 		Ty::BlockDig(__v) => super::packet_block_dig::serialize_bytes(__v, output),
 		Ty::BlockPlace(__v) => super::packet_block_place::serialize_bytes(__v, output),
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::ArmAnimation(__v) => super::packet_arm_animation::serialize_bytes(__v, output),
 		Ty::EntityAction(__v) => super::packet_entity_action::serialize_bytes(__v, output),
 		Ty::SteerVehicle(__v) => super::packet_steer_vehicle::serialize_bytes(__v, output),
@@ -158,7 +158,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		6_i32 => Ok(Ty::PositionLook(super::packet_position_look::deserialize_bytes(input)?)),
 		7_i32 => Ok(Ty::BlockDig(super::packet_block_dig::deserialize_bytes(input)?)),
 		8_i32 => Ok(Ty::BlockPlace(super::packet_block_place::deserialize_bytes(input)?)),
-		9_i32 => Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?)),
+		9_i32 => {
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
+		}
 		10_i32 => Ok(Ty::ArmAnimation(super::packet_arm_animation::deserialize_bytes(input)?)),
 		11_i32 => Ok(Ty::EntityAction(super::packet_entity_action::deserialize_bytes(input)?)),
 		12_i32 => Ok(Ty::SteerVehicle(super::packet_steer_vehicle::deserialize_bytes(input)?)),
@@ -203,7 +205,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::PositionLook(__v) => super::packet_position_look::size_of_bytes(__v),
 			Ty::BlockDig(__v) => super::packet_block_dig::size_of_bytes(__v),
 			Ty::BlockPlace(__v) => super::packet_block_place::size_of_bytes(__v),
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::ArmAnimation(__v) => super::packet_arm_animation::size_of_bytes(__v),
 			Ty::EntityAction(__v) => super::packet_entity_action::size_of_bytes(__v),
 			Ty::SteerVehicle(__v) => super::packet_steer_vehicle::size_of_bytes(__v),

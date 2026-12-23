@@ -48,14 +48,14 @@ fn pack(_0: &Ty) -> u64 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::u32::serialize_bytes(
-		&(pack(_0) as ::bungeeoxide_minecraft_root::U32),
+	::bungeeoxide_minecraft_root::u32be::serialize_bytes(
+		&(pack(_0) as ::bungeeoxide_minecraft_root::U32be),
 		output,
 	)
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let acc = ::bungeeoxide_minecraft_root::u32::deserialize_bytes(input)? as u64;
+	let acc = ::bungeeoxide_minecraft_root::u32be::deserialize_bytes(input)? as u64;
 	Ok(Ty {
 		x: acc & 0x1 != 0,
 		y: acc & 0x2 != 0,
@@ -70,7 +70,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u32::size_of_bytes(&(pack(_0) as ::bungeeoxide_minecraft_root::U32))
+	::bungeeoxide_minecraft_root::u32be::size_of_bytes(&(pack(_0) as ::bungeeoxide_minecraft_root::U32be))
 }
 
 pub use self::{

@@ -5,8 +5,8 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct RespawnData<'i> {
 	pub global_pos: super::GlobalPos<'i>,
-	pub yaw: ::bungeeoxide_minecraft_root::F32,
-	pub pitch: ::bungeeoxide_minecraft_root::F32,
+	pub yaw: ::bungeeoxide_minecraft_root::F32be,
+	pub pitch: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn view<'i>(_0: &'i super::super::RespawnData) -> Ty<'i> {
@@ -19,16 +19,16 @@ pub fn view<'i>(_0: &'i super::super::RespawnData) -> Ty<'i> {
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::global_pos::serialize_bytes(&_0.global_pos, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(17)?;
 	let f_globalPos = super::global_pos::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		global_pos: f_globalPos,
 		yaw: f_yaw,
@@ -38,8 +38,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	super::global_pos::size_of_bytes(&_0.global_pos)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.pitch)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
 }
 
 pub use self::{

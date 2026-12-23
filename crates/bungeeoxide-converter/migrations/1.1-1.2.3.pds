@@ -35,12 +35,12 @@ namespace(play) {
 		};
 
 		updated(packet_login) {
-			converted(dimension, up: i32(./dimension), down: custom(prenetty_login_dimension_1_1));
+			converted(dimension, up: i32be(./dimension), down: custom(prenetty_login_dimension_1_1));
 			removed(seed, down: 0);
 		};
 
 		updated(packet_respawn) {
-			converted(dimension, up: i32(./dimension), down: custom(prenetty_respawn_dimension_1_1));
+			converted(dimension, up: i32be(./dimension), down: custom(prenetty_respawn_dimension_1_1));
 			removed(seed, down: 0);
 		};
 

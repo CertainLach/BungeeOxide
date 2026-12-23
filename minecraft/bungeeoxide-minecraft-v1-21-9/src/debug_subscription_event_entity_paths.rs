@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct DebugSubscriptionEventEntityPaths {
 	pub path: super::Path,
-	pub max_node_distance: ::bungeeoxide_minecraft_root::F32,
+	pub max_node_distance: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::path::serialize_bytes(&_0.path, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.max_node_distance, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_node_distance, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(21)?;
 	let f_path = super::path::deserialize_bytes(input)?;
-	let f_maxNodeDistance = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_maxNodeDistance = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		path: f_path,
 		max_node_distance: f_maxNodeDistance,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::path::size_of_bytes(&_0.path)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.max_node_distance)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_node_distance)
 }
 
 pub use self::{

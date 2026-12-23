@@ -4,28 +4,28 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketPosition {
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub stance: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub stance: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
 	pub on_ground: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.stance, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.stance, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(33)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_stance = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_stance = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		x: f_x,
@@ -37,10 +37,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.stance)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
+	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.stance)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)
 }
 

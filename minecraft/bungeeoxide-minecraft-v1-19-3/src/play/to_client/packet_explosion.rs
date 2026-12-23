@@ -4,43 +4,43 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketExplosion {
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
-	pub radius: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
+	pub radius: ::bungeeoxide_minecraft_root::F32be,
 	pub affected_block_offsets: Vec<super::PacketExplosionAffectedBlockOffsetsValue>,
-	pub player_motion_x: ::bungeeoxide_minecraft_root::F32,
-	pub player_motion_y: ::bungeeoxide_minecraft_root::F32,
-	pub player_motion_z: ::bungeeoxide_minecraft_root::F32,
+	pub player_motion_x: ::bungeeoxide_minecraft_root::F32be,
+	pub player_motion_y: ::bungeeoxide_minecraft_root::F32be,
+	pub player_motion_z: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.radius, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.radius, output)?;
 	super::packet_explosion_affected_block_offsets_value_array_inline_varint::serialize_bytes(
 		&_0.affected_block_offsets,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.player_motion_x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.player_motion_y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.player_motion_z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_z, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(41)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_radius = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_radius = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_affectedBlockOffsets = super::packet_explosion_affected_block_offsets_value_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
-	let f_playerMotionX = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_playerMotionY = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_playerMotionZ = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_playerMotionX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_playerMotionY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_playerMotionZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		x: f_x,
 		y: f_y,
@@ -54,16 +54,16 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.radius)
+	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.radius)
 		+ super::packet_explosion_affected_block_offsets_value_array_inline_varint::size_of_bytes(
 			&_0.affected_block_offsets,
 		)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.player_motion_x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.player_motion_y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.player_motion_z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_z)
 }
 
 pub use self::{

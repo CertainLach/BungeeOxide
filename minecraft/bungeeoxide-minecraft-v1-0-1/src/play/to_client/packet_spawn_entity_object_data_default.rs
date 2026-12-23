@@ -4,23 +4,23 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSpawnEntityObjectDataDefault {
-	pub velocity_x: ::bungeeoxide_minecraft_root::I16,
-	pub velocity_y: ::bungeeoxide_minecraft_root::I16,
-	pub velocity_z: ::bungeeoxide_minecraft_root::I16,
+	pub velocity_x: ::bungeeoxide_minecraft_root::I16be,
+	pub velocity_y: ::bungeeoxide_minecraft_root::I16be,
+	pub velocity_z: ::bungeeoxide_minecraft_root::I16be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.velocity_x, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.velocity_y, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.velocity_z, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_x, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_y, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_z, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_velocityX = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_velocityY = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_velocityZ = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_velocityX = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_velocityY = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_velocityZ = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		velocity_x: f_velocityX,
 		velocity_y: f_velocityY,
@@ -29,9 +29,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.velocity_x)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.velocity_y)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.velocity_z)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_x)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_y)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_z)
 }
 
 pub use self::{

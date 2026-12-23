@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketWorldBorder {
-	V0(::bungeeoxide_minecraft_root::F64),
+	V0(::bungeeoxide_minecraft_root::F64be),
 	V1(super::PacketWorldBorderV1),
 	V2(super::PacketWorldBorderV2),
 	V3(super::PacketWorldBorderV3),
@@ -40,7 +40,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
-		Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64::serialize_bytes(__v, output),
+		Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64be::serialize_bytes(__v, output),
 		Ty::V1(__v) => super::packet_world_border_v1::serialize_bytes(__v, output),
 		Ty::V2(__v) => super::packet_world_border_v2::serialize_bytes(__v, output),
 		Ty::V3(__v) => super::packet_world_border_v3::serialize_bytes(__v, output),
@@ -53,7 +53,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0(::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?)),
+		0_i32 => Ok(Ty::V0(::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?)),
 		1_i32 => Ok(Ty::V1(super::packet_world_border_v1::deserialize_bytes(input)?)),
 		2_i32 => Ok(Ty::V2(super::packet_world_border_v2::deserialize_bytes(input)?)),
 		3_i32 => Ok(Ty::V3(super::packet_world_border_v3::deserialize_bytes(input)?)),
@@ -66,7 +66,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
-			Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64::size_of_bytes(__v),
+			Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64be::size_of_bytes(__v),
 			Ty::V1(__v) => super::packet_world_border_v1::size_of_bytes(__v),
 			Ty::V2(__v) => super::packet_world_border_v2::size_of_bytes(__v),
 			Ty::V3(__v) => super::packet_world_border_v3::size_of_bytes(__v),

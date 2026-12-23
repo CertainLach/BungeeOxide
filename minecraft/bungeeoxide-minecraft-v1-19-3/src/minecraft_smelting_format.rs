@@ -8,7 +8,7 @@ pub struct MinecraftSmeltingFormat {
 	pub category: ::bungeeoxide_minecraft_root::Varint,
 	pub ingredient: Vec<::bungeeoxide_minecraft_v1_13_2::Slot>,
 	pub result: ::bungeeoxide_minecraft_v1_13_2::Slot,
-	pub experience: ::bungeeoxide_minecraft_root::F32,
+	pub experience: ::bungeeoxide_minecraft_root::F32be,
 	pub cook_time: ::bungeeoxide_minecraft_root::Varint,
 }
 
@@ -20,7 +20,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.result, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.experience, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cook_time, output)?;
 	Ok(())
 }
@@ -32,7 +32,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_ingredient =
 		::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::deserialize_bytes(input)?;
 	let f_result = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
-	let f_experience = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_experience = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_cookTime = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		group: f_group,
@@ -49,7 +49,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.category)
 		+ ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::size_of_bytes(&_0.ingredient)
 		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.result)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.experience)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.cook_time)
 }
 

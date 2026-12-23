@@ -5,22 +5,22 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketAbilities {
 	pub flags: ::bungeeoxide_minecraft_root::I8,
-	pub flying_speed: ::bungeeoxide_minecraft_root::F32,
-	pub walking_speed: ::bungeeoxide_minecraft_root::F32,
+	pub flying_speed: ::bungeeoxide_minecraft_root::F32be,
+	pub walking_speed: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.flags, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.flying_speed, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.walking_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.flying_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.walking_speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
 	let f_flags = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_flyingSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_walkingSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_flyingSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_walkingSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		flags: f_flags,
 		flying_speed: f_flyingSpeed,
@@ -30,8 +30,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.flying_speed)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.walking_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.flying_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.walking_speed)
 }
 
 pub use self::{

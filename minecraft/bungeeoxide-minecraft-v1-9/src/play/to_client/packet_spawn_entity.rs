@@ -7,12 +7,12 @@ pub struct PacketSpawnEntity {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
 	pub object_uuid: ::bungeeoxide_minecraft_root::Uuid,
 	pub r#type: ::bungeeoxide_minecraft_root::I8,
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
 	pub yaw: ::bungeeoxide_minecraft_root::I8,
-	pub object_data: ::bungeeoxide_minecraft_root::I32,
+	pub object_data: ::bungeeoxide_minecraft_root::I32be,
 	pub velocity: ::bungeeoxide_minecraft_v1_0_1::Vec3i16,
 }
 
@@ -20,12 +20,12 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.object_uuid, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.object_data, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.object_data, output)?;
 	::bungeeoxide_minecraft_v1_0_1::vec3i16::serialize_bytes(&_0.velocity, output)?;
 	Ok(())
 }
@@ -35,12 +35,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_objectUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_type = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_objectData = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_objectData = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_velocity = ::bungeeoxide_minecraft_v1_0_1::vec3i16::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
@@ -60,12 +60,12 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.object_uuid)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.object_data)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.object_data)
 		+ ::bungeeoxide_minecraft_v1_0_1::vec3i16::size_of_bytes(&_0.velocity)
 }
 

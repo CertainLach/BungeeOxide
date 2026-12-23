@@ -43,7 +43,7 @@ pub enum Packet {
 	OpenHorseWindow(super::PacketOpenHorseWindow),
 	HurtAnimation(::bungeeoxide_minecraft_v1_19_4::play::to_client::PacketHurtAnimation),
 	InitializeWorldBorder(::bungeeoxide_minecraft_v1_19_4::play::to_client::PacketInitializeWorldBorder),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
 	MapChunk(::bungeeoxide_minecraft_v1_20_2::play::to_client::PacketMapChunk),
 	WorldEvent(::bungeeoxide_minecraft_v1_14::play::to_client::PacketWorldEvent),
 	WorldParticles(super::PacketWorldParticles),
@@ -59,8 +59,8 @@ pub enum Packet {
 	OpenBook(::bungeeoxide_minecraft_root::Varint),
 	OpenWindow(::bungeeoxide_minecraft_v1_20_3::play::to_client::PacketOpenWindow),
 	OpenSignEntity(::bungeeoxide_minecraft_v1_20::play::to_client::PacketOpenSignEntity),
-	Ping(::bungeeoxide_minecraft_root::I32),
-	PingResponse(::bungeeoxide_minecraft_root::I64),
+	Ping(::bungeeoxide_minecraft_root::I32be),
+	PingResponse(::bungeeoxide_minecraft_root::I64be),
 	CraftRecipeResponse(super::PacketCraftRecipeResponse),
 	Abilities(::bungeeoxide_minecraft_v1_6_1::play::to_client::PacketAbilities),
 	PlayerChat(::bungeeoxide_minecraft_v1_21_1::play::to_client::PacketPlayerChat),
@@ -88,7 +88,7 @@ pub enum Packet {
 	ActionBar(::bungeeoxide_minecraft_root::AnonymousNbt),
 	WorldBorderCenter(::bungeeoxide_minecraft_v1_17::play::to_client::PacketWorldBorderCenter),
 	WorldBorderLerpSize(::bungeeoxide_minecraft_v1_19_4::play::to_client::PacketWorldBorderLerpSize),
-	WorldBorderSize(::bungeeoxide_minecraft_root::F64),
+	WorldBorderSize(::bungeeoxide_minecraft_root::F64be),
 	WorldBorderWarningDelay(::bungeeoxide_minecraft_root::Varint),
 	WorldBorderWarningReach(::bungeeoxide_minecraft_root::Varint),
 	Camera(::bungeeoxide_minecraft_root::Varint),
@@ -527,7 +527,7 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 			plain_output(::bungeeoxide_minecraft_v1_19_4::play::to_client::packet_initialize_world_border::serialize_bytes)(__v, output)
 		}
 		Ty::KeepAlive(__v) => {
-			plain_output(::bungeeoxide_minecraft_root::i64::serialize_bytes)(__v, output)
+			plain_output(::bungeeoxide_minecraft_root::i64be::serialize_bytes)(__v, output)
 		}
 		Ty::MapChunk(__v) => {
 			::bungeeoxide_minecraft_v1_20_2::play::to_client::packet_map_chunk::serialize_bytes(__v, output)
@@ -571,10 +571,10 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 			plain_output(::bungeeoxide_minecraft_v1_20::play::to_client::packet_open_sign_entity::serialize_bytes)(__v, output)
 		}
 		Ty::Ping(__v) => {
-			plain_output(::bungeeoxide_minecraft_root::i32::serialize_bytes)(__v, output)
+			plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(__v, output)
 		}
 		Ty::PingResponse(__v) => {
-			plain_output(::bungeeoxide_minecraft_root::i64::serialize_bytes)(__v, output)
+			plain_output(::bungeeoxide_minecraft_root::i64be::serialize_bytes)(__v, output)
 		}
 		Ty::CraftRecipeResponse(__v) => {
 			plain_output(super::packet_craft_recipe_response::serialize_bytes)(__v, output)
@@ -654,7 +654,7 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 			plain_output(::bungeeoxide_minecraft_v1_19_4::play::to_client::packet_world_border_lerp_size::serialize_bytes)(__v, output)
 		}
 		Ty::WorldBorderSize(__v) => {
-			plain_output(::bungeeoxide_minecraft_root::f64::serialize_bytes)(__v, output)
+			plain_output(::bungeeoxide_minecraft_root::f64be::serialize_bytes)(__v, output)
 		}
 		Ty::WorldBorderWarningDelay(__v) => {
 			plain_output(::bungeeoxide_minecraft_root::varint::serialize_bytes)(__v, output)
@@ -957,7 +957,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			)?,
 		)),
 		39_i32 => Ok(Ty::KeepAlive(
-			plain(::bungeeoxide_minecraft_root::i64::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_root::i64be::deserialize_bytes)(input)?,
 		)),
 		40_i32 => Ok(Ty::MapChunk(
 			::bungeeoxide_minecraft_v1_20_2::play::to_client::packet_map_chunk::deserialize_bytes(input)?,
@@ -1018,9 +1018,11 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 				input,
 			)?,
 		)),
-		55_i32 => Ok(Ty::Ping(plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?)),
+		55_i32 => {
+			Ok(Ty::Ping(plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?))
+		}
 		56_i32 => Ok(Ty::PingResponse(
-			plain(::bungeeoxide_minecraft_root::i64::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_root::i64be::deserialize_bytes)(input)?,
 		)),
 		57_i32 => Ok(Ty::CraftRecipeResponse(
 			plain(super::packet_craft_recipe_response::deserialize_bytes)(input)?,
@@ -1124,7 +1126,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			)?,
 		)),
 		84_i32 => Ok(Ty::WorldBorderSize(
-			plain(::bungeeoxide_minecraft_root::f64::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?,
 		)),
 		85_i32 => Ok(Ty::WorldBorderWarningDelay(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
@@ -1414,7 +1416,7 @@ pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_n
 			Ty::InitializeWorldBorder(__v) => {
 				::bungeeoxide_minecraft_v1_19_4::play::to_client::packet_initialize_world_border::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::MapChunk(__v) => {
 				::bungeeoxide_minecraft_v1_20_2::play::to_client::packet_map_chunk::size_of_bytes(__v, context)
 			}
@@ -1450,8 +1452,8 @@ pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_n
 			Ty::OpenSignEntity(__v) => {
 				::bungeeoxide_minecraft_v1_20::play::to_client::packet_open_sign_entity::size_of_bytes(__v)
 			}
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
-			Ty::PingResponse(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+			Ty::PingResponse(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::CraftRecipeResponse(__v) => super::packet_craft_recipe_response::size_of_bytes(__v),
 			Ty::Abilities(__v) => {
 				::bungeeoxide_minecraft_v1_6_1::play::to_client::packet_abilities::size_of_bytes(__v)
@@ -1515,7 +1517,7 @@ pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_n
 			Ty::WorldBorderLerpSize(__v) => {
 				::bungeeoxide_minecraft_v1_19_4::play::to_client::packet_world_border_lerp_size::size_of_bytes(__v)
 			}
-			Ty::WorldBorderSize(__v) => ::bungeeoxide_minecraft_root::f64::size_of_bytes(__v),
+			Ty::WorldBorderSize(__v) => ::bungeeoxide_minecraft_root::f64be::size_of_bytes(__v),
 			Ty::WorldBorderWarningDelay(__v) => {
 				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
 			}

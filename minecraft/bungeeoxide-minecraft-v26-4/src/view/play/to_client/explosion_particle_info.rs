@@ -5,8 +5,8 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ExplosionParticleInfo<'i> {
 	pub particle: super::super::super::Particle<'i>,
-	pub scaling: ::bungeeoxide_minecraft_root::F32,
-	pub speed: ::bungeeoxide_minecraft_root::F32,
+	pub scaling: ::bungeeoxide_minecraft_root::F32be,
+	pub speed: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::ExplosionParticleInfo) -> Ty<'i> {
@@ -27,16 +27,16 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Ex
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.scaling, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scaling, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
 	let f_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_scaling = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_scaling = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_speed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		particle: f_particle,
 		scaling: f_scaling,
@@ -46,8 +46,8 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	super::super::super::particle::size_of_bytes(&_0.particle)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.scaling)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.scaling)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.speed)
 }
 
 pub use self::{

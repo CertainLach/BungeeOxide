@@ -5,13 +5,13 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketEntityUpdateAttributesPropertiesValueModifiersValue {
 	pub uuid: ::bungeeoxide_minecraft_root::Uuid,
-	pub amount: ::bungeeoxide_minecraft_root::F64,
+	pub amount: ::bungeeoxide_minecraft_root::F64be,
 	pub operation: ::bungeeoxide_minecraft_root::Varint,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.amount, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.amount, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.operation, output)?;
 	Ok(())
 }
@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_amount = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_amount = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_operation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		uuid: f_uuid,
@@ -30,7 +30,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.amount)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.amount)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.operation)
 }
 

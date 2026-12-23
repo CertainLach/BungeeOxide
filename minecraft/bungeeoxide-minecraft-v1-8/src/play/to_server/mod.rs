@@ -50,7 +50,7 @@ pub use self::packet_use_entity_mouse::PacketUseEntityMouse;
 pub use self::packet_use_entity_mouse_v2::PacketUseEntityMouseV2;
 pub use self::packet_window_click::PacketWindowClick;
 pub use ::bungeeoxide_minecraft_root::bool as packet_flying;
-pub use ::bungeeoxide_minecraft_root::i16 as packet_held_item_slot;
+pub use ::bungeeoxide_minecraft_root::i16be as packet_held_item_slot;
 pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_chat;
 pub use ::bungeeoxide_minecraft_root::u8 as packet_close_window;
 pub use ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item;

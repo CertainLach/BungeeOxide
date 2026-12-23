@@ -3,12 +3,12 @@
 use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub struct Args<'a> {
-	pub count: &'a super::super::I32,
+	pub count: &'a super::super::I32be,
 }
 
 pub type Ty = Vec<u8>;
 
-pub fn check_count(_0: &Ty, count: &super::super::I32) -> super::super::BytesResult<()> {
+pub fn check_count(_0: &Ty, count: &super::super::I32be) -> super::super::BytesResult<()> {
 	if usize::try_from(*count).ok() != Some(_0.len()) {
 		return Err(super::super::LengthMismatch {}.into());
 	}

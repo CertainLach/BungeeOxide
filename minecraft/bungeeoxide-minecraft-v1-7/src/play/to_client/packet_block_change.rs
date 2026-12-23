@@ -11,7 +11,7 @@ pub struct PacketBlockChange {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::Varint as ::bungeeoxide_minecraft_root::U16 {
+	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::Varint as ::bungeeoxide_minecraft_root::U16be {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
 	::bungeeoxide_minecraft_v1_0_1::position_ibi::serialize_bytes(&_0.location, output)?;
@@ -29,7 +29,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_metadata = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_block = ::bungeeoxide_minecraft_v1_0_1::LegacyBlock {
-		id: f_type as ::bungeeoxide_minecraft_root::U16,
+		id: f_type as ::bungeeoxide_minecraft_root::U16be,
 		metadata: f_metadata,
 	};
 	if f_type != f_block.id as ::bungeeoxide_minecraft_root::Varint {

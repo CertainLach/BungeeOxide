@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketBossBarActionV0<'i> {
 	pub title: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
-	pub health: ::bungeeoxide_minecraft_root::F32,
+	pub health: ::bungeeoxide_minecraft_root::F32be,
 	pub color: ::bungeeoxide_minecraft_root::Varint,
 	pub dividers: ::bungeeoxide_minecraft_root::Varint,
 	pub flags: ::bungeeoxide_minecraft_root::U8,
@@ -33,7 +33,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.title, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.health, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.dividers, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.flags, output)?;
@@ -43,7 +43,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(7)?;
 	let f_title = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_health = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_health = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_dividers = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
@@ -58,7 +58,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.title)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.health)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.health)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.dividers)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.flags)

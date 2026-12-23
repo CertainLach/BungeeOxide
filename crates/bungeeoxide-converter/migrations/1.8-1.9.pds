@@ -54,21 +54,21 @@ namespace(play) {
 		};
 
 		updated(packet_entity_teleport) {
-			converted(x, up: f64(./x) / 32.0);
-			converted(y, up: f64(./y) / 32.0);
-			converted(z, up: f64(./z) / 32.0);
+			converted(x, up: f64be(./x) / 32.0);
+			converted(y, up: f64be(./y) / 32.0);
+			converted(z, up: f64be(./z) / 32.0);
 		};
 
 		updated(packet_rel_entity_move) {
-			converted(dX, up: i16(./dX) * 128);
-			converted(dY, up: i16(./dY) * 128);
-			converted(dZ, up: i16(./dZ) * 128);
+			converted(dX, up: i16be(./dX) * 128);
+			converted(dY, up: i16be(./dY) * 128);
+			converted(dZ, up: i16be(./dZ) * 128);
 		};
 
 		updated(packet_entity_move_look) {
-			converted(dX, up: i16(./dX) * 128);
-			converted(dY, up: i16(./dY) * 128);
-			converted(dZ, up: i16(./dZ) * 128);
+			converted(dX, up: i16be(./dX) * 128);
+			converted(dY, up: i16be(./dY) * 128);
+			converted(dZ, up: i16be(./dZ) * 128);
 		};
 
 		updated(packet_entity_metadata) {
@@ -80,9 +80,9 @@ namespace(play) {
 		};
 
 		updated(packet_named_entity_spawn) {
-			converted(x, up: f64(./x) / 32.0);
-			converted(y, up: f64(./y) / 32.0);
-			converted(z, up: f64(./z) / 32.0);
+			converted(x, up: f64be(./x) / 32.0);
+			converted(y, up: f64be(./y) / 32.0);
+			converted(z, up: f64be(./z) / 32.0);
 			removed(currentItem, down: 0);
 			converted(metadata, up: custom(player_metadata_1_9));
 		};
@@ -98,24 +98,24 @@ namespace(play) {
 
 		updated(packet_spawn_entity) {
 			added(objectUUID, up: custom(object_uuid_1_9));
-			converted(x, up: f64(./x) / 32.0);
-			converted(y, up: f64(./y) / 32.0);
-			converted(z, up: f64(./z) / 32.0);
+			converted(x, up: f64be(./x) / 32.0);
+			converted(y, up: f64be(./y) / 32.0);
+			converted(z, up: f64be(./z) / 32.0);
 			added(objectData, up: custom(object_data_1_9));
 			converted(velocity, up: custom(object_velocity_1_9));
 		};
 
 		updated(packet_spawn_entity_experience_orb) {
-			converted(x, up: f64(./x) / 32.0, down: i32(./x * 32.0));
-			converted(y, up: f64(./y) / 32.0, down: i32(./y * 32.0));
-			converted(z, up: f64(./z) / 32.0, down: i32(./z * 32.0));
+			converted(x, up: f64be(./x) / 32.0, down: i32be(./x * 32.0));
+			converted(y, up: f64be(./y) / 32.0, down: i32be(./y * 32.0));
+			converted(z, up: f64be(./z) / 32.0, down: i32be(./z * 32.0));
 		};
 
 		updated(packet_spawn_entity_living) {
 			added(entityUUID, up: custom(mob_uuid_1_9));
-			converted(x, up: f64(./x) / 32.0);
-			converted(y, up: f64(./y) / 32.0);
-			converted(z, up: f64(./z) / 32.0);
+			converted(x, up: f64be(./x) / 32.0);
+			converted(y, up: f64be(./y) / 32.0);
+			converted(z, up: f64be(./z) / 32.0);
 			converted(metadata, up: custom(mob_metadata_1_9));
 		};
 
@@ -124,9 +124,9 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity_weather) {
-			converted(x, up: f64(./x) / 32.0, down: i32(./x * 32.0));
-			converted(y, up: f64(./y) / 32.0, down: i32(./y * 32.0));
-			converted(z, up: f64(./z) / 32.0, down: i32(./z * 32.0));
+			converted(x, up: f64be(./x) / 32.0, down: i32be(./x * 32.0));
+			converted(y, up: f64be(./y) / 32.0, down: i32be(./y * 32.0));
+			converted(z, up: f64be(./z) / 32.0, down: i32be(./z * 32.0));
 		};
 	};
 

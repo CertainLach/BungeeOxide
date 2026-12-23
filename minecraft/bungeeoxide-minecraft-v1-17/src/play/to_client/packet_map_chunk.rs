@@ -4,9 +4,9 @@ use crate::pds::{Backing, Input, Output, plain};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMapChunk {
-	pub x: ::bungeeoxide_minecraft_root::I32,
-	pub z: ::bungeeoxide_minecraft_root::I32,
-	pub bit_map: Vec<::bungeeoxide_minecraft_root::I64>,
+	pub x: ::bungeeoxide_minecraft_root::I32be,
+	pub z: ::bungeeoxide_minecraft_root::I32be,
+	pub bit_map: Vec<::bungeeoxide_minecraft_root::I64be>,
 	pub heightmaps: ::bungeeoxide_minecraft_root::Nbt,
 	pub biomes: Vec<::bungeeoxide_minecraft_root::Varint>,
 	pub chunk_data: super::PacketMapChunkChunkData,
@@ -14,9 +14,9 @@ pub struct PacketMapChunk {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(&_0.bit_map, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(&_0.bit_map, output)?;
 	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&_0.heightmaps, output)?;
 	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.biomes, output)?;
 	super::packet_map_chunk_chunk_data::serialize_bytes(&_0.chunk_data, output)?;
@@ -29,10 +29,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(11)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
+	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
+	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_bitMap =
-		plain(::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes)(input)?;
+		plain(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes)(input)?;
 	let f_heightmaps = plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?;
 	let f_biomes =
 		plain(::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes)(input)?;
@@ -51,9 +51,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(&_0.bit_map)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.bit_map)
 		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&_0.heightmaps)
 		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.biomes)
 		+ super::packet_map_chunk_chunk_data::size_of_bytes(&_0.chunk_data)

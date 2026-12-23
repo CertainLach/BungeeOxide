@@ -6,47 +6,47 @@ use crate::pds::{Input, Output};
 pub struct PacketWorldParticles {
 	// particleId - virtual field
 	pub long_distance: ::bungeeoxide_minecraft_root::Bool,
-	pub x: ::bungeeoxide_minecraft_root::F32,
-	pub y: ::bungeeoxide_minecraft_root::F32,
-	pub z: ::bungeeoxide_minecraft_root::F32,
-	pub offset_x: ::bungeeoxide_minecraft_root::F32,
-	pub offset_y: ::bungeeoxide_minecraft_root::F32,
-	pub offset_z: ::bungeeoxide_minecraft_root::F32,
-	pub particle_data: ::bungeeoxide_minecraft_root::F32,
-	pub particles: ::bungeeoxide_minecraft_root::I32,
+	pub x: ::bungeeoxide_minecraft_root::F32be,
+	pub y: ::bungeeoxide_minecraft_root::F32be,
+	pub z: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_x: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_y: ::bungeeoxide_minecraft_root::F32be,
+	pub offset_z: ::bungeeoxide_minecraft_root::F32be,
+	pub particle_data: ::bungeeoxide_minecraft_root::F32be,
+	pub particles: ::bungeeoxide_minecraft_root::I32be,
 	pub data: super::PacketWorldParticlesData,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(
 		&super::packet_world_particles_data::virtual_tag(&_0.data),
 		output,
 	)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.particle_data, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.particles, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.particle_data, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.particles, output)?;
 	super::packet_world_particles_data::serialize_bytes(&_0.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(37)?;
-	let f_particleId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_particleId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_longDistance = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetX = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetY = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_offsetZ = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_particleData = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_particles = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_offsetZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_particleData = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_particles = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_data = super::packet_world_particles_data::deserialize_bytes(
 		input,
 		super::packet_world_particles_data::Args {
@@ -72,18 +72,18 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(
 		&super::packet_world_particles_data::virtual_tag(&_0.data),
 	)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.long_distance)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.particle_data)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.particles)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.particle_data)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.particles)
 		+ super::packet_world_particles_data::size_of_bytes(&_0.data)
 }
 

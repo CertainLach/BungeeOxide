@@ -9,7 +9,7 @@ pub struct Args<'a> {
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketMapChunkBiomes {
 	False,
-	True(Box<[::bungeeoxide_minecraft_root::I32; 1024]>),
+	True(Box<[::bungeeoxide_minecraft_root::I32be; 1024]>),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -40,7 +40,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	match _0 {
 		Ty::False => Ok(()),
 		Ty::True(__v) => {
-			::bungeeoxide_minecraft_root::i32_array_sized_1024::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::i32be_array_sized_1024::serialize_bytes(__v, output)
 		}
 	}
 }
@@ -48,7 +48,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	match *args.ground_up {
 		false => Ok(Ty::False),
-		true => Ok(Ty::True(::bungeeoxide_minecraft_root::i32_array_sized_1024::deserialize_bytes(
+		true => Ok(Ty::True(::bungeeoxide_minecraft_root::i32be_array_sized_1024::deserialize_bytes(
 			input,
 		)?)),
 	}
@@ -57,7 +57,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::False => 0,
-		Ty::True(__v) => ::bungeeoxide_minecraft_root::i32_array_sized_1024::size_of_bytes(__v),
+		Ty::True(__v) => ::bungeeoxide_minecraft_root::i32be_array_sized_1024::size_of_bytes(__v),
 	}
 }
 

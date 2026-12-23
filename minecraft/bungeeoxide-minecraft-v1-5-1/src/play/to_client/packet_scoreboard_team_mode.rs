@@ -37,10 +37,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::V0(__v) => super::packet_scoreboard_team_mode_v0::serialize_bytes(__v, output),
 		Ty::V2(__v) => super::packet_scoreboard_team_mode_v2::serialize_bytes(__v, output),
 		Ty::V3(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::serialize_bytes(__v, output)
 		}
 		Ty::V4(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::serialize_bytes(__v, output)
 		}
 		Ty::Default(_) => Ok(()),
 	}
@@ -52,12 +52,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		0_i8 => Ok(Ty::V0(super::packet_scoreboard_team_mode_v0::deserialize_bytes(input)?)),
 		2_i8 => Ok(Ty::V2(super::packet_scoreboard_team_mode_v2::deserialize_bytes(input)?)),
 		3_i8 => {
-			Ok(Ty::V3(::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::deserialize_bytes(
+			Ok(Ty::V3(::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::deserialize_bytes(
 				input,
 			)?))
 		}
 		4_i8 => {
-			Ok(Ty::V4(::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::deserialize_bytes(
+			Ok(Ty::V4(::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::deserialize_bytes(
 				input,
 			)?))
 		}
@@ -71,10 +71,10 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::V0(__v) => super::packet_scoreboard_team_mode_v0::size_of_bytes(__v),
 			Ty::V2(__v) => super::packet_scoreboard_team_mode_v2::size_of_bytes(__v),
 			Ty::V3(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::size_of_bytes(__v)
 			}
 			Ty::V4(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_0_1::string_array_inline_i16be::size_of_bytes(__v)
 			}
 			Ty::Default(_) => 0,
 		}

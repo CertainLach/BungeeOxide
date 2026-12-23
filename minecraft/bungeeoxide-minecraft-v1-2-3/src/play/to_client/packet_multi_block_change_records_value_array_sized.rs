@@ -3,12 +3,12 @@
 use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub struct Args<'a> {
-	pub count: &'a ::bungeeoxide_minecraft_root::I16,
+	pub count: &'a ::bungeeoxide_minecraft_root::I16be,
 }
 
 pub type Ty = Vec<super::PacketMultiBlockChangeRecordsValue>;
 
-pub fn check_count(_0: &Ty, count: &::bungeeoxide_minecraft_root::I16) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn check_count(_0: &Ty, count: &::bungeeoxide_minecraft_root::I16be) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	if usize::try_from(*count).ok() != Some(_0.len()) {
 		return Err(::bungeeoxide_minecraft_root::LengthMismatch {}.into());
 	}

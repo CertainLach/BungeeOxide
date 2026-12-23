@@ -1,6 +1,6 @@
 @!classic_protocol [7]
 
-import("specializer:bytes", bool, i8, u8);
+import("specializer:bytes", bool, f32be as f32, i16be as i16, i32be as i32, i8, u16be as u16, u8);
 
 import("specializer:protodef", array, bitfield, bitflags, buffer, container, union);
 
@@ -15,12 +15,6 @@ def(blockPosition) => container {
 };
 
 @scalar string def_native(classicString);
-
-@encoding bytes::be @scalar f32 def_native(f32);
-
-@encoding bytes::be @scalar i16 def_native(i16);
-
-@encoding bytes::be @scalar i32 def_native(i32);
 
 def(level) => container {
 	virtual_field(volume, value: i32(./blocks/@size)) => i32;
@@ -45,8 +39,6 @@ def(position) => container {
 };
 
 def(texture) => u8;
-
-@encoding bytes::be @scalar u16 def_native(u16);
 
 def(vec3f32) => container {
 	field(x) => f32;

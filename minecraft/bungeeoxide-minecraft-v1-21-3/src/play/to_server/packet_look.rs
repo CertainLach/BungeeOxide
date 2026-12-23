@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketLook {
-	pub yaw: ::bungeeoxide_minecraft_root::F32,
-	pub pitch: ::bungeeoxide_minecraft_root::F32,
+	pub yaw: ::bungeeoxide_minecraft_root::F32be,
+	pub pitch: ::bungeeoxide_minecraft_root::F32be,
 	pub flags: super::MovementFlags,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
 	super::movement_flags::serialize_bytes(&_0.flags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_flags = super::movement_flags::deserialize_bytes(input)?;
 	Ok(Ty {
 		yaw: f_yaw,
@@ -29,8 +29,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.pitch)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
 		+ super::movement_flags::size_of_bytes(&_0.flags)
 }
 

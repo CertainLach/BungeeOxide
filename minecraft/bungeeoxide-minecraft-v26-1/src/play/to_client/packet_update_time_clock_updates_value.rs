@@ -6,15 +6,15 @@ use crate::pds::{Input, Output};
 pub struct PacketUpdateTimeClockUpdatesValue {
 	pub id: ::bungeeoxide_minecraft_root::Varint,
 	pub total_ticks: ::bungeeoxide_minecraft_root::Varlong,
-	pub partial_tick: ::bungeeoxide_minecraft_root::F32,
-	pub rate: ::bungeeoxide_minecraft_root::F32,
+	pub partial_tick: ::bungeeoxide_minecraft_root::F32be,
+	pub rate: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.total_ticks, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.partial_tick, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.rate, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.partial_tick, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.rate, output)?;
 	Ok(())
 }
 
@@ -22,8 +22,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(10)?;
 	let f_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_totalTicks = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
-	let f_partialTick = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_rate = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_partialTick = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_rate = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		id: f_id,
 		total_ticks: f_totalTicks,
@@ -35,8 +35,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.id)
 		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.total_ticks)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.partial_tick)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.rate)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.partial_tick)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.rate)
 }
 
 pub use self::{

@@ -4,13 +4,13 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketBed {
-	pub entity_id: ::bungeeoxide_minecraft_root::I32,
+	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 	pub action: ::bungeeoxide_minecraft_root::I8,
 	pub location: super::super::super::PositionIbi,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action, output)?;
 	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
 	Ok(())
@@ -18,7 +18,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(14)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_action = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -29,7 +29,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.action)
 		+ super::super::super::position_ibi::size_of_bytes(&_0.location)
 }

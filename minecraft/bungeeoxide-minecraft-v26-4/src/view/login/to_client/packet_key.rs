@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketKey<'i> {
-	pub salt: ::bungeeoxide_minecraft_root::I64,
+	pub salt: ::bungeeoxide_minecraft_root::I64be,
 	pub server_id: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 	pub public_key: ::bungeeoxide_minecraft_root::view::BufferInlineVarint<'i>,
 	pub should_authenticate: ::bungeeoxide_minecraft_root::Bool,
@@ -20,7 +20,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::login::to_client::PacketKey)
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.salt, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.server_id, output)?;
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
 		&_0.public_key,
@@ -32,7 +32,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(11)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_serverId = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_publicKey =
 		::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
@@ -46,7 +46,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.salt)
+	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
 		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.server_id)
 		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.public_key)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.should_authenticate)

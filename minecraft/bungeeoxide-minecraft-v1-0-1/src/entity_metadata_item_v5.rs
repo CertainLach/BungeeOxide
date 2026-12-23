@@ -11,17 +11,17 @@ pub struct EntityMetadataItemV5 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.item.id, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.item.damage, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_id = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_id = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = super::LegacyItem {
 		id: f_id,
 		damage: f_itemDamage,
@@ -39,9 +39,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.item.id)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.id)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.item.damage)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.damage)
 }
 
 pub use self::{

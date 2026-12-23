@@ -35,7 +35,7 @@ pub use self::packet_use_item::Ty as PacketUseItem;
 pub use self::packet_vehicle_move::Ty as PacketVehicleMove;
 pub use self::packet_window_click::Ty as PacketWindowClick;
 pub use ::bungeeoxide_minecraft_root::bool as packet_flying;
-pub use ::bungeeoxide_minecraft_root::i16 as packet_held_item_slot;
+pub use ::bungeeoxide_minecraft_root::i16be as packet_held_item_slot;
 pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_chat;
 pub use ::bungeeoxide_minecraft_root::u8 as packet_close_window;
 pub use ::bungeeoxide_minecraft_root::uuid as packet_spectate;

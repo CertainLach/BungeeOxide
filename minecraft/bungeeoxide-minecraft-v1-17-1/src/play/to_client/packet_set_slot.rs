@@ -6,14 +6,14 @@ use crate::pds::{Input, Output};
 pub struct PacketSetSlot {
 	pub window_id: ::bungeeoxide_minecraft_root::I8,
 	pub state_id: ::bungeeoxide_minecraft_root::Varint,
-	pub slot: ::bungeeoxide_minecraft_root::I16,
+	pub slot: ::bungeeoxide_minecraft_root::I16be,
 	pub item: ::bungeeoxide_minecraft_v1_13_2::Slot,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.state_id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.slot, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.item, output)?;
 	Ok(())
 }
@@ -22,7 +22,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(5)?;
 	let f_windowId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_stateId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
 	Ok(Ty {
 		window_id: f_windowId,
@@ -35,7 +35,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.window_id)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.state_id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.slot)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
 		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.item)
 }
 

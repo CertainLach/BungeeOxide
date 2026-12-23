@@ -4,26 +4,26 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSpawnEntityPainting {
-	pub entity_id: ::bungeeoxide_minecraft_root::I32,
+	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 	pub title: ::bungeeoxide_minecraft_root::String16,
 	pub location: super::super::super::PositionIii,
-	pub direction: ::bungeeoxide_minecraft_root::I32,
+	pub direction: ::bungeeoxide_minecraft_root::I32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.title, output)?;
 	super::super::super::position_iii::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.direction, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.direction, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(20)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_title = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	let f_location = super::super::super::position_iii::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_direction = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
 		title: f_title,
@@ -33,10 +33,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.title)
 		+ super::super::super::position_iii::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.direction)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.direction)
 }
 
 pub use self::{

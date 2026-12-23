@@ -4,23 +4,23 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketTitleV2 {
-	pub fade_in: ::bungeeoxide_minecraft_root::I32,
-	pub stay: ::bungeeoxide_minecraft_root::I32,
-	pub fade_out: ::bungeeoxide_minecraft_root::I32,
+	pub fade_in: ::bungeeoxide_minecraft_root::I32be,
+	pub stay: ::bungeeoxide_minecraft_root::I32be,
+	pub fade_out: ::bungeeoxide_minecraft_root::I32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.fade_in, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.stay, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.fade_out, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_in, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.stay, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_out, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_fadeIn = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_stay = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_fadeOut = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_fadeIn = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_stay = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_fadeOut = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		fade_in: f_fadeIn,
 		stay: f_stay,
@@ -29,9 +29,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.fade_in)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.stay)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.fade_out)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.fade_in)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.stay)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.fade_out)
 }
 
 pub use self::{

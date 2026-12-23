@@ -10,14 +10,14 @@ pub struct PacketWindowItems {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	super::super::super::slot_array_inline_i16::serialize_bytes(&_0.items, output)?;
+	super::super::super::slot_array_inline_i16be::serialize_bytes(&_0.items, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
 	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_items = super::super::super::slot_array_inline_i16::deserialize_bytes(input)?;
+	let f_items = super::super::super::slot_array_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		window_id: f_windowId,
 		items: f_items,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ super::super::super::slot_array_inline_i16::size_of_bytes(&_0.items)
+		+ super::super::super::slot_array_inline_i16be::size_of_bytes(&_0.items)
 }
 
 pub use self::{

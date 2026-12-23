@@ -1,14 +1,10 @@
 @!classic_protocol [7]
 
-import("specializer:bytes", i8, u8);
+import("specializer:bytes", i16be as i16, i32be as i32, i8, u16be as u16, u8);
 
 import("specializer:protodef", buffer, container, union);
 
 @scalar string def_native(classicString);
-
-@encoding bytes::be @scalar i16 def_native(i16);
-
-@encoding bytes::be @scalar i32 def_native(i32);
 
 def(blockPosition) => container {
 	field(x) => u16;
@@ -39,8 +35,6 @@ def(position) => container {
 
 	field(z) => i16;
 };
-
-@encoding bytes::be @scalar u16 def_native(u16);
 
 namespace(play) {
 	namespace(toClient) {

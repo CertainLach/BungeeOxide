@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketAdvancementsProgressMappingValueValueValue<'i> {
 	pub criterion_identifier: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
-	pub criterion_progress: ::bungeeoxide_minecraft_root::I64Option,
+	pub criterion_progress: ::bungeeoxide_minecraft_root::I64beOption,
 }
 
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsProgressMappingValueValueValue) -> Ty<'i> {
@@ -20,7 +20,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		&_0.criterion_identifier,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i64_option::serialize_bytes(&_0.criterion_progress, output)?;
+	::bungeeoxide_minecraft_root::i64be_option::serialize_bytes(&_0.criterion_progress, output)?;
 	Ok(())
 }
 
@@ -28,7 +28,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(2)?;
 	let f_criterionIdentifier =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_criterionProgress = ::bungeeoxide_minecraft_root::i64_option::deserialize_bytes(input)?;
+	let f_criterionProgress = ::bungeeoxide_minecraft_root::i64be_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		criterion_identifier: f_criterionIdentifier,
 		criterion_progress: f_criterionProgress,
@@ -37,7 +37,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.criterion_identifier)
-		+ ::bungeeoxide_minecraft_root::i64_option::size_of_bytes(&_0.criterion_progress)
+		+ ::bungeeoxide_minecraft_root::i64be_option::size_of_bytes(&_0.criterion_progress)
 }
 
 pub use self::{

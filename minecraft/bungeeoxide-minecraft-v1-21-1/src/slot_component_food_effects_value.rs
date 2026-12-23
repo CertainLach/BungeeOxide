@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentFoodEffectsValue {
 	pub effect: ::bungeeoxide_minecraft_v1_20_5::ItemPotionEffect,
-	pub probability: ::bungeeoxide_minecraft_root::F32,
+	pub probability: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect::serialize_bytes(&_0.effect, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.probability, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.probability, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
 	let f_effect = ::bungeeoxide_minecraft_v1_20_5::item_potion_effect::deserialize_bytes(input)?;
-	let f_probability = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		effect: f_effect,
 		probability: f_probability,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect::size_of_bytes(&_0.effect)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.probability)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.probability)
 }
 
 pub use self::{

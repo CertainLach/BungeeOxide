@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketPlayerChatFilterTypeMask {
-	V2(Vec<::bungeeoxide_minecraft_root::I64>),
+	V2(Vec<::bungeeoxide_minecraft_root::I64be>),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
@@ -26,7 +26,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V2(__v) => {
-			::bungeeoxide_minecraft_root::i64_array_inline_varint::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(__v, output)
 		}
 		Ty::Default(_) => Ok(()),
 	}
@@ -35,9 +35,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		2_i32 => Ok(Ty::V2(::bungeeoxide_minecraft_root::i64_array_inline_varint::deserialize_bytes(
-			input,
-		)?)),
+		2_i32 => {
+			Ok(Ty::V2(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(
+				input,
+			)?))
+		}
 		__tagv => Ok(Ty::Default(__tagv)),
 	}
 }
@@ -46,7 +48,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::V2(__v) => {
-				::bungeeoxide_minecraft_root::i64_array_inline_varint::size_of_bytes(__v)
+				::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::Default(_) => 0,
 		}

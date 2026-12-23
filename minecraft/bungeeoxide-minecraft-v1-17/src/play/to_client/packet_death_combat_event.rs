@@ -5,13 +5,13 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketDeathCombatEvent {
 	pub player_id: ::bungeeoxide_minecraft_root::Varint,
-	pub entity_id: ::bungeeoxide_minecraft_root::I32,
+	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 	pub message: String,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.player_id, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
 	Ok(())
 }
@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
 	let f_playerId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		player_id: f_playerId,
@@ -30,7 +30,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.player_id)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
 }
 

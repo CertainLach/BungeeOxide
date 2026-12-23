@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketNamedSoundEffect {
 	pub sound_name: String,
-	pub x: ::bungeeoxide_minecraft_root::I32,
-	pub y: ::bungeeoxide_minecraft_root::I32,
-	pub z: ::bungeeoxide_minecraft_root::I32,
-	pub volume: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::I32be,
+	pub y: ::bungeeoxide_minecraft_root::I32be,
+	pub z: ::bungeeoxide_minecraft_root::I32be,
+	pub volume: ::bungeeoxide_minecraft_root::F32be,
 	pub pitch: ::bungeeoxide_minecraft_root::U8,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.sound_name, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.volume, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.volume, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.pitch, output)?;
 	Ok(())
 }
@@ -25,10 +25,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(18)?;
 	let f_soundName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_volume = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_volume = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_pitch = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
 		sound_name: f_soundName,
@@ -42,10 +42,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.sound_name)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.volume)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.volume)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.pitch)
 }
 

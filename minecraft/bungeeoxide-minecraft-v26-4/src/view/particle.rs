@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub enum Particle<'i> {
 	AngryVillager,
 	Block(::bungeeoxide_minecraft_v1_13::BlockState),
-	GeyserPlume(::bungeeoxide_minecraft_root::I32),
+	GeyserPlume(::bungeeoxide_minecraft_root::I32be),
 	LandingObsidianTear,
 	ReversePortal,
 	WhiteAsh,
@@ -39,7 +39,7 @@ pub enum Particle<'i> {
 	SulfurCubeGoo,
 	Crit,
 	DamageIndicator,
-	DragonBreath(::bungeeoxide_minecraft_root::F32),
+	DragonBreath(::bungeeoxide_minecraft_root::F32be),
 	DrippingLava,
 	FallingLava,
 	LandingLava,
@@ -53,7 +53,7 @@ pub enum Particle<'i> {
 	EnchantedHit,
 	Enchant,
 	EndRod,
-	EntityEffect(::bungeeoxide_minecraft_root::I32),
+	EntityEffect(::bungeeoxide_minecraft_root::I32be),
 	ExplosionEmitter,
 	Bubble,
 	Explosion,
@@ -74,14 +74,14 @@ pub enum Particle<'i> {
 	RedPoplarLeaves,
 	OrangePoplarLeaves,
 	YellowPoplarLeaves,
-	TintedLeaves(::bungeeoxide_minecraft_root::I32),
+	TintedLeaves(::bungeeoxide_minecraft_root::I32be),
 	SculkSoul,
-	SculkCharge(::bungeeoxide_minecraft_root::F32),
+	SculkCharge(::bungeeoxide_minecraft_root::F32be),
 	NoxiousGas,
 	SculkChargePop,
 	SoulFireFlame,
 	Soul,
-	Flash(::bungeeoxide_minecraft_root::I32),
+	Flash(::bungeeoxide_minecraft_root::I32be),
 	HappyVillager,
 	Composter,
 	Heart,
@@ -99,7 +99,7 @@ pub enum Particle<'i> {
 	Mycelium,
 	Note,
 	Poof,
-	Geyser(::bungeeoxide_minecraft_root::I32),
+	Geyser(::bungeeoxide_minecraft_root::I32be),
 	Portal,
 	Rain,
 	Smoke,
@@ -114,8 +114,8 @@ pub enum Particle<'i> {
 	Splash,
 	Witch,
 	BubblePop,
-	CurrentDown(::bungeeoxide_minecraft_root::F32),
-	BubbleColumnUp(::bungeeoxide_minecraft_root::F32),
+	CurrentDown(::bungeeoxide_minecraft_root::F32be),
+	BubbleColumnUp(::bungeeoxide_minecraft_root::F32be),
 	Nautilus,
 	Dolphin,
 	CampfireCosySmoke,
@@ -728,7 +728,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 	match _0 {
 		Ty::AngryVillager => Ok(()),
 		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output),
-		Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::LandingObsidianTear => Ok(()),
 		Ty::ReversePortal => Ok(()),
 		Ty::WhiteAsh => Ok(()),
@@ -765,7 +765,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::SulfurCubeGoo => Ok(()),
 		Ty::Crit => Ok(()),
 		Ty::DamageIndicator => Ok(()),
-		Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::DrippingLava => Ok(()),
 		Ty::FallingLava => Ok(()),
 		Ty::LandingLava => Ok(()),
@@ -783,7 +783,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::EnchantedHit => Ok(()),
 		Ty::Enchant => Ok(()),
 		Ty::EndRod => Ok(()),
-		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::ExplosionEmitter => Ok(()),
 		Ty::Bubble => Ok(()),
 		Ty::Explosion => Ok(()),
@@ -806,14 +806,14 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::RedPoplarLeaves => Ok(()),
 		Ty::OrangePoplarLeaves => Ok(()),
 		Ty::YellowPoplarLeaves => Ok(()),
-		Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::SculkSoul => Ok(()),
-		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::NoxiousGas => Ok(()),
 		Ty::SculkChargePop => Ok(()),
 		Ty::SoulFireFlame => Ok(()),
 		Ty::Soul => Ok(()),
-		Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::HappyVillager => Ok(()),
 		Ty::Composter => Ok(()),
 		Ty::Heart => Ok(()),
@@ -833,7 +833,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::Mycelium => Ok(()),
 		Ty::Note => Ok(()),
 		Ty::Poof => Ok(()),
-		Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Portal => Ok(()),
 		Ty::Rain => Ok(()),
 		Ty::Smoke => Ok(()),
@@ -848,8 +848,10 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::Splash => Ok(()),
 		Ty::Witch => Ok(()),
 		Ty::BubblePop => Ok(()),
-		Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
-		Ty::BubbleColumnUp(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
+		Ty::BubbleColumnUp(__v) => {
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
+		}
 		Ty::Nautilus => Ok(()),
 		Ty::Dolphin => Ok(()),
 		Ty::CampfireCosySmoke => Ok(()),
@@ -877,7 +879,9 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		1_i32 => {
 			Ok(Ty::Block(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?))
 		}
-		10_i32 => Ok(Ty::GeyserPlume(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		10_i32 => {
+			Ok(Ty::GeyserPlume(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
+		}
 		100_i32 => Ok(Ty::LandingObsidianTear),
 		101_i32 => Ok(Ty::ReversePortal),
 		102_i32 => Ok(Ty::WhiteAsh),
@@ -915,7 +919,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		13_i32 => Ok(Ty::Crit),
 		14_i32 => Ok(Ty::DamageIndicator),
 		15_i32 => {
-			Ok(Ty::DragonBreath(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?))
+			Ok(Ty::DragonBreath(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
 		}
 		16_i32 => Ok(Ty::DrippingLava),
 		17_i32 => Ok(Ty::FallingLava),
@@ -935,7 +939,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		26_i32 => Ok(Ty::Enchant),
 		27_i32 => Ok(Ty::EndRod),
 		28_i32 => {
-			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
+			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
 		}
 		29_i32 => Ok(Ty::ExplosionEmitter),
 		3_i32 => Ok(Ty::Bubble),
@@ -960,15 +964,17 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		45_i32 => Ok(Ty::OrangePoplarLeaves),
 		46_i32 => Ok(Ty::YellowPoplarLeaves),
 		47_i32 => {
-			Ok(Ty::TintedLeaves(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
+			Ok(Ty::TintedLeaves(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
 		}
 		48_i32 => Ok(Ty::SculkSoul),
-		49_i32 => Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		49_i32 => {
+			Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
+		}
 		5_i32 => Ok(Ty::NoxiousGas),
 		50_i32 => Ok(Ty::SculkChargePop),
 		51_i32 => Ok(Ty::SoulFireFlame),
 		52_i32 => Ok(Ty::Soul),
-		53_i32 => Ok(Ty::Flash(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		53_i32 => Ok(Ty::Flash(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		54_i32 => Ok(Ty::HappyVillager),
 		55_i32 => Ok(Ty::Composter),
 		56_i32 => Ok(Ty::Heart),
@@ -988,7 +994,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		67_i32 => Ok(Ty::Mycelium),
 		68_i32 => Ok(Ty::Note),
 		69_i32 => Ok(Ty::Poof),
-		7_i32 => Ok(Ty::Geyser(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		7_i32 => Ok(Ty::Geyser(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		70_i32 => Ok(Ty::Portal),
 		71_i32 => Ok(Ty::Rain),
 		72_i32 => Ok(Ty::Smoke),
@@ -1003,10 +1009,12 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		80_i32 => Ok(Ty::Splash),
 		81_i32 => Ok(Ty::Witch),
 		82_i32 => Ok(Ty::BubblePop),
-		83_i32 => Ok(Ty::CurrentDown(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
-		84_i32 => {
-			Ok(Ty::BubbleColumnUp(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?))
+		83_i32 => {
+			Ok(Ty::CurrentDown(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
 		}
+		84_i32 => Ok(Ty::BubbleColumnUp(
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
+		)),
 		85_i32 => Ok(Ty::Nautilus),
 		86_i32 => Ok(Ty::Dolphin),
 		87_i32 => Ok(Ty::CampfireCosySmoke),
@@ -1032,7 +1040,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 		+ match _0 {
 			Ty::AngryVillager => 0,
 			Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::LandingObsidianTear => 0,
 			Ty::ReversePortal => 0,
 			Ty::WhiteAsh => 0,
@@ -1065,7 +1073,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::SulfurCubeGoo => 0,
 			Ty::Crit => 0,
 			Ty::DamageIndicator => 0,
-			Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::DrippingLava => 0,
 			Ty::FallingLava => 0,
 			Ty::LandingLava => 0,
@@ -1081,7 +1089,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::EnchantedHit => 0,
 			Ty::Enchant => 0,
 			Ty::EndRod => 0,
-			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::ExplosionEmitter => 0,
 			Ty::Bubble => 0,
 			Ty::Explosion => 0,
@@ -1102,14 +1110,14 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::RedPoplarLeaves => 0,
 			Ty::OrangePoplarLeaves => 0,
 			Ty::YellowPoplarLeaves => 0,
-			Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::SculkSoul => 0,
-			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::NoxiousGas => 0,
 			Ty::SculkChargePop => 0,
 			Ty::SoulFireFlame => 0,
 			Ty::Soul => 0,
-			Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::HappyVillager => 0,
 			Ty::Composter => 0,
 			Ty::Heart => 0,
@@ -1127,7 +1135,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Mycelium => 0,
 			Ty::Note => 0,
 			Ty::Poof => 0,
-			Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::Portal => 0,
 			Ty::Rain => 0,
 			Ty::Smoke => 0,
@@ -1142,8 +1150,8 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Splash => 0,
 			Ty::Witch => 0,
 			Ty::BubblePop => 0,
-			Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
-			Ty::BubbleColumnUp(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
+			Ty::BubbleColumnUp(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::Nautilus => 0,
 			Ty::Dolphin => 0,
 			Ty::CampfireCosySmoke => 0,

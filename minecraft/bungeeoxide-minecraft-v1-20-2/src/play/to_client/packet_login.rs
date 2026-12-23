@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketLogin {
-	pub entity_id: ::bungeeoxide_minecraft_root::I32,
+	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 	pub is_hardcore: ::bungeeoxide_minecraft_root::Bool,
 	pub world_names: Vec<String>,
 	pub max_players: ::bungeeoxide_minecraft_root::Varint,
@@ -15,7 +15,7 @@ pub struct PacketLogin {
 	pub do_limited_crafting: ::bungeeoxide_minecraft_root::Bool,
 	pub world_type: String,
 	pub world_name: String,
-	pub hashed_seed: ::bungeeoxide_minecraft_root::I64,
+	pub hashed_seed: ::bungeeoxide_minecraft_root::I64be,
 	pub game_mode: ::bungeeoxide_minecraft_root::U8,
 	pub previous_game_mode: ::bungeeoxide_minecraft_root::I8,
 	pub is_debug: ::bungeeoxide_minecraft_root::Bool,
@@ -25,7 +25,7 @@ pub struct PacketLogin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_hardcore, output)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
 		&_0.world_names,
@@ -39,7 +39,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.do_limited_crafting, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_type, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_name, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.hashed_seed, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.previous_game_mode, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_debug, output)?;
@@ -51,7 +51,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(28)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_isHardcore = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_worldNames =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
@@ -63,7 +63,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_doLimitedCrafting = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_worldType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_worldName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_gameMode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_previousGameMode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_isDebug = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -93,7 +93,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.entity_id)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_hardcore)
 		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.world_names)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_players)
@@ -104,7 +104,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.do_limited_crafting)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_type)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_name)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.hashed_seed)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.game_mode)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.previous_game_mode)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_debug)

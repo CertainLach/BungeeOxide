@@ -4,23 +4,23 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketUpdateHealth {
-	pub health: ::bungeeoxide_minecraft_root::I16,
-	pub food: ::bungeeoxide_minecraft_root::I16,
-	pub food_saturation: ::bungeeoxide_minecraft_root::F32,
+	pub health: ::bungeeoxide_minecraft_root::I16be,
+	pub food: ::bungeeoxide_minecraft_root::I16be,
+	pub food_saturation: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.health, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.food, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.food_saturation, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.health, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.food, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.food_saturation, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_health = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_food = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_foodSaturation = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_health = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_food = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_foodSaturation = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		health: f_health,
 		food: f_food,
@@ -29,9 +29,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.health)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.food)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.food_saturation)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.health)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.food)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.food_saturation)
 }
 
 pub use self::{

@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketWindowClick {
 	pub window_id: ::bungeeoxide_minecraft_root::U8,
-	pub slot: ::bungeeoxide_minecraft_root::I16,
+	pub slot: ::bungeeoxide_minecraft_root::I16be,
 	pub mouse_button: ::bungeeoxide_minecraft_root::I8,
 	pub mode: ::bungeeoxide_minecraft_root::I8,
 	pub changed_slots: Vec<super::PacketWindowClickChangedSlotsValue>,
@@ -14,7 +14,7 @@ pub struct PacketWindowClick {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.slot, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mouse_button, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mode, output)?;
 	super::packet_window_click_changed_slots_value_array_inline_varint::serialize_bytes(
@@ -28,7 +28,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
 	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_mouseButton = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_mode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_changedSlots = super::packet_window_click_changed_slots_value_array_inline_varint::deserialize_bytes(
@@ -47,7 +47,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.slot)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mouse_button)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mode)
 		+ super::packet_window_click_changed_slots_value_array_inline_varint::size_of_bytes(

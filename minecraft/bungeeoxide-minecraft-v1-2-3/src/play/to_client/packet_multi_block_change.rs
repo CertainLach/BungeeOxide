@@ -4,31 +4,31 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMultiBlockChange {
-	pub chunk_x: ::bungeeoxide_minecraft_root::I32,
-	pub chunk_z: ::bungeeoxide_minecraft_root::I32,
+	pub chunk_x: ::bungeeoxide_minecraft_root::I32be,
+	pub chunk_z: ::bungeeoxide_minecraft_root::I32be,
 	// recordCount - virtual field
-	pub data_length: ::bungeeoxide_minecraft_root::I32,
+	pub data_length: ::bungeeoxide_minecraft_root::I32be,
 	pub records: Vec<super::PacketMultiBlockChangeRecordsValue>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.chunk_x, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.chunk_z, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(
-		&(super::packet_multi_block_change_records_value_array_sized::virtual_size(&_0.records) as ::bungeeoxide_minecraft_root::I16),
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_x, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_z, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(
+		&(super::packet_multi_block_change_records_value_array_sized::virtual_size(&_0.records) as ::bungeeoxide_minecraft_root::I16be),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.data_length, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.data_length, output)?;
 	super::packet_multi_block_change_records_value_array_sized::serialize_bytes(&_0.records, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(14)?;
-	let f_chunkX = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_chunkZ = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_recordCount = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_dataLength = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_chunkX = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_chunkZ = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_recordCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_dataLength = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_records = super::packet_multi_block_change_records_value_array_sized::deserialize_bytes(
 		input,
 		super::packet_multi_block_change_records_value_array_sized::Args {
@@ -36,7 +36,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		},
 	)?;
 	debug_assert!(
-		f_recordCount == super::packet_multi_block_change_records_value_array_sized::virtual_size(&f_records) as ::bungeeoxide_minecraft_root::I16,
+		f_recordCount == super::packet_multi_block_change_records_value_array_sized::virtual_size(&f_records) as ::bungeeoxide_minecraft_root::I16be,
 		"virtual field recordCount does not match its value source",
 	);
 	Ok(Ty {
@@ -48,12 +48,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.chunk_x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.chunk_z)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(
-			&(super::packet_multi_block_change_records_value_array_sized::virtual_size(&_0.records) as ::bungeeoxide_minecraft_root::I16),
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_z)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(
+			&(super::packet_multi_block_change_records_value_array_sized::virtual_size(&_0.records) as ::bungeeoxide_minecraft_root::I16be),
 		)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.data_length)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.data_length)
 		+ super::packet_multi_block_change_records_value_array_sized::size_of_bytes(&_0.records)
 }
 

@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketOpenWindowEntityId {
-	EntityHorse(::bungeeoxide_minecraft_root::I32),
+	EntityHorse(::bungeeoxide_minecraft_root::I32be),
 	Default(String),
 }
 
@@ -31,7 +31,7 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
-		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -39,14 +39,14 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.inventory_type;
 	if *__tag == String::from("EntityHorse") {
-		return Ok(Ty::EntityHorse(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?));
+		return Ok(Ty::EntityHorse(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?));
 	}
 	Ok(Ty::Default(__tag.clone()))
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
-		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 		Ty::Default(_) => 0,
 	}
 }

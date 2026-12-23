@@ -5,16 +5,16 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketChatMessage {
 	pub message: String,
-	pub timestamp: ::bungeeoxide_minecraft_root::I64,
-	pub salt: ::bungeeoxide_minecraft_root::I64,
+	pub timestamp: ::bungeeoxide_minecraft_root::I64be,
+	pub salt: ::bungeeoxide_minecraft_root::I64be,
 	pub signature: Vec<u8>,
 	pub signed_preview: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.salt, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.signed_preview, output)?;
 	Ok(())
@@ -23,8 +23,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(19)?;
 	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	let f_signedPreview = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -38,8 +38,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.salt)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
 		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.signed_preview)
 }

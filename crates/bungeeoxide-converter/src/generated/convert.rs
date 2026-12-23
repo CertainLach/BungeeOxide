@@ -23316,7 +23316,7 @@ pub fn carry(
 }
 
 pub mod v1_0_1 {
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
 	pub use ::bungeeoxide_minecraft::u8_array_sized as play_to_client_packet_multi_block_change_block_ids;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
@@ -23348,7 +23348,7 @@ pub mod v1_0_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_experience as play_to_client_packet_experience;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change as play_to_client_packet_game_state_change;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change_reason as play_to_client_packet_game_state_change_reason;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_handshake as play_to_client_packet_handshake;
@@ -23408,13 +23408,13 @@ pub mod v1_0_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 }
 
 pub mod v1_1 {
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_custom_payload_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_custom_payload_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
 	pub use ::bungeeoxide_minecraft::u8_array_sized as play_to_client_packet_multi_block_change_block_ids;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
@@ -23445,7 +23445,7 @@ pub mod v1_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_experience as play_to_client_packet_experience;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change as play_to_client_packet_game_state_change;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change_reason as play_to_client_packet_game_state_change_reason;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_handshake as play_to_client_packet_handshake;
@@ -23499,7 +23499,7 @@ pub mod v1_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet as play_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
@@ -23513,7 +23513,7 @@ pub mod v1_1 {
 
 pub mod v1_2_3 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_custom_payload_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_custom_payload_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::entity_metadata;
@@ -23543,7 +23543,7 @@ pub mod v1_2_3 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_experience as play_to_client_packet_experience;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change as play_to_client_packet_game_state_change;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change_reason as play_to_client_packet_game_state_change_reason;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_handshake as play_to_client_packet_handshake;
@@ -23591,7 +23591,7 @@ pub mod v1_2_3 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -23613,7 +23613,7 @@ pub mod v1_2_3 {
 
 pub mod v1_2_5 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_custom_payload_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_custom_payload_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::entity_metadata;
@@ -23643,7 +23643,7 @@ pub mod v1_2_5 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_experience as play_to_client_packet_experience;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change as play_to_client_packet_game_state_change;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_game_state_change_reason as play_to_client_packet_game_state_change_reason;
 	pub use ::bungeeoxide_minecraft::v1_0_1::play::to_client::packet_handshake as play_to_client_packet_handshake;
@@ -23691,7 +23691,7 @@ pub mod v1_2_5 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_0_1::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -23715,10 +23715,10 @@ pub mod v1_2_5 {
 
 pub mod v1_3_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_custom_payload_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_custom_payload_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_0_1::entity_metadata_item;
@@ -23799,7 +23799,7 @@ pub mod v1_3_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk_bulk as play_to_client_packet_map_chunk_bulk;
@@ -23824,16 +23824,16 @@ pub mod v1_3_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_settings as play_to_server_packet_settings;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 }
 
 pub mod v1_4_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_custom_payload_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_custom_payload_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
 	pub use ::bungeeoxide_minecraft::buffer_inline_u8 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -23901,7 +23901,7 @@ pub mod v1_4_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk_bulk as play_to_client_packet_map_chunk_bulk;
@@ -23922,7 +23922,7 @@ pub mod v1_4_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_4_2::entity_metadata_item;
@@ -23944,9 +23944,9 @@ pub mod v1_4_2 {
 
 pub mod v1_4_5 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24013,7 +24013,7 @@ pub mod v1_4_5 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk_bulk as play_to_client_packet_map_chunk_bulk;
@@ -24034,7 +24034,7 @@ pub mod v1_4_5 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_spawn_entity_item as play_to_client_packet_spawn_entity_item;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
@@ -24055,9 +24055,9 @@ pub mod v1_4_5 {
 
 pub mod v1_4_7 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24121,7 +24121,7 @@ pub mod v1_4_7 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24139,7 +24139,7 @@ pub mod v1_4_7 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24165,9 +24165,9 @@ pub mod v1_4_7 {
 
 pub mod v1_5_1 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24212,7 +24212,7 @@ pub mod v1_5_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -24231,7 +24231,7 @@ pub mod v1_5_1 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24249,7 +24249,7 @@ pub mod v1_5_1 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24286,9 +24286,9 @@ pub mod v1_5_1 {
 
 pub mod v1_5_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24333,7 +24333,7 @@ pub mod v1_5_2 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -24352,7 +24352,7 @@ pub mod v1_5_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24370,7 +24370,7 @@ pub mod v1_5_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24407,9 +24407,9 @@ pub mod v1_5_2 {
 
 pub mod v1_6_1 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24450,7 +24450,7 @@ pub mod v1_6_1 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -24468,7 +24468,7 @@ pub mod v1_6_1 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24485,7 +24485,7 @@ pub mod v1_6_1 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24523,7 +24523,7 @@ pub mod v1_6_1 {
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_statistics as play_to_client_packet_statistics;
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_update_attributes as play_to_client_packet_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_update_attributes_properties_value as play_to_client_packet_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_update_health as play_to_client_packet_update_health;
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_server::packet as play_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_6_1::play::to_server::packet_abilities as play_to_server_packet_abilities;
@@ -24533,9 +24533,9 @@ pub mod v1_6_1 {
 
 pub mod v1_6_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24576,7 +24576,7 @@ pub mod v1_6_2 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -24594,7 +24594,7 @@ pub mod v1_6_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24611,7 +24611,7 @@ pub mod v1_6_2 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24655,16 +24655,16 @@ pub mod v1_6_2 {
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_open_sign_entity as play_to_client_packet_open_sign_entity;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes as play_to_client_packet_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value as play_to_client_packet_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value as play_to_client_packet_update_attributes_properties_items_modifiers_items;
-	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16 as play_to_client_packet_update_attributes_properties_items_modifiers;
+	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16be as play_to_client_packet_update_attributes_properties_items_modifiers;
 }
 
 pub mod v1_6_4 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as play_to_client_packet_map_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as play_to_client_packet_map_data;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_item;
@@ -24705,7 +24705,7 @@ pub mod v1_6_4 {
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_ibi;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_iii;
 	pub use ::bungeeoxide_minecraft::v1_0_1::position_isi;
-	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_0_1::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_0_1::vec3i16;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_client::packet_custom_payload as play_to_client_packet_custom_payload;
 	pub use ::bungeeoxide_minecraft::v1_1::play::to_server::packet_custom_payload as play_to_server_packet_custom_payload;
@@ -24723,7 +24723,7 @@ pub mod v1_6_4 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_entity_equipment as play_to_client_packet_entity_equipment;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
@@ -24740,7 +24740,7 @@ pub mod v1_6_4 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_protocol as play_to_server_packet_set_protocol;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24784,16 +24784,16 @@ pub mod v1_6_4 {
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_open_sign_entity as play_to_client_packet_open_sign_entity;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes as play_to_client_packet_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value as play_to_client_packet_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value as play_to_client_packet_update_attributes_properties_items_modifiers_items;
-	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16 as play_to_client_packet_update_attributes_properties_items_modifiers;
+	pub use ::bungeeoxide_minecraft::v1_6_2::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16be as play_to_client_packet_update_attributes_properties_items_modifiers;
 }
 
 pub mod v1_7 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_map_chunk_bulk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i16 as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::buffer_inline_i32 as play_to_client_packet_map_chunk_compressed_chunk_data;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_i8 as play_to_client_packet_entity_destroy;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i16be as login_to_client_packet_encryption_begin_public_key;
+	pub use ::bungeeoxide_minecraft::buffer_inline_i32be as play_to_client_packet_map_chunk_compressed_chunk_data;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_i8 as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::v1_0_1::effect_id;
 	pub use ::bungeeoxide_minecraft::v1_0_1::legacy_block;
@@ -24835,7 +24835,7 @@ pub mod v1_7 {
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_3_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_3_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_3_2::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_update_time as play_to_client_packet_update_time;
 	pub use ::bungeeoxide_minecraft::v1_4_2::play::to_client::packet_world_event as play_to_client_packet_world_event;
@@ -24872,7 +24872,7 @@ pub mod v1_7 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_entity_metadata as play_to_client_packet_entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_game_state_change as play_to_client_packet_game_state_change;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_game_state_change_reason as play_to_client_packet_game_state_change_reason;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_login as play_to_client_packet_login;
@@ -24906,9 +24906,9 @@ pub mod v1_7 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes as play_to_client_packet_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value as play_to_client_packet_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value_modifiers_value as play_to_client_packet_update_attributes_properties_items_modifiers_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16 as play_to_client_packet_update_attributes_properties_items_modifiers;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_i16be as play_to_client_packet_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_update_sign as play_to_client_packet_update_sign;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_world_particles as play_to_client_packet_world_particles;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_server::packet as play_to_server_packet;
@@ -24924,7 +24924,7 @@ pub mod v1_7 {
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
-	pub use ::bungeeoxide_minecraft::v1_7::string_array_inline_i16 as play_to_client_packet_scoreboard_team_mode_v0_players;
+	pub use ::bungeeoxide_minecraft::v1_7::string_array_inline_i16be as play_to_client_packet_scoreboard_team_mode_v0_players;
 	pub use ::bungeeoxide_minecraft::v1_7::string_array_inline_varint as play_to_client_packet_tab_complete;
 }
 
@@ -24953,7 +24953,7 @@ pub mod v1_8 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_named_sound_effect as play_to_client_packet_named_sound_effect;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_spawn_entity_experience_orb as play_to_client_packet_spawn_entity_experience_orb;
@@ -25049,7 +25049,7 @@ pub mod v1_8 {
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_transaction as play_to_client_packet_transaction;
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes as play_to_client_packet_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes_properties_value as play_to_client_packet_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes_properties_value_modifiers_value as play_to_client_packet_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_8::play::to_client::packet_update_entity_nbt as play_to_client_packet_update_entity_nbt;
@@ -25086,7 +25086,7 @@ pub mod v1_8 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as play_to_server_packet_tab_complete_block;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::varint_array_inline_varint as play_to_client_packet_entity_destroy;
 	pub use ::bungeeoxide_minecraft::varint_array_sized_1 as play_to_client_packet_world_particles_data_v37;
@@ -25118,7 +25118,7 @@ pub mod v1_9 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -25200,7 +25200,7 @@ pub mod v1_9 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata_item;
@@ -25220,7 +25220,7 @@ pub mod v1_9 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -25290,7 +25290,7 @@ pub mod v1_9_2 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -25371,7 +25371,7 @@ pub mod v1_9_2 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata_item;
@@ -25390,7 +25390,7 @@ pub mod v1_9_2 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -25463,7 +25463,7 @@ pub mod v1_9_4 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -25543,7 +25543,7 @@ pub mod v1_9_4 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata_item;
@@ -25562,7 +25562,7 @@ pub mod v1_9_4 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -25635,7 +25635,7 @@ pub mod v1_10 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -25712,7 +25712,7 @@ pub mod v1_10 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata_item;
@@ -25731,7 +25731,7 @@ pub mod v1_10 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -25806,7 +25806,7 @@ pub mod v1_11 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -25880,7 +25880,7 @@ pub mod v1_11 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata;
 	pub use ::bungeeoxide_minecraft::v1_9::entity_metadata_item;
@@ -25899,7 +25899,7 @@ pub mod v1_11 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -25953,7 +25953,7 @@ pub mod v1_11 {
 
 pub mod v1_12 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::uuid_option as entity_metadata_item_v11;
@@ -25978,7 +25978,7 @@ pub mod v1_12 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -26052,7 +26052,7 @@ pub mod v1_12 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_item_id;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_state;
@@ -26066,7 +26066,7 @@ pub mod v1_12 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -26140,9 +26140,9 @@ pub mod v1_12 {
 	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_crafting_book_data_v1 as play_to_server_packet_crafting_book_data_v1;
 	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid as play_to_server_packet_prepare_crafting_grid;
 	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_prepare_entry_value as play_to_server_packet_prepare_crafting_grid_prepare_entry_items;
-	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16 as play_to_server_packet_prepare_crafting_grid_prepare_entry;
+	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be as play_to_server_packet_prepare_crafting_grid_prepare_entry;
 	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_return_entry_value as play_to_server_packet_prepare_crafting_grid_return_entry_items;
-	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_return_entry_value_array_inline_u16 as play_to_server_packet_prepare_crafting_grid_return_entry;
+	pub use ::bungeeoxide_minecraft::v1_12::play::to_server::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be as play_to_server_packet_prepare_crafting_grid_return_entry;
 	pub use ::bungeeoxide_minecraft::varint_array_inline_varint as play_to_client_packet_unlock_recipes_recipes1;
 	pub use ::bungeeoxide_minecraft::varint_array_sized_1 as play_to_client_packet_world_particles_data_v37;
 	pub use ::bungeeoxide_minecraft::varint_array_sized_2 as play_to_client_packet_world_particles_data_v36;
@@ -26150,7 +26150,7 @@ pub mod v1_12 {
 
 pub mod v1_12_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::uuid_option as entity_metadata_item_v11;
@@ -26175,7 +26175,7 @@ pub mod v1_12_1 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -26249,7 +26249,7 @@ pub mod v1_12_1 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_item_id;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_state;
@@ -26263,7 +26263,7 @@ pub mod v1_12_1 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -26344,7 +26344,7 @@ pub mod v1_12_1 {
 
 pub mod v1_12_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::uuid_option as entity_metadata_item_v11;
@@ -26369,7 +26369,7 @@ pub mod v1_12_2 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value as play_to_client_packet_statistics_items;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_statistics_value_array_inline_varint as play_to_client_packet_statistics;
@@ -26443,7 +26443,7 @@ pub mod v1_12_2 {
 	pub use ::bungeeoxide_minecraft::v1_8::position;
 	pub use ::bungeeoxide_minecraft::v1_8::position_option as entity_metadata_item_v9;
 	pub use ::bungeeoxide_minecraft::v1_8::slot;
-	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_8::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_8::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_item_id;
 	pub use ::bungeeoxide_minecraft::v1_9::legacy_state;
@@ -26457,7 +26457,7 @@ pub mod v1_12_2 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_map as play_to_client_packet_map;
@@ -26538,7 +26538,7 @@ pub mod v1_12_2 {
 
 pub mod v1_13 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -26561,7 +26561,7 @@ pub mod v1_13 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
@@ -26624,7 +26624,7 @@ pub mod v1_13 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -26783,7 +26783,7 @@ pub mod v1_13 {
 	pub use ::bungeeoxide_minecraft::v1_13::play::to_server::packet_update_structure_block as play_to_server_packet_update_structure_block;
 	pub use ::bungeeoxide_minecraft::v1_13::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13::slot;
-	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_varint as play_to_client_packet_declare_recipes_items_data_crafting_shaped_ingredients_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13::slot_default;
 	pub use ::bungeeoxide_minecraft::varint_array_inline_varint as command_node_children;
@@ -26791,7 +26791,7 @@ pub mod v1_13 {
 
 pub mod v1_13_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -26814,7 +26814,7 @@ pub mod v1_13_1 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
@@ -26877,7 +26877,7 @@ pub mod v1_13_1 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -27034,7 +27034,7 @@ pub mod v1_13_1 {
 	pub use ::bungeeoxide_minecraft::v1_13::play::to_server::packet_update_structure_block as play_to_server_packet_update_structure_block;
 	pub use ::bungeeoxide_minecraft::v1_13::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13::slot;
-	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13::slot_array_inline_varint as play_to_client_packet_declare_recipes_items_data_crafting_shaped_ingredients_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13::slot_default;
 	pub use ::bungeeoxide_minecraft::v1_13_1::play::to_server::packet as play_to_server_packet;
@@ -27044,7 +27044,7 @@ pub mod v1_13_1 {
 
 pub mod v1_13_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -27067,7 +27067,7 @@ pub mod v1_13_2 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
@@ -27130,7 +27130,7 @@ pub mod v1_13_2 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -27289,7 +27289,7 @@ pub mod v1_13_2 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as play_to_client_packet_declare_recipes_items_data_crafting_shaped_ingredients_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
 	pub use ::bungeeoxide_minecraft::varint_array_inline_varint as command_node_children;
@@ -27297,7 +27297,7 @@ pub mod v1_13_2 {
 
 pub mod v1_14 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -27320,7 +27320,7 @@ pub mod v1_14 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -27369,7 +27369,7 @@ pub mod v1_14 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -27488,7 +27488,7 @@ pub mod v1_14 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -27562,7 +27562,7 @@ pub mod v1_14 {
 
 pub mod v1_14_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -27585,7 +27585,7 @@ pub mod v1_14_1 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -27634,7 +27634,7 @@ pub mod v1_14_1 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -27753,7 +27753,7 @@ pub mod v1_14_1 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -27827,7 +27827,7 @@ pub mod v1_14_1 {
 
 pub mod v1_14_3 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -27850,7 +27850,7 @@ pub mod v1_14_3 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -27899,7 +27899,7 @@ pub mod v1_14_3 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -28018,7 +28018,7 @@ pub mod v1_14_3 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -28092,7 +28092,7 @@ pub mod v1_14_3 {
 
 pub mod v1_14_4 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -28115,7 +28115,7 @@ pub mod v1_14_4 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -28164,7 +28164,7 @@ pub mod v1_14_4 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -28283,7 +28283,7 @@ pub mod v1_14_4 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -28358,8 +28358,8 @@ pub mod v1_14_4 {
 
 pub mod v1_15 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i32_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i32be_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -28382,7 +28382,7 @@ pub mod v1_15 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -28431,7 +28431,7 @@ pub mod v1_15 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -28548,7 +28548,7 @@ pub mod v1_15 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -28628,8 +28628,8 @@ pub mod v1_15 {
 
 pub mod v1_15_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i32_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i32be_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -28652,7 +28652,7 @@ pub mod v1_15_1 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -28701,7 +28701,7 @@ pub mod v1_15_1 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -28818,7 +28818,7 @@ pub mod v1_15_1 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -28898,8 +28898,8 @@ pub mod v1_15_1 {
 
 pub mod v1_15_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i32_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i32be_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -28922,7 +28922,7 @@ pub mod v1_15_2 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -28971,7 +28971,7 @@ pub mod v1_15_2 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -29088,7 +29088,7 @@ pub mod v1_15_2 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -29168,8 +29168,8 @@ pub mod v1_15_2 {
 
 pub mod v1_16 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i32_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i32be_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -29190,7 +29190,7 @@ pub mod v1_16 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -29239,7 +29239,7 @@ pub mod v1_16 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -29350,7 +29350,7 @@ pub mod v1_16 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -29440,8 +29440,8 @@ pub mod v1_16 {
 
 pub mod v1_16_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i32_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i32be_array_sized_1024 as play_to_client_packet_map_chunk_biomes_true;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -29462,7 +29462,7 @@ pub mod v1_16_1 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -29511,7 +29511,7 @@ pub mod v1_16_1 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -29622,7 +29622,7 @@ pub mod v1_16_1 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -29712,7 +29712,7 @@ pub mod v1_16_1 {
 
 pub mod v1_16_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -29733,7 +29733,7 @@ pub mod v1_16_2 {
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_animation as play_to_client_packet_animation;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion as play_to_client_packet_explosion;
 	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value as play_to_client_packet_explosion_affected_block_offsets_items;
-	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32 as play_to_client_packet_explosion_affected_block_offsets;
+	pub use ::bungeeoxide_minecraft::v1_7::play::to_client::packet_explosion_affected_block_offsets_value_array_inline_i32be as play_to_client_packet_explosion_affected_block_offsets;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_client::packet as status_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet as status_to_server_packet;
 	pub use ::bungeeoxide_minecraft::v1_7::status::to_server::packet_ping_start as status_to_server_packet_ping_start;
@@ -29782,7 +29782,7 @@ pub mod v1_16_2 {
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_teleport as play_to_client_packet_entity_teleport;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes as play_to_client_packet_entity_update_attributes;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value as play_to_client_packet_entity_update_attributes_properties_items;
-	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32 as play_to_client_packet_entity_update_attributes_properties;
+	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_array_inline_i32be as play_to_client_packet_entity_update_attributes_properties;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value as play_to_client_packet_entity_update_attributes_properties_items_modifiers_items;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint as play_to_client_packet_entity_update_attributes_properties_items_modifiers;
 	pub use ::bungeeoxide_minecraft::v1_9::play::to_client::packet_position as play_to_client_packet_position;
@@ -29888,7 +29888,7 @@ pub mod v1_16_2 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_window_click as play_to_server_packet_window_click;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -29982,8 +29982,8 @@ pub mod v1_16_2 {
 
 pub mod v1_17 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_bit_map;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_bit_map;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -30138,7 +30138,7 @@ pub mod v1_17 {
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_edit_book as play_to_server_packet_edit_book;
 	pub use ::bungeeoxide_minecraft::v1_13_2::play::to_server::packet_set_creative_slot as play_to_server_packet_set_creative_slot;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot;
-	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16 as play_to_client_packet_window_items_items;
+	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_i16be as play_to_client_packet_window_items_items;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_array_inline_varint as minecraft_smelting_format_ingredient;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_option as play_to_client_packet_trade_list_trades_items_input_item2;
 	pub use ::bungeeoxide_minecraft::v1_13_2::slot_true;
@@ -30260,8 +30260,8 @@ pub mod v1_17 {
 
 pub mod v1_17_1 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_bit_map;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_bit_map;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_array_inline_varint as play_to_client_packet_map_chunk_block_entities;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -30537,8 +30537,8 @@ pub mod v1_17_1 {
 
 pub mod v1_18 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -30819,8 +30819,8 @@ pub mod v1_18 {
 
 pub mod v1_18_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -31101,8 +31101,8 @@ pub mod v1_18_2 {
 
 pub mod v1_19 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_option as play_to_client_packet_entity_effect_factor_codec;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -31405,8 +31405,8 @@ pub mod v1_19 {
 pub mod v1_19_2 {
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint_option as play_to_client_packet_message_header_previous_signature;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_option as play_to_client_packet_entity_effect_factor_codec;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -31722,9 +31722,9 @@ pub mod v1_19_3 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
-	pub use ::bungeeoxide_minecraft::f32_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_option as play_to_client_packet_entity_effect_factor_codec;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -32040,9 +32040,9 @@ pub mod v1_19_4 {
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint_option as play_to_client_packet_server_data_icon_bytes;
-	pub use ::bungeeoxide_minecraft::f32_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_option as play_to_client_packet_entity_effect_factor_codec;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -32369,9 +32369,9 @@ pub mod v1_20 {
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint_option as play_to_client_packet_server_data_icon_bytes;
-	pub use ::bungeeoxide_minecraft::f32_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::nbt_option as play_to_client_packet_entity_effect_factor_codec;
 	pub use ::bungeeoxide_minecraft::pstring_varint as handshaking_to_server_packet_set_protocol_server_host;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
@@ -32698,9 +32698,9 @@ pub mod v1_20_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint_option as play_to_client_packet_server_data_icon_bytes;
-	pub use ::bungeeoxide_minecraft::f32_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as play_to_client_packet_entity_sound_effect_sound_event_v0_range;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_custom_payload_channel;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -33037,9 +33037,9 @@ pub mod v1_20_3 {
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as login_to_client_packet_encryption_begin_public_key;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint_option as play_to_client_packet_server_data_icon_bytes;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_map_chunk_sky_light_mask;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_custom_payload_channel;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -33389,11 +33389,11 @@ pub mod v1_20_5 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_option as slot_component_tool_rules_items_speed;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as item_firework_explosion_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as slot_component_tool_rules_items_speed;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as item_firework_explosion_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -33828,11 +33828,11 @@ pub mod v1_21_1 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_option as slot_component_tool_rules_items_speed;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as item_firework_explosion_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as slot_component_tool_rules_items_speed;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as item_firework_explosion_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -34287,11 +34287,11 @@ pub mod v1_21_3 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as item_firework_explosion_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as item_firework_explosion_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -34773,12 +34773,12 @@ pub mod v1_21_4 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -35265,12 +35265,12 @@ pub mod v1_21_5 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -35784,12 +35784,12 @@ pub mod v1_21_6 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -36325,12 +36325,12 @@ pub mod v1_21_8 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -36866,12 +36866,12 @@ pub mod v1_21_9 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -37461,12 +37461,12 @@ pub mod v1_21_11 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -38068,12 +38068,12 @@ pub mod v26_1 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -38684,12 +38684,12 @@ pub mod v26_2 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -39303,12 +39303,12 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as play_to_client_packet_hide_message_v0;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -39937,12 +39937,12 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as login_to_server_packet_encryption_begin_signature;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -40583,12 +40583,12 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::buffer::sized as login_to_server_packet_encryption_begin_signature;
 	pub use ::bungeeoxide_minecraft::buffer::sized_option as play_to_client_packet_player_chat_signature;
 	pub use ::bungeeoxide_minecraft::buffer_inline_varint as packet_common_store_cookie_value;
-	pub use ::bungeeoxide_minecraft::f32_array_inline_varint as slot_component_custom_model_data_floats;
-	pub use ::bungeeoxide_minecraft::f32_option as item_sound_event_fixed_range;
-	pub use ::bungeeoxide_minecraft::i32_array_inline_varint as slot_component_custom_model_data_colors;
-	pub use ::bungeeoxide_minecraft::i32_option as slot_component_potion_contents_custom_color;
-	pub use ::bungeeoxide_minecraft::i64_array_inline_varint as play_to_client_packet_debug_sample_sample;
-	pub use ::bungeeoxide_minecraft::i64_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
+	pub use ::bungeeoxide_minecraft::f32be_array_inline_varint as slot_component_custom_model_data_floats;
+	pub use ::bungeeoxide_minecraft::f32be_option as item_sound_event_fixed_range;
+	pub use ::bungeeoxide_minecraft::i32be_array_inline_varint as slot_component_custom_model_data_colors;
+	pub use ::bungeeoxide_minecraft::i32be_option as slot_component_potion_contents_custom_color;
+	pub use ::bungeeoxide_minecraft::i64be_array_inline_varint as play_to_client_packet_debug_sample_sample;
+	pub use ::bungeeoxide_minecraft::i64be_option as play_to_client_packet_advancements_progress_mapping_items_value_items_criterion_progress;
 	pub use ::bungeeoxide_minecraft::pstring_varint as configuration_to_client_packet_cookie_request;
 	pub use ::bungeeoxide_minecraft::rest_buffer_option as login_to_server_packet_login_plugin_response_data;
 	pub use ::bungeeoxide_minecraft::u8_array_inline_varint as play_to_client_packet_map_chunk_sky_light_items;
@@ -45117,8 +45117,8 @@ pub fn up_v1_0_1_1_1_v1_0_1_LegacyItem_3(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -45176,9 +45176,9 @@ pub fn up_v1_0_1_1_1_v1_0_1_LegacyItemId_6(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_0_1_1_1_v1_0_1_play_toClient_packet_named_entity_spawn_5(
@@ -45600,8 +45600,8 @@ pub fn down_v1_0_1_1_1_v1_0_1_LegacyItem_18(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -45657,9 +45657,9 @@ pub fn down_v1_0_1_1_1_v1_0_1_LegacyItemId_21(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_0_1_1_1_v1_0_1_play_toClient_packet_named_entity_spawn_20(
@@ -46353,7 +46353,7 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toClient_packet_login_37(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketLogin> {
 	let _0 = &v;
-	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32;
+	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketLogin {
 		entity_id,
 		username,
@@ -46392,8 +46392,8 @@ pub fn up_v1_1_1_2_3_v1_0_1_LegacyItem_39(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -46420,7 +46420,7 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toClient_packet_respawn_40(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketRespawn> {
 	let _0 = &v;
-	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32;
+	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketRespawn {
 		difficulty,
 		gamemode,
@@ -46450,9 +46450,9 @@ pub fn up_v1_1_1_2_3_v1_0_1_LegacyItemId_42(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_1_1_2_3_v1_0_1_play_toClient_packet_named_entity_spawn_41(
@@ -46655,7 +46655,7 @@ pub fn up_v1_1_1_2_3_v1_0_1_LegacyBlock_52(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -46920,8 +46920,8 @@ pub fn down_v1_1_1_2_3_v1_0_1_LegacyItem_56(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -47200,7 +47200,7 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toServer_packet_login_59(
 			username,
 			level_type,
 			game_mode,
-			dimension: dimension as ::bungeeoxide_minecraft::I32,
+			dimension: dimension as ::bungeeoxide_minecraft::I32be,
 			difficulty,
 			world_height,
 			max_players,
@@ -47236,7 +47236,7 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toServer_packet_respawn_61(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_2_3::play::to_server::PacketRespawn {
-			dimension: dimension as ::bungeeoxide_minecraft::I32,
+			dimension: dimension as ::bungeeoxide_minecraft::I32be,
 			difficulty,
 			gamemode,
 			world_height,
@@ -47695,8 +47695,8 @@ pub fn down_v1_2_3_1_2_5_v1_0_1_LegacyItem_69(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -47729,9 +47729,9 @@ pub fn down_v1_2_3_1_2_5_v1_0_1_LegacyItemId_71(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_2_3_1_2_5_v1_0_1_play_toClient_packet_named_entity_spawn_70(
@@ -47941,7 +47941,7 @@ pub fn down_v1_2_3_1_2_5_v1_0_1_LegacyBlock_83(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -48453,9 +48453,9 @@ pub fn up_v1_2_5_1_3_2_v1_0_1_LegacyItemId_90(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_named_entity_spawn_89(
@@ -48505,8 +48505,8 @@ pub fn up_v1_2_5_1_3_2_v1_0_1_LegacyItem_93(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -48683,7 +48683,7 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_affectedBlockOffset
 	)
 }
 
-pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_101(
+pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_101(
 	v: Vec<::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketExplosionAffectedBlockOffsetsValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -48721,7 +48721,7 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_100(
 			y,
 			z,
 			radius,
-			affected_block_offsets: up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_101(
+			affected_block_offsets: up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_101(
 				affected_block_offsets,
 				cx,
 			)?,
@@ -48955,8 +48955,8 @@ pub fn down_v1_2_5_1_3_2_v1_2_3_play_toClient_packet_login_104(
 			entity_id,
 			username: __f_username,
 			level_type,
-			game_mode: game_mode as ::bungeeoxide_minecraft::I32,
-			dimension: dimension as ::bungeeoxide_minecraft::I32,
+			game_mode: game_mode as ::bungeeoxide_minecraft::I32be,
+			dimension: dimension as ::bungeeoxide_minecraft::I32be,
 			difficulty,
 			world_height,
 			max_players,
@@ -48975,9 +48975,9 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_LegacyItemId_106(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_named_entity_spawn_105(
@@ -49025,8 +49025,8 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_LegacyItem_109(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -49206,7 +49206,7 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_LegacyBlock_119(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -49304,7 +49304,7 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_affectedBlockOffs
 	)
 }
 
-pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_122(
+pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_122(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketExplosionAffectedBlockOffsetsValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -49339,7 +49339,7 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_121(
 			y,
 			z,
 			radius,
-			affected_block_offsets: down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_122(
+			affected_block_offsets: down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_122(
 				affected_block_offsets,
 				cx,
 			)?,
@@ -49788,8 +49788,8 @@ pub fn up_v1_3_2_1_4_2_v1_0_1_LegacyItem_131(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -49848,9 +49848,9 @@ pub fn up_v1_3_2_1_4_2_v1_0_1_LegacyItemId_133(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_3_2_1_4_2_v1_4_2_entityMetadata_Value_ANON_136(
@@ -50003,7 +50003,7 @@ pub fn up_v1_3_2_1_4_2_v1_0_1_LegacyBlock_144(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -50098,9 +50098,9 @@ pub fn up_v1_3_2_1_4_2_v1_3_2_LegacyBlockId_147(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_block_action_146(
@@ -50156,7 +50156,7 @@ pub fn up_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_set_slot_149(
 	)
 }
 
-pub fn up_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16_151(
+pub fn up_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16be_151(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -50179,7 +50179,7 @@ pub fn up_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_window_items_150(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16_151(items, cx)?,
+			items: up_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16be_151(items, cx)?,
 		},
 	)
 }
@@ -50493,8 +50493,8 @@ pub fn down_v1_3_2_1_4_2_v1_0_1_LegacyItem_160(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -50587,7 +50587,7 @@ pub fn down_v1_3_2_1_4_2_v1_0_1_LegacyBlock_165(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -50682,9 +50682,9 @@ pub fn down_v1_3_2_1_4_2_v1_3_2_LegacyBlockId_168(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_block_action_167(
@@ -50721,7 +50721,7 @@ pub fn down_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_set_slot_169(
 	)
 }
 
-pub fn down_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16_171(
+pub fn down_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16be_171(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -50744,7 +50744,7 @@ pub fn down_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_window_items_170(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16_171(items, cx)?,
+			items: down_v1_3_2_1_4_2_v1_3_2_slot_array_inline_i16be_171(items, cx)?,
 		},
 	)
 }
@@ -51442,8 +51442,8 @@ pub fn up_v1_4_2_1_4_5_v1_0_1_LegacyItem_189(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -51502,9 +51502,9 @@ pub fn up_v1_4_2_1_4_5_v1_0_1_LegacyItemId_191(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_4_2_1_4_5_v1_4_5_entityMetadata_Value_ANON_194(
@@ -51726,7 +51726,7 @@ pub fn up_v1_4_2_1_4_5_v1_3_2_play_toClient_packet_set_slot_202(
 	)
 }
 
-pub fn up_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16_204(
+pub fn up_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16be_204(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -51749,7 +51749,7 @@ pub fn up_v1_4_2_1_4_5_v1_3_2_play_toClient_packet_window_items_203(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16_204(items, cx)?,
+			items: up_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16be_204(items, cx)?,
 		},
 	)
 }
@@ -51771,7 +51771,7 @@ pub fn up_v1_4_2_1_4_5_v1_3_2_play_toClient_packet_set_creative_slot_205(
 	)
 }
 
-pub fn up_v1_4_2_1_4_5_buffer_inline_i16_207(
+pub fn up_v1_4_2_1_4_5_buffer_inline_i16be_207(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
@@ -51792,7 +51792,7 @@ pub fn up_v1_4_2_1_4_5_v1_4_5_play_toClient_packet_map_206(
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketMap {
 			item_type,
 			item_damage,
-			data: up_v1_4_2_1_4_5_buffer_inline_i16_207(data, cx)?,
+			data: up_v1_4_2_1_4_5_buffer_inline_i16be_207(data, cx)?,
 		},
 	)
 }
@@ -52032,8 +52032,8 @@ pub fn down_v1_4_2_1_4_5_v1_0_1_LegacyItem_212(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -52101,9 +52101,9 @@ pub fn down_v1_4_2_1_4_5_v1_0_1_LegacyItemId_214(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_4_2_1_4_5_v1_4_2_entityMetadata_Value_ANON_217(
@@ -52337,7 +52337,7 @@ pub fn down_v1_4_2_1_4_5_v1_3_2_play_toClient_packet_set_slot_225(
 	)
 }
 
-pub fn down_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16_227(
+pub fn down_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16be_227(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -52360,7 +52360,7 @@ pub fn down_v1_4_2_1_4_5_v1_3_2_play_toClient_packet_window_items_226(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16_227(items, cx)?,
+			items: down_v1_4_2_1_4_5_v1_3_2_slot_array_inline_i16be_227(items, cx)?,
 		},
 	)
 }
@@ -52996,8 +52996,8 @@ pub fn up_v1_4_5_1_4_7_v1_0_1_LegacyItem_243(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -53056,9 +53056,9 @@ pub fn up_v1_4_5_1_4_7_v1_0_1_LegacyItemId_245(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_4_5_1_4_7_v1_4_5_entityMetadataItem_248(
@@ -53335,7 +53335,7 @@ pub fn up_v1_4_5_1_4_7_v1_3_2_play_toClient_packet_set_slot_257(
 	)
 }
 
-pub fn up_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16_259(
+pub fn up_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16be_259(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -53358,7 +53358,7 @@ pub fn up_v1_4_5_1_4_7_v1_3_2_play_toClient_packet_window_items_258(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16_259(items, cx)?,
+			items: up_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16be_259(items, cx)?,
 		},
 	)
 }
@@ -53615,8 +53615,8 @@ pub fn down_v1_4_5_1_4_7_v1_0_1_LegacyItem_265(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -53684,9 +53684,9 @@ pub fn down_v1_4_5_1_4_7_v1_0_1_LegacyItemId_267(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_4_5_1_4_7_v1_4_5_entityMetadataItem_270(
@@ -53829,7 +53829,7 @@ pub fn down_v1_4_5_1_4_7_v1_0_1_LegacyBlock_275(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -53924,9 +53924,9 @@ pub fn down_v1_4_5_1_4_7_v1_3_2_LegacyBlockId_278(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_4_5_1_4_7_v1_3_2_play_toClient_packet_block_action_277(
@@ -53963,7 +53963,7 @@ pub fn down_v1_4_5_1_4_7_v1_3_2_play_toClient_packet_set_slot_279(
 	)
 }
 
-pub fn down_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16_281(
+pub fn down_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16be_281(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -53986,7 +53986,7 @@ pub fn down_v1_4_5_1_4_7_v1_3_2_play_toClient_packet_window_items_280(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16_281(items, cx)?,
+			items: down_v1_4_5_1_4_7_v1_3_2_slot_array_inline_i16be_281(items, cx)?,
 		},
 	)
 }
@@ -54596,8 +54596,8 @@ pub fn up_v1_4_7_1_5_1_v1_0_1_LegacyItem_295(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -54656,9 +54656,9 @@ pub fn up_v1_4_7_1_5_1_v1_0_1_LegacyItemId_297(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_4_7_1_5_1_v1_4_5_entityMetadataItem_300(
@@ -54807,7 +54807,7 @@ pub fn up_v1_4_7_1_5_1_v1_0_1_LegacyBlock_306(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -54902,9 +54902,9 @@ pub fn up_v1_4_7_1_5_1_v1_3_2_LegacyBlockId_309(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_block_action_308(
@@ -54965,7 +54965,7 @@ pub fn up_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_set_slot_311(
 	)
 }
 
-pub fn up_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16_313(
+pub fn up_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16be_313(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -54988,7 +54988,7 @@ pub fn up_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_window_items_312(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16_313(items, cx)?,
+			items: up_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16be_313(items, cx)?,
 		},
 	)
 }
@@ -55249,8 +55249,8 @@ pub fn down_v1_4_7_1_5_1_v1_0_1_LegacyItem_319(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -55318,9 +55318,9 @@ pub fn down_v1_4_7_1_5_1_v1_0_1_LegacyItemId_321(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItemId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_4_7_1_5_1_v1_4_5_entityMetadataItem_324(
@@ -55480,7 +55480,7 @@ pub fn down_v1_4_7_1_5_1_v1_0_1_LegacyBlock_330(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -55575,9 +55575,9 @@ pub fn down_v1_4_7_1_5_1_v1_3_2_LegacyBlockId_333(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_block_action_332(
@@ -55636,7 +55636,7 @@ pub fn down_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_set_slot_335(
 	)
 }
 
-pub fn down_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16_337(
+pub fn down_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16be_337(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -55659,7 +55659,7 @@ pub fn down_v1_4_7_1_5_1_v1_3_2_play_toClient_packet_window_items_336(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16_337(items, cx)?,
+			items: down_v1_4_7_1_5_1_v1_3_2_slot_array_inline_i16be_337(items, cx)?,
 		},
 	)
 }
@@ -56442,7 +56442,7 @@ pub fn down_v1_5_1_1_5_2_v1_3_2_play_toClient_packet_set_slot_355(
 	)
 }
 
-pub fn down_v1_5_1_1_5_2_v1_3_2_slot_array_inline_i16_357(
+pub fn down_v1_5_1_1_5_2_v1_3_2_slot_array_inline_i16be_357(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -56465,7 +56465,7 @@ pub fn down_v1_5_1_1_5_2_v1_3_2_play_toClient_packet_window_items_356(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_5_1_1_5_2_v1_3_2_slot_array_inline_i16_357(items, cx)?,
+			items: down_v1_5_1_1_5_2_v1_3_2_slot_array_inline_i16be_357(items, cx)?,
 		},
 	)
 }
@@ -56919,8 +56919,8 @@ pub fn up_v1_5_2_1_6_1_v1_0_1_LegacyItem_367(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -56974,7 +56974,7 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_update_health_368(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketUpdateHealth>
 {
 	let _0 = &v;
-	let __f_health = _0.health as ::bungeeoxide_minecraft::F32;
+	let __f_health = _0.health as ::bungeeoxide_minecraft::F32be;
 	let ::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketUpdateHealth {
 		food,
 		food_saturation,
@@ -57003,7 +57003,7 @@ pub fn up_v1_5_2_1_6_1_v1_0_1_LegacyBlock_372(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -57098,9 +57098,9 @@ pub fn up_v1_5_2_1_6_1_v1_3_2_LegacyBlockId_375(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn up_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_block_action_374(
@@ -57164,7 +57164,7 @@ pub fn up_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_set_slot_377(
 	)
 }
 
-pub fn up_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16_379(
+pub fn up_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16be_379(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -57187,7 +57187,7 @@ pub fn up_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_window_items_378(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16_379(items, cx)?,
+			items: up_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16be_379(items, cx)?,
 		},
 	)
 }
@@ -57222,7 +57222,7 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_statistics_381(
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketStatistics {
 			statistic_id,
-			amount: amount as ::bungeeoxide_minecraft::I32,
+			amount: amount as ::bungeeoxide_minecraft::I32be,
 		},
 	)
 }
@@ -57233,8 +57233,8 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_abilities_382(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities>
 {
 	let _0 = &v;
-	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32 / 255.0_f32;
-	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32 / 255.0_f32;
+	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
 	let ::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities {
@@ -57499,8 +57499,8 @@ pub fn down_v1_5_2_1_6_1_v1_0_1_LegacyItem_387(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -57592,7 +57592,7 @@ pub fn down_v1_5_2_1_6_1_v1_0_1_LegacyBlock_392(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -57687,9 +57687,9 @@ pub fn down_v1_5_2_1_6_1_v1_3_2_LegacyBlockId_395(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_block_action_394(
@@ -57751,7 +57751,7 @@ pub fn down_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_set_slot_397(
 	)
 }
 
-pub fn down_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16_399(
+pub fn down_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16be_399(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -57774,7 +57774,7 @@ pub fn down_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_window_items_398(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16_399(items, cx)?,
+			items: down_v1_5_2_1_6_1_v1_3_2_slot_array_inline_i16be_399(items, cx)?,
 		},
 	)
 }
@@ -58181,8 +58181,8 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toServer_packet_abilities_408(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities>
 {
 	let _0 = &v;
-	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32 / 255.0_f32;
-	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32 / 255.0_f32;
+	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
 	let ::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities {
@@ -58510,7 +58510,7 @@ pub fn up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_properties_
 	)
 }
 
-pub fn up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_416(
+pub fn up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_416(
 	v: Vec<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -58538,7 +58538,7 @@ pub fn up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_415(
 	Ok(
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::PacketUpdateAttributes {
 			entity_id,
-			properties: up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_416(
+			properties: up_v1_6_1_1_6_2_v1_6_2_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_416(
 				properties,
 				cx,
 			)?,
@@ -58963,7 +58963,7 @@ pub fn down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_propertie
 	)
 }
 
-pub fn down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_428(
+pub fn down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_428(
 	v: Vec<::bungeeoxide_minecraft::v1_6_2::play::to_client::PacketUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -58991,7 +58991,7 @@ pub fn down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_427(
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketUpdateAttributes {
 			entity_id,
-			properties: down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_428(
+			properties: down_v1_6_1_1_6_2_v1_6_1_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_428(
 				properties,
 				cx,
 			)?,
@@ -59015,7 +59015,7 @@ pub fn down_v1_6_1_1_6_2_v1_3_2_play_toClient_packet_set_slot_430(
 	)
 }
 
-pub fn down_v1_6_1_1_6_2_v1_3_2_slot_array_inline_i16_432(
+pub fn down_v1_6_1_1_6_2_v1_3_2_slot_array_inline_i16be_432(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -59038,7 +59038,7 @@ pub fn down_v1_6_1_1_6_2_v1_3_2_play_toClient_packet_window_items_431(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_6_1_1_6_2_v1_3_2_slot_array_inline_i16_432(items, cx)?,
+			items: down_v1_6_1_1_6_2_v1_3_2_slot_array_inline_i16be_432(items, cx)?,
 		},
 	)
 }
@@ -59764,7 +59764,7 @@ pub fn down_v1_6_2_1_6_4_v1_3_2_play_toClient_packet_set_slot_447(
 	)
 }
 
-pub fn down_v1_6_2_1_6_4_v1_3_2_slot_array_inline_i16_449(
+pub fn down_v1_6_2_1_6_4_v1_3_2_slot_array_inline_i16be_449(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -59787,7 +59787,7 @@ pub fn down_v1_6_2_1_6_4_v1_3_2_play_toClient_packet_window_items_448(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_6_2_1_6_4_v1_3_2_slot_array_inline_i16_449(items, cx)?,
+			items: down_v1_6_2_1_6_4_v1_3_2_slot_array_inline_i16be_449(items, cx)?,
 		},
 	)
 }
@@ -60250,8 +60250,8 @@ pub fn up_v1_6_4_1_7_v1_0_1_LegacyItem_459(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -60448,7 +60448,7 @@ pub fn up_v1_6_4_1_7_v1_0_1_LegacyBlock_470(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -60601,7 +60601,7 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_affectedBlockOffsets_Va
 	)
 }
 
-pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_476(
+pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_476(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketExplosionAffectedBlockOffsetsValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -60634,11 +60634,11 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_475(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion {
-			x: x as ::bungeeoxide_minecraft::F32,
-			y: y as ::bungeeoxide_minecraft::F32,
-			z: z as ::bungeeoxide_minecraft::F32,
+			x: x as ::bungeeoxide_minecraft::F32be,
+			y: y as ::bungeeoxide_minecraft::F32be,
+			z: z as ::bungeeoxide_minecraft::F32be,
 			radius,
-			affected_block_offsets: up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_476(
+			affected_block_offsets: up_v1_6_4_1_7_v1_7_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_476(
 				affected_block_offsets,
 				cx,
 			)?,
@@ -60728,7 +60728,7 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_game_state_change_479(
 	Ok(
 		::bungeeoxide_minecraft::v1_7::play::to_client::PacketGameStateChange {
 			reason: up_v1_6_4_1_7_v1_7_play_toClient_packet_game_state_change_reason_480(reason, cx)?,
-			game_mode: game_mode as ::bungeeoxide_minecraft::F32,
+			game_mode: game_mode as ::bungeeoxide_minecraft::F32be,
 		},
 	)
 }
@@ -60769,7 +60769,7 @@ pub fn up_v1_6_4_1_7_v1_3_2_play_toClient_packet_set_slot_482(
 	)
 }
 
-pub fn up_v1_6_4_1_7_v1_3_2_slot_array_inline_i16_484(
+pub fn up_v1_6_4_1_7_v1_3_2_slot_array_inline_i16be_484(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -60792,7 +60792,7 @@ pub fn up_v1_6_4_1_7_v1_3_2_play_toClient_packet_window_items_483(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_6_4_1_7_v1_3_2_slot_array_inline_i16_484(items, cx)?,
+			items: up_v1_6_4_1_7_v1_3_2_slot_array_inline_i16be_484(items, cx)?,
 		},
 	)
 }
@@ -61086,8 +61086,8 @@ pub fn down_v1_6_4_1_7_v1_0_1_LegacyItem_490(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyItem {
-		id: id as ::bungeeoxide_minecraft::I16,
-		damage: metadata as ::bungeeoxide_minecraft::I16,
+		id: id as ::bungeeoxide_minecraft::I16be,
+		damage: metadata as ::bungeeoxide_minecraft::I16be,
 	})
 }
 
@@ -61169,7 +61169,7 @@ pub fn down_v1_6_4_1_7_v1_4_5_play_toClient_packet_spawn_entity_living_491(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			r#type,
 			x,
 			y,
@@ -61194,7 +61194,7 @@ pub fn down_v1_6_4_1_7_v1_0_1_play_toClient_packet_spawn_entity_experience_orb_4
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketSpawnEntityExperienceOrb {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			x,
 			y,
 			z,
@@ -61234,7 +61234,7 @@ pub fn down_v1_6_4_1_7_v1_0_1_LegacyBlock_498(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -61329,9 +61329,9 @@ pub fn down_v1_6_4_1_7_v1_3_2_LegacyBlockId_501(
 		v.0 as i32,
 		0,
 	) else {
-		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16));
+		return Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(v.0 as ::bungeeoxide_minecraft::I16be));
 	};
-	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16))
+	Ok(::bungeeoxide_minecraft::v1_3_2::LegacyBlockId(id as ::bungeeoxide_minecraft::I16be))
 }
 
 pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_block_action_500(
@@ -61366,7 +61366,7 @@ pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_block_break_animation_502(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketBlockBreakAnimation {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			location,
 			destroy_stage,
 		},
@@ -61387,7 +61387,7 @@ pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_affectedBlockOffset
 	)
 }
 
-pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_504(
+pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_504(
 	v: Vec<::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosionAffectedBlockOffsetsValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -61421,11 +61421,11 @@ pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_503(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketExplosion {
-			x: x as ::bungeeoxide_minecraft::F64,
-			y: y as ::bungeeoxide_minecraft::F64,
-			z: z as ::bungeeoxide_minecraft::F64,
+			x: x as ::bungeeoxide_minecraft::F64be,
+			y: y as ::bungeeoxide_minecraft::F64be,
+			z: z as ::bungeeoxide_minecraft::F64be,
 			radius,
-			affected_block_offsets: down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32_504(
+			affected_block_offsets: down_v1_6_4_1_7_v1_3_2_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_i32be_504(
 				affected_block_offsets,
 				cx,
 			)?,
@@ -61538,7 +61538,7 @@ pub fn down_v1_6_4_1_7_v1_0_1_play_toClient_packet_spawn_entity_weather_509(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketSpawnEntityWeather {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			r#type,
 			x,
 			y,
@@ -61563,7 +61563,7 @@ pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_set_slot_510(
 	)
 }
 
-pub fn down_v1_6_4_1_7_v1_3_2_slot_array_inline_i16_512(
+pub fn down_v1_6_4_1_7_v1_3_2_slot_array_inline_i16be_512(
 	v: Vec<::bungeeoxide_minecraft::v1_3_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_3_2::Slot>> {
@@ -61586,7 +61586,7 @@ pub fn down_v1_6_4_1_7_v1_3_2_play_toClient_packet_window_items_511(
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_6_4_1_7_v1_3_2_slot_array_inline_i16_512(items, cx)?,
+			items: down_v1_6_4_1_7_v1_3_2_slot_array_inline_i16be_512(items, cx)?,
 		},
 	)
 }
@@ -61604,7 +61604,7 @@ pub fn down_v1_6_4_1_7_v1_4_5_play_toClient_packet_map_513(
 	Ok(
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketMap {
 			item_type: __f_itemType,
-			item_damage: item_damage as ::bungeeoxide_minecraft::I16,
+			item_damage: item_damage as ::bungeeoxide_minecraft::I16be,
 			data,
 		},
 	)
@@ -61665,7 +61665,7 @@ pub fn down_v1_6_4_1_7_v1_6_2_play_toClient_packet_486(
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::HeldItemSlot(p) => vec![
 			::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::HeldItemSlot(
-				p as ::bungeeoxide_minecraft::I16,
+				p as ::bungeeoxide_minecraft::I16be,
 			),
 		],
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Bed(p) => {
@@ -62241,7 +62241,7 @@ pub fn up_v1_7_1_8_v1_8_login_toClient_packet_522(
 	})
 }
 
-pub fn down_v1_7_1_8_buffer_inline_i16_527(
+pub fn down_v1_7_1_8_buffer_inline_i16be_527(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
@@ -62263,8 +62263,8 @@ pub fn down_v1_7_1_8_v1_7_login_toClient_packet_encryption_begin_526(
 	Ok(
 		::bungeeoxide_minecraft::v1_7::login::to_client::PacketEncryptionBegin {
 			server_id,
-			public_key: down_v1_7_1_8_buffer_inline_i16_527(public_key, cx)?,
-			verify_token: down_v1_7_1_8_buffer_inline_i16_527(verify_token, cx)?,
+			public_key: down_v1_7_1_8_buffer_inline_i16be_527(public_key, cx)?,
+			verify_token: down_v1_7_1_8_buffer_inline_i16be_527(verify_token, cx)?,
 		},
 	)
 }
@@ -62350,8 +62350,8 @@ pub fn down_v1_7_1_8_v1_7_login_toServer_packet_encryption_begin_531(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_7::login::to_server::PacketEncryptionBegin {
-			shared_secret: down_v1_7_1_8_buffer_inline_i16_527(shared_secret, cx)?,
-			verify_token: down_v1_7_1_8_buffer_inline_i16_527(verify_token, cx)?,
+			shared_secret: down_v1_7_1_8_buffer_inline_i16be_527(shared_secret, cx)?,
+			verify_token: down_v1_7_1_8_buffer_inline_i16be_527(verify_token, cx)?,
 		},
 	)
 }
@@ -62695,7 +62695,7 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_properties_Value_
 	)
 }
 
-pub fn up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_550(
+pub fn up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_550(
 	v: Vec<::bungeeoxide_minecraft::v1_7::play::to_client::PacketUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -62723,7 +62723,7 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_549(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateAttributes {
 			entity_id: entity_id as ::bungeeoxide_minecraft::Varint,
-			properties: up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_550(
+			properties: up_v1_7_1_8_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_550(
 				properties,
 				cx,
 			)?,
@@ -62745,7 +62745,7 @@ pub fn up_v1_7_1_8_v1_0_1_LegacyBlock_557(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -63415,7 +63415,7 @@ pub fn down_v1_7_1_8_v1_3_2_play_toClient_packet_entity_equipment_577(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketEntityEquipment {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			slot,
 			item: down_v1_7_1_8_v1_3_2_slot_578(item, cx)?,
 		},
@@ -63443,7 +63443,7 @@ pub fn down_v1_7_1_8_v1_6_1_play_toClient_packet_update_health_580(
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketUpdateHealth {
 			health,
-			food: food as ::bungeeoxide_minecraft::I16,
+			food: food as ::bungeeoxide_minecraft::I16be,
 			food_saturation,
 		},
 	)
@@ -63464,7 +63464,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_bed_581(
 		entity_id, location, ..
 	} = v;
 	Ok(::bungeeoxide_minecraft::v1_7::play::to_client::PacketBed {
-		entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+		entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 		location: down_v1_7_1_8_v1_0_1_position_ibi_582(location, cx)?,
 	})
 }
@@ -63480,8 +63480,8 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_collect_583(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketCollect {
-			collected_entity_id: collected_entity_id as ::bungeeoxide_minecraft::I32,
-			collector_entity_id: collector_entity_id as ::bungeeoxide_minecraft::I32,
+			collected_entity_id: collected_entity_id as ::bungeeoxide_minecraft::I32be,
+			collector_entity_id: collector_entity_id as ::bungeeoxide_minecraft::I32be,
 		},
 	)
 }
@@ -63497,7 +63497,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_entity_velocity_584(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityVelocity {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			velocity,
 		},
 	)
@@ -63514,7 +63514,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_rel_entity_move_585(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketRelEntityMove {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			d_x,
 			d_y,
 			d_z,
@@ -63532,7 +63532,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_entity_look_586(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityLook {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			yaw,
 			pitch,
 		},
@@ -63550,7 +63550,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_entity_move_look_587(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMoveLook {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			d_x,
 			d_y,
 			d_z,
@@ -63571,7 +63571,7 @@ pub fn down_v1_7_1_8_v1_2_3_play_toClient_packet_entity_head_rotation_588(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketEntityHeadRotation {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			head_yaw,
 		},
 	)
@@ -63589,7 +63589,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_entity_effect_589(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityEffect {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			effect_id,
 			amplifier,
 			duration: __f_duration,
@@ -63608,7 +63608,7 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_remove_entity_effect_590(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketRemoveEntityEffect {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			effect_id,
 		},
 	)
@@ -63650,7 +63650,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Valu
 	)
 }
 
-pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_modifiers_Value_array_inline_i16_595(
+pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_modifiers_Value_array_inline_i16be_595(
 	v: Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateAttributesPropertiesValueModifiersValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -63679,7 +63679,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Valu
 		::bungeeoxide_minecraft::v1_7::play::to_client::PacketUpdateAttributesPropertiesValue {
 			key,
 			value,
-			modifiers: down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_modifiers_Value_array_inline_i16_595(
+			modifiers: down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_modifiers_Value_array_inline_i16be_595(
 				modifiers,
 				cx,
 			)?,
@@ -63687,7 +63687,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Valu
 	)
 }
 
-pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_593(
+pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_593(
 	v: Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -63714,8 +63714,8 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_592(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_7::play::to_client::PacketUpdateAttributes {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
-			properties: down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_593(
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
+			properties: down_v1_7_1_8_v1_7_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_593(
 				properties,
 				cx,
 			)?,
@@ -63737,7 +63737,7 @@ pub fn down_v1_7_1_8_v1_0_1_LegacyBlock_600(
 		return Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock { id: 0, metadata: 0 });
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -63993,7 +63993,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_scoreboard_display_objective_612(
 	)
 }
 
-pub fn down_v1_7_1_8_v1_7_string_array_inline_i16_616(
+pub fn down_v1_7_1_8_v1_7_string_array_inline_i16be_616(
 	v: Vec<String>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<String>> {
@@ -64020,7 +64020,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_scoreboard_team_mode_v0_615(
 			prefix,
 			suffix,
 			friendly_fire,
-			players: down_v1_7_1_8_v1_7_string_array_inline_i16_616(players, cx)?,
+			players: down_v1_7_1_8_v1_7_string_array_inline_i16be_616(players, cx)?,
 		},
 	)
 }
@@ -64067,12 +64067,12 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_scoreboard_team_mode_614(
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardTeamMode::V3(p) => {
 			::bungeeoxide_minecraft::v1_7::play::to_client::PacketScoreboardTeamMode::V3(
-				down_v1_7_1_8_v1_7_string_array_inline_i16_616(p, cx)?,
+				down_v1_7_1_8_v1_7_string_array_inline_i16be_616(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardTeamMode::V4(p) => {
 			::bungeeoxide_minecraft::v1_7::play::to_client::PacketScoreboardTeamMode::V4(
-				down_v1_7_1_8_v1_7_string_array_inline_i16_616(p, cx)?,
+				down_v1_7_1_8_v1_7_string_array_inline_i16be_616(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardTeamMode::Default(t) => {
@@ -64165,7 +64165,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_575(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::KeepAlive(p) => vec![
 			::bungeeoxide_minecraft::v1_7::play::to_client::Packet::KeepAlive(
-				p as ::bungeeoxide_minecraft::I32,
+				p as ::bungeeoxide_minecraft::I32be,
 			),
 		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Login(p) => vec![
@@ -64241,7 +64241,7 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_575(
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Entity(p) => vec![
 			::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Entity(
-				p as ::bungeeoxide_minecraft::I32,
+				p as ::bungeeoxide_minecraft::I32be,
 			),
 		],
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::RelEntityMove(p) => vec![
@@ -64813,7 +64813,7 @@ pub fn down_v1_7_1_8_v1_7_play_toServer_packet_use_entity_634(
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketUseEntity { target, mouse, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_7::play::to_server::PacketUseEntity {
-			target: target as ::bungeeoxide_minecraft::I32,
+			target: target as ::bungeeoxide_minecraft::I32be,
 			mouse: down_v1_7_1_8_v1_7_play_toServer_packet_use_entity_mouse_635(mouse, cx)?,
 		},
 	)
@@ -64958,9 +64958,9 @@ pub fn down_v1_7_1_8_v1_7_play_toServer_packet_entity_action_642(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityAction {
-			entity_id: entity_id as ::bungeeoxide_minecraft::I32,
+			entity_id: entity_id as ::bungeeoxide_minecraft::I32be,
 			action_id: down_v1_7_1_8_v1_7_play_toServer_packet_entity_action_actionId_643(action_id, cx)?,
-			jump_boost: jump_boost as ::bungeeoxide_minecraft::I32,
+			jump_boost: jump_boost as ::bungeeoxide_minecraft::I32be,
 		},
 	)
 }
@@ -65067,7 +65067,7 @@ pub fn down_v1_7_1_8_v1_7_play_toServer_packet_633(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::play::to_server::Packet::KeepAlive(p) => vec![
 			::bungeeoxide_minecraft::v1_7::play::to_server::Packet::KeepAlive(
-				p as ::bungeeoxide_minecraft::I32,
+				p as ::bungeeoxide_minecraft::I32be,
 			),
 		],
 		::bungeeoxide_minecraft::v1_8::play::to_server::Packet::Chat(p) => {
@@ -65284,9 +65284,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_named_entity_spawn_655(
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
 	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let __f_metadata = crate::custom::player_metadata_1_9(_0, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketNamedEntitySpawn {
 		entity_id,
@@ -65316,9 +65316,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_656(
 {
 	let _0 = &v;
 	let __f_objectUUID = crate::custom::object_uuid_1_9(_0, cx)?;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let __f_objectData = crate::custom::object_data_1_9(_0, cx)?;
 	let __f_velocity = crate::custom::object_velocity_1_9(_0, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketSpawnEntity {
@@ -65348,9 +65348,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_living_657(
 > {
 	let _0 = &v;
 	let __f_entityUUID = crate::custom::mob_uuid_1_9(_0, cx)?;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let __f_metadata = crate::custom::mob_metadata_1_9(_0, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketSpawnEntityLiving {
 		entity_id, r#type, yaw, pitch, head_pitch, velocity, ..
@@ -65401,9 +65401,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_experience_orb_659(
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityExperienceOrb,
 > {
 	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityExperienceOrb {
 		entity_id, count, ..
 	} = v;
@@ -65424,9 +65424,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_rel_entity_move_660(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketRelEntityMove>
 {
 	let _0 = &v;
-	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
-	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
-	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
+	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketRelEntityMove {
 		entity_id, on_ground, ..
 	} = v;
@@ -65447,9 +65447,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_move_look_661(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMoveLook>
 {
 	let _0 = &v;
-	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
-	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
-	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16).wrapping_mul(128_i16);
+	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityMoveLook {
 		entity_id, yaw, pitch, on_ground, ..
 	} = v;
@@ -65472,9 +65472,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_teleport_662(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityTeleport>
 {
 	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityTeleport {
 		entity_id, yaw, pitch, on_ground, ..
 	} = v;
@@ -65619,7 +65619,7 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_properties
 	)
 }
 
-pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32_668(
+pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32be_668(
 	v: Vec<::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -65647,7 +65647,7 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_667(
 	Ok(
 		::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributes {
 			entity_id,
-			properties: up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32_668(
+			properties: up_v1_8_1_9_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32be_668(
 				properties,
 				cx,
 			)?,
@@ -65669,7 +65669,7 @@ pub fn up_v1_8_1_9_v1_0_1_LegacyBlock_675(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -65814,9 +65814,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_weather_680(
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityWeather,
 > {
 	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64 / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64 / 32.0_f64;
+	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityWeather {
 		entity_id, r#type, ..
 	} = v;
@@ -65847,7 +65847,7 @@ pub fn up_v1_8_1_9_v1_8_play_toClient_packet_set_slot_681(
 	)
 }
 
-pub fn up_v1_8_1_9_v1_8_slot_array_inline_i16_683(
+pub fn up_v1_8_1_9_v1_8_slot_array_inline_i16be_683(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -65870,7 +65870,7 @@ pub fn up_v1_8_1_9_v1_8_play_toClient_packet_window_items_682(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_8_1_9_v1_8_slot_array_inline_i16_683(items, cx)?,
+			items: up_v1_8_1_9_v1_8_slot_array_inline_i16be_683(items, cx)?,
 		},
 	)
 }
@@ -66345,9 +66345,9 @@ pub fn down_v1_8_1_9_v1_7_play_toClient_packet_spawn_entity_experience_orb_694(
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityExperienceOrb,
 > {
 	let _0 = &v;
-	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32;
-	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32;
-	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32;
+	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityExperienceOrb {
 		entity_id, count, ..
 	} = v;
@@ -66369,9 +66369,9 @@ pub fn down_v1_8_1_9_v1_7_play_toClient_packet_spawn_entity_weather_695(
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityWeather,
 > {
 	let _0 = &v;
-	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32;
-	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32;
-	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32;
+	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityWeather {
 		entity_id, r#type, ..
 	} = v;
@@ -66453,7 +66453,7 @@ pub fn down_v1_8_1_9_v1_0_1_LegacyBlock_700(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -66859,7 +66859,7 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_properties_Valu
 	)
 }
 
-pub fn down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_719(
+pub fn down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_719(
 	v: Vec<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -66887,7 +66887,7 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_718(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketUpdateAttributes {
 			entity_id,
-			properties: down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32_719(
+			properties: down_v1_8_1_9_v1_8_play_toClient_packet_update_attributes_properties_Value_array_inline_i32be_719(
 				properties,
 				cx,
 			)?,
@@ -67924,7 +67924,7 @@ pub fn up_v1_9_1_9_2_v1_9_2_play_toClient_packet_login_747(
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::PacketLogin {
 			entity_id,
 			game_mode,
-			dimension: dimension as ::bungeeoxide_minecraft::I32,
+			dimension: dimension as ::bungeeoxide_minecraft::I32be,
 			difficulty,
 			max_players,
 			level_type,
@@ -68351,7 +68351,7 @@ pub fn down_v1_9_1_9_2_v1_9_play_toClient_packet_named_entity_spawn_754(
 	)
 }
 
-pub fn down_v1_9_1_9_2_v1_8_slot_array_inline_i16_756(
+pub fn down_v1_9_1_9_2_v1_8_slot_array_inline_i16be_756(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -68374,7 +68374,7 @@ pub fn down_v1_9_1_9_2_v1_8_play_toClient_packet_window_items_755(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_9_1_9_2_v1_8_slot_array_inline_i16_756(items, cx)?,
+			items: down_v1_9_1_9_2_v1_8_slot_array_inline_i16be_756(items, cx)?,
 		},
 	)
 }
@@ -69491,7 +69491,7 @@ pub fn down_v1_9_2_1_9_4_v1_9_play_toClient_packet_named_entity_spawn_777(
 	)
 }
 
-pub fn down_v1_9_2_1_9_4_v1_8_slot_array_inline_i16_779(
+pub fn down_v1_9_2_1_9_4_v1_8_slot_array_inline_i16be_779(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -69514,7 +69514,7 @@ pub fn down_v1_9_2_1_9_4_v1_8_play_toClient_packet_window_items_778(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_9_2_1_9_4_v1_8_slot_array_inline_i16_779(items, cx)?,
+			items: down_v1_9_2_1_9_4_v1_8_slot_array_inline_i16be_779(items, cx)?,
 		},
 	)
 }
@@ -70298,7 +70298,7 @@ pub fn up_v1_9_4_1_10_v1_0_1_LegacyBlock_799(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -70384,7 +70384,7 @@ pub fn up_v1_9_4_1_10_v1_8_slot_805(
 	crate::custom::legacy_up_slot_1_10(v, cx)
 }
 
-pub fn up_v1_9_4_1_10_v1_8_slot_array_inline_i16_804(
+pub fn up_v1_9_4_1_10_v1_8_slot_array_inline_i16be_804(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -70407,7 +70407,7 @@ pub fn up_v1_9_4_1_10_v1_8_play_toClient_packet_window_items_803(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_9_4_1_10_v1_8_slot_array_inline_i16_804(items, cx)?,
+			items: up_v1_9_4_1_10_v1_8_slot_array_inline_i16be_804(items, cx)?,
 		},
 	)
 }
@@ -70469,7 +70469,7 @@ pub fn up_v1_9_4_1_10_v1_10_play_toClient_packet_named_sound_effect_809(
 	::bungeeoxide_minecraft::v1_10::play::to_client::PacketNamedSoundEffect,
 > {
 	let _0 = &v;
-	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32 / 63.0_f32;
+	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedSoundEffect {
 		sound_name,
 		sound_category,
@@ -70653,7 +70653,7 @@ pub fn up_v1_9_4_1_10_v1_10_play_toClient_packet_sound_effect_817(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect>
 {
 	let _0 = &v;
-	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32 / 63.0_f32;
+	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -71038,7 +71038,7 @@ pub fn down_v1_9_4_1_10_v1_0_1_LegacyBlock_825(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -71131,7 +71131,7 @@ pub fn down_v1_9_4_1_10_v1_8_slot_831(
 	crate::custom::legacy_down_slot_1_9_4(v, cx)
 }
 
-pub fn down_v1_9_4_1_10_v1_8_slot_array_inline_i16_830(
+pub fn down_v1_9_4_1_10_v1_8_slot_array_inline_i16be_830(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -71154,7 +71154,7 @@ pub fn down_v1_9_4_1_10_v1_8_play_toClient_packet_window_items_829(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_9_4_1_10_v1_8_slot_array_inline_i16_830(items, cx)?,
+			items: down_v1_9_4_1_10_v1_8_slot_array_inline_i16be_830(items, cx)?,
 		},
 	)
 }
@@ -72241,7 +72241,7 @@ pub fn up_v1_10_1_11_v1_0_1_LegacyBlock_860(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -72320,7 +72320,7 @@ pub fn up_v1_10_1_11_v1_8_play_toClient_packet_multi_block_change_861(
 	)
 }
 
-pub fn up_v1_10_1_11_v1_8_slot_array_inline_i16_865(
+pub fn up_v1_10_1_11_v1_8_slot_array_inline_i16be_865(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -72343,7 +72343,7 @@ pub fn up_v1_10_1_11_v1_8_play_toClient_packet_window_items_864(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_10_1_11_v1_8_slot_array_inline_i16_865(items, cx)?,
+			items: up_v1_10_1_11_v1_8_slot_array_inline_i16be_865(items, cx)?,
 		},
 	)
 }
@@ -72831,7 +72831,7 @@ pub fn down_v1_10_1_11_v1_0_1_LegacyBlock_880(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -72924,7 +72924,7 @@ pub fn down_v1_10_1_11_v1_8_slot_886(
 	crate::custom::legacy_down_slot_1_10(v, cx)
 }
 
-pub fn down_v1_10_1_11_v1_8_slot_array_inline_i16_885(
+pub fn down_v1_10_1_11_v1_8_slot_array_inline_i16be_885(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -72947,7 +72947,7 @@ pub fn down_v1_10_1_11_v1_8_play_toClient_packet_window_items_884(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_10_1_11_v1_8_slot_array_inline_i16_885(items, cx)?,
+			items: down_v1_10_1_11_v1_8_slot_array_inline_i16be_885(items, cx)?,
 		},
 	)
 }
@@ -73526,9 +73526,9 @@ pub fn up_v1_10_1_11_v1_11_play_toServer_packet_block_place_901(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_11::play::to_server::PacketBlockPlace>
 {
 	let _0 = &v;
-	let __f_cursorX = _0.cursor_x as ::bungeeoxide_minecraft::F32 / 16.0_f32;
-	let __f_cursorY = _0.cursor_y as ::bungeeoxide_minecraft::F32 / 16.0_f32;
-	let __f_cursorZ = _0.cursor_z as ::bungeeoxide_minecraft::F32 / 16.0_f32;
+	let __f_cursorX = _0.cursor_x as ::bungeeoxide_minecraft::F32be / 16.0_f32;
+	let __f_cursorY = _0.cursor_y as ::bungeeoxide_minecraft::F32be / 16.0_f32;
+	let __f_cursorZ = _0.cursor_z as ::bungeeoxide_minecraft::F32be / 16.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_server::PacketBlockPlace {
 		location, direction, hand, ..
 	} = v;
@@ -74091,7 +74091,7 @@ pub fn up_v1_11_1_12_v1_0_1_LegacyBlock_919(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -74170,7 +74170,7 @@ pub fn up_v1_11_1_12_v1_8_play_toClient_packet_multi_block_change_920(
 	)
 }
 
-pub fn up_v1_11_1_12_v1_8_slot_array_inline_i16_924(
+pub fn up_v1_11_1_12_v1_8_slot_array_inline_i16be_924(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -74193,7 +74193,7 @@ pub fn up_v1_11_1_12_v1_8_play_toClient_packet_window_items_923(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_11_1_12_v1_8_slot_array_inline_i16_924(items, cx)?,
+			items: up_v1_11_1_12_v1_8_slot_array_inline_i16be_924(items, cx)?,
 		},
 	)
 }
@@ -74833,7 +74833,7 @@ pub fn down_v1_11_1_12_v1_0_1_LegacyBlock_945(
 		return Ok(v);
 	};
 	Ok(::bungeeoxide_minecraft::v1_0_1::LegacyBlock {
-		id: id as ::bungeeoxide_minecraft::U16,
+		id: id as ::bungeeoxide_minecraft::U16be,
 		metadata: metadata as ::bungeeoxide_minecraft::U8,
 	})
 }
@@ -74912,7 +74912,7 @@ pub fn down_v1_11_1_12_v1_8_play_toClient_packet_multi_block_change_946(
 	)
 }
 
-pub fn down_v1_11_1_12_v1_8_slot_array_inline_i16_950(
+pub fn down_v1_11_1_12_v1_8_slot_array_inline_i16be_950(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -74935,7 +74935,7 @@ pub fn down_v1_11_1_12_v1_8_play_toClient_packet_window_items_949(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_11_1_12_v1_8_slot_array_inline_i16_950(items, cx)?,
+			items: down_v1_11_1_12_v1_8_slot_array_inline_i16be_950(items, cx)?,
 		},
 	)
 }
@@ -76285,7 +76285,7 @@ pub fn down_v1_12_1_12_1_v1_12_play_toClient_packet_named_entity_spawn_977(
 	)
 }
 
-pub fn down_v1_12_1_12_1_v1_8_slot_array_inline_i16_979(
+pub fn down_v1_12_1_12_1_v1_8_slot_array_inline_i16be_979(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -76308,7 +76308,7 @@ pub fn down_v1_12_1_12_1_v1_8_play_toClient_packet_window_items_978(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_12_1_12_1_v1_8_slot_array_inline_i16_979(items, cx)?,
+			items: down_v1_12_1_12_1_v1_8_slot_array_inline_i16be_979(items, cx)?,
 		},
 	)
 }
@@ -77275,7 +77275,7 @@ pub fn up_v1_12_1_1_12_2_v1_12_2_play_toClient_packet_995(
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::KeepAlive(p) => vec![
 			::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::KeepAlive(
-				p as ::bungeeoxide_minecraft::I64,
+				p as ::bungeeoxide_minecraft::I64be,
 			),
 		],
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::MapChunk(p) => {
@@ -77607,7 +77607,7 @@ pub fn down_v1_12_1_1_12_2_v1_12_play_toClient_packet_named_entity_spawn_1002(
 	)
 }
 
-pub fn down_v1_12_1_1_12_2_v1_8_slot_array_inline_i16_1004(
+pub fn down_v1_12_1_1_12_2_v1_8_slot_array_inline_i16be_1004(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -77630,7 +77630,7 @@ pub fn down_v1_12_1_1_12_2_v1_8_play_toClient_packet_window_items_1003(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_12_1_1_12_2_v1_8_slot_array_inline_i16_1004(items, cx)?,
+			items: down_v1_12_1_1_12_2_v1_8_slot_array_inline_i16be_1004(items, cx)?,
 		},
 	)
 }
@@ -78725,7 +78725,7 @@ pub fn up_v1_12_2_1_13_v1_13_slot_1030(
 	crate::custom::flattening_slot_1_13(v, cx)
 }
 
-pub fn up_v1_12_2_1_13_v1_13_slot_array_inline_i16_1029(
+pub fn up_v1_12_2_1_13_v1_13_slot_array_inline_i16be_1029(
 	v: Vec<::bungeeoxide_minecraft::v1_8::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13::Slot>> {
@@ -78748,7 +78748,7 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_window_items_1028(
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_12_2_1_13_v1_13_slot_array_inline_i16_1029(items, cx)?,
+			items: up_v1_12_2_1_13_v1_13_slot_array_inline_i16be_1029(items, cx)?,
 		},
 	)
 }
@@ -80143,7 +80143,7 @@ pub fn down_v1_12_2_1_13_v1_8_slot_1085(
 	crate::custom::flattening_slot_1_12_2(v, cx)
 }
 
-pub fn down_v1_12_2_1_13_v1_8_slot_array_inline_i16_1084(
+pub fn down_v1_12_2_1_13_v1_8_slot_array_inline_i16be_1084(
 	v: Vec<::bungeeoxide_minecraft::v1_13::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_8::Slot>> {
@@ -80166,7 +80166,7 @@ pub fn down_v1_12_2_1_13_v1_8_play_toClient_packet_window_items_1083(
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_12_2_1_13_v1_8_slot_array_inline_i16_1084(items, cx)?,
+			items: down_v1_12_2_1_13_v1_8_slot_array_inline_i16be_1084(items, cx)?,
 		},
 	)
 }
@@ -82510,7 +82510,7 @@ pub fn up_v1_13_1_13_1_v1_13_slot_1171(
 	crate::custom::flattening_item_ids_1_13_1(v, cx)
 }
 
-pub fn up_v1_13_1_13_1_v1_13_slot_array_inline_i16_1170(
+pub fn up_v1_13_1_13_1_v1_13_slot_array_inline_i16be_1170(
 	v: Vec<::bungeeoxide_minecraft::v1_13::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13::Slot>> {
@@ -82533,7 +82533,7 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_window_items_1169(
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_13_1_13_1_v1_13_slot_array_inline_i16_1170(items, cx)?,
+			items: up_v1_13_1_13_1_v1_13_slot_array_inline_i16be_1170(items, cx)?,
 		},
 	)
 }
@@ -83774,7 +83774,7 @@ pub fn down_v1_13_1_13_1_v1_13_slot_1219(
 	crate::custom::flattening_item_ids_1_13(v, cx)
 }
 
-pub fn down_v1_13_1_13_1_v1_13_slot_array_inline_i16_1218(
+pub fn down_v1_13_1_13_1_v1_13_slot_array_inline_i16be_1218(
 	v: Vec<::bungeeoxide_minecraft::v1_13::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13::Slot>> {
@@ -83797,7 +83797,7 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_window_items_1217(
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_13_1_13_1_v1_13_slot_array_inline_i16_1218(items, cx)?,
+			items: down_v1_13_1_13_1_v1_13_slot_array_inline_i16be_1218(items, cx)?,
 		},
 	)
 }
@@ -85503,7 +85503,7 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_named_entity_spawn_1269(
 	)
 }
 
-pub fn up_v1_13_1_1_13_2_v1_13_2_slot_array_inline_i16_1271(
+pub fn up_v1_13_1_1_13_2_v1_13_2_slot_array_inline_i16be_1271(
 	v: Vec<::bungeeoxide_minecraft::v1_13::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -85526,7 +85526,7 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_window_items_1270(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_13_1_1_13_2_v1_13_2_slot_array_inline_i16_1271(items, cx)?,
+			items: up_v1_13_1_1_13_2_v1_13_2_slot_array_inline_i16be_1271(items, cx)?,
 		},
 	)
 }
@@ -86690,7 +86690,7 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_named_entity_spawn_1311(
 	)
 }
 
-pub fn down_v1_13_1_1_13_2_v1_13_slot_array_inline_i16_1313(
+pub fn down_v1_13_1_1_13_2_v1_13_slot_array_inline_i16be_1313(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13::Slot>> {
@@ -86713,7 +86713,7 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_window_items_1312(
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_13_1_1_13_2_v1_13_slot_array_inline_i16_1313(items, cx)?,
+			items: down_v1_13_1_1_13_2_v1_13_slot_array_inline_i16be_1313(items, cx)?,
 		},
 	)
 }
@@ -88503,7 +88503,7 @@ pub fn up_v1_13_2_1_14_v1_13_2_slot_1374(
 	crate::custom::village_slot_1_14(v, cx)
 }
 
-pub fn up_v1_13_2_1_14_v1_13_2_slot_array_inline_i16_1373(
+pub fn up_v1_13_2_1_14_v1_13_2_slot_array_inline_i16be_1373(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -88526,7 +88526,7 @@ pub fn up_v1_13_2_1_14_v1_13_2_play_toClient_packet_window_items_1372(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_13_2_1_14_v1_13_2_slot_array_inline_i16_1373(items, cx)?,
+			items: up_v1_13_2_1_14_v1_13_2_slot_array_inline_i16be_1373(items, cx)?,
 		},
 	)
 }
@@ -89620,7 +89620,7 @@ pub fn down_v1_13_2_1_14_v1_13_2_slot_1423(
 	crate::custom::village_slot_1_13_2(v, cx)
 }
 
-pub fn down_v1_13_2_1_14_v1_13_2_slot_array_inline_i16_1422(
+pub fn down_v1_13_2_1_14_v1_13_2_slot_array_inline_i16be_1422(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -89643,7 +89643,7 @@ pub fn down_v1_13_2_1_14_v1_13_2_play_toClient_packet_window_items_1421(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_13_2_1_14_v1_13_2_slot_array_inline_i16_1422(items, cx)?,
+			items: down_v1_13_2_1_14_v1_13_2_slot_array_inline_i16be_1422(items, cx)?,
 		},
 	)
 }
@@ -91959,7 +91959,7 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_named_entity_spawn_1484(
 	)
 }
 
-pub fn down_v1_14_1_14_1_v1_13_2_slot_array_inline_i16_1492(
+pub fn down_v1_14_1_14_1_v1_13_2_slot_array_inline_i16be_1492(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -91982,7 +91982,7 @@ pub fn down_v1_14_1_14_1_v1_13_2_play_toClient_packet_window_items_1491(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_14_1_14_1_v1_13_2_slot_array_inline_i16_1492(items, cx)?,
+			items: down_v1_14_1_14_1_v1_13_2_slot_array_inline_i16be_1492(items, cx)?,
 		},
 	)
 }
@@ -93872,7 +93872,7 @@ pub fn down_v1_14_1_1_14_3_v1_14_play_toClient_packet_named_entity_spawn_1537(
 	)
 }
 
-pub fn down_v1_14_1_1_14_3_v1_13_2_slot_array_inline_i16_1539(
+pub fn down_v1_14_1_1_14_3_v1_13_2_slot_array_inline_i16be_1539(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -93895,7 +93895,7 @@ pub fn down_v1_14_1_1_14_3_v1_13_2_play_toClient_packet_window_items_1538(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_14_1_1_14_3_v1_13_2_slot_array_inline_i16_1539(items, cx)?,
+			items: down_v1_14_1_1_14_3_v1_13_2_slot_array_inline_i16be_1539(items, cx)?,
 		},
 	)
 }
@@ -95556,7 +95556,7 @@ pub fn down_v1_14_3_1_14_4_v1_14_play_toClient_packet_named_entity_spawn_1574(
 	)
 }
 
-pub fn down_v1_14_3_1_14_4_v1_13_2_slot_array_inline_i16_1576(
+pub fn down_v1_14_3_1_14_4_v1_13_2_slot_array_inline_i16be_1576(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -95579,7 +95579,7 @@ pub fn down_v1_14_3_1_14_4_v1_13_2_play_toClient_packet_window_items_1575(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_14_3_1_14_4_v1_13_2_slot_array_inline_i16_1576(items, cx)?,
+			items: down_v1_14_3_1_14_4_v1_13_2_slot_array_inline_i16be_1576(items, cx)?,
 		},
 	)
 }
@@ -97034,7 +97034,7 @@ pub fn up_v1_14_4_1_15_v1_13_2_slot_1620(
 	crate::custom::village_slot_1_15(v, cx)
 }
 
-pub fn up_v1_14_4_1_15_v1_13_2_slot_array_inline_i16_1619(
+pub fn up_v1_14_4_1_15_v1_13_2_slot_array_inline_i16be_1619(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -97057,7 +97057,7 @@ pub fn up_v1_14_4_1_15_v1_13_2_play_toClient_packet_window_items_1618(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_14_4_1_15_v1_13_2_slot_array_inline_i16_1619(items, cx)?,
+			items: up_v1_14_4_1_15_v1_13_2_slot_array_inline_i16be_1619(items, cx)?,
 		},
 	)
 }
@@ -98318,7 +98318,7 @@ pub fn down_v1_14_4_1_15_v1_13_2_slot_1668(
 	crate::custom::village_slot_1_14_4(v, cx)
 }
 
-pub fn down_v1_14_4_1_15_v1_13_2_slot_array_inline_i16_1667(
+pub fn down_v1_14_4_1_15_v1_13_2_slot_array_inline_i16be_1667(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -98341,7 +98341,7 @@ pub fn down_v1_14_4_1_15_v1_13_2_play_toClient_packet_window_items_1666(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_14_4_1_15_v1_13_2_slot_array_inline_i16_1667(items, cx)?,
+			items: down_v1_14_4_1_15_v1_13_2_slot_array_inline_i16be_1667(items, cx)?,
 		},
 	)
 }
@@ -99949,7 +99949,7 @@ pub fn down_v1_15_1_15_1_v1_13_2_slot_1713(
 	})
 }
 
-pub fn down_v1_15_1_15_1_v1_13_2_slot_array_inline_i16_1712(
+pub fn down_v1_15_1_15_1_v1_13_2_slot_array_inline_i16be_1712(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -99972,7 +99972,7 @@ pub fn down_v1_15_1_15_1_v1_13_2_play_toClient_packet_window_items_1711(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_15_1_15_1_v1_13_2_slot_array_inline_i16_1712(items, cx)?,
+			items: down_v1_15_1_15_1_v1_13_2_slot_array_inline_i16be_1712(items, cx)?,
 		},
 	)
 }
@@ -101412,7 +101412,7 @@ pub fn down_v1_15_1_1_15_2_v1_13_2_slot_1753(
 	})
 }
 
-pub fn down_v1_15_1_1_15_2_v1_13_2_slot_array_inline_i16_1752(
+pub fn down_v1_15_1_1_15_2_v1_13_2_slot_array_inline_i16be_1752(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -101435,7 +101435,7 @@ pub fn down_v1_15_1_1_15_2_v1_13_2_play_toClient_packet_window_items_1751(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_15_1_1_15_2_v1_13_2_slot_array_inline_i16_1752(items, cx)?,
+			items: down_v1_15_1_1_15_2_v1_13_2_slot_array_inline_i16be_1752(items, cx)?,
 		},
 	)
 }
@@ -103154,7 +103154,7 @@ pub fn up_v1_15_2_1_16_v1_13_2_slot_1812(
 	crate::custom::nether_slot_1_16(v, cx)
 }
 
-pub fn up_v1_15_2_1_16_v1_13_2_slot_array_inline_i16_1811(
+pub fn up_v1_15_2_1_16_v1_13_2_slot_array_inline_i16be_1811(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -103177,7 +103177,7 @@ pub fn up_v1_15_2_1_16_v1_13_2_play_toClient_packet_window_items_1810(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_15_2_1_16_v1_13_2_slot_array_inline_i16_1811(items, cx)?,
+			items: up_v1_15_2_1_16_v1_13_2_slot_array_inline_i16be_1811(items, cx)?,
 		},
 	)
 }
@@ -104535,7 +104535,7 @@ pub fn down_v1_15_2_1_16_v1_13_2_slot_1875(
 	crate::custom::nether_slot_1_15_2(v, cx)
 }
 
-pub fn down_v1_15_2_1_16_v1_13_2_slot_array_inline_i16_1874(
+pub fn down_v1_15_2_1_16_v1_13_2_slot_array_inline_i16be_1874(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -104558,7 +104558,7 @@ pub fn down_v1_15_2_1_16_v1_13_2_play_toClient_packet_window_items_1873(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_15_2_1_16_v1_13_2_slot_array_inline_i16_1874(items, cx)?,
+			items: down_v1_15_2_1_16_v1_13_2_slot_array_inline_i16be_1874(items, cx)?,
 		},
 	)
 }
@@ -106512,7 +106512,7 @@ pub fn down_v1_16_1_16_1_v1_13_2_slot_1946(
 	})
 }
 
-pub fn down_v1_16_1_16_1_v1_13_2_slot_array_inline_i16_1945(
+pub fn down_v1_16_1_16_1_v1_13_2_slot_array_inline_i16be_1945(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -106535,7 +106535,7 @@ pub fn down_v1_16_1_16_1_v1_13_2_play_toClient_packet_window_items_1944(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_16_1_16_1_v1_13_2_slot_array_inline_i16_1945(items, cx)?,
+			items: down_v1_16_1_16_1_v1_13_2_slot_array_inline_i16be_1945(items, cx)?,
 		},
 	)
 }
@@ -108081,7 +108081,7 @@ pub fn up_v1_16_1_1_16_2_v1_13_2_slot_1993(
 	crate::custom::nether_slot_up_1_16_2(v, cx)
 }
 
-pub fn up_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16_1992(
+pub fn up_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16be_1992(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -108104,7 +108104,7 @@ pub fn up_v1_16_1_1_16_2_v1_13_2_play_toClient_packet_window_items_1991(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16_1992(items, cx)?,
+			items: up_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16be_1992(items, cx)?,
 		},
 	)
 }
@@ -109311,7 +109311,7 @@ pub fn down_v1_16_1_1_16_2_v1_13_2_slot_2041(
 	crate::custom::nether_slot_1_16_1(v, cx)
 }
 
-pub fn down_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16_2040(
+pub fn down_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16be_2040(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -109334,7 +109334,7 @@ pub fn down_v1_16_1_1_16_2_v1_13_2_play_toClient_packet_window_items_2039(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16_2040(items, cx)?,
+			items: down_v1_16_1_1_16_2_v1_13_2_slot_array_inline_i16be_2040(items, cx)?,
 		},
 	)
 }
@@ -111237,7 +111237,7 @@ pub fn up_v1_16_2_1_17_v1_13_2_slot_2107(
 	crate::custom::nether_slot_1_17(v, cx)
 }
 
-pub fn up_v1_16_2_1_17_v1_13_2_slot_array_inline_i16_2106(
+pub fn up_v1_16_2_1_17_v1_13_2_slot_array_inline_i16be_2106(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -111260,7 +111260,7 @@ pub fn up_v1_16_2_1_17_v1_13_2_play_toClient_packet_window_items_2105(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: up_v1_16_2_1_17_v1_13_2_slot_array_inline_i16_2106(items, cx)?,
+			items: up_v1_16_2_1_17_v1_13_2_slot_array_inline_i16be_2106(items, cx)?,
 		},
 	)
 }
@@ -112746,7 +112746,7 @@ pub fn down_v1_16_2_1_17_v1_13_2_slot_2177(
 	crate::custom::nether_slot_1_16_2(v, cx)
 }
 
-pub fn down_v1_16_2_1_17_v1_13_2_slot_array_inline_i16_2176(
+pub fn down_v1_16_2_1_17_v1_13_2_slot_array_inline_i16be_2176(
 	v: Vec<::bungeeoxide_minecraft::v1_13_2::Slot>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13_2::Slot>> {
@@ -112769,7 +112769,7 @@ pub fn down_v1_16_2_1_17_v1_13_2_play_toClient_packet_window_items_2175(
 	Ok(
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketWindowItems {
 			window_id,
-			items: down_v1_16_2_1_17_v1_13_2_slot_array_inline_i16_2176(items, cx)?,
+			items: down_v1_16_2_1_17_v1_13_2_slot_array_inline_i16be_2176(items, cx)?,
 		},
 	)
 }
@@ -113367,7 +113367,7 @@ pub fn down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_prop
 	)
 }
 
-pub fn down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32_2215(
+pub fn down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32be_2215(
 	v: Vec<::bungeeoxide_minecraft::v1_17::play::to_client::PacketEntityUpdateAttributesPropertiesValue>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
@@ -113395,7 +113395,7 @@ pub fn down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_2214
 	Ok(
 		::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributes {
 			entity_id,
-			properties: down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32_2215(
+			properties: down_v1_16_2_1_17_v1_9_play_toClient_packet_entity_update_attributes_properties_Value_array_inline_i32be_2215(
 				properties,
 				cx,
 			)?,
@@ -131003,9 +131003,9 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_explosion_2751(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketExplosion {
-			x: x as ::bungeeoxide_minecraft::F64,
-			y: y as ::bungeeoxide_minecraft::F64,
-			z: z as ::bungeeoxide_minecraft::F64,
+			x: x as ::bungeeoxide_minecraft::F64be,
+			y: y as ::bungeeoxide_minecraft::F64be,
+			z: z as ::bungeeoxide_minecraft::F64be,
 			radius,
 			affected_block_offsets: up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_varint_2752(
 				affected_block_offsets,
@@ -133198,9 +133198,9 @@ pub fn down_v1_19_2_1_19_3_v1_17_play_toClient_packet_explosion_2832(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_17::play::to_client::PacketExplosion {
-			x: x as ::bungeeoxide_minecraft::F32,
-			y: y as ::bungeeoxide_minecraft::F32,
-			z: z as ::bungeeoxide_minecraft::F32,
+			x: x as ::bungeeoxide_minecraft::F32be,
+			y: y as ::bungeeoxide_minecraft::F32be,
+			z: z as ::bungeeoxide_minecraft::F32be,
 			radius,
 			affected_block_offsets: down_v1_19_2_1_19_3_v1_17_play_toClient_packet_explosion_affectedBlockOffsets_Value_array_inline_varint_2833(
 				affected_block_offsets,
@@ -184012,8 +184012,8 @@ pub fn up_v1_21_3_1_21_4_v1_20_5_EntityMetadataPaintingVariant_4670(
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_20_5::EntityMetadataPaintingVariant {
-			width: width as ::bungeeoxide_minecraft::I32,
-			height: height as ::bungeeoxide_minecraft::I32,
+			width: width as ::bungeeoxide_minecraft::I32be,
+			height: height as ::bungeeoxide_minecraft::I32be,
 			asset_id,
 			title,
 			author,
@@ -268826,28 +268826,28 @@ pub fn up_v26_2_26_3_v1_20_2_chunkBlockEntity_array_inline_varint_7550(
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7552(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7553(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7554(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7555(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
@@ -268936,28 +268936,28 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet_world_particles_7556(
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7558(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7559(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7560(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7561(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
@@ -269658,7 +269658,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet_craft_recipe_response_7576(
 }
 
 pub fn up_v26_2_26_3_buffer_inline_varint_7592(
-	v: Vec<::bungeeoxide_minecraft::I64>,
+	v: Vec<::bungeeoxide_minecraft::I64be>,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<Vec<u8>> {
 	crate::custom::late_mask_up_26_3(v, cx)
@@ -275271,31 +275271,31 @@ pub fn down_v26_2_26_3_v1_20_2_chunkBlockEntity_array_inline_varint_7776(
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7778(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7778(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7779(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7779(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7780(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7780(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7781(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7781(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
@@ -275327,10 +275327,10 @@ pub fn down_v26_2_26_3_v26_1_play_toClient_packet_map_chunk_7769(
 			)?,
 			chunk_data: down_v26_2_26_3_v26_1_play_toClient_packet_map_chunk_chunkData_7773(chunk_data, cx)?,
 			block_entities: down_v26_2_26_3_v1_20_2_chunkBlockEntity_array_inline_varint_7776(block_entities, cx)?,
-			sky_light_mask: down_v26_2_26_3_i64_array_inline_varint_7778(sky_light_mask, cx)?,
-			block_light_mask: down_v26_2_26_3_i64_array_inline_varint_7779(block_light_mask, cx)?,
-			empty_sky_light_mask: down_v26_2_26_3_i64_array_inline_varint_7780(empty_sky_light_mask, cx)?,
-			empty_block_light_mask: down_v26_2_26_3_i64_array_inline_varint_7781(empty_block_light_mask, cx)?,
+			sky_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7778(sky_light_mask, cx)?,
+			block_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7779(block_light_mask, cx)?,
+			empty_sky_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7780(empty_sky_light_mask, cx)?,
+			empty_block_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7781(empty_block_light_mask, cx)?,
 			sky_light,
 			block_light,
 		},
@@ -275369,37 +275369,37 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet_world_particles_7782(
 			offset_y,
 			offset_z,
 			velocity_offset: __f_velocityOffset,
-			amount: amount as ::bungeeoxide_minecraft::I32,
+			amount: amount as ::bungeeoxide_minecraft::I32be,
 			particle: down_v26_2_26_3_v26_2_Particle_7755(particle, cx)?,
 		},
 	)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7784(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7784(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7785(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7785(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7786(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7786(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7787(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7787(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
@@ -275423,10 +275423,10 @@ pub fn down_v26_2_26_3_v1_20_play_toClient_packet_update_light_7783(
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketUpdateLight {
 			chunk_x,
 			chunk_z,
-			sky_light_mask: down_v26_2_26_3_i64_array_inline_varint_7784(sky_light_mask, cx)?,
-			block_light_mask: down_v26_2_26_3_i64_array_inline_varint_7785(block_light_mask, cx)?,
-			empty_sky_light_mask: down_v26_2_26_3_i64_array_inline_varint_7786(empty_sky_light_mask, cx)?,
-			empty_block_light_mask: down_v26_2_26_3_i64_array_inline_varint_7787(empty_block_light_mask, cx)?,
+			sky_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7784(sky_light_mask, cx)?,
+			block_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7785(block_light_mask, cx)?,
+			empty_sky_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7786(empty_sky_light_mask, cx)?,
+			empty_block_light_mask: down_v26_2_26_3_i64be_array_inline_varint_7787(empty_block_light_mask, cx)?,
 			sky_light,
 			block_light,
 		},
@@ -276107,10 +276107,10 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet_craft_recipe_response_7802(
 	)
 }
 
-pub fn down_v26_2_26_3_i64_array_inline_varint_7818(
+pub fn down_v26_2_26_3_i64be_array_inline_varint_7818(
 	v: Vec<u8>,
 	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64>> {
+) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::I64be>> {
 	crate::custom::late_mask_down_26_2(v, cx)
 }
 
@@ -276123,7 +276123,7 @@ pub fn down_v26_2_26_3_v1_21_5_play_toClient_packet_player_chat_filterTypeMask_7
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_3::play::to_client::PacketPlayerChatFilterTypeMask::V2(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketPlayerChatFilterTypeMask::V2(
-				down_v26_2_26_3_i64_array_inline_varint_7818(p, cx)?,
+				down_v26_2_26_3_i64be_array_inline_varint_7818(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::PacketPlayerChatFilterTypeMask::Default(t) => {

@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketSteerVehicle {
-	pub sideways: ::bungeeoxide_minecraft_root::F32,
-	pub forward: ::bungeeoxide_minecraft_root::F32,
+	pub sideways: ::bungeeoxide_minecraft_root::F32be,
+	pub forward: ::bungeeoxide_minecraft_root::F32be,
 	pub jump: ::bungeeoxide_minecraft_root::U8,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.sideways, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.forward, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.sideways, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.forward, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.jump, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_sideways = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_forward = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_sideways = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_forward = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_jump = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
 		sideways: f_sideways,
@@ -29,8 +29,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.sideways)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.forward)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.sideways)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.forward)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.jump)
 }
 

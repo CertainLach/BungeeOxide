@@ -7,7 +7,7 @@ pub enum PacketTrackedWaypointWaypointData {
 	Empty,
 	Vec3i(::bungeeoxide_minecraft_v1_21_5::Vec3i),
 	Chunk(super::PacketTrackedWaypointWaypointDataChunk),
-	Azimuth(::bungeeoxide_minecraft_root::F32),
+	Azimuth(::bungeeoxide_minecraft_root::F32be),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
@@ -39,7 +39,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Chunk(__v) => {
 			super::packet_tracked_waypoint_waypoint_data_chunk::serialize_bytes(__v, output)
 		}
-		Ty::Azimuth(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Azimuth(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -52,7 +52,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		2_i32 => Ok(Ty::Chunk(super::packet_tracked_waypoint_waypoint_data_chunk::deserialize_bytes(
 			input,
 		)?)),
-		3_i32 => Ok(Ty::Azimuth(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		3_i32 => Ok(Ty::Azimuth(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
 	}
 }
@@ -65,7 +65,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Chunk(__v) => {
 				super::packet_tracked_waypoint_waypoint_data_chunk::size_of_bytes(__v)
 			}
-			Ty::Azimuth(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Azimuth(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::Default(_) => 0,
 		}
 }

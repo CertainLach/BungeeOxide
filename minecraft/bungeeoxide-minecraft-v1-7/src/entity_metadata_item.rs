@@ -9,9 +9,9 @@ pub struct Args<'a> {
 #[derive(Debug, Clone, PartialEq)]
 pub enum EntityMetadataItem {
 	V0(::bungeeoxide_minecraft_root::I8),
-	V1(::bungeeoxide_minecraft_root::I16),
-	V2(::bungeeoxide_minecraft_root::I32),
-	V3(::bungeeoxide_minecraft_root::F32),
+	V1(::bungeeoxide_minecraft_root::I16be),
+	V2(::bungeeoxide_minecraft_root::I32be),
+	V3(::bungeeoxide_minecraft_root::F32be),
 	V4(String),
 	V5(::bungeeoxide_minecraft_v1_3_2::Slot),
 	V6(super::EntityMetadataItemV6),
@@ -53,9 +53,9 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
 		Ty::V0(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
+		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
+		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::V4(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
 		Ty::V5(__v) => ::bungeeoxide_minecraft_v1_3_2::slot::serialize_bytes(__v, output),
 		Ty::V6(__v) => super::entity_metadata_item_v6::serialize_bytes(__v, output),
@@ -68,9 +68,9 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.compare_to;
 	match *__tag {
 		0_u8 => Ok(Ty::V0(::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?)),
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::V2(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
-		3_u8 => Ok(Ty::V3(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?)),
+		2_u8 => Ok(Ty::V2(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
+		3_u8 => Ok(Ty::V3(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
 		4_u8 => Ok(Ty::V4(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?)),
 		5_u8 => Ok(Ty::V5(::bungeeoxide_minecraft_v1_3_2::slot::deserialize_bytes(input)?)),
 		6_u8 => Ok(Ty::V6(super::entity_metadata_item_v6::deserialize_bytes(input)?)),
@@ -82,9 +82,9 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::V0(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
+		Ty::V2(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 		Ty::V4(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 		Ty::V5(__v) => ::bungeeoxide_minecraft_v1_3_2::slot::size_of_bytes(__v),
 		Ty::V6(__v) => super::entity_metadata_item_v6::size_of_bytes(__v),

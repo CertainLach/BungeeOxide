@@ -15,7 +15,7 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I16 {
+pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I16be {
 	match _0 {
 		Ty::_1 => -1_i16,
 		Ty::Default(_0) => _0.item.id,
@@ -24,7 +24,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I16 {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	let __tag = &virtual_tag(_0);
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(__tag, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(__tag, output)?;
 	match _0 {
 		Ty::_1 => Ok(()),
 		Ty::Default(__v) => {
@@ -38,7 +38,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let __tagv = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let __tagv = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let __tag = &__tagv;
 	let b_tag = __tag;
 	match *__tag {
@@ -51,7 +51,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&virtual_tag(_0))
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
 			Ty::_1 => 0,
 			Ty::Default(__v) => super::entity_metadata_item_v5_default::size_of_bytes(__v),

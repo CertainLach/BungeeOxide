@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketGameStateChange {
 	pub reason: super::PacketGameStateChangeReason,
-	pub game_mode: ::bungeeoxide_minecraft_root::F32,
+	pub game_mode: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::packet_game_state_change_reason::serialize_bytes(&_0.reason, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.game_mode, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.game_mode, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_reason = super::packet_game_state_change_reason::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_gameMode = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		reason: f_reason,
 		game_mode: f_gameMode,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::packet_game_state_change_reason::size_of_bytes(&_0.reason)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.game_mode)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.game_mode)
 }
 
 pub use self::{

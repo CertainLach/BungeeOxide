@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentPotionContents<'i> {
 	pub potion_id: ::bungeeoxide_minecraft_v1_20_5::PotionIdOption,
-	pub custom_color: ::bungeeoxide_minecraft_root::I32Option,
+	pub custom_color: ::bungeeoxide_minecraft_root::I32beOption,
 	pub custom_effects: ::bungeeoxide_minecraft_v1_20_5::ItemPotionEffectArrayInlineVarint,
 	pub custom_name: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 }
@@ -30,7 +30,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentPotionContents) -> T
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_20_5::potion_id_option::serialize_bytes(&_0.potion_id, output)?;
-	::bungeeoxide_minecraft_root::i32_option::serialize_bytes(&_0.custom_color, output)?;
+	::bungeeoxide_minecraft_root::i32be_option::serialize_bytes(&_0.custom_color, output)?;
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::serialize_bytes(
 		&_0.custom_effects,
 		output,
@@ -42,7 +42,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
 	let f_potionId = ::bungeeoxide_minecraft_v1_20_5::potion_id_option::deserialize_bytes(input)?;
-	let f_customColor = ::bungeeoxide_minecraft_root::i32_option::deserialize_bytes(input)?;
+	let f_customColor = ::bungeeoxide_minecraft_root::i32be_option::deserialize_bytes(input)?;
 	let f_customEffects = ::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -57,7 +57,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_v1_20_5::potion_id_option::size_of_bytes(&_0.potion_id)
-		+ ::bungeeoxide_minecraft_root::i32_option::size_of_bytes(&_0.custom_color)
+		+ ::bungeeoxide_minecraft_root::i32be_option::size_of_bytes(&_0.custom_color)
 		+ ::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::size_of_bytes(
 			&_0.custom_effects,
 		)

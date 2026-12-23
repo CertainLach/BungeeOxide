@@ -6,12 +6,12 @@ use crate::pds::{Input, Output};
 pub struct DebugSubscriptionUpdateBrainsValue<'i> {
 	pub name: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 	pub profession: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
-	pub xp: ::bungeeoxide_minecraft_root::I32,
-	pub health: ::bungeeoxide_minecraft_root::F32,
-	pub max_health: ::bungeeoxide_minecraft_root::F32,
+	pub xp: ::bungeeoxide_minecraft_root::I32be,
+	pub health: ::bungeeoxide_minecraft_root::F32be,
+	pub max_health: ::bungeeoxide_minecraft_root::F32be,
 	pub inventory: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 	pub wants_golem: ::bungeeoxide_minecraft_root::Bool,
-	pub anger_level: ::bungeeoxide_minecraft_root::I32,
+	pub anger_level: ::bungeeoxide_minecraft_root::I32be,
 	pub activities: ::bungeeoxide_minecraft_v1_7::view::StringArrayInlineVarint<'i>,
 	pub behaviors: ::bungeeoxide_minecraft_v1_7::view::StringArrayInlineVarint<'i>,
 	pub memories: ::bungeeoxide_minecraft_v1_7::view::StringArrayInlineVarint<'i>,
@@ -61,12 +61,12 @@ pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionUpdateBrainsValu
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.profession, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.xp, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.health, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.max_health, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.xp, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_health, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.inventory, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.wants_golem, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.anger_level, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.anger_level, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
 		&_0.activities,
 		output,
@@ -96,12 +96,12 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_profession =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_xp = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_health = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_maxHealth = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_xp = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_health = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_maxHealth = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_inventory = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_wantsGolem = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_angerLevel = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_angerLevel = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_activities =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
 	let f_behaviors =
@@ -135,12 +135,12 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
 		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.profession)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.xp)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.health)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.max_health)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.xp)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.health)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_health)
 		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.inventory)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.wants_golem)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.anger_level)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.anger_level)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.activities)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.behaviors)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.memories)

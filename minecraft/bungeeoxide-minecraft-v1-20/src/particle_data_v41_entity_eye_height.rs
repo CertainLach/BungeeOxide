@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum ParticleDataV41EntityEyeHeight {
-	MinecraftEntity(::bungeeoxide_minecraft_root::F32),
+	MinecraftEntity(::bungeeoxide_minecraft_root::F32be),
 	Default(String),
 }
 
@@ -31,7 +31,9 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
-		Ty::MinecraftEntity(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::MinecraftEntity(__v) => {
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
+		}
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -40,7 +42,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.position_type;
 	if *__tag == String::from("minecraft:entity") {
 		return Ok(Ty::MinecraftEntity(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		));
 	}
 	Ok(Ty::Default(__tag.clone()))
@@ -48,7 +50,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
-		Ty::MinecraftEntity(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+		Ty::MinecraftEntity(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 		Ty::Default(_) => 0,
 	}
 }

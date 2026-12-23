@@ -27,7 +27,7 @@ pub enum EntityMetadataEntryValue {
 	ChickenVariant(::bungeeoxide_minecraft_root::Varint),
 	ZombieNautilusVariant(::bungeeoxide_minecraft_root::Varint),
 	OptionalGlobalPos(Option<::bungeeoxide_minecraft_v1_21_9::GlobalPos>),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	PaintingVariant(super::EntityMetadataEntryValuePaintingVariant),
 	SnifferState(::bungeeoxide_minecraft_root::Varint),
 	ArmadilloState(::bungeeoxide_minecraft_root::Varint),
@@ -182,7 +182,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::OptionalGlobalPos(__v) => {
 			::bungeeoxide_minecraft_v1_21_9::global_pos_option::serialize_bytes(__v, output)
 		}
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::PaintingVariant(__v) => {
 			super::entity_metadata_entry_value_painting_variant::serialize_bytes(__v, output)
 		}
@@ -295,7 +295,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		29_i32 => Ok(Ty::OptionalGlobalPos(
 			plain(::bungeeoxide_minecraft_v1_21_9::global_pos_option::deserialize_bytes)(input)?,
 		)),
-		3_i32 => Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => {
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		}
 		30_i32 => Ok(Ty::PaintingVariant(
 			plain(super::entity_metadata_entry_value_painting_variant::deserialize_bytes)(input)?,
 		)),
@@ -389,7 +391,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::OptionalGlobalPos(__v) => {
 				::bungeeoxide_minecraft_v1_21_9::global_pos_option::size_of_bytes(__v)
 			}
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::PaintingVariant(__v) => {
 				super::entity_metadata_entry_value_painting_variant::size_of_bytes(__v)
 			}

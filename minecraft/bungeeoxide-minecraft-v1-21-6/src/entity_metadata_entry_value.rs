@@ -27,7 +27,7 @@ pub enum EntityMetadataEntryValue {
 	PigVariant(::bungeeoxide_minecraft_root::Varint),
 	ChickenVariant(::bungeeoxide_minecraft_root::Varint),
 	OptionalGlobalPos(Option<super::EntityMetadataEntryValueOptionalGlobalPosValue>),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	PaintingVariant(super::EntityMetadataEntryValuePaintingVariant),
 	SnifferState(::bungeeoxide_minecraft_root::Varint),
 	ArmadilloState(::bungeeoxide_minecraft_root::Varint),
@@ -170,7 +170,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::OptionalGlobalPos(__v) => {
 			super::entity_metadata_entry_value_optional_global_pos_value_option::serialize_bytes(__v, output)
 		}
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::PaintingVariant(__v) => {
 			super::entity_metadata_entry_value_painting_variant::serialize_bytes(__v, output)
 		}
@@ -273,7 +273,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 				input,
 			)?,
 		)),
-		3_i32 => Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => {
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		}
 		30_i32 => Ok(Ty::PaintingVariant(
 			plain(super::entity_metadata_entry_value_painting_variant::deserialize_bytes)(input)?,
 		)),
@@ -353,7 +355,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::OptionalGlobalPos(__v) => {
 				super::entity_metadata_entry_value_optional_global_pos_value_option::size_of_bytes(__v)
 			}
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::PaintingVariant(__v) => {
 				super::entity_metadata_entry_value_painting_variant::size_of_bytes(__v)
 			}

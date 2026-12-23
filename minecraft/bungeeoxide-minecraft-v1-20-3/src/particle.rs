@@ -32,7 +32,7 @@ pub enum Particle {
 	Flame,
 	CherryLeaves,
 	SculkSoul,
-	SculkCharge(::bungeeoxide_minecraft_root::F32),
+	SculkCharge(::bungeeoxide_minecraft_root::F32be),
 	SculkChargePop,
 	SoulFireFlame,
 	Soul,
@@ -359,7 +359,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::Flame => Ok(()),
 		Ty::CherryLeaves => Ok(()),
 		Ty::SculkSoul => Ok(()),
-		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::SculkChargePop => Ok(()),
 		Ty::SoulFireFlame => Ok(()),
 		Ty::Soul => Ok(()),
@@ -475,7 +475,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		30_i32 => Ok(Ty::Flame),
 		31_i32 => Ok(Ty::CherryLeaves),
 		32_i32 => Ok(Ty::SculkSoul),
-		33_i32 => Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
+		33_i32 => {
+			Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
+		}
 		34_i32 => Ok(Ty::SculkChargePop),
 		35_i32 => Ok(Ty::SoulFireFlame),
 		36_i32 => Ok(Ty::Soul),
@@ -585,7 +587,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::Flame => 0,
 			Ty::CherryLeaves => 0,
 			Ty::SculkSoul => 0,
-			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::SculkChargePop => 0,
 			Ty::SoulFireFlame => 0,
 			Ty::Soul => 0,

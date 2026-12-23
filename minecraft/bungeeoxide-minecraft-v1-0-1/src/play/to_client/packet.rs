@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Packet {
-	KeepAlive(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I32be),
 	Login(super::PacketLogin),
 	Handshake(super::PacketHandshake),
 	Chat(::bungeeoxide_minecraft_root::String16),
@@ -27,8 +27,8 @@ pub enum Packet {
 	SpawnEntityPainting(super::PacketSpawnEntityPainting),
 	SpawnEntityExperienceOrb(super::PacketSpawnEntityExperienceOrb),
 	EntityVelocity(super::PacketEntityVelocity),
-	EntityDestroy(::bungeeoxide_minecraft_root::I32),
-	Entity(::bungeeoxide_minecraft_root::I32),
+	EntityDestroy(::bungeeoxide_minecraft_root::I32be),
+	Entity(::bungeeoxide_minecraft_root::I32be),
 	RelEntityMove(super::PacketRelEntityMove),
 	EntityLook(super::PacketEntityLook),
 	EntityMoveLook(super::PacketEntityMoveLook),
@@ -190,7 +190,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Login(__v) => super::packet_login::serialize_bytes(__v, output),
 		Ty::Handshake(__v) => super::packet_handshake::serialize_bytes(__v, output),
 		Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output),
@@ -219,8 +219,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			super::packet_spawn_entity_experience_orb::serialize_bytes(__v, output)
 		}
 		Ty::EntityVelocity(__v) => super::packet_entity_velocity::serialize_bytes(__v, output),
-		Ty::EntityDestroy(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
-		Ty::Entity(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::EntityDestroy(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
+		Ty::Entity(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::RelEntityMove(__v) => super::packet_rel_entity_move::serialize_bytes(__v, output),
 		Ty::EntityLook(__v) => super::packet_entity_look::serialize_bytes(__v, output),
 		Ty::EntityMoveLook(__v) => super::packet_entity_move_look::serialize_bytes(__v, output),
@@ -265,7 +265,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? {
-		0_u8 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		0_u8 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		1_u8 => Ok(Ty::Login(super::packet_login::deserialize_bytes(input)?)),
 		2_u8 => Ok(Ty::Handshake(super::packet_handshake::deserialize_bytes(input)?)),
 		3_u8 => Ok(Ty::Chat(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?)),
@@ -298,10 +298,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::packet_spawn_entity_experience_orb::deserialize_bytes(input)?,
 		)),
 		28_u8 => Ok(Ty::EntityVelocity(super::packet_entity_velocity::deserialize_bytes(input)?)),
-		29_u8 => {
-			Ok(Ty::EntityDestroy(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
-		}
-		30_u8 => Ok(Ty::Entity(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		29_u8 => Ok(Ty::EntityDestroy(
+			::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?,
+		)),
+		30_u8 => Ok(Ty::Entity(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		31_u8 => Ok(Ty::RelEntityMove(super::packet_rel_entity_move::deserialize_bytes(input)?)),
 		32_u8 => Ok(Ty::EntityLook(super::packet_entity_look::deserialize_bytes(input)?)),
 		33_u8 => Ok(Ty::EntityMoveLook(super::packet_entity_move_look::deserialize_bytes(input)?)),
@@ -354,7 +354,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::Login(__v) => super::packet_login::size_of_bytes(__v),
 			Ty::Handshake(__v) => super::packet_handshake::size_of_bytes(__v),
 			Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
@@ -379,8 +379,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				super::packet_spawn_entity_experience_orb::size_of_bytes(__v)
 			}
 			Ty::EntityVelocity(__v) => super::packet_entity_velocity::size_of_bytes(__v),
-			Ty::EntityDestroy(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
-			Ty::Entity(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::EntityDestroy(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+			Ty::Entity(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::RelEntityMove(__v) => super::packet_rel_entity_move::size_of_bytes(__v),
 			Ty::EntityLook(__v) => super::packet_entity_look::size_of_bytes(__v),
 			Ty::EntityMoveLook(__v) => super::packet_entity_move_look::size_of_bytes(__v),

@@ -17,7 +17,7 @@ pub struct PacketUpdateStructureBlock {
 	pub mirror: ::bungeeoxide_minecraft_root::Varint,
 	pub rotation: ::bungeeoxide_minecraft_root::Varint,
 	pub metadata: String,
-	pub integrity: ::bungeeoxide_minecraft_root::F32,
+	pub integrity: ::bungeeoxide_minecraft_root::F32be,
 	pub seed: ::bungeeoxide_minecraft_root::Varlong,
 	pub flags: ::bungeeoxide_minecraft_root::U8,
 }
@@ -36,7 +36,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mirror, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.rotation, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.metadata, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.integrity, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.integrity, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.seed, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.flags, output)?;
 	Ok(())
@@ -57,7 +57,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_mirror = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_rotation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_metadata = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_integrity = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_integrity = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_seed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
 	let f_flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -94,7 +94,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mirror)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.rotation)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.metadata)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.integrity)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.integrity)
 		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.seed)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.flags)
 }

@@ -7,8 +7,8 @@ pub enum Packet {
 	Settings(::bungeeoxide_minecraft_v1_20_2::configuration::to_server::PacketSettings),
 	CustomPayload(::bungeeoxide_minecraft_v1_20_2::configuration::to_server::PacketCustomPayload),
 	FinishConfiguration(::bungeeoxide_minecraft_v1_20_2::configuration::to_server::PacketFinishConfiguration),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
-	Pong(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
+	Pong(::bungeeoxide_minecraft_root::I32be),
 	ResourcePackReceive(super::PacketResourcePackReceive),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
@@ -49,8 +49,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::FinishConfiguration(__v) => {
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
-		Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
+		Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::ResourcePackReceive(__v) => {
 			super::packet_resource_pack_receive::serialize_bytes(__v, output)
 		}
@@ -76,8 +76,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 				input,
 			)?,
 		)),
-		3_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::Pong(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		3_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
+		4_i32 => Ok(Ty::Pong(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::ResourcePackReceive(
 			super::packet_resource_pack_receive::deserialize_bytes(input)?,
 		)),
@@ -97,8 +97,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::FinishConfiguration(__v) => {
 				::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
-			Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
+			Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::ResourcePackReceive(__v) => super::packet_resource_pack_receive::size_of_bytes(__v),
 			Ty::Default(_) => 0,
 		}

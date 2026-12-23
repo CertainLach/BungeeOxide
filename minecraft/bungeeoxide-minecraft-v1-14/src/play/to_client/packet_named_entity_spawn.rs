@@ -6,9 +6,9 @@ use crate::pds::{Backing, Input, Output, plain};
 pub struct PacketNamedEntitySpawn {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
 	pub player_uuid: ::bungeeoxide_minecraft_root::Uuid,
-	pub x: ::bungeeoxide_minecraft_root::F64,
-	pub y: ::bungeeoxide_minecraft_root::F64,
-	pub z: ::bungeeoxide_minecraft_root::F64,
+	pub x: ::bungeeoxide_minecraft_root::F64be,
+	pub y: ::bungeeoxide_minecraft_root::F64be,
+	pub z: ::bungeeoxide_minecraft_root::F64be,
 	pub yaw: ::bungeeoxide_minecraft_root::I8,
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
 	pub metadata: Vec<super::super::super::EntityMetadataValue>,
@@ -17,9 +17,9 @@ pub struct PacketNamedEntitySpawn {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.player_uuid, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
 	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
@@ -30,9 +30,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 	input.expect(28)?;
 	let f_entityId = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
 	let f_playerUUID = plain(::bungeeoxide_minecraft_root::uuid::deserialize_bytes)(input)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::f64::deserialize_bytes)(input)?;
-	let f_y = plain(::bungeeoxide_minecraft_root::f64::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::f64::deserialize_bytes)(input)?;
+	let f_x = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
+	let f_y = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
+	let f_z = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
 	let f_yaw = plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?;
 	let f_pitch = plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?;
 	let f_metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
@@ -51,9 +51,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
 		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.player_uuid)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
 		+ super::super::super::entity_metadata::size_of_bytes(&_0.metadata)

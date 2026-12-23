@@ -4,19 +4,19 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketUseEntity {
-	pub target: ::bungeeoxide_minecraft_root::I32,
+	pub target: ::bungeeoxide_minecraft_root::I32be,
 	pub mouse: super::PacketUseEntityMouse,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.target, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.target, output)?;
 	super::packet_use_entity_mouse::serialize_bytes(&_0.mouse, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_target = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_target = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_mouse = super::packet_use_entity_mouse::deserialize_bytes(input)?;
 	Ok(Ty {
 		target: f_target,
@@ -25,7 +25,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.target)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.target)
 		+ super::packet_use_entity_mouse::size_of_bytes(&_0.mouse)
 }
 

@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentToolRulesValue<'i> {
 	pub blocks: ::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>,
-	pub speed: ::bungeeoxide_minecraft_root::F32Option,
+	pub speed: ::bungeeoxide_minecraft_root::F32beOption,
 	pub correct_drop_for_blocks: ::bungeeoxide_minecraft_root::BoolOption,
 }
 
@@ -27,7 +27,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentToolRulesValue) -> T
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_20_5::view::id_set::serialize_bytes(&_0.blocks, output)?;
-	::bungeeoxide_minecraft_root::f32_option::serialize_bytes(&_0.speed, output)?;
+	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.speed, output)?;
 	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(&_0.correct_drop_for_blocks, output)?;
 	Ok(())
 }
@@ -35,7 +35,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
 	let f_blocks = ::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::f32_option::deserialize_bytes(input)?;
+	let f_speed = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
 	let f_correctDropForBlocks =
 		::bungeeoxide_minecraft_root::bool_option::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -47,7 +47,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_v1_20_5::view::id_set::size_of_bytes(&_0.blocks)
-		+ ::bungeeoxide_minecraft_root::f32_option::size_of_bytes(&_0.speed)
+		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&_0.speed)
 		+ ::bungeeoxide_minecraft_root::bool_option::size_of_bytes(&_0.correct_drop_for_blocks)
 }
 

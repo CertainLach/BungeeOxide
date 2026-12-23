@@ -12,7 +12,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.particle_id, output)?;
 	super::particle_data::debug_assert_tag(
 		&_0.data,
-		&(_0.particle_id as ::bungeeoxide_minecraft_root::I32),
+		&(_0.particle_id as ::bungeeoxide_minecraft_root::I32be),
 	);
 	super::particle_data::serialize_bytes(&_0.data, output)?;
 	Ok(())
@@ -24,7 +24,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_data = super::particle_data::deserialize_bytes(
 		input,
 		super::particle_data::Args {
-			compare_to: &(f_particleId as ::bungeeoxide_minecraft_root::I32),
+			compare_to: &(f_particleId as ::bungeeoxide_minecraft_root::I32be),
 		},
 	)?;
 	Ok(Ty {

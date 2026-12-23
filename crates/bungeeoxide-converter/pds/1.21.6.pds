@@ -15,7 +15,22 @@
 	(protocol: 1073742080, name: "1.21.6-rc1"),
 ]
 
-import("specializer:bytes", bool, i8, u8, varint, varlong, void);
+import(
+	"specializer:bytes",
+	bool,
+	f32be as f32,
+	f64be as f64,
+	i16be as i16,
+	i32be as i32,
+	i64be as i64,
+	i8,
+	u16be as u16,
+	u32be as u32,
+	u8,
+	varint,
+	varlong,
+	void,
+);
 
 import(
 	"specializer:minecraft_data",
@@ -1742,10 +1757,6 @@ def(entityMetadataEntry) => container {
 	};
 };
 
-@encoding bytes::be @scalar f32 def_native(f32);
-
-@encoding bytes::be @scalar f64 def_native(f64);
-
 def(game_profile) => container {
 	field(name) => string;
 
@@ -1757,12 +1768,6 @@ def(game_profile) => container {
 		field(signature) => option => string;
 	};
 };
-
-@encoding bytes::be @scalar i16 def_native(i16);
-
-@encoding bytes::be @scalar i32 def_native(i32);
-
-@encoding bytes::be @scalar i64 def_native(i64);
 
 def(ingredient) => array(Count: varint) => Slot;
 
@@ -1882,8 +1887,6 @@ def(previousMessages) => array(Count: varint) => union(Tag: varint) {
 	default => void;
 };
 
-@encoding bytes::raw @scalar bytes def_native(restBuffer);
-
 def(soundSource) => union(Tag: varint) {
 	variant(master, match: 0);
 
@@ -1917,12 +1920,6 @@ def(tags) => array(Count: varint) => container {
 
 	field(entries) => array(Count: varint) => varint;
 };
-
-@encoding bytes::be @scalar u16 def_native(u16);
-
-@encoding bytes::be @scalar u32 def_native(u32);
-
-@encoding bytes::be @scalar u64 def_native(u64);
 
 def(vec2f) => container {
 	field(x) => f32;

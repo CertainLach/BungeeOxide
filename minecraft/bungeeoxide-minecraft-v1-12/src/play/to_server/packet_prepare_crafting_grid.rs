@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketPrepareCraftingGrid {
 	pub window_id: ::bungeeoxide_minecraft_root::U8,
-	pub action_number: ::bungeeoxide_minecraft_root::U16,
+	pub action_number: ::bungeeoxide_minecraft_root::U16be,
 	pub return_entry: Vec<super::PacketPrepareCraftingGridReturnEntryValue>,
 	pub prepare_entry: Vec<super::PacketPrepareCraftingGridPrepareEntryValue>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::u16::serialize_bytes(&_0.action_number, output)?;
-	super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16::serialize_bytes(
+	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.action_number, output)?;
+	super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::serialize_bytes(
 		&_0.return_entry,
 		output,
 	)?;
-	super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16::serialize_bytes(
+	super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::serialize_bytes(
 		&_0.prepare_entry,
 		output,
 	)?;
@@ -27,11 +27,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
 	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_actionNumber = ::bungeeoxide_minecraft_root::u16::deserialize_bytes(input)?;
-	let f_returnEntry = super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16::deserialize_bytes(
+	let f_actionNumber = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
+	let f_returnEntry = super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::deserialize_bytes(
 		input,
 	)?;
-	let f_prepareEntry = super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16::deserialize_bytes(
+	let f_prepareEntry = super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::deserialize_bytes(
 		input,
 	)?;
 	Ok(Ty {
@@ -44,11 +44,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::u16::size_of_bytes(&_0.action_number)
-		+ super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16::size_of_bytes(
+		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.action_number)
+		+ super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::size_of_bytes(
 			&_0.return_entry,
 		)
-		+ super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16::size_of_bytes(
+		+ super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::size_of_bytes(
 			&_0.prepare_entry,
 		)
 }

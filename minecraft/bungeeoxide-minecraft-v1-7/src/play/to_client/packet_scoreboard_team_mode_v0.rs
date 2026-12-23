@@ -16,7 +16,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.prefix, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.suffix, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.friendly_fire, output)?;
-	super::super::super::string_array_inline_i16::serialize_bytes(&_0.players, output)?;
+	super::super::super::string_array_inline_i16be::serialize_bytes(&_0.players, output)?;
 	Ok(())
 }
 
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_prefix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_suffix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_friendlyFire = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_players = super::super::super::string_array_inline_i16::deserialize_bytes(input)?;
+	let f_players = super::super::super::string_array_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		name: f_name,
 		prefix: f_prefix,
@@ -41,7 +41,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.prefix)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.suffix)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.friendly_fire)
-		+ super::super::super::string_array_inline_i16::size_of_bytes(&_0.players)
+		+ super::super::super::string_array_inline_i16be::size_of_bytes(&_0.players)
 }
 
 pub use self::{

@@ -8,8 +8,8 @@ pub struct PacketPlayerChat {
 	pub index: ::bungeeoxide_minecraft_root::Varint,
 	pub signature: Option<Vec<u8>>,
 	pub plain_message: String,
-	pub timestamp: ::bungeeoxide_minecraft_root::I64,
-	pub salt: ::bungeeoxide_minecraft_root::I64,
+	pub timestamp: ::bungeeoxide_minecraft_root::I64be,
+	pub salt: ::bungeeoxide_minecraft_root::I64be,
 	pub previous_messages: Vec<::bungeeoxide_minecraft_v1_19_3::PreviousMessagesValue>,
 	pub unsigned_chat_content: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 	pub filter_type_mask: super::PacketPlayerChatFilterTypeMask,
@@ -23,8 +23,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.index, output)?;
 	::bungeeoxide_minecraft_root::buffer::sized_option::serialize_bytes(&_0.signature, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.plain_message, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.salt, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
 	::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::serialize_bytes(
 		&_0.previous_messages,
 		output,
@@ -49,8 +49,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_signature = ::bungeeoxide_minecraft_root::buffer::sized_option::deserialize_bytes(input)?;
 	let f_plainMessage = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_previousMessages = ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -82,8 +82,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.index)
 		+ ::bungeeoxide_minecraft_root::buffer::sized_option::size_of_bytes(&_0.signature)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.plain_message)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.salt)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
 		+ ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::size_of_bytes(
 			&_0.previous_messages,
 		)

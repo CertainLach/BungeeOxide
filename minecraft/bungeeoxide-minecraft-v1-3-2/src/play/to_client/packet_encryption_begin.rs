@@ -11,16 +11,17 @@ pub struct PacketEncryptionBegin {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.server_id, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_i16::serialize_bytes(&_0.public_key, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_i16::serialize_bytes(&_0.verify_token, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.public_key, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.verify_token, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
 	let f_serverId = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_i16::deserialize_bytes(input)?;
-	let f_verifyToken = ::bungeeoxide_minecraft_root::buffer_inline_i16::deserialize_bytes(input)?;
+	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
+	let f_verifyToken =
+		::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		server_id: f_serverId,
 		public_key: f_publicKey,
@@ -30,8 +31,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.server_id)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i16::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i16::size_of_bytes(&_0.verify_token)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.public_key)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.verify_token)
 }
 
 pub use self::{

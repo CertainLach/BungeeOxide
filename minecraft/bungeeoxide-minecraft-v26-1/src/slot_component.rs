@@ -54,8 +54,8 @@ pub enum SlotComponent {
 	AdditionalTradeCost(::bungeeoxide_minecraft_root::Varint),
 	StoredEnchantments(Vec<super::SlotComponentStoredEnchantmentsValue>),
 	Dye(super::DyeColor),
-	DyedColor(::bungeeoxide_minecraft_root::I32),
-	MapColor(::bungeeoxide_minecraft_root::I32),
+	DyedColor(::bungeeoxide_minecraft_root::I32be),
+	MapColor(::bungeeoxide_minecraft_root::I32be),
 	MapId(::bungeeoxide_minecraft_root::Varint),
 	MapDecorations(::bungeeoxide_minecraft_root::AnonymousNbt),
 	MapPostProcessing(::bungeeoxide_minecraft_root::Varint),
@@ -63,7 +63,7 @@ pub enum SlotComponent {
 	UseEffects(super::SlotComponentUseEffects),
 	BundleContents(Vec<super::ItemStackTemplate>),
 	PotionContents(Box<super::SlotComponentPotionContents>),
-	PotionDurationScale(::bungeeoxide_minecraft_root::F32),
+	PotionDurationScale(::bungeeoxide_minecraft_root::F32be),
 	SuspiciousStewEffects(Vec<super::SlotComponentSuspiciousStewEffectsValue>),
 	WritableBookContent(Vec<::bungeeoxide_minecraft_v1_20_5::ItemBookPage>),
 	WrittenBookContent(Box<super::SlotComponentWrittenBookContent>),
@@ -82,7 +82,7 @@ pub enum SlotComponent {
 	LodestoneTracker(Box<super::SlotComponentLodestoneTracker>),
 	FireworkExplosion(Box<::bungeeoxide_minecraft_v1_20_5::ItemFireworkExplosion>),
 	Fireworks(super::SlotComponentFireworks),
-	MinimumAttackCharge(::bungeeoxide_minecraft_root::F32),
+	MinimumAttackCharge(::bungeeoxide_minecraft_root::F32be),
 	Profile(Box<::bungeeoxide_minecraft_v1_21_9::ResolvableProfile>),
 	NoteBlockSound(String),
 	BannerPatterns(Vec<::bungeeoxide_minecraft_v1_20_5::BannerPatternLayer>),
@@ -450,8 +450,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			super::slot_component_stored_enchantments_value_array_inline_varint::serialize_bytes(__v, output)
 		}
 		Ty::Dye(__v) => super::dye_color::serialize_bytes(__v, output),
-		Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
-		Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
+		Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::MapDecorations(__v) => {
 			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
@@ -470,7 +470,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			super::slot_component_potion_contents::serialize_bytes(__v, output)
 		}
 		Ty::PotionDurationScale(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::SuspiciousStewEffects(__v) => {
 			super::slot_component_suspicious_stew_effects_value_array_inline_varint::serialize_bytes(__v, output)
@@ -519,7 +519,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		}
 		Ty::Fireworks(__v) => super::slot_component_fireworks::serialize_bytes(__v, output),
 		Ty::MinimumAttackCharge(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::Profile(__v) => {
 			::bungeeoxide_minecraft_v1_21_9::resolvable_profile::serialize_bytes(__v, output)
@@ -727,8 +727,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::slot_component_stored_enchantments_value_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		43_i32 => Ok(Ty::Dye(super::dye_color::deserialize_bytes(input)?)),
-		44_i32 => Ok(Ty::DyedColor(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
-		45_i32 => Ok(Ty::MapColor(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		44_i32 => Ok(Ty::DyedColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
+		45_i32 => Ok(Ty::MapColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		46_i32 => Ok(Ty::MapId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		47_i32 => Ok(Ty::MapDecorations(
 			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
@@ -747,7 +747,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?),
 		)),
 		52_i32 => Ok(Ty::PotionDurationScale(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		53_i32 => Ok(Ty::SuspiciousStewEffects(
 			super::slot_component_suspicious_stew_effects_value_array_inline_varint::deserialize_bytes(
@@ -798,7 +798,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		)),
 		69_i32 => Ok(Ty::Fireworks(super::slot_component_fireworks::deserialize_bytes(input)?)),
 		7_i32 => Ok(Ty::MinimumAttackCharge(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		70_i32 => Ok(Ty::Profile(
 			Box::new(::bungeeoxide_minecraft_v1_21_9::resolvable_profile::deserialize_bytes(input)?),
@@ -970,8 +970,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				super::slot_component_stored_enchantments_value_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::Dye(__v) => super::dye_color::size_of_bytes(__v),
-			Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
-			Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+			Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::MapDecorations(__v) => {
 				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
@@ -985,7 +985,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				super::item_stack_template_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::PotionContents(__v) => super::slot_component_potion_contents::size_of_bytes(__v),
-			Ty::PotionDurationScale(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::PotionDurationScale(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::SuspiciousStewEffects(__v) => {
 				super::slot_component_suspicious_stew_effects_value_array_inline_varint::size_of_bytes(__v)
 			}
@@ -1024,7 +1024,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::size_of_bytes(__v)
 			}
 			Ty::Fireworks(__v) => super::slot_component_fireworks::size_of_bytes(__v),
-			Ty::MinimumAttackCharge(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::MinimumAttackCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::Profile(__v) => {
 				::bungeeoxide_minecraft_v1_21_9::resolvable_profile::size_of_bytes(__v)
 			}

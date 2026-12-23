@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketUpdateTime {
-	pub time: ::bungeeoxide_minecraft_root::I64,
+	pub time: ::bungeeoxide_minecraft_root::I64be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.time, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.time, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_time = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	Ok(Ty { time: f_time })
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.time)
+	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.time)
 }
 
 pub use self::{

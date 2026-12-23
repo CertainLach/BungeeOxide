@@ -4,13 +4,13 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketExperience {
-	pub experience_bar: ::bungeeoxide_minecraft_root::F32,
+	pub experience_bar: ::bungeeoxide_minecraft_root::F32be,
 	pub level: ::bungeeoxide_minecraft_root::Varint,
 	pub total_experience: ::bungeeoxide_minecraft_root::Varint,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.experience_bar, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience_bar, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.level, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.total_experience, output)?;
 	Ok(())
@@ -18,7 +18,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_experienceBar = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_experienceBar = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_totalExperience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -29,7 +29,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.experience_bar)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience_bar)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.level)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.total_experience)
 }

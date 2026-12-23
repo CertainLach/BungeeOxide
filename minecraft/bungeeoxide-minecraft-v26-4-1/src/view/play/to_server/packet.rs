@@ -15,7 +15,7 @@ pub enum Packet<'i> {
 	ChatCommandSigned(::bungeeoxide_minecraft_v1_21_5::view::play::to_server::PacketChatCommandSigned<'i>),
 	ChatMessage(::bungeeoxide_minecraft_v1_21_5::view::play::to_server::PacketChatMessage<'i>),
 	ChatSessionUpdate(::bungeeoxide_minecraft_v1_20_5::view::play::to_server::PacketChatSessionUpdate<'i>),
-	ChunkBatchReceived(::bungeeoxide_minecraft_root::F32),
+	ChunkBatchReceived(::bungeeoxide_minecraft_root::F32be),
 	ClientCommand(::bungeeoxide_minecraft_v26_1::play::to_server::PacketClientCommand),
 	TickEnd(::bungeeoxide_minecraft_v1_21_3::play::to_server::PacketTickEnd),
 	Settings(::bungeeoxide_minecraft_v1_21_3::view::PacketCommonSettings<'i>),
@@ -32,7 +32,7 @@ pub enum Packet<'i> {
 	QueryEntityNbt(::bungeeoxide_minecraft_v1_13::play::to_server::PacketQueryEntityNbt),
 	UseEntity(::bungeeoxide_minecraft_v26_1::view::play::to_server::PacketUseEntity<'i>),
 	GenerateStructure(::bungeeoxide_minecraft_v1_16::play::to_server::PacketGenerateStructure),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
 	LockDifficulty(::bungeeoxide_minecraft_root::Bool),
 	Position(::bungeeoxide_minecraft_v1_21_3::play::to_server::PacketPosition),
 	PositionLook(::bungeeoxide_minecraft_v1_21_3::play::to_server::PacketPositionLook),
@@ -42,14 +42,14 @@ pub enum Packet<'i> {
 	SteerBoat(::bungeeoxide_minecraft_v1_9::play::to_server::PacketSteerBoat),
 	PickItemFromBlock(::bungeeoxide_minecraft_v1_21_4::play::to_server::PacketPickItemFromBlock),
 	PickItemFromEntity(::bungeeoxide_minecraft_v1_21_4::play::to_server::PacketPickItemFromEntity),
-	PingRequest(::bungeeoxide_minecraft_root::I64),
+	PingRequest(::bungeeoxide_minecraft_root::I64be),
 	CraftRecipeRequest(::bungeeoxide_minecraft_v1_21_3::play::to_server::PacketCraftRecipeRequest),
 	Abilities(::bungeeoxide_minecraft_root::I8),
 	BlockDig(::bungeeoxide_minecraft_v1_19::play::to_server::PacketBlockDig),
 	EntityAction(::bungeeoxide_minecraft_v1_21_6::play::to_server::PacketEntityAction),
 	PlayerInput(::bungeeoxide_minecraft_v1_21_3::play::to_server::PacketPlayerInput),
 	PlayerLoaded(::bungeeoxide_minecraft_v1_21_4::play::to_server::PacketPlayerLoaded),
-	Pong(::bungeeoxide_minecraft_root::I32),
+	Pong(::bungeeoxide_minecraft_root::I32be),
 	Punch,
 	RecipeBook(::bungeeoxide_minecraft_v1_16_2::play::to_server::PacketRecipeBook),
 	DisplayedRecipe(::bungeeoxide_minecraft_root::Varint),
@@ -58,7 +58,7 @@ pub enum Packet<'i> {
 	AdvancementTab(::bungeeoxide_minecraft_v1_12::view::play::to_server::PacketAdvancementTab<'i>),
 	SelectTrade(::bungeeoxide_minecraft_root::Varint),
 	SetBeaconEffect(::bungeeoxide_minecraft_v1_19::play::to_server::PacketSetBeaconEffect),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	UpdateCommandBlock(::bungeeoxide_minecraft_v1_14::view::play::to_server::PacketUpdateCommandBlock<'i>),
 	UpdateCommandBlockMinecart(::bungeeoxide_minecraft_v1_13::view::play::to_server::PacketUpdateCommandBlockMinecart<'i>),
 	SetCreativeSlot(::bungeeoxide_minecraft_v26_4::view::play::to_server::PacketSetCreativeSlot<'i>),
@@ -687,7 +687,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			::bungeeoxide_minecraft_v1_20_5::view::play::to_server::packet_chat_session_update::serialize_bytes(__v, output)
 		}
 		Ty::ChunkBatchReceived(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::ClientCommand(__v) => {
 			::bungeeoxide_minecraft_v26_1::play::to_server::packet_client_command::serialize_bytes(__v, output)
@@ -735,7 +735,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::GenerateStructure(__v) => {
 			::bungeeoxide_minecraft_v1_16::play::to_server::packet_generate_structure::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::LockDifficulty(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
 		Ty::Position(__v) => {
 			::bungeeoxide_minecraft_v1_21_3::play::to_server::packet_position::serialize_bytes(__v, output)
@@ -761,7 +761,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::PickItemFromEntity(__v) => {
 			::bungeeoxide_minecraft_v1_21_4::play::to_server::packet_pick_item_from_entity::serialize_bytes(__v, output)
 		}
-		Ty::PingRequest(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
+		Ty::PingRequest(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
 		Ty::CraftRecipeRequest(__v) => {
 			::bungeeoxide_minecraft_v1_21_3::play::to_server::packet_craft_recipe_request::serialize_bytes(__v, output)
 		}
@@ -778,7 +778,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::PlayerLoaded(__v) => {
 			::bungeeoxide_minecraft_v1_21_4::play::to_server::packet_player_loaded::serialize_bytes(__v, output)
 		}
-		Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Punch => Ok(()),
 		Ty::RecipeBook(__v) => {
 			::bungeeoxide_minecraft_v1_16_2::play::to_server::packet_recipe_book::serialize_bytes(__v, output)
@@ -799,7 +799,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		Ty::SetBeaconEffect(__v) => {
 			::bungeeoxide_minecraft_v1_19::play::to_server::packet_set_beacon_effect::serialize_bytes(__v, output)
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::UpdateCommandBlock(__v) => {
 			::bungeeoxide_minecraft_v1_14::view::play::to_server::packet_update_command_block::serialize_bytes(__v, output)
 		}
@@ -893,7 +893,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			)?,
 		)),
 		11_i32 => Ok(Ty::ChunkBatchReceived(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		12_i32 => Ok(Ty::ClientCommand(
 			::bungeeoxide_minecraft_v26_1::play::to_server::packet_client_command::deserialize_bytes(input)?,
@@ -961,7 +961,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 				input,
 			)?,
 		)),
-		28_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
+		28_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
 		29_i32 => Ok(Ty::LockDifficulty(
 			::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?,
 		)),
@@ -997,7 +997,9 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 				input,
 			)?,
 		)),
-		38_i32 => Ok(Ty::PingRequest(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
+		38_i32 => {
+			Ok(Ty::PingRequest(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?))
+		}
 		39_i32 => Ok(Ty::CraftRecipeRequest(
 			::bungeeoxide_minecraft_v1_21_3::play::to_server::packet_craft_recipe_request::deserialize_bytes(
 				input,
@@ -1016,7 +1018,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		44_i32 => Ok(Ty::PlayerLoaded(
 			::bungeeoxide_minecraft_v1_21_4::play::to_server::packet_player_loaded::deserialize_bytes(input)?,
 		)),
-		45_i32 => Ok(Ty::Pong(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		45_i32 => Ok(Ty::Pong(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		46_i32 => Ok(Ty::Punch),
 		47_i32 => Ok(Ty::RecipeBook(
 			::bungeeoxide_minecraft_v1_16_2::play::to_server::packet_recipe_book::deserialize_bytes(input)?,
@@ -1046,7 +1048,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			)?,
 		)),
 		54_i32 => {
-			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?))
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
 		}
 		55_i32 => Ok(Ty::UpdateCommandBlock(
 			::bungeeoxide_minecraft_v1_14::view::play::to_server::packet_update_command_block::deserialize_bytes(
@@ -1144,7 +1146,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::ChatSessionUpdate(__v) => {
 				::bungeeoxide_minecraft_v1_20_5::view::play::to_server::packet_chat_session_update::size_of_bytes(__v)
 			}
-			Ty::ChunkBatchReceived(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::ChunkBatchReceived(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::ClientCommand(__v) => {
 				::bungeeoxide_minecraft_v26_1::play::to_server::packet_client_command::size_of_bytes(__v)
 			}
@@ -1191,7 +1193,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::GenerateStructure(__v) => {
 				::bungeeoxide_minecraft_v1_16::play::to_server::packet_generate_structure::size_of_bytes(__v)
 			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::LockDifficulty(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
 			Ty::Position(__v) => {
 				::bungeeoxide_minecraft_v1_21_3::play::to_server::packet_position::size_of_bytes(__v)
@@ -1217,7 +1219,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::PickItemFromEntity(__v) => {
 				::bungeeoxide_minecraft_v1_21_4::play::to_server::packet_pick_item_from_entity::size_of_bytes(__v)
 			}
-			Ty::PingRequest(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
+			Ty::PingRequest(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
 			Ty::CraftRecipeRequest(__v) => {
 				::bungeeoxide_minecraft_v1_21_3::play::to_server::packet_craft_recipe_request::size_of_bytes(__v)
 			}
@@ -1234,7 +1236,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::PlayerLoaded(__v) => {
 				::bungeeoxide_minecraft_v1_21_4::play::to_server::packet_player_loaded::size_of_bytes(__v)
 			}
-			Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::Punch => 0,
 			Ty::RecipeBook(__v) => {
 				::bungeeoxide_minecraft_v1_16_2::play::to_server::packet_recipe_book::size_of_bytes(__v)
@@ -1253,7 +1255,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::SetBeaconEffect(__v) => {
 				::bungeeoxide_minecraft_v1_19::play::to_server::packet_set_beacon_effect::size_of_bytes(__v)
 			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::UpdateCommandBlock(__v) => {
 				::bungeeoxide_minecraft_v1_14::view::play::to_server::packet_update_command_block::size_of_bytes(__v)
 			}

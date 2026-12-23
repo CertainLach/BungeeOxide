@@ -4,20 +4,20 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq, Copy, Eq, Hash)]
 pub struct LegacyItem {
-	pub id: ::bungeeoxide_minecraft_root::I16,
-	pub damage: ::bungeeoxide_minecraft_root::I16,
+	pub id: ::bungeeoxide_minecraft_root::I16be,
+	pub damage: ::bungeeoxide_minecraft_root::I16be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.damage, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.id, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.damage, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_id = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_damage = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_id = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_damage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		id: f_id,
 		damage: f_damage,
@@ -25,8 +25,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.damage)
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.id)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.damage)
 }
 
 pub use self::{

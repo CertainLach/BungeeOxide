@@ -7,7 +7,7 @@ use crate::custom::window::MAX_COLUMNS;
 use crate::generated::convert::{RegistryKey, Version, v1_13_2, v1_14};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
-use crate::pds_native::{pds_bool, pds_i32, pds_u8, pds_varint};
+use crate::pds_native::{pds_bool, pds_i32be, pds_u8, pds_varint};
 use crate::registry;
 use crate::session::Session;
 use bungeeoxide_nbt::{CompoundExt, Entry as Nbt, Payload as Tag};
@@ -2116,7 +2116,7 @@ fn trade_list_1_14(
 	cx: &mut Session,
 ) -> Result<v1_14::play_to_client_packet_trade_list::Ty> {
 	let mut input = Input::new(data);
-	let window_id = pds_i32::deserialize(&mut input).map_err(bad)?;
+	let window_id = pds_i32be::deserialize(&mut input).map_err(bad)?;
 	let count = pds_u8::deserialize(&mut input).map_err(bad)?;
 	let slot = |input: &mut Input| v1_13_2::slot::deserialize(input).map(slot14).map_err(bad);
 	let trades = (0..count)
@@ -2132,8 +2132,8 @@ fn trade_list_1_14(
 				output_item,
 				input_item2,
 				trade_disabled: pds_bool::deserialize(&mut input).map_err(bad)?,
-				nb_trade_uses: pds_i32::deserialize(&mut input).map_err(bad)?,
-				maximum_nb_trade_uses: pds_i32::deserialize(&mut input).map_err(bad)?,
+				nb_trade_uses: pds_i32be::deserialize(&mut input).map_err(bad)?,
+				maximum_nb_trade_uses: pds_i32be::deserialize(&mut input).map_err(bad)?,
 				xp: 0,
 				special_price: 0,
 				price_multiplier: 0.0,
@@ -2183,7 +2183,7 @@ pub fn village_trade_list_1_13_2(
 	_cx: &mut Session,
 ) -> Result<Vec<Client13>> {
 	let mut o = Output::new();
-	pds_i32::serialize(&p.window_id, &mut o).map_err(bad)?;
+	pds_i32be::serialize(&p.window_id, &mut o).map_err(bad)?;
 	pds_u8::serialize(&(p.trades.len() as u8), &mut o).map_err(bad)?;
 	for t in p.trades {
 		v1_13_2::slot::serialize(&slot13(t.input_item1), &mut o).map_err(bad)?;
@@ -2193,8 +2193,8 @@ pub fn village_trade_list_1_13_2(
 			v1_13_2::slot::serialize(&slot13(s), &mut o).map_err(bad)?;
 		}
 		pds_bool::serialize(&t.trade_disabled, &mut o).map_err(bad)?;
-		pds_i32::serialize(&t.nb_trade_uses, &mut o).map_err(bad)?;
-		pds_i32::serialize(&t.maximum_nb_trade_uses, &mut o).map_err(bad)?;
+		pds_i32be::serialize(&t.nb_trade_uses, &mut o).map_err(bad)?;
+		pds_i32be::serialize(&t.maximum_nb_trade_uses, &mut o).map_err(bad)?;
 	}
 	Ok(vec![payload_13("minecraft:trader_list", o.into_inner())])
 }

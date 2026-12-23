@@ -4,8 +4,8 @@ use crate::pds::{Backing, Input, Output, plain, plain_output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMapChunk<'i> {
-	pub x: ::bungeeoxide_minecraft_root::I32,
-	pub z: ::bungeeoxide_minecraft_root::I32,
+	pub x: ::bungeeoxide_minecraft_root::I32be,
+	pub z: ::bungeeoxide_minecraft_root::I32be,
 	pub heightmaps: super::super::super::super::play::to_client::PacketMapChunkHeightmapsValueArrayInlineVarint,
 	pub chunk_data: super::super::super::super::play::to_client::PacketMapChunkChunkData,
 	pub block_entities: ::bungeeoxide_minecraft_v1_20_2::view::ChunkBlockEntityArrayInlineVarint<'i>,
@@ -50,8 +50,8 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i, S>(_0: &Ty<'i>, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	plain_output(::bungeeoxide_minecraft_root::i32::serialize_bytes)(&_0.x, output)?;
-	plain_output(::bungeeoxide_minecraft_root::i32::serialize_bytes)(&_0.z, output)?;
+	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
+	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
 	plain_output(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::serialize_bytes)(
 		&_0.heightmaps,
 		output,
@@ -93,8 +93,8 @@ pub fn serialize_bytes<'i, S>(_0: &Ty<'i>, output: &mut Output<S>) -> ::bungeeox
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(16)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
+	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
+	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_heightmaps = plain(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::deserialize_bytes)(
 		input,
 	)?;
@@ -134,8 +134,8 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 }
 
 pub fn size_of_bytes<'i, S>(_0: &Ty<'i>, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
 		+ super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::size_of_bytes(
 			&_0.heightmaps,
 		)

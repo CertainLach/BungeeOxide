@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Packet {
-	KeepAlive(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I32be),
 	Chat(String),
 	UseEntity(super::PacketUseEntity),
 	Flying(::bungeeoxide_minecraft_root::Bool),
@@ -13,7 +13,7 @@ pub enum Packet {
 	PositionLook(::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketPositionLook),
 	BlockDig(::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketBlockDig),
 	BlockPlace(::bungeeoxide_minecraft_v1_3_2::play::to_server::PacketBlockPlace),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	ArmAnimation(::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketArmAnimation),
 	EntityAction(super::PacketEntityAction),
 	SteerVehicle(::bungeeoxide_minecraft_v1_6_1::play::to_server::PacketSteerVehicle),
@@ -94,7 +94,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Chat(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
 		Ty::UseEntity(__v) => super::packet_use_entity::serialize_bytes(__v, output),
 		Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
@@ -113,7 +113,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::BlockPlace(__v) => {
 			::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_block_place::serialize_bytes(__v, output)
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::ArmAnimation(__v) => {
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::serialize_bytes(__v, output)
 		}
@@ -151,7 +151,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		0_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		1_i32 => {
 			Ok(Ty::Chat(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?))
 		}
@@ -174,7 +174,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::BlockPlace(
 			::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_block_place::deserialize_bytes(input)?,
 		)),
-		9_i32 => Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?)),
+		9_i32 => {
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
+		}
 		10_i32 => Ok(Ty::ArmAnimation(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::deserialize_bytes(input)?,
 		)),
@@ -214,7 +216,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::Chat(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 			Ty::UseEntity(__v) => super::packet_use_entity::size_of_bytes(__v),
 			Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
@@ -233,7 +235,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::BlockPlace(__v) => {
 				::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_block_place::size_of_bytes(__v)
 			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::ArmAnimation(__v) => {
 				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::size_of_bytes(__v)
 			}

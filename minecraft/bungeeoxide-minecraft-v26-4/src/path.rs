@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct Path {
 	pub reached: ::bungeeoxide_minecraft_root::Bool,
-	pub next_node_index: ::bungeeoxide_minecraft_root::I32,
+	pub next_node_index: ::bungeeoxide_minecraft_root::I32be,
 	pub target: ::bungeeoxide_minecraft_v1_14::Position,
 	pub nodes: Vec<super::Node>,
 	pub debug_data: super::PathDebugData,
@@ -13,7 +13,7 @@ pub struct Path {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reached, output)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.next_node_index, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.next_node_index, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.target, output)?;
 	super::node_array_inline_varint::serialize_bytes(&_0.nodes, output)?;
 	super::path_debug_data::serialize_bytes(&_0.debug_data, output)?;
@@ -23,7 +23,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
 	let f_reached = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_nextNodeIndex = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_nextNodeIndex = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_target = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
 	let f_nodes = super::node_array_inline_varint::deserialize_bytes(input)?;
 	let f_debugData = super::path_debug_data::deserialize_bytes(input)?;
@@ -38,7 +38,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reached)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.next_node_index)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.next_node_index)
 		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.target)
 		+ super::node_array_inline_varint::size_of_bytes(&_0.nodes)
 		+ super::path_debug_data::size_of_bytes(&_0.debug_data)

@@ -4,26 +4,26 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Vec4f {
-	pub x: ::bungeeoxide_minecraft_root::F32,
-	pub y: ::bungeeoxide_minecraft_root::F32,
-	pub z: ::bungeeoxide_minecraft_root::F32,
-	pub w: ::bungeeoxide_minecraft_root::F32,
+	pub x: ::bungeeoxide_minecraft_root::F32be,
+	pub y: ::bungeeoxide_minecraft_root::F32be,
+	pub z: ::bungeeoxide_minecraft_root::F32be,
+	pub w: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.w, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.w, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(16)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_w = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_z = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_w = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		x: f_x,
 		y: f_y,
@@ -33,10 +33,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.w)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.w)
 }
 
 pub use self::{

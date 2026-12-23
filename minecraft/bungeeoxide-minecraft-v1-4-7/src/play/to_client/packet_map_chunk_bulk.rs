@@ -12,12 +12,12 @@ pub struct PacketMapChunkBulk {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(
-		&(super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&_0.meta) as ::bungeeoxide_minecraft_root::I16),
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(
+		&(super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&_0.meta) as ::bungeeoxide_minecraft_root::I16be),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(
-		&(::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&_0.compressed_chunk_data) as ::bungeeoxide_minecraft_root::I32),
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(
+		&(::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&_0.compressed_chunk_data) as ::bungeeoxide_minecraft_root::I32be),
 		output,
 	)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sky_light_sent, output)?;
@@ -28,8 +28,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_chunkColumnCount = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_dataLength = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
+	let f_chunkColumnCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_dataLength = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	let f_skyLightSent = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_compressedChunkData = ::bungeeoxide_minecraft_root::buffer::sized::deserialize_bytes(
 		input,
@@ -44,11 +44,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		},
 	)?;
 	debug_assert!(
-		f_chunkColumnCount == super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&f_meta) as ::bungeeoxide_minecraft_root::I16,
+		f_chunkColumnCount == super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&f_meta) as ::bungeeoxide_minecraft_root::I16be,
 		"virtual field chunkColumnCount does not match its value source",
 	);
 	debug_assert!(
-		f_dataLength == ::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&f_compressedChunkData) as ::bungeeoxide_minecraft_root::I32,
+		f_dataLength == ::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&f_compressedChunkData) as ::bungeeoxide_minecraft_root::I32be,
 		"virtual field dataLength does not match its value source",
 	);
 	Ok(Ty {
@@ -59,11 +59,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16::size_of_bytes(
-		&(super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&_0.meta) as ::bungeeoxide_minecraft_root::I16),
+	::bungeeoxide_minecraft_root::i16be::size_of_bytes(
+		&(super::packet_map_chunk_bulk_meta_value_array_sized::virtual_size(&_0.meta) as ::bungeeoxide_minecraft_root::I16be),
 	)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(
-			&(::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&_0.compressed_chunk_data) as ::bungeeoxide_minecraft_root::I32),
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(
+			&(::bungeeoxide_minecraft_root::buffer::sized::virtual_size(&_0.compressed_chunk_data) as ::bungeeoxide_minecraft_root::I32be),
 		)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sky_light_sent)
 		+ ::bungeeoxide_minecraft_root::buffer::sized::size_of_bytes(&_0.compressed_chunk_data)

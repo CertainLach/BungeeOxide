@@ -4,7 +4,7 @@
 pub struct DamageTypeData {
 	pub msg_id: String,
 	pub scaling: super::DamageTypeDataScaling,
-	pub exhaustion: ::bungeeoxide_minecraft_root::F32,
+	pub exhaustion: ::bungeeoxide_minecraft_root::F32be,
 	pub effects: super::DamageTypeDataEffects,
 	pub death_message_type: super::DamageTypeDataDeathMessageType,
 }

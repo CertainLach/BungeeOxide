@@ -5,16 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemFireworkExplosion {
 	pub shape: super::ItemFireworkExplosionShape,
-	pub colors: Vec<::bungeeoxide_minecraft_root::I32>,
-	pub fade_colors: Vec<::bungeeoxide_minecraft_root::I32>,
+	pub colors: Vec<::bungeeoxide_minecraft_root::I32be>,
+	pub fade_colors: Vec<::bungeeoxide_minecraft_root::I32be>,
 	pub has_trail: ::bungeeoxide_minecraft_root::Bool,
 	pub has_twinkle: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::item_firework_explosion_shape::serialize_bytes(&_0.shape, output)?;
-	::bungeeoxide_minecraft_root::i32_array_inline_varint::serialize_bytes(&_0.colors, output)?;
-	::bungeeoxide_minecraft_root::i32_array_inline_varint::serialize_bytes(&_0.fade_colors, output)?;
+	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(&_0.colors, output)?;
+	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(
+		&_0.fade_colors,
+		output,
+	)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.has_trail, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.has_twinkle, output)?;
 	Ok(())
@@ -23,9 +26,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_shape = super::item_firework_explosion_shape::deserialize_bytes(input)?;
-	let f_colors = ::bungeeoxide_minecraft_root::i32_array_inline_varint::deserialize_bytes(input)?;
+	let f_colors =
+		::bungeeoxide_minecraft_root::i32be_array_inline_varint::deserialize_bytes(input)?;
 	let f_fadeColors =
-		::bungeeoxide_minecraft_root::i32_array_inline_varint::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::i32be_array_inline_varint::deserialize_bytes(input)?;
 	let f_hasTrail = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	let f_hasTwinkle = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -39,8 +43,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::item_firework_explosion_shape::size_of_bytes(&_0.shape)
-		+ ::bungeeoxide_minecraft_root::i32_array_inline_varint::size_of_bytes(&_0.colors)
-		+ ::bungeeoxide_minecraft_root::i32_array_inline_varint::size_of_bytes(&_0.fade_colors)
+		+ ::bungeeoxide_minecraft_root::i32be_array_inline_varint::size_of_bytes(&_0.colors)
+		+ ::bungeeoxide_minecraft_root::i32be_array_inline_varint::size_of_bytes(&_0.fade_colors)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.has_trail)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.has_twinkle)
 }

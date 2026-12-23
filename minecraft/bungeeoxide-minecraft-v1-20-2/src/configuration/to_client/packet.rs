@@ -7,8 +7,8 @@ pub enum Packet {
 	CustomPayload(super::PacketCustomPayload),
 	Disconnect(String),
 	FinishConfiguration(super::PacketFinishConfiguration),
-	KeepAlive(::bungeeoxide_minecraft_root::I64),
-	Ping(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I64be),
+	Ping(::bungeeoxide_minecraft_root::I32be),
 	RegistryData(::bungeeoxide_minecraft_root::AnonymousNbt),
 	ResourcePackSend(super::PacketResourcePackSend),
 	FeatureFlags(Vec<String>),
@@ -56,8 +56,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::FinishConfiguration(__v) => {
 			super::packet_finish_configuration::serialize_bytes(__v, output)
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::serialize_bytes(__v, output),
-		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
+		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::RegistryData(__v) => {
 			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
 		}
@@ -80,8 +80,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		2_i32 => Ok(Ty::FinishConfiguration(
 			super::packet_finish_configuration::deserialize_bytes(input)?,
 		)),
-		3_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		3_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
+		4_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::RegistryData(
 			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
 		)),
@@ -104,8 +104,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::CustomPayload(__v) => super::packet_custom_payload::size_of_bytes(__v),
 			Ty::Disconnect(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 			Ty::FinishConfiguration(__v) => super::packet_finish_configuration::size_of_bytes(__v),
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64::size_of_bytes(__v),
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
+			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::RegistryData(__v) => {
 				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
 			}

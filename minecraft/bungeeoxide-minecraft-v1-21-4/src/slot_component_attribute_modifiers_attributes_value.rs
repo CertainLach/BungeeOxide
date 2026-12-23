@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub struct SlotComponentAttributeModifiersAttributesValue {
 	pub type_id: ::bungeeoxide_minecraft_v1_20_5::AttributeId,
 	pub name: String,
-	pub value: ::bungeeoxide_minecraft_root::F64,
+	pub value: ::bungeeoxide_minecraft_root::F64be,
 	pub operation: super::SlotComponentAttributeModifiersAttributesValueOperation,
 	pub slot: super::SlotComponentAttributeModifiersAttributesValueSlot,
 }
@@ -14,7 +14,7 @@ pub struct SlotComponentAttributeModifiersAttributesValue {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.type_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
 	super::slot_component_attribute_modifiers_attributes_value_operation::serialize_bytes(
 		&_0.operation,
 		output,
@@ -30,7 +30,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(12)?;
 	let f_typeId = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
 	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
+	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	let f_operation = super::slot_component_attribute_modifiers_attributes_value_operation::deserialize_bytes(
 		input,
 	)?;
@@ -48,7 +48,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.type_id)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.value)
+		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
 		+ super::slot_component_attribute_modifiers_attributes_value_operation::size_of_bytes(
 			&_0.operation,
 		)

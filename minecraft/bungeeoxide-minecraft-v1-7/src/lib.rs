@@ -21,10 +21,6 @@ mod pds_native {
 		pds_bool, pds_f32be, pds_f64be, pds_i8, pds_i16be, pds_i32be, pds_i64be, pds_u8, pds_u16be,
 		pds_u32be, pds_u64be, pds_void,
 	};
-	pub use pds_bytes_runtime::natives::{
-		pds_f32be as pds_f32, pds_f64be as pds_f64, pds_i16be as pds_i16, pds_i32be as pds_i32,
-		pds_i64be as pds_i64, pds_u16be as pds_u16, pds_u32be as pds_u32, pds_u64be as pds_u64,
-	};
 }
 
 pub mod byte_array_option;
@@ -40,7 +36,7 @@ pub mod login;
 pub mod play;
 pub mod registry;
 pub mod status;
-pub mod string_array_inline_i16;
+pub mod string_array_inline_i16be;
 pub mod string_array_inline_varint;
 pub mod string_array_inline_varint_array_inline_varint;
 pub mod string_option;
@@ -62,7 +58,7 @@ pub use self::position_ibi::Ty as PositionIbi;
 pub use self::position_iii::Ty as PositionIii;
 pub use self::position_isi::Ty as PositionIsi;
 pub use self::slot::Ty as Slot;
-pub use self::string_array_inline_i16::Ty as StringArrayInlineI16;
+pub use self::string_array_inline_i16be::Ty as StringArrayInlineI16be;
 pub use self::string_array_inline_varint::Ty as StringArrayInlineVarint;
 pub use self::string_array_inline_varint_array_inline_varint::Ty as StringArrayInlineVarintArrayInlineVarint;
 pub use self::string_option::Ty as StringOption;

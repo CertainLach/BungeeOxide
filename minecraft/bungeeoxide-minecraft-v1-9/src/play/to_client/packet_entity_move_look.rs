@@ -5,9 +5,9 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketEntityMoveLook {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
-	pub d_x: ::bungeeoxide_minecraft_root::I16,
-	pub d_y: ::bungeeoxide_minecraft_root::I16,
-	pub d_z: ::bungeeoxide_minecraft_root::I16,
+	pub d_x: ::bungeeoxide_minecraft_root::I16be,
+	pub d_y: ::bungeeoxide_minecraft_root::I16be,
+	pub d_z: ::bungeeoxide_minecraft_root::I16be,
 	pub yaw: ::bungeeoxide_minecraft_root::I8,
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
 	pub on_ground: ::bungeeoxide_minecraft_root::Bool,
@@ -15,9 +15,9 @@ pub struct PacketEntityMoveLook {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.d_x, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.d_y, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.d_z, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.d_x, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.d_y, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.d_z, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
@@ -27,9 +27,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_dX = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_dY = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_dZ = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_dX = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_dY = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_dZ = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -46,9 +46,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.d_x)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.d_y)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.d_z)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.d_x)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.d_y)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.d_z)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
 		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)

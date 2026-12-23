@@ -39,7 +39,7 @@ pub enum CommandNodeExtraNodeDataV2Properties {
 	MinecraftDimension,
 	MinecraftGamemode,
 	BrigadierLong(super::CommandNodeExtraNodeDataV2PropertiesBrigadierLong),
-	MinecraftTime(::bungeeoxide_minecraft_root::I32),
+	MinecraftTime(::bungeeoxide_minecraft_root::I32be),
 	MinecraftResourceOrTag(String),
 	MinecraftResourceOrTagKey(String),
 	MinecraftResource(String),
@@ -214,7 +214,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::BrigadierLong(__v) => {
 			super::command_node_extra_node_data_v2_properties_brigadier_long::serialize_bytes(__v, output)
 		}
-		Ty::MinecraftTime(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::MinecraftTime(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::MinecraftResourceOrTag(__v) => {
 			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
 		}
@@ -294,9 +294,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		4_i32 => Ok(Ty::BrigadierLong(
 			super::command_node_extra_node_data_v2_properties_brigadier_long::deserialize_bytes(input)?,
 		)),
-		40_i32 => {
-			Ok(Ty::MinecraftTime(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?))
-		}
+		40_i32 => Ok(Ty::MinecraftTime(
+			::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?,
+		)),
 		41_i32 => Ok(Ty::MinecraftResourceOrTag(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
 		)),
@@ -374,7 +374,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::BrigadierLong(__v) => {
 				super::command_node_extra_node_data_v2_properties_brigadier_long::size_of_bytes(__v)
 			}
-			Ty::MinecraftTime(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::MinecraftTime(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::MinecraftResourceOrTag(__v) => {
 				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
 			}

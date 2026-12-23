@@ -25,7 +25,7 @@ pub enum EntityMetadataItem {
 	V21(::bungeeoxide_minecraft_root::Varint),
 	V22(Option<super::EntityMetadataItemV22Value>),
 	V23(::bungeeoxide_minecraft_root::Varint),
-	V3(::bungeeoxide_minecraft_root::F32),
+	V3(::bungeeoxide_minecraft_root::F32be),
 	V4(String),
 	V5(String),
 	V6(Option<String>),
@@ -119,7 +119,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::V21(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::V22(__v) => super::entity_metadata_item_v22_value_option::serialize_bytes(__v, output),
 		Ty::V23(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::V4(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
 		Ty::V5(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
 		Ty::V6(__v) => ::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(__v, output),
@@ -183,7 +183,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 		23_i32 => {
 			Ok(Ty::V23(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?))
 		}
-		3_i32 => Ok(Ty::V3(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => Ok(Ty::V3(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?)),
 		4_i32 => Ok(Ty::V4(plain(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes)(
 			input,
 		)?)),
@@ -227,7 +227,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::V21(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 		Ty::V22(__v) => super::entity_metadata_item_v22_value_option::size_of_bytes(__v),
 		Ty::V23(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+		Ty::V3(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 		Ty::V4(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 		Ty::V5(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 		Ty::V6(__v) => ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(__v),

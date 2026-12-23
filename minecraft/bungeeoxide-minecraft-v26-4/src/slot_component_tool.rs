@@ -5,14 +5,14 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentTool {
 	pub rules: Vec<super::SlotComponentToolRulesValue>,
-	pub default_mining_speed: ::bungeeoxide_minecraft_root::F32,
+	pub default_mining_speed: ::bungeeoxide_minecraft_root::F32be,
 	pub damage_per_block: ::bungeeoxide_minecraft_root::Varint,
 	pub can_destroy_blocks_in_creative: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::slot_component_tool_rules_value_array_inline_varint::serialize_bytes(&_0.rules, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.default_mining_speed, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.default_mining_speed, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.damage_per_block, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_destroy_blocks_in_creative, output)?;
 	Ok(())
@@ -22,7 +22,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(7)?;
 	let f_rules =
 		super::slot_component_tool_rules_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_defaultMiningSpeed = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_defaultMiningSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_damagePerBlock = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_canDestroyBlocksInCreative =
 		::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
@@ -36,7 +36,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::slot_component_tool_rules_value_array_inline_varint::size_of_bytes(&_0.rules)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.default_mining_speed)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.default_mining_speed)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.damage_per_block)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.can_destroy_blocks_in_creative)
 }

@@ -4,8 +4,8 @@ use crate::pds::{Backing, Input, Output, plain, plain_output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketMapChunk {
-	pub x: ::bungeeoxide_minecraft_root::I32,
-	pub z: ::bungeeoxide_minecraft_root::I32,
+	pub x: ::bungeeoxide_minecraft_root::I32be,
+	pub z: ::bungeeoxide_minecraft_root::I32be,
 	pub heightmaps: Vec<super::PacketMapChunkHeightmapsValue>,
 	pub chunk_data: super::PacketMapChunkChunkData,
 	pub block_entities: Vec<::bungeeoxide_minecraft_v1_20_2::ChunkBlockEntity>,
@@ -18,8 +18,8 @@ pub struct PacketMapChunk {
 }
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	plain_output(::bungeeoxide_minecraft_root::i32::serialize_bytes)(&_0.x, output)?;
-	plain_output(::bungeeoxide_minecraft_root::i32::serialize_bytes)(&_0.z, output)?;
+	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
+	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
 	plain_output(super::packet_map_chunk_heightmaps_value_array_inline_varint::serialize_bytes)(
 		&_0.heightmaps,
 		output,
@@ -58,8 +58,8 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(16)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32::deserialize_bytes)(input)?;
+	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
+	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
 	let f_heightmaps = plain(super::packet_map_chunk_heightmaps_value_array_inline_varint::deserialize_bytes)(
 		input,
 	)?;
@@ -97,8 +97,8 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 }
 
 pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.z)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
+		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
 		+ super::packet_map_chunk_heightmaps_value_array_inline_varint::size_of_bytes(&_0.heightmaps)
 		+ super::packet_map_chunk_chunk_data::size_of_bytes(&_0.chunk_data, context)
 		+ ::bungeeoxide_minecraft_v1_20_2::chunk_block_entity_array_inline_varint::size_of_bytes(

@@ -27,7 +27,7 @@ pub enum EntityMetadataEntryValue {
 	ChickenVariant(::bungeeoxide_minecraft_root::Varint),
 	OptionalGlobalPos(Option<super::GlobalPos>),
 	PaintingVariant(super::EntityMetadataEntryValuePaintingVariant),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	SnifferState(::bungeeoxide_minecraft_root::Varint),
 	ArmadilloState(::bungeeoxide_minecraft_root::Varint),
 	CopperGolemState(::bungeeoxide_minecraft_root::Varint),
@@ -174,7 +174,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::PaintingVariant(__v) => {
 			super::entity_metadata_entry_value_painting_variant::serialize_bytes(__v, output)
 		}
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::SnifferState(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::ArmadilloState(__v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
@@ -279,7 +279,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		29_i32 => Ok(Ty::PaintingVariant(
 			plain(super::entity_metadata_entry_value_painting_variant::deserialize_bytes)(input)?,
 		)),
-		3_i32 => Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => {
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		}
 		30_i32 => Ok(Ty::SnifferState(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
 		)),
@@ -365,7 +367,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::PaintingVariant(__v) => {
 				super::entity_metadata_entry_value_painting_variant::size_of_bytes(__v)
 			}
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::SnifferState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::ArmadilloState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::CopperGolemState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),

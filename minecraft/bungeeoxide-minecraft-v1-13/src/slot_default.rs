@@ -3,7 +3,7 @@
 use crate::pds::{Input, Output};
 
 pub struct Args<'a> {
-	pub tag_0: &'a ::bungeeoxide_minecraft_root::I16,
+	pub tag_0: &'a ::bungeeoxide_minecraft_root::I16be,
 }
 
 #[derive(Debug, Clone, PartialEq)]

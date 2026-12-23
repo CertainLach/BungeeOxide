@@ -25,9 +25,9 @@ namespace(play) {
 
 	namespace(toServer) {
 		updated(packet_block_place) {
-			converted(cursorX, up: f32(./cursorX) / 16.0, down: i8(./cursorX * 16.0));
-			converted(cursorY, up: f32(./cursorY) / 16.0, down: i8(./cursorY * 16.0));
-			converted(cursorZ, up: f32(./cursorZ) / 16.0, down: i8(./cursorZ * 16.0));
+			converted(cursorX, up: f32be(./cursorX) / 16.0, down: i8(./cursorX * 16.0));
+			converted(cursorY, up: f32be(./cursorY) / 16.0, down: i8(./cursorY * 16.0));
+			converted(cursorZ, up: f32be(./cursorZ) / 16.0, down: i8(./cursorZ * 16.0));
 		};
 	};
 };

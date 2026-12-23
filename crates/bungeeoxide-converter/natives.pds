@@ -90,3 +90,18 @@ def_native(metadataExtension) {
 		};
 	};
 };
+
+@encoding bytes::raw
+@scalar bytes
+def_native(restBuffer) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
+};
+
+@scalar string
+def_native(string16) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
+};

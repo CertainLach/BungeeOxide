@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketOpenWindowEntityId {
-	V11(::bungeeoxide_minecraft_root::I32),
+	V11(::bungeeoxide_minecraft_root::I32be),
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
@@ -38,7 +38,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	match _0 {
-		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Default(_) => Ok(()),
 	}
 }
@@ -46,14 +46,14 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let __tag = args.inventory_type;
 	match *__tag {
-		11_u8 => Ok(Ty::V11(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		11_u8 => Ok(Ty::V11(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
-		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 		Ty::Default(_) => 0,
 	}
 }

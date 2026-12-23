@@ -5,13 +5,13 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketEntityEquipment {
 	pub entity_id: ::bungeeoxide_minecraft_root::Varint,
-	pub slot: ::bungeeoxide_minecraft_root::I16,
+	pub slot: ::bungeeoxide_minecraft_root::I16be,
 	pub item: super::super::super::Slot,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.slot, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	super::super::super::slot::serialize_bytes(&_0.item, output)?;
 	Ok(())
 }
@@ -19,7 +19,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
 	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_item = super::super::super::slot::deserialize_bytes(input)?;
 	Ok(Ty {
 		entity_id: f_entityId,
@@ -30,7 +30,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.slot)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
 		+ super::super::super::slot::size_of_bytes(&_0.item)
 }
 

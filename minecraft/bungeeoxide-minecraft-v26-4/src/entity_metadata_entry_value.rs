@@ -27,7 +27,7 @@ pub enum EntityMetadataEntryValue {
 	FrogVariant(::bungeeoxide_minecraft_root::Varint),
 	PigVariant(::bungeeoxide_minecraft_root::Varint),
 	PigSoundVariant(::bungeeoxide_minecraft_root::Varint),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	ChickenVariant(::bungeeoxide_minecraft_root::Varint),
 	ChickenSoundVariant(::bungeeoxide_minecraft_root::Varint),
 	ZombieNautilusVariant(::bungeeoxide_minecraft_root::Varint),
@@ -197,7 +197,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::PigSoundVariant(__v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
 		}
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::ChickenVariant(__v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
 		}
@@ -323,7 +323,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		29_i32 => Ok(Ty::PigSoundVariant(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
 		)),
-		3_i32 => Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?)),
+		3_i32 => {
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		}
 		30_i32 => Ok(Ty::ChickenVariant(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
 		)),
@@ -430,7 +432,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::PigVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::PigSoundVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::ChickenVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::ChickenSoundVariant(__v) => {
 				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)

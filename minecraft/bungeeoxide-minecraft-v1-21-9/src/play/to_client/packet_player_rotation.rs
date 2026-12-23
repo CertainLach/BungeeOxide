@@ -4,25 +4,25 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketPlayerRotation {
-	pub yaw: ::bungeeoxide_minecraft_root::F32,
+	pub yaw: ::bungeeoxide_minecraft_root::F32be,
 	pub relative_yaw: ::bungeeoxide_minecraft_root::Bool,
-	pub pitch: ::bungeeoxide_minecraft_root::F32,
+	pub pitch: ::bungeeoxide_minecraft_root::F32be,
 	pub relative_pitch: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.yaw, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.relative_yaw, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.relative_pitch, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_relativeYaw = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_relativePitch = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		yaw: f_yaw,
@@ -33,9 +33,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.yaw)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.relative_yaw)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.pitch)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.relative_pitch)
 }
 

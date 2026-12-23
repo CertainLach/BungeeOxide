@@ -3,7 +3,7 @@
 use crate::pds::{Input, Output};
 
 pub struct Args<'a> {
-	pub particle_id: &'a ::bungeeoxide_minecraft_root::I32,
+	pub particle_id: &'a ::bungeeoxide_minecraft_root::I32be,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -11,7 +11,7 @@ pub enum PacketWorldParticlesData {
 	V36([::bungeeoxide_minecraft_root::Varint; 2]),
 	V37([::bungeeoxide_minecraft_root::Varint; 1]),
 	V38([::bungeeoxide_minecraft_root::Varint; 1]),
-	Default(::bungeeoxide_minecraft_root::I32),
+	Default(::bungeeoxide_minecraft_root::I32be),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -23,7 +23,7 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32) {
+pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32be) {
 	debug_assert!(
 		match _0 {
 			Ty::V36(_) => *__tag == 36_i32,
@@ -35,7 +35,7 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32) {
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32 {
+pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
 	match _0 {
 		Ty::V36(_) => 36_i32,
 		Ty::V37(_) => 37_i32,

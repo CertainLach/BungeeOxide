@@ -22,7 +22,7 @@ pub enum SlotComponent {
 	Tool(super::SlotComponentTool),
 	StoredEnchantments(super::SlotComponentStoredEnchantments),
 	DyedColor(super::SlotComponentDyedColor),
-	MapColor(::bungeeoxide_minecraft_root::I32),
+	MapColor(::bungeeoxide_minecraft_root::I32be),
 	MapId(::bungeeoxide_minecraft_root::Varint),
 	MapDecorations(::bungeeoxide_minecraft_root::AnonymousNbt),
 	MapPostProcessing(::bungeeoxide_minecraft_root::Varint),
@@ -220,7 +220,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			super::slot_component_stored_enchantments::serialize_bytes(__v, output)
 		}
 		Ty::DyedColor(__v) => super::slot_component_dyed_color::serialize_bytes(__v, output),
-		Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::MapDecorations(__v) => {
 			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
@@ -345,7 +345,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::slot_component_stored_enchantments::deserialize_bytes(input)?,
 		)),
 		24_i32 => Ok(Ty::DyedColor(super::slot_component_dyed_color::deserialize_bytes(input)?)),
-		25_i32 => Ok(Ty::MapColor(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		25_i32 => Ok(Ty::MapColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		26_i32 => Ok(Ty::MapId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		27_i32 => Ok(Ty::MapDecorations(
 			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
@@ -480,7 +480,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 				super::slot_component_stored_enchantments::size_of_bytes(__v)
 			}
 			Ty::DyedColor(__v) => super::slot_component_dyed_color::size_of_bytes(__v),
-			Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::MapDecorations(__v) => {
 				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)

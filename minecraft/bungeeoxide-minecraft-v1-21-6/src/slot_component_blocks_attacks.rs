@@ -4,8 +4,8 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentBlocksAttacks {
-	pub block_delay_seconds: ::bungeeoxide_minecraft_root::F32,
-	pub disable_cooldown_scale: ::bungeeoxide_minecraft_root::F32,
+	pub block_delay_seconds: ::bungeeoxide_minecraft_root::F32be,
+	pub disable_cooldown_scale: ::bungeeoxide_minecraft_root::F32be,
 	pub damage_reductions: Vec<super::SlotComponentBlocksAttacksDamageReductionsValue>,
 	pub item_damage: super::SlotComponentBlocksAttacksItemDamage,
 	pub bypassed_by: Option<String>,
@@ -14,8 +14,8 @@ pub struct SlotComponentBlocksAttacks {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.block_delay_seconds, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.disable_cooldown_scale, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.block_delay_seconds, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.disable_cooldown_scale, output)?;
 	super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::serialize_bytes(
 		&_0.damage_reductions,
 		output,
@@ -35,8 +35,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(24)?;
-	let f_blockDelaySeconds = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_disableCooldownScale = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_blockDelaySeconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_disableCooldownScale = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_damageReductions = super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
@@ -58,8 +58,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.block_delay_seconds)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.disable_cooldown_scale)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.block_delay_seconds)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.disable_cooldown_scale)
 		+ super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::size_of_bytes(
 			&_0.damage_reductions,
 		)

@@ -110,7 +110,7 @@ pub use self::packet_world_border::Ty as PacketWorldBorder;
 pub use self::packet_world_event::Ty as PacketWorldEvent;
 pub use self::packet_world_particles::PacketWorldParticles;
 pub use ::bungeeoxide_minecraft_root::i8 as packet_held_item_slot;
-pub use ::bungeeoxide_minecraft_root::i64 as packet_keep_alive;
+pub use ::bungeeoxide_minecraft_root::i64be as packet_keep_alive;
 pub use ::bungeeoxide_minecraft_root::pstring_varint as packet_kick_disconnect;
 pub use ::bungeeoxide_minecraft_root::u8 as packet_close_window;
 pub use ::bungeeoxide_minecraft_root::varint as packet_camera;

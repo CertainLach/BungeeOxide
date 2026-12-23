@@ -27,7 +27,7 @@ pub enum Packet {
 	EntityAction(super::PacketEntityAction),
 	SteerVehicle(::bungeeoxide_minecraft_v1_8::play::to_server::PacketSteerVehicle),
 	ResourcePackReceive(::bungeeoxide_minecraft_v1_8::play::to_server::PacketResourcePackReceive),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	SetCreativeSlot(::bungeeoxide_minecraft_v1_8::play::to_server::PacketSetCreativeSlot),
 	UpdateSign(::bungeeoxide_minecraft_v1_8::play::to_server::PacketUpdateSign),
 	ArmAnimation(::bungeeoxide_minecraft_root::Varint),
@@ -161,7 +161,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::ResourcePackReceive(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::serialize_bytes(__v, output)
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::SetCreativeSlot(__v) => {
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::serialize_bytes(__v, output)
 		}
@@ -237,7 +237,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?,
 		)),
 		23_i32 => {
-			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?))
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
 		}
 		24_i32 => Ok(Ty::SetCreativeSlot(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::deserialize_bytes(
@@ -307,7 +307,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::ResourcePackReceive(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::size_of_bytes(__v)
 			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::SetCreativeSlot(__v) => {
 				::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::size_of_bytes(__v)
 			}

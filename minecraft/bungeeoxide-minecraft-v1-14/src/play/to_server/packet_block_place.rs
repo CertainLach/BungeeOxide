@@ -7,9 +7,9 @@ pub struct PacketBlockPlace {
 	pub hand: ::bungeeoxide_minecraft_root::Varint,
 	pub location: super::super::super::Position,
 	pub direction: ::bungeeoxide_minecraft_root::Varint,
-	pub cursor_x: ::bungeeoxide_minecraft_root::F32,
-	pub cursor_y: ::bungeeoxide_minecraft_root::F32,
-	pub cursor_z: ::bungeeoxide_minecraft_root::F32,
+	pub cursor_x: ::bungeeoxide_minecraft_root::F32be,
+	pub cursor_y: ::bungeeoxide_minecraft_root::F32be,
+	pub cursor_z: ::bungeeoxide_minecraft_root::F32be,
 	pub inside_block: ::bungeeoxide_minecraft_root::Bool,
 }
 
@@ -17,9 +17,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	super::super::super::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.direction, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.cursor_x, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.cursor_y, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.cursor_z, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_x, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_y, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.inside_block, output)?;
 	Ok(())
 }
@@ -29,9 +29,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_location = super::super::super::position::deserialize_bytes(input)?;
 	let f_direction = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_cursorX = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_cursorY = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_cursorZ = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_cursorX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_cursorY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_cursorZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	let f_insideBlock = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
 		hand: f_hand,
@@ -48,9 +48,9 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
 		+ super::super::super::position::size_of_bytes(&_0.location)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.direction)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.cursor_x)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.cursor_y)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.cursor_z)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_x)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_y)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_z)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.inside_block)
 }
 

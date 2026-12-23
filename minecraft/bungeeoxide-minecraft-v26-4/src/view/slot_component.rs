@@ -71,7 +71,7 @@ pub enum SlotComponent<'i> {
 	DispenseBehavior(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
 	StoredEnchantments(super::super::SlotComponentStoredEnchantmentsValueArrayInlineVarint),
 	Dye(::bungeeoxide_minecraft_v26_1::DyeColor),
-	DyedColor(::bungeeoxide_minecraft_root::I32),
+	DyedColor(::bungeeoxide_minecraft_root::I32be),
 	MapId(::bungeeoxide_minecraft_root::Varint),
 	UseEffects(super::super::SlotComponentUseEffects),
 	MapDecorations(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
@@ -79,7 +79,7 @@ pub enum SlotComponent<'i> {
 	ChargedProjectiles(super::ItemStackTemplateArrayInlineVarint<'i>),
 	BundleContents(super::ItemStackTemplateArrayInlineVarint<'i>),
 	PotionContents(Box<super::SlotComponentPotionContents<'i>>),
-	PotionDurationScale(::bungeeoxide_minecraft_root::F32),
+	PotionDurationScale(::bungeeoxide_minecraft_root::F32be),
 	SuspiciousStewEffects(super::super::SlotComponentSuspiciousStewEffectsValueArrayInlineVarint),
 	WritableBookContent(::bungeeoxide_minecraft_v1_20_5::view::ItemBookPageArrayInlineVarint<'i>),
 	WrittenBookContent(Box<super::SlotComponentWrittenBookContent<'i>>),
@@ -95,7 +95,7 @@ pub enum SlotComponent<'i> {
 	JukeboxPlayable(super::SlotComponentJukeboxPlayable<'i>),
 	ProvidesBannerPatterns(::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>),
 	Recipes(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
-	MinimumAttackCharge(::bungeeoxide_minecraft_root::F32),
+	MinimumAttackCharge(::bungeeoxide_minecraft_root::F32be),
 	LodestoneTracker(Box<super::SlotComponentLodestoneTracker<'i>>),
 	FireworkExplosion(Box<::bungeeoxide_minecraft_v1_20_5::ItemFireworkExplosion>),
 	Fireworks(super::super::SlotComponentFireworks),
@@ -1240,7 +1240,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			super::super::slot_component_stored_enchantments_value_array_inline_varint::serialize_bytes(__v, output)
 		}
 		Ty::Dye(__v) => ::bungeeoxide_minecraft_v26_1::dye_color::serialize_bytes(__v, output),
-		Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::UseEffects(__v) => {
 			super::super::slot_component_use_effects::serialize_bytes(__v, output)
@@ -1261,7 +1261,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			super::slot_component_potion_contents::serialize_bytes(__v, output)
 		}
 		Ty::PotionDurationScale(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::SuspiciousStewEffects(__v) => {
 			super::super::slot_component_suspicious_stew_effects_value_array_inline_varint::serialize_bytes(__v, output)
@@ -1303,7 +1303,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
 		}
 		Ty::MinimumAttackCharge(__v) => {
-			::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
 		}
 		Ty::LodestoneTracker(__v) => {
 			super::slot_component_lodestone_tracker::serialize_bytes(__v, output)
@@ -1574,7 +1574,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			)?,
 		)),
 		47_i32 => Ok(Ty::Dye(::bungeeoxide_minecraft_v26_1::dye_color::deserialize_bytes(input)?)),
-		48_i32 => Ok(Ty::DyedColor(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		48_i32 => Ok(Ty::DyedColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		49_i32 => Ok(Ty::MapId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::UseEffects(
 			super::super::slot_component_use_effects::deserialize_bytes(input)?,
@@ -1595,7 +1595,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?),
 		)),
 		55_i32 => Ok(Ty::PotionDurationScale(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		56_i32 => Ok(Ty::SuspiciousStewEffects(
 			super::super::slot_component_suspicious_stew_effects_value_array_inline_varint::deserialize_bytes(
@@ -1641,7 +1641,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?,
 		)),
 		7_i32 => Ok(Ty::MinimumAttackCharge(
-			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
+			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
 		)),
 		70_i32 => Ok(Ty::LodestoneTracker(
 			Box::new(super::slot_component_lodestone_tracker::deserialize_bytes(input)?),
@@ -1860,7 +1860,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 				super::super::slot_component_stored_enchantments_value_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::Dye(__v) => ::bungeeoxide_minecraft_v26_1::dye_color::size_of_bytes(__v),
-			Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 			Ty::UseEffects(__v) => super::super::slot_component_use_effects::size_of_bytes(__v),
 			Ty::MapDecorations(__v) => {
@@ -1874,7 +1874,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 				super::item_stack_template_array_inline_varint::size_of_bytes(__v)
 			}
 			Ty::PotionContents(__v) => super::slot_component_potion_contents::size_of_bytes(__v),
-			Ty::PotionDurationScale(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::PotionDurationScale(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::SuspiciousStewEffects(__v) => {
 				super::super::slot_component_suspicious_stew_effects_value_array_inline_varint::size_of_bytes(__v)
 			}
@@ -1910,7 +1910,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Recipes(__v) => {
 				::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v)
 			}
-			Ty::MinimumAttackCharge(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+			Ty::MinimumAttackCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 			Ty::LodestoneTracker(__v) => {
 				super::slot_component_lodestone_tracker::size_of_bytes(__v)
 			}

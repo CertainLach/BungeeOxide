@@ -4,23 +4,23 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentBlocksAttacksItemDamage {
-	pub threshold: ::bungeeoxide_minecraft_root::F32,
-	pub base: ::bungeeoxide_minecraft_root::F32,
-	pub factor: ::bungeeoxide_minecraft_root::F32,
+	pub threshold: ::bungeeoxide_minecraft_root::F32be,
+	pub base: ::bungeeoxide_minecraft_root::F32be,
+	pub factor: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.threshold, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.base, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.factor, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.threshold, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.base, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.factor, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_threshold = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_base = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
-	let f_factor = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_threshold = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_base = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let f_factor = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		threshold: f_threshold,
 		base: f_base,
@@ -29,9 +29,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.threshold)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.base)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.factor)
+	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.threshold)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.base)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.factor)
 }
 
 pub use self::{

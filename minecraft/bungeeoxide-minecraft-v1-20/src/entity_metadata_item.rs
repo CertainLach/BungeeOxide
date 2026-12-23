@@ -16,7 +16,7 @@ pub enum EntityMetadataItem {
 	Component(String),
 	CompoundTag(Box<::bungeeoxide_minecraft_root::Nbt>),
 	Direction(::bungeeoxide_minecraft_root::Varint),
-	Float(::bungeeoxide_minecraft_root::F32),
+	Float(::bungeeoxide_minecraft_root::F32be),
 	FrogVariant(::bungeeoxide_minecraft_root::Varint),
 	Int(::bungeeoxide_minecraft_root::Varint),
 	ItemStack(::bungeeoxide_minecraft_v1_13_2::Slot),
@@ -126,7 +126,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		}
 		Ty::CompoundTag(__v) => ::bungeeoxide_minecraft_root::nbt::serialize_bytes(__v, output),
 		Ty::Direction(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::serialize_bytes(__v, output),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
 		Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::Int(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
 		Ty::ItemStack(__v) => ::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(__v, output),
@@ -199,7 +199,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::Float => {
-			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32::deserialize_bytes)(input)?))
+			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
 		}
 		super::EntityMetadataValueType::FrogVariant => Ok(Ty::FrogVariant(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
@@ -282,7 +282,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::Component(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
 		Ty::CompoundTag(__v) => ::bungeeoxide_minecraft_root::nbt::size_of_bytes(__v),
 		Ty::Direction(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32::size_of_bytes(__v),
+		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
 		Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 		Ty::Int(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
 		Ty::ItemStack(__v) => ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(__v),

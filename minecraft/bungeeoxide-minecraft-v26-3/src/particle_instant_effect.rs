@@ -4,20 +4,20 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ParticleInstantEffect {
-	pub color: ::bungeeoxide_minecraft_root::I32,
-	pub power: ::bungeeoxide_minecraft_root::F32,
+	pub color: ::bungeeoxide_minecraft_root::I32be,
+	pub power: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::i32::serialize_bytes(&_0.color, output)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.power, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.color, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.power, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_color = ::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?;
-	let f_power = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_color = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let f_power = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		color: f_color,
 		power: f_power,
@@ -25,8 +25,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32::size_of_bytes(&_0.color)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.power)
+	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.color)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.power)
 }
 
 pub use self::{

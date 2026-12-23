@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Packet {
-	KeepAlive(::bungeeoxide_minecraft_root::I32),
+	KeepAlive(::bungeeoxide_minecraft_root::I32be),
 	Login(super::PacketLogin),
 	SetProtocol(super::PacketSetProtocol),
 	Chat(::bungeeoxide_minecraft_root::String16),
@@ -16,7 +16,7 @@ pub enum Packet {
 	PositionLook(super::PacketPositionLook),
 	BlockDig(super::PacketBlockDig),
 	BlockPlace(super::PacketBlockPlace),
-	HeldItemSlot(::bungeeoxide_minecraft_root::I16),
+	HeldItemSlot(::bungeeoxide_minecraft_root::I16be),
 	ArmAnimation(super::PacketArmAnimation),
 	EntityAction(super::PacketEntityAction),
 	StanceUpdate(super::PacketStanceUpdate),
@@ -94,7 +94,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::serialize_bytes(__v, output),
+		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
 		Ty::Login(__v) => super::packet_login::serialize_bytes(__v, output),
 		Ty::SetProtocol(__v) => super::packet_set_protocol::serialize_bytes(__v, output),
 		Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output),
@@ -106,7 +106,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::PositionLook(__v) => super::packet_position_look::serialize_bytes(__v, output),
 		Ty::BlockDig(__v) => super::packet_block_dig::serialize_bytes(__v, output),
 		Ty::BlockPlace(__v) => super::packet_block_place::serialize_bytes(__v, output),
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::serialize_bytes(__v, output),
+		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
 		Ty::ArmAnimation(__v) => super::packet_arm_animation::serialize_bytes(__v, output),
 		Ty::EntityAction(__v) => super::packet_entity_action::serialize_bytes(__v, output),
 		Ty::StanceUpdate(__v) => super::packet_stance_update::serialize_bytes(__v, output),
@@ -129,7 +129,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? {
-		0_u8 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32::deserialize_bytes(input)?)),
+		0_u8 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
 		1_u8 => Ok(Ty::Login(super::packet_login::deserialize_bytes(input)?)),
 		2_u8 => Ok(Ty::SetProtocol(super::packet_set_protocol::deserialize_bytes(input)?)),
 		3_u8 => Ok(Ty::Chat(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?)),
@@ -141,7 +141,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		13_u8 => Ok(Ty::PositionLook(super::packet_position_look::deserialize_bytes(input)?)),
 		14_u8 => Ok(Ty::BlockDig(super::packet_block_dig::deserialize_bytes(input)?)),
 		15_u8 => Ok(Ty::BlockPlace(super::packet_block_place::deserialize_bytes(input)?)),
-		16_u8 => Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?)),
+		16_u8 => {
+			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
+		}
 		18_u8 => Ok(Ty::ArmAnimation(super::packet_arm_animation::deserialize_bytes(input)?)),
 		19_u8 => Ok(Ty::EntityAction(super::packet_entity_action::deserialize_bytes(input)?)),
 		27_u8 => Ok(Ty::StanceUpdate(super::packet_stance_update::deserialize_bytes(input)?)),
@@ -166,7 +168,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::u8::size_of_bytes(&virtual_tag(_0))
 		+ match _0 {
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32::size_of_bytes(__v),
+			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
 			Ty::Login(__v) => super::packet_login::size_of_bytes(__v),
 			Ty::SetProtocol(__v) => super::packet_set_protocol::size_of_bytes(__v),
 			Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
@@ -178,7 +180,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::PositionLook(__v) => super::packet_position_look::size_of_bytes(__v),
 			Ty::BlockDig(__v) => super::packet_block_dig::size_of_bytes(__v),
 			Ty::BlockPlace(__v) => super::packet_block_place::size_of_bytes(__v),
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16::size_of_bytes(__v),
+			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
 			Ty::ArmAnimation(__v) => super::packet_arm_animation::size_of_bytes(__v),
 			Ty::EntityAction(__v) => super::packet_entity_action::size_of_bytes(__v),
 			Ty::StanceUpdate(__v) => super::packet_stance_update::size_of_bytes(__v),

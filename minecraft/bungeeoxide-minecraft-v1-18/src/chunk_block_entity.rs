@@ -5,14 +5,14 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChunkBlockEntity {
 	pub anon: super::ChunkBlockEntityAnon,
-	pub y: ::bungeeoxide_minecraft_root::I16,
+	pub y: ::bungeeoxide_minecraft_root::I16be,
 	pub r#type: super::BlockEntityType,
 	pub nbt_data: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.y, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.y, output)?;
 	super::block_entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
 	Ok(())
@@ -21,7 +21,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
 	let f_ANON = super::chunk_block_entity_anon::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
+	let f_y = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
 	let f_type = super::block_entity_type::deserialize_bytes(input)?;
 	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -34,7 +34,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	super::chunk_block_entity_anon::size_of_bytes(&_0.anon)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.y)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.y)
 		+ super::block_entity_type::size_of_bytes(&_0.r#type)
 		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&_0.nbt_data)
 }

@@ -10,14 +10,14 @@ pub struct PacketCustomPayload {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.channel, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_i16::serialize_bytes(&_0.data, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
 	let f_channel = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::buffer_inline_i16::deserialize_bytes(input)?;
+	let f_data = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
 		channel: f_channel,
 		data: f_data,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.channel)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i16::size_of_bytes(&_0.data)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.data)
 }
 
 pub use self::{

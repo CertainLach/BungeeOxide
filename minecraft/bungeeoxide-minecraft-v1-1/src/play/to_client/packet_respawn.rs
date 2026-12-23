@@ -7,8 +7,8 @@ pub struct PacketRespawn {
 	pub dimension: ::bungeeoxide_minecraft_root::I8,
 	pub difficulty: ::bungeeoxide_minecraft_root::U8,
 	pub gamemode: ::bungeeoxide_minecraft_root::U8,
-	pub world_height: ::bungeeoxide_minecraft_root::I16,
-	pub seed: ::bungeeoxide_minecraft_root::I64,
+	pub world_height: ::bungeeoxide_minecraft_root::I16be,
+	pub seed: ::bungeeoxide_minecraft_root::I64be,
 	pub level_type: ::bungeeoxide_minecraft_root::String16,
 }
 
@@ -16,8 +16,8 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::i16::serialize_bytes(&_0.world_height, output)?;
-	::bungeeoxide_minecraft_root::i64::serialize_bytes(&_0.seed, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.world_height, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.seed, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.level_type, output)?;
 	Ok(())
 }
@@ -27,8 +27,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_dimension = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	let f_gamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_worldHeight = ::bungeeoxide_minecraft_root::i16::deserialize_bytes(input)?;
-	let f_seed = ::bungeeoxide_minecraft_root::i64::deserialize_bytes(input)?;
+	let f_worldHeight = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let f_seed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
 	let f_levelType = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	Ok(Ty {
 		dimension: f_dimension,
@@ -44,8 +44,8 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.dimension)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
 		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::i16::size_of_bytes(&_0.world_height)
-		+ ::bungeeoxide_minecraft_root::i64::size_of_bytes(&_0.seed)
+		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.world_height)
+		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.seed)
 		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.level_type)
 }
 

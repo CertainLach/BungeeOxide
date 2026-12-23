@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemConsumeEffectApplyEffects {
 	pub effects: Vec<::bungeeoxide_minecraft_v1_20_5::ItemPotionEffect>,
-	pub probability: ::bungeeoxide_minecraft_root::F32,
+	pub probability: ::bungeeoxide_minecraft_root::F32be,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -13,7 +13,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		&_0.effects,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32::serialize_bytes(&_0.probability, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.probability, output)?;
 	Ok(())
 }
 
@@ -22,7 +22,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_effects = ::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::deserialize_bytes(
 		input,
 	)?;
-	let f_probability = ::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?;
+	let f_probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
 		effects: f_effects,
 		probability: f_probability,
@@ -33,7 +33,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::size_of_bytes(
 		&_0.effects,
 	)
-		+ ::bungeeoxide_minecraft_root::f32::size_of_bytes(&_0.probability)
+		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.probability)
 }
 
 pub use self::{
