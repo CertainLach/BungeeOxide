@@ -126,18 +126,37 @@ pub(super) fn field(name: &str) -> Value {
 }
 
 pub(super) fn casts(v: &Value, found: &mut Vec<String>) {
-	let mut each = |items: &mut dyn Iterator<Item = &Value>| items.for_each(|v| casts(v, found));
+	each_part(v, &mut |v| casts(v, found));
+	if let Value::Item(i) = v
+		&& i.block.is_empty()
+		&& i.args.positional().len() == 1
+	{
+		found.push(i.name.readable_name());
+	}
+}
+
+pub(super) fn converted_types(v: &Value, found: &mut Vec<String>) {
+	if let Value::Item(i) = v
+		&& i.head_name() == Some("converted")
+		&& let [Value::Item(cast)] = i.args.positional()
+		&& cast.block.is_empty()
+		&& cast.args.positional().len() == 1
+		&& !matches!(cast.name.item.as_str(), "converted" | "custom")
+	{
+		found.push(cast.name.readable_name());
+	}
+	each_part(v, &mut |v| converted_types(v, found));
+}
+
+fn each_part(v: &Value, f: &mut dyn FnMut(&Value)) {
 	match v {
-		Value::List(items) | Value::Concat(items) => each(&mut items.iter()),
-		Value::Record(fields) => each(&mut fields.iter().map(|(_, v)| v)),
-		Value::Binary(_, a, b) => each(&mut [&**a, &**b].into_iter()),
+		Value::List(items) | Value::Concat(items) => items.iter().for_each(f),
+		Value::Record(fields) => fields.iter().for_each(|(_, v)| f(v)),
+		Value::Binary(_, a, b) => [&**a, &**b].into_iter().for_each(f),
 		Value::Item(i) => {
-			each(&mut i.args.positional().iter());
-			each(&mut i.args.named_values().map(|(_, v)| v));
-			each(&mut arms(&i.block).map(|(_, v)| v));
-			if i.block.is_empty() && i.args.positional().len() == 1 {
-				found.push(i.name.readable_name());
-			}
+			i.args.positional().iter().for_each(&mut *f);
+			i.args.named_values().for_each(|(_, v)| f(v));
+			arms(&i.block).for_each(|(_, v)| f(v));
 		}
 		_ => {}
 	}

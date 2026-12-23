@@ -1181,7 +1181,7 @@ fn ids_follow_their_registry() {
 		(every.as_str(), own, "1 -> 2: Block, down: registry(block) does not change here"),
 		(&every.replace("(block,", "(rock,"), "", "no version has a registry(rock)"),
 		(&every.replace("(block,", "(block, states: true,"), "", "have no states"),
-		(&every.replace("missing: self", "missing: 1.5"), "", "`missing: drop`, `self` or an id"),
+		(&every.replace("missing: self", "missing: 1.5"), "", "`missing: drop`, `self`, an id"),
 		(
 			&every.replace("updated(Block, up: registry(block,", "updated(Block, up: registry(item,"),
 			"",
@@ -1297,4 +1297,110 @@ fn an_arm_of_the_payload_wins_over_a_packet() {
 	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
 	assert!(convert.contains("PacketBook::Default(*b_v)"), "{convert}");
 	assert!(!convert.contains("Packet::Default(*b_v)"), "{convert}");
+}
+
+const HOLDERS: &str = r##"
+@!deduplicate true
+package(v1) {
+	@!protocol [1]
+	import("specializer:bytes", f32be as f32, varint, void);
+	import("specializer:protodef", array, container, option, pstring, union);
+	import("specializer:minecraft_data", registryEntryHolder, registryEntryHolderSet);
+	def(string) => pstring(Count: varint);
+	def(ItemId) { derive(Copy); nominal; } => varint;
+	def(Items) => registryEntryHolderSet(Id: ItemId) { field(name) => string; };
+	def(Tag) => registryEntryHolderSet { field(name) => string; };
+	def(Sound) => registryEntryHolder { field(event) => container { field(name) => string; field(range) => option => f32; }; };
+	def(Song) => registryEntryHolder(Id: ItemId) { field(name) => string; };
+	registry(item) => [air, stone, dirt];
+	registry(sound) => [hit, step];
+	namespace(play) { namespace(toClient) {
+		def(packet_use) => container { field(items) => Items; field(sound) => Sound; field(song) => Song; };
+		def(packet_tag) => container { field(tag) => string; };
+		def(packet_block) => container { field(state) => varint; };
+		def(packet) => union(Tag: varint) {
+			variant(use, match: 0) => packet_use;
+			variant(tag, match: 1) => packet_tag;
+			variant(block, match: 2) => packet_block;
+			default;
+		};
+	}; };
+};
+package(v2) {
+	@!protocol [2]
+	import("specializer:bytes", f32be as f32, varint, void);
+	import("specializer:protodef", array, container, option, pstring, union);
+	import("specializer:minecraft_data", registryEntryHolder, registryEntryHolderSet);
+	def(string) => pstring(Count: varint);
+	def(ItemId) { derive(Copy); nominal; } => varint;
+	def(Items) => registryEntryHolderSet(Id: ItemId) { field(name) => string; };
+	def(Tag) => registryEntryHolderSet { field(name) => string; };
+	def(Sound) => registryEntryHolder { field(event) => container { field(name) => string; field(range) => option => f32; }; };
+	def(Song) => registryEntryHolder(Id: ItemId) { field(name) => string; };
+	registry(item) => [air, stone, clay, dirt];
+	registry(sound) => SOUNDS;
+	namespace(play) { namespace(toClient) {
+		def(packet_use) => container { field(items) => Items; field(sound) => Sound; field(song) => Song; };
+		def(packet_tag) => container { field(tag) => Tag; };
+		def(packet_block) => container { field(state) => varint; };
+		def(packet) => union(Tag: varint) {
+			variant(use, match: 0) => packet_use;
+			variant(tag, match: 1) => packet_tag;
+			variant(block, match: 2) => packet_block;
+			default;
+		};
+	}; };
+};
+package(convert) { migrations {
+	version(v1, name: "1");
+	version(v2, name: "2") {
+		registry(item) { added(clay, down: drop); };
+		registry(sound) { RULES };
+		namespace(play) { namespace(toClient) { updated(packet_tag) {
+			converted(tag, up: (name: strip(./tag, "#")), down: match(./tag) { (name: $name) => ./$name; _ => drop; });
+		}; }; };
+	};
+	every {
+		updated(ItemId, both: registry(item, missing: 0));
+		updated(Sound, both: registry(sound, missing: (name: "minecraft:" .. ./$name, range: none)));
+	};
+	every { namespace(play) { namespace(toClient) { updated(packet_block) {
+		converted(state, both: match(./state) {
+			0 => converted(ItemId(./state), missing: drop);
+			1 => converted(ItemId(./state), missing: 2);
+			_ => varint(converted(ItemId(./state / 16))) * 16 + ./state % 16;
+		});
+	}; }; }; };
+}; };
+"##;
+
+#[test]
+fn holders_convert_their_ids() {
+	let schema = |sounds: &str, rules: &str| {
+		compile(&HOLDERS.replace("SOUNDS", sounds).replace("RULES", rules)).unwrap()
+	};
+	let out = schema("[break, hit]", "removed(step, up: drop); added(break, down: drop);");
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	insta::assert_snapshot!(&convert[convert.find("pub fn up_v1_2").unwrap()..]);
+}
+
+#[test]
+fn rules_of_every_step_rest_where_their_ids_stay() {
+	let schema = HOLDERS
+		.replace("SOUNDS", "[hit, step]")
+		.replace("RULES", "");
+	let (from, to) = (
+		schema.find("package(v2)").unwrap(),
+		schema.find("package(convert)").unwrap(),
+	);
+	let third = schema[from..to].replace("v2", "v3").replace("[2]", "[3]");
+	let schema = format!("{}{third}{}", &schema[..to], &schema[to..]);
+	let schema = schema
+		.replace("	every {\n		updated(ItemId", "	version(v3, name: \"3\");\n	every {\n		updated(ItemId")
+		.replace("	updated(Sound, both: registry(sound, missing: (name: \"minecraft:\" .. ./$name, range: none)));", "");
+	let out = compile(&schema).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	assert!(convert.contains("fn up_v1_2_v1_play_toClient_packet_block"), "{convert}");
+	assert!(!convert.contains("fn up_v2_3_v1_play_toClient_packet_block"), "{convert}");
+	assert!(!convert.contains("fn up_v2_3_v1_ItemId"), "{convert}");
 }

@@ -62,7 +62,8 @@ default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 ];
 ----
 
-`field` gives the fields at its paths a type, whatever they had before. The `def`s it
+`field` gives the fields at its paths a type, whatever they had before, and with a path to the
+`value` of an option or the `items` of a list only what these hold. The `def`s it
 needs come from the same file, for the versions their own `from` and `until` name, and so
 do the `import`s, of which a schema gets the names it uses:
 
@@ -308,7 +309,9 @@ updated(packet_entity_teleport) { converted(x, up: fixed(./x), down: inverse); }
 
 An `every` with a `from` or `until` holds for the steps between these versions, both
 included, and there may be several of them. A step skips a `converted` of `every` which
-names a type one of its versions lacks, or which it has a rule of its own for.
+names a type one of its versions lacks, or which it has a rule of its own for. It also
+skips one whose `converted(T(x))` are all of types that stay the same in that step, so such
+a rule has to give back what it got if no id changes.
 A step in which such a rule changes nothing, because the types it converts are the same
 in both versions and no rule changes them, passes the packet on.
 
@@ -328,6 +331,27 @@ every {
 
 `missing` says what an id without a counterpart becomes: `drop` (the default)
 is `Error::Dropped`, `self` keeps the id and a number is the id to use instead.
+`converted(ItemId(x), missing: ...)` in an expression goes before it.
+
+A `registryEntryHolderSet` or `registryEntryHolder` whose ids have a type, as in
+`registryEntryHolderSet(Id: BlockId) { field(name) => string; }`, converts them with the
+rule of that type. A set leaves out the ids without a counterpart, whatever `missing` is. `names.pds`
+gives the sets of a schema such types:
+
+[source,pds]
+----
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) { field(name) => string; };
+field("SlotComponent/tool/rules/items/blocks", from: "1.20.5") => BlockSet;
+----
+
+`registry(name)` of a `registryEntryHolder` converts its id. There, `missing` can be what the
+holder has inline instead, with the name the id has in the source version, without
+its namespace, as `$name`:
+
+[source,pds]
+----
+updated(ItemSoundHolder, both: registry(sound_event, missing: (soundName: "minecraft:" .. ./$name, fixedRange: none)));
+----
 `states: true` is for numbers of entry states. Where the entries have metadata,
 the type may also be a container of two numbers, the id and the metadata. A
 `nominal` number has metadata 0 there, and the new metadata is left out. The step
@@ -347,6 +371,7 @@ versions wherever the listed one is. `crate::Session` needs a field
 | Method | Used for
 
 | `remap(&self, RegistryKey, from: Version, to: Version, id: i32) -> Option<i32>` | ids
+| `name(&self, version: Version, registry: &str, id: i32) -> Option<&str>` | `missing` with `$name`
 | `remap_state(&self, RegistryKey, from, to, state: i32) -> Option<i32>` | `states: true`; where the entries have metadata, a state packs both the way the packets do
 | `remap_metadata(&self, RegistryKey, from, to, id: i32, metadata: i32) -> Option<(i32, i32)>` | registries with metadata
 |===

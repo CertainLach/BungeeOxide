@@ -499,7 +499,8 @@ impl NamedTypes {
 				"{} is given two types",
 				path.join("/")
 			);
-			s.items.truncate(1);
+			let element = s.items.iter().rposition(|w| step(w).is_some());
+			s.items.truncate(element.map_or(1, |at| at + 1));
 			s.items.extend(rule.types.iter().cloned());
 			s.mentioned(used);
 			Ok(())
@@ -848,6 +849,14 @@ fn fill(union: &mut Value, payload: &Value) -> Result<()> {
 	Ok(())
 }
 
+fn step(wrapper: &Value) -> Option<&'static str> {
+	match wrapper.item().and_then(Item::head_name)? {
+		"option" => Some("value"),
+		"array" | "entityMetadataLoop" | "topBitSetTerminatedArray" | "terminated" => Some("items"),
+		_ => None,
+	}
+}
+
 type Visitor<'v> = dyn FnMut(&mut Statement, &[String]) -> Result<()> + 'v;
 
 fn visit(
@@ -879,13 +888,7 @@ fn visit(
 		}
 		if let Some((_, wrappers)) = s.items[1..].split_last() {
 			for w in wrappers {
-				match w.item().and_then(Item::head_name) {
-					Some("option") => path.push("value".to_owned()),
-					Some(
-						"array" | "entityMetadataLoop" | "topBitSetTerminatedArray" | "terminated",
-					) => path.push("items".to_owned()),
-					_ => {}
-				}
+				path.extend(step(w).map(str::to_owned));
 			}
 			f(s, path)?;
 			if let Some(Value::Item(item)) = s.items.last_mut() {
@@ -1063,6 +1066,15 @@ field("packet_chunk/data", from: "1.15") => chunkSections(Count: varint) => Sect
 			assert_eq!(&apply(version, once), once);
 		}
 		assert_eq!(types.unused().count(), 0);
+		let nested = NamedTypes::parse("def(Ids) => u16; field(\"a/x/value/items\") => Ids;").unwrap();
+		let mut schema = ast::parse(
+			"def(a) => container { field(x) => option => array(Count: u8) => u8; };",
+		)
+		.unwrap();
+		for _ in 0..2 {
+			nested.apply("1.9", &mut schema).unwrap();
+			assert!(ast::format(&schema).contains("field(x) => option => array(Count: u8) => Ids;"));
+		}
 		let error = |text: &str| NamedTypes::parse(text).err().unwrap().to_string();
 		assert!(error("def(A, until: \"1.9\") => u8; def(A, from: \"1.9\") => u16;").contains("two `def`s"));
 		let two = NamedTypes::parse("field(\"a/x\") => u8; field(\"a/*\") => u16;").unwrap();

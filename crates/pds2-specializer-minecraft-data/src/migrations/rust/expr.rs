@@ -110,6 +110,17 @@ fn missing(v: &Value) -> Result<Option<&Value>> {
 	})
 }
 
+fn pushed(value: rust::Tokens) -> rust::Tokens {
+	match layout::text(&value).contains("break 'item") {
+		true => quote! {
+			$("'item:") {
+				items.push($value);
+			}
+		},
+		false => quote!(items.push($value);),
+	}
+}
+
 fn block<'v>(v: &'v Value, name: &str) -> Option<&'v Item> {
 	match v {
 		Value::Item(i) if !i.block.is_empty() && i.head_name() == Some(name) => Some(i),
@@ -159,6 +170,26 @@ impl<'g> Gen<'g> {
 		to: TypeId,
 	) -> Option<rust::Tokens> {
 		self.ruled(place, |rule| rule.lowered(v, to, &Env::default()))
+	}
+
+	pub(super) fn inline_value(&self, place: &Place, v: &Value, to: TypeId) -> Option<rust::Tokens> {
+		self.ruled(place, |rule| {
+			let mut open = vec![to];
+			let mut seen = Vec::new();
+			let text = loop {
+				let at = open.pop().ok_or_else(|| anyhow!("what is inline has no text for `$name`"))?;
+				if self.is_text(at) {
+					break at;
+				}
+				if !seen.contains(&at) {
+					seen.push(at);
+					open.extend(self.children(self.resolve(at)));
+				}
+			};
+			let mut env = Env::default();
+			env.locals.insert(Ident::new("name"), text);
+			rule.lowered(v, to, &env)
+		})
 	}
 
 	pub(super) fn rule_packets(&self, place: &Place, v: &Value) -> Option<rust::Tokens> {
@@ -275,8 +306,11 @@ impl<'g> Gen<'g> {
 						.all(|v| self.type_named(name, *v).is_some())
 			};
 			let typed = casts.iter().any(|c| c == "converted");
+			let mut converted = Vec::new();
+			functions::converted_types(v, &mut converted);
+			let idle = !converted.is_empty() && converted.iter().all(|name| quiet(name));
 			if (!own || typed) && functions::unchanged(v, &same, quiet)
-				|| !own && !casts.iter().all(known) {
+				|| !own && (idle || !casts.iter().all(known)) {
 				self.used(format!("{}/converted({name})", rules.path));
 				change.remove(dir);
 			}
@@ -800,10 +834,12 @@ impl Rule<'_, '_> {
 			let e = Expr::Cast(Box::new(self.expr(inner, &source)?), from);
 			let e = self.elab().elaborate(e)?;
 			let value = self.g.names.lower(&e)?;
+			let place = self.place;
+			let rules = missing.and_then(|_| self.g.dropping(place.step, place.dir, to));
 			let missing = missing
-				.map(|v| self.lowered(v, to, &env.part()))
+				.map(|v| self.lowered(v, to, &env.clone()))
 				.transpose()?;
-			let code = self.conversion(from, to, None, value, missing, env)?;
+			let code = self.conversion(from, to, rules.as_ref(), value, missing, env)?;
 			return Ok(self.part(Part::Restored(self.typed(code, to, self.uses(&e))), env));
 		}
 		Ok(self.part(Part::Converted(value.clone(), missing.cloned()), env))
@@ -954,9 +990,7 @@ impl Rule<'_, '_> {
 		let (list, value) = (self.g.names.lower_ref(&list)?, self.g.names.lower(&value)?);
 		let code = quote! {
 			for $(bind_local(&name)) in $list {
-				$("'item:") {
-					items.push($value);
-				}
+				$(pushed(value))
 			}
 		};
 		Ok((code, uses))
@@ -1062,14 +1096,7 @@ impl Rule<'_, '_> {
 			uses.extend(self.uses(&e));
 			let code = self.g.names.lower(&e)?;
 			plain.push(code.clone());
-			pushes.push(match drops {
-				true => quote! {
-					$("'item:") {
-						items.push($code);
-					}
-				},
-				false => quote!(items.push($code);),
-			});
+			pushes.push(pushed(code));
 		}
 		let simple = plain.len() == items.len()
 			&& items.iter().all(|i| block(i, "match").is_none());

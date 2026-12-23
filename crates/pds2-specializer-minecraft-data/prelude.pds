@@ -46,11 +46,13 @@ def_native(minecraft_data_registryEntryHolderSet) {
 
 def(registryEntryHolder) {
 	names_target;
-} => minecraft_data_registryEntryHolder(Id: varint);
+	type(Id) => varint;
+} => minecraft_data_registryEntryHolder(Id: Id);
 
 def(registryEntryHolderSet) {
 	names_target;
-} => minecraft_data_registryEntryHolderSet(Id: varint);
+	type(Id) => varint;
+} => minecraft_data_registryEntryHolderSet(Id: Id);
 
 @specializer palettedContainer
 def_native(palettedContainer) {

@@ -21,6 +21,7 @@ use crate::chunks;
 mod expr;
 
 use expr::{Arm, Place as Rule};
+use pds2_core::generator::common::bind_local;
 
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
 use super::{Dir, MigrationsData};
@@ -240,6 +241,10 @@ impl<'a> Gen<'a> {
 				.map(|(_, _, t)| t.target)
 				.chain(u.default.map(|(_, t)| t.target))
 				.collect();
+		}
+		if matches!(kind_of(self.types, id), Some("registryEntryHolder" | "registryEntryHolderSet")) {
+			let id = specialization_use(n, "Id").map(|t| t.target);
+			return n.fields.iter().map(|(_, t)| t.target).chain(id).collect();
 		}
 		specialization_use(n, VALUE)
 			.map(|t| t.target)
@@ -804,10 +809,16 @@ impl<'a> Gen<'a> {
 				};
 			}
 		};
-		let missing = |keep: rust::Tokens, id: &dyn Fn(u16) -> rust::Tokens| match rule.missing {
-			Missing::Drop => quote!(Err(crate::pds::convert::Error::Dropped)),
+		if matches!(rule.missing, Missing::Other(_)) {
+			self.error(format!(
+				"{at}: only a registryEntryHolder takes what is missing inline"
+			));
+			return None;
+		}
+		let missing = |keep: rust::Tokens, id: &dyn Fn(u16) -> rust::Tokens| match &rule.missing {
+			Missing::Drop | Missing::Other(_) => quote!(Err(crate::pds::convert::Error::Dropped)),
 			Missing::Keep => quote!(Ok($keep)),
-			Missing::Id(n) => quote!(Ok($(id(n)))),
+			Missing::Id(n) => quote!(Ok($(id(*n)))),
 		};
 		if self.types[from].nominal || self.types[to].nominal {
 			self.same_ids(from, to, at)?;
@@ -852,6 +863,142 @@ impl<'a> Gen<'a> {
 		]))
 	}
 
+	fn looked_up_holder(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		rule: &IdRule,
+		at: &str,
+	) -> Option<rust::Tokens> {
+		let ids = [from, to].map(|t| specialization_use(native(self.types, t)?, "Id"));
+		let [Some(a), Some(b)] = ids else {
+			return None;
+		};
+		if self.types.nominal(a.target).is_some() || self.types.nominal(b.target).is_some() || rule.states {
+			self.error(format!(
+				"{at}: registry({}) of a holder converts its plain id, a nominal one has a rule itself",
+				rule.registry
+			));
+			return None;
+		}
+		let key = quote!(RegistryKey::$(variant(&rule.registry)));
+		let [old, new] = self.versions(step, dir);
+		let ty = self.names.ty(to);
+		let repr = self.names.ty(self.elab.resolve(b.target));
+		let missing = match &rule.missing {
+			Missing::Drop => quote!(None => return Err(crate::pds::convert::Error::Dropped),),
+			Missing::Keep => quote!(None => $(&ty)::Id(i as $(&repr)),),
+			Missing::Id(n) => quote!(None => $(&ty)::Id($(*n)),),
+			Missing::Other(v) => {
+				let (name, body) = native(self.types, to)?.fields.first()?;
+				let place = Rule {
+					step,
+					dir,
+					src: from,
+					owner: None,
+					rules: None,
+					root: false,
+					arm: None,
+					at,
+				};
+				let value = self.inline_value(&place, v, body.target)?;
+				let value = match self.names.boxed(to, name) {
+					true => quote!(Box::new($value)),
+					false => value,
+				};
+				quote! {
+					None => {
+						let Some(name) = cx.registries.name($(&old), $(&key).name(), i as i32) else {
+							return Err(crate::pds::convert::Error::Dropped);
+						};
+						let $(bind_local(&Ident::new("name"))) = &name.to_owned();
+						$(&ty)::Inline($value)
+					}
+				}
+			}
+		};
+		Some(quote! {
+			match cx.registries.remap($key, $old, $new, i as i32) {
+				Some(id) => $ty::Id(id as $repr),
+				$(missing)
+			}
+		})
+	}
+
+	fn holder(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		rules: Option<&Rules>,
+		id: rust::Tokens,
+		at: &str,
+	) -> Option<rust::Tokens> {
+		let (fname, fty) = native(self.types, from)?.fields.first()?;
+		let (tname, tty) = native(self.types, to)?.fields.first()?;
+		let unbox = match self.names.boxed(from, fname) {
+			true => quote!(*p),
+			false => quote!(p),
+		};
+		let nested = rules.and_then(|r| r.updated.get(fname.as_str()));
+		let at = format!("{at}/{}", fname.as_str());
+		if !self.same_args(Some(fty), Some(tty), nested, dir, &at) {
+			return None;
+		}
+		let conv = self.convert(step, dir, fty.target, tty.target, nested, false, &at);
+		let value = self.apply(&conv, unbox);
+		let value = match self.names.boxed(to, tname) {
+			true => quote!(Box::new($value)),
+			false => value,
+		};
+		let (fm, tm) = (self.names.ty(from), self.names.ty(to));
+		let arms = vec![
+			layout::arm(quote!($(&fm)::Id(i)), vec![], id, 2),
+			layout::arm(
+				quote!($(&fm)::Inline(p)),
+				vec![],
+				layout::call(quote!($(&tm)::Inline), vec![value]),
+				2,
+			),
+		];
+		Some(quote!(Ok(match v $(layout::block(arms)))))
+	}
+
+	fn holder_ids(
+		&self,
+		step: &Step,
+		dir: Dir,
+		from: TypeId,
+		to: TypeId,
+		rules: Option<&Rules>,
+		at: &str,
+	) -> Option<Conv> {
+		let [a, b] = [from, to].map(|t| specialization_use(native(self.types, t)?, "Id"));
+		let (a, b) = (a?.target, b?.target);
+		Some(self.convert(step, dir, a, b, rules, false, &format!("{at}/id")))
+	}
+
+	fn dropping(&self, step: &Step, dir: Dir, id: TypeId) -> Option<Rules> {
+		let mut rules = step.rules.get(self.base_name(id)?)?.clone();
+		let action = match dir {
+			Dir::Up => &mut rules.whole.up,
+			Dir::Down => &mut rules.whole.down,
+		};
+		let Some(Action::Registry(rule)) = action else {
+			return None;
+		};
+		if matches!(rule.missing, Missing::Drop) {
+			return None;
+		}
+		self.used(rules.path.clone());
+		rule.missing = Missing::Drop;
+		rules.path = format!("{}, dropping", rules.path);
+		Some(rules)
+	}
+
 	fn remapped(
 		&self,
 		step: &Step,
@@ -884,6 +1031,14 @@ impl<'a> Gen<'a> {
 	) -> Option<rust::Tokens> {
 		if let Some(action) = rules.and_then(|r| r.whole.get(dir)) {
 			return match action {
+				Action::Registry(rule)
+					if [from, to]
+						.iter()
+						.all(|id| kind_of(self.types, *id) == Some("registryEntryHolder")) =>
+				{
+					let id = self.looked_up_holder(step, dir, from, to, rule, at)?;
+					self.holder(step, dir, from, to, rules, id, at)
+				}
 				Action::Registry(rule) if !root => self.looked_up(step, dir, from, to, rule, at),
 				Action::Custom(f) | Action::Both(f)
 					if self.types[from].nominal || self.types[to].nominal =>
@@ -1110,51 +1265,36 @@ impl<'a> Gen<'a> {
 				Some(layout::lines([quote!(let v = $mapped), wrap(value)]))
 			}
 			(Some("registryEntryHolder"), Some("registryEntryHolder")) => {
-				let (fname, fty) = native(self.types, from)?.fields.first()?;
-				let (tname, tty) = native(self.types, to)?.fields.first()?;
-				let unbox = if self.names.boxed(from, fname) {
-					quote!(*p)
-				} else {
-					quote!(p)
-				};
-				let nested = rules.and_then(|r| r.updated.get(fname.as_str()));
-				if !self.same_args(
-					Some(fty),
-					Some(tty),
-					nested,
-					dir,
-					&format!("{at}/{}", fname.as_str()),
-				) {
-					return None;
-				}
-				let conv = self.convert(
-					step,
-					dir,
-					fty.target,
-					tty.target,
-					nested,
-					false,
-					&format!("{at}/{}", fname.as_str()),
-				);
-				let value = self.apply(&conv, unbox);
-				let value = if self.names.boxed(to, tname) {
-					quote!(Box::new($value))
-				} else {
-					value
-				};
-				let (fm, tm) = (self.names.ty(from), self.names.ty(to));
-				let arms = vec![
-					layout::arm(quote!($(&fm)::Id(i)), vec![], quote!($(&tm)::Id(i)), 2),
-					layout::arm(
-						quote!($(&fm)::Inline(p)),
-						vec![],
-						layout::call(quote!($(&tm)::Inline), vec![value]),
-						2,
-					),
-				];
-				Some(wrap(quote!(match v $(layout::block(arms)))))
+				let ids = self.holder_ids(step, dir, from, to, None, at)?;
+				let id = self.apply(&ids, quote!(i));
+				let id = quote!($(self.names.ty(to))::Id($id));
+				self.holder(step, dir, from, to, rules, id, at)
 			}
 			(Some("registryEntryHolderSet"), Some("registryEntryHolderSet")) => {
+				let id = specialization_use(native(self.types, to)?, "Id")?.target;
+				let rules = self.dropping(step, dir, id);
+				let ids = match self.holder_ids(step, dir, from, to, rules.as_ref(), at)? {
+					Conv::Identity => layout::arm(quote!($(self.names.ty(from))::Ids(i)), vec![], quote!($(self.names.ty(to))::Ids(i)), 2),
+					Conv::Call(f) => {
+						let links = vec![
+							quote!(.into_iter()),
+							quote! {
+								.filter_map(|x| match $f(x, cx) {
+									Err(crate::pds::convert::Error::Dropped) => None,
+									r => Some(r),
+								})
+							},
+							quote!(.collect::<crate::pds::convert::Result<Vec<_>>>()),
+						];
+						let ids = layout::chain(quote!(i), links, quote!(?;));
+						quote! {
+							$(self.names.ty(from))::Ids(i) => {
+								let ids = $ids
+								$(self.names.ty(to))::Ids(ids)
+							}
+						}
+					}
+				};
 				let (fm, tm) = (self.names.ty(from), self.names.ty(to));
 				let arms = vec![
 					layout::arm(
@@ -1163,7 +1303,7 @@ impl<'a> Gen<'a> {
 						quote!($(&tm)::Named(n)),
 						2,
 					),
-					layout::arm(quote!($(&fm)::Ids(i)), vec![], quote!($(&tm)::Ids(i)), 2),
+					ids,
 				];
 				Some(wrap(quote!(match v $(layout::block(arms)))))
 			}

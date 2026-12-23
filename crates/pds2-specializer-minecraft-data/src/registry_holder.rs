@@ -208,6 +208,17 @@ impl Upgrade for RegistryEntryHolder {
 }
 
 impl ValueModel for RegistryEntryHolder {
+	fn variant(&self, native: &mir::NativeType, name: &Ident) -> Option<(Ident, TypeId)> {
+		let (field, body) = native.fields.first()?;
+		if name == field {
+			return Some((Ident::new("inline"), body.target));
+		}
+		if name.as_str() == "id" {
+			let id = specialization_use(native, "Id")?;
+			return Some((name.clone(), id.target));
+		}
+		None
+	}
 	fn construct(
 		&self,
 		cx: &Elaborator,
@@ -230,7 +241,8 @@ impl ValueModel for RegistryEntryHolder {
 
 impl CodecLowering for RegistryEntryHolder {
 	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
-		let varint = cx.specialization_use("Id")?.target;
+		let id_ty = cx.specialization_use("Id")?.target;
+		let varint = cx.resolve(id_ty);
 		let (_, body_ty) = cx
 			.native
 			.fields
@@ -270,7 +282,7 @@ impl CodecLowering for RegistryEntryHolder {
 				(
 					IrPattern::Variant {
 						name: Ident::new("id"),
-						payloads: vec![IrPattern::Bind(id_var, IrType::Pds(varint))],
+						payloads: vec![IrPattern::Bind(id_var, IrType::Pds(id_ty))],
 					},
 					id_blk.finish_unit(),
 				),
@@ -295,7 +307,7 @@ impl CodecLowering for RegistryEntryHolder {
 			kind: ConstructKind::Variant(
 				Ident::new("id"),
 				vec![IrExpr::Number {
-					ty: varint,
+					ty: id_ty,
 					val: Box::new(int_bin(IntBinOp::Sub, n.clone(), int(1))),
 				}],
 			),
@@ -386,6 +398,13 @@ impl Upgrade for RegistryEntryHolderSet {
 }
 
 impl ValueModel for RegistryEntryHolderSet {
+	fn variant(&self, native: &mir::NativeType, name: &Ident) -> Option<(Ident, TypeId)> {
+		let (field, body) = native.fields.first()?;
+		if name == field {
+			return Some((Ident::new("named"), body.target));
+		}
+		None
+	}
 	fn construct(
 		&self,
 		cx: &Elaborator,
@@ -411,7 +430,8 @@ impl CodecLowering for RegistryEntryHolderSet {
 		true
 	}
 	fn lower(&self, cx: &LoweringCx) -> Result<CodecIr> {
-		let varint = cx.specialization_use("Id")?.target;
+		let id_ty = cx.specialization_use("Id")?.target;
+		let varint = cx.resolve(id_ty);
 		let (_, body_ty) = cx
 			.native
 			.fields
@@ -424,7 +444,7 @@ impl CodecLowering for RegistryEntryHolderSet {
 		let mut ids_blk = enc.sub();
 		let ids = ids_blk.let_val(
 			"ids",
-			IrType::List(Box::new(IrType::Pds(varint))),
+			IrType::List(Box::new(IrType::Pds(id_ty))),
 			IrExpr::AsList(Box::new(IrExpr::Var(ids_var))),
 		);
 		cx.encode_type(
@@ -439,8 +459,8 @@ impl CodecLowering for RegistryEntryHolderSet {
 				)),
 			},
 		)?;
-		ids_blk.for_each(ids, "id", IrType::Pds(varint), |b, id, _| {
-			cx.encode_type(b, varint, id)
+		ids_blk.for_each(ids, "id", IrType::Pds(id_ty), |b, id, _| {
+			cx.encode_type(b, id_ty, id)
 		})?;
 		let val_var = cx.fresh_var();
 		let mut named_blk = enc.sub();
@@ -461,7 +481,7 @@ impl CodecLowering for RegistryEntryHolderSet {
 						name: Ident::new("ids"),
 						payloads: vec![IrPattern::Bind(
 							ids_var,
-							IrType::List(Box::new(IrType::Pds(varint))),
+							IrType::List(Box::new(IrType::Pds(id_ty))),
 						)],
 					},
 					ids_blk.finish_unit(),
@@ -489,11 +509,11 @@ impl CodecLowering for RegistryEntryHolderSet {
 		let mut ids_dec = dec.sub();
 		let ids = ids_dec.let_mut(
 			"ids",
-			IrType::List(Box::new(IrType::Pds(varint))),
-			IrExpr::Const(IrConst::EmptyList(IrType::Pds(varint))),
+			IrType::List(Box::new(IrType::Pds(id_ty))),
+			IrExpr::Const(IrConst::EmptyList(IrType::Pds(id_ty))),
 		);
 		ids_dec.repeat(int_bin(IntBinOp::Sub, n.clone(), int(1)), |b, _| {
-			let id = cx.decode_type(b, "id", varint)?;
+			let id = cx.decode_type(b, "id", id_ty)?;
 			b.assign(
 				ids,
 				IrExpr::ListPush {
@@ -539,6 +559,7 @@ mod manual {
 	use anyhow::{Result, bail};
 	use genco::lang::{Rust, rust};
 	use genco::prelude::*;
+	use pds2_core::generator::common::resolve_alias;
 	use pds2_core::generator::layout;
 	use pds2_core::lang::JavaScript;
 	use pds2_core::specializer::ts::{Ctx, Tokens, pds, typed_array};
@@ -557,7 +578,14 @@ mod manual {
 
 	impl RegistryEntryHolder {
 		fn codec_functions(&self, ctx: &RustCodecCx) -> Result<rust::Tokens> {
-			let varint = ctx.core.specialization("Id")?;
+			let id_ty = ctx.core.specialization("Id")?;
+			let varint = resolve_alias(ctx.core.types, id_ty);
+			let nominal = ctx.core.types.nominal(id_ty).is_some();
+			let raw = &quote!(id$(if nominal => .0));
+			let new_id = match nominal {
+				true => quote!($(ctx.core.names.ty(id_ty))(n - 1)),
+				false => quote!(n - 1),
+			};
 			let (_, poutput, presult) = ctx.io();
 			let (poutput, presult) = (&poutput, &presult);
 			let this = &ctx.this();
@@ -575,7 +603,7 @@ mod manual {
 			Ok(quote! {
 				pub fn $(ctx.func("serialize"))$(ctx.ser_generics())(_0: &$this, output: &mut $poutput) -> $presult<()>$(ctx.ser_where()) {
 					match _0 {
-						Ty::Id(id) => $(ctx.core.names.serialize(varint))(&(id + 1), output),
+						Ty::Id(id) => $(ctx.core.names.serialize(varint))(&($raw + 1), output),
 						Ty::Inline(v) => {
 							$(ctx.core.names.serialize(varint))(&0, output)?;
 							$(ctx.core.names.serialize(ity))(v, output)
@@ -588,13 +616,13 @@ mod manual {
 					Ok(if n == 0 {
 						Ty::Inline($read_inline)
 					} else {
-						Ty::Id(n - 1)
+						Ty::Id($new_id)
 					})
 				}
 
 				pub fn $(ctx.func("size_of"))$(ctx.size_generics())(_0: &$this$(ctx.size_context())) -> usize$(ctx.size_where()) {
 					match _0 {
-						Ty::Id(id) => $(ctx.core.names.sized(varint, quote!(&(id + 1)))),
+						Ty::Id(id) => $(ctx.core.names.sized(varint, quote!(&($raw + 1)))),
 						$inline_size
 					}
 				}
@@ -610,7 +638,8 @@ mod manual {
 
 	impl RegistryEntryHolderSet {
 		fn codec_functions(&self, ctx: &RustCodecCx) -> Result<rust::Tokens> {
-			let varint = ctx.core.specialization("Id")?;
+			let id_ty = ctx.core.specialization("Id")?;
+			let varint = resolve_alias(ctx.core.types, id_ty);
 			let (_, poutput, presult) = ctx.io();
 			let (poutput, presult) = (&poutput, &presult);
 			let this = &ctx.this();
@@ -649,7 +678,7 @@ mod manual {
 						Ty::Ids(ids) => {
 							$write_len?;
 							for id in ids.iter() {
-								$(ctx.core.names.serialize(varint))(id, output)?;
+								$(ctx.core.names.serialize(id_ty))(id, output)?;
 							}
 							Ok(())
 						}
@@ -661,7 +690,7 @@ mod manual {
 					Ok(if n == 0 {
 						Ty::Named($read_named)
 					} else {
-						Ty::Ids(input.list(n - 1, 1, $(ctx.core.names.deserialize(varint)))?)
+						Ty::Ids(input.list(n - 1, 1, $(ctx.core.names.deserialize(id_ty)))?)
 					})
 				}
 
@@ -671,7 +700,7 @@ mod manual {
 						Ty::Ids(ids) => {
 							let mut n = $len_size;
 							for id in ids.iter() {
-								n += $(ctx.core.names.sized(varint, quote!(id)));
+								n += $(ctx.core.names.sized(id_ty, quote!(id)));
 							}
 							n
 						}
@@ -689,7 +718,12 @@ mod manual {
 
 	impl RegistryEntryHolder {
 		fn ts_codec_functions(&self, ctx: &TsCodecCx) -> Result<Tokens> {
-			let varint = ctx.core.specialization("Id")?;
+			let id_ty = ctx.core.specialization("Id")?;
+			let varint = resolve_alias(ctx.core.types, id_ty);
+			let new_id = match ctx.core.types.nominal(id_ty) {
+				Some(_) => quote!((n - 1) as $(ctx.core.names.ty(id_ty))),
+				None => quote!(n - 1),
+			};
 			let Some((iname, ity_use)) = ctx.core.native.fields.first() else {
 				bail!("registryEntryHolder needs an inline field from its body");
 			};
@@ -713,7 +747,7 @@ mod manual {
 					const n = $(ctx.core.names.deserialize(varint))(input);
 					return n === 0
 						? $(layout::record(quote!(), vec![quote!(kind: "inline"), quote!(value: $read_inline)]))
-						: { kind: "id", value: n - 1 };
+						: { kind: "id", value: $new_id };
 				}
 
 				export function $(ctx.func("size_of"))(_0: Ty$(ctx.size_context())): number {
@@ -736,7 +770,8 @@ mod manual {
 
 	impl RegistryEntryHolderSet {
 		fn ts_codec_functions(&self, ctx: &TsCodecCx) -> Result<Tokens> {
-			let varint = ctx.core.specialization("Id")?;
+			let id_ty = ctx.core.specialization("Id")?;
+			let varint = resolve_alias(ctx.core.types, id_ty);
 			let Some((nname, nty_use)) = ctx.core.native.fields.first() else {
 				bail!("registryEntryHolderSet needs a named field from its body");
 			};
@@ -747,9 +782,9 @@ mod manual {
 				&ctx.output(),
 				&pds(ctx.core.names, "errors"),
 			);
-			let new_ids = match typed_array(ctx.core.names, varint) {
+			let new_ids = match typed_array(ctx.core.names, id_ty) {
 				Some(a) => quote!(new $a(count)),
-				None => quote!(new Array<$(ctx.core.names.ty(varint))>(count)),
+				None => quote!(new Array<$(ctx.core.names.ty(id_ty))>(count)),
 			};
 			Ok(quote! {
 				export function $(ctx.func("serialize"))(_0: Ty, output: $poutput): void {
@@ -761,7 +796,7 @@ mod manual {
 						case "ids":
 							$(ctx.core.names.serialize(varint))(_0.value.length + 1, output);
 							for (const id of _0.value) {
-								$(ctx.core.names.serialize(varint))(id, output);
+								$(ctx.core.names.serialize(id_ty))(id, output);
 							}
 							return;
 					}
@@ -778,7 +813,7 @@ mod manual {
 					}
 					const ids = $new_ids;
 					for (let i = 0; i < count; i++) {
-						ids[i] = $(ctx.core.names.deserialize(varint))(input);
+						ids[i] = $(ctx.core.names.deserialize(id_ty))(input);
 					}
 					return { kind: "ids", value: ids };
 				}
@@ -790,7 +825,7 @@ mod manual {
 						case "ids": {
 							let n = $(ctx.core.names.sized(varint, quote!(_0.value.length + 1)));
 							for (const id of _0.value) {
-								n += $(ctx.core.names.sized(varint, quote!(id)));
+								n += $(ctx.core.names.sized(id_ty, quote!(id)));
 							}
 							return n;
 						}

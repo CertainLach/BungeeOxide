@@ -1,0 +1,371 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "&convert[convert.find(\"pub fn up_v1_2\").unwrap()..]"
+---
+pub fn up_v1_2_v1_ItemId_3(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
+		return Err(crate::pds::convert::Error::Dropped);
+	};
+	Ok(::mc::v1::ItemId(id as ::mc::Varint))
+}
+
+pub fn up_v1_2_v1_Items_2(
+	v: ::mc::v1::Items,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Items> {
+	Ok(match v {
+		::mc::v1::Items::Named(n) => ::mc::v1::Items::Named(n),
+		::mc::v1::Items::Ids(i) => {
+			let ids = i.into_iter()
+				.filter_map(|x| match up_v1_2_v1_ItemId_3(x, cx) {
+					Err(crate::pds::convert::Error::Dropped) => None,
+					r => Some(r),
+				})
+				.collect::<crate::pds::convert::Result<Vec<_>>>()?;
+			::mc::v1::Items::Ids(ids)
+		}
+	})
+}
+
+pub fn up_v1_2_v1_Sound_4(
+	v: ::mc::v1::Sound,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Sound> {
+	Ok(match v {
+		::mc::v1::Sound::Id(i) => {
+			match cx.registries.remap(RegistryKey::Sound, Version::V1, Version::V2, i as i32) {
+				Some(id) => ::mc::v1::Sound::Id(id as ::mc::Varint),
+				None => {
+					let Some(name) = cx.registries.name(Version::V1, RegistryKey::Sound.name(), i as i32) else {
+						return Err(crate::pds::convert::Error::Dropped);
+					};
+					let b_name = &name.to_owned();
+					::mc::v1::Sound::Inline(::mc::v1::SoundEvent {
+						name: format!("minecraft:{}", b_name),
+						range: None,
+					})
+				}
+			}
+		}
+		::mc::v1::Sound::Inline(p) => ::mc::v1::Sound::Inline(p),
+	})
+}
+
+pub fn up_v1_2_v1_ItemId_6(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V1, Version::V2, v.0 as i32) else {
+		return Ok(::mc::v1::ItemId(0));
+	};
+	Ok(::mc::v1::ItemId(id as ::mc::Varint))
+}
+
+pub fn up_v1_2_v1_Song_5(
+	v: ::mc::v1::Song,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Song> {
+	Ok(match v {
+		::mc::v1::Song::Id(i) => ::mc::v1::Song::Id(up_v1_2_v1_ItemId_6(i, cx)?),
+		::mc::v1::Song::Inline(p) => ::mc::v1::Song::Inline(p),
+	})
+}
+
+pub fn up_v1_2_v1_play_toClient_packet_use_1(
+	v: ::mc::v1::play::to_client::PacketUse,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketUse> {
+	let ::mc::v1::play::to_client::PacketUse {
+		items, sound, song, ..
+	} = v;
+	Ok(::mc::v1::play::to_client::PacketUse {
+		items: up_v1_2_v1_Items_2(items, cx)?,
+		sound: up_v1_2_v1_Sound_4(sound, cx)?,
+		song: up_v1_2_v1_Song_5(song, cx)?,
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_tag_7(
+	v: ::mc::v1::play::to_client::PacketTag,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketTag> {
+	let _0 = &v;
+	let __f_tag = ::mc::v1::Tag::Named((&_0.tag).strip_prefix("#").unwrap_or(&_0.tag).to_owned());
+	Ok(::mc::v2::play::to_client::PacketTag { tag: __f_tag })
+}
+
+pub fn up_v1_2_v1_play_toClient_packet_block_8(
+	v: ::mc::v1::play::to_client::PacketBlock,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketBlock> {
+	let _0 = &v;
+	let __f_state = match &_0.state {
+		0_i32 => match up_v1_2_v1_ItemId_3(::mc::v1::item_id::ItemId(_0.state), cx) {
+			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
+			r => r?,
+		}.0,
+		1_i32 => match up_v1_2_v1_ItemId_3(::mc::v1::item_id::ItemId(_0.state), cx) {
+			Err(crate::pds::convert::Error::Dropped) => ::mc::v1::item_id::ItemId(2_i32),
+			r => r?,
+		}.0,
+		_ => up_v1_2_v1_ItemId_6(::mc::v1::item_id::ItemId(_0.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(_0.state.wrapping_rem(16_i32)),
+	};
+	Ok(::mc::v1::play::to_client::PacketBlock { state: __f_state })
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_0(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Use(p) => {
+			vec![::mc::v2::play::to_client::Packet::Use(up_v1_2_v1_play_toClient_packet_use_1(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Tag(p) => {
+			vec![::mc::v2::play::to_client::Packet::Tag(up_v1_2_v2_play_toClient_packet_tag_7(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Block(p) => {
+			vec![::mc::v2::play::to_client::Packet::Block(up_v1_2_v1_play_toClient_packet_block_8(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Default(t) => {
+			vec![::mc::v2::play::to_client::Packet::Default(t)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_ItemId_12(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V2, Version::V1, v.0 as i32) else {
+		return Err(crate::pds::convert::Error::Dropped);
+	};
+	Ok(::mc::v1::ItemId(id as ::mc::Varint))
+}
+
+pub fn down_v1_2_v1_Items_11(
+	v: ::mc::v1::Items,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Items> {
+	Ok(match v {
+		::mc::v1::Items::Named(n) => ::mc::v1::Items::Named(n),
+		::mc::v1::Items::Ids(i) => {
+			let ids = i.into_iter()
+				.filter_map(|x| match down_v1_2_v1_ItemId_12(x, cx) {
+					Err(crate::pds::convert::Error::Dropped) => None,
+					r => Some(r),
+				})
+				.collect::<crate::pds::convert::Result<Vec<_>>>()?;
+			::mc::v1::Items::Ids(ids)
+		}
+	})
+}
+
+pub fn down_v1_2_v1_Sound_13(
+	v: ::mc::v1::Sound,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Sound> {
+	Ok(match v {
+		::mc::v1::Sound::Id(i) => {
+			match cx.registries.remap(RegistryKey::Sound, Version::V2, Version::V1, i as i32) {
+				Some(id) => ::mc::v1::Sound::Id(id as ::mc::Varint),
+				None => {
+					let Some(name) = cx.registries.name(Version::V2, RegistryKey::Sound.name(), i as i32) else {
+						return Err(crate::pds::convert::Error::Dropped);
+					};
+					let b_name = &name.to_owned();
+					::mc::v1::Sound::Inline(::mc::v1::SoundEvent {
+						name: format!("minecraft:{}", b_name),
+						range: None,
+					})
+				}
+			}
+		}
+		::mc::v1::Sound::Inline(p) => ::mc::v1::Sound::Inline(p),
+	})
+}
+
+pub fn down_v1_2_v1_ItemId_15(
+	v: ::mc::v1::ItemId,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::ItemId> {
+	let Some(id) = cx.registries.remap(RegistryKey::Item, Version::V2, Version::V1, v.0 as i32) else {
+		return Ok(::mc::v1::ItemId(0));
+	};
+	Ok(::mc::v1::ItemId(id as ::mc::Varint))
+}
+
+pub fn down_v1_2_v1_Song_14(
+	v: ::mc::v1::Song,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Song> {
+	Ok(match v {
+		::mc::v1::Song::Id(i) => ::mc::v1::Song::Id(down_v1_2_v1_ItemId_15(i, cx)?),
+		::mc::v1::Song::Inline(p) => ::mc::v1::Song::Inline(p),
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_use_10(
+	v: ::mc::v1::play::to_client::PacketUse,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketUse> {
+	let ::mc::v1::play::to_client::PacketUse {
+		items, sound, song, ..
+	} = v;
+	Ok(::mc::v1::play::to_client::PacketUse {
+		items: down_v1_2_v1_Items_11(items, cx)?,
+		sound: down_v1_2_v1_Sound_13(sound, cx)?,
+		song: down_v1_2_v1_Song_14(song, cx)?,
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_tag_16(
+	v: ::mc::v2::play::to_client::PacketTag,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketTag> {
+	let _0 = &v;
+	let __f_tag = match &_0.tag {
+		::mc::v1::Tag::Named(b_name) => b_name.clone(),
+		_ => return Err(crate::pds::convert::Error::Dropped),
+	};
+	Ok(::mc::v1::play::to_client::PacketTag { tag: __f_tag })
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_block_17(
+	v: ::mc::v1::play::to_client::PacketBlock,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketBlock> {
+	let _0 = &v;
+	let __f_state = match &_0.state {
+		0_i32 => match down_v1_2_v1_ItemId_12(::mc::v1::item_id::ItemId(_0.state), cx) {
+			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
+			r => r?,
+		}.0,
+		1_i32 => match down_v1_2_v1_ItemId_12(::mc::v1::item_id::ItemId(_0.state), cx) {
+			Err(crate::pds::convert::Error::Dropped) => ::mc::v1::item_id::ItemId(2_i32),
+			r => r?,
+		}.0,
+		_ => down_v1_2_v1_ItemId_15(::mc::v1::item_id::ItemId(_0.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(_0.state.wrapping_rem(16_i32)),
+	};
+	Ok(::mc::v1::play::to_client::PacketBlock { state: __f_state })
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_9(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Use(p) => {
+			vec![::mc::v1::play::to_client::Packet::Use(down_v1_2_v1_play_toClient_packet_use_10(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Tag(p) => {
+			vec![::mc::v1::play::to_client::Packet::Tag(down_v1_2_v1_play_toClient_packet_tag_16(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Block(p) => {
+			vec![::mc::v1::play::to_client::Packet::Block(down_v1_2_v1_play_toClient_packet_block_17(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Default(t) => {
+			vec![::mc::v1::play::to_client::Packet::Default(t)]
+		}
+	})
+}
+
+pub use ::mc::registry::Registry;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum RegistryKey {
+	Item,
+	Sound,
+}
+
+impl RegistryKey {
+	pub const ALL: &[RegistryKey] = &[RegistryKey::Item, RegistryKey::Sound];
+
+	pub fn name(self) -> &'static str {
+		match self {
+			RegistryKey::Item => "item",
+			RegistryKey::Sound => "sound",
+		}
+	}
+
+	pub fn of(name: &str) -> Option<RegistryKey> {
+		Self::ALL.iter().copied().find(|k| k.name() == name)
+	}
+
+	pub fn list(self, version: Version) -> Option<&'static Registry> {
+		REGISTRIES[self as usize][version as usize]
+	}
+
+	pub fn remap(self, from: Version, to: Version, id: u32) -> Option<u32> {
+		self.list(from)?.name(id)?;
+		follow(&REGISTRY_STEPS, self, from, to, id)
+	}
+}
+
+fn follow(
+	steps: &[&[&[Step]]; 2],
+	key: RegistryKey,
+	from: Version,
+	to: Version,
+	id: u32,
+) -> Option<u32> {
+	let mut id = u16::try_from(id).ok()?;
+	let (from, to) = (from as usize, to as usize);
+	if from <= to {
+		for step in &steps[0][key as usize][from..to] {
+			id = step.next(id)?;
+		}
+	} else {
+		for step in steps[1][key as usize][to..from].iter().rev() {
+			id = step.next(id)?;
+		}
+	}
+	Some(id.into())
+}
+
+enum Step {
+	Same,
+	Runs(&'static [(u16, u16)]),
+	Missing,
+}
+
+impl Step {
+	fn next(&self, id: u16) -> Option<u16> {
+		match self {
+			Step::Same => Some(id),
+			Step::Runs(runs) => {
+				let after = runs.partition_point(|(start, _)| *start <= id);
+				let (start, target) = runs[after - 1];
+				(target != u16::MAX).then(|| target + (id - start))
+			}
+			Step::Missing => None,
+		}
+	}
+}
+
+static REGISTRIES: &[&[Option<&Registry>]] = &[
+	&[
+		Some(&::mc::v1::registry::ITEM),
+		Some(&::mc::v2::registry::ITEM),
+	],
+	&[
+		Some(&::mc::v1::registry::SOUND),
+		Some(&::mc::v2::registry::SOUND),
+	],
+];
+
+static REGISTRY_STEPS: [&[&[Step]]; 2] = [
+	&[&[Step::Runs(ITEM_UP_0)], &[Step::Runs(SOUND_UP_0)]],
+	&[&[Step::Runs(ITEM_DOWN_0)], &[Step::Runs(SOUND_DOWN_0)]],
+];
+
+static ITEM_UP_0: &[(u16, u16)] = &[(0, 0), (2, 3)];
+
+static ITEM_DOWN_0: &[(u16, u16)] = &[(0, 0), (2, 65535), (3, 2)];
+
+static SOUND_UP_0: &[(u16, u16)] = &[(0, 1), (1, 65535)];
+
+static SOUND_DOWN_0: &[(u16, u16)] = &[(0, 65535), (1, 0)];

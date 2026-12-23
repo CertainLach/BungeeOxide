@@ -26,11 +26,12 @@ pub struct IdRule {
 	pub missing: Missing,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub enum Missing {
 	Drop,
 	Keep,
 	Id(u16),
+	Other(Box<Value>),
 }
 
 impl IdRule {
@@ -53,7 +54,13 @@ impl IdRule {
 				("missing", _, "drop") => {}
 				("missing", _, "self") => rule.missing = Missing::Keep,
 				("missing", Value::Int(id), _) => rule.missing = Missing::Id(u16::try_from(*id)?),
-				_ => bail!("`registry` takes `states: true` and `missing: drop`, `self` or an id"),
+				("missing", Value::Record(_), _) => {
+					rule.missing = Missing::Other(Box::new(value.clone()));
+				}
+				("missing", Value::Item(i), "") if i.args.positional().is_empty() => {
+					rule.missing = Missing::Other(Box::new(value.clone()));
+				}
+				_ => bail!("`registry` takes `states: true` and `missing: drop`, `self`, an id or what a holder has inline"),
 			}
 		}
 		Ok(rule)
