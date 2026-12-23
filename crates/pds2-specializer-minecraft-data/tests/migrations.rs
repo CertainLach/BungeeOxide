@@ -722,14 +722,109 @@ fn every_step_overrides_the_rule_of_a_field_type() {
 		let call = format!("custom::{f}(v, Version::V2, Version::V1, cx)");
 		assert_eq!(code.matches(&call).count(), 1, "{code}");
 	}
-	let e = convert(&format!(
+	let out = convert(&format!(
 		"updated(packet) {{ updated(cooldown) {{ {nested} }}; }};"
 	))
-	.unwrap_err();
-	assert!(
-		format!("{e:#}").contains("cooldown/item is not used"),
-		"{e:#}"
-	);
+	.unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	assert_eq!(code.matches("custom::plain_item(v,").count(), 1, "{code}");
+}
+
+const RULES: &str = r#"
+@!deduplicate true
+package(v1) {
+	@!protocol [1]
+	import("specializer:bytes", f32be as f32, f64be as f64, i32be as i32, bool, u8, varint, void);
+	import("specializer:protodef", array, container, option, pstring, union);
+	def(string) => pstring(Count: varint);
+	def(BlockState) { derive(Copy); nominal; } => varint;
+	def(Item) => container { field(id) => varint; field(count) => u8; };
+	namespace(play) { namespace(toClient) {
+		def(packet_event) => container { field(kind) => varint; field(data) => varint; };
+		def(packet_open) => container { field(kind) => varint; field(slot) => Item; field(title) => option => string; };
+		def(packet_many) => container { field(entity) => varint; field(items) => array(Count: varint) => Item; };
+		def(packet_values) => container {
+			field(speed) => i32; field(hand) => varint; field(command) => string; field(angle) => f32;
+			field(kind) => string; field(items) => array(Count: varint) => Item;
+		};
+		def(packet) => union(Tag: varint) {
+			variant(event, match: 0) => packet_event;
+			variant(open, match: 1) => packet_open;
+			variant(many, match: 2) => packet_many;
+			variant(values, match: 3) => packet_values;
+			variant(old, match: 4) => varint;
+			variant(single, match: 5) => container { field(entity) => varint; field(item) => Item; };
+			default;
+		};
+	}; };
+};
+package(v2) {
+	@!protocol [2]
+	import("specializer:bytes", f32be as f32, f64be as f64, i32be as i32, bool, u8, varint, void);
+	import("specializer:protodef", array, container, option, pstring, union);
+	def(string) => pstring(Count: varint);
+	def(BlockState) { derive(Copy); nominal; } => varint;
+	def(Item) => container { field(id) => varint; field(count) => varint; };
+	namespace(play) { namespace(toClient) {
+		def(packet_event) => container { field(kind) => varint; field(data) => varint; };
+		def(packet_open) => container { field(kind) => varint; field(slot) => Item; field(title) => string; };
+		def(packet_values) => container {
+			field(speed) => f64; field(hand) => union(Tag: varint) { variant(main, match: 0); variant(off, match: 1); default; };
+			field(command) => string; field(angle) => i32; field(kind) => string; field(items) => array(Count: varint) => Item;
+		};
+		def(packet) => union(Tag: varint) {
+			variant(event, match: 0) => packet_event;
+			variant(open, match: 1) => packet_open;
+			variant(single, match: 2) => container { field(entity) => varint; field(item) => Item; };
+			variant(values, match: 3) => packet_values;
+			variant(total, match: 4) => varint;
+			default;
+		};
+	}; };
+};
+package(convert) { migrations {
+	fn(half, n) => n / 2;
+	version(v1, name: "1");
+	version(v2, name: "2") { RULES };
+	every(from: "1") {
+		updated(BlockState, both: custom(block_state));
+		namespace(play) { namespace(toClient) { updated(packet_event) {
+			converted(data, both: match(./kind) { [3, 5] => converted(BlockState(./data)); _ => ./data; });
+		}; }; };
+	};
+}; };
+"#;
+
+const STEP: &str = r#"
+	updated(Item) { converted(count); };
+	namespace(play) { namespace(toClient) {
+		updated(packet) {
+			converted(open, up: match(./kind) {
+				7 => [converted(self), (total: half(./kind) + 1)];
+				9 => drop;
+				_ => converted(self);
+			});
+			removed(many, up: [for(./items) { $i => (single: (entity: ./entity, item: converted(./$i))); }]);
+			removed(old, up: match(self) { 0 => drop; 1 => default; _ => (total: self); });
+			added(total, down: unsupported);
+		};
+		updated(packet_open) { converted(title, up: match(./title) { none => ""; $t => "[" .. ./$t .. "]"; }, down: ./title); };
+		updated(packet_values) {
+			converted(speed, up: f64(./speed) / 32.0, down: inverse);
+			converted(hand, up: match(./hand) { 0 => main; 1 => off; $v => (default: ./$v); }, down: varint(./hand));
+			converted(command, up: "/" .. ./command, down: strip(./command, "/"));
+			converted(angle, up: i32(floor(./angle * 2.0)), down: f32(./angle));
+			converted(kind, down: match(strip(./kind, "minecraft:")) { "is_fire" => "fire"; _ => drop; });
+			converted(items, up: for(./items) { (count: 0, ..) => drop; $i => converted(./$i); });
+		};
+	}; };
+"#;
+
+#[test]
+fn rule_expressions_convert_parts_and_drop() {
+	let out = compile(&RULES.replace("RULES", STEP)).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	insta::assert_snapshot!(&convert[convert.find("pub fn up_v1_2").unwrap()..]);
 }
 
 fn registries(rules: &str, last: &str) -> Result<BTreeMap<PathBuf, String>> {
@@ -1103,4 +1198,103 @@ fn ids_follow_their_registry() {
 	}
 	let e = format!("{:#}", id_registries("f64", ID_RULES, "").unwrap_err());
 	assert!(e.contains("fits i32"), "{e}");
+}
+
+#[test]
+fn rule_expressions_report_what_is_wrong() {
+	let count = "field(id) => varint; field(count) => ";
+	let (v1, v2) = RULES.split_at(RULES.find("package(v2)").unwrap());
+	let named = format!(
+		"{}{}",
+		v1.replacen("def(string)", "def(Count) => u8; def(string)", 1),
+		v2.replacen("def(string)", "def(Count) => varint; def(string)", 1)
+	);
+	assert!(named.contains(count));
+	let error = |schema: &str, from: &str, to: &str| {
+		assert!(STEP.contains(from), "{from}");
+		let step = STEP.replace(from, to);
+		format!(
+			"{:#}",
+			compile(&schema.replace("RULES", &step)).unwrap_err()
+		)
+	};
+	let item = "updated(Item) { converted(count); };";
+	for (schema, from, to, expected) in [
+		(
+			named.as_str(),
+			item,
+			"updated(Item) { converted(count, up: Count(./count), down: u8(./count)); };",
+			"Count is ",
+		),
+		(
+			RULES,
+			item,
+			"updated(Item) { converted(count, up: gone(./count), down: u8(./count)); };",
+			"gone",
+		),
+		(
+			RULES,
+			"half(./kind)",
+			"half(./kind, 2)",
+			"half(...) takes 1 values, got 2",
+		),
+		(
+			RULES,
+			"up: f64(./speed) / 32.0, down: inverse",
+			"up: floor(f64(./speed)), down: inverse",
+			"can be inverted",
+		),
+		(
+			RULES,
+			"(total: half(./kind) + 1)",
+			"(absent: 1)",
+			"absent",
+		),
+	] {
+		let e = error(schema, from, to);
+		assert!(e.contains(expected), "{to}: {e}");
+	}
+}
+
+#[test]
+fn rule_expressions_read_tags_and_send_other_packets() {
+	let step = r##"
+	updated(Item, both: custom(item));
+	updated(BlockState, up: custom(block_state), down: custom(block_state));
+	namespace(play) { namespace(toClient) {
+		updated(packet) {
+			converted(event, up: match(bool(./kind > 0 && ./data > 0)) {
+				true => [custom(before), converted(self)];
+				false => (total: ./kind);
+			}, down: match(./kind) { 1 => (old: ./data); _ => converted(self); });
+			removed(many, up: drop);
+			removed(old, up: drop);
+			added(total, down: (event: (kind: self, data: 0)));
+		};
+		updated(packet_event) { converted(data, both: varint(converted(BlockState(./data), missing: 7))); };
+		updated(packet_open) { converted(title, up: match(./title) { none => "#" .. ./kind; $t => ./$t; }, down: ./title); };
+		updated(packet_values) {
+			converted(speed, up: f64(./speed), down: i32(size(./items)));
+			converted(hand, up: tagged(./hand), down: match(./hand) { main => 0; (default: 4) => 5; (default: $tag) => ./$tag; off => 1; });
+			converted(angle);
+			converted(kind, up: "n" .. ./kind, down: strip(./kind, "n"));
+		};
+	}; };
+"##;
+	let out = compile(&RULES.replace("RULES", step)).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	insta::assert_snapshot!(&convert[convert.find("pub fn up_v1_2").unwrap()..]);
+}
+
+#[test]
+fn an_arm_of_the_payload_wins_over_a_packet() {
+	let hand = "union(Tag: varint) { variant(main, match: 0); default; }";
+	let schema = RULES.replace("variant(old, match: 4) => varint;", "variant(old, match: 4) => varint; variant(book, match: 6) => varint;")
+		.replace("variant(total, match: 4) => varint;", &format!("variant(total, match: 4) => varint; variant(book, match: 6) => {hand};"));
+	let book = "converted(book, up: match(self) { 0 => main; $v => (default: ./$v); }, down: drop);";
+	let step = STEP.replace("added(total, down: unsupported);", &format!("added(total, down: unsupported); {book}"));
+	let out = compile(&schema.replace("RULES", &step)).unwrap();
+	let convert = &out[&PathBuf::from("/host/src/convert.rs")];
+	assert!(convert.contains("PacketBook::Default(*b_v)"), "{convert}");
+	assert!(!convert.contains("Packet::Default(*b_v)"), "{convert}");
 }

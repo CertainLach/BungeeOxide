@@ -207,6 +207,7 @@ An action is one of:
   have to cover every value, so matching numbers needs a `_` or `$v` arm. A comparison needs a `bool` cast to be
   matched on: `match(bool(./id >= 7)) { true => ./id + 1; false => ./id; }`. On a union arm, `self` and `./field` read the arm's payload
   and the value is the payload of the target arm, `()` if it has none;
+* `converted(...)`, `for`, functions and joined texts, see <<Rule expressions>>;
 * `custom(fn)`, calling `crate::custom::fn`;
 * `registry(name)`, looking the ids of a type up, see <<Ids of a registry>>;
 * `drop`: inside a list the element is left out, inside an option it becomes
@@ -230,6 +231,86 @@ every {
 
 An id for which it returns `Error::Dropped` is left out of the list or option it
 is in. A step with an `up` or `down` of its own for the type uses only those.
+
+=== Rule expressions
+
+Rules use the xref:../language/expressions.adoc[expression language] on the source value.
+A type name in a cast means what it means in the schema of the version: `import`s with
+`as`, `def`s and `nominal` types. What an expression builds is of the newer version
+going up and of the older one going down, so names there are those of that version. A
+name which is another number type in each of the two versions is an error.
+
+`converted(value)` converts a part of the value the way the step does, with the rules of
+its type. A number that holds an id only sometimes gets the type first:
+
+[source,pds]
+----
+every(from: "1.13") {
+    namespace(play) { namespace(toClient) {
+        updated(packet_world_event) {
+            converted(data, both: match(./effectId) {
+                [2001, 2014] => converted(BlockState(./data));
+                _ => ./data;
+            });
+        };
+    }; };
+};
+----
+
+[cols="1,3"]
+|===
+| Form | Meaning
+
+| `both: value` | the same expression for `up` and `down`. `both: custom(f)` passes `f` both versions before the session, as in `every`.
+| `down: inverse`, `up: inverse` | the other direction read backwards. It has to be made of `+`, `-`, `*` and `/` with constants, one cast of the value, and `match` of constants to distinct constants, with `$v => ./$v` for the rest. A cast the other way cuts fractions off.
+| `converted(value)` | `value` converted by the step
+| `converted(T(value))` | the number `value` as the `T` of the source version, converted to that of the target version
+| `converted(value, missing: other)` | `other` if the conversion drops `value`, as an id without a counterpart. Without `missing` the drop goes on: the element, option or packet around it goes. Where an option is expected it becomes empty.
+| `converted(self)` | in a rule of a packet arm, the packet; in a rule of a whole type, the conversion the type has without the rule
+| `drop`, `default`, `unsupported`, `custom(f)` | the actions, as the value of a `match` arm too; in a list of packets `custom(f)` adds those `f` makes
+| `(default: $tag) => value` | binds the tag of a union's `default` arm without a payload, `(default: 4)` matches one
+| `[a, b] => value` | a `match` arm for several patterns
+| `none => value` | matches an empty option; the other patterns match what an option holds
+| `for(./list) { $x => value; }` | a list of the values, one per element. The arms are those of `match`; an element whose value is `drop` is left out.
+| `size(./list)` | how many elements a list or bytes a text has, as the number expected there
+| `tagged(./number)` | the arm of a union without payloads which has this tag
+| `i8(./flag)` | 1 or 0 for a `bool`
+| `b"\x00"` | bytes
+| `"a" .. ./name` | joined texts and whole numbers
+| `strip(text, "prefix")` | the text without the prefix, or as it is if it has none
+| `floor`, `ceil`, `round`, `sqrt`, `abs` | of a float; `abs` of any number
+| `min(a, b)`, `max(a, b)`, `clamp(v, low, high)` | of numbers of one type
+|===
+
+A rule of a packet arm gives the payload of that arm, or another packet as
+`(packet: payload)`. It becomes several packets with a list of these, where
+`converted(self)` stands for the packet itself and `for` adds one per element:
+
+[source,pds]
+----
+converted(open_window, up: match(./inventoryType) {
+    7 => [converted(self), (craft_progress_bar: (windowId: ./windowId, property: 3, value: 200))];
+    _ => converted(self);
+});
+removed(entity_equipment, up: [
+    for(./equipments) { $e => (entity_equipment_one: (entityId: ./entityId, item: converted(./$e/item))); },
+]);
+----
+
+An expression used in several rules is a function: `fn(name, params...) => value;` in
+`migrations` for every step, or in the file of a step for that one.
+
+[source,pds]
+----
+fn(fixed, v) => f64(v) / 32.0;
+updated(packet_entity_teleport) { converted(x, up: fixed(./x), down: inverse); };
+----
+
+An `every` with a `from` or `until` holds for the steps between these versions, both
+included, and there may be several of them. A step skips a `converted` of `every` which
+names a type one of its versions lacks, or which it has a rule of its own for.
+A step in which such a rule changes nothing, because the types it converts are the same
+in both versions and no rule changes them, passes the packet on.
 
 === Ids of a registry
 
@@ -290,7 +371,7 @@ that version and delivers.
 | field | `fn(source: &SourceContainer, cx) -> Result<Field>`
 | packet arm | `fn(payload, cx) -> Result<Vec<TargetPacket>>`
 | whole type | `fn(value: Source, cx) -> Result<Target>`
-| whole type in `every` | `fn(value: Source, from: Version, to: Version, cx) -> Result<Target>`
+| whole type in `every` or with `both:` | `fn(value: Source, from: Version, to: Version, cx) -> Result<Target>`
 | hook | `fn(value: &mut T, from: Version, to: Version, cx) -> Result<()>`
 | `nominal` type | `fn(value: i32, from: Version, to: Version, cx) -> Result<i32>`
 |===
@@ -307,7 +388,7 @@ hooked(message, ...) } }`) runs even in steps that convert that packet arm by
 hand.
 
 `every` holds hooks that apply to every step, written like a step but with
-`hooked` and `updated` rules and `custom(...)` or `registry(...)` of whole types only. Each step merges them
+`hooked` and `updated` rules, `converted` with expressions and `custom(...)` or `registry(...)` of whole types only. Each step merges them
 into its own rules wherever the named definitions, fields and arms exist in
 its source version; a step only has to convert a type because of them in the
 hook's direction. A rule of `every` that no step uses is an error.

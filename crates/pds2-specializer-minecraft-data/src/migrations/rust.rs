@@ -1,7 +1,7 @@
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
-use anyhow::{Context as _, Result, anyhow, bail, ensure};
+use anyhow::{Context as _, Result, bail, ensure};
 use genco::lang::{Rust, rust};
 use genco::prelude::*;
 use pds2_core::ast::{FieldRefSegment, Ident, Value};
@@ -10,13 +10,17 @@ use pds2_core::generator::layout;
 use pds2_core::generator::naming::{Case, Scope};
 use pds2_core::generator::recursion::{Graph, feedback_vertices};
 use pds2_core::generator::rust::{DefinitionRustCtx, RustNames};
-use pds2_core::hir::{TypeId, match_arms};
-use pds2_core::mir::{self, Expr, FieldItem, TypeKind, TypeMap};
+use pds2_core::hir::TypeId;
+use pds2_core::mir::{self, Expr, TypeKind, TypeMap};
 use pds2_core::specializer::expr::Elaborator;
 use pds2_core::specializer::{Direction, Scalar, VALUE, specialization_use};
 use pds2_specializer_protodef::{container, union};
 
 use crate::chunks;
+
+mod expr;
+
+use expr::{Arm, Place as Rule};
 
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
 use super::{Dir, MigrationsData};
@@ -121,6 +125,8 @@ struct Gen<'a> {
 	counter: Cell<usize>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
+	tags: Vec<String>,
+	data: &'a MigrationsData,
 }
 
 fn full_name(types: &TypeMap, id: TypeId) -> String {
@@ -131,6 +137,25 @@ fn full_name(types: &TypeMap, id: TypeId) -> String {
 		.map(|i| i.as_str())
 		.collect::<Vec<_>>()
 		.join("::")
+}
+
+fn part_of<'p>(
+	step: &'p Step<'p>,
+	dir: Dir,
+	src: TypeId,
+	rules: Option<&'p Rules>,
+	at: &'p str,
+) -> Rule<'p> {
+	Rule {
+		step,
+		dir,
+		src,
+		owner: None,
+		rules,
+		root: false,
+		arm: None,
+		at,
+	}
 }
 
 struct Step<'s> {
@@ -261,7 +286,7 @@ impl<'a> Gen<'a> {
 		}
 		let mut out = 0;
 		for action in r.hooked.values().filter_map(|c| c.get(dir)) {
-			let Action::Custom(f) = action else {
+			let (Action::Custom(f) | Action::Both(f)) = action else {
 				return None;
 			};
 			let test = self.needs.get(f)?;
@@ -321,7 +346,7 @@ impl<'a> Gen<'a> {
 		let id = self.resolve(id);
 		let p = format!("__h{depth}");
 		let visit = |name: &str, ty: TypeId, value: Place, body: &mut Vec<rust::Tokens>| {
-			if let Some(Action::Custom(f)) = r.hooked.get(name).and_then(|c| c.get(dir))
+			if let Some(Action::Custom(f) | Action::Both(f)) = r.hooked.get(name).and_then(|c| c.get(dir))
 				&& self.leaf(ty)
 			{
 				let f = self.custom(f);
@@ -525,152 +550,16 @@ impl<'a> Gen<'a> {
 		quote!(crate::custom::$name)
 	}
 
-	fn expr(&self, v: &Value, src: TypeId, locals: &BTreeMap<Ident, TypeId>) -> Result<Expr> {
-		Ok(match v {
-			Value::Int(n) => Expr::Const(mir::Value::Signed(*n)),
-			Value::Float(f) => Expr::Const(mir::Value::Float(f.0)),
-			Value::String { string, .. } => Expr::Const(mir::Value::String(string.clone())),
-			Value::Binary(op, a, b) if op.is_comparison() => Expr::Compare(
-				*op,
-				Box::new(self.expr(a, src, locals)?),
-				Box::new(self.expr(b, src, locals)?),
-				TypeId::default(),
-			),
-			Value::Binary(op, a, b) => Expr::Binary(
-				*op,
-				Box::new(self.expr(a, src, locals)?),
-				Box::new(self.expr(b, src, locals)?),
-			),
-			Value::FieldRef(r) => {
-				ensure!(
-					r.up == 0,
-					"rule expressions read the converted value with `./field`"
-				);
-				let mut cur = self.resolve(src);
-				let mut items = Vec::new();
-				let mut path = r.path.0.as_slice();
-				if let [seg @ FieldRefSegment::Arg(name), rest @ ..] = path {
-					let ty = *locals
-						.get(name)
-						.ok_or_else(|| anyhow!("`${name}` is not bound by a `match` arm"))?;
-					items.push(FieldItem {
-						from: Cell::new(cur),
-						segment: seg.clone(),
-						to: Cell::new(ty),
-						local: Cell::new(true),
-					});
-					cur = self.resolve(ty);
-					path = rest;
-				}
-				for seg in path {
-					let FieldRefSegment::Down { to, .. } = seg else {
-						bail!("rule expressions can only read stored fields");
-					};
-					let fields = stored_fields(self.types, cur)
-						.ok_or_else(|| anyhow!("{} has no fields", full_name(self.types, cur)))?;
-					let (_, ty) =
-						fields
-							.iter()
-							.find(|(n, _)| n == to.as_str())
-							.ok_or_else(|| {
-								anyhow!("{} has no field {to:?}", full_name(self.types, cur))
-							})?;
-					items.push(FieldItem {
-						from: Cell::new(cur),
-						segment: seg.clone(),
-						to: Cell::new(*ty),
-						local: Cell::new(false),
-					});
-					cur = self.resolve(*ty);
-				}
-				Expr::Field(mir::Field(items))
-			}
-			Value::List(items) => Expr::List(
-				items
-					.iter()
-					.map(|i| self.expr(i, src, locals))
-					.collect::<Result<_>>()?,
-			),
-			Value::Record(fields) => Expr::Record(
-				fields
-					.iter()
-					.map(|(n, v)| Ok((n.clone(), self.expr(v, src, locals)?)))
-					.collect::<Result<_>>()?,
-			),
-			Value::Item(item) if !item.block.is_empty() && item.head_name() == Some("match") => {
-				let (scrutinee, arms) = match_arms(item.clone())?;
-				let scrutinee = self
-					.expr(&scrutinee, src, locals)
-					.and_then(|e| self.elab.elaborate(e))
-					.context("match scrutinee")?;
-				let ty = scrutinee
-					.ty()
-					.ok_or_else(|| anyhow!("match scrutinee has no type"))?;
-				let arms = arms
-					.iter()
-					.map(|(pat, rhs)| {
-						let pat = mir::Pattern::from_hir(pat);
-						let mut locals = locals.clone();
-						locals.extend(self.elab.elaborate_pattern(pat.clone(), ty)?.1);
-						Ok((pat, self.expr(rhs, src, &locals)?))
-					})
-					.collect::<Result<Vec<_>>>()?;
-				let has = |p: fn(&mir::Pattern) -> bool| arms.iter().any(|(pat, _)| p(pat));
-				ensure!(
-					self.elab.is_variant_type(ty)
-						|| has(|p| matches!(p, mir::Pattern::Wildcard | mir::Pattern::Bind(..)))
-						|| has(|p| matches!(p, mir::Pattern::Const(mir::Value::Bool(true))))
-							&& has(|p| matches!(p, mir::Pattern::Const(mir::Value::Bool(false)))),
-					"match needs a `_` arm for the values it doesn't list"
-				);
-				Expr::Match {
-					scrutinee: Box::new(scrutinee),
-					arms,
-					ty: TypeId::default(),
-				}
-			}
-			Value::Item(item) if item.args.positional().is_empty() && !item.args.is_empty() => {
-				Expr::Record(
-					item.args
-						.named_values()
-						.map(|(n, v)| Ok((n.clone(), self.expr(v, src, locals)?)))
-						.collect::<Result<_>>()?,
-				)
-			}
-			Value::Item(item) if item.args.positional().len() == 1 => {
-				let name = item.name.readable_name();
-				let (id, _) = self
-					.types
-					.0
-					.iter()
-					.find(|(_, d)| d.name.readable_name() == name)
-					.ok_or_else(|| anyhow!("unknown type {name}"))?;
-				Expr::Cast(
-					Box::new(self.expr(&item.args.positional()[0], src, locals)?),
-					*id,
-				)
-			}
-			Value::Item(item) if item.args.is_empty() => match item.name.item.as_str() {
-				"true" => Expr::Const(mir::Value::Bool(true)),
-				"self" => Expr::Var(Ident::new("_0"), self.resolve(src)),
-				"false" => Expr::Const(mir::Value::Bool(false)),
-				_ => Expr::Const(mir::Value::UnionDescriminator(item.name.item.clone())),
-			},
-			v => bail!("unsupported rule expression {v:?}"),
-		})
-	}
-
 	fn field_value(
 		&self,
 		action: &Action,
-		src: TypeId,
+		place: &Rule,
 		to_field: TypeId,
-		at: &str,
 	) -> Option<rust::Tokens> {
+		let at = place.at;
 		match action {
 			Action::Default => {
-				self.error(format!("{at}: `default` only applies to union arms"));
-				None
+				self.rule_value(place, &Value::new_simple_item("default"), to_field)
 			}
 			Action::Registry(_) => {
 				self.error(format!("{at}: `registry(...)` converts a whole type, write it on `updated`"));
@@ -682,19 +571,11 @@ impl<'a> Gen<'a> {
 				let f = self.custom(f);
 				Some(quote!($f(_0, cx)?))
 			}
-			Action::Expr(v) => {
-				let lowered = self
-					.expr(v, src, &BTreeMap::new())
-					.and_then(|e| self.elab.coerce(e, to_field))
-					.and_then(|e| self.names.lower(&e));
-				match lowered {
-					Ok(t) => Some(t),
-					Err(e) => {
-						self.error(format!("{at}: {e:#}"));
-						None
-					}
-				}
+			Action::Both(f) => {
+				let call = self.both(place.step, place.dir, f, quote!(_0));
+				Some(quote!($call?))
 			}
+			Action::Expr(v) => self.rule_value(place, v, to_field),
 		}
 	}
 
@@ -715,6 +596,14 @@ impl<'a> Gen<'a> {
 		}
 		let rules = rules.filter(|r| r.applies(dir));
 		let passed = rules.is_some();
+		if let Some(r) = rules.filter(|r| !r.own && r.whole.get(dir).is_none())
+			&& let Some(own) = bt.and_then(|b| step.rules.get(b)).filter(|own| own.active(dir))
+		{
+			self.error(format!(
+				"{}: {} has rules of its own, write this one there",
+				r.path, own.path
+			));
+		}
 		if from == to && !root && rules.is_none() && !self.dirty(step, dir, from) {
 			return Conv::Identity;
 		}
@@ -845,6 +734,11 @@ impl<'a> Gen<'a> {
 		for nested in r.updated.values_mut() {
 			self.settle(step, name, registries, nested, kept);
 		}
+	}
+
+	fn both(&self, step: &Step, dir: Dir, f: &str, value: rust::Tokens) -> rust::Tokens {
+		let [a, b] = self.versions(step, dir);
+		layout::call(self.custom(f), vec![value, a, b, quote!(cx)])
 	}
 
 	fn versions(&self, step: &Step, dir: Dir) -> [rust::Tokens; 2] {
@@ -991,14 +885,15 @@ impl<'a> Gen<'a> {
 		if let Some(action) = rules.and_then(|r| r.whole.get(dir)) {
 			return match action {
 				Action::Registry(rule) if !root => self.looked_up(step, dir, from, to, rule, at),
-				Action::Custom(f) if self.types[from].nominal || self.types[to].nominal => {
+				Action::Custom(f) | Action::Both(f)
+					if self.types[from].nominal || self.types[to].nominal =>
+				{
 					self.remapped(step, dir, from, to, f, at)
 				}
 				Action::Custom(f) if rules.is_some_and(|r| r.whole.every) => {
-					let [a, b] = self.versions(step, dir);
-					let f = self.custom(f);
-					Some(layout::call(f, vec![quote!(v), a, b, quote!(cx)]))
+					Some(self.both(step, dir, f, quote!(v)))
 				}
+				Action::Both(f) => Some(self.both(step, dir, f, quote!(v))),
 				Action::Custom(f) => {
 					let f = self.custom(f);
 					Some(quote!($f(v, cx)))
@@ -1007,7 +902,24 @@ impl<'a> Gen<'a> {
 				Action::Drop => Some(quote!(Err(crate::pds::convert::Error::Dropped))),
 				Action::Unsupported => Some(self.unsupported(at)),
 				Action::Expr(_) if !root => {
-					let value = self.field_value(action, from, to, at)?;
+					let own = rules.map(|r| {
+						let mut own = r.clone();
+						own.whole = Default::default();
+						own.path = format!("{} without its own rule", r.path);
+						own.own = true;
+						own
+					});
+					let place = Rule {
+						step,
+						dir,
+						src: from,
+						owner: Some(quote!(v)),
+						rules: own.as_ref(),
+						root: false,
+						arm: None,
+						at,
+					};
+					let value = self.field_value(action, &place, to)?;
 					let bind = mentions_self(&layout::text(&value)).then(|| quote!(let _0 = &v;));
 					Some(layout::lines(
 						bind.into_iter()
@@ -1262,6 +1174,7 @@ impl<'a> Gen<'a> {
 				self.same_counts(from, to, at)?;
 				Some(wrap(quote!(v)))
 			}
+			_ if self.is_text(from) && self.is_text(to) => Some(wrap(quote!(v))),
 			_ if self.numeric(from) && self.numeric(to) => {
 				self.error(format!(
 					"{at}: {} became {}, mention it with `converted`",
@@ -1334,6 +1247,7 @@ impl<'a> Gen<'a> {
 					.join("; ")
 			),
 			Expr::Pattern(p) => format!("{p:?}"),
+			Expr::Rust(r) => layout::text(&r.code),
 		}
 	}
 
@@ -1452,7 +1366,7 @@ impl<'a> Gen<'a> {
 				}
 				let value = match rule.and_then(|c| c.get(dir)) {
 					Some(action) => {
-						let v = self.field_value(action, from, *dty, &field_at)?;
+						let v = self.field_value(action, &part_of(step, dir, from, rules, &field_at), *dty)?;
 						computed.push(quote!(let $(&local) = $v;));
 						quote!($(&local))
 					}
@@ -1503,7 +1417,7 @@ impl<'a> Gen<'a> {
 					continue;
 				};
 				self.used(rule_key(kind, d));
-				let v = self.field_value(action, from, *dty, &field_at)?;
+				let v = self.field_value(action, &part_of(step, dir, from, rules, &field_at), *dty)?;
 				computed.push(quote!(let $(&local) = $v;));
 				let value = if self.names.boxed(to, &Ident::new(d)) {
 					quote!(Box::new($(&local)))
@@ -1631,6 +1545,25 @@ impl<'a> Gen<'a> {
 				}
 			};
 			if let Some(action) = override_.or(missing) {
+				let default = |tag_value: &union::ArmMatch| {
+					let (tname, _) = ut.default.filter(|(_, t)| void(t.target))?;
+					let union::ArmMatch::Const(mir::Value::Signed(tag)) = tag_value else {
+						return None;
+					};
+					let tag = self.cast(quote!($(*tag as i64)), self.resolve(ut.tag_type));
+					Some(layout::call(
+						quote!($(&to_ty)::$(self.names.variant(to, tname.as_str()))),
+						vec![tag],
+					))
+				};
+				let to_arm = Arm {
+					to,
+					payload: target.map(|(_, tname, tty)| {
+						let ctor = quote!($(&to_ty)::$(self.names.variant(to, tname.as_str())));
+						(tty.target, ctor, self.names.boxed(to, tname))
+					}),
+					default: default(tag_value),
+				};
 				let payload = if void(ty.target) {
 					quote!(())
 				} else {
@@ -1640,6 +1573,16 @@ impl<'a> Gen<'a> {
 					quote!(*$payload)
 				} else {
 					payload
+				};
+				let place = Rule {
+					step,
+					dir,
+					src: ty.target,
+					owner: Some(quote!($(&unboxed))),
+					rules: r.updated.get(&newer),
+					root,
+					arm: Some(&to_arm),
+					at: &arm_at,
 				};
 				let body = match action {
 					Action::Default => {
@@ -1663,9 +1606,14 @@ impl<'a> Gen<'a> {
 					Action::Drop if root => quote!(return Ok(vec![])),
 					Action::Drop => quote!(return Err(crate::pds::convert::Error::Dropped)),
 					Action::Unsupported => self.unsupported(&arm_at),
-					Action::Custom(f) => {
-						let f = self.custom(f);
-						let call = layout::call(f, vec![unboxed, quote!(cx)]);
+					Action::Custom(_) | Action::Both(_) => {
+						let call = match action {
+							Action::Both(f) => self.both(step, dir, f, unboxed),
+							Action::Custom(f) => {
+								layout::call(self.custom(f), vec![unboxed, quote!(cx)])
+							}
+							_ => unreachable!("matched above"),
+						};
 						if root {
 							quote!(return $call)
 						} else {
@@ -1673,7 +1621,7 @@ impl<'a> Gen<'a> {
 						}
 					}
 					Action::Registry(_) => {
-						self.field_value(action, ty.target, to, &arm_at);
+						self.field_value(action, &place, to);
 						continue;
 					}
 					Action::Expr(v) => {
@@ -1682,10 +1630,22 @@ impl<'a> Gen<'a> {
 							(false, true) => quote!(let _0 = &*p;),
 							(false, false) => quote!(let _0 = &p;),
 						};
+						let payload = to_arm.payload.as_ref().map(|(ty, _, _)| *ty);
+						if root && self.sends_several(v, to, payload) {
+							let Some(packets) = self.rule_packets(&place, v) else {
+								continue;
+							};
+							let bind = match mentions_self(&layout::text(&packets)) {
+								true => bind,
+								false => quote!(),
+							};
+							arms.push(arm(src_pat(!void(ty.target)), vec![bind], packets));
+							continue;
+						}
 						let value = match target {
 							Some((_, tname, tty)) if !void(tty.target) => {
 								let Some(v) =
-									self.field_value(action, ty.target, tty.target, &arm_at)
+									self.field_value(action, &place, tty.target)
 								else {
 									continue;
 								};
@@ -1709,7 +1669,7 @@ impl<'a> Gen<'a> {
 								continue;
 							}
 							None => {
-								let Some(v) = self.field_value(action, ty.target, to, &arm_at)
+								let Some(v) = self.field_value(action, &place, to)
 								else {
 									continue;
 								};
@@ -2045,9 +2005,18 @@ pub fn generate(
 ) -> Result<rust::Tokens> {
 	let (types, reg) = (ctx.types(), ctx.reg());
 	let migrations = &data.steps;
-	let every = data.every.as_ref();
-	let none = BTreeMap::new();
-	let needs = every.map_or(&none, |e| &e.needs);
+	let mut needs = BTreeMap::new();
+	for every in &data.every {
+		for (hook, test) in &every.migration.needs {
+			let known = needs.entry(hook.clone()).or_insert_with(|| test.clone());
+			ensure!(known == test, "hook({hook}) has two tests");
+		}
+	}
+	let needs = &needs;
+	let every_at = |step: usize| {
+		let every = data.every.iter();
+		every.filter(move |e| e.from <= step && step < e.until).map(|e| &e.migration)
+	};
 	let protocols: Vec<(i32, usize)> = data
 		.versions
 		.iter()
@@ -2125,6 +2094,8 @@ pub fn generate(
 		counter: Cell::new(0),
 		version_variants: variant_names.clone(),
 		id_lists: IdLists::new(data, ctx)?,
+		tags: tags.clone(),
+		data,
 	};
 	let roots_of = |tag: &str| -> BTreeMap<String, TypeId> {
 		types
@@ -2159,7 +2130,7 @@ pub fn generate(
 		for r in merged.values_mut() {
 			g.settle(i, &name, &rules.registries, r, &mut kept);
 		}
-		for (path, hooks) in every.iter().flat_map(|e| &e.rules) {
+		for (path, hooks) in every_at(i).flat_map(|e| &e.rules) {
 			let mut hooks = hooks.clone();
 			g.settle(i, &name, &rules.registries, &mut hooks, &mut kept);
 			match merged.get_mut(path) {
@@ -2167,6 +2138,7 @@ pub fn generate(
 					if existing.whole.up.is_some() || existing.whole.down.is_some() {
 						hooks.whole = Default::default();
 					}
+					hooks.yield_to(existing);
 					merge_rules(existing, hooks)?
 				}
 				None => {
@@ -2174,6 +2146,7 @@ pub fn generate(
 				}
 			}
 		}
+		g.quiet(i, &mut merged);
 		let step = Step {
 			index: i,
 			name,
@@ -2245,8 +2218,8 @@ pub fn generate(
 			));
 		}
 	}
-	for u in every.iter().flat_map(|e| {
-		e.all
+	for u in data.every.iter().flat_map(|e| {
+		e.migration.all
 			.difference(&g.used.borrow())
 			.cloned()
 			.collect::<Vec<_>>()
@@ -2254,7 +2227,7 @@ pub fn generate(
 		g.error(format!("every step: rule {u} is not used"));
 	}
 	let mut hooks = BTreeSet::new();
-	for m in migrations.iter().flatten().chain(every) {
+	for m in migrations.iter().flatten().chain(data.every.iter().map(|e| &e.migration)) {
 		m.rules.values().for_each(|r| r.hooks(&mut hooks));
 	}
 	for name in needs.keys().filter(|n| !hooks.contains(*n)) {

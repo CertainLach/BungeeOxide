@@ -4,6 +4,7 @@ use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use pds2_core::ast::{Block, Item, Value};
 
 use super::Dir;
+use super::functions::{self, Functions};
 use crate::registries::{EntryState, entry_name, metadata_ranges, property_value};
 
 #[derive(Clone, Debug)]
@@ -13,6 +14,7 @@ pub enum Action {
 	Default,
 	Unsupported,
 	Custom(String),
+	Both(String),
 	Registry(IdRule),
 	Expr(Value),
 }
@@ -98,14 +100,17 @@ impl Rules {
 	pub(super) fn hooks(&self, out: &mut BTreeSet<String>) {
 		let given = self.hooked.values().flat_map(|c| [&c.up, &c.down]).flatten();
 		out.extend(given.filter_map(|a| match a {
-			Action::Custom(f) => Some(f.clone()),
+			Action::Custom(f) | Action::Both(f) => Some(f.clone()),
 			_ => None,
 		}));
 		self.updated.values().for_each(|r| r.hooks(out));
 	}
 
 	pub(super) fn applies(&self, dir: Dir) -> bool {
-		self.own || self.whole.every && self.whole.get(dir).is_some()
+		self.own
+			|| self.whole.every && self.whole.get(dir).is_some()
+			|| self.converted.values().any(|c| c.get(dir).is_some())
+			|| self.updated.values().any(|u| u.applies(dir))
 	}
 
 	pub(super) fn changes(&self, dir: Dir) -> bool {
@@ -120,19 +125,40 @@ impl Rules {
 			|| self.updated.values().any(|u| u.active(dir))
 	}
 
+	pub(super) fn yield_to(&mut self, own: &Rules) {
+		self.converted.retain(|name, _| {
+			![&own.converted, &own.added, &own.removed]
+				.iter()
+				.any(|m| m.contains_key(name))
+				&& !own.renamed.iter().any(|(old, new)| old == name || new == name)
+		});
+		for (name, nested) in &mut self.updated {
+			if let Some(own) = own.updated.get(name) {
+				nested.yield_to(own);
+			}
+		}
+	}
+
 	fn disown(&mut self) -> Result<()> {
 		ensure!(
 			[&self.whole.up, &self.whole.down]
 				.into_iter()
 				.flatten()
-				.all(|a| matches!(a, Action::Custom(_) | Action::Registry(_)))
+				.all(|a| matches!(a, Action::Custom(_) | Action::Both(_) | Action::Registry(_) | Action::Expr(_)))
 				&& self.added.is_empty()
 				&& self.removed.is_empty()
-				&& self.converted.is_empty()
 				&& self.renamed.is_empty(),
-			"{}: rules for every step can only be `hooked`, `updated` or a type's `custom(...)` or `registry(...)`",
+			"{}: rules for every step can only be `hooked`, `updated`, `converted` with an expression or a type's `custom(...)` or `registry(...)`",
 			self.path
 		);
+		for (name, change) in &self.converted {
+			let given: Vec<_> = [&change.up, &change.down].into_iter().flatten().collect();
+			ensure!(
+				!given.is_empty() && given.iter().all(|a| matches!(a, Action::Expr(_))),
+				"{}: converted({name}) in `every` needs an expression",
+				self.path
+			);
+		}
 		self.own = false;
 		self.whole.every = self.whole.up.is_some() || self.whole.down.is_some();
 		self.updated.values_mut().try_for_each(Rules::disown)
@@ -146,10 +172,11 @@ fn first_name(item: &Item) -> Result<String> {
 	}
 }
 
-fn action(item: &Item, key: &str) -> Result<Option<Action>> {
+fn action(item: &Item, key: &str, fns: &Functions) -> Result<Option<Action>> {
 	let Some((_, v)) = item.args.named_values().find(|(n, _)| n.as_str() == key) else {
 		return Ok(None);
 	};
+	let v = &fns.expand(v)?;
 	Ok(Some(match v {
 		Value::Item(i) if i.name.item.as_str() == "drop" && i.args.is_empty() => Action::Drop,
 		Value::Item(i) if i.name.item.as_str() == "default" && i.args.is_empty() => Action::Default,
@@ -164,20 +191,58 @@ fn action(item: &Item, key: &str) -> Result<Option<Action>> {
 	}))
 }
 
-fn change(item: &Item) -> Result<Change> {
+fn change(item: &Item, name: Option<&str>, fns: &Functions) -> Result<Change> {
+	for (key, _) in item.args.named_values() {
+		ensure!(
+			matches!(key.as_str(), "up" | "down" | "both" | "to"),
+			"unknown argument `{key}`, expected `up`, `down` or `both`"
+		);
+	}
+	let (mut up, mut down) = (action(item, "up", fns)?, action(item, "down", fns)?);
+	if let Some(both) = action(item, "both", fns)? {
+		ensure!(up.is_none() && down.is_none(), "`both` stands instead of `up` and `down`");
+		let both = match both {
+			Action::Custom(f) => Action::Both(f),
+			both => both,
+		};
+		(up, down) = (Some(both.clone()), Some(both));
+	}
+	let inverse = |a: &Option<Action>| {
+		matches!(a, Some(Action::Expr(v)) if functions::word(v) == Some("inverse"))
+	};
+	for (own, other) in [(inverse(&up), 1), (inverse(&down), 0)] {
+		if !own {
+			continue;
+		}
+		let given = if other == 0 { &up } else { &down };
+		let Some(Action::Expr(v)) = given else {
+			bail!("`inverse` needs an expression for the other direction");
+		};
+		let read = match name {
+			Some(name) if !functions::whole(v) => functions::field(name),
+			_ => Value::new_simple_item("self"),
+		};
+		let back = functions::inverse(v, name.unwrap_or_default(), &read)?;
+		*(if other == 0 { &mut down } else { &mut up }) = Some(Action::Expr(back));
+	}
 	Ok(Change {
-		up: action(item, "up")?,
-		down: action(item, "down")?,
+		up,
+		down,
 		every: false,
 	})
 }
 
-fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<Rules> {
+fn parse_rules(
+	item: &Item,
+	path: String,
+	all: &mut BTreeSet<String>,
+	fns: &Functions,
+) -> Result<Rules> {
 	all.insert(path.clone());
 	let mut r = Rules {
 		path: path.clone(),
 		own: true,
-		whole: change(item).with_context(|| path.clone())?,
+		whole: change(item, None, fns).with_context(|| path.clone())?,
 		..Default::default()
 	};
 	for stmt in &item.block.statements {
@@ -188,15 +253,16 @@ fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<
 		let kind = op.name.item.as_str();
 		let key = format!("{path}/{kind}({name})");
 		all.insert(key.clone());
+		let changed = || change(op, Some(&name), fns).with_context(|| key.clone());
 		match kind {
-			"added" => merge_change(r.added.entry(name).or_default(), change(op)?, &key)?,
-			"removed" => merge_change(r.removed.entry(name).or_default(), change(op)?, &key)?,
-			"converted" => merge_change(r.converted.entry(name).or_default(), change(op)?, &key)?,
+			"added" => merge_change(r.added.entry(name.clone()).or_default(), changed()?, &key)?,
+			"removed" => merge_change(r.removed.entry(name.clone()).or_default(), changed()?, &key)?,
+			"converted" => merge_change(r.converted.entry(name.clone()).or_default(), changed()?, &key)?,
 			"hooked" => {
-				let c = change(op)?;
+				let c = change(op, None, fns)?;
 				for a in [&c.up, &c.down].into_iter().flatten() {
 					ensure!(
-						matches!(a, Action::Custom(_)),
+						matches!(a, Action::Custom(_) | Action::Both(_)),
 						"{key}: a hook should be custom(...)"
 					);
 				}
@@ -215,7 +281,7 @@ fn parse_rules(item: &Item, path: String, all: &mut BTreeSet<String>) -> Result<
 			}
 			"updated" => {
 				all.remove(&key);
-				let nested = parse_rules(op, format!("{path}/{name}"), all)?;
+				let nested = parse_rules(op, format!("{path}/{name}"), all, fns)?;
 				match r.updated.get_mut(&name) {
 					Some(existing) => merge_rules(existing, nested)?,
 					None => {
@@ -419,18 +485,23 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 	Ok(out)
 }
 
-pub fn parse_migration(block: &Block) -> Result<Migration> {
+pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 	fn walk(
 		block: &Block,
 		ns: &mut Vec<String>,
 		out: &mut BTreeMap<String, Rules>,
 		all: &mut BTreeSet<String>,
 		registries: &mut BTreeMap<String, RegistryRules>,
+		fns: &Functions,
 	) -> Result<()> {
 		for stmt in &block.statements {
 			let Some(Value::Item(head)) = stmt.items.first() else {
 				bail!("expected `namespace`, `updated` or `registry`");
 			};
+			if head.name.item.as_str() == "fn" {
+				ensure!(ns.is_empty(), "`fn` stands outside of namespaces");
+				continue;
+			}
 			if head.name.item.as_str() == "registry" {
 				ensure!(ns.is_empty(), "`registry` rules stand outside of namespaces");
 				let [name] = head.args.positional() else {
@@ -448,7 +519,7 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 			match head.name.item.as_str() {
 				"namespace" => {
 					ns.push(name);
-					walk(&head.block, ns, out, all, registries)?;
+					walk(&head.block, ns, out, all, registries, fns)?;
 					ns.pop();
 				}
 				"updated" => {
@@ -458,7 +529,7 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 						.cloned()
 						.collect::<Vec<_>>()
 						.join("::");
-					let rules = parse_rules(head, full.clone(), all)?;
+					let rules = parse_rules(head, full.clone(), all, fns)?;
 					match out.get_mut(&full) {
 						Some(existing) => merge_rules(existing, rules)?,
 						None => {
@@ -471,6 +542,14 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 		}
 		Ok(())
 	}
+	let mut fns = shared.clone();
+	for stmt in &block.statements {
+		if let Some((Value::Item(head), chain)) = stmt.items.split_first()
+			&& head.name.item.as_str() == "fn"
+		{
+			fns.define(head, chain)?;
+		}
+	}
 	let mut rules = BTreeMap::new();
 	let mut all = BTreeSet::new();
 	let mut registries = BTreeMap::new();
@@ -480,6 +559,7 @@ pub fn parse_migration(block: &Block) -> Result<Migration> {
 		&mut rules,
 		&mut all,
 		&mut registries,
+		&fns,
 	)?;
 	Ok(Migration {
 		rules,
@@ -504,7 +584,7 @@ fn need(op: &Item, needs: &mut BTreeMap<String, String>) -> Result<()> {
 	Ok(())
 }
 
-pub fn parse_every(block: &Block) -> Result<Migration> {
+pub fn parse_every(block: &Block, shared: &Functions) -> Result<Migration> {
 	let mut needs = BTreeMap::new();
 	let mut rules = block.clone();
 	let mut failed = Ok(());
@@ -518,7 +598,7 @@ pub fn parse_every(block: &Block) -> Result<Migration> {
 		_ => true,
 	});
 	failed?;
-	let mut m = parse_migration(&rules)?;
+	let mut m = parse_migration(&rules, shared)?;
 	m.needs = needs;
 	ensure!(
 		m.registries.is_empty(),

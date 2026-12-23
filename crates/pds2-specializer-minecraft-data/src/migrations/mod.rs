@@ -6,6 +6,7 @@ use pds2_core::definition::{Definition, DefinitionUse, ExtraModule, LowerCtx, Lo
 use pds2_core::generator::layout;
 use pds2_core::generator::rust::DefinitionRustCtx;
 
+mod functions;
 mod lower;
 mod rules;
 mod rust;
@@ -35,11 +36,19 @@ pub struct Version {
 	pub snapshots: Vec<(i32, String)>,
 }
 
+pub struct Every {
+	pub from: usize,
+	pub until: usize,
+	pub migration: Migration,
+}
+
 pub struct MigrationsData {
 	pub versions: Vec<Version>,
 	pub steps: Vec<Option<Migration>>,
-	pub every: Option<Migration>,
+	pub every: Vec<Every>,
 	pub base: BTreeMap<String, String>,
+	pub imports: BTreeMap<String, String>,
+	pub aliases: BTreeMap<String, String>,
 }
 
 impl MigrationsData {
