@@ -47765,7 +47765,10 @@ fn up_v1_8_1_9_metadata_entry(
 		(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(p)) => {
 			let _0 = &p;
 			Ok(
-				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(_0.clone())),
+				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(match _0 {
+					__p0 if __p0 == &"null" => String::from("{\"text\":\"\"}"),
+					_ => _0.clone(),
+				})),
 			)
 		}
 		(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Short(p)) => {

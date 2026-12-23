@@ -27,7 +27,7 @@ metadata(ageable_mob) {
 	converted(baby, up: self < 0, down: match(self) { true => -1; false => 0; });
 };
 metadata(command_block_minecart) {
-	converted(last_output, both: self);
+	converted(last_output, up: match(self) { "null" => "{\"text\":\"\"}"; _ => self; }, down: self);
 };
 metadata(enderman) {
 	converted(carry_state, up: match(bool(self < 0)) { true => varint(self) + 65536; false => varint(self); }, down: custom(legacy_carried_1_8));

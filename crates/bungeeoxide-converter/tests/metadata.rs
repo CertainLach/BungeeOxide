@@ -361,3 +361,13 @@ fn keys_that_meant_something_else_stay_away() {
 		&[],
 	);
 }
+
+#[test]
+fn command_minecarts_without_output_have_an_empty_text() {
+	let mut minecart = object(V8, 10);
+	minecart[20] = 6;
+	minecart.extend([0; 6]);
+	let given: Entries = &[(24, b"\x04\x04null")];
+	let wanted: Entries = &[(12, b"\x04\x0b{\"text\":\"\"}")];
+	check(V8, V9, &minecart, given, wanted);
+}
