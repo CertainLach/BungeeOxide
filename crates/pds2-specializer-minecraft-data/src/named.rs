@@ -307,11 +307,12 @@ impl NamedTypes {
 		let version = release(version)?;
 		let mut encodings = BTreeMap::new();
 		for s in &schema.statements {
+			let alias = s.head().is_some_and(|head| head.block.is_empty());
 			if let Some(name) = defined(s)
-				&& let Some(named) = self.named.iter().find(|n| n.name.as_str() == name)
+				&& (alias || self.named.iter().any(|n| n.name.as_str() == name))
 				&& let Some(encoding) = s.items.last().and_then(plain)
 			{
-				encodings.insert(named.name.clone(), (encoding.to_owned(), true));
+				encodings.insert(Ident::new(name), (encoding.to_owned(), true));
 			}
 		}
 		let mut joined = BTreeSet::new();
@@ -590,6 +591,10 @@ impl NamedTypes {
 		if encoding == name.as_str() {
 			return Ok(());
 		}
+		let alias = encodings
+			.get(&Ident::new(encoding))
+			.map(|(encoding, _)| encoding.clone());
+		let encoding = alias.as_deref().unwrap_or(encoding);
 		ensure!(
 			NUMBERS.contains(&encoding),
 			"{at} is {encoding}, only {} can be {name:?}",
@@ -701,13 +706,14 @@ mod tests {
 	const SCHEMA: &str = r#"
 @!protocol [1]
 
+def(optvarint) => varint;
 def(Slot) => union(Tag: varint) {
 	variant(v0, match: 0);
 	default => container { field(itemId) => varint; field(count) => varint; };
 };
 namespace(play) {
 	namespace(toClient) {
-		def(packet_cooldown) => container { field(item) => varint; };
+		def(packet_cooldown) => container { field(item) => varint; field(shown) => optvarint; };
 		def(packet_recipes) => container {
 			field(items) => array(Count: varint) => option => varint;
 			field(trades) => array(Count: varint) => container { field(input) => varint; };
@@ -718,7 +724,7 @@ namespace(play) {
 	const TYPES: &str = r#"
 type(ItemId) => [
 	"Slot/*/itemId",
-	"play::toClient::packet_cooldown/item",
+	"play::toClient::packet_cooldown/*",
 	"play::toClient::packet_recipes/items/items/value",
 	"play::toClient::packet_recipes/trades/items/input",
 	"HashedSlot/itemId",

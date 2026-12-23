@@ -11,6 +11,8 @@ def(ItemId) {
 }
 => varint;
 
+def(optvarint) => varint;
+
 def(Slot) => union(Tag: varint) {
 	variant(v0, match: 0);
 
@@ -25,6 +27,8 @@ namespace(play) {
 	namespace(toClient) {
 		def(packet_cooldown) => container {
 			field(item) => ItemId;
+
+			field(shown) => ItemId;
 		};
 
 		def(packet_recipes) => container {
