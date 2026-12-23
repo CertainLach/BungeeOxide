@@ -8,6 +8,7 @@ use crate::custom::ids::{BlockEntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1, v1_18};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
+use crate::pds_native::pds_nbt;
 use crate::registry;
 use crate::session::Session;
 
@@ -33,6 +34,8 @@ struct Painting {
 	position: (f64, f64, f64),
 	direction: i32,
 }
+
+const MAX_DIMENSION: usize = 4096;
 
 #[derive(Default)]
 struct World {
@@ -127,7 +130,8 @@ impl World {
 					let Some(Payload::Compound(element)) = d.field("element") else {
 						return None;
 					};
-					Some((name, element.clone()))
+					let size: usize = element.iter().map(pds_nbt::size_of).sum();
+					(size <= MAX_DIMENSION).then(|| (name, element.clone()))
 				})
 				.collect();
 		}
@@ -554,4 +558,33 @@ fn put_registry(codec: &mut Entry, version: V, name: &str) -> Result<()> {
 
 fn chat_text(text: &str) -> String {
 	serde_json::json!({ "text": text }).to_string()
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn dimensions_repeated_in_respawns_are_small() {
+		let element = |name: usize| {
+			vec![
+				Entry::new("min_y", 0i32),
+				Entry::new("height", 256i32),
+				Entry::new("infiniburn", "a".repeat(name)),
+			]
+		};
+		let named = |name: &str, size| {
+			vec![
+				Entry::new("name", name),
+				Entry::new("element", element(size)),
+			]
+		};
+		let list = ListItems::Compound(vec![named("small", 100), named("large", MAX_DIMENSION)]);
+		let types = vec![Entry::new("value", List::new(list))];
+		let codec = vec![Entry::new("minecraft:dimension_type", types)];
+		let mut world = World::default();
+		world.track_codec(&Entry::new("", codec));
+		assert!(world.dimension("small").is_some());
+		assert!(world.dimension("large").is_none());
+	}
 }
