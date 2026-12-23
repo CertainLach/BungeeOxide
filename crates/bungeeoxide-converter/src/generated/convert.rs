@@ -129677,16 +129677,16 @@ pub fn up_v1_14_4_1_15_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_14_4, Version::V1_15, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -131417,16 +131417,16 @@ pub fn down_v1_14_4_1_15_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_15, Version::V1_14_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -136447,16 +136447,16 @@ pub fn up_v1_15_2_1_16_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_15_2, Version::V1_16, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -139108,16 +139108,16 @@ pub fn down_v1_15_2_1_16_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16, Version::V1_15_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -143088,16 +143088,16 @@ pub fn up_v1_16_1_1_16_2_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_1, Version::V1_16_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -145009,16 +145009,16 @@ pub fn down_v1_16_1_1_16_2_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_2, Version::V1_16_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -147153,16 +147153,16 @@ pub fn up_v1_16_2_1_17_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_2, Version::V1_17, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -149620,16 +149620,16 @@ pub fn down_v1_16_2_1_17_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_17, Version::V1_16_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -154370,16 +154370,16 @@ pub fn up_v1_17_1_1_18_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_17_1, Version::V1_18, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -156126,16 +156126,16 @@ pub fn down_v1_17_1_1_18_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_18, Version::V1_17_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -160516,16 +160516,16 @@ pub fn up_v1_18_2_1_19_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_18_2, Version::V1_19, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -162780,16 +162780,16 @@ pub fn down_v1_18_2_1_19_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19, Version::V1_18_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -168655,16 +168655,16 @@ pub fn up_v1_19_2_1_19_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_2, Version::V1_19_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -171583,16 +171583,16 @@ pub fn down_v1_19_2_1_19_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_3, Version::V1_19_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -174687,16 +174687,16 @@ pub fn up_v1_19_3_1_19_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_3, Version::V1_19_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -177499,16 +177499,16 @@ pub fn down_v1_19_3_1_19_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_4, Version::V1_19_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -180505,16 +180505,16 @@ pub fn up_v1_19_4_1_20_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_4, Version::V1_20, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -182928,16 +182928,16 @@ pub fn down_v1_19_4_1_20_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20, Version::V1_19_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -191007,16 +191007,16 @@ pub fn up_v1_20_2_1_20_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_2, Version::V1_20_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -195213,16 +195213,16 @@ pub fn down_v1_20_2_1_20_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_3, Version::V1_20_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -199699,16 +199699,16 @@ pub fn up_v1_20_3_1_20_5_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_3, Version::V1_20_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -203345,16 +203345,16 @@ pub fn down_v1_20_3_1_20_5_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_5, Version::V1_20_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -207002,16 +207002,16 @@ pub fn up_v1_20_5_1_21_1_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_5, Version::V1_21_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -211192,16 +211192,16 @@ pub fn down_v1_20_5_1_21_1_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_1, Version::V1_20_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -215324,16 +215324,16 @@ pub fn up_v1_21_1_1_21_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_1, Version::V1_21_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -219743,16 +219743,16 @@ pub fn down_v1_21_1_1_21_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_3, Version::V1_21_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -224567,16 +224567,16 @@ pub fn up_v1_21_3_1_21_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_3, Version::V1_21_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -229246,16 +229246,16 @@ pub fn down_v1_21_3_1_21_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_4, Version::V1_21_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -235383,16 +235383,16 @@ pub fn up_v1_21_4_1_21_5_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_4, Version::V1_21_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -240805,16 +240805,16 @@ pub fn down_v1_21_4_1_21_5_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_5, Version::V1_21_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -245495,16 +245495,16 @@ pub fn up_v1_21_5_1_21_6_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_5, Version::V1_21_6, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -252322,16 +252322,16 @@ pub fn down_v1_21_5_1_21_6_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_6, Version::V1_21_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -258465,16 +258465,16 @@ pub fn up_v1_21_6_1_21_8_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_6, Version::V1_21_8, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -261671,16 +261671,16 @@ pub fn down_v1_21_6_1_21_8_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_8, Version::V1_21_6, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -265400,16 +265400,16 @@ pub fn up_v1_21_8_1_21_9_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_8, Version::V1_21_9, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -272017,16 +272017,16 @@ pub fn down_v1_21_8_1_21_9_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_9, Version::V1_21_8, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -278364,16 +278364,16 @@ pub fn up_v1_21_9_1_21_11_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_9, Version::V1_21_11, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -283738,16 +283738,16 @@ pub fn down_v1_21_9_1_21_11_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_11, Version::V1_21_9, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -289791,16 +289791,16 @@ pub fn up_v1_21_11_26_1_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_11, Version::V26_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -296451,16 +296451,16 @@ pub fn down_v1_21_11_26_1_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_1, Version::V1_21_11, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -302929,16 +302929,16 @@ pub fn up_v26_1_26_2_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_1, Version::V26_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -310006,16 +310006,16 @@ pub fn down_v26_1_26_2_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_2, Version::V26_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -317673,16 +317673,16 @@ pub fn up_v26_2_26_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_2, Version::V26_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -324867,16 +324867,16 @@ pub fn down_v26_2_26_3_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_3, Version::V26_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -332213,16 +332213,16 @@ pub fn up_v26_3_26_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_3, Version::V26_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }
@@ -340171,16 +340171,16 @@ pub fn down_v26_3_26_4_play_toClient_packet_statistics_items(
 		8_i32 => _0.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
+	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_4, Version::V26_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
-		value,
 		..
 	} = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 			category_id,
 			statistic_id: __f_statisticId,
-			value,
+			value: __f_value,
 		},
 	)
 }

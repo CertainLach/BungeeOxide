@@ -1,0 +1,11 @@
+namespace(play) {
+	namespace(toClient) {
+		updated(packet) {
+			updated(statistics) {
+				updated(items) {
+					converted(value, both: custom(own_statistic_value));
+				};
+			};
+		};
+	};
+};

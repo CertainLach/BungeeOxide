@@ -747,6 +747,7 @@ package(convert) {
 
 		version(v1_15, name: "1.15") {
 			include("migrations/1.14.4-1.15.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_15_1, name: "1.15.1") {
@@ -759,6 +760,7 @@ package(convert) {
 
 		version(v1_16, name: "1.16") {
 			include("migrations/1.15.2-1.16.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_16_1, name: "1.16.1") {
@@ -767,10 +769,12 @@ package(convert) {
 
 		version(v1_16_2, name: "1.16.2") {
 			include("migrations/1.16.1-1.16.2.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_17, name: "1.17") {
 			include("migrations/1.16.2-1.17.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_17_1, name: "1.17.1") {
@@ -779,6 +783,7 @@ package(convert) {
 
 		version(v1_18, name: "1.18") {
 			include("migrations/1.17.1-1.18.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_18_2, name: "1.18.2") {
@@ -787,6 +792,7 @@ package(convert) {
 
 		version(v1_19, name: "1.19") {
 			include("migrations/1.18.2-1.19.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_19_2, name: "1.19.2") {
@@ -795,14 +801,17 @@ package(convert) {
 
 		version(v1_19_3, name: "1.19.3") {
 			include("migrations/1.19.2-1.19.3.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_19_4, name: "1.19.4") {
 			include("migrations/1.19.3-1.19.4.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_20, name: "1.20") {
 			include("migrations/1.19.4-1.20.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_20_2, name: "1.20.2") {
@@ -811,58 +820,72 @@ package(convert) {
 
 		version(v1_20_3, name: "1.20.3") {
 			include("migrations/1.20.2-1.20.3.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_20_5, name: "1.20.5") {
 			include("migrations/1.20.3-1.20.5.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_1, name: "1.21.1") {
 			include("migrations/1.20.5-1.21.1.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_3, name: "1.21.3") {
 			include("migrations/1.21.1-1.21.3.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_4, name: "1.21.4") {
 			include("migrations/1.21.3-1.21.4.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_5, name: "1.21.5") {
 			include("migrations/1.21.4-1.21.5.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_6, name: "1.21.6") {
 			include("migrations/1.21.5-1.21.6.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_8, name: "1.21.8") {
 			include("migrations/1.21.6-1.21.8.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_9, name: "1.21.9") {
 			include("migrations/1.21.8-1.21.9.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v1_21_11, name: "1.21.11") {
 			include("migrations/1.21.9-1.21.11.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v26_1, name: "26.1") {
 			include("migrations/1.21.11-26.1.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v26_2, name: "26.2") {
 			include("migrations/26.1-26.2.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v26_3, name: "26.3") {
 			include("migrations/26.2-26.3.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v26_4, name: "26.4") {
 			include("migrations/26.3-26.4.pds");
+			include("migrations/statistics.pds");
 		};
 
 		version(v26_4_1, name: "26.4.1") {
