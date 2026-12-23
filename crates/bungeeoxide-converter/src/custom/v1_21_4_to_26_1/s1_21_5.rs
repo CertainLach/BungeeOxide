@@ -7,7 +7,7 @@ use super::{hash, text, world};
 use crate::Session;
 use crate::custom::ids::{BlockState, EffectId, EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version, v1_21_4 as a, v1_21_5 as b};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::{Error, Result, unconvertible};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload, Tag};
 use std::collections::HashMap;
 
@@ -48,7 +48,13 @@ pub fn late_slot_up_1_21_5(v: a::slot::Ty, _cx: &mut Session) -> Result<b::slot:
 }
 
 #[derive(Default)]
-struct Sent(HashMap<Vec<u8>, b::slot_default::Ty>);
+struct Sent {
+	slots: HashMap<Vec<u8>, b::slot_default::Ty>,
+	bytes: usize,
+}
+
+const SENT_SLOTS: usize = 4096;
+const SENT_BYTES: usize = 1 << 23;
 
 pub fn late_slot_down_1_21_4(v: b::slot::Ty, cx: &mut Session) -> Result<a::slot::Ty> {
 	let down = slot_down(v.clone())?;
@@ -57,11 +63,12 @@ pub fn late_slot_down_1_21_4(v: b::slot::Ty, cx: &mut Session) -> Result<a::slot
 			return Ok(down);
 		}
 		let key = encode(d, a::slot_default::serialize)?;
-		let sent = &mut cx.state::<Sent>().0;
-		if sent.len() >= 4096 {
-			sent.clear();
+		let sent = cx.state::<Sent>();
+		if sent.slots.len() >= SENT_SLOTS || sent.bytes + key.len() > SENT_BYTES {
+			*sent = Sent::default();
 		}
-		sent.insert(key, original);
+		sent.bytes += key.len();
+		sent.slots.insert(key, original);
 	}
 	Ok(down)
 }
@@ -779,7 +786,7 @@ pub fn late_open_window_up_1_21_5(
 	cx: &mut Session,
 ) -> Result<b::play_to_client_packet_open_window::Ty> {
 	v.window_title = text::up(v.window_title);
-	cx.state::<Inventory>().windows.remove(&v.window_id);
+	cx.state::<Inventory>().open = (v.window_id, Vec::new());
 	Ok(v)
 }
 
@@ -835,8 +842,38 @@ pub fn late_chat_target_down_1_21_4(
 
 #[derive(Default)]
 struct Inventory {
-	windows: HashMap<i32, Vec<a::slot::Ty>>,
+	player: Vec<a::slot::Ty>,
+	open: (i32, Vec<a::slot::Ty>),
 	cursor: Option<a::slot::Ty>,
+}
+
+const CLICKED_SLOTS: usize = 128;
+
+impl Inventory {
+	fn window(&self, id: i32) -> &[a::slot::Ty] {
+		match id {
+			0 => &self.player,
+			id if id == self.open.0 => &self.open.1,
+			_ => &[],
+		}
+	}
+
+	fn window_mut(&mut self, id: i32) -> &mut Vec<a::slot::Ty> {
+		if id == 0 {
+			return &mut self.player;
+		}
+		if id != self.open.0 {
+			self.open = (id, Vec::new());
+		}
+		&mut self.open.1
+	}
+}
+
+fn check_click(changed: usize) -> Result<()> {
+	match changed <= CLICKED_SLOTS {
+		true => Ok(()),
+		false => unconvertible(format!("a click that changes {changed} slots")),
+	}
 }
 
 fn player_slot(index: i32) -> Option<usize> {
@@ -859,7 +896,10 @@ fn track(cx: &mut Session, window: i32, slot: i32, item: a::slot::Ty) {
 	let Ok(slot) = usize::try_from(slot) else {
 		return;
 	};
-	let slots = inv.windows.entry(window).or_default();
+	let slots = inv.window_mut(window);
+	if slot >= slots.len().max(CLICKED_SLOTS) {
+		return;
+	}
 	if slots.len() <= slot {
 		slots.resize(slot + 1, a::slot::Ty::V0);
 	}
@@ -871,7 +911,7 @@ pub fn late_window_items_up_1_21_5(
 	cx: &mut Session,
 ) -> Result<Vec<b::slot::Ty>> {
 	let inv = cx.state::<Inventory>();
-	inv.windows.insert(p.window_id, p.items.clone());
+	*inv.window_mut(p.window_id) = p.items.clone();
 	inv.cursor = Some(p.carried_item.clone());
 	slots_up(p.items.clone())
 }
@@ -933,18 +973,15 @@ fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::T
 		.map(|c| b::slot_component_type::virtual_tag(&c.r#type))
 		.collect();
 	wanted.sort();
-	let window_slots = inv.windows.get(&window);
+	let window_slots = inv.window(window);
 	let mut candidates: Vec<&a::slot::Ty> = Vec::new();
-	if let Some(s) = window_slots
-		.and_then(|w| w.get(slot.max(0) as usize))
-		.filter(|_| slot >= 0)
-	{
+	if let Some(s) = usize::try_from(slot).ok().and_then(|s| window_slots.get(s)) {
 		candidates.push(s);
 	}
 	candidates.extend(inv.cursor.iter());
-	candidates.extend(window_slots.into_iter().flatten());
+	candidates.extend(window_slots);
 	if window != 0 {
-		candidates.extend(inv.windows.get(&0).into_iter().flatten());
+		candidates.extend(&inv.player);
 	}
 	let same: Vec<&a::slot::Ty> = candidates
 		.into_iter()
@@ -971,6 +1008,7 @@ pub fn late_window_click_down_1_21_4(
 	p: b::play_to_server_packet_window_click::Ty,
 	cx: &mut Session,
 ) -> Result<a::play_to_server_packet_window_click::Ty> {
+	check_click(p.changed_slots.len())?;
 	let inv = cx.state::<Inventory>();
 	let changed: Vec<(i16, a::slot::Ty)> = p
 		.changed_slots
@@ -1305,7 +1343,7 @@ fn hashed(s: &a::slot::Ty, cx: &mut Session) -> Result<Option<b::hashed_slot::Ty
 		return Ok(None);
 	};
 	let key = encode(d, a::slot_default::serialize)?;
-	let slot = match cx.state::<Sent>().0.get(&key) {
+	let slot = match cx.state::<Sent>().slots.get(&key) {
 		Some(original) => b::slot::Ty::Default(*count, original.clone()),
 		None => slot_up(s.clone())?,
 	};
@@ -1316,6 +1354,7 @@ pub fn late_window_click_up_1_21_5(
 	p: a::play_to_server_packet_window_click::Ty,
 	cx: &mut Session,
 ) -> Result<b::play_to_server_packet_window_click::Ty> {
+	check_click(p.changed_slots.len())?;
 	let mut changed_slots = Vec::with_capacity(p.changed_slots.len());
 	for c in &p.changed_slots {
 		changed_slots.push(
@@ -1724,4 +1763,90 @@ pub fn late_tile_entity_down_1_21_4(
 	_cx: &mut Session,
 ) -> Result<Option<bungeeoxide_nbt::Tag>> {
 	Ok(block_entity_down(v.nbt_data.clone()))
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	fn stone(count: i32) -> a::slot::Ty {
+		a::slot::Ty::Default(
+			count,
+			a::slot_default::Ty {
+				item_id: ItemId(1),
+				components: vec![],
+				remove_components: vec![],
+			},
+		)
+	}
+
+	#[test]
+	fn only_the_player_and_the_open_window_are_tracked() {
+		let mut cx = Session::new();
+		track(&mut cx, 0, 36, stone(1));
+		for window in 1..1000 {
+			track(&mut cx, window, i16::MAX as i32, stone(1));
+			track(&mut cx, window, 5, stone(window));
+		}
+		let inv = cx.state::<Inventory>();
+		assert_eq!(
+			(inv.player.len(), inv.open.0, inv.open.1.len()),
+			(37, 999, 6)
+		);
+		assert_eq!(inv.window(999)[5], stone(999));
+		assert!(inv.window(998).is_empty());
+		*inv.window_mut(7) = vec![a::slot::Ty::V0; 200];
+		track(&mut cx, 7, 199, stone(2));
+		track(&mut cx, 7, 200, stone(2));
+		let inv = cx.state::<Inventory>();
+		assert_eq!((inv.window(7).len(), &inv.window(7)[199]), (200, &stone(2)));
+	}
+
+	#[test]
+	fn clicks_change_no_more_slots_than_vanilla_sends() {
+		let click = |changed: i16| b::play_to_server_packet_window_click::Ty {
+			window_id: 0,
+			state_id: 0,
+			slot: 0,
+			mouse_button: 0,
+			mode: 0,
+			changed_slots: (0..changed)
+				.map(
+					|location| b::play_to_server_packet_window_click_changed_slots_items::Ty {
+						location,
+						item: None,
+					},
+				)
+				.collect(),
+			cursor_item: None,
+		};
+		let mut cx = Session::new();
+		assert!(late_window_click_down_1_21_4(click(128), &mut cx).is_ok());
+		assert!(late_window_click_down_1_21_4(click(129), &mut cx).is_err());
+	}
+
+	#[test]
+	fn items_sent_to_old_clients_are_not_kept_without_limit() {
+		let named = |name: String| {
+			let name = b::slot_component::Ty::ItemModel(name);
+			let item = b::slot_default::Ty {
+				item_id: ItemId(1),
+				components: vec![name],
+				remove_components: vec![],
+			};
+			b::slot::Ty::Default(1, item)
+		};
+		let mut cx = Session::new();
+		let mut kept = |name| {
+			late_slot_down_1_21_4(named(name), &mut cx).unwrap();
+			let sent = cx.state::<Sent>();
+			(sent.slots.len(), sent.bytes)
+		};
+		let counts = (0..=SENT_SLOTS).map(|n| kept(n.to_string()).0);
+		assert_eq!(counts.max(), Some(SENT_SLOTS));
+		let name = |n: usize| format!("{n}{}", "a".repeat(30_000));
+		let bytes = (0..2 * SENT_BYTES / 30_000).map(|n| kept(name(n)).1);
+		let most = bytes.max().unwrap();
+		assert!((SENT_BYTES - 60_000..=SENT_BYTES).contains(&most), "{most}");
+	}
 }
