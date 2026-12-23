@@ -33,6 +33,7 @@ struct Painting {
 	direction: i32,
 }
 
+const BIOMES: &str = "minecraft:worldgen/biome";
 const MAX_DIMENSION: usize = 4096;
 
 #[derive(Default)]
@@ -525,6 +526,36 @@ fn registry_entries<'a>(codec: &'a mut Entry, name: &str) -> Option<&'a mut Vec<
 		.as_compound_mut()?
 		.compound_mut(name)?
 		.compounds_mut("value")
+}
+
+fn restore_biome_fields(codec: &mut Entry, version: V, fields: &[(&str, Payload)]) {
+	let mut vanilla = Entry::new(
+		"",
+		registry::synced::codec(version).unwrap_or(Payload::Compound(Vec::new())),
+	);
+	let known: HashMap<&str, &[Entry]> = registry_entries(&mut vanilla, BIOMES)
+		.into_iter()
+		.flatten()
+		.filter_map(|b| {
+			let name = b.field("name").and_then(Payload::as_str)?;
+			Some((name, b.field("element")?.as_compound()?.as_slice()))
+		})
+		.collect();
+	for b in registry_entries(codec, BIOMES).into_iter().flatten() {
+		let old = b
+			.field("name")
+			.and_then(Payload::as_str)
+			.and_then(|name| known.get(name).copied());
+		let Some(element) = b.compound_mut("element") else {
+			continue;
+		};
+		for (name, default) in fields {
+			if element.field(name).is_none() {
+				let value = old.and_then(|o| o.field(name)).unwrap_or(default);
+				element.put(name, value.clone());
+			}
+		}
+	}
 }
 
 fn put_registry(codec: &mut Entry, version: V, name: &str) -> Result<()> {

@@ -1462,7 +1462,8 @@ mod chain {
 
 mod padded_chunks {
 	use super::*;
-	use bungeeoxide_converter::generated::convert::{v1_8, v1_12_2, v1_18_2, v1_19_2};
+	use bungeeoxide_converter::generated::convert::{v1_8, v1_12_2, v1_16_2, v1_18_2, v1_19_2};
+	use bungeeoxide_nbt::{CompoundExt, List, ListItems};
 
 	fn login() -> Vec<u8> {
 		let login =
@@ -1511,6 +1512,84 @@ mod padded_chunks {
 			&mut cx,
 		)
 		.unwrap()
+	}
+
+	#[test]
+	fn older_clients_get_every_biome_field_they_require() {
+		fn check(login: &Entry, required: &[&str], absent: &[&str]) {
+			let Payload::Compound(root) = &login.value else {
+				panic!()
+			};
+			let Some(Payload::Compound(biomes)) = root.field("minecraft:worldgen/biome") else {
+				panic!()
+			};
+			let Some(Payload::List(List {
+				items: ListItems::Compound(biomes),
+				..
+			})) = biomes.field("value")
+			else {
+				panic!()
+			};
+			for b in biomes {
+				let Some(Payload::Compound(element)) = b.field("element") else {
+					panic!()
+				};
+				let category = element.field("category").and_then(Payload::as_str);
+				assert!(!absent.iter().any(|a| category == Some(*a)), "{b:?}");
+				for name in required {
+					assert!(element.field(name).is_some(), "{name} in {b:?}");
+				}
+				if b.field("name").and_then(Payload::as_str) == Some("minecraft:ocean") {
+					assert_eq!(
+						element.field("category").and_then(Payload::as_str),
+						Some("ocean")
+					);
+					if required.contains(&"depth") {
+						assert_eq!(element.field("depth"), Some(&Payload::Float(-1.0)));
+					}
+				}
+			}
+		}
+		let down = |to| {
+			convert(
+				Root::PlayToClient,
+				Version::V1_19_2,
+				to,
+				&login(),
+				&mut Session::new(),
+			)
+			.unwrap()
+			.remove(0)
+		};
+		let bytes = down(Version::V1_18_2);
+		let v1_18_2::play_to_client_packet::Ty::Login(l) = decode(&bytes, |input| {
+			v1_18_2::play_to_client_packet::deserialize(input)
+		}) else {
+			panic!()
+		};
+		check(&l.dimension_codec, &["category"], &[]);
+		let bytes = down(Version::V1_17_1);
+		let v1_17_1::play_to_client_packet::Ty::Login(l) = decode(&bytes, |input| {
+			v1_17_1::play_to_client_packet::deserialize(input)
+		}) else {
+			panic!()
+		};
+		check(
+			&l.dimension_codec,
+			&["category", "depth", "scale"],
+			&["mountain"],
+		);
+		let bytes = down(Version::V1_16_2);
+		let v1_16_2::play_to_client_packet::Ty::Login(l) = decode(&bytes, |input| {
+			v1_16_2::play_to_client_packet::deserialize(input)
+		}) else {
+			panic!()
+		};
+		check(
+			&l.dimension_codec,
+			&["category", "depth", "scale"],
+			&["mountain", "underground"],
+		);
 	}
 
 	#[test]

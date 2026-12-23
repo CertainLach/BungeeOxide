@@ -105,6 +105,30 @@ pub fn caves_simulation_distance_1_18(
 	Ok(src.view_distance)
 }
 
+pub fn caves_biomes_down_1_17_1(
+	codec: &mut Entry,
+	_from: V,
+	to: V,
+	_cx: &mut Session,
+) -> Result<()> {
+	restore_biome_fields(
+		codec,
+		to,
+		&[
+			("depth", Payload::Float(0.125)),
+			("scale", Payload::Float(0.05)),
+		],
+	);
+	for b in registry_entries(codec, BIOMES).into_iter().flatten() {
+		if let Some(element) = b.compound_mut("element") {
+			if element.field("category").and_then(Payload::as_str) == Some("mountain") {
+				element.put("category", Payload::String("extreme_hills".into()));
+			}
+		}
+	}
+	Ok(())
+}
+
 pub fn caves_respawn_1_18(
 	v: v1_17_1::play_to_client_packet_respawn::Ty,
 	cx: &mut Session,

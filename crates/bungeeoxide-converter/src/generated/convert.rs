@@ -123364,6 +123364,12 @@ pub fn down_v1_17_1_1_18_v1_17_play_toClient_packet_login_2498(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_17::play::to_client::PacketLogin> {
 	let mut v = v;
+	crate::custom::caves_biomes_down_1_17_1(
+		&mut v.dimension_codec,
+		Version::V1_18,
+		Version::V1_17_1,
+		cx,
+	)?;
 	crate::custom::caves_track_dimension(&mut v.dimension, Version::V1_18, Version::V1_17_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketLogin {
 		entity_id,

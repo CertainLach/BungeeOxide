@@ -101,6 +101,18 @@ fn codec_down(mut codec: Entry) -> Entry {
 			strip_height(e);
 		}
 	}
+	let biomes = codec
+		.value
+		.as_compound_mut()
+		.and_then(|c| c.compound_mut("minecraft:worldgen/biome"))
+		.and_then(|c| c.compounds_mut("value"));
+	for b in biomes.into_iter().flatten() {
+		if let Some(e) = b.compound_mut("element") {
+			if e.field("category").and_then(P::as_str) == Some("underground") {
+				e.put("category", P::String("none".into()));
+			}
+		}
+	}
 	codec
 }
 

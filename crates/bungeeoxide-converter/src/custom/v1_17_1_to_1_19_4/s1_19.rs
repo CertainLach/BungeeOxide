@@ -490,6 +490,11 @@ pub fn caves_codec_down_1_18_2(
 	if let Payload::Compound(root) = &mut codec.value {
 		root.retain(|e| e.name != "minecraft:chat_type");
 	}
+	restore_biome_fields(
+		&mut codec,
+		V::V1_18_2,
+		&[("category", Payload::String("none".into()))],
+	);
 	Ok(codec)
 }
 

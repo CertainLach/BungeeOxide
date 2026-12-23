@@ -13,6 +13,7 @@ namespace(play) {
 
 		updated(packet_login) {
 			added(simulationDistance, up: custom(caves_simulation_distance_1_18));
+			hooked(dimensionCodec, down: custom(caves_biomes_down_1_17_1));
 			hooked(dimension, down: custom(caves_track_dimension));
 		};
 
