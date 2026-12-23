@@ -142,6 +142,27 @@ registry(sound_event) {
 	renamed("music.overworld.jungle_and_forest", to: "music.overworld.jungle");
 };
 
+registry(game_event) {
+	added(resonate_1, down: drop);
+	added(resonate_10, down: drop);
+	added(resonate_11, down: drop);
+	added(resonate_12, down: drop);
+	added(resonate_13, down: drop);
+	added(resonate_14, down: drop);
+	added(resonate_15, down: drop);
+	added(resonate_2, down: drop);
+	added(resonate_3, down: drop);
+	added(resonate_4, down: drop);
+	added(resonate_5, down: drop);
+	added(resonate_6, down: drop);
+	added(resonate_7, down: drop);
+	added(resonate_8, down: drop);
+	added(resonate_9, down: drop);
+	removed(dispense_fail, up: drop);
+	removed(piston_contract, up: drop);
+	removed(piston_extend, up: drop);
+};
+
 registry(block) {
 	added(calibrated_sculk_sensor, down: sculk_sensor);
 	added(pitcher_crop, down: wheat);

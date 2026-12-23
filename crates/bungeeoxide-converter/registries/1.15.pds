@@ -3998,6 +3998,55 @@ registry("worldgen/biome") => [
 	bamboo_jungle_hills,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
+tags(block) => (
+	bamboo_plantable_on: (
+		added: [dirt, grass_block, podzol, coarse_dirt, mycelium],
+		removed: ["#dirt_like"],
+	),
+	bee_growables: ["#crops", sweet_berry_bush],
+	beehives: [bee_nest, beehive],
+	crops: [beetroots, carrots, potatoes, wheat, melon_stem, pumpkin_stem],
+	dirt_like: drop,
+	flowers: ["#small_flowers", "#tall_flowers"],
+	portals: [nether_portal, end_portal, end_gateway],
+	shulker_boxes: [
+		shulker_box,
+		black_shulker_box,
+		blue_shulker_box,
+		brown_shulker_box,
+		cyan_shulker_box,
+		gray_shulker_box,
+		green_shulker_box,
+		light_blue_shulker_box,
+		light_gray_shulker_box,
+		lime_shulker_box,
+		magenta_shulker_box,
+		orange_shulker_box,
+		pink_shulker_box,
+		purple_shulker_box,
+		red_shulker_box,
+		white_shulker_box,
+		yellow_shulker_box,
+	],
+	tall_flowers: [sunflower, lilac, peony, rose_bush],
+);
+
+tags(item) => (
+	flowers: ["#small_flowers", "#tall_flowers"],
+	lectern_books: [written_book, writable_book],
+	tall_flowers: [sunflower, lilac, peony, rose_bush],
+);
+
+tags(entity_type) => (arrows: [arrow, spectral_arrow], beehive_inhabitors: [bee]);
+
 registry(entity_type, keys: true) => (
 	bee: (extends: ageable_mob, flags: byte, remaining_anger_time: int),
 	enderman: (extends: mob, carry_state: optional_block_state, creepy: boolean, stared_at: boolean),

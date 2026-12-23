@@ -3962,6 +3962,14 @@ registry("worldgen/biome") => [
 	bamboo_jungle_hills,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
 registry(entity_type, keys: true) => (
 	abstract_villager: (extends: ageable_mob, unhappy_counter: int),
 	villager: (extends: abstract_villager, villager_data: villager_data),

@@ -1,7 +1,7 @@
 mcdata := "../../target/minecraft-data"
 languages := "../../target/minecraft-languages"
 pds2 := "pds2"
-mojang := "../../target/mojang"
+mojang := "../../target/e2e"
 proofs := "../../target/proofs"
 crates := "../../minecraft"
 split := "--crates bungeeoxide-minecraft --crate-prelude crate-prelude.rs --crate-dependency bungeeoxide-pds-natives --crate-dependency pds-bytes-runtime --crate-dependency thiserror --crate-dependency phf --module convert=src/generated/convert.rs"
@@ -65,6 +65,10 @@ synced-registries datapack version *flags:
 entity-keys:
 	nix shell nixpkgs#jdk25 --command deno run --no-lock --allow-net=piston-meta.mojang.com,piston-data.mojang.com,launcher.mojang.com \
 		--allow-read=registries,data,{{mojang}},../../scripts --allow-write=registries,{{mojang}} --allow-run=java ../../scripts/entity-keys.ts {{mojang}} registries data/aliases.tsv
+
+vanilla-tags *versions:
+	deno run --no-lock --allow-net=jsr.io,piston-meta.mojang.com,piston-data.mojang.com,launcher.mojang.com --allow-read={{mojang}},registries --allow-write={{mojang}},registries \
+		../../scripts/vanilla-tags.ts {{mojang}} registries {{versions}}
 
 names:
 	{{pds2}} minecraft-data name names.pds pds/*.pds

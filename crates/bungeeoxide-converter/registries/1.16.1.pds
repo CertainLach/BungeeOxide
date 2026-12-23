@@ -4605,6 +4605,14 @@ registry("worldgen/biome") => [
 	basalt_deltas,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
 registry(dimension_type) => (
 	overworld: (
 		piglin_safe: false,

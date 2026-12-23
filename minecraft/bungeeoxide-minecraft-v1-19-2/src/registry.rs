@@ -145,6 +145,31 @@ pub use ::bungeeoxide_minecraft_v1_19::registry::ENCHANTMENT;
 
 pub use ::bungeeoxide_minecraft_v1_19::registry::BLOCK_ENTITY_TYPE;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::FLUID;
+
+pub static GAME_EVENT: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
+	names: &[
+		1159, 1160, 1162, 1163, 1165, 1166, 1167, 1173, 1174, 1454, 1455, 1714, 1735, 1761, 1772,
+		2862, 2864, 2868, 2872, 2873, 2874, 2876, 2889, 2982, 3003, 3004, 3212, 3263, 3418, 3419,
+		3430, 3431, 3546, 4038, 4221, 4222, 4382, 4394, 4396, 4655, 4676, 4690, 4818, 4863, 4988,
+		5012,
+	],
+	ids: &[
+		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+		25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
+	],
+};
+
+pub use ::bungeeoxide_minecraft_v1_19::registry::BANNER_PATTERN;
+
+pub use ::bungeeoxide_minecraft_v1_19::registry::CAT_VARIANT;
+
+pub use ::bungeeoxide_minecraft_v1_19::registry::FROG_VARIANT;
+
+pub use ::bungeeoxide_minecraft_v1_19::registry::INSTRUMENT;
+
+pub use ::bungeeoxide_minecraft_v1_19::registry::PAINTING_VARIANT;
+
 pub static CHAT_TYPE_CHAT: Nbt = Nbt::Compound(&[
 	("chat", Nbt::Compound(&[
 		("translation_key", Nbt::String("chat.type.text")),
@@ -243,7 +268,7 @@ pub static CHAT_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 ];
 
 pub static CHAT_TYPE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
-	names: &[1339, 4572, 3831, 3832, 4932, 4933, 1756],
+	names: &[1352, 4643, 3879, 3880, 5009, 5010, 1777],
 	ids: &[0, 6, 2, 3, 1, 4, 5],
 };
 

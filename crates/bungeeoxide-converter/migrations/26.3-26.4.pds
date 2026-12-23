@@ -355,3 +355,8 @@ registry(block) {
 };
 
 updated(ChunkBiomes, up: custom(late_biomes_up_26_4), down: custom(late_biomes_down_26_3));
+
+registry(fluid) {
+	removed(flowing_water, up: water);
+	removed(flowing_lava, up: lava);
+};

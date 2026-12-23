@@ -4533,6 +4533,22 @@ registry(enchantment) => [
 	vanishing_curse,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
+tags(block) => (
+	base_stone_nether: [netherrack, basalt, blackstone],
+	base_stone_overworld: [stone, granite, diorite, andesite],
+	mushroom_grow_block: [mycelium, podzol, crimson_nylium, warped_nylium],
+);
+
+tags(item) => (furnace_materials: drop, stone_crafting_materials: [cobblestone, blackstone]);
+
 registry(entity_type, keys: true) => (
 	abstract_piglin: (extends: mob, immune_to_zombification: boolean),
 	piglin: (

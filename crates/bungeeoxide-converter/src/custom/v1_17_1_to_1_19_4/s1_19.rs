@@ -365,7 +365,7 @@ pub fn caves_block_change_1_19(
 }
 
 pub fn caves_block_change_acknowledged_1_19(
-	_p: v1_18_2::play_to_client_packet_multi_block_change::Ty,
+	_p: &v1_18_2::play_to_client_packet_multi_block_change::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client19>> {
 	Ok(acknowledge(cx, vec![], true))

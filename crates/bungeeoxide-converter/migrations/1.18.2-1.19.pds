@@ -322,6 +322,42 @@ registry(enchantment) {
 	added(swift_sneak, down: drop);
 };
 
+registry(game_event) {
+	added(block_activate, down: drop);
+	added(block_deactivate, down: drop);
+	added(drink, down: drop);
+	added(elytra_glide, down: drop);
+	added(entity_damage, down: drop);
+	added(entity_die, down: drop);
+	added(entity_interact, down: drop);
+	added(entity_roar, down: drop);
+	added(entity_shake, down: drop);
+	added(instrument_play, down: drop);
+	added(item_interact_finish, down: drop);
+	added(item_interact_start, down: drop);
+	added(note_block_play, down: drop);
+	added(sculk_sensor_tendrils_clicking, down: drop);
+	added(shriek, down: drop);
+	added(teleport, down: drop);
+	removed(block_press, up: drop);
+	removed(block_switch, up: drop);
+	removed(block_unpress, up: drop);
+	removed(block_unswitch, up: drop);
+	removed(drinking_finish, up: drop);
+	removed(elytra_free_fall, up: drop);
+	removed(entity_damaged, up: drop);
+	removed(entity_killed, up: drop);
+	removed(fishing_rod_cast, up: drop);
+	removed(fishing_rod_reel_in, up: drop);
+	removed(minecart_moving, up: drop);
+	removed(mob_interact, up: drop);
+	removed(ravager_roar, up: drop);
+	removed(ring_bell, up: drop);
+	removed(shulker_close, up: drop);
+	removed(shulker_open, up: drop);
+	removed(wolf_shaking, up: drop);
+};
+
 registry(block) {
 	added(frogspawn, down: air);
 	added(mangrove_button, down: acacia_button);

@@ -134,6 +134,8 @@ pub use ::bungeeoxide_minecraft_v1_16::registry::ENCHANTMENT;
 
 pub use ::bungeeoxide_minecraft_v1_16::registry::WORLDGEN_BIOME;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::FLUID;
+
 pub static DIMENSION_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_16::registry::DIMENSION_TYPE_OVERWORLD),
 	(1, &::bungeeoxide_minecraft_v1_16::registry::DIMENSION_TYPE_OVERWORLD_CAVES),

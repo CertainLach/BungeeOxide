@@ -205,6 +205,11 @@ registry(sound_event) {
 	added(intentionally_empty, down: drop);
 };
 
+registry(game_event) {
+	added(entity_dismount, down: drop);
+	added(entity_mount, down: drop);
+};
+
 registry(block) {
 	added(cherry_button, down: acacia_button);
 	added(cherry_door, down: acacia_door);

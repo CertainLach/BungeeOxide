@@ -3356,6 +3356,27 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
+tags(block) => (
+	coral_plants: [tube_coral, brain_coral, bubble_coral, fire_coral, horn_coral],
+	corals: [
+		"#coral_plants",
+		tube_coral_fan,
+		brain_coral_fan,
+		bubble_coral_fan,
+		fire_coral_fan,
+		horn_coral_fan,
+	],
+	underwater_bonemeals: [seagrass, "#corals", "#wall_corals"],
+);
+
 registry(entity_type, keys: true) => (
 	abstract_arrow: (extends: entity, flags: byte, owneruuid: optional_uuid),
 );

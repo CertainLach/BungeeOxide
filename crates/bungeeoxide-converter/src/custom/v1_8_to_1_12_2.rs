@@ -168,7 +168,7 @@ pub fn spawn_position_1_9(p: v1_8::position::Ty, cx: &mut Session) -> Result<Vec
 }
 
 pub fn last_spawn_position_1_9(
-	_p: v1_8::play_to_client_packet_respawn::Ty,
+	_p: &v1_8::play_to_client_packet_respawn::Ty,
 	cx: &mut Session,
 ) -> Result<Vec<Client9>> {
 	let spawn = cx.state::<Spawn>().0.clone();

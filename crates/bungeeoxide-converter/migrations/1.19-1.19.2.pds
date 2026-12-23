@@ -57,3 +57,8 @@ namespace(play) {
 		};
 	};
 };
+
+registry(game_event) {
+	added(jukebox_play, down: drop);
+	added(jukebox_stop_play, down: drop);
+};

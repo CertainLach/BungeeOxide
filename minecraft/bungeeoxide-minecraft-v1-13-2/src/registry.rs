@@ -123,3 +123,5 @@ pub static ENCHANTMENT_DATA: &[(u16, &Nbt)] = &[(17, &::bungeeoxide_minecraft_v1
 pub use ::bungeeoxide_minecraft_v1_13::registry::ENCHANTMENT;
 
 pub use ::bungeeoxide_minecraft_v1_13::registry::WORLDGEN_BIOME;
+
+pub use ::bungeeoxide_minecraft_v1_13::registry::FLUID;

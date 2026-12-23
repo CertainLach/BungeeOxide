@@ -140,6 +140,10 @@ pub use ::bungeeoxide_minecraft_v1_16::registry::ENCHANTMENT;
 
 pub use ::bungeeoxide_minecraft_v1_18::registry::BLOCK_ENTITY_TYPE;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::FLUID;
+
+pub use ::bungeeoxide_minecraft_v1_17::registry::GAME_EVENT;
+
 pub static DIMENSION_TYPE_OVERWORLD: Nbt = Nbt::Compound(&[
 	("piglin_safe", Nbt::Byte(0)),
 	("natural", Nbt::Byte(1)),

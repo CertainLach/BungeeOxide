@@ -4,6 +4,7 @@ import { blockEntries, parseLists, withList } from "./registry-lists.ts";
 import { Flattening } from "./registry-flattening.ts";
 import { Migration } from "./registry-migration.ts";
 import { compareStates } from "./registry-states.ts";
+import { difference, parseTags, type Tags, withTags } from "./registry-tags.ts";
 
 function equal(a: unknown, b: unknown) {
 	const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
@@ -301,4 +302,20 @@ Deno.test("server reports become registry data", async () => {
 	equal([...list.get("potion")!.entries.keys()], ["water", "swiftness"]);
 	equal([...list.get("block")!.entries.get("lamp")!], [["lit", ["true", "false"]], ["level", ["1", "2"]]]);
 	await Deno.remove(dir, { recursive: true });
+});
+
+Deno.test("a version states the tags it changes", () => {
+	const lists = "registry(item) => [\n\tair,\n];\n\nregistry(jukebox_song) => (cat: ());\n";
+	const tags = (all: Record<string, string[]>): Tags => new Map([["item", new Map(Object.entries(all))]]);
+	const old = tags({ logs: ["a", "b", "c", "d"], gone: ["a"], same: ["a", "b"], tooltip_order: ["a", "b"] });
+	const now = tags({ "mineable/axe": ["#logs"], logs: ["d", "c", "e", "a"], same: ["b", "a"], tooltip_order: ["b", "a"] });
+	const text = withTags(lists, difference(old, now));
+	equal(text.split("\n\n")[1].trim(), `tags(item) => (
+	gone: drop,
+	logs: (added: [e], removed: [b]),
+	"mineable/axe": ["#logs"],
+	tooltip_order: [b, a],
+);`);
+	equal([...parseTags(text, old).get("item")!], [["logs", ["a", "c", "d", "e"]], ["same", ["a", "b"]], ["tooltip_order", ["b", "a"]], ["mineable/axe", ["#logs"]]]);
+	equal(withTags(text, difference(old, parseTags(text, old))), text);
 });

@@ -190,10 +190,10 @@ pub use ::bungeeoxide_minecraft_v26_2::registry::BLOCK_ENTITY_TYPE;
 
 pub static GAME_RULE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
 	names: &[
-		27, 28, 36, 1162, 1163, 1432, 1431, 1732, 1752, 1785, 2840, 2881, 2922, 2925, 2972, 2977,
-		3038, 3205, 3414, 3437, 3526, 3538, 3542, 3625, 3626, 3627, 3628, 3630, 3631, 3793, 3795,
-		3796, 3936, 4185, 4187, 4188, 4189, 4343, 4381, 4398, 4425, 4518, 4540, 4593, 4615, 4616,
-		4730, 4722, 4723, 4724, 4725, 4727, 4728, 4734, 4749, 4961, 4962, 5022, 5091,
+		27, 28, 36, 1169, 1170, 1445, 1444, 1750, 1773, 1806, 2866, 2915, 2956, 2959, 3011, 3016,
+		3077, 3245, 3459, 3482, 3572, 3584, 3588, 3671, 3672, 3673, 3674, 3676, 3677, 3840, 3842,
+		3843, 3984, 4236, 4238, 4239, 4240, 4397, 4435, 4452, 4479, 4573, 4610, 4665, 4688, 4689,
+		4805, 4797, 4798, 4799, 4800, 4802, 4803, 4809, 4824, 5039, 5040, 5101, 5170,
 	],
 	ids: &[
 		0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
@@ -201,6 +201,10 @@ pub static GAME_RULE: ::bungeeoxide_minecraft_root::registry::Registry = ::bunge
 		49, 50, 51, 52, 46, 53, 54, 55, 56, 57, 58,
 	],
 };
+
+pub use ::bungeeoxide_minecraft_v26_4::registry::FLUID;
+
+pub use ::bungeeoxide_minecraft_v26_2::registry::GAME_EVENT;
 
 pub static WORLDGEN_BIOME_CONTENTS: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_21_11::registry::WORLDGEN_BIOME_BADLANDS),

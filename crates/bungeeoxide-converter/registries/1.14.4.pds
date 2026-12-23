@@ -3962,6 +3962,14 @@ registry("worldgen/biome") => [
 	bamboo_jungle_hills,
 ];
 
+registry(fluid) => [
+	empty,
+	flowing_water,
+	water,
+	flowing_lava,
+	lava,
+];
+
 registry(entity_type, data: true) => (
 	area_effect_cloud: (category: "mob"),
 	armor_stand: (category: "mob"),

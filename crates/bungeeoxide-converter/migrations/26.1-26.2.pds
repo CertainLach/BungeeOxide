@@ -381,6 +381,10 @@ registry(attribute) {
 	added(name_tag_distance, down: drop);
 };
 
+registry(game_event) {
+	added(bounce, down: drop);
+};
+
 registry(block) {
 	added(chiseled_cinnabar, down: chiseled_copper);
 	added(chiseled_sulfur, down: chiseled_sandstone);

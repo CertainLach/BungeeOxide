@@ -31,6 +31,13 @@ export const LISTS: List[] = [
 	{ name: "block_entity_type", kind: "block_entities", from: "1.18" },
 	{ name: "command_argument_type", kind: "parsers", from: "1.19", until: "1.19" },
 	{ name: "game_rule", kind: "game_rules", from: "26.4.1" },
+	{ name: "fluid", kind: "fluids", from: "1.13" },
+	{ name: "game_event", kind: "game_events", from: "1.17" },
+	{ name: "banner_pattern", kind: "banner_patterns", from: "1.19", until: "1.20.3" },
+	{ name: "cat_variant", kind: "cat_variants", from: "1.19", until: "1.21.4" },
+	{ name: "frog_variant", kind: "frog_variants", from: "1.19", until: "1.21.4" },
+	{ name: "instrument", kind: "goat_horns", from: "1.19", until: "1.21.1" },
+	{ name: "painting_variant", kind: "painting_variants", from: "1.19", until: "1.20.5" },
 ];
 
 const DATA = ["entity_type", "particle_type", "enchantment", "item", "object", "attribute"];

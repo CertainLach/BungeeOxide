@@ -96,3 +96,10 @@ registry(sound_event) {
 updated(chunkBlockEntity) {
 	converted(nbtData, up: custom(trails_chunk_entity_1_20_2), down: custom(trails_chunk_entity_1_20_2_down));
 };
+
+registry(game_event) {
+	added(entity_action, down: drop);
+	added(unequip, down: drop);
+	removed(entity_roar, up: drop);
+	removed(entity_shake, up: drop);
+};

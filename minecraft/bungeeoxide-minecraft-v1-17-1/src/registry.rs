@@ -138,6 +138,10 @@ pub static ENCHANTMENT_DATA: &[(u16, &Nbt)] = &[(18, &::bungeeoxide_minecraft_v1
 
 pub use ::bungeeoxide_minecraft_v1_16::registry::ENCHANTMENT;
 
+pub use ::bungeeoxide_minecraft_v1_13::registry::FLUID;
+
+pub use ::bungeeoxide_minecraft_v1_17::registry::GAME_EVENT;
+
 pub static DIMENSION_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_17::registry::DIMENSION_TYPE_OVERWORLD),
 	(1, &::bungeeoxide_minecraft_v1_17::registry::DIMENSION_TYPE_OVERWORLD_CAVES),

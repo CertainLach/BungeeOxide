@@ -260,7 +260,7 @@ type ExplosionOld = a::play_to_client_packet_explosion::Ty;
 type ExplosionNew = b::play_to_client_packet_explosion::Ty;
 
 pub fn late_explosion_motion_up_26_4(
-	v: ExplosionOld,
+	v: &ExplosionOld,
 	cx: &mut Session,
 ) -> Result<Vec<b::play_to_client_packet::Ty>> {
 	let (Some(k), Some(entity_id)) = (&v.player_knockback, world::world(cx).player) else {
