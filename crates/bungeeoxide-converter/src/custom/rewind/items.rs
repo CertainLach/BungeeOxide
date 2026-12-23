@@ -82,7 +82,7 @@ fn potion_name(damage: i16) -> &'static str {
 		return n;
 	}
 	let (effect, enhanced, extended) = (damage & 15, damage & 0x20 != 0, damage & 0x40 != 0);
-	let base: [(&str, bool, bool); 15] = [
+	let base: [(&str, bool, bool); 16] = [
 		("", false, false),
 		("regeneration", true, true),
 		("swiftness", true, true),
@@ -98,6 +98,7 @@ fn potion_name(damage: i16) -> &'static str {
 		("harming", true, false),
 		("water_breathing", false, true),
 		("invisibility", false, true),
+		("", false, false),
 	];
 	match base[effect as usize] {
 		("", ..) => match damage & 0x3f {
@@ -418,5 +419,14 @@ mod tests {
 		assert_eq!(item_back(Version::V1_8, 397, 5), Some((397, 0)));
 		assert_eq!(item_back(Version::V1_8, 427, 0), None);
 		assert_eq!(item_back(Version::V1_8, 450, 0), Some((393, 0)));
+	}
+
+	#[test]
+	fn every_potion_damage_has_a_name() {
+		for damage in i16::MIN..=i16::MAX {
+			assert!(!potion_name(damage).is_empty());
+		}
+		assert_eq!(potion_name(8207), "empty");
+		assert_eq!(potion_name(8193), "regeneration");
 	}
 }
