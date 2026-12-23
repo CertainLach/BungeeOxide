@@ -2613,7 +2613,7 @@ def(packet_common_cookie_response) => container {
 def(packet_common_custom_click_action) => container {
 	field(id) => string;
 
-	field(nbt) => option => anonymousNbt;
+	field(nbt) => ByteArray;
 };
 
 def(packet_common_custom_report_details) => array(Count: varint) => container {

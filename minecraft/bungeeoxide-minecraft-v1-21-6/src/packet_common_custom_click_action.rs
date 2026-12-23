@@ -5,19 +5,19 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketCommonCustomClickAction {
 	pub id: String,
-	pub nbt: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
+	pub nbt: Vec<u8>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
 	let f_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
+	let f_nbt = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		id: f_id,
 		nbt: f_nbt,
@@ -26,7 +26,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.nbt)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.nbt)
 }
 
 pub use self::{

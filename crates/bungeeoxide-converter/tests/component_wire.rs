@@ -1,4 +1,4 @@
-use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v26_3, v26_4};
+use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v1_21_6, v26_3, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
 
 macro_rules! read {
@@ -59,4 +59,19 @@ fn block_predicates_have_optional_nbt() {
 			.is_some()
 	);
 	read!(v26_4::item_block_predicate, with_components);
+}
+
+#[test]
+fn clicked_payloads_have_a_length() {
+	let nbt = nbt_text(&"x".repeat(200));
+	let len = [nbt.len() as u8 | 128, (nbt.len() >> 7) as u8];
+	for payload in [
+		vec![1, 0],
+		[&[4][..], &nbt_text("a")].concat(),
+		[&len[..], &nbt].concat(),
+	] {
+		let click = [&[3, b'a', b':', b'b'][..], &payload].concat();
+		read!(v1_21_6::packet_common_custom_click_action, click.clone());
+		read!(v26_4::packet_common_custom_click_action, click);
+	}
 }

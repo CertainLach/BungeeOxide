@@ -5,33 +5,26 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketCommonCustomClickAction<'i> {
 	pub id: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
-	pub nbt: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
+	pub nbt: ::bungeeoxide_minecraft_root::view::BufferInlineVarint<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::PacketCommonCustomClickAction) -> Ty<'i> {
 	Ty {
 		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.id),
-		nbt: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.nbt),
-	}
-}
-
-pub fn into_view<'i>(_0: &'i mut super::super::PacketCommonCustomClickAction) -> Ty<'i> {
-	Ty {
-		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.id),
-		nbt: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.nbt),
+		nbt: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.nbt),
 	}
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
+	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&_0.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
 	let f_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
+	let f_nbt = ::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
 		id: f_id,
 		nbt: f_nbt,
@@ -40,7 +33,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.nbt)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.nbt)
 }
 
 pub use self::{

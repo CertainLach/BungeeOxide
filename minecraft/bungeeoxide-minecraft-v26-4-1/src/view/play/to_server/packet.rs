@@ -644,7 +644,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_server::Pa
 			Ty::UseItem(::core::clone::Clone::clone(__v))
 		}
 		super::super::super::super::play::to_server::Packet::CustomClickAction(__v) => {
-			Ty::CustomClickAction(::bungeeoxide_minecraft_v1_21_6::view::packet_common_custom_click_action::into_view(__v))
+			Ty::CustomClickAction(::bungeeoxide_minecraft_v1_21_6::view::packet_common_custom_click_action::view(__v))
 		}
 		super::super::super::super::play::to_server::Packet::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))

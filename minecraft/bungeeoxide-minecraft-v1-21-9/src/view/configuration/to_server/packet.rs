@@ -114,7 +114,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_s
 			Ty::SelectKnownPacks(::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::view(__v))
 		}
 		super::super::super::super::configuration::to_server::Packet::CustomClickAction(__v) => {
-			Ty::CustomClickAction(::bungeeoxide_minecraft_v1_21_6::view::packet_common_custom_click_action::into_view(__v))
+			Ty::CustomClickAction(::bungeeoxide_minecraft_v1_21_6::view::packet_common_custom_click_action::view(__v))
 		}
 		super::super::super::super::configuration::to_server::Packet::AcceptCodeOfConduct(__v) => {
 			Ty::AcceptCodeOfConduct(::core::clone::Clone::clone(__v))

@@ -1,0 +1,15 @@
+[
+	{
+		"op": "test",
+		"path": "/types/packet_common_custom_click_action/1/1/type",
+		"value": [
+			"option",
+			"anonymousNbt"
+		]
+	},
+	{
+		"op": "replace",
+		"path": "/types/packet_common_custom_click_action/1/1/type",
+		"value": "ByteArray"
+	}
+]
