@@ -116,6 +116,7 @@ async fn start_proxy_with(target: SocketAddr) -> (SocketAddr, Arc<Config>) {
 		motd: "test bridge".to_owned(),
 		threshold: 32,
 		server_version: Version::V1_8,
+		login_timeout: Duration::from_secs(10),
 		users: vec![User {
 			allow_goto: true,
 			..User::guest("tester")
@@ -284,9 +285,7 @@ async fn players_relay_chat_and_move_between_servers() -> Result<()> {
 	Ok(())
 }
 
-#[tokio::test]
-async fn unlisted_players_join_offline_without_goto() -> Result<()> {
-	let proxy = start_proxy(mock_server("a", 0).await).await;
+async fn join_as_guest(proxy: SocketAddr) -> Result<Conn> {
 	let mut conn = connect(proxy, 2).await?;
 	conn.send(encode(
 		&login_s::Ty::LoginStart("guest".to_owned()),
@@ -306,6 +305,25 @@ async fn unlisted_players_join_offline_without_goto() -> Result<()> {
 	let play_c::Ty::Login(_) = play(&mut conn).await? else {
 		bail!("expected join game");
 	};
+	Ok(conn)
+}
+
+#[tokio::test]
+async fn the_login_deadline_ends_with_the_login() -> Result<()> {
+	let (proxy, config) = start_proxy_with(mock_server("a", 0).await).await;
+	let mut conn = join_as_guest(proxy).await?;
+	tokio::time::pause();
+	tokio::time::advance(config.login_timeout * 2).await;
+	tokio::time::resume();
+	say(&mut conn, "/proxy-ping").await?;
+	assert!(chat(&mut conn).await?.contains("Pong"));
+	Ok(())
+}
+
+#[tokio::test]
+async fn unlisted_players_join_offline_without_goto() -> Result<()> {
+	let proxy = start_proxy(mock_server("a", 0).await).await;
+	let mut conn = join_as_guest(proxy).await?;
 	say(&mut conn, "/proxy-goto 127.0.0.1:1").await?;
 	assert!(chat(&mut conn).await?.contains("may not use /proxy-goto"));
 	say(&mut conn, "/proxy-ping").await?;

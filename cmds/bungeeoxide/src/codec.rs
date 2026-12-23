@@ -64,9 +64,14 @@ pub struct Codec {
 	pub threshold: Option<usize>,
 	pub legacy: Option<Legacy>,
 	pub cipher: Option<Cipher>,
+	pub limit: Option<usize>,
 }
 
-fn decode_legacy(legacy: &mut Legacy, src: &mut BytesMut) -> io::Result<Option<Vec<u8>>> {
+fn decode_legacy(
+	legacy: &mut Legacy,
+	src: &mut BytesMut,
+	limit: usize,
+) -> io::Result<Option<Vec<u8>>> {
 	let Legacy {
 		root,
 		version,
@@ -98,7 +103,7 @@ fn decode_legacy(legacy: &mut Legacy, src: &mut BytesMut) -> io::Result<Option<V
 			Ok(Some(buf.split_to(n).to_vec()))
 		}
 		Frame::Need(n) => {
-			if n > MAX_PACKET {
+			if n > limit {
 				return Err(invalid(format!(
 					"pre-netty packet of at least {n} bytes is too large"
 				)));
@@ -115,8 +120,9 @@ impl Decoder for Codec {
 
 	fn decode(&mut self, src: &mut BytesMut) -> io::Result<Option<Vec<u8>>> {
 		if let Some(legacy) = self.legacy.as_mut() {
-			return decode_legacy(legacy, src);
+			return decode_legacy(legacy, src, self.limit.unwrap_or(MAX_PACKET));
 		}
+		let limit = self.limit.unwrap_or(MAX_FRAME);
 		let threshold = self.threshold;
 		match self.cipher.as_mut() {
 			Some(cipher) => {
@@ -125,14 +131,18 @@ impl Decoder for Codec {
 					cipher.decrypt.decrypt(&mut chunk);
 					cipher.plain.extend_from_slice(&chunk);
 				}
-				decode_frame(threshold, &mut cipher.plain)
+				decode_frame(threshold, &mut cipher.plain, limit)
 			}
-			None => decode_frame(threshold, src),
+			None => decode_frame(threshold, src, limit),
 		}
 	}
 }
 
-fn decode_frame(threshold: Option<usize>, src: &mut BytesMut) -> io::Result<Option<Vec<u8>>> {
+fn decode_frame(
+	threshold: Option<usize>,
+	src: &mut BytesMut,
+	limit: usize,
+) -> io::Result<Option<Vec<u8>>> {
 	if src.len() >= 5 && read_varint(&src[..5]).is_none() {
 		return Err(invalid("frame length varint is too long"));
 	}
@@ -140,7 +150,7 @@ fn decode_frame(threshold: Option<usize>, src: &mut BytesMut) -> io::Result<Opti
 		return Ok(None);
 	};
 	let len = usize::try_from(len).map_err(|_| invalid("negative frame length"))?;
-	if len > MAX_FRAME {
+	if len > limit {
 		return Err(invalid(format!("frame of {len} bytes is too large")));
 	}
 	if src.len() < header + len {
@@ -223,6 +233,7 @@ mod tests {
 					threshold,
 					legacy: None,
 					cipher: encrypted.then(|| Cipher::new(&[3; 16])),
+					limit: None,
 				};
 				let mut buf = BytesMut::new();
 				let mut plain = BytesMut::new();
@@ -290,6 +301,29 @@ mod tests {
 		write_varint(&mut header, MAX_FRAME as i32 + 1);
 		let mut src = BytesMut::from(&header[..]);
 		assert!(Codec::default().decode(&mut src).is_err());
+	}
+
+	#[test]
+	fn a_limit_rejects_what_a_packet_announces() {
+		let mut header = Vec::new();
+		write_varint(&mut header, 1001);
+		let decode = |limit| {
+			let mut codec = Codec {
+				limit,
+				..Codec::default()
+			};
+			codec.decode(&mut BytesMut::from(&header[..]))
+		};
+		assert!(decode(Some(1000)).is_err());
+		assert_eq!(decode(Some(1001)).unwrap(), None);
+		assert_eq!(decode(None).unwrap(), None);
+		let mut legacy = Codec {
+			legacy: Some(Legacy::new(bungeeoxide_converter::Root::PlayToServer, None)),
+			limit: Some(1000),
+			..Codec::default()
+		};
+		let handshake = [0x02, 78, 0x10, 0, 0, b'a'];
+		assert!(legacy.decode(&mut BytesMut::from(&handshake[..])).is_err());
 	}
 
 	#[test]

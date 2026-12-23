@@ -1728,6 +1728,7 @@ async fn join_old(addr: &str, name: &str, version: Version) -> Result<Conn> {
 			threshold: None,
 			legacy: Some(Legacy::new(Root::PlayToClient, Some(v))),
 			cipher: None,
+			limit: None,
 		},
 	);
 	if protocol < 39 {

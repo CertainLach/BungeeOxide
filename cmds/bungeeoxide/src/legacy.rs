@@ -19,7 +19,7 @@ use tokio_util::codec::Framed;
 
 use crate::codec::Codec;
 use crate::status::{self, Upstream};
-use crate::{Config, Conn, Proxy, join_upstream, next, relay};
+use crate::{Config, Conn, LOGIN_LIMIT, Player, Proxy, next};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Frame {
@@ -278,9 +278,14 @@ pub async fn warm_up() {
 	let _ = tokio::task::spawn_blocking(rsa_key).await;
 }
 
-pub async fn handle(stream: TcpStream, config: &Config, first: u8) -> Result<()> {
+pub(crate) async fn handle(
+	stream: TcpStream,
+	config: &Config,
+	first: u8,
+) -> Result<Option<Player>> {
 	if first == 0xfe {
-		return ping(stream, config).await;
+		ping(stream, config).await?;
+		return Ok(None);
 	}
 	let sv = config.server_version;
 	let mut client = Framed::new(
@@ -289,6 +294,7 @@ pub async fn handle(stream: TcpStream, config: &Config, first: u8) -> Result<()>
 			threshold: None,
 			legacy: Some(Legacy::new(Root::PlayToServer, None)),
 			cipher: None,
+			limit: Some(LOGIN_LIMIT),
 		},
 	);
 	let hello = next(&mut client).await?;
@@ -330,7 +336,7 @@ pub async fn handle(stream: TcpStream, config: &Config, first: u8) -> Result<()>
 			}
 		}
 	}
-	play(client, config, cv, sv, username).await
+	login(client, config, cv, sv, username).await.map(Some)
 }
 
 async fn encrypt(client: &mut Conn) -> Result<()> {
@@ -413,6 +419,7 @@ pub async fn connect(
 			threshold: None,
 			legacy: Some(Legacy::new(Root::PlayToClient, Some(version))),
 			cipher: None,
+			limit: None,
 		},
 	);
 	let refused = |data: &[u8]| match data.first() {
@@ -483,13 +490,13 @@ pub async fn connect(
 	Ok(conn)
 }
 
-async fn play(
+async fn login(
 	mut client: Conn,
 	config: &Config,
 	cv: Version,
 	sv: Version,
 	username: String,
-) -> Result<()> {
+) -> Result<Player> {
 	let user = config.user(&username);
 	let admitted = match user.downstream {
 		true => Err(anyhow!(
@@ -509,9 +516,11 @@ async fn play(
 			.await?;
 		return Err(e);
 	}
-	let (join, early) = join_upstream(&mut p, config, &username, false).await?;
-	p.enter(join, early, false).await?;
-	relay(p, &username, user.allow_goto).await
+	Ok(Player {
+		proxy: p,
+		username,
+		allow_goto: user.allow_goto,
+	})
 }
 
 #[cfg(test)]

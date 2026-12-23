@@ -565,6 +565,7 @@ async fn connect(address: &str, tag: String) -> Result<Arc<Link>> {
 			threshold: None,
 			legacy: Some(Legacy::new(Root::PlayToClient, Some(version))),
 			cipher: None,
+			limit: None,
 		},
 	);
 	let mut hello = vec![0x02];

@@ -31,5 +31,8 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 x25519-dalek = { workspace = true, features = ["static_secrets"] }
 
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
 [lints]
 workspace = true

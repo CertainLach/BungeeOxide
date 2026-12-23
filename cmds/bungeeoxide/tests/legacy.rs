@@ -169,6 +169,7 @@ impl Client {
 				threshold: None,
 				legacy: Some(Legacy::new(Root::PlayToClient, Some(v))),
 				cipher: None,
+				limit: None,
 			},
 		);
 		if protocol < 39 {

@@ -1,4 +1,5 @@
 use bungeeoxide_converter::Version;
+use std::io::ErrorKind;
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
@@ -23,18 +24,20 @@ use bungeeoxide_converter::{
 use futures::{SinkExt, StreamExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio_util::codec::Framed;
-use tracing::{info, warn};
+use tracing::{debug, info, warn};
 
 pub mod codec;
 pub mod cookies;
 pub mod exchange;
 pub mod legacy;
 pub mod online;
+pub mod pending;
 pub mod signing;
 pub mod status;
 pub mod users;
 
 use codec::{Codec, read_varint};
+use pending::{Pending, Slot};
 
 pub type Conn = Framed<TcpStream, Codec>;
 
@@ -45,6 +48,12 @@ pub const TRANSFERS: Version = Version::V1_20_5;
 pub const KEY_EXCHANGE: Version = Version::V26_4;
 
 const MAX_HOPS: usize = 4;
+
+pub(crate) const LOGIN_LIMIT: usize = 1 << 16;
+
+const READ_TIMEOUT: Duration = Duration::from_secs(30);
+
+const ACCEPT_RETRY: Duration = Duration::from_secs(1);
 
 const TRANSFERS_DISABLED: &str = "multiplayer.disconnect.transfers_disabled";
 
@@ -57,6 +66,9 @@ pub struct Config {
 	pub users: Vec<users::User>,
 	pub status_cache: Duration,
 	pub status: status::Cache,
+	pub login_timeout: Duration,
+	pub max_pending: usize,
+	pub max_pending_per_address: usize,
 }
 
 impl Default for Config {
@@ -70,6 +82,9 @@ impl Default for Config {
 			users: Vec::new(),
 			status_cache: Duration::from_secs(5),
 			status: status::Cache::default(),
+			login_timeout: Duration::from_secs(30),
+			max_pending: 1024,
+			max_pending_per_address: 32,
 		}
 	}
 }
@@ -103,8 +118,9 @@ pub fn packet_id(data: &[u8]) -> Option<i32> {
 }
 
 pub async fn next(conn: &mut Conn) -> Result<Vec<u8>> {
-	conn.next()
+	tokio::time::timeout(READ_TIMEOUT, conn.next())
 		.await
+		.map_err(|_| anyhow!("nothing received within {READ_TIMEOUT:?}"))?
 		.ok_or_else(|| anyhow!("connection closed"))?
 		.context("reading a packet")
 }
@@ -905,32 +921,86 @@ fn command_of(cv: Version, data: &[u8]) -> Result<Option<Command>> {
 
 pub async fn serve(listener: TcpListener, config: Arc<Config>) -> Result<()> {
 	legacy::warm_up().await;
+	let pending = Pending::new(config.max_pending, config.max_pending_per_address);
 	loop {
-		let (stream, peer) = listener.accept().await?;
+		let (stream, peer) = match listener.accept().await {
+			Ok(accepted) => accepted,
+			Err(e) => {
+				warn!("can't accept a connection: {e}");
+				if !matches!(
+					e.kind(),
+					ErrorKind::ConnectionAborted | ErrorKind::ConnectionReset
+				) {
+					tokio::time::sleep(ACCEPT_RETRY).await;
+				}
+				continue;
+			}
+		};
+		let Some(slot) = pending.admit(peer.ip()) else {
+			debug!("{peer}: too many unfinished logins");
+			continue;
+		};
 		let config = config.clone();
 		tokio::spawn(async move {
-			if let Err(e) = handle(stream, &config).await {
+			if let Err(e) = handle(stream, &config, slot).await {
 				warn!("{peer}: {e:#}");
 			}
 		});
 	}
 }
 
-async fn handle(stream: TcpStream, config: &Config) -> Result<()> {
+async fn handle(stream: TcpStream, config: &Config, slot: Slot) -> Result<()> {
 	stream.set_nodelay(true)?;
+	let player = tokio::time::timeout(config.login_timeout, greet(stream, config))
+		.await
+		.map_err(|_| anyhow!("not logged in within {:?}", config.login_timeout))??;
+	drop(slot);
+	match player {
+		Some(player) => player.play(config).await,
+		None => Ok(()),
+	}
+}
+
+async fn greet(stream: TcpStream, config: &Config) -> Result<Option<Player>> {
 	let mut first = [0u8; 1];
 	if stream.peek(&mut first).await? == 1 && matches!(first[0], 0xfe | 0x02) {
 		return legacy::handle(stream, config, first[0]).await;
 	}
-	let mut client = Framed::new(stream, Codec::default());
+	let codec = Codec {
+		limit: Some(LOGIN_LIMIT),
+		..Codec::default()
+	};
+	let mut client = Framed::new(stream, codec);
 	let handshake::Ty::SetProtocol(hs) = decode(&next(&mut client).await?, handshake::deserialize)?
 	else {
 		bail!("expected a handshake");
 	};
 	match hs.next_state {
-		1 => status(client, config, hs.protocol_version).await,
-		2 | 3 => login(client, config, hs).await,
+		1 => status(client, config, hs.protocol_version)
+			.await
+			.map(|()| None),
+		2 | 3 => login(client, config, hs).await.map(Some),
 		n => bail!("unknown next state {n}"),
+	}
+}
+
+pub(crate) struct Player {
+	pub proxy: Proxy,
+	pub username: String,
+	pub allow_goto: bool,
+}
+
+impl Player {
+	async fn play(self, config: &Config) -> Result<()> {
+		let Player {
+			proxy: mut p,
+			username,
+			allow_goto,
+		} = self;
+		p.client.codec_mut().limit = None;
+		let (join, early) = join_upstream(&mut p, config, &username).await?;
+		p.enter(join, early, false).await?;
+		relay(p, &username, allow_goto).await
 	}
 }
 
@@ -958,13 +1028,12 @@ async fn status(mut client: Conn, config: &Config, protocol: i32) -> Result<()> 
 	}
 }
 
-pub(crate) async fn join_upstream(
+async fn join_upstream(
 	p: &mut Proxy,
 	config: &Config,
 	username: &str,
-	modern_client: bool,
 ) -> Result<(Vec<u8>, Vec<Vec<u8>>)> {
-	p.configure(modern_client, username).await?;
+	p.configure(p.cv >= CONFIGURATION, username).await?;
 	let (join, early) = p.await_join().await?;
 	info!("{username} joined {} ({}) with {}", p.target, p.sv, p.cv);
 	if p.target != config.target {
@@ -980,7 +1049,7 @@ async fn login(
 	mut client: Conn,
 	config: &Config,
 	hs: handshaking_to_server_packet_set_protocol::Ty,
-) -> Result<()> {
+) -> Result<Player> {
 	let sv = config.server_version;
 	let start = next(&mut client).await?;
 	let Some(cv) = client_version(hs.protocol_version, sv) else {
@@ -1039,17 +1108,18 @@ async fn login(
 		encode(&login_c::Ty::Success(success), login_c::serialize)?,
 	)
 	.await?;
-	let modern_client = cv >= CONFIGURATION;
-	if modern_client {
+	if cv >= CONFIGURATION {
 		p.expect_client(Root::LoginToServer, "login_acknowledged")
 			.await?;
 	}
 	if cv >= KEY_EXCHANGE {
 		p.client.codec_mut().threshold = Some(threshold);
 	}
-	let (join, early) = join_upstream(&mut p, config, &username, modern_client).await?;
-	p.enter(join, early, false).await?;
-	relay(p, &username, user.allow_goto).await
+	Ok(Player {
+		proxy: p,
+		username,
+		allow_goto: user.allow_goto,
+	})
 }
 
 async fn moved(

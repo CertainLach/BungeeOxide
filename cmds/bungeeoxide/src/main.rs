@@ -30,6 +30,12 @@ struct Opts {
 	/// Language files from `just languages`, to show translated text to old clients [default: target/minecraft-languages of the workspace, if present]
 	#[arg(long)]
 	languages: Option<PathBuf>,
+	/// Connections accepted at the same time which have not finished logging in, 0 for no limit
+	#[arg(long, default_value_t = 1024)]
+	max_pending: usize,
+	/// The same per address (per /64 for IPv6), raise it or set it to 0 behind a load balancer
+	#[arg(long, default_value_t = 32)]
+	max_pending_per_address: usize,
 	/// TOML file listing users: the account each logs in upstream with, whether the session server has to verify them, whether they may /proxy-goto; unlisted players join offline without /proxy-goto
 	#[arg(long)]
 	users: Option<PathBuf>,
@@ -75,7 +81,9 @@ async fn main() -> anyhow::Result<()> {
 			endpoints: users.endpoints,
 			users: users.users,
 			status_cache: Duration::try_from_secs_f64(opts.status_cache)?,
-			status: Default::default(),
+			max_pending: opts.max_pending,
+			max_pending_per_address: opts.max_pending_per_address,
+			..Config::default()
 		}),
 	)
 	.await
