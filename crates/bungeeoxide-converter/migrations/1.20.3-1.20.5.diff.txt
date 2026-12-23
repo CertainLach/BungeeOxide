@@ -1,7 +1,9 @@
 + ArmorTrimMaterial
 + ArmorTrimPattern
++ AttributeId
 + BannerPattern
 + BannerPatternLayer
++ ComponentCount
 + ContainerID
 + EntityMetadataPaintingVariant
 + EntityMetadataWolfVariant
@@ -14,6 +16,7 @@
 + ItemFireworkExplosion
 + ItemPotionEffect
 + ItemWrittenBookPage
++ PotionId
 + Slot
 + SlotComponent
 + SlotComponentType
@@ -105,7 +108,6 @@
     95 arms renumbered
 ~ play::toClient::packet_advancements [FieldsRetypedNested]
     ~advancementMapping: nested change
-~ play::toClient::packet_chunk_biomes [Other]
 ~ play::toClient::packet_close_window [Other]
 ~ play::toClient::packet_craft_progress_bar [FieldsRetypedScalar]
     ~windowId: field() => u8; -> field() => ContainerID;

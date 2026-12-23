@@ -243,11 +243,11 @@ mod tests {
 	use super::*;
 
 	fn item(id: i16, damage: i16, tag: Option<Entry>) -> Slot {
-		Slot::Default(v1_8::slot_default::Ty {
+		Slot::Default(Box::new(v1_8::slot_default::Ty {
 			item_count: 1,
 			item: LegacyItem { id, damage },
 			nbt_data: tag,
-		})
+		}))
 	}
 
 	#[test]

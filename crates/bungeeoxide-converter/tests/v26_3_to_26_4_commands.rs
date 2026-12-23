@@ -100,14 +100,18 @@ fn tree_26_3(arguments: Vec<(&str, Props3, Option<&str>)>) -> z::play_to_client_
 			ARGUMENT,
 			suggestion.is_some(),
 			Vec::new(),
-			z::command_node_extra_node_data::Ty::V2(z::command_node_extra_node_data_v2::Ty {
-				name: name.into(),
-				properties,
-				suggestion_type: match suggestion {
-					Some(s) => z::command_node_extra_node_data_v2_suggestion_type::Ty::V1(s.into()),
-					None => z::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
+			z::command_node_extra_node_data::Ty::V2(Box::new(
+				z::command_node_extra_node_data_v2::Ty {
+					name: name.into(),
+					properties,
+					suggestion_type: match suggestion {
+						Some(s) => {
+							z::command_node_extra_node_data_v2_suggestion_type::Ty::V1(s.into())
+						}
+						None => z::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
+					},
 				},
-			}),
+			)),
 		));
 	}
 	z::play_to_client_packet::Ty::DeclareCommands(z::play_to_client_packet_declare_commands::Ty {
@@ -150,14 +154,16 @@ fn tree_26_4(arguments: Vec<(&str, Props4, Option<Suggestion4>)>) -> w::play_to_
 			ARGUMENT,
 			suggestion.is_some(),
 			Vec::new(),
-			w::command_node_extra_node_data::Ty::V2(w::command_node_extra_node_data_v2::Ty {
-				name: name.into(),
-				properties,
-				suggestion_type: match suggestion {
-					Some(s) => w::command_node_extra_node_data_v2_suggestion_type::Ty::V1(s),
-					None => w::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
+			w::command_node_extra_node_data::Ty::V2(Box::new(
+				w::command_node_extra_node_data_v2::Ty {
+					name: name.into(),
+					properties,
+					suggestion_type: match suggestion {
+						Some(s) => w::command_node_extra_node_data_v2_suggestion_type::Ty::V1(s),
+						None => w::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
+					},
 				},
-			}),
+			)),
 		));
 	}
 	w::play_to_client_packet::Ty::DeclareCommands(w::play_to_client_packet_declare_commands::Ty {

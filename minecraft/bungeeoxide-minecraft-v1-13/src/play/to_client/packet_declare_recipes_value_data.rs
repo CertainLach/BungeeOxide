@@ -8,8 +8,8 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketDeclareRecipesValueData {
-	CraftingShaped(super::PacketDeclareRecipesValueDataCraftingShaped),
-	CraftingShapeless(super::PacketDeclareRecipesValueDataCraftingShapeless),
+	CraftingShaped(Box<super::PacketDeclareRecipesValueDataCraftingShaped>),
+	CraftingShapeless(Box<super::PacketDeclareRecipesValueDataCraftingShapeless>),
 	CraftingSpecialArmordye,
 	CraftingSpecialBanneraddpattern,
 	CraftingSpecialBannerduplicate,
@@ -23,7 +23,7 @@ pub enum PacketDeclareRecipesValueData {
 	CraftingSpecialShielddecoration,
 	CraftingSpecialShulkerboxcoloring,
 	CraftingSpecialTippedarrow,
-	Smelting(super::PacketDeclareRecipesValueDataSmelting),
+	Smelting(Box<super::PacketDeclareRecipesValueDataSmelting>),
 	Default(String),
 }
 
@@ -126,12 +126,12 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.r#type;
 	if *__tag == String::from("crafting_shaped") {
 		return Ok(Ty::CraftingShaped(
-			super::packet_declare_recipes_value_data_crafting_shaped::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_crafting_shaped::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("crafting_shapeless") {
 		return Ok(Ty::CraftingShapeless(
-			super::packet_declare_recipes_value_data_crafting_shapeless::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_crafting_shapeless::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("crafting_special_armordye") {
@@ -175,7 +175,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 	if *__tag == String::from("smelting") {
 		return Ok(Ty::Smelting(
-			super::packet_declare_recipes_value_data_smelting::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_smelting::deserialize_bytes(input)?),
 		));
 	}
 	Ok(Ty::Default(__tag.clone()))

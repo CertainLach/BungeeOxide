@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketPlayerInfoDataValueAnon {
-	AddPlayer(super::PacketPlayerInfoDataValueAnonAddPlayer),
+	AddPlayer(Box<super::PacketPlayerInfoDataValueAnonAddPlayer>),
 	RemovePlayer,
 	UpdateDisplayName(Option<String>),
 	UpdateGameMode(::bungeeoxide_minecraft_root::Varint),
@@ -64,7 +64,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.action;
 	match __tag {
 		super::PacketPlayerInfoAction::AddPlayer => Ok(Ty::AddPlayer(
-			super::packet_player_info_data_value_anon_add_player::deserialize_bytes(input)?,
+			Box::new(super::packet_player_info_data_value_anon_add_player::deserialize_bytes(input)?),
 		)),
 		super::PacketPlayerInfoAction::RemovePlayer => Ok(Ty::RemovePlayer),
 		super::PacketPlayerInfoAction::UpdateDisplayName => Ok(Ty::UpdateDisplayName(

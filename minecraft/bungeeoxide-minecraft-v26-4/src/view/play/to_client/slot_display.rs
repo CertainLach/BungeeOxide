@@ -11,7 +11,7 @@ pub enum SlotDisplay<'i> {
 	WithAnyPotion(Box<super::SlotDisplay<'i>>),
 	OnlyWithComponent(Box<super::SlotDisplayOnlyWithComponent<'i>>),
 	Item(::bungeeoxide_minecraft_v1_13::ItemId),
-	ItemStack(super::super::super::ItemStackTemplate<'i>),
+	ItemStack(Box<super::super::super::ItemStackTemplate<'i>>),
 	Tag(::bungeeoxide_minecraft_v1_20_5::view::IdSet<'i>),
 	DyedSlotDemo(Box<super::SlotDisplayDyedSlotDemo<'i>>),
 	SmithingTrim(Box<super::SlotDisplaySmithingTrim<'i>>),
@@ -70,7 +70,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::SlotDisplay
 			Ty::Item(::core::clone::Clone::clone(__v))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::ItemStack(__v) => {
-			Ty::ItemStack(super::super::super::item_stack_template::view(__v))
+			Ty::ItemStack(Box::new(super::super::super::item_stack_template::view(__v)))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::Tag(__v) => {
 			Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::view(__v))
@@ -107,7 +107,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Sl
 			Ty::Item(::core::clone::Clone::clone(__v))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::ItemStack(__v) => {
-			Ty::ItemStack(super::super::super::item_stack_template::into_view(__v))
+			Ty::ItemStack(Box::new(super::super::super::item_stack_template::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::SlotDisplay::Tag(__v) => {
 			Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::into_view(__v))
@@ -163,7 +163,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		)),
 		4_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::ItemStack(
-			super::super::super::item_stack_template::deserialize_bytes(input)?,
+			Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?),
 		)),
 		6_i32 => {
 			Ok(Ty::Tag(::bungeeoxide_minecraft_v1_20_5::view::id_set::deserialize_bytes(input)?))

@@ -6,10 +6,6 @@ import("specializer:minecraft_data", entityMetadataLoop);
 
 import("specializer:protodef", array, bitfield, buffer, container, union);
 
-def_native(UUID);
-
-def_native(compressedNbt);
-
 def(LegacyItemId) {
 	derive(Copy, Eq, Hash);
 

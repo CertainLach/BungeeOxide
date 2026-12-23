@@ -378,7 +378,7 @@ fn slots_have_no_more_components_than_there_are_types() {
 			window_id: 0,
 			state_id: 0,
 			slot: 36,
-			item: v1_21_5::slot::Ty::Default(1, item),
+			item: v1_21_5::slot::Ty::Default(1, Box::new(item)),
 		};
 		Packet::from(v1_21_5::play_to_client_packet::Ty::SetSlot(slot)).encode()
 	};

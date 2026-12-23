@@ -14,7 +14,7 @@ pub enum EntityMetadataItem {
 	Byte(::bungeeoxide_minecraft_root::I8),
 	CatVariant(::bungeeoxide_minecraft_root::Varint),
 	Component(String),
-	CompoundTag(::bungeeoxide_minecraft_root::Nbt),
+	CompoundTag(Box<::bungeeoxide_minecraft_root::Nbt>),
 	Direction(::bungeeoxide_minecraft_root::Varint),
 	Float(::bungeeoxide_minecraft_root::F32),
 	FrogVariant(::bungeeoxide_minecraft_root::Varint),
@@ -193,7 +193,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 			plain(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::CompoundTag => Ok(Ty::CompoundTag(
-			plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?,
+			Box::new(plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?),
 		)),
 		super::EntityMetadataValueType::Direction => Ok(Ty::Direction(
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,

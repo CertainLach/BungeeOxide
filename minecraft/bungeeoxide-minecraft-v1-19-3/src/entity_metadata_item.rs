@@ -15,7 +15,7 @@ pub enum EntityMetadataItem {
 	V12(::bungeeoxide_minecraft_root::Varint),
 	V13(Option<::bungeeoxide_minecraft_root::Uuid>),
 	V14(::bungeeoxide_minecraft_root::Varint),
-	V15(::bungeeoxide_minecraft_root::Nbt),
+	V15(Box<::bungeeoxide_minecraft_root::Nbt>),
 	V16(::bungeeoxide_minecraft_v1_19::Particle),
 	V17(super::EntityMetadataItemV17),
 	V18(::bungeeoxide_minecraft_root::Varint),
@@ -155,7 +155,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 		14_i32 => {
 			Ok(Ty::V14(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?))
 		}
-		15_i32 => Ok(Ty::V15(plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?)),
+		15_i32 => Ok(Ty::V15(Box::new(plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(
+			input,
+		)?))),
 		16_i32 => {
 			Ok(Ty::V16(plain(::bungeeoxide_minecraft_v1_19::particle::deserialize_bytes)(input)?))
 		}

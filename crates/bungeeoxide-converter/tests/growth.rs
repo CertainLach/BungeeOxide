@@ -91,12 +91,12 @@ macro_rules! component_slots {
 		let components: [C; 3] = [
 			C::CustomName(text.clone()),
 			C::Lore(vec![$lore(text)]),
-			C::WrittenBookContent(book),
+			C::WrittenBookContent(Box::new(book)),
 		];
 		components.map(|c| {
 			let mut item: $v::slot_default::Ty = plain!($v, item_id);
 			item.components.push(c);
-			slot!($v, $v::slot::Ty::Default(1, item))
+			slot!($v, $v::slot::Ty::Default(1, Box::new(item)))
 		})
 	}};
 }
@@ -138,13 +138,16 @@ macro_rules! tagged_slots {
 			]),
 		];
 		tags.map(|tag| {
-			let item = $v::slot::Ty::True($v::slot_true::Ty {
-				item_id: $v::item_id::ItemId(
-					RegistryKey::Item.id_of($version, "written_book").unwrap(),
-				),
-				item_count: 1,
-				nbt_data: Some($tag(tag)),
-			});
+			let item = $v::slot::Ty::True(
+				$v::slot_true::Ty {
+					item_id: $v::item_id::ItemId(
+						RegistryKey::Item.id_of($version, "written_book").unwrap(),
+					),
+					item_count: 1,
+					nbt_data: Some($tag(tag)),
+				}
+				.into(),
+			);
 			$slot(item)
 		})
 	}};

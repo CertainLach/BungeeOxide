@@ -415,11 +415,11 @@ fn particles_follow_the_registry() {
 fn cursor(item: &str, components: Vec<b::slot_component::Ty>) -> b::play_to_client_packet::Ty {
 	b::play_to_client_packet::Ty::SetCursorItem(b::slot::Ty::Default(
 		1,
-		b::slot_default::Ty {
+		Box::new(b::slot_default::Ty {
 			item_id: ItemId(id(NEW, RegistryKey::Item, item)),
 			components,
 			remove_components: vec![],
-		},
+		}),
 	))
 }
 
@@ -890,7 +890,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 	};
 	let potion = cursor(
 		"potion",
-		vec![b::slot_component::Ty::PotionContents(
+		vec![b::slot_component::Ty::PotionContents(Box::new(
 			b::slot_component_potion_contents::Ty {
 				potion_id: Some(PotionId(id(NEW, RegistryKey::Potion, "freezing"))),
 				custom_color: None,
@@ -906,7 +906,7 @@ fn the_freezing_effect_and_potions_stay_on_26_4() {
 				],
 				custom_name: None,
 			},
-		)],
+		))],
 	);
 	let out = down(&potion, &mut cx);
 	let [a::play_to_client_packet::Ty::SetCursorItem(a::slot::Ty::Default(_, d))] = out.as_slice()

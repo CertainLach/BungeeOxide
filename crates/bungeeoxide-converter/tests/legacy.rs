@@ -380,7 +380,7 @@ fn players_get_names_and_skins_from_the_tab_list() {
 	};
 	let add = info(
 		Action::AddPlayer,
-		A::AddPlayer(v1_8::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
+		A::AddPlayer(Box::new(v1_8::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 			name: "Notch".into(),
 			properties: vec![v1_8::play_to_client_packet_player_info_data_items_anon_add_player_properties_items::Ty {
 				name: "textures".into(),
@@ -390,7 +390,7 @@ fn players_get_names_and_skins_from_the_tab_list() {
 			gamemode: 0,
 			ping: 42,
 			display_name: Some(r#"{"text":"The Notch","color":"gold"}"#.into()),
-		}),
+		})),
 	);
 	let C7::PlayerInfo(p) = one(down(add, &mut cx)) else {
 		panic!()
@@ -500,11 +500,11 @@ fn windows_items_and_enchanting() {
 		("container.enchant", false)
 	);
 	let stack = |id, damage| {
-		v1_8::slot::Ty::Default(v1_8::slot_default::Ty {
+		v1_8::slot::Ty::Default(Box::new(v1_8::slot_default::Ty {
 			item_count: 1,
 			item: LegacyItem { id, damage },
 			nbt_data: None,
-		})
+		}))
 	};
 	let items = C8::WindowItems(v1_8::play_to_client_packet_window_items::Ty {
 		window_id: 3,

@@ -1,3 +1,4 @@
++ EntityType
 + minecraft_smelting_format
 + optvarint
 + play::toClient::packet_entity_sound_effect
@@ -48,8 +49,9 @@
     -difficulty: field() => u8;
 ~ play::toClient::packet_map [FieldsAdded]
     +locked: field() => bool;
-~ play::toClient::packet_map_chunk [FieldsAdded]
+~ play::toClient::packet_map_chunk [FieldsAdded, FieldsRetypedNested]
     +heightmaps: field() => nbt;
+    ~chunkData: nested change
 = play::toClient::packet_named_entity_spawn (references changed)
 = play::toClient::packet_open_sign_entity (references changed)
 ~ play::toClient::packet_open_window [FieldsRemoved, FieldsRetypedScalar]
@@ -61,8 +63,9 @@
     -difficulty: field() => u8;
 = play::toClient::packet_scoreboard_display_objective (references changed)
 ~ play::toClient::packet_spawn_entity [FieldsRetypedScalar]
-    ~type: field() => i8; -> field() => varint;
-= play::toClient::packet_spawn_entity_living (references changed)
+    ~type: field() => i8; -> field() => EntityType;
+~ play::toClient::packet_spawn_entity_living [FieldsRetypedScalar]
+    ~type: field() => varint; -> field() => EntityType;
 = play::toClient::packet_spawn_entity_painting (references changed)
 = play::toClient::packet_spawn_position (references changed)
 ~ play::toClient::packet_tags [FieldsAdded]

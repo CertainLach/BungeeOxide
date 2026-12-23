@@ -11,7 +11,7 @@ pub struct Args<'a> {
 pub enum CommandNodeExtraNodeData {
 	V0,
 	V1(String),
-	V2(super::CommandNodeExtraNodeDataV2),
+	V2(Box<super::CommandNodeExtraNodeDataV2>),
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
@@ -50,12 +50,12 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	match *__tag {
 		0_u8 => Ok(Ty::V0),
 		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::V2(super::command_node_extra_node_data_v2::deserialize_bytes(
+		2_u8 => Ok(Ty::V2(Box::new(super::command_node_extra_node_data_v2::deserialize_bytes(
 			input,
 			super::command_node_extra_node_data_v2::Args {
 				flags_has_custom_suggestions: args.flags_has_custom_suggestions,
 			},
-		)?)),
+		)?))),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }

@@ -110,8 +110,8 @@ fn blocking(slot: &mut c::slot::Ty) {
 	{
 		return;
 	}
-	s.components
-		.push(ComponentC::Consumable(c::slot_component_consumable::Ty {
+	s.components.push(ComponentC::Consumable(Box::new(
+		c::slot_component_consumable::Ty {
 			consume_seconds: 3600.0,
 			animation: c::slot_component_consumable_animation::Ty::Block,
 			sound: SoundHolder::Inline(v1_21_1::item_sound_event::Ty {
@@ -120,7 +120,8 @@ fn blocking(slot: &mut c::slot::Ty) {
 			}),
 			makes_particles: false,
 			effects: vec![],
-		}));
+		},
+	)));
 }
 
 fn item_up(id: i32) -> i32 {
@@ -320,14 +321,14 @@ pub fn tricky_play_tags_down_1_21_3(
 }
 
 pub fn tricky_custom_model_data_up_1_21_4(v: i32, _cx: &mut Session) -> Result<ComponentC> {
-	Ok(ComponentC::CustomModelData(
+	Ok(ComponentC::CustomModelData(Box::new(
 		c::slot_component_custom_model_data::Ty {
 			floats: vec![v as f32],
 			flags: vec![],
 			strings: vec![],
 			colors: vec![],
 		},
-	))
+	)))
 }
 
 pub fn tricky_custom_model_data_down_1_21_3(

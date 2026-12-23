@@ -827,11 +827,11 @@ fn lore_slot(id: i32, lines: &[&str]) -> Slot {
 		))),
 	);
 	let display = Nbt::new("display", Tag::Compound(vec![lore]));
-	Slot::True(v1_13_2::slot_true::Ty {
+	Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(id),
 		item_count: 3,
 		nbt_data: Some(Nbt::new("", Tag::Compound(vec![display]))),
-	})
+	}))
 }
 
 #[test]
@@ -889,16 +889,16 @@ fn trader_list_becomes_trade_list() {
 	data.extend(5i32.to_be_bytes());
 	data.push(1);
 	let mut o = Output::new();
-	let emerald = Slot::True(v1_13_2::slot_true::Ty {
+	let emerald = Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(item(V1_13_2, "emerald")),
 		item_count: 2,
 		nbt_data: None,
-	});
-	let dye = Slot::True(v1_13_2::slot_true::Ty {
+	}));
+	let dye = Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(item(V1_13_2, "rose_red")),
 		item_count: 1,
 		nbt_data: None,
-	});
+	}));
 	v1_13_2::slot::serialize(&emerald, &mut o).unwrap();
 	v1_13_2::slot::serialize(&dye, &mut o).unwrap();
 	data.extend(o.into_inner());
@@ -1081,28 +1081,28 @@ fn particles_are_renumbered() {
 
 #[test]
 fn recipes_and_tags_use_new_ids() {
-	let stick = Slot::True(v1_13_2::slot_true::Ty {
+	let stick = Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(item(V1_13_2, "stick")),
 		item_count: 1,
 		nbt_data: None,
-	});
-	let sign = Slot::True(v1_13_2::slot_true::Ty {
+	}));
+	let sign = Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(item(V1_13_2, "sign")),
 		item_count: 3,
 		nbt_data: None,
-	});
+	}));
 	let recipes = C13::DeclareRecipes(vec![
 		v1_13_2::play_to_client_packet_declare_recipes_items::Ty {
 			recipe_id: "minecraft:sign".into(),
 			r#type: "crafting_shaped".into(),
 			data: v1_13_2::play_to_client_packet_declare_recipes_items_data::Ty::CraftingShaped(
-				v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shaped::Ty {
+				Box::new(v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shaped::Ty {
 					width: 1,
 					height: 1,
 					group: String::new(),
 					ingredients: vec![vec![vec![stick]]],
 					result: sign,
-				},
+				}),
 			),
 		},
 		v1_13_2::play_to_client_packet_declare_recipes_items::Ty {
@@ -1174,7 +1174,7 @@ fn nbt_arguments_and_explosions_follow_1_14() {
 		},
 		children: Vec::new(),
 		redirect_node: v1_13_2::command_node_redirect_node::Ty::Default(0),
-		extra_node_data: v1_13_2::command_node_extra_node_data::Ty::V2(
+		extra_node_data: v1_13_2::command_node_extra_node_data::Ty::V2(Box::new(
 			v1_13_2::command_node_extra_node_data_v2::Ty {
 				name: "tag".into(),
 				parser: parser.into(),
@@ -1182,7 +1182,7 @@ fn nbt_arguments_and_explosions_follow_1_14() {
 				suggestion_type:
 					v1_13_2::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
 			},
-		),
+		)),
 	};
 	let packet = C13::DeclareCommands(v1_13_2::play_to_client_packet_declare_commands::Ty {
 		nodes: vec![node("minecraft:nbt", Parser::MinecraftNbt)],
@@ -1402,11 +1402,11 @@ fn equipment_beds_and_sounds_reach_old_clients() {
 	let mut cx = Session::new();
 	login15(&mut cx, true);
 	down(&mob15(40, "horse"), &mut cx);
-	let armor = Slot::True(v1_13_2::slot_true::Ty {
+	let armor = Slot::True(Box::new(v1_13_2::slot_true::Ty {
 		item_id: ItemId(item(V1_15_2, "diamond_horse_armor")),
 		item_count: 1,
 		nbt_data: None,
-	});
+	}));
 	let out = down(
 		&C15::EntityEquipment(v1_15_2::play_to_client_packet_entity_equipment::Ty {
 			entity_id: 40,
@@ -1555,7 +1555,7 @@ fn newer_blocks_windows_and_commands_degrade() {
 		},
 		children: Vec::new(),
 		redirect_node: v1_13_2::command_node_redirect_node::Ty::Default(0),
-		extra_node_data: v1_13_2::command_node_extra_node_data::Ty::V2(
+		extra_node_data: v1_13_2::command_node_extra_node_data::Ty::V2(Box::new(
 			v1_13_2::command_node_extra_node_data_v2::Ty {
 				name: "arg".into(),
 				parser: parser.into(),
@@ -1563,7 +1563,7 @@ fn newer_blocks_windows_and_commands_degrade() {
 				suggestion_type:
 					v1_13_2::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
 			},
-		),
+		)),
 	};
 	let out = down(
 		&C15::DeclareCommands(v1_15_2::play_to_client_packet_declare_commands::Ty {

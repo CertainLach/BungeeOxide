@@ -249,7 +249,7 @@ pub(super) fn particle_17(id: i32, d: v1_17::particle_data::Ty) -> Particle {
 		]),
 		D::V4(s) | D::V25(s) => PData::State(s),
 		D::V36(i) => PData::Item(i),
-		D::V37(v) => PData::Vibration(v),
+		D::V37(v) => PData::Vibration(*v),
 		D::Default(_) => PData::None,
 	};
 	Particle { id, data }
@@ -289,7 +289,7 @@ pub(super) fn data_17(p: Particle) -> Option<v1_17::particle_data::Ty> {
 		(4, PData::State(s)) => D::V4(s),
 		(25, PData::State(s)) => D::V25(s),
 		(36, PData::Item(i)) => D::V36(i),
-		(37, PData::Vibration(v)) => D::V37(v),
+		(37, PData::Vibration(v)) => D::V37(Box::new(v)),
 		(id, PData::None) => D::Default(id),
 		_ => return None,
 	})
@@ -317,7 +317,7 @@ macro_rules! meta_codec {
 						M::V11(x) => Meta::Direction(x),
 						M::V12(x) => Meta::OptUuid(x),
 						M::V13(x) => Meta::OptState(x),
-						M::V14(x) => Meta::Nbt(x),
+						M::V14(x) => Meta::Nbt(*x),
 						M::V15(p) => Meta::Particle($pfrom(p.particle_id, p.data)),
 						M::V16(v) => {
 							Meta::Villager(v.villager_type, v.villager_profession, v.level)
@@ -354,7 +354,7 @@ macro_rules! meta_codec {
 						Meta::Direction(x) => (11, M::V11(x)),
 						Meta::OptUuid(x) => (12, M::V12(x)),
 						Meta::OptState(x) => (13, M::V13(x)),
-						Meta::Nbt(x) => (14, M::V14(x)),
+						Meta::Nbt(x) => (14, M::V14(Box::new(x))),
 						Meta::Particle(p) => {
 							let particle_id = p.id;
 							(

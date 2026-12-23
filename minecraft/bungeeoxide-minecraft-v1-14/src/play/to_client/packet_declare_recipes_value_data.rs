@@ -8,10 +8,10 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketDeclareRecipesValueData {
-	MinecraftBlasting(super::super::super::MinecraftSmeltingFormat),
-	MinecraftCampfireCooking(super::super::super::MinecraftSmeltingFormat),
-	MinecraftCraftingShaped(super::PacketDeclareRecipesValueDataMinecraftCraftingShaped),
-	MinecraftCraftingShapeless(super::PacketDeclareRecipesValueDataMinecraftCraftingShapeless),
+	MinecraftBlasting(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftCampfireCooking(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftCraftingShaped(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShaped>),
+	MinecraftCraftingShapeless(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShapeless>),
 	MinecraftCraftingSpecialArmordye,
 	MinecraftCraftingSpecialBanneraddpattern,
 	MinecraftCraftingSpecialBannerduplicate,
@@ -26,9 +26,9 @@ pub enum PacketDeclareRecipesValueData {
 	MinecraftCraftingSpecialShulkerboxcoloring,
 	MinecraftCraftingSpecialSuspiciousstew,
 	MinecraftCraftingSpecialTippedarrow,
-	MinecraftSmelting(super::super::super::MinecraftSmeltingFormat),
-	MinecraftSmoking(super::super::super::MinecraftSmeltingFormat),
-	MinecraftStonecutting(super::PacketDeclareRecipesValueDataMinecraftStonecutting),
+	MinecraftSmelting(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftSmoking(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftStonecutting(Box<super::PacketDeclareRecipesValueDataMinecraftStonecutting>),
 	Default(String),
 }
 
@@ -172,22 +172,26 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.r#type;
 	if *__tag == String::from("minecraft:blasting") {
 		return Ok(Ty::MinecraftBlasting(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("minecraft:campfire_cooking") {
 		return Ok(Ty::MinecraftCampfireCooking(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("minecraft:crafting_shaped") {
 		return Ok(Ty::MinecraftCraftingShaped(
-			super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(
+				input,
+			)?),
 		));
 	}
 	if *__tag == String::from("minecraft:crafting_shapeless") {
 		return Ok(Ty::MinecraftCraftingShapeless(
-			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(
+				input,
+			)?),
 		));
 	}
 	if *__tag == String::from("minecraft:crafting_special_armordye") {
@@ -234,17 +238,17 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 	if *__tag == String::from("minecraft:smelting") {
 		return Ok(Ty::MinecraftSmelting(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("minecraft:smoking") {
 		return Ok(Ty::MinecraftSmoking(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		));
 	}
 	if *__tag == String::from("minecraft:stonecutting") {
 		return Ok(Ty::MinecraftStonecutting(
-			super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
 		));
 	}
 	Ok(Ty::Default(__tag.clone()))

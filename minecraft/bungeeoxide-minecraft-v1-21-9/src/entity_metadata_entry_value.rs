@@ -34,7 +34,7 @@ pub enum EntityMetadataEntryValue {
 	WeatheringCopperGolemState(::bungeeoxide_minecraft_root::Varint),
 	Vector3(::bungeeoxide_minecraft_v1_19_4::Vec3f),
 	Quaternion(::bungeeoxide_minecraft_v1_19_4::Vec4f),
-	ResolvableProfile(super::ResolvableProfile),
+	ResolvableProfile(Box<super::ResolvableProfile>),
 	String(String),
 	Component(::bungeeoxide_minecraft_root::AnonymousNbt),
 	OptionalComponent(Option<::bungeeoxide_minecraft_root::AnonymousNbt>),
@@ -299,7 +299,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			plain(::bungeeoxide_minecraft_v1_19_4::vec4f::deserialize_bytes)(input)?,
 		)),
 		36_i32 => Ok(Ty::ResolvableProfile(
-			plain(super::resolvable_profile::deserialize_bytes)(input)?,
+			Box::new(plain(super::resolvable_profile::deserialize_bytes)(input)?),
 		)),
 		4_i32 => {
 			Ok(Ty::String(plain(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes)(

@@ -680,11 +680,11 @@ fn block_updates_follow_the_registries() {
 }
 
 fn slot(version: Version, name: &str, count: i8) -> v1_15_2::slot::Ty {
-	v1_15_2::slot::Ty::True(v1_15_2::slot_true::Ty {
+	v1_15_2::slot::Ty::True(Box::new(v1_15_2::slot_true::Ty {
 		item_id: ItemId(item(version, name)),
 		item_count: count,
 		nbt_data: None,
-	})
+	}))
 }
 
 fn slot_name(version: Version, s: &v1_15_2::slot::Ty) -> String {
@@ -1052,13 +1052,13 @@ fn shaped_recipes_keep_ingredient_order() {
 		r#type: "minecraft:crafting_shaped".to_owned(),
 		recipe_id: "minecraft:test".to_owned(),
 		data: v1_15_2::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftCraftingShaped(
-			v1_15_2::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
+			Box::new(v1_15_2::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
 				width: 2,
 				height: 3,
 				group: String::new(),
 				ingredients,
 				result: slot(Version::V1_15_2, "grass_path", 1),
-			},
+			}),
 		),
 	}],
 	);
@@ -2344,7 +2344,7 @@ fn texts_lose_newer_formatting_for_1_15_2() {
 		extra_node_data: data,
 	};
 	let commands = C16::DeclareCommands(v1_16::play_to_client_packet_declare_commands::Ty {
-		nodes: vec![node(v1_16::command_node_extra_node_data::Ty::V2(
+		nodes: vec![node(v1_16::command_node_extra_node_data::Ty::V2(Box::new(
 			v1_16::command_node_extra_node_data_v2::Ty {
 				name: "target".to_owned(),
 				parser: "minecraft:uuid".to_owned(),
@@ -2352,7 +2352,7 @@ fn texts_lose_newer_formatting_for_1_15_2() {
 				suggestion_type:
 					v1_16::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
 			},
-		))],
+		)))],
 		root_index: 0,
 	});
 	let C15::DeclareCommands(d) = one(down_16(&commands, &mut cx)) else {

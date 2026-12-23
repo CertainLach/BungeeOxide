@@ -492,17 +492,19 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 		.filter_map(|e| effect(e.as_compound()?))
 		.collect();
 	if potion.is_some() || color.is_some() || !effects.is_empty() {
-		out.push(C::PotionContents(new::slot_component_potion_contents::Ty {
-			potion_id: potion
-				.and_then(|p| RegistryKey::Potion.id_of(NEW, p))
-				.map(PotionId),
-			custom_color: color,
-			custom_effects: effects,
-			custom_name: None,
-		}));
+		out.push(C::PotionContents(Box::new(
+			new::slot_component_potion_contents::Ty {
+				potion_id: potion
+					.and_then(|p| RegistryKey::Potion.id_of(NEW, p))
+					.map(PotionId),
+				custom_color: color,
+				custom_effects: effects,
+				custom_name: None,
+			},
+		)));
 	}
 	if let Some(p) = c.field("SkullOwner").and_then(profile) {
-		out.push(C::Profile(p));
+		out.push(C::Profile(Box::new(p)));
 	}
 	if let Some(be) = c.field("BlockEntityTag").and_then(Payload::as_compound) {
 		let patterns = banner(be);
@@ -536,7 +538,7 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 		}));
 	}
 	if let Some(e) = c.field("Explosion").and_then(Payload::as_compound) {
-		out.push(C::FireworkExplosion(explosion(e)));
+		out.push(C::FireworkExplosion(Box::new(explosion(e))));
 	}
 	let pages = c.field("pages").map(Payload::values).unwrap_or_default();
 	match strip(name) {
@@ -549,7 +551,7 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 				})
 				.collect(),
 		)),
-		"written_book" => out.push(C::WrittenBookContent(
+		"written_book" => out.push(C::WrittenBookContent(Box::new(
 			new::slot_component_written_book_content::Ty {
 				raw_title: c
 					.field("title")
@@ -572,7 +574,7 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 					.collect(),
 				resolved: c.field("resolved").and_then(Payload::to_i32).unwrap_or(0) != 0,
 			},
-		)),
+		))),
 		_ => {}
 	}
 	if let Some(p) = predicates(c, "CanPlaceOn", shown(HIDE_CAN_PLACE)) {
@@ -612,7 +614,7 @@ pub fn to_components(v: Old) -> New {
 			let bytes: Vec<u8> = b.iter().map(|x| *x as u8).collect();
 			if let Ok(mut d) = decode(&bytes, |i| new::slot_default::deserialize(i)) {
 				d.item_id = ItemId(id);
-				return New::Default(s.item_count, d);
+				return New::Default(s.item_count, Box::new(d));
 			}
 		}
 		added = components(name, &c);
@@ -622,11 +624,11 @@ pub fn to_components(v: Old) -> New {
 	}
 	New::Default(
 		s.item_count,
-		new::slot_default::Ty {
+		Box::new(new::slot_default::Ty {
 			item_id: ItemId(id),
 			components: added,
 			remove_components: vec![],
-		},
+		}),
 	)
 }
 
@@ -634,11 +636,11 @@ pub fn non_empty(v: Old) -> New {
 	match to_components(v) {
 		New::V0 => New::Default(
 			1,
-			new::slot_default::Ty {
+			Box::new(new::slot_default::Ty {
 				item_id: ItemId(1),
 				components: vec![],
 				remove_components: vec![],
-			},
+			}),
 		),
 		v => v,
 	}
@@ -891,7 +893,7 @@ pub fn to_legacy(v: New) -> Old {
 	};
 	let backup = (!restored(&s.components)
 		&& !(s.components.is_empty() && s.remove_components.is_empty()))
-	.then(|| super::common::encode(&s, new::slot_default::serialize).ok())
+	.then(|| super::common::encode(&*s, new::slot_default::serialize).ok())
 	.flatten();
 	let mut nbt = legacy_tag(s.components);
 	if let Some(bytes) = backup {

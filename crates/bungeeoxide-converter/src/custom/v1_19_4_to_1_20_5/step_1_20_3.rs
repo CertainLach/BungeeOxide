@@ -123,7 +123,7 @@ pub fn trails_metadata_1_20_2_to_1_20_3(
 		let ty = type_id(&e.r#type, old::entity_metadata_items_type::serialize)?;
 		let value = match e.value {
 			V::Particle(p) => {
-				match particle_bytes(OLD, NEW, &encode(&p, old::particle::serialize)?) {
+				match particle_bytes(OLD, NEW, &encode(&*p, old::particle::serialize)?) {
 					Ok(b) => b,
 					Err(Error::Dropped) => continue,
 					Err(e) => return Err(e),
@@ -192,7 +192,7 @@ pub fn trails_metadata_1_20_3_to_1_20_2(
 				new::entity_metadata_item::serialize,
 			)?,
 			V::Particle(p) => {
-				match particle_bytes(NEW, OLD, &encode(&p, new::particle::serialize)?) {
+				match particle_bytes(NEW, OLD, &encode(&*p, new::particle::serialize)?) {
 					Ok(b) => b,
 					Err(Error::Dropped) => continue,
 					Err(e) => return Err(e),

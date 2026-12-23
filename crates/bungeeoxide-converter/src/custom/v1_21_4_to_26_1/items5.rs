@@ -123,7 +123,7 @@ fn material_up(m: a::slot_component_trim_material::Ty) -> b::slot_component_trim
 	match m {
 		a::slot_component_trim_material::Ty::Id(i) => b::slot_component_trim_material::Ty::Id(i),
 		a::slot_component_trim_material::Ty::Inline(m) => {
-			b::slot_component_trim_material::Ty::Inline(b::armor_trim_material::Ty {
+			b::slot_component_trim_material::Ty::Inline(Box::new(b::armor_trim_material::Ty {
 				asset_base: m.asset_name,
 				override_armor_assets: m
 					.override_armor_assets
@@ -134,7 +134,7 @@ fn material_up(m: a::slot_component_trim_material::Ty) -> b::slot_component_trim
 					})
 					.collect(),
 				description: text_up(m.description),
-			})
+			}))
 		}
 	}
 }
@@ -143,11 +143,11 @@ fn pattern_up(p: a::slot_component_trim_pattern::Ty) -> b::slot_component_trim_p
 	match p {
 		a::slot_component_trim_pattern::Ty::Id(i) => b::slot_component_trim_pattern::Ty::Id(i),
 		a::slot_component_trim_pattern::Ty::Inline(p) => {
-			b::slot_component_trim_pattern::Ty::Inline(b::armor_trim_pattern::Ty {
+			b::slot_component_trim_pattern::Ty::Inline(Box::new(b::armor_trim_pattern::Ty {
 				asset_id: p.asset_id,
 				description: text_up(p.description),
 				decal: p.decal,
-			})
+			}))
 		}
 	}
 }
@@ -156,7 +156,7 @@ fn material_down(m: b::slot_component_trim_material::Ty) -> a::slot_component_tr
 	match m {
 		b::slot_component_trim_material::Ty::Id(i) => a::slot_component_trim_material::Ty::Id(i),
 		b::slot_component_trim_material::Ty::Inline(m) => {
-			a::slot_component_trim_material::Ty::Inline(a::armor_trim_material::Ty {
+			a::slot_component_trim_material::Ty::Inline(Box::new(a::armor_trim_material::Ty {
 				asset_name: m.asset_base,
 				ingredient_id: 0,
 				override_armor_assets: m
@@ -168,7 +168,7 @@ fn material_down(m: b::slot_component_trim_material::Ty) -> a::slot_component_tr
 					})
 					.collect(),
 				description: m.description,
-			})
+			}))
 		}
 	}
 }
@@ -177,12 +177,12 @@ fn pattern_down(p: b::slot_component_trim_pattern::Ty) -> a::slot_component_trim
 	match p {
 		b::slot_component_trim_pattern::Ty::Id(i) => a::slot_component_trim_pattern::Ty::Id(i),
 		b::slot_component_trim_pattern::Ty::Inline(p) => {
-			a::slot_component_trim_pattern::Ty::Inline(a::armor_trim_pattern::Ty {
+			a::slot_component_trim_pattern::Ty::Inline(Box::new(a::armor_trim_pattern::Ty {
 				asset_id: p.asset_id,
 				template_item_id: 0,
 				description: p.description,
 				decal: p.decal,
-			})
+			}))
 		}
 	}
 }
@@ -210,7 +210,7 @@ fn bucket_up(
 }
 
 fn blocks_attacks() -> b::slot_component::Ty {
-	b::slot_component::Ty::BlocksAttacks(b::slot_component_blocks_attacks::Ty {
+	b::slot_component::Ty::BlocksAttacks(Box::new(b::slot_component_blocks_attacks::Ty {
 		block_delay_seconds: 0.0,
 		disable_cooldown_scale: 0.0,
 		damage_reductions: vec![
@@ -229,7 +229,7 @@ fn blocks_attacks() -> b::slot_component::Ty {
 		bypassed_by: None,
 		block_sound: None,
 		disable_sound: None,
-	})
+	}))
 }
 
 static OLD_TYPES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
@@ -434,13 +434,13 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			}
 			A::Consumable(c) => {
 				let mut c: b::slot_component_consumable::Ty = recode(
-					&c,
+					&*c,
 					a::slot_component_consumable::serialize,
 					b::slot_component_consumable::deserialize,
 				)?;
 				c.sound = sound_up(c.sound)?;
 				c.effects = effects(c.effects, sound_up)?;
-				B::Consumable(c)
+				B::Consumable(Box::new(c))
 			}
 			A::DeathProtection(e) => B::DeathProtection(effects(e, sound_up)?),
 			A::Tool(t) => {
@@ -462,7 +462,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 					can_destroy_blocks_in_creative: creative,
 				})
 			}
-			A::Equippable(e) => B::Equippable(b::slot_component_equippable::Ty {
+			A::Equippable(e) => B::Equippable(Box::new(b::slot_component_equippable::Ty {
 				slot: recode(
 					&e.slot,
 					a::slot_component_equippable_slot::serialize,
@@ -479,7 +479,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 				swappable: e.swappable,
 				damageable: e.damageable,
 				equip_on_interact: false,
-			}),
+			})),
 			A::Repairable(s) => B::Repairable(remap::item_set(OLD, NEW, s)?),
 			A::PotDecorations(v) => B::PotDecorations(remap::item_ids(OLD, NEW, &v)),
 			A::UseRemainder(s) => B::UseRemainder(slot_up(s)?),
@@ -489,7 +489,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 			A::BucketEntityData(t) => B::BucketEntityData(bucket_up(t, &mut out)),
 			A::WrittenBookContent(w) => {
 				let mut w: b::slot_component_written_book_content::Ty = recode(
-					&w,
+					&*w,
 					a::slot_component_written_book_content::serialize,
 					b::slot_component_written_book_content::deserialize,
 				)?;
@@ -497,7 +497,7 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 					page.content = text_up(page.content.clone());
 					page.filtered_content = page.filtered_content.take().map(text_up);
 				}
-				B::WrittenBookContent(w)
+				B::WrittenBookContent(Box::new(w))
 			}
 			other => match component_up(&other)? {
 				Some(c) => c,
@@ -520,11 +520,11 @@ pub fn slot_up(s: a::slot::Ty) -> Result<b::slot::Ty> {
 	}
 	Ok(b::slot::Ty::Default(
 		count,
-		b::slot_default::Ty {
+		Box::new(b::slot_default::Ty {
 			item_id: ItemId(item_id),
 			components: out,
 			remove_components: removes,
-		},
+		}),
 	))
 }
 
@@ -573,7 +573,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 			B::Lore(lines) => A::Lore(lines.into_iter().map(|l| Some(text::down(l))).collect()),
 			B::WrittenBookContent(w) => {
 				let mut w: a::slot_component_written_book_content::Ty = recode(
-					&w,
+					&*w,
 					b::slot_component_written_book_content::serialize,
 					a::slot_component_written_book_content::deserialize,
 				)?;
@@ -581,7 +581,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 					page.content = text::down(page.content.clone());
 					page.filtered_content = page.filtered_content.take().map(text::down);
 				}
-				A::WrittenBookContent(w)
+				A::WrittenBookContent(Box::new(w))
 			}
 			B::Enchantments(e) => A::Enchantments(a::slot_component_enchantments::Ty {
 				enchantments: e
@@ -678,11 +678,11 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				c.sound = sound_down(c.sound)?;
 				c.effects = effects(c.effects, sound_down)?;
 				match recode(
-					&c,
+					&*c,
 					b::slot_component_consumable::serialize,
 					a::slot_component_consumable::deserialize,
 				) {
-					Ok(c) => A::Consumable(c),
+					Ok(c) => A::Consumable(Box::new(c)),
 					Err(_) => continue,
 				}
 			}
@@ -702,7 +702,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				default_mining_speed: t.default_mining_speed,
 				damage_per_block: t.damage_per_block,
 			}),
-			B::Equippable(e) => A::Equippable(a::slot_component_equippable::Ty {
+			B::Equippable(e) => A::Equippable(Box::new(a::slot_component_equippable::Ty {
 				slot: match recode(
 					&e.slot,
 					b::slot_component_equippable_slot::serialize,
@@ -721,7 +721,7 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 				dispensable: e.dispensable,
 				swappable: e.swappable,
 				damageable: e.damageable,
-			}),
+			})),
 			B::Repairable(s) => A::Repairable(remap::item_set(NEW, OLD, s)?),
 			B::PotDecorations(v) => A::PotDecorations(remap::item_ids(NEW, OLD, &v)),
 			B::UseRemainder(s) => A::UseRemainder(slot_down(s)?),
@@ -769,22 +769,22 @@ pub fn slot_down(s: b::slot::Ty) -> Result<a::slot::Ty> {
 	}
 	Ok(a::slot::Ty::Default(
 		count,
-		a::slot_default::Ty {
+		Box::new(a::slot_default::Ty {
 			item_id: ItemId(item_id),
 			components: out,
 			remove_components: removes,
-		},
+		}),
 	))
 }
 
 pub fn components_up(v: Vec<a::slot_component::Ty>) -> Result<Vec<b::slot_component::Ty>> {
 	match slot_up(a::slot::Ty::Default(
 		1,
-		a::slot_default::Ty {
+		Box::new(a::slot_default::Ty {
 			item_id: ItemId(0),
 			components: v,
 			remove_components: Vec::new(),
-		},
+		}),
 	))? {
 		b::slot::Ty::Default(_, d) => Ok(d.components),
 		b::slot::Ty::V0 => Err(Error::Dropped),
@@ -794,11 +794,11 @@ pub fn components_up(v: Vec<a::slot_component::Ty>) -> Result<Vec<b::slot_compon
 pub fn components_down(v: Vec<b::slot_component::Ty>) -> Result<Vec<a::slot_component::Ty>> {
 	match slot_down(b::slot::Ty::Default(
 		1,
-		b::slot_default::Ty {
+		Box::new(b::slot_default::Ty {
 			item_id: ItemId(0),
 			components: v,
 			remove_components: Vec::new(),
-		},
+		}),
 	))? {
 		a::slot::Ty::Default(_, d) => Ok(d.components),
 		a::slot::Ty::V0 => Err(Error::Dropped),

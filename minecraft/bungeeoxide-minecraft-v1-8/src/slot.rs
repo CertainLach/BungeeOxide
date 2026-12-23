@@ -5,7 +5,7 @@ use crate::pds::{Error, Input, Output, TagMismatch};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Slot {
 	_1,
-	Default(super::SlotDefault),
+	Default(Box<super::SlotDefault>),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -43,10 +43,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let b_tag = __tag;
 	match *__tag {
 		-1_i16 => Ok(Ty::_1),
-		_ => Ok(Ty::Default(super::slot_default::deserialize_bytes(
+		_ => Ok(Ty::Default(Box::new(super::slot_default::deserialize_bytes(
 			input,
 			super::slot_default::Args { tag_0: b_tag },
-		)?)),
+		)?))),
 	}
 }
 

@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketPlayerInfoDataValuePlayer<'i> {
-	True(super::super::super::GameProfileNameProp<'i>),
+	True(Box<super::super::super::GameProfileNameProp<'i>>),
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
@@ -32,7 +32,7 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::B
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValuePlayer) -> Ty<'i> {
 	match _0 {
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValuePlayer::True(__v) => {
-			Ty::True(super::super::super::game_profile_name_prop::view(__v))
+			Ty::True(Box::new(super::super::super::game_profile_name_prop::view(__v)))
 		}
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValuePlayer::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -50,9 +50,9 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	let __tag = args.action_add_player;
 	match *__tag {
-		true => {
-			Ok(Ty::True(super::super::super::game_profile_name_prop::deserialize_bytes(input)?))
-		}
+		true => Ok(Ty::True(Box::new(super::super::super::game_profile_name_prop::deserialize_bytes(
+			input,
+		)?))),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }

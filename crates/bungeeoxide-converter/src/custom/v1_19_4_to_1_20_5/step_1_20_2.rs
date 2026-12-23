@@ -124,14 +124,14 @@ pub fn trails_slot_1_20_to_1_20_2(v: old::slot::Ty, _cx: &mut Session) -> Result
 pub fn trails_slot_1_20_2_to_1_20(v: new::slot::Ty, _cx: &mut Session) -> Result<old::slot::Ty> {
 	Ok(match v {
 		new::slot::Ty::False => old::slot::Ty::False,
-		new::slot::Ty::True(s) => old::slot::Ty::True(old::slot_true::Ty {
+		new::slot::Ty::True(s) => old::slot::Ty::True(Box::new(old::slot_true::Ty {
 			item_id: s.item_id,
 			item_count: s.item_count,
 			nbt_data: s.nbt_data.map(|mut t| {
 				item_nbt(&mut t, false);
 				t.named("")
 			}),
-		}),
+		})),
 	})
 }
 
@@ -177,7 +177,7 @@ particle!(particle_1_20_to_1_20_2, old, new, OLD, NEW, slot_bytes_up);
 particle!(particle_1_20_2_to_1_20, new, old, NEW, OLD, slot_bytes_down);
 
 macro_rules! metadata {
-	($name:ident, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $particle:ident, $slot:ident, $nbt:expr_2021) => {
+	($name:ident, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $particle:expr_2021, $slot:ident, $nbt:expr_2021) => {
 		fn $name(
 			entity: i32,
 			v: $src::entity_metadata::Ty,
@@ -228,9 +228,9 @@ metadata!(
 	new,
 	OLD,
 	NEW,
-	particle_1_20_to_1_20_2,
+	|p: old::particle::Ty| particle_1_20_to_1_20_2(p).map(Box::new),
 	trails_slot_1_20_to_1_20_2,
-	Tag::from
+	|t: Box<Entry>| Tag::from(*t)
 );
 metadata!(
 	metadata_down,
@@ -238,9 +238,9 @@ metadata!(
 	old,
 	NEW,
 	OLD,
-	particle_1_20_2_to_1_20,
+	|p: Box<new::particle::Ty>| particle_1_20_2_to_1_20(*p),
 	trails_slot_1_20_2_to_1_20,
-	Entry::from
+	|t: Tag| Box::new(Entry::from(t))
 );
 
 arm!(

@@ -27,8 +27,8 @@ pub enum SlotComponent {
 	SheepColor(::bungeeoxide_minecraft_v26_1::DyeColor),
 	ShulkerColor(::bungeeoxide_minecraft_v26_1::DyeColor),
 	ProvidesPotteryPattern(::bungeeoxide_minecraft_root::Varint),
-	SignTextFront(super::SlotComponentSignTextFront),
-	SignTextBack(super::SlotComponentSignTextBack),
+	SignTextFront(Box<super::SlotComponentSignTextFront>),
+	SignTextBack(Box<super::SlotComponentSignTextBack>),
 	Rarity(super::SlotComponentRarity),
 	Waxed,
 	CushionColor(::bungeeoxide_minecraft_root::Varint),
@@ -36,7 +36,7 @@ pub enum SlotComponent {
 	CanPlaceOn(Vec<super::ItemBlockPredicate>),
 	CanBreak(Vec<super::ItemBlockPredicate>),
 	AttributeModifiers(Vec<super::SlotComponentAttributeModifiersValue>),
-	CustomModelData(super::SlotComponentCustomModelData),
+	CustomModelData(Box<super::SlotComponentCustomModelData>),
 	TooltipDisplay(super::SlotComponentTooltipDisplay),
 	RepairCost(::bungeeoxide_minecraft_root::Varint),
 	MaxDamage(::bungeeoxide_minecraft_root::Varint),
@@ -44,8 +44,8 @@ pub enum SlotComponent {
 	EnchantmentGlintOverride(::bungeeoxide_minecraft_root::Bool),
 	IntangibleProjectile(::bungeeoxide_minecraft_root::AnonymousNbt),
 	Food(super::SlotComponentFood),
-	Consumable(super::SlotComponentConsumable),
-	UseRemainder(super::ItemStackTemplate),
+	Consumable(Box<super::SlotComponentConsumable>),
+	UseRemainder(Box<super::ItemStackTemplate>),
 	UseCooldown(super::SlotComponentUseCooldown),
 	DamageResistant(::bungeeoxide_minecraft_v1_20_5::IdSet),
 	Tool(super::SlotComponentTool),
@@ -53,14 +53,14 @@ pub enum SlotComponent {
 	Damage(::bungeeoxide_minecraft_root::Varint),
 	AttackRange(super::SlotComponentAttackRange),
 	Enchantable(::bungeeoxide_minecraft_root::Varint),
-	Equippable(super::SlotComponentEquippable),
+	Equippable(Box<super::SlotComponentEquippable>),
 	Repairable(::bungeeoxide_minecraft_v1_20_5::IdSet),
 	Glider,
 	TooltipStyle(String),
 	DeathProtection(Vec<super::ItemConsumeEffect>),
-	BlocksAttacks(super::SlotComponentBlocksAttacks),
-	PiercingWeapon(super::SlotComponentPiercingWeapon),
-	KineticWeapon(super::SlotComponentKineticWeapon),
+	BlocksAttacks(Box<super::SlotComponentBlocksAttacks>),
+	PiercingWeapon(Box<super::SlotComponentPiercingWeapon>),
+	KineticWeapon(Box<super::SlotComponentKineticWeapon>),
 	Unbreakable,
 	AttackAnimation(super::SlotComponentAttackAnimation),
 	InteractAnimation(super::SlotComponentInteractAnimation),
@@ -76,11 +76,11 @@ pub enum SlotComponent {
 	MapPostProcessing(::bungeeoxide_minecraft_root::Varint),
 	ChargedProjectiles(Vec<super::ItemStackTemplate>),
 	BundleContents(Vec<super::ItemStackTemplate>),
-	PotionContents(super::SlotComponentPotionContents),
+	PotionContents(Box<super::SlotComponentPotionContents>),
 	PotionDurationScale(::bungeeoxide_minecraft_root::F32),
 	SuspiciousStewEffects(Vec<super::SlotComponentSuspiciousStewEffectsValue>),
 	WritableBookContent(Vec<::bungeeoxide_minecraft_v1_20_5::ItemBookPage>),
-	WrittenBookContent(super::SlotComponentWrittenBookContent),
+	WrittenBookContent(Box<super::SlotComponentWrittenBookContent>),
 	Trim(super::SlotComponentTrim),
 	DebugStickState(::bungeeoxide_minecraft_root::AnonymousNbt),
 	CustomName(::bungeeoxide_minecraft_root::AnonymousNbt),
@@ -93,26 +93,26 @@ pub enum SlotComponent {
 	JukeboxPlayable(super::SlotComponentJukeboxPlayable),
 	ProvidesBannerPatterns(::bungeeoxide_minecraft_v1_20_5::IdSet),
 	Recipes(::bungeeoxide_minecraft_root::AnonymousNbt),
-	LodestoneTracker(super::SlotComponentLodestoneTracker),
+	LodestoneTracker(Box<super::SlotComponentLodestoneTracker>),
 	MinimumAttackCharge(::bungeeoxide_minecraft_root::F32),
-	FireworkExplosion(::bungeeoxide_minecraft_v1_20_5::ItemFireworkExplosion),
+	FireworkExplosion(Box<::bungeeoxide_minecraft_v1_20_5::ItemFireworkExplosion>),
 	Fireworks(super::SlotComponentFireworks),
-	Profile(::bungeeoxide_minecraft_v1_21_9::ResolvableProfile),
+	Profile(Box<::bungeeoxide_minecraft_v1_21_9::ResolvableProfile>),
 	NoteBlockSound(String),
 	BannerPatterns(Vec<::bungeeoxide_minecraft_v1_20_5::BannerPatternLayer>),
 	BaseColor(::bungeeoxide_minecraft_v26_1::DyeColor),
-	PotDecorations(super::SlotComponentPotDecorations),
+	PotDecorations(Box<super::SlotComponentPotDecorations>),
 	Container(Vec<Option<super::ItemStackTemplate>>),
 	BlockState(Vec<super::SlotComponentBlockStateValue>),
 	Bees(Vec<super::SlotComponentBeesValue>),
 	DamageType(::bungeeoxide_minecraft_root::Varint),
-	SulfurCubeContent(super::ItemStackTemplate),
+	SulfurCubeContent(Box<super::ItemStackTemplate>),
 	Lock(::bungeeoxide_minecraft_root::AnonymousNbt),
 	ContainerLoot(::bungeeoxide_minecraft_root::AnonymousNbt),
 	BreakSound(::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder),
 	Compostable(super::ContextProviderHolder),
-	CookingFuel(super::SlotComponentCookingFuel),
-	BrewingFuel(super::SlotComponentBrewingFuel),
+	CookingFuel(Box<super::SlotComponentCookingFuel>),
+	BrewingFuel(Box<super::SlotComponentBrewingFuel>),
 	MobVisibility(super::SlotComponentMobVisibility),
 	VillagerVariant(::bungeeoxide_minecraft_root::Varint),
 	WolfVariant(::bungeeoxide_minecraft_root::Varint),
@@ -743,10 +743,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		118_i32 => Ok(Ty::SignTextFront(
-			super::slot_component_sign_text_front::deserialize_bytes(input)?,
+			Box::new(super::slot_component_sign_text_front::deserialize_bytes(input)?),
 		)),
 		119_i32 => Ok(Ty::SignTextBack(
-			super::slot_component_sign_text_back::deserialize_bytes(input)?,
+			Box::new(super::slot_component_sign_text_back::deserialize_bytes(input)?),
 		)),
 		12_i32 => Ok(Ty::Rarity(super::slot_component_rarity::deserialize_bytes(input)?)),
 		120_i32 => Ok(Ty::Waxed),
@@ -766,7 +766,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::slot_component_attribute_modifiers_value_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		17_i32 => Ok(Ty::CustomModelData(
-			super::slot_component_custom_model_data::deserialize_bytes(input)?,
+			Box::new(super::slot_component_custom_model_data::deserialize_bytes(input)?),
 		)),
 		18_i32 => Ok(Ty::TooltipDisplay(
 			super::slot_component_tooltip_display::deserialize_bytes(input)?,
@@ -783,8 +783,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
 		)),
 		23_i32 => Ok(Ty::Food(super::slot_component_food::deserialize_bytes(input)?)),
-		24_i32 => Ok(Ty::Consumable(super::slot_component_consumable::deserialize_bytes(input)?)),
-		25_i32 => Ok(Ty::UseRemainder(super::item_stack_template::deserialize_bytes(input)?)),
+		24_i32 => Ok(Ty::Consumable(
+			Box::new(super::slot_component_consumable::deserialize_bytes(input)?),
+		)),
+		25_i32 => Ok(Ty::UseRemainder(
+			Box::new(super::item_stack_template::deserialize_bytes(input)?),
+		)),
 		26_i32 => {
 			Ok(Ty::UseCooldown(super::slot_component_use_cooldown::deserialize_bytes(input)?))
 		}
@@ -800,7 +804,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		31_i32 => {
 			Ok(Ty::Enchantable(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
 		}
-		32_i32 => Ok(Ty::Equippable(super::slot_component_equippable::deserialize_bytes(input)?)),
+		32_i32 => Ok(Ty::Equippable(
+			Box::new(super::slot_component_equippable::deserialize_bytes(input)?),
+		)),
 		33_i32 => Ok(Ty::Repairable(
 			::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?,
 		)),
@@ -812,13 +818,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::item_consume_effect_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		37_i32 => Ok(Ty::BlocksAttacks(
-			super::slot_component_blocks_attacks::deserialize_bytes(input)?,
+			Box::new(super::slot_component_blocks_attacks::deserialize_bytes(input)?),
 		)),
 		38_i32 => Ok(Ty::PiercingWeapon(
-			super::slot_component_piercing_weapon::deserialize_bytes(input)?,
+			Box::new(super::slot_component_piercing_weapon::deserialize_bytes(input)?),
 		)),
 		39_i32 => Ok(Ty::KineticWeapon(
-			super::slot_component_kinetic_weapon::deserialize_bytes(input)?,
+			Box::new(super::slot_component_kinetic_weapon::deserialize_bytes(input)?),
 		)),
 		4_i32 => Ok(Ty::Unbreakable),
 		40_i32 => Ok(Ty::AttackAnimation(
@@ -856,7 +862,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			super::item_stack_template_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		53_i32 => Ok(Ty::PotionContents(
-			super::slot_component_potion_contents::deserialize_bytes(input)?,
+			Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?),
 		)),
 		54_i32 => Ok(Ty::PotionDurationScale(
 			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
@@ -870,7 +876,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::deserialize_bytes(input)?,
 		)),
 		57_i32 => Ok(Ty::WrittenBookContent(
-			super::slot_component_written_book_content::deserialize_bytes(input)?,
+			Box::new(super::slot_component_written_book_content::deserialize_bytes(input)?),
 		)),
 		58_i32 => Ok(Ty::Trim(super::slot_component_trim::deserialize_bytes(input)?)),
 		59_i32 => Ok(Ty::DebugStickState(
@@ -903,17 +909,17 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
 		)),
 		69_i32 => Ok(Ty::LodestoneTracker(
-			super::slot_component_lodestone_tracker::deserialize_bytes(input)?,
+			Box::new(super::slot_component_lodestone_tracker::deserialize_bytes(input)?),
 		)),
 		7_i32 => Ok(Ty::MinimumAttackCharge(
 			::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?,
 		)),
 		70_i32 => Ok(Ty::FireworkExplosion(
-			::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::deserialize_bytes(input)?,
+			Box::new(::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::deserialize_bytes(input)?),
 		)),
 		71_i32 => Ok(Ty::Fireworks(super::slot_component_fireworks::deserialize_bytes(input)?)),
 		72_i32 => Ok(Ty::Profile(
-			::bungeeoxide_minecraft_v1_21_9::resolvable_profile::deserialize_bytes(input)?,
+			Box::new(::bungeeoxide_minecraft_v1_21_9::resolvable_profile::deserialize_bytes(input)?),
 		)),
 		73_i32 => Ok(Ty::NoteBlockSound(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
@@ -927,7 +933,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v26_1::dye_color::deserialize_bytes(input)?,
 		)),
 		76_i32 => Ok(Ty::PotDecorations(
-			super::slot_component_pot_decorations::deserialize_bytes(input)?,
+			Box::new(super::slot_component_pot_decorations::deserialize_bytes(input)?),
 		)),
 		77_i32 => Ok(Ty::Container(
 			super::item_stack_template_option_array_inline_varint::deserialize_bytes(input)?,
@@ -943,7 +949,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => {
 			Ok(Ty::DamageType(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
 		}
-		80_i32 => Ok(Ty::SulfurCubeContent(super::item_stack_template::deserialize_bytes(input)?)),
+		80_i32 => Ok(Ty::SulfurCubeContent(
+			Box::new(super::item_stack_template::deserialize_bytes(input)?),
+		)),
 		81_i32 => {
 			Ok(Ty::Lock(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?))
 		}
@@ -954,12 +962,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?,
 		)),
 		84_i32 => Ok(Ty::Compostable(super::context_provider_holder::deserialize_bytes(input)?)),
-		85_i32 => {
-			Ok(Ty::CookingFuel(super::slot_component_cooking_fuel::deserialize_bytes(input)?))
-		}
-		86_i32 => {
-			Ok(Ty::BrewingFuel(super::slot_component_brewing_fuel::deserialize_bytes(input)?))
-		}
+		85_i32 => Ok(Ty::CookingFuel(
+			Box::new(super::slot_component_cooking_fuel::deserialize_bytes(input)?),
+		)),
+		86_i32 => Ok(Ty::BrewingFuel(
+			Box::new(super::slot_component_brewing_fuel::deserialize_bytes(input)?),
+		)),
 		87_i32 => Ok(Ty::MobVisibility(
 			super::slot_component_mob_visibility::deserialize_bytes(input)?,
 		)),

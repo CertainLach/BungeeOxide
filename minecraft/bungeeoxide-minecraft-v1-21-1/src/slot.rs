@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Slot {
 	V0,
-	Default(::bungeeoxide_minecraft_root::Varint, super::SlotDefault),
+	Default(::bungeeoxide_minecraft_root::Varint, Box<super::SlotDefault>),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -35,7 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::V0),
-		__tagv => Ok(Ty::Default(__tagv, super::slot_default::deserialize_bytes(input)?)),
+		__tagv => Ok(Ty::Default(
+			__tagv,
+			Box::new(super::slot_default::deserialize_bytes(input)?),
+		)),
 	}
 }
 

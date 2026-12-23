@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum EntityMetadataEntryValuePaintingVariant {
 	Id(::bungeeoxide_minecraft_root::Varint),
-	Inline(super::EntityMetadataPaintingVariant),
+	Inline(Box<super::EntityMetadataPaintingVariant>),
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
@@ -21,7 +21,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	let n = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(if n == 0 {
-		Ty::Inline(super::entity_metadata_painting_variant::deserialize_bytes(input)?)
+		Ty::Inline(Box::new(super::entity_metadata_painting_variant::deserialize_bytes(input)?))
 	} else {
 		Ty::Id(n - 1)
 	})

@@ -94,11 +94,11 @@ fn template(s: b::slot::Ty) -> Option<b::item_stack_template::Ty> {
 fn untemplate(t: b::item_stack_template::Ty) -> b::slot::Ty {
 	b::slot::Ty::Default(
 		t.item_count,
-		b::slot_default::Ty {
+		Box::new(b::slot_default::Ty {
 			item_id: t.item_id,
 			components: t.components,
 			remove_components: t.remove_components,
-		},
+		}),
 	)
 }
 
@@ -130,7 +130,7 @@ pub fn late_use_remainder_up_26_1(
 	cx: &mut Session,
 ) -> Result<b::slot_component::Ty> {
 	template_up(v, cx)?
-		.map(b::slot_component::Ty::UseRemainder)
+		.map(|t| b::slot_component::Ty::UseRemainder(Box::new(t)))
 		.ok_or(Error::Dropped)
 }
 
@@ -196,7 +196,7 @@ pub fn late_container_down_1_21_11(
 
 pub fn late_particle_item_up_26_1(v: a::slot::Ty, cx: &mut Session) -> Result<b::particle::Ty> {
 	template_up(v, cx)?
-		.map(b::particle::Ty::Item)
+		.map(|t| b::particle::Ty::Item(Box::new(t)))
 		.ok_or(Error::Dropped)
 }
 
@@ -212,7 +212,7 @@ pub fn late_display_stack_up_26_1(
 	cx: &mut Session,
 ) -> Result<b::play_to_client_slot_display::Ty> {
 	Ok(match template_up(v, cx)? {
-		Some(t) => b::play_to_client_slot_display::Ty::ItemStack(t),
+		Some(t) => b::play_to_client_slot_display::Ty::ItemStack(Box::new(t)),
 		None => b::play_to_client_slot_display::Ty::Empty,
 	})
 }

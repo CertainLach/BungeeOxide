@@ -85,14 +85,14 @@ fn pot(id: i32) -> Option<b::item_stack_template::Ty> {
 
 pub fn late_pots_up_26_3(v: Vec<ItemId>, _cx: &mut Session) -> Result<b::slot_component::Ty> {
 	let side = |i: usize| v.get(i).and_then(|item| pot(item.0));
-	Ok(b::slot_component::Ty::PotDecorations(
+	Ok(b::slot_component::Ty::PotDecorations(Box::new(
 		b::slot_component_pot_decorations::Ty {
 			back: side(0),
 			left: side(1),
 			right: side(2),
 			front: side(3),
 		},
-	))
+	)))
 }
 
 pub fn late_pots_down_26_2(

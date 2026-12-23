@@ -130,11 +130,11 @@ pub fn nether_edit_book_1_17(
 		tag.push(Entry::new("author", P::String(String::new())));
 	}
 	Ok(old::play_to_server_packet_edit_book::Ty {
-		new_book: Slot::True(crate::generated::convert::v1_17::slot_true::Ty {
+		new_book: Slot::True(Box::new(crate::generated::convert::v1_17::slot_true::Ty {
 			item_id: ItemId(id as i32),
 			item_count: 1,
 			nbt_data: Some(Entry::new("", tag)),
-		}),
+		})),
 		signing,
 		hand: v.hand,
 	})

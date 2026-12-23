@@ -62,13 +62,13 @@ pub fn late_slot_down_1_21_4(v: b::slot::Ty, cx: &mut Session) -> Result<a::slot
 		if original.components.is_empty() && original.remove_components.is_empty() {
 			return Ok(down);
 		}
-		let key = encode(d, a::slot_default::serialize)?;
+		let key = encode(&**d, a::slot_default::serialize)?;
 		let sent = cx.state::<Sent>();
 		if sent.slots.len() >= SENT_SLOTS || sent.bytes + key.len() > SENT_BYTES {
 			*sent = Sent::default();
 		}
 		sent.bytes += key.len();
-		sent.slots.insert(key, original);
+		sent.slots.insert(key, *original);
 	}
 	Ok(down)
 }
@@ -995,11 +995,11 @@ fn recover(inv: &Inventory, window: i32, slot: i16, h: &Option<b::hashed_slot::T
 		Some(a::slot::Ty::Default(_, d)) => a::slot::Ty::Default(h.item_count, d.clone()),
 		_ => a::slot::Ty::Default(
 			h.item_count,
-			a::slot_default::Ty {
+			Box::new(a::slot_default::Ty {
 				item_id: ItemId(id),
 				components: Vec::new(),
 				remove_components: Vec::new(),
-			},
+			}),
 		),
 	}
 }
@@ -1242,11 +1242,11 @@ fn saddle(entity: i32, on: bool) -> b::play_to_client_packet::Ty {
 	let item = match RegistryKey::Item.id_of(NEW, "saddle") {
 		Some(id) if on => b::slot::Ty::Default(
 			1,
-			b::slot_default::Ty {
+			Box::new(b::slot_default::Ty {
 				item_id: ItemId(id),
 				components: Vec::new(),
 				remove_components: Vec::new(),
-			},
+			}),
 		),
 		_ => b::slot::Ty::V0,
 	};
@@ -1342,9 +1342,9 @@ fn hashed(s: &a::slot::Ty, cx: &mut Session) -> Result<Option<b::hashed_slot::Ty
 	let a::slot::Ty::Default(count, d) = s else {
 		return Ok(None);
 	};
-	let key = encode(d, a::slot_default::serialize)?;
+	let key = encode(&**d, a::slot_default::serialize)?;
 	let slot = match cx.state::<Sent>().slots.get(&key) {
-		Some(original) => b::slot::Ty::Default(*count, original.clone()),
+		Some(original) => b::slot::Ty::Default(*count, Box::new(original.clone())),
 		None => slot_up(s.clone())?,
 	};
 	Ok(hash::slot(&slot, &cx.registries))
@@ -1772,11 +1772,11 @@ mod tests {
 	fn stone(count: i32) -> a::slot::Ty {
 		a::slot::Ty::Default(
 			count,
-			a::slot_default::Ty {
+			Box::new(a::slot_default::Ty {
 				item_id: ItemId(1),
 				components: vec![],
 				remove_components: vec![],
-			},
+			}),
 		)
 	}
 
@@ -1834,7 +1834,7 @@ mod tests {
 				components: vec![name],
 				remove_components: vec![],
 			};
-			b::slot::Ty::Default(1, item)
+			b::slot::Ty::Default(1, Box::new(item))
 		};
 		let mut cx = Session::new();
 		let mut kept = |name| {

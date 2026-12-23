@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum SlotComponentProvidesTrimMaterial<'i> {
 	Id(::bungeeoxide_minecraft_root::Varint),
-	Inline(::bungeeoxide_minecraft_v26_3::view::ArmorTrimMaterial<'i>),
+	Inline(Box<::bungeeoxide_minecraft_v26_3::view::ArmorTrimMaterial<'i>>),
 }
 
 pub fn view<'i>(_0: &'i super::super::SlotComponentProvidesTrimMaterial) -> Ty<'i> {
@@ -14,7 +14,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentProvidesTrimMaterial) -> Ty<'
 			Ty::Id(::core::clone::Clone::clone(__v))
 		}
 		super::super::SlotComponentProvidesTrimMaterial::Inline(__v) => {
-			Ty::Inline(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::view(__v))
+			Ty::Inline(Box::new(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::view(__v)))
 		}
 	}
 }
@@ -25,7 +25,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentProvidesTrimMaterial
 			Ty::Id(::core::clone::Clone::clone(__v))
 		}
 		super::super::SlotComponentProvidesTrimMaterial::Inline(__v) => {
-			Ty::Inline(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::into_view(__v))
+			Ty::Inline(Box::new(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::into_view(__v)))
 		}
 	}
 }
@@ -43,7 +43,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	let n = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(if n == 0 {
-		Ty::Inline(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::deserialize_bytes(input)?)
+		Ty::Inline(Box::new(::bungeeoxide_minecraft_v26_3::view::armor_trim_material::deserialize_bytes(input)?))
 	} else {
 		Ty::Id(n - 1)
 	})

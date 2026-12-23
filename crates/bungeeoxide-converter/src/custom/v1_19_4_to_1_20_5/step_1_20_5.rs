@@ -276,11 +276,11 @@ fn carpet(entity: i32, color: i32) -> Client {
 		.map_or(Slot::V0, |id| {
 			Slot::Default(
 				1,
-				new::slot_default::Ty {
+				Box::new(new::slot_default::Ty {
 					item_id: ItemId(id as i32),
 					components: vec![],
 					remove_components: vec![],
-				},
+				}),
 			)
 		});
 	Client::EntityEquipment(new::play_to_client_packet_entity_equipment::Ty {
@@ -1120,11 +1120,11 @@ pub fn trails_trade_input_2_1_20_3_to_1_20_5(
 fn from_cost(item_id: i32, count: i32, components: Vec<new::slot_component::Ty>) -> old::slot::Ty {
 	to_legacy(Slot::Default(
 		count as i8,
-		new::slot_default::Ty {
+		Box::new(new::slot_default::Ty {
 			item_id: ItemId(item_id),
 			components,
 			remove_components: vec![],
-		},
+		}),
 	))
 }
 
@@ -1375,7 +1375,7 @@ fn recipe_up(
 		return Ok(None);
 	};
 	let data = match r.data {
-		O::MinecraftCraftingShaped(s) => N::MinecraftCraftingShaped(new::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
+		O::MinecraftCraftingShaped(s) => N::MinecraftCraftingShaped(Box::new(new::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
 			group: s.group,
 			category: s.category,
 			grid_width: s.width,
@@ -1383,33 +1383,33 @@ fn recipe_up(
 			ingredients: s.ingredients.into_iter().map(|col| col.into_iter().map(up_list).collect()).collect(),
 			result: non_empty(s.result),
 			show_notification: s.show_notification,
-		}),
-		O::MinecraftCraftingShapeless(s) => N::MinecraftCraftingShapeless(new::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
+		})),
+		O::MinecraftCraftingShapeless(s) => N::MinecraftCraftingShapeless(Box::new(new::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
 			group: s.group,
 			category: s.category,
 			ingredients: s.ingredients.into_iter().map(up_list).collect(),
 			result: non_empty(s.result),
-		}),
-		O::MinecraftSmelting(s) => N::MinecraftSmelting(smelting_up(s)),
-		O::MinecraftBlasting(s) => N::MinecraftBlasting(smelting_up(s)),
-		O::MinecraftSmoking(s) => N::MinecraftSmoking(smelting_up(s)),
-		O::MinecraftCampfireCooking(s) => N::MinecraftCampfireCooking(smelting_up(s)),
-		O::MinecraftStonecutting(s) => N::MinecraftStonecutting(new::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
+		})),
+		O::MinecraftSmelting(s) => N::MinecraftSmelting(Box::new(smelting_up(*s))),
+		O::MinecraftBlasting(s) => N::MinecraftBlasting(Box::new(smelting_up(*s))),
+		O::MinecraftSmoking(s) => N::MinecraftSmoking(Box::new(smelting_up(*s))),
+		O::MinecraftCampfireCooking(s) => N::MinecraftCampfireCooking(Box::new(smelting_up(*s))),
+		O::MinecraftStonecutting(s) => N::MinecraftStonecutting(Box::new(new::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
 			group: s.group,
 			ingredient: up_list(s.ingredient),
 			result: non_empty(s.result),
-		}),
-		O::MinecraftSmithingTransform(s) => N::MinecraftSmithingTransform(new::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_transform::Ty {
+		})),
+		O::MinecraftSmithingTransform(s) => N::MinecraftSmithingTransform(Box::new(new::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_transform::Ty {
 			template: up_list(s.template),
 			base: up_list(s.base),
 			addition: up_list(s.addition),
 			result: non_empty(s.result),
-		}),
-		O::MinecraftSmithingTrim(s) => N::MinecraftSmithingTrim(new::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_trim::Ty {
+		})),
+		O::MinecraftSmithingTrim(s) => N::MinecraftSmithingTrim(Box::new(new::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_trim::Ty {
 			template: up_list(s.template),
 			base: up_list(s.base),
 			addition: up_list(s.addition),
-		}),
+		})),
 		O::Default(_) => return Ok(None),
 		simple => {
 			let mut b = Vec::new();
@@ -1441,7 +1441,7 @@ fn recipe_down(
 		return Ok(None);
 	};
 	let data = match r.data {
-		N::MinecraftCraftingShaped(s) => O::MinecraftCraftingShaped(old::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
+		N::MinecraftCraftingShaped(s) => O::MinecraftCraftingShaped(Box::new(old::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
 			group: s.group,
 			category: s.category,
 			width: s.grid_width,
@@ -1449,33 +1449,33 @@ fn recipe_down(
 			ingredients: s.ingredients.into_iter().map(|col| col.into_iter().map(down_list).collect()).collect(),
 			result: to_legacy(s.result),
 			show_notification: s.show_notification,
-		}),
-		N::MinecraftCraftingShapeless(s) => O::MinecraftCraftingShapeless(old::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
+		})),
+		N::MinecraftCraftingShapeless(s) => O::MinecraftCraftingShapeless(Box::new(old::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
 			group: s.group,
 			category: s.category,
 			ingredients: s.ingredients.into_iter().map(down_list).collect(),
 			result: to_legacy(s.result),
-		}),
-		N::MinecraftSmelting(s) => O::MinecraftSmelting(smelting_down(s)),
-		N::MinecraftBlasting(s) => O::MinecraftBlasting(smelting_down(s)),
-		N::MinecraftSmoking(s) => O::MinecraftSmoking(smelting_down(s)),
-		N::MinecraftCampfireCooking(s) => O::MinecraftCampfireCooking(smelting_down(s)),
-		N::MinecraftStonecutting(s) => O::MinecraftStonecutting(old::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
+		})),
+		N::MinecraftSmelting(s) => O::MinecraftSmelting(Box::new(smelting_down(*s))),
+		N::MinecraftBlasting(s) => O::MinecraftBlasting(Box::new(smelting_down(*s))),
+		N::MinecraftSmoking(s) => O::MinecraftSmoking(Box::new(smelting_down(*s))),
+		N::MinecraftCampfireCooking(s) => O::MinecraftCampfireCooking(Box::new(smelting_down(*s))),
+		N::MinecraftStonecutting(s) => O::MinecraftStonecutting(Box::new(old::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
 			group: s.group,
 			ingredient: down_list(s.ingredient),
 			result: to_legacy(s.result),
-		}),
-		N::MinecraftSmithingTransform(s) => O::MinecraftSmithingTransform(old::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_transform::Ty {
+		})),
+		N::MinecraftSmithingTransform(s) => O::MinecraftSmithingTransform(Box::new(old::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_transform::Ty {
 			template: down_list(s.template),
 			base: down_list(s.base),
 			addition: down_list(s.addition),
 			result: to_legacy(s.result),
-		}),
-		N::MinecraftSmithingTrim(s) => O::MinecraftSmithingTrim(old::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_trim::Ty {
+		})),
+		N::MinecraftSmithingTrim(s) => O::MinecraftSmithingTrim(Box::new(old::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_trim::Ty {
 			template: down_list(s.template),
 			base: down_list(s.base),
 			addition: down_list(s.addition),
-		}),
+		})),
 		N::Default(_) => return Ok(None),
 		_ => decode(payload, |i| old::play_to_client_packet_declare_recipes_items_data::deserialize(i, old::play_to_client_packet_declare_recipes_items_data::Args { r#type: &kind }))?,
 	};

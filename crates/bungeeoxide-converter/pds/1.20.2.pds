@@ -111,12 +111,6 @@ def(ItemSoundHolder) => registryEntryHolder(baseName: "soundId") {
 	field(data) => ItemSoundEvent;
 };
 
-def_native(UUID);
-
-@view take def_native(anonOptionalNbt);
-
-@view take def_native(anonymousNbt);
-
 def(chat_session) => option => container {
 	field(uuid) => UUID;
 

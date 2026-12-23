@@ -40,7 +40,7 @@ pub enum EntityMetadataEntryValue<'i> {
 	Vector3(::bungeeoxide_minecraft_v1_19_4::Vec3f),
 	String(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
 	Quaternion(::bungeeoxide_minecraft_v1_19_4::Vec4f),
-	ResolvableProfile(::bungeeoxide_minecraft_v1_21_9::view::ResolvableProfile<'i>),
+	ResolvableProfile(Box<::bungeeoxide_minecraft_v1_21_9::view::ResolvableProfile<'i>>),
 	HumanoidArm(super::super::EntityMetadataEntryValueHumanoidArm),
 	DyeColor(::bungeeoxide_minecraft_root::Varint),
 	Component(::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>),
@@ -262,7 +262,7 @@ pub fn view<'i>(_0: &'i super::super::EntityMetadataEntryValue) -> Ty<'i> {
 			Ty::Quaternion(::core::clone::Clone::clone(__v))
 		}
 		super::super::EntityMetadataEntryValue::ResolvableProfile(__v) => {
-			Ty::ResolvableProfile(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::view(__v))
+			Ty::ResolvableProfile(Box::new(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::view(__v)))
 		}
 		super::super::EntityMetadataEntryValue::HumanoidArm(__v) => {
 			Ty::HumanoidArm(::core::clone::Clone::clone(__v))
@@ -403,7 +403,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::EntityMetadataEntryValue) -> Ty<'
 			Ty::Quaternion(::core::clone::Clone::clone(__v))
 		}
 		super::super::EntityMetadataEntryValue::ResolvableProfile(__v) => {
-			Ty::ResolvableProfile(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::into_view(__v))
+			Ty::ResolvableProfile(Box::new(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::into_view(__v)))
 		}
 		super::super::EntityMetadataEntryValue::HumanoidArm(__v) => {
 			Ty::HumanoidArm(::core::clone::Clone::clone(__v))
@@ -645,7 +645,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			plain(::bungeeoxide_minecraft_v1_19_4::vec4f::deserialize_bytes)(input)?,
 		)),
 		41_i32 => Ok(Ty::ResolvableProfile(
-			plain(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::deserialize_bytes)(input)?,
+			Box::new(plain(::bungeeoxide_minecraft_v1_21_9::view::resolvable_profile::deserialize_bytes)(
+				input,
+			)?),
 		)),
 		42_i32 => Ok(Ty::HumanoidArm(
 			plain(super::super::entity_metadata_entry_value_humanoid_arm::deserialize_bytes)(input)?,

@@ -888,11 +888,11 @@ fn horse_armor_1_14(id: i32, value: &M14) -> Client14 {
 	let item = RegistryKey::Item
 		.id_of(NEW, name)
 		.map_or(Slot::False, |item_id| {
-			Slot::True(v1_14::slot_true::Ty {
+			Slot::True(Box::new(v1_14::slot_true::Ty {
 				item_id: ItemId(item_id),
 				item_count: 1,
 				nbt_data: None,
-			})
+			}))
 		});
 	Client14::EntityEquipment(v1_14::play_to_client_packet_entity_equipment::Ty {
 		entity_id: id,
@@ -2215,11 +2215,11 @@ pub fn village_select_trade_1_13_2(slot: i32, cx: &mut Session) -> Result<Vec<Se
 			mouse_button: 2,
 			action: i16::MIN.wrapping_add(st.actions),
 			mode: 5,
-			item: Slot::True(v1_13_2::slot_true::Ty {
+			item: Slot::True(Box::new(v1_13_2::slot_true::Ty {
 				item_id: ItemId(stone),
 				item_count: 1,
 				nbt_data: Some(resync),
-			}),
+			})),
 		}),
 	])
 }
@@ -2279,28 +2279,28 @@ pub fn village_recipe_1_14(r: Recipe13, _cx: &mut Session) -> Result<Recipe14> {
 	let items = |v: Vec<Slot>| v.into_iter().map(slot14).collect::<Vec<_>>();
 	let data = match r.data {
 		D13::CraftingShaped(s) => {
-			D14::MinecraftCraftingShaped(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
+			D14::MinecraftCraftingShaped(Box::new(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
 				width: s.width,
 				height: s.height,
 				group: s.group,
 				ingredients: s.ingredients.into_iter().map(|c| c.into_iter().map(items).collect()).collect(),
 				result: slot14(s.result),
-			})
+			}))
 		}
 		D13::CraftingShapeless(s) => {
-			D14::MinecraftCraftingShapeless(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
+			D14::MinecraftCraftingShapeless(Box::new(v1_14::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
 				group: s.group,
 				ingredients: s.ingredients.into_iter().map(items).collect(),
 				result: slot14(s.result),
-			})
+			}))
 		}
-		D13::Smelting(s) => D14::MinecraftSmelting(v1_14::minecraft_smelting_format::Ty {
+		D13::Smelting(s) => D14::MinecraftSmelting(Box::new(v1_14::minecraft_smelting_format::Ty {
 			group: s.group,
 			ingredient: items(s.ingredient),
 			result: slot14(s.result),
 			experience: s.experience,
 			cook_time: s.cook_time,
-		}),
+		})),
 		D13::CraftingSpecialArmordye => D14::MinecraftCraftingSpecialArmordye,
 		D13::CraftingSpecialBannerduplicate => D14::MinecraftCraftingSpecialBannerduplicate,
 		D13::CraftingSpecialBookcloning => D14::MinecraftCraftingSpecialBookcloning,
@@ -2328,7 +2328,7 @@ pub fn village_recipe_1_13_2(r: Recipe14, _cx: &mut Session) -> Result<Recipe13>
 	use v1_14::play_to_client_packet_declare_recipes_items_data::Ty as D14;
 	let items = |v: Vec<Slot>| v.into_iter().map(slot13).collect::<Vec<_>>();
 	let data = match r.data {
-		D14::MinecraftCraftingShaped(s) => D13::CraftingShaped(
+		D14::MinecraftCraftingShaped(s) => D13::CraftingShaped(Box::new(
 			v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shaped::Ty {
 				width: s.width,
 				height: s.height,
@@ -2340,15 +2340,15 @@ pub fn village_recipe_1_13_2(r: Recipe14, _cx: &mut Session) -> Result<Recipe13>
 					.collect(),
 				result: slot13(s.result),
 			},
-		),
-		D14::MinecraftCraftingShapeless(s) => D13::CraftingShapeless(
+		)),
+		D14::MinecraftCraftingShapeless(s) => D13::CraftingShapeless(Box::new(
 			v1_13_2::play_to_client_packet_declare_recipes_items_data_crafting_shapeless::Ty {
 				group: s.group,
 				ingredients: s.ingredients.into_iter().map(items).collect(),
 				result: slot13(s.result),
 			},
-		),
-		D14::MinecraftSmelting(s) => D13::Smelting(
+		)),
+		D14::MinecraftSmelting(s) => D13::Smelting(Box::new(
 			v1_13_2::play_to_client_packet_declare_recipes_items_data_smelting::Ty {
 				group: s.group,
 				ingredient: items(s.ingredient),
@@ -2356,7 +2356,7 @@ pub fn village_recipe_1_13_2(r: Recipe14, _cx: &mut Session) -> Result<Recipe13>
 				experience: s.experience,
 				cook_time: s.cook_time,
 			},
-		),
+		)),
 		D14::MinecraftCraftingSpecialArmordye => D13::CraftingSpecialArmordye,
 		D14::MinecraftCraftingSpecialBanneraddpattern => D13::CraftingSpecialBanneraddpattern,
 		D14::MinecraftCraftingSpecialBannerduplicate => D13::CraftingSpecialBannerduplicate,

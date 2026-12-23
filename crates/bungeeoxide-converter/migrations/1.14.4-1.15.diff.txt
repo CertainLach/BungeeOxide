@@ -1,3 +1,4 @@
++ ChunkSection
 ~ play::toClient::packet [Renumbered]
     85 arms renumbered
 ~ play::toClient::packet_game_state_change [FieldsRetypedNested]
@@ -5,9 +6,10 @@
 ~ play::toClient::packet_login [FieldsAdded]
     +hashedSeed: field() => i64;
     +enableRespawnScreen: field() => bool;
-~ play::toClient::packet_map_chunk [FieldsAdded, FieldsRetypedScalar]
+~ play::toClient::packet_map_chunk [FieldsAdded, FieldsRetypedScalar, FieldsRetypedNested]
     +biomes: field() => union(tag: ../groundUp) { variant(false, match: false) => void; variant(true, match: true) => array(count: 1024) => i32; };
     ~groundUp: field() => bool; -> virtual_field(, value: ./biomes/@tag) => bool;
+    ~chunkData: nested change
 ~ play::toClient::packet_named_entity_spawn [FieldsRemoved]
     -metadata: field() => entityMetadata;
 ~ play::toClient::packet_respawn [FieldsAdded]

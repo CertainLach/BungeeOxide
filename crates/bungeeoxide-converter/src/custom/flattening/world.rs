@@ -28,11 +28,11 @@ pub(super) fn particle_up(id: i32, args: &[i32]) -> Option<(i32, Data13)> {
 		"item" => {
 			let (item, nbt_data) =
 				item_up(first as i16, args.get(1).copied().unwrap_or(0) as i16, None);
-			Data13::V27(b::slot::Ty::Default(b::slot_default::Ty {
+			Data13::V27(b::slot::Ty::Default(Box::new(b::slot_default::Ty {
 				item_id: ItemId(item.into()),
 				item_count: 1,
 				nbt_data,
-			}))
+			})))
 		}
 		"block" => Data13::V3(state_of_packed(first) as i32),
 		"falling_dust" => {

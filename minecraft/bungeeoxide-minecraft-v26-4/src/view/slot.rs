@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Slot<'i> {
 	V0,
-	Default(::bungeeoxide_minecraft_root::Varint, super::SlotDefault<'i>),
+	Default(::bungeeoxide_minecraft_root::Varint, Box<super::SlotDefault<'i>>),
 }
 
 pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
@@ -27,7 +27,7 @@ pub fn view<'i>(_0: &'i super::super::Slot) -> Ty<'i> {
 		super::super::Slot::V0 => Ty::V0,
 		super::super::Slot::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
-			super::slot_default::view(__v),
+			Box::new(super::slot_default::view(__v)),
 		),
 	}
 }
@@ -37,7 +37,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::Slot) -> Ty<'i> {
 		super::super::Slot::V0 => Ty::V0,
 		super::super::Slot::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
-			super::slot_default::into_view(__v),
+			Box::new(super::slot_default::into_view(__v)),
 		),
 	}
 }
@@ -54,7 +54,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::V0),
-		__tagv => Ok(Ty::Default(__tagv, super::slot_default::deserialize_bytes(input)?)),
+		__tagv => Ok(Ty::Default(
+			__tagv,
+			Box::new(super::slot_default::deserialize_bytes(input)?),
+		)),
 	}
 }
 

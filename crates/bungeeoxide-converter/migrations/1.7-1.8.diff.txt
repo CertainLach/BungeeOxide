@@ -1,5 +1,4 @@
 + login::toClient::packet_compress
-+ optionalNbt
 + play::toClient::packet_camera
 + play::toClient::packet_combat_event
 + play::toClient::packet_difficulty
@@ -12,7 +11,6 @@
 + play::toServer::packet_resource_pack_receive
 + play::toServer::packet_spectate
 + position
-- compressedNbt
 - position_ibi
 - position_iii
 - position_isi
@@ -45,8 +43,10 @@
 ~ play::toClient::packet_block_break_animation [FieldsRetypedScalar]
     ~location: field() => position_iii; -> field() => position;
 ~ play::toClient::packet_block_change [FieldsRemoved, FieldsRetypedScalar]
-    -metadata: field() => u8;
+    -metadata: virtual_field(, value: ./block/metadata) => u8;
     ~location: field() => position_ibi; -> field() => position;
+    ~type: virtual_field(, value: varint(./block/id)) => varint; -> virtual_field(, value: varint(./block/id) * 16 + varint(./block/metadata)) => varint;
+    ~block: computed_field(, value: (id: u16(./type), metadata: ./metadata)) => LegacyBlock; -> computed_field(, value: (id: u16(./type / 16), metadata: u8(./type % 16))) => LegacyBlock;
 ~ play::toClient::packet_chat [ShapeChanged]
 ~ play::toClient::packet_collect [FieldsRetypedScalar]
     ~collectedEntityId: field() => i32; -> field() => varint;

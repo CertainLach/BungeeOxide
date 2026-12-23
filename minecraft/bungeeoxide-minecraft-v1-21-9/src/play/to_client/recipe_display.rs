@@ -4,11 +4,11 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum RecipeDisplay {
-	CraftingShapeless(super::RecipeDisplayCraftingShapeless),
-	CraftingShaped(super::RecipeDisplayCraftingShaped),
-	Furnace(super::RecipeDisplayFurnace),
-	Stonecutter(super::RecipeDisplayStonecutter),
-	Smithing(super::RecipeDisplaySmithing),
+	CraftingShapeless(Box<super::RecipeDisplayCraftingShapeless>),
+	CraftingShaped(Box<super::RecipeDisplayCraftingShaped>),
+	Furnace(Box<super::RecipeDisplayFurnace>),
+	Stonecutter(Box<super::RecipeDisplayStonecutter>),
+	Smithing(Box<super::RecipeDisplaySmithing>),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
@@ -54,14 +54,20 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::CraftingShapeless(
-			super::recipe_display_crafting_shapeless::deserialize_bytes(input)?,
+			Box::new(super::recipe_display_crafting_shapeless::deserialize_bytes(input)?),
 		)),
 		1_i32 => Ok(Ty::CraftingShaped(
-			super::recipe_display_crafting_shaped::deserialize_bytes(input)?,
+			Box::new(super::recipe_display_crafting_shaped::deserialize_bytes(input)?),
 		)),
-		2_i32 => Ok(Ty::Furnace(super::recipe_display_furnace::deserialize_bytes(input)?)),
-		3_i32 => Ok(Ty::Stonecutter(super::recipe_display_stonecutter::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::Smithing(super::recipe_display_smithing::deserialize_bytes(input)?)),
+		2_i32 => {
+			Ok(Ty::Furnace(Box::new(super::recipe_display_furnace::deserialize_bytes(input)?)))
+		}
+		3_i32 => Ok(Ty::Stonecutter(
+			Box::new(super::recipe_display_stonecutter::deserialize_bytes(input)?),
+		)),
+		4_i32 => Ok(Ty::Smithing(
+			Box::new(super::recipe_display_smithing::deserialize_bytes(input)?),
+		)),
 		__tagv => Ok(Ty::Default(__tagv)),
 	}
 }

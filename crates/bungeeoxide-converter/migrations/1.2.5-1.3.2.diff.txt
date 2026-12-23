@@ -1,4 +1,4 @@
-+ compressedNbt
++ LegacyBlockId
 + play::toClient::packet_block_break_animation
 + play::toClient::packet_encryption_begin
 + play::toClient::packet_map_chunk_bulk
@@ -9,7 +9,6 @@
 + play::toServer::packet_encryption_begin
 + play::toServer::packet_settings
 + play::toServer::packet_tab_complete
-- legacySlot
 - play::toClient::packet_handshake
 - play::toClient::packet_pre_chunk
 ~ play::toClient::packet [ArmsAdded, ArmsRemoved]
@@ -30,14 +29,14 @@
     -canFly: field() => bool;
     -instantBuild: field() => bool;
 ~ play::toClient::packet_block_action [FieldsAdded]
-    +blockId: field() => i16;
+    +blockId: field() => LegacyBlockId;
 ~ play::toClient::packet_block_change [FieldsRetypedScalar]
-    ~type: field() => u8; -> field() => i16;
+    ~type: virtual_field(, value: u8(./block/id)) => u8; -> virtual_field(, value: i16(./block/id)) => i16;
 ~ play::toClient::packet_entity_destroy [Other]
-~ play::toClient::packet_entity_equipment [FieldsAdded, FieldsRemoved]
-    +item: field() => slot;
-    -itemId: field() => i16;
-    -itemDamage: field() => i16;
+~ play::toClient::packet_entity_equipment [FieldsRemoved, FieldsRetypedScalar]
+    -itemId: virtual_field(, value: ./item/id) => i16;
+    -itemDamage: virtual_field(, value: ./item/damage) => i16;
+    ~item: computed_field(, value: (id: ./itemId, damage: ./itemDamage)) => LegacyItem; -> field() => slot;
 ~ play::toClient::packet_explosion [FieldsAdded]
     +playerMotionX: field() => f32;
     +playerMotionY: field() => f32;

@@ -45,8 +45,6 @@ import(
 
 import("specializer:generic", assert);
 
-def(ComponentCount) => assert(assertion: ./$value <= 256) => varint;
-
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -102,6 +100,8 @@ def(BlockEntityType) {
 	nominal;
 }
 => varint;
+
+def(ComponentCount) => assert(assertion: ./$value <= 256) => varint;
 
 def(ChunkBiomes) => biomeContainer(entries: 64, format: "single") => BiomeId;
 
@@ -1139,12 +1139,6 @@ def(SlotComponentType) => union(Tag: varint) {
 
 	default;
 };
-
-def_native(UUID);
-
-@view take def_native(anonOptionalNbt);
-
-@view take def_native(anonymousNbt);
 
 def(chat_session) => option => container {
 	field(uuid) => UUID;

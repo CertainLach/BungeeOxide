@@ -8,6 +8,7 @@
 + play::toClient::packet_profileless_chat
 + play::toServer::packet_chat_session_update
 + soundSource
+- SoundId
 - play::toClient::packet_chat_preview
 - play::toClient::packet_message_header
 - play::toClient::packet_named_sound_effect
@@ -58,7 +59,7 @@
 = play::toClient::packet_entity_metadata (references changed)
 ~ play::toClient::packet_entity_sound_effect [FieldsAdded, FieldsRemoved, FieldsRetypedScalar]
     +soundEvent: field() => union(Tag: varint) { variant(v0, match: 0) => container { field(resource) => string; field(range) => option => f32; }; default => void; };
-    -soundId: field() => varint;
+    -soundId: field() => SoundId;
     ~soundCategory: field() => varint; -> field() => soundSource;
 ~ play::toClient::packet_explosion [FieldsRetypedScalar]
     ~x: field() => f32; -> field() => f64;
@@ -77,7 +78,7 @@
     -previewsChat: field() => bool;
 ~ play::toClient::packet_sound_effect [FieldsAdded, FieldsRemoved, FieldsRetypedScalar]
     +sound: field() => ItemSoundHolder;
-    -soundId: field() => varint;
+    -soundId: field() => SoundId;
     ~soundCategory: field() => varint; -> field() => soundSource;
 ~ play::toServer::packet [Renumbered, ArmsAdded, ArmsRemoved]
     +chat_session_update

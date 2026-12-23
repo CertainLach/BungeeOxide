@@ -187,8 +187,8 @@ fn split_food(source: &a::slot::Ty, target: &mut b::slot::Ty, cx: &mut Session) 
 	{
 		return Ok(());
 	}
-	t.components
-		.push(ComponentB::Consumable(b::slot_component_consumable::Ty {
+	t.components.push(ComponentB::Consumable(Box::new(
+		b::slot_component_consumable::Ty {
 			consume_seconds: food.seconds_to_eat,
 			animation: b::slot_component_consumable_animation::Ty::Eat,
 			sound: SoundHolder::Inline(v1_21_1::item_sound_event::Ty {
@@ -208,7 +208,8 @@ fn split_food(source: &a::slot::Ty, target: &mut b::slot::Ty, cx: &mut Session) 
 					)
 				})
 				.collect(),
-		}));
+		},
+	)));
 	if !matches!(food.using_converts_to, a::slot::Ty::V0) {
 		let remainder = slot_up(food.using_converts_to.clone(), cx)?;
 		t.components.push(ComponentB::UseRemainder(remainder));
@@ -481,7 +482,7 @@ pub fn tricky_instrument_1_21_3(
 			)
 		}
 		a::slot_component_instrument::Ty::Inline(data) => {
-			b::slot_component_instrument::Ty::Inline(instrument_data_up(data))
+			b::slot_component_instrument::Ty::Inline(Box::new(instrument_data_up(data)))
 		}
 	}))
 }
@@ -501,7 +502,7 @@ pub fn tricky_instrument_down_1_21_1(
 			)
 		}
 		b::slot_component_instrument::Ty::Inline(data) => {
-			a::slot_component_instrument::Ty::Inline(instrument_data_down(data))
+			a::slot_component_instrument::Ty::Inline(instrument_data_down(*data))
 		}
 	}))
 }
@@ -1430,11 +1431,11 @@ fn plain(item: i32, count: i32) -> a::slot::Ty {
 	}
 	a::slot::Ty::Default(
 		count,
-		a::slot_default::Ty {
+		Box::new(a::slot_default::Ty {
 			item_id: ItemId(item),
 			components: vec![],
 			remove_components: vec![],
-		},
+		}),
 	)
 }
 
@@ -1523,7 +1524,7 @@ fn recipe_down(
 				cells.push(display_items(d, cx)?);
 			}
 			let height = r.height.max(1) as usize;
-			RecipeDataA::MinecraftCraftingShaped(
+			RecipeDataA::MinecraftCraftingShaped(Box::new(
 				a::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shaped::Ty {
 					group: String::new(),
 					category,
@@ -1533,19 +1534,19 @@ fn recipe_down(
 					result: display_result(&r.result, cx)?,
 					show_notification: true,
 				},
-			)
+			))
 		}
 		D::CraftingShapeless(r) => {
 			let mut ingredients = Vec::new();
 			for d in &r.ingredients {
 				ingredients.push(display_items(d, cx)?);
 			}
-			RecipeDataA::MinecraftCraftingShapeless(a::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
+			RecipeDataA::MinecraftCraftingShapeless(Box::new(a::play_to_client_packet_declare_recipes_items_data_minecraft_crafting_shapeless::Ty {
 				group: String::new(),
 				category,
 				ingredients,
 				result: display_result(&r.result, cx)?,
-			})
+			}))
 		}
 		D::Furnace(r) => {
 			let format = a::minecraft_smelting_format::Ty {
@@ -1557,27 +1558,29 @@ fn recipe_down(
 				cook_time: r.duration,
 			};
 			match station(&r.crafting_station) {
-				Some("blast_furnace") => RecipeDataA::MinecraftBlasting(format),
-				Some("smoker") => RecipeDataA::MinecraftSmoking(format),
-				Some("campfire" | "soul_campfire") => RecipeDataA::MinecraftCampfireCooking(format),
-				_ => RecipeDataA::MinecraftSmelting(format),
+				Some("blast_furnace") => RecipeDataA::MinecraftBlasting(Box::new(format)),
+				Some("smoker") => RecipeDataA::MinecraftSmoking(Box::new(format)),
+				Some("campfire" | "soul_campfire") => {
+					RecipeDataA::MinecraftCampfireCooking(Box::new(format))
+				}
+				_ => RecipeDataA::MinecraftSmelting(Box::new(format)),
 			}
 		}
-		D::Stonecutter(r) => RecipeDataA::MinecraftStonecutting(
+		D::Stonecutter(r) => RecipeDataA::MinecraftStonecutting(Box::new(
 			a::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
 				group: String::new(),
 				ingredient: display_items(&r.ingredient, cx)?,
 				result: display_result(&r.result, cx)?,
 			},
-		),
-		D::Smithing(r) => RecipeDataA::MinecraftSmithingTransform(
+		)),
+		D::Smithing(r) => RecipeDataA::MinecraftSmithingTransform(Box::new(
 			a::play_to_client_packet_declare_recipes_items_data_minecraft_smithing_transform::Ty {
 				template: display_items(&r.template, cx)?,
 				base: display_items(&r.base, cx)?,
 				addition: display_items(&r.addition, cx)?,
 				result: display_result(&r.result, cx)?,
 			},
-		),
+		)),
 		_ => return Ok(None),
 	};
 	Ok(Some(RecipeA {
@@ -1636,13 +1639,13 @@ pub fn tricky_declare_recipes_down_1_21_1(
 		let result = display_result(&r.slot_display, cx)?;
 		stonecutter.push(RecipeA {
 			name: format!("minecraft:stonecutter_{i}"),
-			data: RecipeDataA::MinecraftStonecutting(
+			data: RecipeDataA::MinecraftStonecutting(Box::new(
 				a::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
 					group: String::new(),
 					ingredient: input.into_iter().map(|i| plain(item_down(i), 1)).collect(),
 					result,
 				},
-			),
+			)),
 		});
 	}
 	let recipes = cx.state::<Recipes>();

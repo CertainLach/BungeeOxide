@@ -1,3 +1,5 @@
++ LegacyState
++ SoundId
 + play::toClient::packet_boss_bar
 + play::toClient::packet_entity_update_attributes
 + play::toClient::packet_set_cooldown
@@ -15,6 +17,7 @@
 - play::toClient::packet_set_compression
 - play::toClient::packet_update_attributes
 - play::toClient::packet_update_entity_nbt
+~ LegacyItemId [Other]
 ~ entityMetadata [Other]
 ~ entityMetadataItem [ArmsAdded, ArmsChanged]
     ~v1
@@ -26,6 +29,7 @@
     ~v6
     +v8
     +v9
+    ~default
 ~ play::toClient::packet [Renumbered, ArmsAdded, ArmsRemoved]
     +boss_bar
     +set_cooldown
@@ -58,10 +62,11 @@
     ~z: field() => i32; -> field() => f64;
 ~ play::toClient::packet_map [FieldsAdded]
     +trackingPosition: field() => bool;
-~ play::toClient::packet_map_chunk [FieldsRetypedScalar]
+~ play::toClient::packet_map_chunk [FieldsRetypedScalar, FieldsRetypedNested]
     ~bitMap: field() => u16; -> field() => varint;
+    ~chunkData: nested change
 ~ play::toClient::packet_named_entity_spawn [FieldsRemoved, FieldsRetypedScalar]
-    -currentItem: field() => i16;
+    -currentItem: field() => LegacyItemId;
     ~x: field() => i32; -> field() => f64;
     ~y: field() => i32; -> field() => f64;
     ~z: field() => i32; -> field() => f64;

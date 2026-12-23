@@ -20,8 +20,9 @@
 = play::toClient::packet_entity_metadata (references changed)
 ~ play::toClient::packet_login [FieldsAdded]
     +portalCooldown: field() => varint;
-~ play::toClient::packet_map_chunk [FieldsRemoved]
+~ play::toClient::packet_map_chunk [FieldsRemoved, FieldsRetypedNested]
     -trustEdges: field() => bool;
+    ~chunkData: nested change
 ~ play::toClient::packet_multi_block_change [FieldsRemoved]
     -suppressLightUpdates: field() => bool;
 ~ play::toClient::packet_open_sign_entity [ShapeChanged]

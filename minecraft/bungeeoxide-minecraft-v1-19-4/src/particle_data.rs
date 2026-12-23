@@ -15,7 +15,7 @@ pub enum ParticleData {
 	V3(::bungeeoxide_minecraft_root::Varint),
 	V33(::bungeeoxide_minecraft_root::F32),
 	V42(::bungeeoxide_minecraft_v1_13_2::Slot),
-	V43(super::ParticleDataV43),
+	V43(Box<super::ParticleDataV43>),
 	V95(::bungeeoxide_minecraft_root::Varint),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
@@ -78,7 +78,7 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 		3_i32 => Ok(Ty::V3(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		33_i32 => Ok(Ty::V33(::bungeeoxide_minecraft_root::f32::deserialize_bytes(input)?)),
 		42_i32 => Ok(Ty::V42(::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?)),
-		43_i32 => Ok(Ty::V43(super::particle_data_v43::deserialize_bytes(input)?)),
+		43_i32 => Ok(Ty::V43(Box::new(super::particle_data_v43::deserialize_bytes(input)?))),
 		95_i32 => Ok(Ty::V95(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
 		_ => Ok(Ty::Default(*__tag)),
 	}

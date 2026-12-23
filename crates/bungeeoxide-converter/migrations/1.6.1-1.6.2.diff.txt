@@ -1,4 +1,3 @@
-+ UUID
 + play::toClient::packet_open_sign_entity
 ~ play::toClient::packet [ArmsAdded]
     +open_sign_entity

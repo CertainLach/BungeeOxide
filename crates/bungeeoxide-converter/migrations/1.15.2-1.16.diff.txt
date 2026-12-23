@@ -1,5 +1,7 @@
 + play::toServer::packet_generate_structure
 - play::toClient::packet_spawn_entity_weather
+~ ChunkSection [FieldsRetypedNested]
+    ~states: nested change
 = entityMetadata (references changed)
 = entityMetadataItem (references changed)
 = login::toClient::packet (references changed)

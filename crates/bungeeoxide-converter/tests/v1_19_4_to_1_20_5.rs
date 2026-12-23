@@ -336,11 +336,11 @@ fn slot_1_19_4(name: &str, nbt: Vec<Entry>) -> v1_19_4::slot::Ty {
 		.unwrap()
 		.id(name)
 		.unwrap() as i32;
-	v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
+	v1_19_4::slot::Ty::True(Box::new(v1_19_4::slot_true::Ty {
 		item_id: ItemId(id),
 		item_count: 3,
 		nbt_data: Some(entry("", Payload::Compound(nbt))),
-	})
+	}))
 }
 
 fn strings(values: &[&str]) -> Payload {
@@ -429,11 +429,11 @@ fn items_become_components() {
 	let click = |components: Vec<C>| {
 		let slot = v1_20_5::slot::Ty::Default(
 			3,
-			v1_20_5::slot_default::Ty {
+			Box::new(v1_20_5::slot_default::Ty {
 				item_id: item.item_id,
 				components,
 				remove_components: vec![],
-			},
+			}),
 		);
 		let packet = v1_20_5::play_to_server_packet::Ty::SetCreativeSlot(
 			v1_20_5::play_to_server_packet_set_creative_slot::Ty {
@@ -693,11 +693,11 @@ fn commands_and_clicks_reach_1_19_4() {
 			changed_slots: vec![],
 			cursor_item: v1_20_5::slot::Ty::Default(
 				64,
-				v1_20_5::slot_default::Ty {
+				Box::new(v1_20_5::slot_default::Ty {
 					item_id: ItemId(stone),
 					components: vec![],
 					remove_components: vec![],
-				},
+				}),
 			),
 		},
 	);
@@ -1119,11 +1119,11 @@ fn llama_carpet_becomes_swag() {
 		.unwrap() as i32;
 	let item = v1_20_5::slot::Ty::Default(
 		1,
-		v1_20_5::slot_default::Ty {
+		Box::new(v1_20_5::slot_default::Ty {
 			item_id: ItemId(carpet),
 			components: vec![],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let equip = v1_20_5::play_to_client_packet::Ty::EntityEquipment(
 		v1_20_5::play_to_client_packet_entity_equipment::Ty {

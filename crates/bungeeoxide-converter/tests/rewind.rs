@@ -212,11 +212,11 @@ fn relative_moves_do_not_drift() {
 fn inventory_drops_the_offhand_and_maps_new_items() {
 	let mut cx = Session::new();
 	let stack = |id, damage| {
-		v1_12_2::slot::Ty::Default(v1_12_2::slot_default::Ty {
+		v1_12_2::slot::Ty::Default(Box::new(v1_12_2::slot_default::Ty {
 			item_count: 1,
 			item: LegacyItem { id, damage },
 			nbt_data: None,
-		})
+		}))
 	};
 	let mut items: Vec<_> = (0..46).map(|_| v1_12_2::slot::Ty::_1).collect();
 	items[36] = stack(251, 5);

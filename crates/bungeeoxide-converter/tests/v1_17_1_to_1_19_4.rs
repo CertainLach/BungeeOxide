@@ -650,11 +650,11 @@ mod chain {
 					key: 8,
 					r#type: 6,
 					value: v1_17_1::entity_metadata_item::Ty::V6(v1_17_1::slot::Ty::True(
-						v1_17_1::slot_true::Ty {
+						Box::new(v1_17_1::slot_true::Ty {
 							item_id: ItemId(diamond(Version::V1_17_1)),
 							item_count: 3,
 							nbt_data: None,
-						},
+						}),
 					)),
 				}],
 			});
@@ -803,11 +803,11 @@ mod chain {
 		let creative =
 			new_server::Ty::SetCreativeSlot(v1_19_4::play_to_server_packet_set_creative_slot::Ty {
 				slot: 36,
-				item: v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
+				item: v1_19_4::slot::Ty::True(Box::new(v1_19_4::slot_true::Ty {
 					item_id: ItemId(diamond(Version::V1_19_4)),
 					item_count: 64,
 					nbt_data: None,
-				}),
+				})),
 			});
 		let out = down(&creative, &mut cx);
 		let [old_server::Ty::SetCreativeSlot(c)] = out.as_slice() else {
@@ -860,7 +860,7 @@ mod chain {
 			action: v1_17_1::play_to_client_packet_player_info_action::Ty::AddPlayer,
 			data: vec![v1_17_1::play_to_client_packet_player_info_data_items::Ty {
 				uuid: 99,
-				anon: Anon::AddPlayer(
+				anon: Anon::AddPlayer(Box::new(
 					v1_17_1::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 						name: "Steve".into(),
 						properties: vec![],
@@ -868,7 +868,7 @@ mod chain {
 						ping: 30,
 						display_name: None,
 					},
-				),
+				)),
 			}],
 		});
 		let out = up(&add, &mut cx);
@@ -1130,12 +1130,12 @@ mod chain {
 			offset_z: 0.0,
 			particle_data: 0.0,
 			particles: 1,
-			data: v1_17_1::particle_data::Ty::V37(v1_17_1::particle_data_v37::Ty {
+			data: v1_17_1::particle_data::Ty::V37(Box::new(v1_17_1::particle_data_v37::Ty {
 				origin: v1_17_1::position::Ty { x: 1, y: 2, z: 3 },
 				position_type: kind.into(),
 				destination,
 				ticks: 40,
-			}),
+			})),
 		})
 	}
 
@@ -1361,11 +1361,11 @@ mod chain {
 		let window = new::Ty::WindowItems(v1_19_4::play_to_client_packet_window_items::Ty {
 			window_id: 0,
 			state_id: 0,
-			items: vec![v1_19_4::slot::Ty::True(v1_19_4::slot_true::Ty {
+			items: vec![v1_19_4::slot::Ty::True(Box::new(v1_19_4::slot_true::Ty {
 				item_id: ItemId(mangrove),
 				item_count: 2,
 				nbt_data: None,
-			})],
+			}))],
 			carried_item: v1_19_4::slot::Ty::False,
 		});
 		let out = down_client(&window, &mut cx);

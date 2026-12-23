@@ -10,7 +10,6 @@
 + login::toServer::packet
 + login::toServer::packet_encryption_begin
 + login::toServer::packet_login_start
-+ nbt
 + restBuffer
 + status::toClient::packet
 + status::toClient::packet_ping
@@ -33,6 +32,7 @@
 - play::toServer::packet_respawn
 - play::toServer::packet_set_protocol
 - string16
+~ LegacyBlockId [Other]
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]
     +v7
@@ -49,12 +49,11 @@
     ~entityId: field() => i32; -> field() => varint;
 ~ play::toClient::packet_bed [FieldsRemoved]
     -action: field() => i8;
-~ play::toClient::packet_block_action [FieldsRetypedScalar]
-    ~blockId: field() => i16; -> field() => varint;
+= play::toClient::packet_block_action (references changed)
 ~ play::toClient::packet_block_break_animation [FieldsRetypedScalar]
     ~entityId: field() => i32; -> field() => varint;
 ~ play::toClient::packet_block_change [FieldsRetypedScalar]
-    ~type: field() => i16; -> field() => varint;
+    ~type: virtual_field(, value: i16(./block/id)) => i16; -> virtual_field(, value: varint(./block/id)) => varint;
 = play::toClient::packet_chat (references changed)
 = play::toClient::packet_custom_payload (references changed)
 = play::toClient::packet_entity_metadata (references changed)

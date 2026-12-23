@@ -7,6 +7,8 @@
 + play::toServer::packet_attack
 + play::toServer::packet_set_game_rule
 + play::toServer::packet_spectate_entity
+~ ChunkSection [FieldsAdded]
+    +fluidCount: field() => i16;
 = DataComponentMatchers (references changed)
 = DebugSubscriptionEvent (references changed)
 = DebugSubscriptionUpdate (references changed)
@@ -89,6 +91,7 @@
 = play::toClient::packet_entity_equipment (references changed)
 = play::toClient::packet_entity_metadata (references changed)
 = play::toClient::packet_explosion (references changed)
+= play::toClient::packet_map_chunk (references changed)
 ~ play::toClient::packet_open_book [ShapeChanged]
 = play::toClient::packet_recipe_book_add (references changed)
 = play::toClient::packet_set_cursor_item (references changed)

@@ -15,7 +15,6 @@
 + configuration::toClient::packet_code_of_conduct
 + configuration::toServer::packet_accept_code_of_conduct
 + game_profile_name_prop
-+ lpVec3
 + play::toClient::ExplosionParticleEntry
 + play::toClient::ExplosionParticleInfo
 + play::toClient::packet_debug_block_value

@@ -457,7 +457,7 @@ fn sword() -> a::slot::Ty {
 		"Name",
 		Payload::String("\u{a7}cBlade".to_owned()),
 	)]);
-	a::slot::Ty::Default(a::slot_default::Ty {
+	a::slot::Ty::Default(Box::new(a::slot_default::Ty {
 		item_count: 1,
 		item: LegacyItem {
 			id: 276,
@@ -467,7 +467,7 @@ fn sword() -> a::slot::Ty {
 			"",
 			compound(vec![named("display", display), named("ench", ench)]),
 		)),
-	})
+	}))
 }
 
 #[test]
@@ -478,11 +478,11 @@ fn items_flatten_and_come_back() {
 		items: vec![
 			sword(),
 			a::slot::Ty::_1,
-			a::slot::Ty::Default(a::slot_default::Ty {
+			a::slot::Ty::Default(Box::new(a::slot_default::Ty {
 				item_count: 5,
 				item: LegacyItem { id: 35, damage: 14 },
 				nbt_data: None,
-			}),
+			})),
 		],
 	});
 	let out = to_1_13_2(items, &mut cx);
@@ -1112,11 +1112,11 @@ fn items_reach_1_12_2_clients() {
 		),
 	]);
 	let item = |name: &str, count: i8, tag: Option<Entry>| {
-		d::slot::Ty::True(d::slot_true::Ty {
+		d::slot::Ty::True(Box::new(d::slot_true::Ty {
 			item_id: ItemId(names.id(name).unwrap() as i32),
 			item_count: count,
 			nbt_data: tag,
-		})
+		}))
 	};
 	let items = Client132::WindowItems(d::play_to_client_packet_window_items::Ty {
 		window_id: 0,
@@ -1216,11 +1216,11 @@ fn particles_reach_1_12_2_clients() {
 		.unwrap()
 		.id("diamond_sword")
 		.unwrap() as i32;
-	let item = d::slot::Ty::True(d::slot_true::Ty {
+	let item = d::slot::Ty::True(Box::new(d::slot_true::Ty {
 		item_id: ItemId(sword),
 		item_count: 1,
 		nbt_data: None,
-	});
+	}));
 	let out = to_1_12_2(particle(27, d::particle_data::Ty::V27(item)), &mut cx);
 	let [Client12::WorldParticles(p)] = out.as_slice() else {
 		panic!("{out:?}")
@@ -1305,12 +1305,12 @@ fn argument(
 	node(
 		2,
 		vec![],
-		d::command_node_extra_node_data::Ty::V2(d::command_node_extra_node_data_v2::Ty {
+		d::command_node_extra_node_data::Ty::V2(Box::new(d::command_node_extra_node_data_v2::Ty {
 			name: name.to_owned(),
 			parser: parser.to_owned(),
 			properties,
 			suggestion_type: d::command_node_extra_node_data_v2_suggestion_type::Ty::Default(0),
-		}),
+		})),
 	)
 }
 
@@ -1330,7 +1330,7 @@ fn legacy_clients_complete_commands_and_names() {
 		action: d::play_to_client_packet_player_info_action::Ty::AddPlayer,
 		data: vec![d::play_to_client_packet_player_info_data_items::Ty {
 			uuid: 5,
-			anon: d::play_to_client_packet_player_info_data_items_anon::Ty::AddPlayer(
+			anon: d::play_to_client_packet_player_info_data_items_anon::Ty::AddPlayer(Box::new(
 				d::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 					name: "Notch".to_owned(),
 					properties: vec![],
@@ -1338,7 +1338,7 @@ fn legacy_clients_complete_commands_and_names() {
 					ping: 0,
 					display_name: None,
 				},
-			),
+			)),
 		}],
 	});
 	assert_eq!(to_1_12_2(players, &mut cx).len(), 1);

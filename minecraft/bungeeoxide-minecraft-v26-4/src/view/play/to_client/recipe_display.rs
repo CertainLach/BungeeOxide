@@ -4,11 +4,11 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum RecipeDisplay<'i> {
-	CraftingShapeless(super::RecipeDisplayCraftingShapeless<'i>),
-	CraftingShaped(super::RecipeDisplayCraftingShaped<'i>),
-	Furnace(super::RecipeDisplayFurnace<'i>),
-	Stonecutter(super::RecipeDisplayStonecutter<'i>),
-	Smithing(super::RecipeDisplaySmithing<'i>),
+	CraftingShapeless(Box<super::RecipeDisplayCraftingShapeless<'i>>),
+	CraftingShaped(Box<super::RecipeDisplayCraftingShaped<'i>>),
+	Furnace(Box<super::RecipeDisplayFurnace<'i>>),
+	Stonecutter(Box<super::RecipeDisplayStonecutter<'i>>),
+	Smithing(Box<super::RecipeDisplaySmithing<'i>>),
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
@@ -37,19 +37,19 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
 	match _0 {
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShapeless(__v) => {
-			Ty::CraftingShapeless(super::recipe_display_crafting_shapeless::view(__v))
+			Ty::CraftingShapeless(Box::new(super::recipe_display_crafting_shapeless::view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShaped(__v) => {
-			Ty::CraftingShaped(super::recipe_display_crafting_shaped::view(__v))
+			Ty::CraftingShaped(Box::new(super::recipe_display_crafting_shaped::view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Furnace(__v) => {
-			Ty::Furnace(super::recipe_display_furnace::view(__v))
+			Ty::Furnace(Box::new(super::recipe_display_furnace::view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Stonecutter(__v) => {
-			Ty::Stonecutter(super::recipe_display_stonecutter::view(__v))
+			Ty::Stonecutter(Box::new(super::recipe_display_stonecutter::view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Smithing(__v) => {
-			Ty::Smithing(super::recipe_display_smithing::view(__v))
+			Ty::Smithing(Box::new(super::recipe_display_smithing::view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -60,19 +60,19 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDispl
 pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
 	match _0 {
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShapeless(__v) => {
-			Ty::CraftingShapeless(super::recipe_display_crafting_shapeless::into_view(__v))
+			Ty::CraftingShapeless(Box::new(super::recipe_display_crafting_shapeless::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShaped(__v) => {
-			Ty::CraftingShaped(super::recipe_display_crafting_shaped::into_view(__v))
+			Ty::CraftingShaped(Box::new(super::recipe_display_crafting_shaped::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Furnace(__v) => {
-			Ty::Furnace(super::recipe_display_furnace::into_view(__v))
+			Ty::Furnace(Box::new(super::recipe_display_furnace::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Stonecutter(__v) => {
-			Ty::Stonecutter(super::recipe_display_stonecutter::into_view(__v))
+			Ty::Stonecutter(Box::new(super::recipe_display_stonecutter::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Smithing(__v) => {
-			Ty::Smithing(super::recipe_display_smithing::into_view(__v))
+			Ty::Smithing(Box::new(super::recipe_display_smithing::into_view(__v)))
 		}
 		super::super::super::super::play::to_client::RecipeDisplay::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -100,14 +100,20 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::CraftingShapeless(
-			super::recipe_display_crafting_shapeless::deserialize_bytes(input)?,
+			Box::new(super::recipe_display_crafting_shapeless::deserialize_bytes(input)?),
 		)),
 		1_i32 => Ok(Ty::CraftingShaped(
-			super::recipe_display_crafting_shaped::deserialize_bytes(input)?,
+			Box::new(super::recipe_display_crafting_shaped::deserialize_bytes(input)?),
 		)),
-		2_i32 => Ok(Ty::Furnace(super::recipe_display_furnace::deserialize_bytes(input)?)),
-		3_i32 => Ok(Ty::Stonecutter(super::recipe_display_stonecutter::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::Smithing(super::recipe_display_smithing::deserialize_bytes(input)?)),
+		2_i32 => {
+			Ok(Ty::Furnace(Box::new(super::recipe_display_furnace::deserialize_bytes(input)?)))
+		}
+		3_i32 => Ok(Ty::Stonecutter(
+			Box::new(super::recipe_display_stonecutter::deserialize_bytes(input)?),
+		)),
+		4_i32 => Ok(Ty::Smithing(
+			Box::new(super::recipe_display_smithing::deserialize_bytes(input)?),
+		)),
 		__tagv => Ok(Ty::Default(__tagv)),
 	}
 }

@@ -14,3 +14,8 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 }
 
 pub use self::size_of as size_of_bytes;
+
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 40 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 40);

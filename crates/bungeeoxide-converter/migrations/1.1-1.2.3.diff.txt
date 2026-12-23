@@ -19,7 +19,7 @@
     ~compressedChunkData: nested change
 ~ play::toClient::packet_multi_block_change [FieldsAdded, FieldsRemoved, FieldsRetypedScalar]
     +dataLength: field() => i32;
-    +records: field() => array(count: ../recordCount) => container { field(horizontalPos) => u8; field(y) => u8; field(blockId) => u16; };
+    +records: field() => array(count: ../recordCount) => container { field(horizontalPos) => u8; field(y) => u8; virtual_field(blockId, value: ./block/id * 16 + u16(./block/metadata)) => u16; computed_field(block, value: (id: ./blockId / 16, metadata: u8(./blockId % 16))) => LegacyBlock; };
     -coordinates: field() => array(count: ../recordCount) => bitfield { field(x, signed: false, size: 4); field(z, signed: false, size: 4); field(y, signed: false, size: 8); };
     -blockIds: field() => array(count: ../recordCount) => u8;
     -metadata: field() => array(count: ../recordCount) => u8;

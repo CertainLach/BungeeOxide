@@ -11,7 +11,7 @@ pub enum SlotDisplay {
 	WithAnyPotion(Box<super::SlotDisplay>),
 	OnlyWithComponent(Box<super::SlotDisplayOnlyWithComponent>),
 	Item(::bungeeoxide_minecraft_v1_13::ItemId),
-	ItemStack(super::super::super::ItemStackTemplate),
+	ItemStack(Box<super::super::super::ItemStackTemplate>),
 	Tag(::bungeeoxide_minecraft_v1_20_5::IdSet),
 	DyedSlotDemo(Box<super::SlotDisplayDyedSlotDemo>),
 	SmithingTrim(Box<super::SlotDisplaySmithingTrim>),
@@ -89,7 +89,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		)),
 		4_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::ItemStack(
-			super::super::super::item_stack_template::deserialize_bytes(input)?,
+			Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?),
 		)),
 		6_i32 => Ok(Ty::Tag(::bungeeoxide_minecraft_v1_20_5::id_set::deserialize_bytes(input)?)),
 		7_i32 => Ok(Ty::DyedSlotDemo(

@@ -499,11 +499,11 @@ pub(super) fn slot_up(v: a::slot::Ty) -> b::slot::Ty {
 	match v {
 		a::slot::Ty::Default(s) => {
 			let (id, nbt_data) = item_up(s.item.id, s.item.damage, s.nbt_data);
-			b::slot::Ty::Default(b::slot_default::Ty {
+			b::slot::Ty::Default(Box::new(b::slot_default::Ty {
 				item_id: ItemId(id.into()),
 				item_count: s.item_count,
 				nbt_data,
-			})
+			}))
 		}
 		_ => b::slot::Ty::_1,
 	}
@@ -513,11 +513,11 @@ pub(super) fn slot_down(v: b::slot::Ty) -> a::slot::Ty {
 	match v {
 		b::slot::Ty::Default(s) => {
 			let (id, damage, nbt_data) = item_down(s.item_id.0 as i16, s.nbt_data);
-			a::slot::Ty::Default(a::slot_default::Ty {
+			a::slot::Ty::Default(Box::new(a::slot_default::Ty {
 				item_count: s.item_count,
 				item: LegacyItem { id, damage },
 				nbt_data,
-			})
+			}))
 		}
 		_ => a::slot::Ty::_1,
 	}
@@ -542,11 +542,11 @@ pub(super) fn slot_later(v: b::slot::Ty) -> c::slot::Ty {
 		.and_then(Payload::as_str)
 		.and_then(|n| RegistryKey::Item.id_of(super::blocks::LATER, n));
 	match restored.or_else(|| item_later(s.item_id.0)) {
-		Some(id) => c::slot::Ty::Default(c::slot_default::Ty {
+		Some(id) => c::slot::Ty::Default(Box::new(c::slot_default::Ty {
 			item_id: ItemId(id),
 			item_count: s.item_count,
 			nbt_data: root(tag),
-		}),
+		})),
 		None => c::slot::Ty::_1,
 	}
 }
@@ -568,11 +568,11 @@ pub(super) fn slot_earlier(v: c::slot::Ty) -> b::slot::Ty {
 		.unwrap_or(1);
 	let mut tag = children(s.nbt_data);
 	tag.put(LATER_FLAT, Payload::String(format!("minecraft:{name}")));
-	b::slot::Ty::Default(b::slot_default::Ty {
+	b::slot::Ty::Default(Box::new(b::slot_default::Ty {
 		item_id: ItemId(substitute as i32),
 		item_count: s.item_count,
 		nbt_data: root(tag),
-	})
+	}))
 }
 
 pub fn flattening_item_ids_1_13_1(v: b::slot::Ty, _cx: &mut Session) -> Result<c::slot::Ty> {
@@ -585,22 +585,24 @@ pub fn flattening_item_ids_1_13(v: c::slot::Ty, _cx: &mut Session) -> Result<b::
 
 fn present(v: c::slot::Ty) -> d::slot::Ty {
 	match v {
-		c::slot::Ty::Default(s) if s.item_id.0 >= 0 => d::slot::Ty::True(d::slot_true::Ty {
-			item_id: s.item_id,
-			item_count: s.item_count,
-			nbt_data: s.nbt_data,
-		}),
+		c::slot::Ty::Default(s) if s.item_id.0 >= 0 => {
+			d::slot::Ty::True(Box::new(d::slot_true::Ty {
+				item_id: s.item_id,
+				item_count: s.item_count,
+				nbt_data: s.nbt_data,
+			}))
+		}
 		_ => d::slot::Ty::False,
 	}
 }
 
 fn absent(v: d::slot::Ty) -> c::slot::Ty {
 	match v {
-		d::slot::Ty::True(s) => c::slot::Ty::Default(c::slot_default::Ty {
+		d::slot::Ty::True(s) => c::slot::Ty::Default(Box::new(c::slot_default::Ty {
 			item_id: s.item_id,
 			item_count: s.item_count,
 			nbt_data: s.nbt_data,
-		}),
+		})),
 		d::slot::Ty::False => c::slot::Ty::_1,
 	}
 }

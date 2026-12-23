@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum BannerPatternLayerPattern<'i> {
 	Id(::bungeeoxide_minecraft_root::Varint),
-	Inline(super::BannerPattern<'i>),
+	Inline(Box<super::BannerPattern<'i>>),
 }
 
 pub fn view<'i>(_0: &'i super::super::BannerPatternLayerPattern) -> Ty<'i> {
@@ -14,7 +14,7 @@ pub fn view<'i>(_0: &'i super::super::BannerPatternLayerPattern) -> Ty<'i> {
 			Ty::Id(::core::clone::Clone::clone(__v))
 		}
 		super::super::BannerPatternLayerPattern::Inline(__v) => {
-			Ty::Inline(super::banner_pattern::view(__v))
+			Ty::Inline(Box::new(super::banner_pattern::view(__v)))
 		}
 	}
 }
@@ -32,7 +32,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	let n = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(if n == 0 {
-		Ty::Inline(super::banner_pattern::deserialize_bytes(input)?)
+		Ty::Inline(Box::new(super::banner_pattern::deserialize_bytes(input)?))
 	} else {
 		Ty::Id(n - 1)
 	})

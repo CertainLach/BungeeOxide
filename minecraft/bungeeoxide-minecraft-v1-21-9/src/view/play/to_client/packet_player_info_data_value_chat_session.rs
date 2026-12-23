@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketPlayerInfoDataValueChatSession<'i> {
-	True(::bungeeoxide_minecraft_v1_19_3::view::ChatSessionValueOption<'i>),
+	True(Box<::bungeeoxide_minecraft_v1_19_3::view::ChatSessionValueOption<'i>>),
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
@@ -32,7 +32,7 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::B
 pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValueChatSession) -> Ty<'i> {
 	match _0 {
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValueChatSession::True(__v) => {
-			Ty::True(::bungeeoxide_minecraft_v1_19_3::view::chat_session_value_option::view(__v))
+			Ty::True(Box::new(::bungeeoxide_minecraft_v1_19_3::view::chat_session_value_option::view(__v)))
 		}
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValueChatSession::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -53,9 +53,9 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	let __tag = args.action_initialize_chat;
 	match *__tag {
 		true => {
-			Ok(Ty::True(::bungeeoxide_minecraft_v1_19_3::view::chat_session_value_option::deserialize_bytes(
+			Ok(Ty::True(Box::new(::bungeeoxide_minecraft_v1_19_3::view::chat_session_value_option::deserialize_bytes(
 				input,
-			)?))
+			)?)))
 		}
 		_ => Ok(Ty::Default(*__tag)),
 	}

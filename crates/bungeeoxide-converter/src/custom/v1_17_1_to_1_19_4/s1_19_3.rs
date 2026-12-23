@@ -440,7 +440,7 @@ pub fn caves_player_info_1_19_3(p: Info192, _cx: &mut Session) -> Result<Vec<Cli
 			};
 			match d.anon {
 				D::AddPlayer(a) => {
-					e.player = Player::True(v1_19_3::game_profile::Ty {
+					e.player = Player::True(Box::new(v1_19_3::game_profile::Ty {
 						name: a.name,
 						properties: a
 							.properties
@@ -451,8 +451,8 @@ pub fn caves_player_info_1_19_3(p: Info192, _cx: &mut Session) -> Result<Vec<Cli
 								signature: x.signature,
 							})
 							.collect(),
-					});
-					e.chat_session = Chat::True(None);
+					}));
+					e.chat_session = Chat::True(Box::new(None));
 					e.gamemode = Mode::True(a.gamemode);
 					e.listed = Listed::True(true);
 					e.latency = Latency::True(a.ping);
@@ -508,7 +508,7 @@ pub fn caves_player_info_down_1_19_2(p: Info193, _cx: &mut Session) -> Result<Ve
 				let Player::True(profile) = &d.player else { return None };
 				Some(item(
 					d.uuid,
-					D::AddPlayer(v1_19_2::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
+					D::AddPlayer(Box::new(v1_19_2::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 						name: profile.name.clone(),
 						properties: profile
 							.properties
@@ -523,7 +523,7 @@ pub fn caves_player_info_down_1_19_2(p: Info193, _cx: &mut Session) -> Result<Ve
 						ping: latency(&d.latency).unwrap_or(0),
 						display_name: name(&d.display_name).flatten(),
 						crypto: None,
-					}),
+					})),
 				))
 			})
 			.collect();

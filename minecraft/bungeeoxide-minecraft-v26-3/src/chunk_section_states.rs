@@ -28,3 +28,8 @@ pub use self::{
 	deserialize_bytes as deserialize, serialize_bytes as serialize,
 	size_of_bytes as size_of,
 };
+
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Ty>() == 56 && ::core::mem::align_of::<Ty>() == 8);
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<Option<Ty>>() == 56);

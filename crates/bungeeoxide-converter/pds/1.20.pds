@@ -101,8 +101,6 @@ def(ItemSoundHolder) => registryEntryHolder(baseName: "soundId") {
 	field(data) => ItemSoundEvent;
 };
 
-def_native(UUID);
-
 def(chat_session) => option => container {
 	field(uuid) => UUID;
 
@@ -549,10 +547,6 @@ def(minecraft_smelting_format) => container {
 
 	field(cookTime) => varint;
 };
-
-@view take def_native(nbt);
-
-@view take def_native(optionalNbt);
 
 def(optvarint) => varint;
 

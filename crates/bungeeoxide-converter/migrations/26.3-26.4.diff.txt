@@ -5,10 +5,10 @@
 + login::toClient::packet_setup_compression
 + login::toServer::packet_options_applied
 + play::toClient::packet_add_entity_motion
-+ vecDelta
-- entityDelta
 - login::toClient::packet_compress
 - login::toClient::packet_encryption_begin
+~ ChunkBiomes [Other]
+= ChunkSection (references changed)
 = DataComponentMatchers (references changed)
 ~ DebugSubscriptionEvent [ArmsChanged]
     ~EntityPaths
@@ -74,6 +74,7 @@
     +add_entity_motion
     142 arms renumbered
 = play::toClient::packet_advancements (references changed)
+= play::toClient::packet_chunk_biomes (references changed)
 = play::toClient::packet_craft_recipe_response (references changed)
 = play::toClient::packet_debug_block_value (references changed)
 = play::toClient::packet_debug_chunk_value (references changed)
@@ -91,6 +92,7 @@
     ~explosionParticle: nested change
     ~sound: nested change
 = play::toClient::packet_login (references changed)
+= play::toClient::packet_map_chunk (references changed)
 = play::toClient::packet_recipe_book_add (references changed)
 ~ play::toClient::packet_rel_entity_move [FieldsRetypedScalar]
     ~move: field() => entityDelta; -> field() => vecDelta;

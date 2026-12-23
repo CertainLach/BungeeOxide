@@ -127,19 +127,21 @@ pub fn late_profile_up_1_21_9(
 			signature: p.signature,
 		})
 		.collect();
-	Ok(b::slot_component::Ty::Profile(b::resolvable_profile::Ty {
-		anon: b::resolvable_profile_anon::Ty::Partial(b::partial_resolvable_profile::Ty {
-			name: v.name,
-			uuid: v.uuid,
-			properties,
-		}),
-		skin_patch: b::player_skin_patch::Ty {
-			body: None,
-			cape: None,
-			elytra: None,
-			model: None,
+	Ok(b::slot_component::Ty::Profile(Box::new(
+		b::resolvable_profile::Ty {
+			anon: b::resolvable_profile_anon::Ty::Partial(b::partial_resolvable_profile::Ty {
+				name: v.name,
+				uuid: v.uuid,
+				properties,
+			}),
+			skin_patch: b::player_skin_patch::Ty {
+				body: None,
+				cape: None,
+				elytra: None,
+				model: None,
+			},
 		},
-	}))
+	)))
 }
 
 pub fn late_profile_down_1_21_8(
@@ -159,13 +161,13 @@ pub fn late_profile_down_1_21_8(
 			signature: p.signature,
 		})
 		.collect();
-	Ok(a::slot_component::Ty::Profile(
+	Ok(a::slot_component::Ty::Profile(Box::new(
 		a::slot_component_profile::Ty {
 			name,
 			uuid,
 			properties,
 		},
-	))
+	)))
 }
 
 fn velocity_up(v: &a::vec3i16::Ty) -> Vec<u8> {
@@ -605,11 +607,11 @@ fn player_info_add(m: &Mannequin) -> a::play_to_client_packet::Ty {
 		},
 		data: vec![a::play_to_client_packet_player_info_data_items::Ty {
 			uuid: m.uuid,
-			player: Player::True(a::game_profile::Ty {
+			player: Player::True(Box::new(a::game_profile::Ty {
 				name: m.name.clone(),
 				properties: m.properties.clone(),
-			}),
-			chat_session: Session::True(None),
+			})),
+			chat_session: Session::True(Box::new(None)),
 			gamemode: Gamemode::True(0),
 			listed: Listed::True(false),
 			latency: Latency::True(0),

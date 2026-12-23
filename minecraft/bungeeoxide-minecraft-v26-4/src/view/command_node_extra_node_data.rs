@@ -11,7 +11,7 @@ pub struct Args<'a> {
 pub enum CommandNodeExtraNodeData<'i> {
 	V0,
 	V1(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
-	V2(super::CommandNodeExtraNodeDataV2<'i>),
+	V2(Box<super::CommandNodeExtraNodeDataV2<'i>>),
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
@@ -43,7 +43,7 @@ pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeData) -> Ty<'i> {
 			Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
 		super::super::CommandNodeExtraNodeData::V2(__v) => {
-			Ty::V2(super::command_node_extra_node_data_v2::view(__v))
+			Ty::V2(Box::new(super::command_node_extra_node_data_v2::view(__v)))
 		}
 		super::super::CommandNodeExtraNodeData::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -58,7 +58,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::CommandNodeExtraNodeData) -> Ty<'
 			Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
 		super::super::CommandNodeExtraNodeData::V2(__v) => {
-			Ty::V2(super::command_node_extra_node_data_v2::into_view(__v))
+			Ty::V2(Box::new(super::command_node_extra_node_data_v2::into_view(__v)))
 		}
 		super::super::CommandNodeExtraNodeData::Default(__t) => {
 			Ty::Default(::core::clone::Clone::clone(__t))
@@ -84,12 +84,12 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(
 			input,
 		)?)),
-		2_u8 => Ok(Ty::V2(super::command_node_extra_node_data_v2::deserialize_bytes(
+		2_u8 => Ok(Ty::V2(Box::new(super::command_node_extra_node_data_v2::deserialize_bytes(
 			input,
 			super::command_node_extra_node_data_v2::Args {
 				flags_has_custom_suggestions: args.flags_has_custom_suggestions,
 			},
-		)?)),
+		)?))),
 		_ => Ok(Ty::Default(*__tag)),
 	}
 }

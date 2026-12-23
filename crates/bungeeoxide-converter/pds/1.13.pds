@@ -58,8 +58,6 @@ def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(ByteArray) => buffer(Count: varint);
 
-def_native(UUID);
-
 def(command_node) => container {
 	field(flags) => bitfield {
 		field(unused, size: 3, signed: false);
@@ -362,10 +360,6 @@ def(entityMetadataItem) {
 @encoding bytes::be @scalar i64 def_native(i64);
 
 def(ingredient) => array(Count: varint) => slot;
-
-@view take def_native(nbt);
-
-@view take def_native(optionalNbt);
 
 def(particle) => container {
 	field(particleId) => varint;

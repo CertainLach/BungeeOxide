@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Slot {
 	False,
-	True(super::SlotTrue),
+	True(Box<super::SlotTrue>),
 }
 
 pub fn name(_0: &Ty) -> &'static str {
@@ -34,7 +34,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
 		false => Ok(Ty::False),
-		true => Ok(Ty::True(super::slot_true::deserialize_bytes(input)?)),
+		true => Ok(Ty::True(Box::new(super::slot_true::deserialize_bytes(input)?))),
 	}
 }
 

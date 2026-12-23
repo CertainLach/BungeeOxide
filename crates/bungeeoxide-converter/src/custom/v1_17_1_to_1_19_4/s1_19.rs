@@ -779,7 +779,7 @@ macro_rules! player_info {
 					.map(|d| $to::play_to_client_packet_player_info_data_items::Ty {
 						uuid: d.uuid,
 						anon: match d.anon {
-							D::AddPlayer(p) => E::AddPlayer($to::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
+							D::AddPlayer(p) => E::AddPlayer(Box::new($to::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 								name: p.name,
 								properties: p
 									.properties
@@ -794,7 +794,7 @@ macro_rules! player_info {
 								ping: p.ping,
 								display_name: p.display_name,
 								$($field: $value,)*
-							}),
+							})),
 							D::RemovePlayer => E::RemovePlayer,
 							D::UpdateDisplayName(n) => E::UpdateDisplayName(n),
 							D::UpdateGameMode(g) => E::UpdateGameMode(g),

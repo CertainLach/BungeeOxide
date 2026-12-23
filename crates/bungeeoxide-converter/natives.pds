@@ -1,3 +1,68 @@
+@view take
+def_native(nbt) {
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
+};
+
+@view take
+def_native(optionalNbt) {
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
+};
+
+@view take
+def_native(anonymousNbt) {
+	repr(rust::default) {
+		layout(size: 32, niche: true);
+	};
+};
+
+@view take
+def_native(anonOptionalNbt) {
+	repr(rust::default) {
+		layout(size: 32, niche: true);
+	};
+};
+
+def_native(compressedNbt) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
+};
+
+def_native(UUID) {
+	repr(rust::default) {
+		layout(size: 16, align: 16);
+	};
+};
+
+def_native(legacySlot) {
+	repr(rust::default) {
+		layout(size: 32, niche: true);
+	};
+};
+
+@view borrow
+def_native(lpVec3) {
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
+};
+
+def_native(entityDelta) {
+	repr(rust::default) {
+		layout(size: 32, niche: true);
+	};
+};
+
+def_native(vecDelta) {
+	repr(rust::default) {
+		layout(size: 40, niche: true);
+	};
+};
+
 def_native(ExtensionError) {
 	error;
 };
@@ -8,6 +73,8 @@ def_native(metadataExtension) {
 	throws(ExtensionError);
 
 	repr(rust::default) {
+		layout(size: 16, niche: true);
+
 		codec(bytes) {
 			input(
 				"crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>>",

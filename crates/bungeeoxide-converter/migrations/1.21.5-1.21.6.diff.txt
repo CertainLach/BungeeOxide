@@ -41,8 +41,6 @@
 = play::toClient::packet_entity_equipment (references changed)
 = play::toClient::packet_entity_metadata (references changed)
 = play::toClient::packet_entity_sound_effect (references changed)
-~ play::toClient::packet_entity_update_attributes [FieldsRetypedNested]
-    ~properties: nested change
 = play::toClient::packet_explosion (references changed)
 ~ play::toClient::packet_map_chunk [FieldsRetypedNested]
     ~heightmaps: nested change

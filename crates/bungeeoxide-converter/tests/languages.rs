@@ -331,11 +331,11 @@ fn sword(name: Value) -> z::play_to_client_packet::Ty {
 		.unwrap() as i32;
 	let item = z::slot::Ty::Default(
 		1,
-		z::slot_default::Ty {
+		Box::new(z::slot_default::Ty {
 			item_id: ItemId(id),
 			components: vec![z::slot_component::Ty::CustomName(text(name))],
 			remove_components: vec![],
-		},
+		}),
 	);
 	z::play_to_client_packet::Ty::SetSlot(z::play_to_client_packet_set_slot::Ty {
 		window_id: 0,

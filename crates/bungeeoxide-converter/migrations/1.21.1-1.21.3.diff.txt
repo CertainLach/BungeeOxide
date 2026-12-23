@@ -13,6 +13,7 @@
 + play::toServer::packet_player_input
 + play::toServer::packet_select_bundle_item
 + play::toServer::packet_tick_end
+- GridSize
 - minecraft_simple_recipe_format
 - minecraft_smelting_format
 - play::toClient::packet_unlock_recipes
@@ -101,8 +102,6 @@
     +flags: field() => PositionUpdateRelatives;
     ~yaw: field() => i8; -> field() => f32;
     ~pitch: field() => i8; -> field() => f32;
-~ play::toClient::packet_entity_update_attributes [FieldsRetypedNested]
-    ~properties: nested change
 ~ play::toClient::packet_explosion [FieldsAdded, FieldsRemoved, FieldsRenamed]
     small_explosion_particle renamed to explosionParticle
     +playerKnockback: field() => option => vec3f64;
@@ -126,7 +125,7 @@
 = play::toClient::packet_respawn (references changed)
 ~ play::toClient::packet_set_cooldown [FieldsAdded, FieldsRemoved]
     +cooldownGroup: field() => string;
-    -itemID: field() => varint;
+    -itemID: field() => ItemId;
 = play::toClient::packet_set_slot (references changed)
 = play::toClient::packet_trade_list (references changed)
 ~ play::toClient::packet_update_time [FieldsAdded]

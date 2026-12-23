@@ -101,11 +101,11 @@ fn item(
 ) -> a::slot::Ty {
 	a::slot::Ty::Default(
 		count,
-		a::slot_default::Ty {
+		Box::new(a::slot_default::Ty {
 			item_id: ItemId(id(version, RegistryKey::Item, name)),
 			components,
 			remove_components: vec![],
-		},
+		}),
 	)
 }
 
@@ -1365,11 +1365,11 @@ fn clicks_reuse_components_the_server_sent() {
 		});
 	let sent = v1_21_5::slot::Ty::Default(
 		1,
-		v1_21_5::slot_default::Ty {
+		Box::new(v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "diamond_sword")),
 			components: vec![enchantments, hidden],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let p =
 		v1_21_5::play_to_client_packet::Ty::SetSlot(v1_21_5::play_to_client_packet_set_slot::Ty {
@@ -1523,11 +1523,11 @@ fn saddles_and_orbs_reach_old_clients() {
 	down5(&spawn5(7, "pig", 0), &mut cx);
 	let saddle = v1_21_5::slot::Ty::Default(
 		1,
-		v1_21_5::slot_default::Ty {
+		Box::new(v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "saddle")),
 			components: vec![],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let p = v1_21_5::play_to_client_packet::Ty::EntityEquipment(
 		v1_21_5::play_to_client_packet_entity_equipment::Ty {
@@ -1987,7 +1987,7 @@ fn mannequin_profile(entity: i32) -> v1_21_9::play_to_client_packet::Ty {
 			metadata: vec![
 				v1_21_9::entity_metadata_entry::Ty {
 					key: 17,
-					value: v1_21_9::entity_metadata_entry_value::Ty::ResolvableProfile(
+					value: v1_21_9::entity_metadata_entry_value::Ty::ResolvableProfile(Box::new(
 						v1_21_9::resolvable_profile::Ty {
 							anon: v1_21_9::resolvable_profile_anon::Ty::Complete(
 								v1_21_9::game_profile::Ty {
@@ -2007,7 +2007,7 @@ fn mannequin_profile(entity: i32) -> v1_21_9::play_to_client_packet::Ty {
 								model: None,
 							},
 						},
-					),
+					)),
 				},
 				v1_21_9::entity_metadata_entry::Ty {
 					key: 0,

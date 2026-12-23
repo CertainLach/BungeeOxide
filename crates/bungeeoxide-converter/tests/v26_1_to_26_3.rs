@@ -301,11 +301,11 @@ fn item_ids_follow_names_across_inserted_items() {
 	for item in ["diamond_sword", "stone", "music_disc_bounce", "sulfur"] {
 		let slot = y::slot::Ty::Default(
 			1,
-			y::slot_default::Ty {
+			Box::new(y::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, item)),
 				components: vec![],
 				remove_components: vec![],
-			},
+			}),
 		);
 		let out = up(&y::play_to_client_packet::Ty::SetCursorItem(slot), &mut cx);
 		let [z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(_, d))] =
@@ -350,11 +350,11 @@ fn block_states_follow_names() {
 fn cursor_26_2(components: Vec<y::slot_component::Ty>) -> y::play_to_client_packet::Ty {
 	y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 		1,
-		y::slot_default::Ty {
+		Box::new(y::slot_default::Ty {
 			item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "diamond_sword")),
 			components,
 			remove_components: vec![y::slot_component_type::Ty::SwingAnimation],
-		},
+		}),
 	))
 }
 
@@ -442,12 +442,12 @@ fn pot_decorations_become_templates() {
 #[test]
 fn new_components_are_dropped_with_their_count() {
 	let mut cx = Session::new();
-	let content = y::slot_component::Ty::SulfurCubeContent(y::item_stack_template::Ty {
+	let content = y::slot_component::Ty::SulfurCubeContent(Box::new(y::item_stack_template::Ty {
 		item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "tnt")),
 		item_count: 1,
 		components: vec![],
 		remove_components: vec![],
-	});
+	}));
 	let packet = cursor_26_2(vec![content, y::slot_component::Ty::MaxStackSize(16)]);
 	let out = run(
 		Root::PlayToClient,
@@ -698,11 +698,11 @@ fn matchers_name_components_of_the_other_version() {
 	};
 	let slot = y::slot::Ty::Default(
 		1,
-		y::slot_default::Ty {
+		Box::new(y::slot_default::Ty {
 			item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "stone")),
 			components: vec![y::slot_component::Ty::CanPlaceOn(vec![predicate])],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let out = run(
 		Root::PlayToClient,
@@ -752,11 +752,11 @@ fn exact_matchers_carry_the_right_component_ids() {
 	};
 	let slot = v1_21_5::slot::Ty::Default(
 		1,
-		v1_21_5::slot_default::Ty {
+		Box::new(v1_21_5::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_5, RegistryKey::Item, "stone")),
 			components: vec![v1_21_5::slot_component::Ty::CanPlaceOn(vec![predicate])],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let out = run(
 		Root::PlayToClient,
@@ -1317,11 +1317,11 @@ fn new_map_decorations_become_target_x() {
 	let out = down(
 		&z::play_to_client_packet::Ty::SetCursorItem(z::slot::Ty::Default(
 			1,
-			z::slot_default::Ty {
+			Box::new(z::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_3, RegistryKey::Item, "filled_map")),
 				components: vec![z::slot_component::Ty::MapDecorations(decorations)],
 				remove_components: vec![],
-			},
+			}),
 		)),
 		&mut cx,
 	);
@@ -1644,7 +1644,7 @@ fn pot_sherds_become_sides_and_back() {
 	let pot_item = |nbt: Payload| {
 		y::play_to_client_packet::Ty::SetCursorItem(y::slot::Ty::Default(
 			1,
-			y::slot_default::Ty {
+			Box::new(y::slot_default::Ty {
 				item_id: ItemId(id(Version::V26_2, RegistryKey::Item, "decorated_pot")),
 				components: vec![y::slot_component::Ty::BlockEntityData(
 					y::slot_component_block_entity_data::Ty {
@@ -1653,7 +1653,7 @@ fn pot_sherds_become_sides_and_back() {
 					},
 				)],
 				remove_components: vec![],
-			},
+			}),
 		))
 	};
 	let out = up(

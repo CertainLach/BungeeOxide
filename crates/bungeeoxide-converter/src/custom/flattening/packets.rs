@@ -957,14 +957,14 @@ fn commands() -> b::play_to_client_packet_declare_commands::Ty {
 		flags: flags(1, 1, 2),
 		children: vec![],
 		redirect_node: b::command_node_redirect_node::Ty::Default(0),
-		extra_node_data: b::command_node_extra_node_data::Ty::V2(b::command_node_extra_node_data_v2::Ty {
+		extra_node_data: b::command_node_extra_node_data::Ty::V2(Box::new(b::command_node_extra_node_data_v2::Ty {
 			name: "args".to_owned(),
 			parser: "brigadier:string".to_owned(),
 			properties: b::command_node_extra_node_data_v2_properties::Ty::BrigadierString(
 				b::command_node_extra_node_data_v2_properties_brigadier_string::Ty::GreedyPhrase,
 			),
 			suggestion_type: b::command_node_extra_node_data_v2_suggestion_type::Ty::V1("minecraft:ask_server".to_owned()),
-		}),
+		})),
 	};
 	b::play_to_client_packet_declare_commands::Ty {
 		nodes: vec![root, args],

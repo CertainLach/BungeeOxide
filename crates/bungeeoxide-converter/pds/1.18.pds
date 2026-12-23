@@ -122,8 +122,6 @@ def(BiomeId) {
 
 def(ByteArray) => buffer(Count: varint);
 
-def_native(UUID);
-
 def(chunkBlockEntity) => container {
 	field(ANON) => bitfield {
 		field(x, size: 4, signed: false);
@@ -464,10 +462,6 @@ def(minecraft_smelting_format) => container {
 
 	field(cookTime) => varint;
 };
-
-@view take def_native(nbt);
-
-@view take def_native(optionalNbt);
 
 def(optvarint) => varint;
 

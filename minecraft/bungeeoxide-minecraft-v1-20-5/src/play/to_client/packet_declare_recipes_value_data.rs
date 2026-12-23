@@ -4,22 +4,22 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketDeclareRecipesValueData {
-	MinecraftCraftingShaped(super::PacketDeclareRecipesValueDataMinecraftCraftingShaped),
-	MinecraftCraftingShapeless(super::PacketDeclareRecipesValueDataMinecraftCraftingShapeless),
+	MinecraftCraftingShaped(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShaped>),
+	MinecraftCraftingShapeless(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShapeless>),
 	MinecraftCraftingSpecialBannerduplicate(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialBanneraddpattern(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialShielddecoration(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialShulkerboxcoloring(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialSuspiciousstew(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialRepairitem(::bungeeoxide_minecraft_root::Varint),
-	MinecraftSmelting(super::super::super::MinecraftSmeltingFormat),
-	MinecraftBlasting(super::super::super::MinecraftSmeltingFormat),
-	MinecraftSmoking(super::super::super::MinecraftSmeltingFormat),
-	MinecraftCampfireCooking(super::super::super::MinecraftSmeltingFormat),
+	MinecraftSmelting(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftBlasting(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftSmoking(Box<super::super::super::MinecraftSmeltingFormat>),
+	MinecraftCampfireCooking(Box<super::super::super::MinecraftSmeltingFormat>),
 	MinecraftCraftingSpecialArmordye(::bungeeoxide_minecraft_root::Varint),
-	MinecraftStonecutting(super::PacketDeclareRecipesValueDataMinecraftStonecutting),
-	MinecraftSmithingTransform(super::PacketDeclareRecipesValueDataMinecraftSmithingTransform),
-	MinecraftSmithingTrim(super::PacketDeclareRecipesValueDataMinecraftSmithingTrim),
+	MinecraftStonecutting(Box<super::PacketDeclareRecipesValueDataMinecraftStonecutting>),
+	MinecraftSmithingTransform(Box<super::PacketDeclareRecipesValueDataMinecraftSmithingTransform>),
+	MinecraftSmithingTrim(Box<super::PacketDeclareRecipesValueDataMinecraftSmithingTrim>),
 	MinecraftCraftingDecoratedPot(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialBookcloning(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialMapcloning(::bungeeoxide_minecraft_root::Varint),
@@ -188,10 +188,14 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
 		0_i32 => Ok(Ty::MinecraftCraftingShaped(
-			super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(
+				input,
+			)?),
 		)),
 		1_i32 => Ok(Ty::MinecraftCraftingShapeless(
-			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(
+				input,
+			)?),
 		)),
 		10_i32 => Ok(Ty::MinecraftCraftingSpecialBannerduplicate(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
@@ -212,28 +216,32 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		16_i32 => Ok(Ty::MinecraftSmelting(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
 		17_i32 => Ok(Ty::MinecraftBlasting(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
 		18_i32 => Ok(Ty::MinecraftSmoking(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
 		19_i32 => Ok(Ty::MinecraftCampfireCooking(
-			super::super::super::minecraft_smelting_format::deserialize_bytes(input)?,
+			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
 		2_i32 => Ok(Ty::MinecraftCraftingSpecialArmordye(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		20_i32 => Ok(Ty::MinecraftStonecutting(
-			super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
 		)),
 		21_i32 => Ok(Ty::MinecraftSmithingTransform(
-			super::packet_declare_recipes_value_data_minecraft_smithing_transform::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_transform::deserialize_bytes(
+				input,
+			)?),
 		)),
 		22_i32 => Ok(Ty::MinecraftSmithingTrim(
-			super::packet_declare_recipes_value_data_minecraft_smithing_trim::deserialize_bytes(input)?,
+			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_trim::deserialize_bytes(
+				input,
+			)?),
 		)),
 		23_i32 => Ok(Ty::MinecraftCraftingDecoratedPot(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,

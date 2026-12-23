@@ -140,11 +140,11 @@ pub(super) fn up(v: Slot7) -> Result<Slot8> {
 			tag = None;
 		}
 	}
-	Ok(Slot8::Default(v1_8::slot_default::Ty {
+	Ok(Slot8::Default(Box::new(v1_8::slot_default::Ty {
 		item_count: s.item_count,
 		item,
 		nbt_data: tag,
-	}))
+	})))
 }
 
 pub(super) fn book_pages_1_8(slot: &mut Slot8) {
@@ -212,11 +212,11 @@ mod tests {
 	use super::*;
 
 	fn item(id: i16, damage: i16, tag: Option<Entry>) -> Slot8 {
-		Slot8::Default(v1_8::slot_default::Ty {
+		Slot8::Default(Box::new(v1_8::slot_default::Ty {
 			item_count: 3,
 			item: LegacyItem { id, damage },
 			nbt_data: tag,
-		})
+		}))
 	}
 
 	#[test]

@@ -72,8 +72,6 @@ def(LegacyState) {
 
 def(ByteArray) => buffer(Count: varint);
 
-def_native(UUID);
-
 def(entityMetadata) => entityMetadataLoop(end: u8(255)) => container {
 	field(key) => u8;
 
@@ -130,10 +128,6 @@ def(entityMetadataItem) {
 @encoding bytes::be @scalar i32 def_native(i32);
 
 @encoding bytes::be @scalar i64 def_native(i64);
-
-@view take def_native(nbt);
-
-@view take def_native(optionalNbt);
 
 def(position) => bitfield {
 	field(x, size: 26, signed: true);

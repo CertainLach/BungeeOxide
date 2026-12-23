@@ -8,7 +8,7 @@ pub struct Args<'a> {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum PacketPlayerInfoDataValuePlayer {
-	True(::bungeeoxide_minecraft_v1_19_3::GameProfile),
+	True(Box<::bungeeoxide_minecraft_v1_19_3::GameProfile>),
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
@@ -42,7 +42,9 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	let __tag = args.action_add_player;
 	match *__tag {
 		true => {
-			Ok(Ty::True(::bungeeoxide_minecraft_v1_19_3::game_profile::deserialize_bytes(input)?))
+			Ok(Ty::True(Box::new(::bungeeoxide_minecraft_v1_19_3::game_profile::deserialize_bytes(
+				input,
+			)?)))
 		}
 		_ => Ok(Ty::Default(*__tag)),
 	}

@@ -16,11 +16,11 @@ macro_rules! untrusted {
 						.collect::<crate::pds::convert::Result<Vec<_>>>()?;
 					$v::slot::Ty::Default(
 						count,
-						$v::slot_default::Ty {
+						Box::new($v::slot_default::Ty {
 							item_id: d.item_id,
 							components,
 							remove_components: d.remove_components,
-						},
+						}),
 					)
 				}
 			})

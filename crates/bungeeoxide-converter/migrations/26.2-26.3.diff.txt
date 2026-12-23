@@ -1,6 +1,5 @@
 + ContextProviderHolder
 + configuration::toClient::packet_post_effects
-+ entityDelta
 + play::toClient::packet_add_transient_block
 + play::toClient::packet_post_effects
 + play::toClient::packet_swing_animation
@@ -9,6 +8,8 @@
 ~ ArmorTrimMaterial [FieldsRemoved, FieldsRenamed]
     assetBase renamed to paletteId
     -overrideArmorAssets: field() => array(Count: varint) => container { field(key) => string; field(value) => string; };
+~ ChunkSection [FieldsRetypedNested]
+    ~states: nested change
 = DataComponentMatchers (references changed)
 = ExactComponentMatcher (references changed)
 = HashedSlot (references changed)

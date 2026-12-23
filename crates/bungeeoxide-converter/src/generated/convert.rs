@@ -64252,7 +64252,7 @@ pub fn down_v1_9_1_9_2_v1_8_slot_753(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::Slot::_1 => ::bungeeoxide_minecraft::v1_8::Slot::_1,
 		::bungeeoxide_minecraft::v1_8::Slot::Default(p) => {
-			::bungeeoxide_minecraft::v1_8::Slot::Default(p)
+			::bungeeoxide_minecraft::v1_8::Slot::Default(Box::new(*p))
 		}
 	})
 }
@@ -65392,7 +65392,7 @@ pub fn down_v1_9_2_1_9_4_v1_8_slot_776(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::Slot::_1 => ::bungeeoxide_minecraft::v1_8::Slot::_1,
 		::bungeeoxide_minecraft::v1_8::Slot::Default(p) => {
-			::bungeeoxide_minecraft::v1_8::Slot::Default(p)
+			::bungeeoxide_minecraft::v1_8::Slot::Default(Box::new(*p))
 		}
 	})
 }
@@ -72183,7 +72183,7 @@ pub fn down_v1_12_1_12_1_v1_8_slot_976(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::Slot::_1 => ::bungeeoxide_minecraft::v1_8::Slot::_1,
 		::bungeeoxide_minecraft::v1_8::Slot::Default(p) => {
-			::bungeeoxide_minecraft::v1_8::Slot::Default(p)
+			::bungeeoxide_minecraft::v1_8::Slot::Default(Box::new(*p))
 		}
 	})
 }
@@ -72209,7 +72209,7 @@ pub fn down_v1_12_1_12_1_v1_12_entityMetadataItem_975(
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V12(p)
 		}
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(p) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(p)
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V2(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V2(p)
@@ -73503,7 +73503,7 @@ pub fn down_v1_12_1_1_12_2_v1_8_slot_1001(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::Slot::_1 => ::bungeeoxide_minecraft::v1_8::Slot::_1,
 		::bungeeoxide_minecraft::v1_8::Slot::Default(p) => {
-			::bungeeoxide_minecraft::v1_8::Slot::Default(p)
+			::bungeeoxide_minecraft::v1_8::Slot::Default(Box::new(*p))
 		}
 	})
 }
@@ -73529,7 +73529,7 @@ pub fn down_v1_12_1_1_12_2_v1_12_entityMetadataItem_1000(
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V12(p)
 		}
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(p) => {
-			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(p)
+			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V13(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V2(p) => {
 			::bungeeoxide_minecraft::v1_12::EntityMetadataItem::V2(p)
@@ -75099,7 +75099,7 @@ pub fn up_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_104
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(p) => {
 			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(
-				up_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_add_player_1048(p, cx)?,
+				Box::new(up_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_add_player_1048(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer => {
@@ -76516,7 +76516,7 @@ pub fn down_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(p) => {
 			::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::AddPlayer(
-				down_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_add_player_1103(p, cx)?,
+				Box::new(down_v1_12_2_1_13_v1_8_play_toClient_packet_player_info_data_Value_ANON_add_player_1103(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValueAnon::RemovePlayer => {
@@ -79052,18 +79052,18 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_119
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(
-				up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1192(
-					p,
+				Box::new(up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1192(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(
-				up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1196(
-					p,
+				Box::new(up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1196(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingSpecialArmordye => {
@@ -79107,7 +79107,7 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_119
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(
-				up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1198(p, cx)?,
+				Box::new(up_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1198(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -80317,18 +80317,18 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(
-				down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1240(
-					p,
+				Box::new(down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1240(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(
-				down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1244(
-					p,
+				Box::new(down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1244(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingSpecialArmordye => {
@@ -80372,7 +80372,7 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(
-				down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1246(p, cx)?,
+				Box::new(down_v1_13_1_13_1_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1246(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -81427,7 +81427,7 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_entityMetadataItem_1263(
 			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V15(
@@ -82109,18 +82109,18 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(
-				up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1294(
-					p,
+				Box::new(up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1294(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(
-				up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1298(
-					p,
+				Box::new(up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1298(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingSpecialArmordye => {
@@ -82164,7 +82164,7 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(p) => {
 			::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::Smelting(
-				up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_smelting_1300(p, cx)?,
+				Box::new(up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_declare_recipes_Value_data_smelting_1300(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -82602,7 +82602,7 @@ pub fn down_v1_13_1_1_13_2_v1_13_entityMetadataItem_1305(
 			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_13::EntityMetadataItem::V15(
@@ -83295,18 +83295,18 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShaped(
-				down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1336(
-					p,
+				Box::new(down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shaped_1336(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::CraftingShapeless(
-				down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1340(
-					p,
+				Box::new(down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_crafting_shapeless_1340(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::CraftingSpecialArmordye => {
@@ -83350,7 +83350,7 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::Smelting(p) => {
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketDeclareRecipesValueData::Smelting(
-				down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1342(p, cx)?,
+				Box::new(down_v1_13_1_1_13_2_v1_13_play_toClient_packet_declare_recipes_Value_data_smelting_1342(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -87834,7 +87834,7 @@ pub fn down_v1_14_1_14_1_v1_13_2_slot_1490(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -87901,7 +87901,7 @@ pub fn down_v1_14_1_14_1_v1_14_entityMetadataItem_1487(
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(
@@ -88485,28 +88485,28 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(p, cx)?,
+				Box::new(down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(p, cx)?,
+				Box::new(down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1511(
-					p,
+				Box::new(down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1511(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1514(
-					p,
+				Box::new(down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1514(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -88553,20 +88553,20 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(p, cx)?,
+				Box::new(down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(p, cx)?,
+				Box::new(down_v1_14_1_14_1_v1_14_minecraft_smelting_format_1509(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1516(
-					p,
+				Box::new(down_v1_14_1_14_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1516(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -89710,7 +89710,7 @@ pub fn down_v1_14_1_1_14_3_v1_13_2_slot_1536(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -89777,7 +89777,7 @@ pub fn down_v1_14_1_1_14_3_v1_14_entityMetadataItem_1533(
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(
@@ -91394,7 +91394,7 @@ pub fn down_v1_14_3_1_14_4_v1_13_2_slot_1573(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -91461,7 +91461,7 @@ pub fn down_v1_14_3_1_14_4_v1_14_entityMetadataItem_1570(
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(
@@ -92102,28 +92102,28 @@ pub fn down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(p, cx)?,
+				Box::new(down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(p, cx)?,
+				Box::new(down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1596(
-					p,
+				Box::new(down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1596(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1599(
-					p,
+				Box::new(down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1599(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -92170,20 +92170,20 @@ pub fn down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(p, cx)?,
+				Box::new(down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(p, cx)?,
+				Box::new(down_v1_14_3_1_14_4_v1_14_minecraft_smelting_format_1594(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1601(
-					p,
+				Box::new(down_v1_14_3_1_14_4_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1601(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -93721,28 +93721,28 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_164
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(p, cx)?,
+				Box::new(up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(p, cx)?,
+				Box::new(up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1647(
-					p,
+				Box::new(up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1647(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1650(
-					p,
+				Box::new(up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1650(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -93789,20 +93789,20 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_164
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(p, cx)?,
+				Box::new(up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(p, cx)?,
+				Box::new(up_v1_14_4_1_15_v1_14_minecraft_smelting_format_1645(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1652(
-					p,
+				Box::new(up_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1652(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -94942,28 +94942,28 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(p, cx)?,
+				Box::new(down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(p, cx)?,
+				Box::new(down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1693(
-					p,
+				Box::new(down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1693(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1696(
-					p,
+				Box::new(down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1696(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -95010,20 +95010,20 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(p, cx)?,
+				Box::new(down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(p, cx)?,
+				Box::new(down_v1_14_4_1_15_v1_14_minecraft_smelting_format_1691(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1698(
-					p,
+				Box::new(down_v1_14_4_1_15_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1698(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -96005,7 +96005,7 @@ pub fn down_v1_15_1_15_1_v1_13_2_slot_1713(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -96245,7 +96245,7 @@ pub fn down_v1_15_1_15_1_v1_14_entityMetadataItem_1724(
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(
@@ -96647,28 +96647,28 @@ pub fn down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(p, cx)?,
+				Box::new(down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(p, cx)?,
+				Box::new(down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1738(
-					p,
+				Box::new(down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1738(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1741(
-					p,
+				Box::new(down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1741(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -96715,20 +96715,20 @@ pub fn down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(p, cx)?,
+				Box::new(down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(p, cx)?,
+				Box::new(down_v1_15_1_15_1_v1_14_minecraft_smelting_format_1736(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1743(
-					p,
+				Box::new(down_v1_15_1_15_1_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1743(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -97468,7 +97468,7 @@ pub fn down_v1_15_1_1_15_2_v1_13_2_slot_1753(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -97708,7 +97708,7 @@ pub fn down_v1_15_1_1_15_2_v1_14_entityMetadataItem_1764(
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_14::EntityMetadataItem::V15(
@@ -98110,28 +98110,28 @@ pub fn down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(p, cx)?,
+				Box::new(down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(p, cx)?,
+				Box::new(down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1778(
-					p,
+				Box::new(down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1778(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1781(
-					p,
+				Box::new(down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1781(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -98178,20 +98178,20 @@ pub fn down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(p, cx)?,
+				Box::new(down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(p, cx)?,
+				Box::new(down_v1_15_1_1_15_2_v1_14_minecraft_smelting_format_1776(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1783(
-					p,
+				Box::new(down_v1_15_1_1_15_2_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1783(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -99896,28 +99896,28 @@ pub fn up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_184
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(p, cx)?,
+				Box::new(up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(p, cx)?,
+				Box::new(up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1851(
-					p,
+				Box::new(up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1851(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1854(
-					p,
+				Box::new(up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1854(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -99964,20 +99964,20 @@ pub fn up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_184
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(p, cx)?,
+				Box::new(up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(p, cx)?,
+				Box::new(up_v1_15_2_1_16_v1_14_minecraft_smelting_format_1849(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1856(
-					p,
+				Box::new(up_v1_15_2_1_16_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1856(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -101269,28 +101269,28 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(p, cx)?,
+				Box::new(down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(p, cx)?,
+				Box::new(down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1914(
-					p,
+				Box::new(down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1914(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1917(
-					p,
+				Box::new(down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1917(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -101337,7 +101337,7 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(p, cx)?,
+				Box::new(down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
@@ -101345,15 +101345,15 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(p, cx)?,
+				Box::new(down_v1_15_2_1_16_v1_14_minecraft_smelting_format_1912(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1919(
-					p,
+				Box::new(down_v1_15_2_1_16_v1_14_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1919(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -102568,7 +102568,7 @@ pub fn down_v1_16_1_16_1_v1_13_2_slot_1946(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -102808,7 +102808,7 @@ pub fn down_v1_16_1_16_1_v1_16_entityMetadataItem_1957(
 			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::V15(
@@ -103263,28 +103263,28 @@ pub fn down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_1
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(p, cx)?,
+				Box::new(down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(p, cx)?,
+				Box::new(down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1973(
-					p,
+				Box::new(down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_1973(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1976(
-					p,
+				Box::new(down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_1976(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -103331,28 +103331,28 @@ pub fn down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_1
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(p, cx)?,
+				Box::new(down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_1978(
-					p,
+				Box::new(down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_1978(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(p, cx)?,
+				Box::new(down_v1_16_1_16_1_v1_14_minecraft_smelting_format_1971(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1979(
-					p,
+				Box::new(down_v1_16_1_16_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_1979(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -104828,28 +104828,28 @@ pub fn up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(p, cx)?,
+				Box::new(up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(p, cx)?,
+				Box::new(up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2026(
-					p,
+				Box::new(up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2026(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2029(
-					p,
+				Box::new(up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2029(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -104896,28 +104896,28 @@ pub fn up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(p, cx)?,
+				Box::new(up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2031(
-					p,
+				Box::new(up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2031(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(p, cx)?,
+				Box::new(up_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2024(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2032(
-					p,
+				Box::new(up_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2032(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -106048,28 +106048,28 @@ pub fn down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(p, cx)?,
+				Box::new(down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(p, cx)?,
+				Box::new(down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2074(
-					p,
+				Box::new(down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2074(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2077(
-					p,
+				Box::new(down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2077(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -106116,28 +106116,28 @@ pub fn down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(p, cx)?,
+				Box::new(down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2079(
-					p,
+				Box::new(down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2079(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(p, cx)?,
+				Box::new(down_v1_16_1_1_16_2_v1_14_minecraft_smelting_format_2072(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2080(
-					p,
+				Box::new(down_v1_16_1_1_16_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2080(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -108133,28 +108133,28 @@ pub fn up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_215
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(p, cx)?,
+				Box::new(up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(p, cx)?,
+				Box::new(up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2154(
-					p,
+				Box::new(up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2154(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2157(
-					p,
+				Box::new(up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2157(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -108201,28 +108201,28 @@ pub fn up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_215
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(p, cx)?,
+				Box::new(up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2159(
-					p,
+				Box::new(up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2159(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(p, cx)?,
+				Box::new(up_v1_16_2_1_17_v1_14_minecraft_smelting_format_2152(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2160(
-					p,
+				Box::new(up_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2160(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -109625,28 +109625,28 @@ pub fn down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(p, cx)?,
+				Box::new(down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(p, cx)?,
+				Box::new(down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2224(
-					p,
+				Box::new(down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2224(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2227(
-					p,
+				Box::new(down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2227(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -109693,28 +109693,28 @@ pub fn down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(p, cx)?,
+				Box::new(down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2229(
-					p,
+				Box::new(down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2229(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(p, cx)?,
+				Box::new(down_v1_16_2_1_17_v1_14_minecraft_smelting_format_2222(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2230(
-					p,
+				Box::new(down_v1_16_2_1_17_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2230(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -111603,7 +111603,7 @@ pub fn down_v1_17_1_17_1_v1_13_2_slot_2272(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -111626,7 +111626,7 @@ pub fn down_v1_17_1_17_1_v1_17_particleData_2271(
 			::bungeeoxide_minecraft::v1_17::ParticleData::V36(down_v1_17_1_17_1_v1_13_2_slot_2272(p, cx)?)
 		}
 		::bungeeoxide_minecraft::v1_17::ParticleData::V37(p) => {
-			::bungeeoxide_minecraft::v1_17::ParticleData::V37(p)
+			::bungeeoxide_minecraft::v1_17::ParticleData::V37(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_17::ParticleData::V4(p) => {
 			::bungeeoxide_minecraft::v1_17::ParticleData::V4(p)
@@ -111805,7 +111805,7 @@ pub fn down_v1_17_1_17_1_v1_17_entityMetadataItem_2280(
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V15(
@@ -112260,28 +112260,28 @@ pub fn down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(p, cx)?,
+				Box::new(down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(p, cx)?,
+				Box::new(down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2296(
-					p,
+				Box::new(down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2296(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2299(
-					p,
+				Box::new(down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2299(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -112328,28 +112328,28 @@ pub fn down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(p, cx)?,
+				Box::new(down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2301(
-					p,
+				Box::new(down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2301(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(p, cx)?,
+				Box::new(down_v1_17_1_17_1_v1_14_minecraft_smelting_format_2294(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2302(
-					p,
+				Box::new(down_v1_17_1_17_1_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2302(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -113739,7 +113739,7 @@ pub fn up_v1_17_1_1_18_v1_18_entityMetadataItem_2337(
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V15(
@@ -114242,28 +114242,28 @@ pub fn up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_235
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(p, cx)?,
+				Box::new(up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(p, cx)?,
+				Box::new(up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2357(
-					p,
+				Box::new(up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2357(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2360(
-					p,
+				Box::new(up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2360(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -114310,28 +114310,28 @@ pub fn up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_235
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(p, cx)?,
+				Box::new(up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2362(
-					p,
+				Box::new(up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2362(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(p, cx)?,
+				Box::new(up_v1_17_1_1_18_v1_14_minecraft_smelting_format_2356(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2363(
-					p,
+				Box::new(up_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2363(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -115131,7 +115131,7 @@ pub fn down_v1_17_1_1_18_v1_17_entityMetadataItem_2385(
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::V15(
@@ -115646,28 +115646,28 @@ pub fn down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(p, cx)?,
+				Box::new(down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(p, cx)?,
+				Box::new(down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2405(
-					p,
+				Box::new(down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2405(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2408(
-					p,
+				Box::new(down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2408(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -115714,28 +115714,28 @@ pub fn down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(p, cx)?,
+				Box::new(down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2410(
-					p,
+				Box::new(down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2410(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(p, cx)?,
+				Box::new(down_v1_17_1_1_18_v1_14_minecraft_smelting_format_2404(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2411(
-					p,
+				Box::new(down_v1_17_1_1_18_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2411(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -117309,7 +117309,7 @@ pub fn down_v1_18_1_18_2_v1_13_2_slot_2435(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -117389,7 +117389,7 @@ pub fn down_v1_18_1_18_2_v1_18_particleData_2438(
 			::bungeeoxide_minecraft::v1_18::ParticleData::V35(down_v1_18_1_18_2_v1_13_2_slot_2435(p, cx)?)
 		}
 		::bungeeoxide_minecraft::v1_18::ParticleData::V36(p) => {
-			::bungeeoxide_minecraft::v1_18::ParticleData::V36(p)
+			::bungeeoxide_minecraft::v1_18::ParticleData::V36(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_18::ParticleData::Default(t) => {
 			::bungeeoxide_minecraft::v1_18::ParticleData::Default(t)
@@ -117665,7 +117665,7 @@ pub fn down_v1_18_1_18_2_v1_18_entityMetadataItem_2450(
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V13(p)
 		}
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(p) => {
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(p)
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V14(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V15(p) => {
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::V15(
@@ -118132,28 +118132,28 @@ pub fn down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(p, cx)?,
+				Box::new(down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(p, cx)?,
+				Box::new(down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2466(
-					p,
+				Box::new(down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2466(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2469(
-					p,
+				Box::new(down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2469(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -118200,28 +118200,28 @@ pub fn down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(p, cx)?,
+				Box::new(down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2471(
-					p,
+				Box::new(down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2471(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(p, cx)?,
+				Box::new(down_v1_18_1_18_2_v1_14_minecraft_smelting_format_2465(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2472(
-					p,
+				Box::new(down_v1_18_1_18_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2472(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -119300,7 +119300,7 @@ pub fn up_v1_18_2_1_19_v1_19_command_node_extraNodeData_2497(
 		}
 		::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::V2(
-				up_v1_18_2_1_19_v1_19_command_node_extraNodeData_v2_2498(p, cx)?,
+				Box::new(up_v1_18_2_1_19_v1_19_command_node_extraNodeData_v2_2498(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeData::Default(t) => {
@@ -120284,28 +120284,28 @@ pub fn up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_254
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(p, cx)?,
+				Box::new(up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(p, cx)?,
+				Box::new(up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2542(
-					p,
+				Box::new(up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2542(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2545(
-					p,
+				Box::new(up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2545(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -120352,28 +120352,28 @@ pub fn up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_254
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(p, cx)?,
+				Box::new(up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2547(
-					p,
+				Box::new(up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2547(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(p, cx)?,
+				Box::new(up_v1_18_2_1_19_v1_14_minecraft_smelting_format_2541(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2548(
-					p,
+				Box::new(up_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2548(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -120964,7 +120964,7 @@ pub fn down_v1_18_2_1_19_v1_13_command_node_extraNodeData_2561(
 		}
 		::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeData::V2(
-				down_v1_18_2_1_19_v1_13_command_node_extraNodeData_v2_2562(p, cx)?,
+				Box::new(down_v1_18_2_1_19_v1_13_command_node_extraNodeData_v2_2562(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::Default(t) => {
@@ -121908,28 +121908,28 @@ pub fn down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(p, cx)?,
+				Box::new(down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(p, cx)?,
+				Box::new(down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2604(
-					p,
+				Box::new(down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2604(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2607(
-					p,
+				Box::new(down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2607(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -121976,28 +121976,28 @@ pub fn down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(p, cx)?,
+				Box::new(down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2609(
-					p,
+				Box::new(down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2609(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(p, cx)?,
+				Box::new(down_v1_18_2_1_19_v1_14_minecraft_smelting_format_2603(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2610(
-					p,
+				Box::new(down_v1_18_2_1_19_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2610(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -123942,7 +123942,7 @@ pub fn down_v1_19_1_19_2_v1_13_2_slot_2651(
 			::bungeeoxide_minecraft::v1_13_2::Slot::False
 		}
 		::bungeeoxide_minecraft::v1_13_2::Slot::True(p) => {
-			::bungeeoxide_minecraft::v1_13_2::Slot::True(p)
+			::bungeeoxide_minecraft::v1_13_2::Slot::True(Box::new(*p))
 		}
 	})
 }
@@ -124025,7 +124025,7 @@ pub fn down_v1_19_1_19_2_v1_19_particleData_2654(
 			::bungeeoxide_minecraft::v1_19::ParticleData::V39(down_v1_19_1_19_2_v1_13_2_slot_2651(p, cx)?)
 		}
 		::bungeeoxide_minecraft::v1_19::ParticleData::V40(p) => {
-			::bungeeoxide_minecraft::v1_19::ParticleData::V40(p)
+			::bungeeoxide_minecraft::v1_19::ParticleData::V40(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_19::ParticleData::V92(p) => {
 			::bungeeoxide_minecraft::v1_19::ParticleData::V92(p)
@@ -124697,28 +124697,28 @@ pub fn down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(p, cx)?,
+				Box::new(down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(p, cx)?,
+				Box::new(down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2680(
-					p,
+				Box::new(down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2680(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2683(
-					p,
+				Box::new(down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2683(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -124765,28 +124765,28 @@ pub fn down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_2
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(p, cx)?,
+				Box::new(down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2685(
-					p,
+				Box::new(down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2685(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(p, cx)?,
+				Box::new(down_v1_19_1_19_2_v1_14_minecraft_smelting_format_2679(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2686(
-					p,
+				Box::new(down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2686(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -126866,7 +126866,7 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_command_node_extraNodeData_2722(
 		}
 		::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::V2(
-				up_v1_19_2_1_19_3_v1_19_3_command_node_extraNodeData_v2_2723(p, cx)?,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_command_node_extraNodeData_v2_2723(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::Default(t) => {
@@ -127762,28 +127762,28 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(p, cx)?,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(p, cx)?,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2783(
-					p,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2783(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2786(
-					p,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2786(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye => {
@@ -127858,28 +127858,28 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(p, cx)?,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2788(
-					p,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2788(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(p, cx)?,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_minecraft_smelting_format_2782(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2789(
-					p,
+				Box::new(up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2789(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -129055,7 +129055,7 @@ pub fn down_v1_19_2_1_19_3_v1_19_command_node_extraNodeData_2803(
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeData::V2(
-				down_v1_19_2_1_19_3_v1_19_command_node_extraNodeData_v2_2804(p, cx)?,
+				Box::new(down_v1_19_2_1_19_3_v1_19_command_node_extraNodeData_v2_2804(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::Default(t) => {
@@ -129952,28 +129952,28 @@ pub fn down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(p, cx)?,
+				Box::new(down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(p, cx)?,
+				Box::new(down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2864(
-					p,
+				Box::new(down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2864(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2867(
-					p,
+				Box::new(down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2867(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -130020,28 +130020,28 @@ pub fn down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(p, cx)?,
+				Box::new(down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2869(
-					p,
+				Box::new(down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2869(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(p, cx)?,
+				Box::new(down_v1_19_2_1_19_3_v1_14_minecraft_smelting_format_2863(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_16::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2870(
-					p,
+				Box::new(down_v1_19_2_1_19_3_v1_16_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2870(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -132044,7 +132044,7 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_command_node_extraNodeData_2900(
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::V2(
-				up_v1_19_3_1_19_4_v1_19_4_command_node_extraNodeData_v2_2901(p, cx)?,
+				Box::new(up_v1_19_3_1_19_4_v1_19_4_command_node_extraNodeData_v2_2901(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::Default(t) => {
@@ -133012,28 +133012,28 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(p, cx)?,
+				Box::new(up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(p, cx)?,
+				Box::new(up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2964(
-					p,
+				Box::new(up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_2964(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2967(
-					p,
+				Box::new(up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_2967(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -133108,28 +133108,28 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(p, cx)?,
+				Box::new(up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2969(
-					p,
+				Box::new(up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_2969(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(p, cx)?,
+				Box::new(up_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_2963(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2970(
-					p,
+				Box::new(up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_2970(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -134341,7 +134341,7 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_command_node_extraNodeData_2984(
 		}
 		::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeData::V2(
-				down_v1_19_3_1_19_4_v1_19_3_command_node_extraNodeData_v2_2985(p, cx)?,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_command_node_extraNodeData_v2_2985(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::Default(t) => {
@@ -135348,12 +135348,12 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_da
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(p, cx)?,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(p, cx)?,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -135361,18 +135361,18 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3048(
-					p,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3048(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3051(
-					p,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3051(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -135447,15 +135447,15 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(p, cx)?,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(
-				down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_3053(
-					p,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_3053(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
@@ -135466,15 +135466,15 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(p, cx)?,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_minecraft_smelting_format_3047(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3054(
-					p,
+				Box::new(down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3054(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -137744,12 +137744,12 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_311
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(p, cx)?,
+				Box::new(up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(p, cx)?,
+				Box::new(up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -137759,18 +137759,18 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_311
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3119(
-					p,
+				Box::new(up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3119(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3122(
-					p,
+				Box::new(up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3122(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -137845,7 +137845,7 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_311
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(p, cx)?,
+				Box::new(up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithing(p) => {
@@ -137853,31 +137853,31 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_311
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3124(
-					p,
+				Box::new(up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3124(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3125(
-					p,
+				Box::new(up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3125(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(p, cx)?,
+				Box::new(up_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3118(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3126(
-					p,
+				Box::new(up_v1_19_4_1_20_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3126(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -139426,12 +139426,12 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(p, cx)?,
+				Box::new(down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(p, cx)?,
+				Box::new(down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -139441,18 +139441,18 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3179(
-					p,
+				Box::new(down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3179(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3182(
-					p,
+				Box::new(down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3182(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -139527,36 +139527,36 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(p, cx)?,
+				Box::new(down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3184(
-					p,
+				Box::new(down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3184(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3185(
-					p,
+				Box::new(down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3185(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(p, cx)?,
+				Box::new(down_v1_19_4_1_20_v1_19_3_minecraft_smelting_format_3178(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3186(
-					p,
+				Box::new(down_v1_19_4_1_20_v1_19_4_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3186(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -141854,12 +141854,12 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_3
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(p, cx)?,
+				Box::new(up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(p, cx)?,
+				Box::new(up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -141869,18 +141869,18 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_3
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3257(
-					p,
+				Box::new(up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3257(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3260(
-					p,
+				Box::new(up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3260(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -141955,36 +141955,36 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_3
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(p, cx)?,
+				Box::new(up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3262(
-					p,
+				Box::new(up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3262(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3263(
-					p,
+				Box::new(up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3263(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(p, cx)?,
+				Box::new(up_v1_20_1_20_2_v1_20_2_minecraft_smelting_format_3256(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3264(
-					p,
+				Box::new(up_v1_20_1_20_2_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3264(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -143479,12 +143479,12 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_3
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(p, cx)?,
+				Box::new(down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(p, cx)?,
+				Box::new(down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -143494,18 +143494,18 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_3
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3317(
-					p,
+				Box::new(down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3317(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3320(
-					p,
+				Box::new(down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3320(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -143580,36 +143580,36 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_3
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(p, cx)?,
+				Box::new(down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3322(
-					p,
+				Box::new(down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3322(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3323(
-					p,
+				Box::new(down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3323(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(p, cx)?,
+				Box::new(down_v1_20_1_20_2_v1_19_3_minecraft_smelting_format_3316(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3324(
-					p,
+				Box::new(down_v1_20_1_20_2_v1_20_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3324(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -145958,7 +145958,7 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_command_node_extraNodeData_3372(
 		}
 		::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::V2(
-				up_v1_20_2_1_20_3_v1_20_3_command_node_extraNodeData_v2_3373(p, cx)?,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_command_node_extraNodeData_v2_3373(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::Default(t) => {
@@ -146715,7 +146715,9 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_player_info_data_Value_pla
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -146731,7 +146733,9 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_player_info_data_Value_cha
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -147832,12 +147836,12 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(p, cx)?,
+				Box::new(up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(p, cx)?,
+				Box::new(up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -147847,18 +147851,18 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3500(
-					p,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3500(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3503(
-					p,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3503(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -147933,36 +147937,36 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(p, cx)?,
+				Box::new(up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3505(
-					p,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3505(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3506(
-					p,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3506(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(p, cx)?,
+				Box::new(up_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3499(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3507(
-					p,
+				Box::new(up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3507(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -149426,7 +149430,7 @@ pub fn down_v1_20_2_1_20_3_v1_19_4_command_node_extraNodeData_3533(
 		}
 		::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_19_4::CommandNodeExtraNodeData::V2(
-				down_v1_20_2_1_20_3_v1_19_4_command_node_extraNodeData_v2_3534(p, cx)?,
+				Box::new(down_v1_20_2_1_20_3_v1_19_4_command_node_extraNodeData_v2_3534(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::Default(t) => {
@@ -150256,7 +150260,9 @@ pub fn down_v1_20_2_1_20_3_v1_19_3_play_toClient_packet_player_info_data_Value_p
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -150272,7 +150278,9 @@ pub fn down_v1_20_2_1_20_3_v1_19_3_play_toClient_packet_player_info_data_Value_c
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -151381,12 +151389,12 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_da
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(p, cx)?,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(p, cx)?,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -151396,18 +151404,18 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3664(
-					p,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_3664(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3667(
-					p,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_3667(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -151482,36 +151490,36 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(p, cx)?,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3669(
-					p,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_3669(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3670(
-					p,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_3670(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(p, cx)?,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_minecraft_smelting_format_3663(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3671(
-					p,
+				Box::new(down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_3671(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketDeclareRecipesValueData::Default(t) => {
@@ -154210,7 +154218,7 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_command_node_extraNodeData_3722(
 		}
 		::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::V2(
-				up_v1_20_3_1_20_5_v1_20_5_command_node_extraNodeData_v2_3723(p, cx)?,
+				Box::new(up_v1_20_3_1_20_5_v1_20_5_command_node_extraNodeData_v2_3723(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::Default(t) => {
@@ -156882,7 +156890,7 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_command_node_extraNodeData_3843(
 		}
 		::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_20_3::CommandNodeExtraNodeData::V2(
-				down_v1_20_3_1_20_5_v1_20_3_command_node_extraNodeData_v2_3844(p, cx)?,
+				Box::new(down_v1_20_3_1_20_5_v1_20_3_command_node_extraNodeData_v2_3844(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::Default(t) => {
@@ -160287,7 +160295,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_trim_material_4008(
 			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -160301,7 +160309,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_trim_pattern_4009(
 			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -160679,7 +160687,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_3984(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::Food(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Food(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_food_3993(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_SlotComponent_food_3993(p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::FireResistant => {
@@ -160727,7 +160735,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_3984(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_potion_contents_4003(p, cx)?,
+				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_potion_contents_4003(*p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::SuspiciousStewEffects(p) => {
@@ -160743,7 +160751,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_3984(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::WrittenBookContent(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_written_book_content_4006(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_SlotComponent_written_book_content_4006(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::Trim(p) => {
@@ -160779,11 +160787,11 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_3984(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::LodestoneTracker(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_lodestone_tracker_4013(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_SlotComponent_lodestone_tracker_4013(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Fireworks(
@@ -160792,7 +160800,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_3984(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Profile(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_profile_4017(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_SlotComponent_profile_4017(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::NoteBlockSound(p) => {
@@ -161088,7 +161096,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_Slot_3980(
 		::bungeeoxide_minecraft::v1_20_5::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_1::Slot::Default(
 				t as ::bungeeoxide_minecraft::Varint,
-				up_v1_20_5_1_21_1_v1_21_1_Slot_default_3981(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_Slot_default_3981(*p, cx)?),
 			)
 		}
 	})
@@ -162869,18 +162877,18 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_4093(
-					p,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_4093(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_4096(
-					p,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_4096(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBannerduplicate(p) => {
@@ -162915,22 +162923,22 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(p, cx)?,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4098(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -162940,26 +162948,26 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4099(
-					p,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4099(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_4100(
-					p,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_4100(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_4101(
-					p,
+				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_4101(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -163949,7 +163957,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_trim_material_4135(
 			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -163963,7 +163971,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_trim_pattern_4136(
 			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_20_5::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -164343,7 +164351,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4111(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Food(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::Food(
-				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_food_4120(p, cx)?,
+				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_food_4120(*p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireResistant => {
@@ -164391,7 +164399,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4111(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::PotionContents(
-				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4130(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4130(p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::SuspiciousStewEffects(p) => {
@@ -164407,7 +164415,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4111(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::WrittenBookContent(
-				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_written_book_content_4133(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_SlotComponent_written_book_content_4133(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Trim(p) => {
@@ -164446,11 +164454,11 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4111(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::LodestoneTracker(
-				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_lodestone_tracker_4140(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_SlotComponent_lodestone_tracker_4140(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_20_5::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_20_5::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::Fireworks(
@@ -164459,7 +164467,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4111(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::Profile(
-				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_profile_4144(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_SlotComponent_profile_4144(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::NoteBlockSound(p) => {
@@ -164778,7 +164786,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_Slot_4107(
 		::bungeeoxide_minecraft::v1_21_1::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_20_5::Slot::Default(
 				t as ::bungeeoxide_minecraft::I8,
-				down_v1_20_5_1_21_1_v1_20_5_Slot_default_4108(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_Slot_default_4108(*p, cx)?),
 			)
 		}
 	})
@@ -166474,18 +166482,18 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_da
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShaped(
-				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_4215(
-					p,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shaped_4215(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingShapeless(
-				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_4218(
-					p,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_crafting_shapeless_4218(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBannerduplicate(p) => {
@@ -166520,22 +166528,22 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmelting(
-				down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftBlasting(
-				down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmoking(
-				down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCampfireCooking(
-				down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(p, cx)?,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4220(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
@@ -166545,26 +166553,26 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_da
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
-				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4221(
-					p,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4221(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(
-				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_4222(
-					p,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_transform_4222(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTrim(
-				down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_4223(
-					p,
+				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_smithing_trim_4223(
+					*p,
 					cx,
-				)?,
+				)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingDecoratedPot(p) => {
@@ -169141,7 +169149,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_trim_material_4305(
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -169155,7 +169163,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_trim_pattern_4306(
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -169215,7 +169223,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_jukebox_playable_song_true_4309(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponentJukeboxPlayableSongTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentJukeboxPlayableSongTrue::Inline(
-				up_v1_21_1_1_21_3_v1_21_1_JukeboxSongData_4310(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_1_JukeboxSongData_4310(*p, cx)?),
 			)
 		}
 	})
@@ -169521,7 +169529,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_4280(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Food(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Food(
-				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_food_4291(p, cx)?,
+				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_food_4291(*p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireResistant => {
@@ -169569,7 +169577,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_4280(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::PotionContents(
-				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_potion_contents_4300(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_SlotComponent_potion_contents_4300(p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::SuspiciousStewEffects(p) => {
@@ -169585,7 +169593,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_4280(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::WrittenBookContent(
-				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_written_book_content_4303(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_SlotComponent_written_book_content_4303(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Trim(p) => {
@@ -169624,11 +169632,11 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_4280(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::LodestoneTracker(
-				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_lodestone_tracker_4312(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_SlotComponent_lodestone_tracker_4312(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Fireworks(
@@ -169637,7 +169645,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_SlotComponent_4280(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Profile(
-				up_v1_21_1_1_21_3_v1_21_3_SlotComponent_profile_4316(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_SlotComponent_profile_4316(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::NoteBlockSound(p) => {
@@ -169934,7 +169942,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_Slot_4276(
 		::bungeeoxide_minecraft::v1_21_1::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_3::Slot::Default(
 				t,
-				up_v1_21_1_1_21_3_v1_21_3_Slot_default_4277(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_Slot_default_4277(*p, cx)?),
 			)
 		}
 	})
@@ -170675,7 +170683,9 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_player_info_data_Value_pla
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -170691,7 +170701,9 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_player_info_data_Value_cha
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -170985,7 +170997,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_entityMetadataEntry_value_wolf_variant_4361(
 			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -171022,7 +171034,7 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_entityMetadataEntry_value_painting_variant_4362
 		}
 		::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(
-				up_v1_21_1_1_21_3_v1_21_3_EntityMetadataPaintingVariant_4363(p, cx)?,
+				Box::new(up_v1_21_1_1_21_3_v1_21_3_EntityMetadataPaintingVariant_4363(p, cx)?),
 			)
 		}
 	})
@@ -172870,7 +172882,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_trim_material_4438(
 			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -172884,7 +172896,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_trim_pattern_4439(
 			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -172944,7 +172956,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_jukebox_playable_song_true_4442
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentJukeboxPlayableSongTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponentJukeboxPlayableSongTrue::Inline(
-				down_v1_21_1_1_21_3_v1_21_1_JukeboxSongData_4443(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_JukeboxSongData_4443(*p, cx)?),
 			)
 		}
 	})
@@ -173268,7 +173280,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_4410(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Food(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Food(
-				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_food_4424(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_SlotComponent_food_4424(p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Consumable(p) => {
@@ -173346,7 +173358,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_4410(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(
-				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_potion_contents_4433(p, cx)?,
+				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_potion_contents_4433(*p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::SuspiciousStewEffects(p) => {
@@ -173362,7 +173374,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_4410(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::WrittenBookContent(
-				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_written_book_content_4436(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_SlotComponent_written_book_content_4436(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Trim(p) => {
@@ -173401,11 +173413,11 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_4410(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::LodestoneTracker(
-				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_lodestone_tracker_4445(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_SlotComponent_lodestone_tracker_4445(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Fireworks(
@@ -173414,7 +173426,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent_4410(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::Profile(
-				down_v1_21_1_1_21_3_v1_21_1_SlotComponent_profile_4449(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_SlotComponent_profile_4449(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::NoteBlockSound(p) => {
@@ -173759,7 +173771,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_Slot_4407(
 		::bungeeoxide_minecraft::v1_21_3::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_1::Slot::Default(
 				t,
-				down_v1_21_1_1_21_3_v1_21_1_Slot_default_4408(p, cx)?,
+				Box::new(down_v1_21_1_1_21_3_v1_21_1_Slot_default_4408(*p, cx)?),
 			)
 		}
 	})
@@ -174506,7 +174518,9 @@ pub fn down_v1_21_1_1_21_3_v1_20_3_play_toClient_packet_player_info_data_Value_p
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -174522,7 +174536,9 @@ pub fn down_v1_21_1_1_21_3_v1_20_3_play_toClient_packet_player_info_data_Value_c
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -174755,7 +174771,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_entityMetadataEntry_value_wolf_variant_4493(
 			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -174788,7 +174804,7 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_entityMetadataEntry_value_painting_variant_44
 		}
 		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValuePaintingVariant::Inline(
-				down_v1_21_1_1_21_3_v1_21_1_EntityMetadataPaintingVariant_4495(p, cx)?,
+				down_v1_21_1_1_21_3_v1_21_1_EntityMetadataPaintingVariant_4495(*p, cx)?,
 			)
 		}
 	})
@@ -177949,7 +177965,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_trim_material_4596(
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -177963,7 +177979,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_trim_pattern_4597(
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -178014,7 +178030,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_instrument_4598(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentInstrument::Inline(
-				up_v1_21_3_1_21_4_v1_21_3_InstrumentData_4599(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_3_InstrumentData_4599(*p, cx)?),
 			)
 		}
 	})
@@ -178051,7 +178067,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_jukebox_playable_song_true_4602(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponentJukeboxPlayableSongTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponentJukeboxPlayableSongTrue::Inline(
-				up_v1_21_3_1_21_4_v1_21_1_JukeboxSongData_4603(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_1_JukeboxSongData_4603(*p, cx)?),
 			)
 		}
 	})
@@ -178360,7 +178376,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::Consumable(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable_4575(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_consumable_4575(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::UseRemainder(p) => {
@@ -178386,7 +178402,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::Equippable(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_equippable_4584(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_equippable_4584(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Repairable(p) => {
@@ -178443,7 +178459,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::PotionContents(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_potion_contents_4591(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_potion_contents_4591(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::SuspiciousStewEffects(p) => {
@@ -178459,7 +178475,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::WrittenBookContent(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_written_book_content_4594(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_written_book_content_4594(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Trim(p) => {
@@ -178500,11 +178516,11 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::LodestoneTracker(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_lodestone_tracker_4604(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_lodestone_tracker_4604(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_4::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_4::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::Fireworks(
@@ -178513,7 +178529,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent_4561(
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::Profile(
-				up_v1_21_3_1_21_4_v1_21_4_SlotComponent_profile_4608(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_SlotComponent_profile_4608(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::NoteBlockSound(p) => {
@@ -178611,7 +178627,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_Slot_4557(
 		::bungeeoxide_minecraft::v1_21_3::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_4::Slot::Default(
 				t,
-				up_v1_21_3_1_21_4_v1_21_4_Slot_default_4558(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_Slot_default_4558(*p, cx)?),
 			)
 		}
 	})
@@ -179521,27 +179537,27 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_4635(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_crafting_shapeless_4636(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_crafting_shapeless_4636(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_crafting_shaped_4639(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_crafting_shaped_4639(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_furnace_4640(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_furnace_4640(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_stonecutter_4641(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_stonecutter_4641(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_smithing_4642(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_21_4_play_toClient_RecipeDisplay_smithing_4642(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Default(t) => {
@@ -179608,7 +179624,9 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_play_toClient_packet_player_info_data_Value_pla
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -179624,7 +179642,9 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_play_toClient_packet_player_info_data_Value_cha
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -180039,7 +180059,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_entityMetadataEntry_value_wolf_variant_4668(
 			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -180074,7 +180094,7 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_entityMetadataEntry_value_painting_variant_4669
 		}
 		::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Inline(
-				up_v1_21_3_1_21_4_v1_20_5_EntityMetadataPaintingVariant_4670(p, cx)?,
+				Box::new(up_v1_21_3_1_21_4_v1_20_5_EntityMetadataPaintingVariant_4670(*p, cx)?),
 			)
 		}
 	})
@@ -181945,7 +181965,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_trim_material_4741(
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -181959,7 +181979,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_trim_pattern_4742(
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -182010,7 +182030,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_instrument_4743(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentInstrument::Inline(
-				down_v1_21_3_1_21_4_v1_21_3_InstrumentData_4744(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_InstrumentData_4744(*p, cx)?),
 			)
 		}
 	})
@@ -182047,7 +182067,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_jukebox_playable_song_true_4747
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponentJukeboxPlayableSongTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponentJukeboxPlayableSongTrue::Inline(
-				down_v1_21_3_1_21_4_v1_21_1_JukeboxSongData_4748(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_1_JukeboxSongData_4748(*p, cx)?),
 			)
 		}
 	})
@@ -182326,7 +182346,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::CustomModelData(p) => {
-			crate::custom::tricky_custom_model_data_down_1_21_3(p, cx)?
+			crate::custom::tricky_custom_model_data_down_1_21_3(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::HideAdditionalTooltip => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::HideAdditionalTooltip
@@ -182356,7 +182376,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Consumable(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable_4721(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_consumable_4721(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::UseRemainder(p) => {
@@ -182382,7 +182402,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Equippable(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_equippable_4730(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_equippable_4730(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Repairable(p) => {
@@ -182439,7 +182459,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::PotionContents(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_potion_contents_4736(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_potion_contents_4736(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::SuspiciousStewEffects(p) => {
@@ -182455,7 +182475,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::WrittenBookContent(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_written_book_content_4739(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_written_book_content_4739(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Trim(p) => {
@@ -182496,11 +182516,11 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::LodestoneTracker(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_lodestone_tracker_4749(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_lodestone_tracker_4749(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_3::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Fireworks(
@@ -182509,7 +182529,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_SlotComponent_4707(
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_3::SlotComponent::Profile(
-				down_v1_21_3_1_21_4_v1_21_3_SlotComponent_profile_4753(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_SlotComponent_profile_4753(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::SlotComponent::NoteBlockSound(p) => {
@@ -182627,7 +182647,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_Slot_4703(
 		::bungeeoxide_minecraft::v1_21_4::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_3::Slot::Default(
 				t,
-				down_v1_21_3_1_21_4_v1_21_3_Slot_default_4704(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_Slot_default_4704(*p, cx)?),
 			)
 		}
 	})
@@ -183582,27 +183602,27 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_4785(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_crafting_shapeless_4786(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_crafting_shapeless_4786(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_crafting_shaped_4789(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_crafting_shaped_4789(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_furnace_4790(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_furnace_4790(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_stonecutter_4791(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_stonecutter_4791(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_smithing_4792(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_play_toClient_RecipeDisplay_smithing_4792(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Default(t) => {
@@ -183667,7 +183687,9 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_play_toClient_packet_player_info_data_Value_p
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
-			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(p)
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t)
@@ -183683,7 +183705,9 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_play_toClient_packet_player_info_data_Value_c
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -184088,7 +184112,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_entityMetadataEntry_value_wolf_variant_4818(
 			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValueWolfVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -184123,7 +184147,7 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_entityMetadataEntry_value_painting_variant_48
 		}
 		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValuePaintingVariant::Inline(
-				down_v1_21_3_1_21_4_v1_21_3_EntityMetadataPaintingVariant_4820(p, cx)?,
+				Box::new(down_v1_21_3_1_21_4_v1_21_3_EntityMetadataPaintingVariant_4820(*p, cx)?),
 			)
 		}
 	})
@@ -187162,7 +187186,7 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_command_node_extraNodeData_4883(
 		}
 		::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::V2(
-				up_v1_21_4_1_21_5_v1_21_5_command_node_extraNodeData_v2_4884(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_command_node_extraNodeData_v2_4884(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::Default(t) => {
@@ -188404,27 +188428,27 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_4940(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_crafting_shapeless_4941(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_crafting_shapeless_4941(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_crafting_shaped_4947(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_crafting_shaped_4947(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_furnace_4948(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_furnace_4948(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_stonecutter_4949(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_stonecutter_4949(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_smithing_4950(p, cx)?,
+				Box::new(up_v1_21_4_1_21_5_v1_21_5_play_toClient_RecipeDisplay_smithing_4950(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Default(t) => {
@@ -190667,7 +190691,7 @@ pub fn down_v1_21_4_1_21_5_v1_20_5_command_node_extraNodeData_5014(
 		}
 		::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_20_5::CommandNodeExtraNodeData::V2(
-				down_v1_21_4_1_21_5_v1_20_5_command_node_extraNodeData_v2_5015(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_20_5_command_node_extraNodeData_v2_5015(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::Default(t) => {
@@ -191943,27 +191967,27 @@ pub fn down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_5072(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_crafting_shapeless_5073(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_crafting_shapeless_5073(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_crafting_shaped_5079(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_crafting_shaped_5079(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_furnace_5080(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_furnace_5080(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_stonecutter_5081(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_stonecutter_5081(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_smithing_5082(p, cx)?,
+				Box::new(down_v1_21_4_1_21_5_v1_21_4_play_toClient_RecipeDisplay_smithing_5082(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Default(t) => {
@@ -195327,7 +195351,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_command_node_extraNodeData_5163(
 		}
 		::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::V2(
-				up_v1_21_5_1_21_6_v1_21_6_command_node_extraNodeData_v2_5164(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_command_node_extraNodeData_v2_5164(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::Default(t) => {
@@ -196172,7 +196196,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_trim_material_5233(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -196186,7 +196210,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_trim_pattern_5234(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -196233,7 +196257,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_instrument_true_5236(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentInstrumentTrue::Inline(
-				up_v1_21_5_1_21_6_v1_21_3_InstrumentData_5237(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_3_InstrumentData_5237(*p, cx)?),
 			)
 		}
 	})
@@ -196266,7 +196290,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_provides_trim_material_true_5239(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -196318,7 +196342,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_jukebox_playable_true_5241(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentJukeboxPlayableTrue::Inline(
-				up_v1_21_5_1_21_6_v1_21_1_JukeboxSongData_5242(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_1_JukeboxSongData_5242(*p, cx)?),
 			)
 		}
 	})
@@ -196546,7 +196570,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_painting_variant_5256(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -196611,7 +196635,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_custom_model_data_5206(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_custom_model_data_5206(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::TooltipDisplay(p) => {
@@ -196641,7 +196665,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_consumable_5209(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_consumable_5209(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::UseRemainder(p) => {
@@ -196672,7 +196696,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_equippable_5219(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_equippable_5219(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::Repairable(p) => {
@@ -196694,7 +196718,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_blocks_attacks_5221(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_blocks_attacks_5221(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::StoredEnchantments(p) => {
@@ -196735,7 +196759,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_potion_contents_5228(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_potion_contents_5228(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::PotionDurationScale(p) => {
@@ -196754,7 +196778,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_written_book_content_5231(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_written_book_content_5231(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::Trim(p) => {
@@ -196803,11 +196827,11 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_lodestone_tracker_5243(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_lodestone_tracker_5243(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p)
@@ -196819,7 +196843,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_SlotComponent_5192(
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(
-				up_v1_21_5_1_21_6_v1_21_6_SlotComponent_profile_5247(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_SlotComponent_profile_5247(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::SlotComponent::NoteBlockSound(p) => {
@@ -196995,7 +197019,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_Slot_5188(
 		::bungeeoxide_minecraft::v1_21_5::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_6::Slot::Default(
 				t,
-				up_v1_21_5_1_21_6_v1_21_6_Slot_default_5189(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_Slot_default_5189(*p, cx)?),
 			)
 		}
 	})
@@ -198146,27 +198170,27 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_5284(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5285(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5285(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5291(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5291(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_furnace_5292(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_furnace_5292(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5293(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5293(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_smithing_5294(p, cx)?,
+				Box::new(up_v1_21_5_1_21_6_v1_21_6_play_toClient_RecipeDisplay_smithing_5294(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Default(t) => {
@@ -198548,7 +198572,7 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_entityMetadataEntry_value_painting_variant_5316
 			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -200732,7 +200756,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_command_node_extraNodeData_5366(
 		}
 		::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_21_5::CommandNodeExtraNodeData::V2(
-				down_v1_21_5_1_21_6_v1_21_5_command_node_extraNodeData_v2_5367(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_command_node_extraNodeData_v2_5367(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::Default(t) => {
@@ -201573,7 +201597,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_trim_material_5436(
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -201587,7 +201611,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_trim_pattern_5437(
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_5::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -201634,7 +201658,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_instrument_true_5439(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentInstrumentTrue::Inline(
-				down_v1_21_5_1_21_6_v1_21_3_InstrumentData_5440(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_3_InstrumentData_5440(*p, cx)?),
 			)
 		}
 	})
@@ -201667,7 +201691,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_provides_trim_material_true_544
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_5::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -201719,7 +201743,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_jukebox_playable_true_5444(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentJukeboxPlayableTrue::Inline(
-				down_v1_21_5_1_21_6_v1_21_1_JukeboxSongData_5445(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_1_JukeboxSongData_5445(*p, cx)?),
 			)
 		}
 	})
@@ -201947,7 +201971,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_painting_variant_5459(
 			::bungeeoxide_minecraft::v1_21_5::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_5::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -202012,7 +202036,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::CustomModelData(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_custom_model_data_5409(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_custom_model_data_5409(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p) => {
@@ -202042,7 +202066,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::Consumable(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_consumable_5412(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_consumable_5412(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::UseRemainder(p) => {
@@ -202073,7 +202097,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::Equippable(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_equippable_5422(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_equippable_5422(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Repairable(p) => {
@@ -202095,7 +202119,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::BlocksAttacks(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_blocks_attacks_5424(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_blocks_attacks_5424(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::StoredEnchantments(p) => {
@@ -202136,7 +202160,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::PotionContents(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_potion_contents_5431(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_potion_contents_5431(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p) => {
@@ -202155,7 +202179,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::WrittenBookContent(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_written_book_content_5434(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_written_book_content_5434(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p) => {
@@ -202204,11 +202228,11 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::LodestoneTracker(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_lodestone_tracker_5446(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_lodestone_tracker_5446(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_5::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_5::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::ItemName(p)
@@ -202220,7 +202244,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_SlotComponent_5395(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p) => {
 			::bungeeoxide_minecraft::v1_21_5::SlotComponent::Profile(
-				down_v1_21_5_1_21_6_v1_21_5_SlotComponent_profile_5450(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_SlotComponent_profile_5450(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p) => {
@@ -202416,7 +202440,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_Slot_5391(
 		::bungeeoxide_minecraft::v1_21_6::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_5::Slot::Default(
 				t,
-				down_v1_21_5_1_21_6_v1_21_5_Slot_default_5392(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_Slot_default_5392(*p, cx)?),
 			)
 		}
 	})
@@ -203528,27 +203552,27 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_5487(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_crafting_shapeless_5488(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_crafting_shapeless_5488(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_crafting_shaped_5494(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_crafting_shaped_5494(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_furnace_5495(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_furnace_5495(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_stonecutter_5496(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_stonecutter_5496(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_5::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_smithing_5497(p, cx)?,
+				Box::new(down_v1_21_5_1_21_6_v1_21_5_play_toClient_RecipeDisplay_smithing_5497(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Default(t) => {
@@ -203889,7 +203913,7 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_entityMetadataEntry_value_painting_variant_55
 			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -206720,7 +206744,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::AttributeModifiers(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p)
@@ -206745,7 +206769,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(
-				up_v1_21_6_1_21_8_v1_21_6_SlotComponent_consumable_5593(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_SlotComponent_consumable_5593(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::UseRemainder(p) => {
@@ -206770,7 +206794,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(
-				up_v1_21_6_1_21_8_v1_21_6_SlotComponent_equippable_5597(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_SlotComponent_equippable_5597(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Repairable(p) => {
@@ -206792,7 +206816,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(
-				up_v1_21_6_1_21_8_v1_21_6_SlotComponent_blocks_attacks_5598(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_SlotComponent_blocks_attacks_5598(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::StoredEnchantments(p) => {
@@ -206827,7 +206851,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p)
@@ -206839,7 +206863,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WritableBookContent(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p)
@@ -206878,10 +206902,10 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Recipes(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p)
@@ -206890,7 +206914,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_SlotComponent_5588(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Fireworks(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p)
@@ -207055,7 +207079,7 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_Slot_5584(
 		::bungeeoxide_minecraft::v1_21_6::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_6::Slot::Default(
 				t,
-				up_v1_21_6_1_21_8_v1_21_6_Slot_default_5585(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_Slot_default_5585(*p, cx)?),
 			)
 		}
 	})
@@ -207889,27 +207913,27 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_5612(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5613(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5613(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5618(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5618(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_furnace_5619(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_furnace_5619(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5620(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5620(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_smithing_5621(p, cx)?,
+				Box::new(up_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_smithing_5621(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Default(t) => {
@@ -209249,7 +209273,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::AttributeModifiers(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p)
@@ -209274,7 +209298,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(
-				down_v1_21_6_1_21_8_v1_21_6_SlotComponent_consumable_5660(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_SlotComponent_consumable_5660(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::UseRemainder(p) => {
@@ -209299,7 +209323,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(
-				down_v1_21_6_1_21_8_v1_21_6_SlotComponent_equippable_5664(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_SlotComponent_equippable_5664(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Repairable(p) => {
@@ -209321,7 +209345,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(
-				down_v1_21_6_1_21_8_v1_21_6_SlotComponent_blocks_attacks_5665(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_SlotComponent_blocks_attacks_5665(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::StoredEnchantments(p) => {
@@ -209356,7 +209380,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p)
@@ -209368,7 +209392,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WritableBookContent(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p)
@@ -209407,10 +209431,10 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Recipes(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p)
@@ -209419,7 +209443,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_SlotComponent_5655(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Fireworks(p)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p)
@@ -209604,7 +209628,7 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_Slot_5651(
 		::bungeeoxide_minecraft::v1_21_6::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_6::Slot::Default(
 				t,
-				down_v1_21_6_1_21_8_v1_21_6_Slot_default_5652(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_Slot_default_5652(*p, cx)?),
 			)
 		}
 	})
@@ -210438,27 +210462,27 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_5679(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5680(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_5680(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5685(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_5685(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_furnace_5686(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_furnace_5686(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5687(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_stonecutter_5687(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_smithing_5688(p, cx)?,
+				Box::new(down_v1_21_6_1_21_8_v1_21_6_play_toClient_RecipeDisplay_smithing_5688(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Default(t) => {
@@ -213724,7 +213748,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_trim_material_5797(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -213738,7 +213762,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_trim_pattern_5798(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -213785,7 +213809,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_instrument_true_5800(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentInstrumentTrue::Inline(
-				up_v1_21_8_1_21_9_v1_21_3_InstrumentData_5801(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_3_InstrumentData_5801(*p, cx)?),
 			)
 		}
 	})
@@ -213818,7 +213842,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_provides_trim_material_true_5803(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -213870,7 +213894,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_jukebox_playable_true_5805(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentJukeboxPlayableTrue::Inline(
-				up_v1_21_8_1_21_9_v1_21_1_JukeboxSongData_5806(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_1_JukeboxSongData_5806(*p, cx)?),
 			)
 		}
 	})
@@ -214041,7 +214065,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_painting_variant_5817(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -214106,7 +214130,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::CustomModelData(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_custom_model_data_5770(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_custom_model_data_5770(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::TooltipDisplay(p) => {
@@ -214136,7 +214160,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_consumable_5773(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_consumable_5773(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::UseRemainder(p) => {
@@ -214167,7 +214191,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Equippable(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_equippable_5783(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_equippable_5783(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Repairable(p) => {
@@ -214189,7 +214213,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::BlocksAttacks(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_blocks_attacks_5785(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_blocks_attacks_5785(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::StoredEnchantments(p) => {
@@ -214230,7 +214254,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionContents(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_potion_contents_5792(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_potion_contents_5792(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionDurationScale(p) => {
@@ -214249,7 +214273,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::WrittenBookContent(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_written_book_content_5795(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_written_book_content_5795(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Trim(p) => {
@@ -214298,11 +214322,11 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::LodestoneTracker(
-				up_v1_21_8_1_21_9_v1_21_9_SlotComponent_lodestone_tracker_5807(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_SlotComponent_lodestone_tracker_5807(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::ItemName(p)
@@ -214313,7 +214337,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent_5756(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p) => {
-			crate::custom::late_profile_up_1_21_9(p, cx)?
+			crate::custom::late_profile_up_1_21_9(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::NoteBlockSound(p)
@@ -214488,7 +214512,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_Slot_5752(
 		::bungeeoxide_minecraft::v1_21_6::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_9::Slot::Default(
 				t,
-				up_v1_21_8_1_21_9_v1_21_9_Slot_default_5753(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_Slot_default_5753(*p, cx)?),
 			)
 		}
 	})
@@ -215938,27 +215962,27 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_5859(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_crafting_shapeless_5860(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_crafting_shapeless_5860(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_crafting_shaped_5866(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_crafting_shaped_5866(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_furnace_5867(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_furnace_5867(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_stonecutter_5868(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_stonecutter_5868(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_smithing_5869(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_play_toClient_RecipeDisplay_smithing_5869(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Default(t) => {
@@ -216121,7 +216145,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_player_info_data_Value_pla
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValuePlayer::True(
-				up_v1_21_8_1_21_9_v1_21_9_game_profile_name_prop_5877(p, cx)?,
+				Box::new(up_v1_21_8_1_21_9_v1_21_9_game_profile_name_prop_5877(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
@@ -216138,7 +216162,9 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_player_info_data_Value_cha
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -216654,7 +216680,7 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_entityMetadataEntry_value_painting_variant_5907
 			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -218895,7 +218921,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_trim_material_5997(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -218909,7 +218935,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_trim_pattern_5998(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -218956,7 +218982,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_instrument_true_6000(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentInstrumentTrue::Inline(
-				down_v1_21_8_1_21_9_v1_21_3_InstrumentData_6001(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_3_InstrumentData_6001(*p, cx)?),
 			)
 		}
 	})
@@ -218989,7 +219015,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_provides_trim_material_true_600
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -219041,7 +219067,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_jukebox_playable_true_6005(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentJukeboxPlayableTrue::Inline(
-				down_v1_21_8_1_21_9_v1_21_1_JukeboxSongData_6006(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_1_JukeboxSongData_6006(*p, cx)?),
 			)
 		}
 	})
@@ -219220,7 +219246,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_painting_variant_6017(
 			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -219285,7 +219311,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::CustomModelData(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_custom_model_data_5970(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_custom_model_data_5970(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::TooltipDisplay(p) => {
@@ -219315,7 +219341,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Consumable(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_consumable_5973(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_consumable_5973(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::UseRemainder(p) => {
@@ -219346,7 +219372,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Equippable(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_equippable_5983(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_equippable_5983(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Repairable(p) => {
@@ -219368,7 +219394,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::BlocksAttacks(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_blocks_attacks_5985(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_blocks_attacks_5985(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::StoredEnchantments(p) => {
@@ -219409,7 +219435,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::PotionContents(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_potion_contents_5992(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_potion_contents_5992(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionDurationScale(p) => {
@@ -219428,7 +219454,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::WrittenBookContent(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_written_book_content_5995(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_written_book_content_5995(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Trim(p) => {
@@ -219477,11 +219503,11 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::LodestoneTracker(
-				down_v1_21_8_1_21_9_v1_21_6_SlotComponent_lodestone_tracker_6007(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_SlotComponent_lodestone_tracker_6007(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::ItemName(p)
@@ -219492,7 +219518,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent_5956(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(p) => {
-			crate::custom::late_profile_down_1_21_8(p, cx)?
+			crate::custom::late_profile_down_1_21_8(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_6::SlotComponent::NoteBlockSound(p)
@@ -219687,7 +219713,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_Slot_5952(
 		::bungeeoxide_minecraft::v1_21_9::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_6::Slot::Default(
 				t,
-				down_v1_21_8_1_21_9_v1_21_6_Slot_default_5953(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_Slot_default_5953(*p, cx)?),
 			)
 		}
 	})
@@ -221101,27 +221127,27 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_6059(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_6060(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_crafting_shapeless_6060(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_6066(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_crafting_shaped_6066(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_furnace_6067(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_furnace_6067(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_stonecutter_6068(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_stonecutter_6068(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_smithing_6069(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_21_6_play_toClient_RecipeDisplay_smithing_6069(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Default(t) => {
@@ -221253,7 +221279,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_4_play_toClient_packet_player_info_data_Value_p
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValuePlayer::True(p) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValuePlayer::True(
-				down_v1_21_8_1_21_9_v1_19_3_game_profile_6077(p, cx)?,
+				Box::new(down_v1_21_8_1_21_9_v1_19_3_game_profile_6077(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValuePlayer::Default(t) => {
@@ -221270,7 +221296,9 @@ pub fn down_v1_21_8_1_21_9_v1_21_4_play_toClient_packet_player_info_data_Value_c
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValueChatSession::True(p) => {
-			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(p)
+			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::True(
+				Box::new(*p),
+			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerInfoDataValueChatSession::Default(t) => {
 			::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketPlayerInfoDataValueChatSession::Default(
@@ -221787,7 +221815,7 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_entityMetadataEntry_value_painting_variant_61
 			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -225533,7 +225561,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_trim_material_6223(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -225547,7 +225575,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_trim_pattern_6224(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -225613,7 +225641,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_instrument_true_6228(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentInstrumentTrue::Inline(
-				up_v1_21_9_1_21_11_v1_21_3_InstrumentData_6229(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_3_InstrumentData_6229(*p, cx)?),
 			)
 		}
 	})
@@ -225646,7 +225674,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_provides_trim_material_true_623
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -225698,7 +225726,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_jukebox_playable_true_6233(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentJukeboxPlayableTrue::Inline(
-				up_v1_21_9_1_21_11_v1_21_1_JukeboxSongData_6234(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_1_JukeboxSongData_6234(*p, cx)?),
 			)
 		}
 	})
@@ -225843,7 +225871,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_painting_variant_6243(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -225908,7 +225936,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::CustomModelData(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_custom_model_data_6190(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_custom_model_data_6190(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::TooltipDisplay(p) => {
@@ -225938,7 +225966,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable_6195(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_consumable_6195(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::UseRemainder(p) => {
@@ -225969,7 +225997,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Equippable(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_equippable_6209(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_equippable_6209(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Repairable(p) => {
@@ -225991,7 +226019,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::BlocksAttacks(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_blocks_attacks_6211(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_blocks_attacks_6211(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::StoredEnchantments(p) => {
@@ -226032,7 +226060,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::PotionContents(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_potion_contents_6218(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_potion_contents_6218(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionDurationScale(p) => {
@@ -226051,7 +226079,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::WrittenBookContent(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_written_book_content_6221(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_written_book_content_6221(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Trim(p) => {
@@ -226104,11 +226132,11 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::LodestoneTracker(
-				up_v1_21_9_1_21_11_v1_21_11_SlotComponent_lodestone_tracker_6235(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_SlotComponent_lodestone_tracker_6235(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ItemName(p)
@@ -226119,7 +226147,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_SlotComponent_6174(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::NoteBlockSound(p)
@@ -226308,7 +226336,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_Slot_6170(
 		::bungeeoxide_minecraft::v1_21_9::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_11::Slot::Default(
 				t,
-				up_v1_21_9_1_21_11_v1_21_11_Slot_default_6171(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_Slot_default_6171(*p, cx)?),
 			)
 		}
 	})
@@ -227368,27 +227396,27 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_6269(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_crafting_shapeless_6270(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_crafting_shapeless_6270(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_crafting_shaped_6276(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_crafting_shaped_6276(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_furnace_6277(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_furnace_6277(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_stonecutter_6278(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_stonecutter_6278(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_smithing_6279(p, cx)?,
+				Box::new(up_v1_21_9_1_21_11_v1_21_11_play_toClient_RecipeDisplay_smithing_6279(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Default(t) => {
@@ -227656,7 +227684,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_entityMetadataEntry_value_painting_variant_62
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -227776,7 +227804,7 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_entityMetadataEntry_value_6291(
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::String(p) => {
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::String(p)
@@ -230144,7 +230172,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_trim_material_6380(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -230158,7 +230186,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_trim_pattern_6381(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -230224,7 +230252,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_instrument_true_6385(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentInstrumentTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentInstrumentTrue::Inline(
-				down_v1_21_9_1_21_11_v1_21_3_InstrumentData_6386(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_3_InstrumentData_6386(*p, cx)?),
 			)
 		}
 	})
@@ -230257,7 +230285,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_provides_trim_material_true_63
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentProvidesTrimMaterialTrue::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentProvidesTrimMaterialTrue::Inline(Box::new(*p))
 		}
 	})
 }
@@ -230309,7 +230337,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_jukebox_playable_true_6390(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentJukeboxPlayableTrue::Inline(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentJukeboxPlayableTrue::Inline(
-				down_v1_21_9_1_21_11_v1_21_1_JukeboxSongData_6391(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_1_JukeboxSongData_6391(*p, cx)?),
 			)
 		}
 	})
@@ -230454,7 +230482,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_painting_variant_6400(
 			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -230519,7 +230547,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::CustomModelData(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_custom_model_data_6347(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_custom_model_data_6347(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::TooltipDisplay(p) => {
@@ -230549,7 +230577,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Consumable(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable_6352(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_consumable_6352(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseRemainder(p) => {
@@ -230586,7 +230614,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Equippable(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_equippable_6366(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_equippable_6366(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Repairable(p) => {
@@ -230605,7 +230633,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::BlocksAttacks(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_blocks_attacks_6368(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_blocks_attacks_6368(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::PiercingWeapon(p) => {
@@ -230655,7 +230683,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::PotionContents(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_potion_contents_6375(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_potion_contents_6375(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseEffects(p) => {
@@ -230677,7 +230705,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::WrittenBookContent(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_written_book_content_6378(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_written_book_content_6378(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Trim(p) => {
@@ -230730,11 +230758,11 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::LodestoneTracker(
-				down_v1_21_9_1_21_11_v1_21_9_SlotComponent_lodestone_tracker_6392(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_SlotComponent_lodestone_tracker_6392(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Fireworks(
@@ -230742,7 +230770,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_SlotComponent_6330(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::NoteBlockSound(p)
@@ -230940,7 +230968,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_Slot_6326(
 		::bungeeoxide_minecraft::v1_21_11::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_9::Slot::Default(
 				t,
-				down_v1_21_9_1_21_11_v1_21_9_Slot_default_6327(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_Slot_default_6327(*p, cx)?),
 			)
 		}
 	})
@@ -231997,27 +232025,27 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_6425(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_crafting_shapeless_6426(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_crafting_shapeless_6426(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_crafting_shaped_6432(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_crafting_shaped_6432(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_furnace_6433(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_furnace_6433(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_stonecutter_6434(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_stonecutter_6434(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_9::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_smithing_6435(p, cx)?,
+				Box::new(down_v1_21_9_1_21_11_v1_21_9_play_toClient_RecipeDisplay_smithing_6435(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Default(t) => {
@@ -232287,7 +232315,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_entityMetadataEntry_value_painting_variant_6
 			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -232410,7 +232438,7 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_entityMetadataEntry_value_6447(
 			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(p) => {
 			crate::custom::late_meta_arm_down_1_21_9(p, cx)?
@@ -236083,7 +236111,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_trim_material_6569(
 			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -236097,7 +236125,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_trim_pattern_6570(
 			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -236240,7 +236268,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_painting_variant_6580(
 			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -236301,7 +236329,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::CustomModelData(
-				up_v1_21_11_26_1_v26_1_SlotComponent_custom_model_data_6535(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_custom_model_data_6535(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::TooltipDisplay(p) => {
@@ -236331,7 +236359,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Consumable(
-				up_v1_21_11_26_1_v26_1_SlotComponent_consumable_6539(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_consumable_6539(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseRemainder(p) => {
@@ -236368,7 +236396,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Equippable(
-				up_v1_21_11_26_1_v26_1_SlotComponent_equippable_6550(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_equippable_6550(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Repairable(p) => {
@@ -236387,17 +236415,17 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::BlocksAttacks(
-				up_v1_21_11_26_1_v26_1_SlotComponent_blocks_attacks_6552(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_blocks_attacks_6552(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::PiercingWeapon(
-				up_v1_21_11_26_1_v26_1_SlotComponent_piercing_weapon_6557(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_piercing_weapon_6557(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::KineticWeapon(
-				up_v1_21_11_26_1_v26_1_SlotComponent_kinetic_weapon_6558(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_kinetic_weapon_6558(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Unbreakable => {
@@ -236436,7 +236464,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::PotionContents(
-				up_v1_21_11_26_1_v26_1_SlotComponent_potion_contents_6563(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_potion_contents_6563(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseEffects(p) => {
@@ -236460,7 +236488,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::WrittenBookContent(
-				up_v1_21_11_26_1_v26_1_SlotComponent_written_book_content_6567(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_written_book_content_6567(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Trim(p) => {
@@ -236507,11 +236535,11 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::LodestoneTracker(
-				up_v1_21_11_26_1_v26_1_SlotComponent_lodestone_tracker_6573(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_SlotComponent_lodestone_tracker_6573(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Fireworks(
@@ -236519,7 +236547,7 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent_6518(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::NoteBlockSound(p)
@@ -236691,7 +236719,7 @@ pub fn up_v1_21_11_26_1_v26_1_Slot_6514(
 		::bungeeoxide_minecraft::v1_21_11::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v26_1::Slot::Default(
 				t,
-				up_v1_21_11_26_1_v26_1_Slot_default_6515(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_Slot_default_6515(*p, cx)?),
 			)
 		}
 	})
@@ -238705,27 +238733,27 @@ pub fn up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_6647(
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_crafting_shapeless_6648(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_crafting_shapeless_6648(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_crafting_shaped_6654(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_crafting_shaped_6654(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Furnace(
-				up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_furnace_6655(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_furnace_6655(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Stonecutter(
-				up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_stonecutter_6656(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_stonecutter_6656(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Smithing(
-				up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_smithing_6657(p, cx)?,
+				Box::new(up_v1_21_11_26_1_v26_1_play_toClient_RecipeDisplay_smithing_6657(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Default(t) => {
@@ -238969,7 +238997,7 @@ pub fn up_v1_21_11_26_1_v26_1_entityMetadataEntry_value_painting_variant_6671(
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -239114,7 +239142,7 @@ pub fn up_v1_21_11_26_1_v26_1_entityMetadataEntry_value_6668(
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::HumanoidArm(
@@ -240259,7 +240287,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_painting_variant_6710(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -241574,7 +241602,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_trim_material_6761(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -241588,7 +241616,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_trim_pattern_6762(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -241801,7 +241829,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::CustomModelData(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_custom_model_data_6727(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_custom_model_data_6727(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::TooltipDisplay(p) => {
@@ -241831,11 +241859,11 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Consumable(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_consumable_6731(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_consumable_6731(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::UseRemainder(p) => {
-			crate::custom::late_use_remainder_down_1_21_11(p, cx)?
+			crate::custom::late_use_remainder_down_1_21_11(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::UseCooldown(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::UseCooldown(
@@ -241868,7 +241896,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Equippable(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_equippable_6742(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_equippable_6742(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Repairable(p) => {
@@ -241887,17 +241915,17 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::BlocksAttacks(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_blocks_attacks_6744(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_blocks_attacks_6744(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::PiercingWeapon(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_piercing_weapon_6749(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_piercing_weapon_6749(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::KineticWeapon(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_kinetic_weapon_6750(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_kinetic_weapon_6750(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Unbreakable => {
@@ -241950,7 +241978,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::PotionContents(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_potion_contents_6756(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_potion_contents_6756(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PotionDurationScale(p) => {
@@ -241969,7 +241997,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::WrittenBookContent(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_written_book_content_6759(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_written_book_content_6759(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Trim(p) => {
@@ -242016,11 +242044,11 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::LodestoneTracker(
-				down_v1_21_11_26_1_v1_21_11_SlotComponent_lodestone_tracker_6765(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_SlotComponent_lodestone_tracker_6765(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Fireworks(
@@ -242031,7 +242059,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent_6709(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v1_21_11::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::NoteBlockSound(p)
@@ -242223,7 +242251,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_Slot_6705(
 		::bungeeoxide_minecraft::v26_1::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v1_21_11::Slot::Default(
 				t,
-				down_v1_21_11_26_1_v1_21_11_Slot_default_6706(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_Slot_default_6706(*p, cx)?),
 			)
 		}
 	})
@@ -243426,7 +243454,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_Particle_6810(
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::Particle::Item(p) => {
-			crate::custom::late_particle_item_down_1_21_11(p, cx)?
+			crate::custom::late_particle_item_down_1_21_11(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v26_1::Particle::Vibration(p) => {
 			::bungeeoxide_minecraft::v1_21_11::Particle::Vibration(
@@ -244110,7 +244138,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toClient_SlotDisplay_6841(
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::SlotDisplay::ItemStack(p) => {
-			crate::custom::late_display_stack_down_1_21_11(p, cx)?
+			crate::custom::late_display_stack_down_1_21_11(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::SlotDisplay::Tag(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::SlotDisplay::Tag(p)
@@ -244276,27 +244304,27 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_6838(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_crafting_shapeless_6839(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_crafting_shapeless_6839(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_crafting_shaped_6845(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_crafting_shaped_6845(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Furnace(
-				down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_furnace_6846(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_furnace_6846(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Stonecutter(
-				down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_stonecutter_6847(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_stonecutter_6847(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v1_21_11::play::to_client::RecipeDisplay::Smithing(
-				down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_smithing_6848(p, cx)?,
+				Box::new(down_v1_21_11_26_1_v1_21_11_play_toClient_RecipeDisplay_smithing_6848(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Default(t) => {
@@ -244545,7 +244573,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_entityMetadataEntry_value_painting_variant_68
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -244706,7 +244734,7 @@ pub fn down_v1_21_11_26_1_v1_21_11_entityMetadataEntry_value_6859(
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(
@@ -247392,7 +247420,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_painting_variant_6943(
 			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -248744,7 +248772,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_trim_material_6998(
 			::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -248758,7 +248786,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_trim_pattern_6999(
 			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -248829,7 +248857,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_instrument_7002(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentInstrument::Inline(
-				up_v26_1_26_2_v1_21_3_InstrumentData_7003(p, cx)?,
+				Box::new(up_v26_1_26_2_v1_21_3_InstrumentData_7003(*p, cx)?),
 			)
 		}
 	})
@@ -248845,7 +248873,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_provides_trim_material_7004(
 			::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentProvidesTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -248879,7 +248907,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_jukebox_playable_7005(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentJukeboxPlayable::Inline(
-				up_v26_1_26_2_v1_21_1_JukeboxSongData_7006(p, cx)?,
+				Box::new(up_v26_1_26_2_v1_21_1_JukeboxSongData_7006(*p, cx)?),
 			)
 		}
 	})
@@ -249088,7 +249116,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::CustomModelData(
-				up_v26_1_26_2_v26_2_SlotComponent_custom_model_data_6961(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_custom_model_data_6961(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::TooltipDisplay(p) => {
@@ -249118,12 +249146,12 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Consumable(
-				up_v26_1_26_2_v26_2_SlotComponent_consumable_6965(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_consumable_6965(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::UseRemainder(
-				up_v26_1_26_2_v26_2_ItemStackTemplate_6970(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_ItemStackTemplate_6970(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::UseCooldown(p) => {
@@ -249157,7 +249185,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Equippable(
-				up_v26_1_26_2_v26_2_SlotComponent_equippable_6978(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_equippable_6978(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Repairable(p) => {
@@ -249176,17 +249204,17 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::BlocksAttacks(
-				up_v26_1_26_2_v26_2_SlotComponent_blocks_attacks_6980(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_blocks_attacks_6980(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::PiercingWeapon(
-				up_v26_1_26_2_v26_2_SlotComponent_piercing_weapon_6985(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_piercing_weapon_6985(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::KineticWeapon(
-				up_v26_1_26_2_v26_2_SlotComponent_kinetic_weapon_6986(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_kinetic_weapon_6986(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Unbreakable => {
@@ -249240,7 +249268,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::PotionContents(
-				up_v26_1_26_2_v26_2_SlotComponent_potion_contents_6993(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_potion_contents_6993(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PotionDurationScale(p) => {
@@ -249256,7 +249284,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::WrittenBookContent(
-				up_v26_1_26_2_v26_2_SlotComponent_written_book_content_6996(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_written_book_content_6996(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Trim(p) => {
@@ -249309,11 +249337,11 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::LodestoneTracker(
-				up_v26_1_26_2_v26_2_SlotComponent_lodestone_tracker_7007(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_SlotComponent_lodestone_tracker_7007(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Fireworks(
@@ -249324,7 +249352,7 @@ pub fn up_v26_1_26_2_v26_2_SlotComponent_6942(
 			::bungeeoxide_minecraft::v26_2::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::NoteBlockSound(p)
@@ -249471,7 +249499,10 @@ pub fn up_v26_1_26_2_v26_2_Slot_6938(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_1::Slot::V0 => ::bungeeoxide_minecraft::v26_2::Slot::V0,
 		::bungeeoxide_minecraft::v26_1::Slot::Default(t, p) => {
-			::bungeeoxide_minecraft::v26_2::Slot::Default(t, up_v26_1_26_2_v26_2_Slot_default_6939(p, cx)?)
+			::bungeeoxide_minecraft::v26_2::Slot::Default(
+				t,
+				Box::new(up_v26_1_26_2_v26_2_Slot_default_6939(*p, cx)?),
+			)
 		}
 	})
 }
@@ -250252,7 +250283,7 @@ pub fn up_v26_1_26_2_v26_2_Particle_7034(
 		}
 		::bungeeoxide_minecraft::v26_1::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_2::Particle::Item(
-				up_v26_1_26_2_v26_2_ItemStackTemplate_6970(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_ItemStackTemplate_6970(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::Particle::Vibration(p) => {
@@ -251081,7 +251112,7 @@ pub fn up_v26_1_26_2_v26_2_play_toClient_SlotDisplay_7071(
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::ItemStack(
-				up_v26_1_26_2_v26_2_ItemStackTemplate_6970(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_ItemStackTemplate_6970(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::SlotDisplay::Tag(p) => {
@@ -251249,27 +251280,27 @@ pub fn up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_7068(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_crafting_shapeless_7069(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_crafting_shapeless_7069(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_crafting_shaped_7077(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_crafting_shaped_7077(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Furnace(
-				up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_furnace_7078(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_furnace_7078(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Stonecutter(
-				up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_stonecutter_7079(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_stonecutter_7079(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Smithing(
-				up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_smithing_7080(p, cx)?,
+				Box::new(up_v26_1_26_2_v26_2_play_toClient_RecipeDisplay_smithing_7080(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Default(t) => {
@@ -251634,7 +251665,7 @@ pub fn up_v26_1_26_2_v26_2_entityMetadataEntry_value_painting_variant_7101(
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -251794,7 +251825,7 @@ pub fn up_v26_1_26_2_v26_2_entityMetadataEntry_value_7098(
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::HumanoidArm(
@@ -253593,7 +253624,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_painting_variant_7166(
 			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -254948,7 +254979,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_trim_material_7221(
 			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -254962,7 +254993,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_trim_pattern_7222(
 			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -255033,7 +255064,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_instrument_7225(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentInstrument::Inline(
-				down_v26_1_26_2_v1_21_3_InstrumentData_7226(p, cx)?,
+				Box::new(down_v26_1_26_2_v1_21_3_InstrumentData_7226(*p, cx)?),
 			)
 		}
 	})
@@ -255049,7 +255080,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_provides_trim_material_7227(
 			::bungeeoxide_minecraft::v26_1::SlotComponentProvidesTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponentProvidesTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponentProvidesTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -255083,7 +255114,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_jukebox_playable_7228(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponentJukeboxPlayable::Inline(
-				down_v26_1_26_2_v1_21_1_JukeboxSongData_7229(p, cx)?,
+				Box::new(down_v26_1_26_2_v1_21_1_JukeboxSongData_7229(*p, cx)?),
 			)
 		}
 	})
@@ -255295,7 +255326,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::CustomModelData(
-				down_v26_1_26_2_v26_1_SlotComponent_custom_model_data_7184(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_custom_model_data_7184(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::TooltipDisplay(p) => {
@@ -255325,12 +255356,12 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Consumable(
-				down_v26_1_26_2_v26_1_SlotComponent_consumable_7188(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_consumable_7188(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::UseRemainder(
-				down_v26_1_26_2_v26_1_ItemStackTemplate_7193(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_ItemStackTemplate_7193(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::UseCooldown(p) => {
@@ -255364,7 +255395,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Equippable(
-				down_v26_1_26_2_v26_1_SlotComponent_equippable_7201(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_equippable_7201(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Repairable(p) => {
@@ -255383,17 +255414,17 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::BlocksAttacks(
-				down_v26_1_26_2_v26_1_SlotComponent_blocks_attacks_7203(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_blocks_attacks_7203(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::PiercingWeapon(
-				down_v26_1_26_2_v26_1_SlotComponent_piercing_weapon_7208(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_piercing_weapon_7208(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::KineticWeapon(
-				down_v26_1_26_2_v26_1_SlotComponent_kinetic_weapon_7209(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_kinetic_weapon_7209(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Unbreakable => {
@@ -255447,7 +255478,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::PotionContents(
-				down_v26_1_26_2_v26_1_SlotComponent_potion_contents_7216(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_potion_contents_7216(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PotionDurationScale(p) => {
@@ -255466,7 +255497,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::WrittenBookContent(
-				down_v26_1_26_2_v26_1_SlotComponent_written_book_content_7219(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_written_book_content_7219(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Trim(p) => {
@@ -255519,11 +255550,11 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::LodestoneTracker(
-				down_v26_1_26_2_v26_1_SlotComponent_lodestone_tracker_7230(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_SlotComponent_lodestone_tracker_7230(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::Fireworks(
@@ -255534,7 +255565,7 @@ pub fn down_v26_1_26_2_v26_1_SlotComponent_7165(
 			::bungeeoxide_minecraft::v26_1::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_1::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_1::SlotComponent::NoteBlockSound(p)
@@ -255703,7 +255734,7 @@ pub fn down_v26_1_26_2_v26_1_Slot_7161(
 		::bungeeoxide_minecraft::v26_2::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v26_1::Slot::Default(
 				t,
-				down_v26_1_26_2_v26_1_Slot_default_7162(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_Slot_default_7162(*p, cx)?),
 			)
 		}
 	})
@@ -256483,7 +256514,7 @@ pub fn down_v26_1_26_2_v26_1_Particle_7257(
 		}
 		::bungeeoxide_minecraft::v26_2::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_1::Particle::Item(
-				down_v26_1_26_2_v26_1_ItemStackTemplate_7193(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_ItemStackTemplate_7193(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::Particle::Vibration(p) => {
@@ -257273,7 +257304,7 @@ pub fn down_v26_1_26_2_v26_1_play_toClient_SlotDisplay_7294(
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::SlotDisplay::ItemStack(
-				down_v26_1_26_2_v26_1_ItemStackTemplate_7193(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_ItemStackTemplate_7193(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::Tag(p) => {
@@ -257441,27 +257472,27 @@ pub fn down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_7291(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_crafting_shapeless_7292(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_crafting_shapeless_7292(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_crafting_shaped_7300(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_crafting_shaped_7300(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Furnace(
-				down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_furnace_7301(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_furnace_7301(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Stonecutter(
-				down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_stonecutter_7302(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_stonecutter_7302(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_1::play::to_client::RecipeDisplay::Smithing(
-				down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_smithing_7303(p, cx)?,
+				Box::new(down_v26_1_26_2_v26_1_play_toClient_RecipeDisplay_smithing_7303(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Default(t) => {
@@ -257813,7 +257844,7 @@ pub fn down_v26_1_26_2_v26_1_entityMetadataEntry_value_painting_variant_7324(
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -257973,7 +258004,7 @@ pub fn down_v26_1_26_2_v26_1_entityMetadataEntry_value_7321(
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::HumanoidArm(
@@ -261654,7 +261685,7 @@ pub fn up_v26_2_26_3_v26_3_command_node_extraNodeData_7418(
 		}
 		::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::V2(
-				up_v26_2_26_3_v26_3_command_node_extraNodeData_v2_7419(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_command_node_extraNodeData_v2_7419(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::Default(t) => {
@@ -261735,7 +261766,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_painting_variant_7448(
 			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -263079,7 +263110,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_trim_material_7501(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Inline(
-				up_v26_2_26_3_v26_3_ArmorTrimMaterial_7502(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ArmorTrimMaterial_7502(*p, cx)?),
 			)
 		}
 	})
@@ -263094,7 +263125,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_trim_pattern_7503(
 			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -263162,7 +263193,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_instrument_7506(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentInstrument::Inline(
-				up_v26_2_26_3_v26_3_InstrumentData_7507(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_InstrumentData_7507(*p, cx)?),
 			)
 		}
 	})
@@ -263179,7 +263210,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_provides_trim_material_7508(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Inline(
-				up_v26_2_26_3_v26_3_ArmorTrimMaterial_7502(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ArmorTrimMaterial_7502(*p, cx)?),
 			)
 		}
 	})
@@ -263214,7 +263245,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_jukebox_playable_7509(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentJukeboxPlayable::Inline(
-				up_v26_2_26_3_v1_21_1_JukeboxSongData_7510(p, cx)?,
+				Box::new(up_v26_2_26_3_v1_21_1_JukeboxSongData_7510(*p, cx)?),
 			)
 		}
 	})
@@ -263426,7 +263457,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::CustomModelData(
-				up_v26_2_26_3_v26_3_SlotComponent_custom_model_data_7465(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_custom_model_data_7465(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::TooltipDisplay(p) => {
@@ -263456,12 +263487,12 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Consumable(
-				up_v26_2_26_3_v26_3_SlotComponent_consumable_7469(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_consumable_7469(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::UseRemainder(
-				up_v26_2_26_3_v26_3_ItemStackTemplate_7475(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ItemStackTemplate_7475(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::UseCooldown(p) => {
@@ -263495,7 +263526,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Equippable(
-				up_v26_2_26_3_v26_3_SlotComponent_equippable_7483(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_equippable_7483(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Repairable(p) => {
@@ -263514,17 +263545,17 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::BlocksAttacks(
-				up_v26_2_26_3_v26_3_SlotComponent_blocks_attacks_7485(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_blocks_attacks_7485(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::PiercingWeapon(
-				up_v26_2_26_3_v26_3_SlotComponent_piercing_weapon_7490(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_piercing_weapon_7490(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::KineticWeapon(
-				up_v26_2_26_3_v26_3_SlotComponent_kinetic_weapon_7491(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_kinetic_weapon_7491(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Unbreakable => {
@@ -263576,7 +263607,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::PotionContents(
-				up_v26_2_26_3_v26_3_SlotComponent_potion_contents_7496(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_potion_contents_7496(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::PotionDurationScale(p) => {
@@ -263592,7 +263623,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::WrittenBookContent(
-				up_v26_2_26_3_v26_3_SlotComponent_written_book_content_7499(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_written_book_content_7499(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Trim(p) => {
@@ -263645,11 +263676,11 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::LodestoneTracker(
-				up_v26_2_26_3_v26_3_SlotComponent_lodestone_tracker_7511(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_SlotComponent_lodestone_tracker_7511(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Fireworks(
@@ -263660,7 +263691,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 			::bungeeoxide_minecraft::v26_3::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::NoteBlockSound(p)
@@ -263691,7 +263722,7 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent_7447(
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::SulfurCubeContent(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::SulfurCubeContent(
-				up_v26_2_26_3_v26_3_ItemStackTemplate_7475(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ItemStackTemplate_7475(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::Lock(p) => {
@@ -263807,7 +263838,10 @@ pub fn up_v26_2_26_3_v26_3_Slot_7443(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_2::Slot::V0 => ::bungeeoxide_minecraft::v26_3::Slot::V0,
 		::bungeeoxide_minecraft::v26_2::Slot::Default(t, p) => {
-			::bungeeoxide_minecraft::v26_3::Slot::Default(t, up_v26_2_26_3_v26_3_Slot_default_7444(p, cx)?)
+			::bungeeoxide_minecraft::v26_3::Slot::Default(
+				t,
+				Box::new(up_v26_2_26_3_v26_3_Slot_default_7444(*p, cx)?),
+			)
 		}
 	})
 }
@@ -264472,7 +264506,7 @@ pub fn up_v26_2_26_3_v26_3_Particle_7529(
 		}
 		::bungeeoxide_minecraft::v26_2::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_3::Particle::Item(
-				up_v26_2_26_3_v26_3_ItemStackTemplate_7475(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ItemStackTemplate_7475(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::Particle::Vibration(p) => {
@@ -265468,7 +265502,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_SlotDisplay_7580(
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::ItemStack(
-				up_v26_2_26_3_v26_3_ItemStackTemplate_7475(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_ItemStackTemplate_7475(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::Tag(p) => {
@@ -265636,27 +265670,27 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_7577(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_crafting_shapeless_7578(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_crafting_shapeless_7578(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_crafting_shaped_7586(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_crafting_shaped_7586(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Furnace(
-				up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_furnace_7587(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_furnace_7587(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Stonecutter(
-				up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_stonecutter_7588(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_stonecutter_7588(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Smithing(
-				up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_smithing_7589(p, cx)?,
+				Box::new(up_v26_2_26_3_v26_3_play_toClient_RecipeDisplay_smithing_7589(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Default(t) => {
@@ -265979,7 +266013,7 @@ pub fn up_v26_2_26_3_v26_3_entityMetadataEntry_value_painting_variant_7607(
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -266139,7 +266173,7 @@ pub fn up_v26_2_26_3_v26_3_entityMetadataEntry_value_7604(
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::HumanoidArm(
@@ -268001,7 +268035,7 @@ pub fn down_v26_2_26_3_v1_21_6_command_node_extraNodeData_7644(
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v1_21_6::CommandNodeExtraNodeData::V2(
-				down_v26_2_26_3_v1_21_6_command_node_extraNodeData_v2_7645(p, cx)?,
+				Box::new(down_v26_2_26_3_v1_21_6_command_node_extraNodeData_v2_7645(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::Default(t) => {
@@ -268082,7 +268116,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_painting_variant_7674(
 			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -269456,7 +269490,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_trim_material_7727(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentTrimMaterial::Inline(
-				down_v26_2_26_3_v1_21_5_ArmorTrimMaterial_7728(p, cx)?,
+				Box::new(down_v26_2_26_3_v1_21_5_ArmorTrimMaterial_7728(*p, cx)?),
 			)
 		}
 	})
@@ -269471,7 +269505,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_trim_pattern_7729(
 			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -269537,7 +269571,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_instrument_7732(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentInstrument::Inline(
-				down_v26_2_26_3_v1_21_3_InstrumentData_7733(p, cx)?,
+				Box::new(down_v26_2_26_3_v1_21_3_InstrumentData_7733(*p, cx)?),
 			)
 		}
 	})
@@ -269554,7 +269588,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_provides_trim_material_7734(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentProvidesTrimMaterial::Inline(
-				down_v26_2_26_3_v1_21_5_ArmorTrimMaterial_7728(p, cx)?,
+				Box::new(down_v26_2_26_3_v1_21_5_ArmorTrimMaterial_7728(*p, cx)?),
 			)
 		}
 	})
@@ -269589,7 +269623,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_jukebox_playable_7735(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponentJukeboxPlayable::Inline(
-				down_v26_2_26_3_v1_21_1_JukeboxSongData_7736(p, cx)?,
+				Box::new(down_v26_2_26_3_v1_21_1_JukeboxSongData_7736(*p, cx)?),
 			)
 		}
 	})
@@ -269837,7 +269871,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::CustomModelData(
-				down_v26_2_26_3_v26_2_SlotComponent_custom_model_data_7691(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_custom_model_data_7691(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::TooltipDisplay(p) => {
@@ -269867,12 +269901,12 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Consumable(
-				down_v26_2_26_3_v26_2_SlotComponent_consumable_7695(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_consumable_7695(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::UseRemainder(
-				down_v26_2_26_3_v26_2_ItemStackTemplate_7701(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_ItemStackTemplate_7701(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::UseCooldown(p) => {
@@ -269906,7 +269940,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Equippable(
-				down_v26_2_26_3_v26_2_SlotComponent_equippable_7709(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_equippable_7709(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Repairable(p) => {
@@ -269925,17 +269959,17 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::BlocksAttacks(
-				down_v26_2_26_3_v26_2_SlotComponent_blocks_attacks_7711(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_blocks_attacks_7711(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::PiercingWeapon(
-				down_v26_2_26_3_v26_2_SlotComponent_piercing_weapon_7716(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_piercing_weapon_7716(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::KineticWeapon(
-				down_v26_2_26_3_v26_2_SlotComponent_kinetic_weapon_7717(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_kinetic_weapon_7717(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Unbreakable => {
@@ -269993,7 +270027,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::PotionContents(
-				down_v26_2_26_3_v26_2_SlotComponent_potion_contents_7722(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_potion_contents_7722(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotionDurationScale(p) => {
@@ -270012,7 +270046,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::WrittenBookContent(
-				down_v26_2_26_3_v26_2_SlotComponent_written_book_content_7725(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_written_book_content_7725(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Trim(p) => {
@@ -270065,14 +270099,14 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::LodestoneTracker(
-				down_v26_2_26_3_v26_2_SlotComponent_lodestone_tracker_7737(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_SlotComponent_lodestone_tracker_7737(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::MinimumAttackCharge(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Fireworks(
@@ -270080,7 +270114,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_2::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::NoteBlockSound(p)
@@ -270092,7 +270126,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 			::bungeeoxide_minecraft::v26_2::SlotComponent::BaseColor(p)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotDecorations(p) => {
-			crate::custom::late_pots_down_26_2(p, cx)?
+			crate::custom::late_pots_down_26_2(*p, cx)?
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Container(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Container(
@@ -270114,7 +270148,7 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent_7673(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::SulfurCubeContent(p) => {
 			::bungeeoxide_minecraft::v26_2::SlotComponent::SulfurCubeContent(
-				down_v26_2_26_3_v26_2_ItemStackTemplate_7701(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_ItemStackTemplate_7701(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Lock(p) => {
@@ -270243,7 +270277,7 @@ pub fn down_v26_2_26_3_v26_2_Slot_7669(
 		::bungeeoxide_minecraft::v26_3::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v26_2::Slot::Default(
 				t,
-				down_v26_2_26_3_v26_2_Slot_default_7670(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_Slot_default_7670(*p, cx)?),
 			)
 		}
 	})
@@ -270927,7 +270961,7 @@ pub fn down_v26_2_26_3_v26_2_Particle_7755(
 		}
 		::bungeeoxide_minecraft::v26_3::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_2::Particle::Item(
-				down_v26_2_26_3_v26_2_ItemStackTemplate_7701(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_ItemStackTemplate_7701(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::Particle::Vibration(p) => {
@@ -271918,7 +271952,7 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_SlotDisplay_7806(
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::ItemStack(
-				down_v26_2_26_3_v26_2_ItemStackTemplate_7701(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_ItemStackTemplate_7701(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::Tag(p) => {
@@ -272086,27 +272120,27 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_7803(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_crafting_shapeless_7804(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_crafting_shapeless_7804(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_crafting_shaped_7812(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_crafting_shaped_7812(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Furnace(
-				down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_furnace_7813(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_furnace_7813(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Stonecutter(
-				down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_stonecutter_7814(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_stonecutter_7814(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_2::play::to_client::RecipeDisplay::Smithing(
-				down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_smithing_7815(p, cx)?,
+				Box::new(down_v26_2_26_3_v26_2_play_toClient_RecipeDisplay_smithing_7815(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Default(t) => {
@@ -272432,7 +272466,7 @@ pub fn down_v26_2_26_3_v26_2_entityMetadataEntry_value_painting_variant_7833(
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -272592,7 +272626,7 @@ pub fn down_v26_2_26_3_v26_2_entityMetadataEntry_value_7830(
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::HumanoidArm(
@@ -275926,7 +275960,7 @@ pub fn up_v26_3_26_4_v26_4_command_node_extraNodeData_7913(
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeData::V2(
-				up_v26_3_26_4_v26_4_command_node_extraNodeData_v2_7914(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_command_node_extraNodeData_v2_7914(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::Default(t) => {
@@ -276007,7 +276041,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_painting_variant_7942(
 			::bungeeoxide_minecraft::v26_4::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -277548,7 +277582,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_trim_material_8006(
 			::bungeeoxide_minecraft::v26_4::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -277562,7 +277596,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_trim_pattern_8007(
 			::bungeeoxide_minecraft::v26_4::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -277630,7 +277664,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_instrument_8010(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentInstrument::Inline(
-				up_v26_3_26_4_v26_3_InstrumentData_8011(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_3_InstrumentData_8011(*p, cx)?),
 			)
 		}
 	})
@@ -277646,7 +277680,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_provides_trim_material_8012(
 			::bungeeoxide_minecraft::v26_4::SlotComponentProvidesTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponentProvidesTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponentProvidesTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -277680,7 +277714,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_jukebox_playable_8013(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponentJukeboxPlayable::Inline(
-				up_v26_3_26_4_v1_21_1_JukeboxSongData_8014(p, cx)?,
+				Box::new(up_v26_3_26_4_v1_21_1_JukeboxSongData_8014(*p, cx)?),
 			)
 		}
 	})
@@ -277936,12 +277970,12 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::SignTextFront(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::SignTextFront(
-				up_v26_3_26_4_v26_4_SlotComponent_sign_text_front_7943(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_sign_text_front_7943(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::SignTextBack(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::SignTextBack(
-				up_v26_3_26_4_v26_4_SlotComponent_sign_text_back_7944(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_sign_text_back_7944(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Rarity(p) => {
@@ -277977,7 +278011,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::CustomModelData(
-				up_v26_3_26_4_v26_4_SlotComponent_custom_model_data_7961(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_custom_model_data_7961(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::TooltipDisplay(p) => {
@@ -278007,12 +278041,12 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::Consumable(
-				up_v26_3_26_4_v26_4_SlotComponent_consumable_7965(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_consumable_7965(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::UseRemainder(
-				up_v26_3_26_4_v26_4_ItemStackTemplate_7974(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_ItemStackTemplate_7974(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::UseCooldown(p) => {
@@ -278046,7 +278080,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::Equippable(
-				up_v26_3_26_4_v26_4_SlotComponent_equippable_7982(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_equippable_7982(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Repairable(p) => {
@@ -278065,17 +278099,17 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::BlocksAttacks(
-				up_v26_3_26_4_v26_4_SlotComponent_blocks_attacks_7984(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_blocks_attacks_7984(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::PiercingWeapon(
-				up_v26_3_26_4_v26_4_SlotComponent_piercing_weapon_7989(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_piercing_weapon_7989(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::KineticWeapon(
-				up_v26_3_26_4_v26_4_SlotComponent_kinetic_weapon_7990(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_kinetic_weapon_7990(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Unbreakable => {
@@ -278137,7 +278171,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::PotionContents(
-				up_v26_3_26_4_v26_4_SlotComponent_potion_contents_7999(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_potion_contents_7999(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotionDurationScale(p) => {
@@ -278153,7 +278187,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::WrittenBookContent(
-				up_v26_3_26_4_v26_4_SlotComponent_written_book_content_8004(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_written_book_content_8004(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Trim(p) => {
@@ -278206,14 +278240,14 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::LodestoneTracker(
-				up_v26_3_26_4_v26_4_SlotComponent_lodestone_tracker_8015(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_lodestone_tracker_8015(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::MinimumAttackCharge(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::MinimumAttackCharge(p)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::Fireworks(
@@ -278221,7 +278255,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_4::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_4::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::NoteBlockSound(p)
@@ -278234,7 +278268,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::PotDecorations(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::PotDecorations(
-				up_v26_3_26_4_v26_4_SlotComponent_pot_decorations_8017(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_pot_decorations_8017(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Container(p) => {
@@ -278257,7 +278291,7 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::SulfurCubeContent(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::SulfurCubeContent(
-				up_v26_3_26_4_v26_4_ItemStackTemplate_7974(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_ItemStackTemplate_7974(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::Lock(p) => {
@@ -278276,12 +278310,12 @@ pub fn up_v26_3_26_4_v26_4_SlotComponent_7941(
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::CookingFuel(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::CookingFuel(
-				up_v26_3_26_4_v26_4_SlotComponent_cooking_fuel_8024(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_cooking_fuel_8024(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::BrewingFuel(p) => {
 			::bungeeoxide_minecraft::v26_4::SlotComponent::BrewingFuel(
-				up_v26_3_26_4_v26_4_SlotComponent_brewing_fuel_8025(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_SlotComponent_brewing_fuel_8025(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::MobVisibility(p) => {
@@ -278370,7 +278404,10 @@ pub fn up_v26_3_26_4_v26_4_Slot_7937(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_3::Slot::V0 => ::bungeeoxide_minecraft::v26_4::Slot::V0,
 		::bungeeoxide_minecraft::v26_3::Slot::Default(t, p) => {
-			::bungeeoxide_minecraft::v26_4::Slot::Default(t, up_v26_3_26_4_v26_4_Slot_default_7938(p, cx)?)
+			::bungeeoxide_minecraft::v26_4::Slot::Default(
+				t,
+				Box::new(up_v26_3_26_4_v26_4_Slot_default_7938(*p, cx)?),
+			)
 		}
 	})
 }
@@ -279835,7 +279872,7 @@ pub fn up_v26_3_26_4_v26_4_Particle_8073(
 		}
 		::bungeeoxide_minecraft::v26_3::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_4::Particle::Item(
-				up_v26_3_26_4_v26_4_ItemStackTemplate_7974(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_ItemStackTemplate_7974(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::Particle::Vibration(p) => {
@@ -280426,7 +280463,7 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_SlotDisplay_8099(
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::SlotDisplay::ItemStack(
-				up_v26_3_26_4_v26_4_ItemStackTemplate_7974(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_ItemStackTemplate_7974(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::Tag(p) => {
@@ -280594,27 +280631,27 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_8096(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::CraftingShapeless(
-				up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_crafting_shapeless_8097(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_crafting_shapeless_8097(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::CraftingShaped(
-				up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_crafting_shaped_8105(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_crafting_shaped_8105(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Furnace(
-				up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_furnace_8106(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_furnace_8106(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Stonecutter(
-				up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_stonecutter_8107(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_stonecutter_8107(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Smithing(
-				up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_smithing_8108(p, cx)?,
+				Box::new(up_v26_3_26_4_v26_4_play_toClient_RecipeDisplay_smithing_8108(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Default(t) => {
@@ -280908,7 +280945,7 @@ pub fn up_v26_3_26_4_v26_4_entityMetadataEntry_value_painting_variant_8125(
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -281068,7 +281105,7 @@ pub fn up_v26_3_26_4_v26_4_entityMetadataEntry_value_8122(
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::HumanoidArm(
@@ -282985,7 +283022,7 @@ pub fn down_v26_3_26_4_v26_3_command_node_extraNodeData_8169(
 		}
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeData::V2(p) => {
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeData::V2(
-				down_v26_3_26_4_v26_3_command_node_extraNodeData_v2_8170(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_command_node_extraNodeData_v2_8170(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeData::Default(t) => {
@@ -283066,7 +283103,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_painting_variant_8198(
 			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentPaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentPaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -284608,7 +284645,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_trim_material_8262(
 			::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -284622,7 +284659,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_trim_pattern_8263(
 			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentTrimPattern::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentTrimPattern::Inline(Box::new(*p))
 		}
 	})
 }
@@ -284690,7 +284727,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_instrument_8266(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentInstrument::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentInstrument::Inline(
-				down_v26_3_26_4_v26_3_InstrumentData_8267(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_InstrumentData_8267(*p, cx)?),
 			)
 		}
 	})
@@ -284706,7 +284743,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_provides_trim_material_8268(
 			::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentProvidesTrimMaterial::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Inline(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponentProvidesTrimMaterial::Inline(Box::new(*p))
 		}
 	})
 }
@@ -284740,7 +284777,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_jukebox_playable_8269(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponentJukeboxPlayable::Inline(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponentJukeboxPlayable::Inline(
-				down_v26_3_26_4_v1_21_1_JukeboxSongData_8270(p, cx)?,
+				Box::new(down_v26_3_26_4_v1_21_1_JukeboxSongData_8270(*p, cx)?),
 			)
 		}
 	})
@@ -284999,7 +285036,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::SignTextFront(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::SignTextFront(
-				down_v26_3_26_4_v26_3_SlotComponent_sign_text_front_8199(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_sign_text_front_8199(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Rarity(p) => {
@@ -285009,7 +285046,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::SignTextBack(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::SignTextBack(
-				down_v26_3_26_4_v26_3_SlotComponent_sign_text_back_8201(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_sign_text_back_8201(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Waxed => {
@@ -285040,7 +285077,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::CustomModelData(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::CustomModelData(
-				down_v26_3_26_4_v26_3_SlotComponent_custom_model_data_8217(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_custom_model_data_8217(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::TooltipDisplay(p) => {
@@ -285070,12 +285107,12 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Consumable(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Consumable(
-				down_v26_3_26_4_v26_3_SlotComponent_consumable_8221(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_consumable_8221(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::UseRemainder(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::UseRemainder(
-				down_v26_3_26_4_v26_3_ItemStackTemplate_8230(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_ItemStackTemplate_8230(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::UseCooldown(p) => {
@@ -285109,7 +285146,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Equippable(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Equippable(
-				down_v26_3_26_4_v26_3_SlotComponent_equippable_8238(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_equippable_8238(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Repairable(p) => {
@@ -285128,17 +285165,17 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::BlocksAttacks(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::BlocksAttacks(
-				down_v26_3_26_4_v26_3_SlotComponent_blocks_attacks_8240(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_blocks_attacks_8240(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::PiercingWeapon(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::PiercingWeapon(
-				down_v26_3_26_4_v26_3_SlotComponent_piercing_weapon_8245(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_piercing_weapon_8245(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::KineticWeapon(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::KineticWeapon(
-				down_v26_3_26_4_v26_3_SlotComponent_kinetic_weapon_8246(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_kinetic_weapon_8246(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Unbreakable => {
@@ -285203,7 +285240,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::PotionContents(
-				down_v26_3_26_4_v26_3_SlotComponent_potion_contents_8255(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_potion_contents_8255(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::PotionDurationScale(p) => {
@@ -285222,7 +285259,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::WrittenBookContent(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::WrittenBookContent(
-				down_v26_3_26_4_v26_3_SlotComponent_written_book_content_8260(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_written_book_content_8260(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Trim(p) => {
@@ -285278,11 +285315,11 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::LodestoneTracker(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::LodestoneTracker(
-				down_v26_3_26_4_v26_3_SlotComponent_lodestone_tracker_8271(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_lodestone_tracker_8271(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::FireworkExplosion(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponent::FireworkExplosion(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Fireworks(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Fireworks(
@@ -285290,7 +285327,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Profile(p) => {
-			::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(p)
+			::bungeeoxide_minecraft::v26_3::SlotComponent::Profile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::NoteBlockSound(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::NoteBlockSound(p)
@@ -285303,7 +285340,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::PotDecorations(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::PotDecorations(
-				down_v26_3_26_4_v26_3_SlotComponent_pot_decorations_8273(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_pot_decorations_8273(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Container(p) => {
@@ -285326,7 +285363,7 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::SulfurCubeContent(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::SulfurCubeContent(
-				down_v26_3_26_4_v26_3_ItemStackTemplate_8230(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_ItemStackTemplate_8230(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::Lock(p) => {
@@ -285345,12 +285382,12 @@ pub fn down_v26_3_26_4_v26_3_SlotComponent_8197(
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::CookingFuel(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::CookingFuel(
-				down_v26_3_26_4_v26_3_SlotComponent_cooking_fuel_8280(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_cooking_fuel_8280(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::BrewingFuel(p) => {
 			::bungeeoxide_minecraft::v26_3::SlotComponent::BrewingFuel(
-				down_v26_3_26_4_v26_3_SlotComponent_brewing_fuel_8281(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_SlotComponent_brewing_fuel_8281(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::SlotComponent::MobVisibility(p) => {
@@ -285458,7 +285495,7 @@ pub fn down_v26_3_26_4_v26_3_Slot_8193(
 		::bungeeoxide_minecraft::v26_4::Slot::Default(t, p) => {
 			::bungeeoxide_minecraft::v26_3::Slot::Default(
 				t,
-				down_v26_3_26_4_v26_3_Slot_default_8194(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_Slot_default_8194(*p, cx)?),
 			)
 		}
 	})
@@ -286930,7 +286967,7 @@ pub fn down_v26_3_26_4_v26_3_Particle_8329(
 		}
 		::bungeeoxide_minecraft::v26_4::Particle::Item(p) => {
 			::bungeeoxide_minecraft::v26_3::Particle::Item(
-				down_v26_3_26_4_v26_3_ItemStackTemplate_8230(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_ItemStackTemplate_8230(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::Particle::Vibration(p) => {
@@ -287520,7 +287557,7 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_SlotDisplay_8355(
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::SlotDisplay::ItemStack(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::ItemStack(
-				down_v26_3_26_4_v26_3_ItemStackTemplate_8230(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_ItemStackTemplate_8230(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::SlotDisplay::Tag(p) => {
@@ -287688,27 +287725,27 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_8352(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::CraftingShapeless(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShapeless(
-				down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_crafting_shapeless_8353(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_crafting_shapeless_8353(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::CraftingShaped(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::CraftingShaped(
-				down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_crafting_shaped_8361(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_crafting_shaped_8361(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Furnace(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Furnace(
-				down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_furnace_8362(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_furnace_8362(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Stonecutter(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Stonecutter(
-				down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_stonecutter_8363(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_stonecutter_8363(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Smithing(p) => {
 			::bungeeoxide_minecraft::v26_3::play::to_client::RecipeDisplay::Smithing(
-				down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_smithing_8364(p, cx)?,
+				Box::new(down_v26_3_26_4_v26_3_play_toClient_RecipeDisplay_smithing_8364(*p, cx)?),
 			)
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::RecipeDisplay::Default(t) => {
@@ -288000,7 +288037,7 @@ pub fn down_v26_3_26_4_v26_3_entityMetadataEntry_value_painting_variant_8381(
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Id(i)
 		}
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValuePaintingVariant::Inline(p) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(p)
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValuePaintingVariant::Inline(Box::new(*p))
 		}
 	})
 }
@@ -288160,7 +288197,7 @@ pub fn down_v26_3_26_4_v26_3_entityMetadataEntry_value_8378(
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_3::EntityMetadataEntryValue::HumanoidArm(
@@ -290457,7 +290494,7 @@ pub fn down_v26_4_26_4_1_v26_4_Slot_8441(
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_4::Slot::V0 => ::bungeeoxide_minecraft::v26_4::Slot::V0,
 		::bungeeoxide_minecraft::v26_4::Slot::Default(t, p) => {
-			::bungeeoxide_minecraft::v26_4::Slot::Default(t, p)
+			::bungeeoxide_minecraft::v26_4::Slot::Default(t, Box::new(*p))
 		}
 	})
 }
@@ -290706,7 +290743,7 @@ pub fn down_v26_4_26_4_1_v26_4_entityMetadataEntry_value_8449(
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::Quaternion(p)
 		}
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(p) => {
-			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(p)
+			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::ResolvableProfile(Box::new(*p))
 		}
 		::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::HumanoidArm(p) => {
 			::bungeeoxide_minecraft::v26_4::EntityMetadataEntryValue::HumanoidArm(p)

@@ -53,12 +53,14 @@ pub fn late_particle_snowball_up_26_4(_v: (), _cx: &mut Session) -> Result<b::pa
 	let snowball = RegistryKey::Item
 		.id_of(NEW, "snowball")
 		.ok_or(Error::Dropped)?;
-	Ok(b::particle::Ty::Item(b::item_stack_template::Ty {
-		item_id: ItemId(snowball),
-		item_count: 1,
-		components: Vec::new(),
-		remove_components: Vec::new(),
-	}))
+	Ok(b::particle::Ty::Item(Box::new(
+		b::item_stack_template::Ty {
+			item_id: ItemId(snowball),
+			item_count: 1,
+			components: Vec::new(),
+			remove_components: Vec::new(),
+		},
+	)))
 }
 
 const SILENT: &str = "intentionally_empty";

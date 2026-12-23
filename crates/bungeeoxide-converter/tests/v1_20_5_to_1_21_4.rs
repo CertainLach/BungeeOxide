@@ -95,11 +95,11 @@ fn describe(version: Version, state: i32) -> String {
 fn item_a(name: &str, components: Vec<a::slot_component::Ty>) -> a::slot::Ty {
 	a::slot::Ty::Default(
 		1,
-		a::slot_default::Ty {
+		Box::new(a::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, name)),
 			components,
 			remove_components: vec![],
-		},
+		}),
 	)
 }
 
@@ -445,14 +445,14 @@ fn creative_items_go_down() {
 	let slot = |name: &str| {
 		d::slot::Ty::Default(
 			3,
-			d::slot_default::Ty {
+			Box::new(d::slot_default::Ty {
 				item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
 				components: vec![
 					d::slot_component::Ty::MaxStackSize(16),
 					d::slot_component::Ty::Glider,
 				],
 				remove_components: vec![],
-			},
+			}),
 		)
 	};
 	for (new, old) in [
@@ -1137,13 +1137,13 @@ fn write_dumps() {
 	};
 	let slot = d::slot::Ty::Default(
 		1,
-		d::slot_default::Ty {
+		Box::new(d::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, "pale_oak_log")),
 			components: vec![d::slot_component::Ty::ItemModel(
 				"minecraft:stone".to_owned(),
 			)],
 			remove_components: vec![],
-		},
+		}),
 	);
 	let server = [
 		S::PositionLook(d::play_to_server_packet_position_look::Ty {
@@ -1351,7 +1351,7 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 				saturation_modifier: 12.8,
 				can_always_eat: false,
 			}),
-			d::slot_component::Ty::Consumable(d::slot_component_consumable::Ty {
+			d::slot_component::Ty::Consumable(Box::new(d::slot_component_consumable::Ty {
 				consume_seconds: 0.8,
 				animation: d::slot_component_consumable_animation::Ty::Eat,
 				sound: d::item_sound_holder::Ty::Id(id(
@@ -1366,14 +1366,16 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 						probability: 0.25,
 					},
 				)],
-			}),
+			})),
 			d::slot_component::Ty::UseRemainder(item_d("bowl", vec![])),
-			d::slot_component::Ty::CustomModelData(d::slot_component_custom_model_data::Ty {
-				floats: vec![3.0],
-				flags: vec![],
-				strings: vec![],
-				colors: vec![],
-			}),
+			d::slot_component::Ty::CustomModelData(Box::new(
+				d::slot_component_custom_model_data::Ty {
+					floats: vec![3.0],
+					flags: vec![],
+					strings: vec![],
+					colors: vec![],
+				},
+			)),
 		],
 	);
 	let decoration = d::play_to_client_chat_type::Ty {
@@ -1468,11 +1470,11 @@ fn reverse_samples() -> Vec<d::play_to_client_packet::Ty> {
 			entries: vec![d::play_to_client_packet_recipe_book_add_entries_items::Ty {
 				recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 					display_id: 7,
-					display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
+					display: d::play_to_client_recipe_display::Ty::CraftingShapeless(Box::new(d::play_to_client_recipe_display_crafting_shapeless::Ty {
 						ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "oak_log")))],
 						result: S::ItemStack(item_d("oak_planks", vec![])),
 						crafting_station: S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "crafting_table"))),
-					}),
+					})),
 					group: 0,
 					category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
 					crafting_requirements: None,
@@ -1689,11 +1691,11 @@ fn field<'a>(
 fn item_d(name: &str, components: Vec<d::slot_component::Ty>) -> d::slot::Ty {
 	d::slot::Ty::Default(
 		1,
-		d::slot_default::Ty {
+		Box::new(d::slot_default::Ty {
 			item_id: ItemId(id(Version::V1_21_4, RegistryKey::Item, name)),
 			components,
 			remove_components: vec![],
-		},
+		}),
 	)
 }
 
@@ -2129,11 +2131,11 @@ fn world_and_recipes_going_down() {
 		entries: vec![d::play_to_client_packet_recipe_book_add_entries_items::Ty {
 			recipe: d::play_to_client_packet_recipe_book_add_entries_items_recipe::Ty {
 				display_id: 7,
-				display: d::play_to_client_recipe_display::Ty::CraftingShapeless(d::play_to_client_recipe_display_crafting_shapeless::Ty {
+				display: d::play_to_client_recipe_display::Ty::CraftingShapeless(Box::new(d::play_to_client_recipe_display_crafting_shapeless::Ty {
 					ingredients: vec![S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "oak_log")))],
 					result: S::ItemStack(item_d("oak_planks", vec![])),
 					crafting_station: S::Item(ItemId(id(Version::V1_21_4, RegistryKey::Item, "crafting_table"))),
-				}),
+				})),
 				group: 0,
 				category: d::play_to_client_packet_recipe_book_add_entries_items_recipe_category::Ty::CraftingBuildingBlocks,
 				crafting_requirements: None,
@@ -2285,7 +2287,7 @@ fn food_and_sword_blocking() {
 				saturation_modifier: 12.8,
 				can_always_eat: false,
 			}),
-			d::slot_component::Ty::Consumable(d::slot_component_consumable::Ty {
+			d::slot_component::Ty::Consumable(Box::new(d::slot_component_consumable::Ty {
 				consume_seconds: 0.8,
 				animation: d::slot_component_consumable_animation::Ty::Eat,
 				sound: d::item_sound_holder::Ty::Id(id(
@@ -2300,7 +2302,7 @@ fn food_and_sword_blocking() {
 						probability: 0.25,
 					},
 				)],
-			}),
+			})),
 			d::slot_component::Ty::UseRemainder(item_d("bowl", vec![])),
 		],
 	);

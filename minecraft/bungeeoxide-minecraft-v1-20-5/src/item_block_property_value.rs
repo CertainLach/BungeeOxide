@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum ItemBlockPropertyValue {
-	False(super::ItemBlockPropertyValueFalse),
+	False(Box<super::ItemBlockPropertyValueFalse>),
 	True(String),
 }
 
@@ -33,7 +33,9 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => Ok(Ty::False(super::item_block_property_value_false::deserialize_bytes(input)?)),
+		false => Ok(Ty::False(Box::new(super::item_block_property_value_false::deserialize_bytes(
+			input,
+		)?))),
 		true => {
 			Ok(Ty::True(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?))
 		}

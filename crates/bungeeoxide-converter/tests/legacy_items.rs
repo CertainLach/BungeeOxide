@@ -213,11 +213,11 @@ fn flat_slots_store_an_item_id() {
 		v1_12_2::play_to_client_packet::Ty::SetSlot(v1_12_2::play_to_client_packet_set_slot::Ty {
 			window_id: 0,
 			slot: 36,
-			item: v1_12_2::slot::Ty::Default(v1_12_2::slot_default::Ty {
+			item: v1_12_2::slot::Ty::Default(Box::new(v1_12_2::slot_default::Ty {
 				item_count: 5,
 				item: item(35, 14),
 				nbt_data: None,
-			}),
+			})),
 		});
 	let v1_13::play_to_client_packet::Ty::SetSlot(p) = step!(p, v1_12_2 => v1_13, V1_12_2 => V1_13)
 	else {

@@ -1,5 +1,11 @@
++ BiomeId
++ BlockEntityType
++ ChunkBiomes
 + chunkBlockEntity
 + play::toClient::packet_simulation_distance
+~ ChunkSection [FieldsAdded, FieldsRetypedNested]
+    +biomes: field() => ChunkBiomes;
+    ~states: nested change
 = entityMetadata (references changed)
 = entityMetadataItem (references changed)
 = particle (references changed)
@@ -30,11 +36,12 @@
     +skyLight: field() => array(Count: varint) => array(Count: varint) => u8;
     +blockLight: field() => array(Count: varint) => array(Count: varint) => u8;
     -biomes: field() => array(Count: varint) => varint;
+    ~chunkData: nested change
     ~blockEntities: nested change
 ~ play::toClient::packet_multi_block_change [FieldsRetypedNested]
     ~chunkCoordinates: nested change
 ~ play::toClient::packet_tile_entity_data [FieldsRetypedScalar]
-    ~action: field() => u8; -> field() => varint;
+    ~action: field() => u8; -> field() => BlockEntityType;
 = play::toClient::packet_world_particles (references changed)
 = play::toServer::packet (references changed)
 ~ play::toServer::packet_settings [FieldsAdded, FieldsRenamed]

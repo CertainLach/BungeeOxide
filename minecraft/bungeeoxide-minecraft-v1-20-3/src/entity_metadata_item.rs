@@ -28,7 +28,7 @@ pub enum EntityMetadataItem {
 	OptionalUnsignedInt(::bungeeoxide_minecraft_root::Varint),
 	OptionalUuid(Option<::bungeeoxide_minecraft_root::Uuid>),
 	PaintingVariant(::bungeeoxide_minecraft_root::Varint),
-	Particle(super::Particle),
+	Particle(Box<super::Particle>),
 	Pose(::bungeeoxide_minecraft_root::Varint),
 	Quaternion(::bungeeoxide_minecraft_v1_19_4::Vec4f),
 	Rotations(super::EntityMetadataItemRotations),
@@ -237,7 +237,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
 		)),
 		super::EntityMetadataValueType::Particle => {
-			Ok(Ty::Particle(plain(super::particle::deserialize_bytes)(input)?))
+			Ok(Ty::Particle(Box::new(plain(super::particle::deserialize_bytes)(input)?)))
 		}
 		super::EntityMetadataValueType::Pose => {
 			Ok(Ty::Pose(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?))

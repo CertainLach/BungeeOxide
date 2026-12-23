@@ -65,8 +65,6 @@ def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
 def(ByteArray) => buffer(Count: varint);
 
-def_native(UUID);
-
 def(command_node) => container {
 	field(flags) => bitfield {
 		field(unused, size: 3, signed: false);
@@ -393,10 +391,6 @@ def(minecraft_smelting_format) => container {
 
 	field(cookTime) => varint;
 };
-
-@view take def_native(nbt);
-
-@view take def_native(optionalNbt);
 
 def(optvarint) => varint;
 

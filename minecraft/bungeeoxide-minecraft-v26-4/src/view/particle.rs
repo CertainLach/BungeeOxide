@@ -86,7 +86,7 @@ pub enum Particle<'i> {
 	Composter,
 	Heart,
 	InstantEffect(super::super::ParticleInstantEffect),
-	Item(super::ItemStackTemplate<'i>),
+	Item(Box<super::ItemStackTemplate<'i>>),
 	Vibration(super::super::ParticleVibration),
 	NoxiousGasCloud,
 	Trail(super::super::ParticleTrail),
@@ -507,7 +507,9 @@ pub fn view<'i>(_0: &'i super::super::Particle) -> Ty<'i> {
 		super::super::Particle::InstantEffect(__v) => {
 			Ty::InstantEffect(::core::clone::Clone::clone(__v))
 		}
-		super::super::Particle::Item(__v) => Ty::Item(super::item_stack_template::view(__v)),
+		super::super::Particle::Item(__v) => {
+			Ty::Item(Box::new(super::item_stack_template::view(__v)))
+		}
 		super::super::Particle::Vibration(__v) => Ty::Vibration(::core::clone::Clone::clone(__v)),
 		super::super::Particle::NoxiousGasCloud => Ty::NoxiousGasCloud,
 		super::super::Particle::Trail(__v) => Ty::Trail(::core::clone::Clone::clone(__v)),
@@ -665,7 +667,9 @@ pub fn into_view<'i>(_0: &'i mut super::super::Particle) -> Ty<'i> {
 		super::super::Particle::InstantEffect(__v) => {
 			Ty::InstantEffect(::core::clone::Clone::clone(__v))
 		}
-		super::super::Particle::Item(__v) => Ty::Item(super::item_stack_template::into_view(__v)),
+		super::super::Particle::Item(__v) => {
+			Ty::Item(Box::new(super::item_stack_template::into_view(__v)))
+		}
 		super::super::Particle::Vibration(__v) => Ty::Vibration(::core::clone::Clone::clone(__v)),
 		super::super::Particle::NoxiousGasCloud => Ty::NoxiousGasCloud,
 		super::super::Particle::Trail(__v) => Ty::Trail(::core::clone::Clone::clone(__v)),
@@ -971,7 +975,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		57_i32 => Ok(Ty::InstantEffect(
 			super::super::particle_instant_effect::deserialize_bytes(input)?,
 		)),
-		58_i32 => Ok(Ty::Item(super::item_stack_template::deserialize_bytes(input)?)),
+		58_i32 => Ok(Ty::Item(Box::new(super::item_stack_template::deserialize_bytes(input)?))),
 		59_i32 => Ok(Ty::Vibration(super::super::particle_vibration::deserialize_bytes(input)?)),
 		6_i32 => Ok(Ty::NoxiousGasCloud),
 		60_i32 => Ok(Ty::Trail(super::super::particle_trail::deserialize_bytes(input)?)),

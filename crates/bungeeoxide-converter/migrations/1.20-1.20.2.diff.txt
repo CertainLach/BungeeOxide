@@ -1,5 +1,3 @@
-+ anonOptionalNbt
-+ anonymousNbt
 + configuration::toClient::packet
 + configuration::toClient::packet_custom_payload
 + configuration::toClient::packet_disconnect
@@ -25,8 +23,6 @@
 + play::toServer::packet_chunk_batch_received
 + play::toServer::packet_configuration_acknowledged
 + play::toServer::packet_ping_request
-- nbt
-- optionalNbt
 - play::toClient::packet_feature_flags
 - play::toClient::packet_named_entity_spawn
 ~ chunkBlockEntity [FieldsRetypedScalar]

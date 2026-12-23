@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum ItemBlockPropertyValue<'i> {
-	False(super::ItemBlockPropertyValueFalse<'i>),
+	False(Box<super::ItemBlockPropertyValueFalse<'i>>),
 	True(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
 }
 
@@ -25,7 +25,7 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Bool {
 pub fn view<'i>(_0: &'i super::super::ItemBlockPropertyValue) -> Ty<'i> {
 	match _0 {
 		super::super::ItemBlockPropertyValue::False(__v) => {
-			Ty::False(super::item_block_property_value_false::view(__v))
+			Ty::False(Box::new(super::item_block_property_value_false::view(__v)))
 		}
 		super::super::ItemBlockPropertyValue::True(__v) => {
 			Ty::True(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
@@ -46,7 +46,9 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
 	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => Ok(Ty::False(super::item_block_property_value_false::deserialize_bytes(input)?)),
+		false => Ok(Ty::False(Box::new(super::item_block_property_value_false::deserialize_bytes(
+			input,
+		)?))),
 		true => Ok(Ty::True(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(
 			input,
 		)?)),

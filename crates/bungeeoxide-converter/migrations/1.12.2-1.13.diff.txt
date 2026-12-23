@@ -1,3 +1,7 @@
++ BlockId
++ BlockState
++ GridSize
++ ItemId
 + command_node
 + ingredient
 + login::toClient::packet_login_plugin_request
@@ -21,7 +25,12 @@
 + play::toServer::packet_update_command_block
 + play::toServer::packet_update_command_block_minecart
 + play::toServer::packet_update_structure_block
-~ entityMetadata [Other]
+- LegacyBlock
+- LegacyBlockId
+- LegacyItem
+- LegacyItemId
+- LegacyState
+= entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded, ArmsChanged]
     ~v10
     ~v11
@@ -47,6 +56,11 @@
     +tags
     66 arms renumbered
 = play::toClient::packet_advancements (references changed)
+~ play::toClient::packet_block_action [FieldsRetypedScalar]
+    ~blockId: field() => LegacyBlockId; -> field() => BlockId;
+~ play::toClient::packet_block_change [FieldsRemoved, FieldsRetypedScalar]
+    -block: computed_field(, value: (id: u16(./type / 16), metadata: u8(./type % 16))) => LegacyBlock;
+    ~type: virtual_field(, value: varint(./block/id) * 16 + varint(./block/metadata)) => varint; -> field() => BlockState;
 ~ play::toClient::packet_craft_recipe_response [FieldsRetypedScalar]
     ~recipe: field() => varint; -> field() => string;
 = play::toClient::packet_entity_equipment (references changed)
@@ -55,9 +69,15 @@
     ~reason: nested change
 ~ play::toClient::packet_map [FieldsRetypedNested]
     ~icons: nested change
+~ play::toClient::packet_map_chunk [FieldsRetypedNested]
+    ~chunkData: nested change
+~ play::toClient::packet_multi_block_change [FieldsRetypedNested]
+    ~records: nested change
 = play::toClient::packet_named_entity_spawn (references changed)
 ~ play::toClient::packet_scoreboard_objective [FieldsRetypedNested]
     ~action: nested change
+~ play::toClient::packet_set_cooldown [FieldsRetypedScalar]
+    ~itemID: field() => LegacyItemId; -> field() => ItemId;
 = play::toClient::packet_set_slot (references changed)
 = play::toClient::packet_spawn_entity_living (references changed)
 ~ play::toClient::packet_spawn_entity_painting [FieldsRetypedScalar]

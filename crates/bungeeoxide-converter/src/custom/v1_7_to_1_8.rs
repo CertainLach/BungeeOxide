@@ -543,7 +543,7 @@ fn add_8(uuid: u128, name: String, properties: Vec<Prop8>, ping: i32) -> Client8
 	tab_8(
 		Action::AddPlayer,
 		uuid,
-		A::AddPlayer(
+		A::AddPlayer(Box::new(
 			v1_8::play_to_client_packet_player_info_data_items_anon_add_player::Ty {
 				name,
 				properties,
@@ -551,7 +551,7 @@ fn add_8(uuid: u128, name: String, properties: Vec<Prop8>, ping: i32) -> Client8
 				ping,
 				display_name: None,
 			},
-		),
+		)),
 	)
 }
 
@@ -1254,7 +1254,7 @@ pub fn legacy_window_items_1_8(
 			item: LegacyItem { id: 351, damage: 4 },
 			nbt_data: None,
 		};
-		items.insert(1, v1_8::slot::Ty::Default(lapis));
+		items.insert(1, v1_8::slot::Ty::Default(Box::new(lapis)));
 	}
 	Ok(vec![Client8::WindowItems(
 		v1_8::play_to_client_packet_window_items::Ty {
