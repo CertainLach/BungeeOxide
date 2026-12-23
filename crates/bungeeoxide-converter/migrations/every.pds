@@ -8,6 +8,11 @@ updated(
 	up: registry(block, states: true, missing: 0),
 	down: registry(block, states: true, missing: 0),
 );
+updated(
+	LegacyState,
+	up: registry(block, states: true, missing: self),
+	down: registry(block, states: true, missing: self),
+);
 updated(BlockId, up: registry(block), down: registry(block));
 updated(EntityType, up: registry(entity_type), down: registry(entity_type));
 updated(SoundId, up: registry(sound_event), down: registry(sound_event));

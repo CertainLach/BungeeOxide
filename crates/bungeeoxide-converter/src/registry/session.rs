@@ -119,6 +119,10 @@ impl Registries {
 		to: Version,
 		state: i32,
 	) -> Option<i32> {
+		if from.max(to) < Version::V1_13 {
+			let (id, metadata) = self.remap_metadata(key, from, to, state >> 4, state & 15)?;
+			return Some(id << 4 | metadata);
+		}
 		key.remap_state(from, to, u32::try_from(state).ok()?)
 			.map(|state| state as i32)
 	}

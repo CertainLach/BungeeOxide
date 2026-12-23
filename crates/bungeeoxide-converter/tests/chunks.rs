@@ -852,3 +852,67 @@ fn synthetic_chunks_both_directions() {
 		}
 	}
 }
+
+#[test]
+fn chunks_have_no_blocks_newer_than_the_client() {
+	use bungeeoxide_converter::generated::convert::v1_9::legacy_state::LegacyState;
+	use bungeeoxide_converter::generated::convert::{v1_9, v1_12};
+	use bungeeoxide_converter::pds_native::{ChunkColumn, ColumnSection, SectionLight};
+	const CONCRETE: i32 = 251;
+	const BONE_BLOCK: i32 = 216;
+	const STAINED_CLAY: i32 = 159;
+	const QUARTZ: i32 = 155;
+	let states = [CONCRETE << 4 | 14, BONE_BLOCK << 4, 1 << 4 | 3];
+	let packet =
+		v1_12::play_to_client_packet::Ty::MapChunk(v1_12::play_to_client_packet_map_chunk::Ty {
+			x: 0,
+			z: 0,
+			ground_up: true,
+			bit_map: 1,
+			chunk_data: ChunkColumn {
+				sections: vec![ColumnSection {
+					count: 0,
+					states: Paletted::from_ids((0..4096).map(|i| states[i % 3] as u32), |s| {
+						LegacyState(s as i32)
+					}),
+					light: Some(SectionLight {
+						block: vec![0; 2048],
+						sky: Some(vec![0; 2048]),
+					}),
+				}],
+				biomes: Some(vec![1; 256]),
+			},
+			block_entities: vec![],
+		});
+	let bytes = Packet::from(packet).encode().unwrap();
+	let down = |to| convert(ROOT, Version::V1_12, to, &bytes, &mut Session::new()).unwrap();
+	let palette = |bytes: &[u8]| {
+		let Packet::PlayToClientV1_9(v1_9::play_to_client_packet::Ty::MapChunk(c)) =
+			Packet::decode(ROOT, Version::V1_9, bytes).unwrap()
+		else {
+			panic!()
+		};
+		let states = &c.chunk_data.sections[0].states;
+		[states.get(0).0, states.get(1).0, states.get(2).0]
+	};
+	assert_eq!(
+		palette(&down(Version::V1_9)[0]),
+		[STAINED_CLAY << 4 | 14, QUARTZ << 4, 1 << 4 | 3]
+	);
+	let up = convert(
+		ROOT,
+		Version::V1_9,
+		Version::V1_12,
+		&down(Version::V1_9)[0],
+		&mut Session::new(),
+	);
+	let Packet::PlayToClientV1_12(v1_12::play_to_client_packet::Ty::MapChunk(c)) =
+		Packet::decode(ROOT, Version::V1_12, &up.unwrap()[0]).unwrap()
+	else {
+		panic!()
+	};
+	assert_eq!(
+		c.chunk_data.sections[0].states.get(0).0,
+		STAINED_CLAY << 4 | 14
+	);
+}
