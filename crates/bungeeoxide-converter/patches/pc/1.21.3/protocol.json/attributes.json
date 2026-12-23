@@ -1,0 +1,17 @@
+[
+	{
+		"op": "test",
+		"path": "/play/toClient/types/packet_entity_update_attributes/1/1/type/1/type/1/0/name",
+		"value": "key"
+	},
+	{
+		"op": "test",
+		"path": "/play/toClient/types/packet_entity_update_attributes/1/1/type/1/type/1/0/type/0",
+		"value": "mapper"
+	},
+	{
+		"op": "replace",
+		"path": "/play/toClient/types/packet_entity_update_attributes/1/1/type/1/type/1/0/type",
+		"value": "varint"
+	}
+]

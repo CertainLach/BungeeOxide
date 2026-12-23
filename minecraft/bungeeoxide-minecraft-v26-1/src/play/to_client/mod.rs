@@ -333,6 +333,7 @@ pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_debug_sample;
 pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect;
 pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_server_data;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::chat_types_holder;
+pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_entity_update_attributes;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_profileless_chat;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_set_projectile_power;
 pub use ::bungeeoxide_minecraft_v1_21_3::play::to_client::packet_craft_progress_bar;
@@ -347,7 +348,6 @@ pub use ::bungeeoxide_minecraft_v1_21_5::play::to_client::packet_test_instance_b
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_declare_commands;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_difficulty;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_entity_sound_effect;
-pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_entity_update_attributes;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_map_chunk;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_recipe_book_settings;
 pub use ::bungeeoxide_minecraft_v1_21_6::play::to_client::packet_show_dialog;

@@ -4,7 +4,7 @@ use super::common::{
 use super::items::{self, non_empty, to_components, to_legacy};
 use super::step_1_20::{object_data, record, tag_entries, world_event_data};
 use crate::Session;
-use crate::custom::ids::ItemId;
+use crate::custom::ids::{AttributeId, ItemId};
 use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
@@ -806,12 +806,8 @@ fn range_attributes(entity: i32, creative: bool) -> Result<Client> {
 	 -> Result<
 		new::play_to_client_packet_entity_update_attributes_properties_items::Ty,
 	> {
-		let id = items::ATTRIBUTES
-			.iter()
-			.position(|a| *a == name)
-			.ok_or(Error::Dropped)? as u8;
 		Ok(new::play_to_client_packet_entity_update_attributes_properties_items::Ty {
-			key: decode(&[id], |i| new::play_to_client_packet_entity_update_attributes_properties_items_key::deserialize(i))?,
+			key: items::attribute(name).ok_or(Error::Dropped)?,
 			value: base,
 			modifiers: modifier
 				.map(|(uuid, amount)| new::play_to_client_packet_entity_update_attributes_properties_items_modifiers_items::Ty { uuid, amount, operation: 0 })
@@ -1033,32 +1029,17 @@ pub fn trails_position_flags_1_20_5_to_1_20_3(
 pub fn trails_attribute_key_1_20_3_to_1_20_5(
 	src: &old::play_to_client_packet_entity_update_attributes_properties_items::Ty,
 	_cx: &mut Session,
-) -> Result<new::play_to_client_packet_entity_update_attributes_properties_items_key::Ty> {
-	let name = strip(&src.name);
-	let name = if name == "horse.jump_strength" {
-		"generic.jump_strength"
-	} else {
-		name
-	};
-	let id = items::ATTRIBUTES
-		.iter()
-		.position(|a| *a == name)
-		.ok_or(Error::Dropped)? as u8;
-	decode(&[id], |i| {
-		new::play_to_client_packet_entity_update_attributes_properties_items_key::deserialize(i)
-	})
+) -> Result<AttributeId> {
+	items::attribute(&src.name).ok_or(Error::Dropped)
 }
 
 pub fn trails_attribute_name_1_20_5_to_1_20_3(
 	src: &new::play_to_client_packet_entity_update_attributes_properties_items::Ty,
 	_cx: &mut Session,
 ) -> Result<String> {
-	let id = read_varint(&encode(
-		&src.key,
-		new::play_to_client_packet_entity_update_attributes_properties_items_key::serialize,
-	)?)?
-	.0;
-	let name = items::ATTRIBUTES.get(id as usize).ok_or(Error::Dropped)?;
+	let name = RegistryKey::Attribute
+		.wire_name(NEW, src.key.0 as u32)
+		.ok_or(Error::Dropped)?;
 	Ok(format!("minecraft:{name}"))
 }
 

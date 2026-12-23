@@ -184,6 +184,8 @@ pub use ::bungeeoxide_minecraft_v26_4::registry::PARTICLE_TYPE;
 
 pub use ::bungeeoxide_minecraft_v26_4::registry::SOUND_EVENT;
 
+pub use ::bungeeoxide_minecraft_v26_2::registry::ATTRIBUTE;
+
 pub static WORLDGEN_BIOME_CONTENTS: &[(u16, &Nbt)] = &[
 	(0, &::bungeeoxide_minecraft_v1_21_11::registry::WORLDGEN_BIOME_BADLANDS),
 	(1, &::bungeeoxide_minecraft_v1_21_11::registry::WORLDGEN_BIOME_BAMBOO_JUNGLE),

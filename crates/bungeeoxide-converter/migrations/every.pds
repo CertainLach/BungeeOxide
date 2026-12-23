@@ -13,6 +13,7 @@ updated(EntityType, up: registry(entity_type), down: registry(entity_type));
 updated(SoundId, up: registry(sound_event), down: registry(sound_event));
 updated(EffectId, up: registry(mob_effect), down: registry(mob_effect));
 updated(PotionId, up: registry(potion), down: registry(potion));
+updated(AttributeId, up: registry(attribute), down: registry(attribute));
 
 updated(slot) {
 	updated(true) {

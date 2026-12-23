@@ -124,6 +124,12 @@ type(GridSize, until: "1.21.1") => [
 	"play::toClient::packet_declare_recipes/items/data/*/gridHeight",
 ];
 
+type(AttributeId, from: "1.20.5") => [
+	"SlotComponent/attribute_modifiers/items/typeId",
+	"SlotComponent/attribute_modifiers/attributes/items/typeId",
+	"play::toClient::packet_entity_update_attributes/properties/items/key",
+];
+
 default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
 	"entityMetadataItem",
 	"entityMetadataEntry/value",

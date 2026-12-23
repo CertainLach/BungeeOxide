@@ -128,7 +128,7 @@ pub enum Packet {
 	StepTick(::bungeeoxide_minecraft_root::Varint),
 	Transfer(::bungeeoxide_minecraft_v1_20_5::PacketCommonTransfer),
 	Advancements(super::PacketAdvancements),
-	EntityUpdateAttributes(super::PacketEntityUpdateAttributes),
+	EntityUpdateAttributes(::bungeeoxide_minecraft_v1_21_1::play::to_client::PacketEntityUpdateAttributes),
 	EntityEffect(::bungeeoxide_minecraft_v1_20_5::play::to_client::PacketEntityEffect),
 	DeclareRecipes(super::PacketDeclareRecipes),
 	Tags(Vec<::bungeeoxide_minecraft_v1_17::play::to_client::PacketTagsValue>),
@@ -724,7 +724,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		}
 		Ty::Advancements(__v) => super::packet_advancements::serialize_bytes(__v, output),
 		Ty::EntityUpdateAttributes(__v) => {
-			super::packet_entity_update_attributes::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_entity_update_attributes::serialize_bytes(__v, output)
 		}
 		Ty::EntityEffect(__v) => {
 			::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect::serialize_bytes(__v, output)
@@ -1230,7 +1230,9 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			Ok(Ty::Advancements(plain(super::packet_advancements::deserialize_bytes)(input)?))
 		}
 		124_i32 => Ok(Ty::EntityUpdateAttributes(
-			plain(super::packet_entity_update_attributes::deserialize_bytes)(input)?,
+			plain(::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_entity_update_attributes::deserialize_bytes)(
+				input,
+			)?,
 		)),
 		125_i32 => Ok(Ty::EntityEffect(
 			plain(::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect::deserialize_bytes)(
@@ -1558,7 +1560,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			}
 			Ty::Advancements(__v) => super::packet_advancements::size_of_bytes(__v),
 			Ty::EntityUpdateAttributes(__v) => {
-				super::packet_entity_update_attributes::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_entity_update_attributes::size_of_bytes(__v)
 			}
 			Ty::EntityEffect(__v) => {
 				::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect::size_of_bytes(__v)

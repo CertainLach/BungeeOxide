@@ -241,7 +241,7 @@ pub static CHAT_TYPE_CONTENTS: &[(u16, &Nbt)] = &[
 ];
 
 pub static CHAT_TYPE: ::bungeeoxide_minecraft_root::registry::Registry = ::bungeeoxide_minecraft_root::registry::Registry {
-	names: &[1311, 4461, 3745, 3746, 4799, 4800, 1720],
+	names: &[1323, 4490, 3771, 3772, 4834, 4835, 1732],
 	ids: &[0, 6, 2, 3, 1, 4, 5],
 };
 

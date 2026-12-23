@@ -16,65 +16,6 @@ type Painting = b::entity_metadata_entry_value_painting_variant::Ty;
 type Meta = b::entity_metadata_entry_value::Ty;
 type MetaA = a::entity_metadata_entry_value::Ty;
 
-const ATTRIBUTES_1_20_5: &[&str] = &[
-	"armor",
-	"armor_toughness",
-	"attack_damage",
-	"attack_knockback",
-	"attack_speed",
-	"block_break_speed",
-	"block_interaction_range",
-	"entity_interaction_range",
-	"fall_damage_multiplier",
-	"flying_speed",
-	"follow_range",
-	"gravity",
-	"jump_strength",
-	"knockback_resistance",
-	"luck",
-	"max_absorption",
-	"max_health",
-	"movement_speed",
-	"safe_fall_distance",
-	"scale",
-	"spawn_reinforcements",
-	"step_height",
-];
-
-pub(super) const ATTRIBUTES_1_21_1: &[&str] = &[
-	"armor",
-	"armor_toughness",
-	"attack_damage",
-	"attack_knockback",
-	"attack_speed",
-	"block_break_speed",
-	"block_interaction_range",
-	"burning_time",
-	"explosion_knockback_resistance",
-	"entity_interaction_range",
-	"fall_damage_multiplier",
-	"flying_speed",
-	"follow_range",
-	"gravity",
-	"jump_strength",
-	"knockback_resistance",
-	"luck",
-	"max_absorption",
-	"max_health",
-	"mining_efficiency",
-	"movement_efficiency",
-	"movement_speed",
-	"oxygen_bonus",
-	"safe_fall_distance",
-	"scale",
-	"sneaking_speed",
-	"spawn_reinforcements",
-	"step_height",
-	"submerged_mining_speed",
-	"sweeping_damage_ratio",
-	"water_movement_efficiency",
-];
-
 const PAINTINGS_1_20_5: &[(&str, i32, i32)] = &[
 	("kebab", 1, 1),
 	("aztec", 1, 1),
@@ -250,17 +191,6 @@ fn modifier_name(id: &str) -> String {
 		.iter()
 		.find(|(_, i)| *i == strip(id))
 		.map_or_else(|| strip(id).to_owned(), |(n, _)| (*n).to_owned())
-}
-
-pub(super) fn attribute(from: &[&str], to: &[&str], id: i32) -> Result<i32> {
-	let name = usize::try_from(id)
-		.ok()
-		.and_then(|i| from.get(i))
-		.ok_or(Error::Dropped)?;
-	to.iter()
-		.position(|n| n == name)
-		.map(|i| i as i32)
-		.ok_or(Error::Dropped)
 }
 
 fn enchantment_up(cx: &mut Session, id: i32) -> Option<i32> {
@@ -501,20 +431,6 @@ pub fn tricky_food_remainder_1_21_1(
 	_cx: &mut Session,
 ) -> Result<b::slot::Ty> {
 	Ok(b::slot::Ty::V0)
-}
-
-pub fn tricky_attribute_type_1_21_1(
-	src: &a::slot_component_attribute_modifiers_attributes_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	attribute(ATTRIBUTES_1_20_5, ATTRIBUTES_1_21_1, src.type_id)
-}
-
-pub fn tricky_attribute_type_down_1_20_5(
-	src: &b::slot_component_attribute_modifiers_attributes_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	attribute(ATTRIBUTES_1_21_1, ATTRIBUTES_1_20_5, src.type_id)
 }
 
 pub fn tricky_attribute_name_1_21_1(

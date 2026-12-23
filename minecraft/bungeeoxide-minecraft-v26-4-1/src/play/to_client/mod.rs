@@ -231,6 +231,7 @@ pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_debug_sample;
 pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect;
 pub use ::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_server_data;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::chat_types_holder;
+pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_entity_update_attributes;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_profileless_chat;
 pub use ::bungeeoxide_minecraft_v1_21_1::play::to_client::packet_set_projectile_power;
 pub use ::bungeeoxide_minecraft_v1_21_3::play::to_client::packet_craft_progress_bar;
@@ -258,7 +259,6 @@ pub use ::bungeeoxide_minecraft_v26_1::game_rule_array_inline_varint as packet_g
 pub use ::bungeeoxide_minecraft_v26_1::play::to_client::packet_low_disk_space_warning;
 pub use ::bungeeoxide_minecraft_v26_1::play::to_client::packet_open_book;
 pub use ::bungeeoxide_minecraft_v26_1::play::to_client::packet_update_time;
-pub use ::bungeeoxide_minecraft_v26_2::play::to_client::packet_entity_update_attributes;
 pub use ::bungeeoxide_minecraft_v26_2::play::to_client::packet_teams;
 pub use ::bungeeoxide_minecraft_v26_3::play::to_client::packet_add_transient_block;
 pub use ::bungeeoxide_minecraft_v26_3::play::to_client::packet_entity_look;

@@ -1,4 +1,3 @@
-use super::step_1_21_1::{ATTRIBUTES_1_21_1, attribute};
 use super::*;
 use crate::custom::ids::{BlockState, EntityType, ItemId};
 use crate::generated::convert::{v1_21_1 as a, v1_21_3 as b};
@@ -22,41 +21,6 @@ type Flags = b::play_to_server_movement_flags::Ty;
 type RecipeA = a::play_to_client_packet_declare_recipes_items::Ty;
 type RecipeDataA = a::play_to_client_packet_declare_recipes_items_data::Ty;
 type Display = b::play_to_client_slot_display::Ty;
-
-pub(super) const ATTRIBUTES_1_21_3: &[&str] = &[
-	"armor",
-	"armor_toughness",
-	"attack_damage",
-	"attack_knockback",
-	"attack_speed",
-	"block_break_speed",
-	"block_interaction_range",
-	"burning_time",
-	"explosion_knockback_resistance",
-	"entity_interaction_range",
-	"fall_damage_multiplier",
-	"flying_speed",
-	"follow_range",
-	"gravity",
-	"jump_strength",
-	"knockback_resistance",
-	"luck",
-	"max_absorption",
-	"max_health",
-	"mining_efficiency",
-	"movement_efficiency",
-	"movement_speed",
-	"oxygen_bonus",
-	"safe_fall_distance",
-	"scale",
-	"sneaking_speed",
-	"spawn_reinforcements",
-	"step_height",
-	"submerged_mining_speed",
-	"sweeping_damage_ratio",
-	"tempt_range",
-	"water_movement_efficiency",
-];
 
 const CREAKING_HEART: i32 = 10;
 const BOAT_WOODS: &[&str] = &[
@@ -539,20 +503,6 @@ pub fn tricky_instrument_down_1_21_1(
 			a::slot_component_instrument::Ty::Inline(instrument_data_down(data))
 		}
 	}))
-}
-
-pub fn tricky_attribute_type_1_21_3(
-	src: &a::slot_component_attribute_modifiers_attributes_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	attribute(ATTRIBUTES_1_21_1, ATTRIBUTES_1_21_3, src.type_id)
-}
-
-pub fn tricky_attribute_type_down_1_21_1(
-	src: &b::slot_component_attribute_modifiers_attributes_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	attribute(ATTRIBUTES_1_21_3, ATTRIBUTES_1_21_1, src.type_id)
 }
 
 fn stashed(

@@ -107,17 +107,6 @@ pub fn late_matchers_down_1_21_5(
 	})
 }
 
-pub fn late_attribute_down_1_21_5(
-	v: &b::slot_component_attribute_modifiers_items::Ty,
-	_cx: &mut Session,
-) -> Result<i32> {
-	match v.type_id {
-		8 | 33.. => Err(Error::Dropped),
-		t if t > 8 => Ok(t - 1),
-		t => Ok(t),
-	}
-}
-
 pub fn late_attribute_display_up_1_21_6(
 	_v: &a::slot_component_attribute_modifiers_items::Ty,
 	_cx: &mut Session,

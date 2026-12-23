@@ -220,17 +220,6 @@ namespace(play) {
 
 		updated(packet_entity_update_attributes) {
 			hooked(entityId, up: custom(late_fake_entity_up_26_2));
-			updated(properties) {
-				updated(items) {
-					updated(key) {
-						added(air_drag_modifier, down: drop);
-						added(below_name_distance, down: drop);
-						added(bounciness, down: drop);
-						added(friction_modifier, down: drop);
-						added(name_tag_distance, down: drop);
-					};
-				};
-			};
 		};
 
 		updated(packet_teams) {
@@ -433,6 +422,14 @@ registry(sound_event) {
 	added("item.bucket.fill_sulfur_cube", down: "item.bucket.fill_tadpole");
 	added("music.overworld.sulfur_caves", down: "music.overworld.dripstone_caves");
 	added("music_disc.bounce", down: "music_disc.13");
+};
+
+registry(attribute) {
+	added(air_drag_modifier, down: drop);
+	added(below_name_distance, down: drop);
+	added(bounciness, down: drop);
+	added(friction_modifier, down: drop);
+	added(name_tag_distance, down: drop);
 };
 
 registry(block) {

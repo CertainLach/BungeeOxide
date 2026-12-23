@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketEntityUpdateAttributesPropertiesValue<'i> {
-	pub key: super::super::super::super::play::to_client::PacketEntityUpdateAttributesPropertiesValueKey,
+	pub key: ::bungeeoxide_minecraft_v1_20_5::AttributeId,
 	pub value: ::bungeeoxide_minecraft_root::F64,
 	pub modifiers: super::PacketEntityUpdateAttributesPropertiesValueModifiersValueArrayInlineVarint<'i>,
 }
@@ -18,10 +18,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntit
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	super::super::super::super::play::to_client::packet_entity_update_attributes_properties_value_key::serialize_bytes(
-		&_0.key,
-		output,
-	)?;
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.key, output)?;
 	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.value, output)?;
 	super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::serialize_bytes(
 		&_0.modifiers,
@@ -32,9 +29,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(10)?;
-	let f_key = super::super::super::super::play::to_client::packet_entity_update_attributes_properties_value_key::deserialize_bytes(
-		input,
-	)?;
+	let f_key = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
 	let f_value = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
 	let f_modifiers = super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::deserialize_bytes(
 		input,
@@ -47,9 +42,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::super::super::play::to_client::packet_entity_update_attributes_properties_value_key::size_of_bytes(
-		&_0.key,
-	)
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.key)
 		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.value)
 		+ super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::size_of_bytes(
 			&_0.modifiers,

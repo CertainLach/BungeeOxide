@@ -14,6 +14,7 @@ export type Entries = Map<string, Map<string, string[]>>;
 export type Registered = { metadata: boolean; entries: Entries };
 
 const FLAT = "1.13";
+const ATTRIBUTE_OWNERS = /^(generic|player|zombie)\./;
 
 export const LISTS: List[] = [
 	{ name: "block", kind: "blocks", from: "1.7", flat: FLAT },
@@ -26,9 +27,10 @@ export const LISTS: List[] = [
 	{ name: "sound_event", kind: "sounds" },
 	{ name: "enchantment", kind: "enchantments", until: "1.20.5" },
 	{ name: "worldgen/biome", kind: "biomes", until: "1.16.1" },
+	{ name: "attribute", kind: "attributes", from: "1.20.5" },
 ];
 
-const DATA = ["entity_type", "particle_type", "enchantment", "item", "object"];
+const DATA = ["entity_type", "particle_type", "enchantment", "item", "object", "attribute"];
 
 const OBJECTS: Record<number, string> = {
 	11: "chest_minecart",
@@ -61,6 +63,7 @@ export function canonicalNames(aliases: string): Canonical {
 	);
 	return (kind, name) => {
 		if (kind === "sounds") return name;
+		if (kind === "attributes") return name.replace(ATTRIBUTE_OWNERS, "");
 		return known.get(`${kind === "objects" ? "entities" : kind} ${name}`) ?? name.replace(/(?<=.)[A-Z]/g, "_$&").toLowerCase();
 	};
 }
@@ -205,6 +208,18 @@ export function updateDataVersions(path: string, versions: string[], rows: strin
 	Deno.writeTextFileSync(path, merged.map((r) => r.join("\t")).join("\n") + "\n");
 }
 
+type Container<T> = ["container", { name: string; type: T }[]];
+type Attributes = Container<["array", { type: Container<["mapper", { mappings: Record<string, string> }]> }]>;
+type Protocol = { play: { toClient: { types: { packet_entity_update_attributes: Attributes } } } };
+
+function attributes(version: string, protocol: unknown): Named[] {
+	const [, fields] = (protocol as Protocol).play.toClient.types.packet_entity_update_attributes;
+	const [, { type: [, items] }] = fields.find((f) => f.name === "properties")!.type;
+	const [, { mappings }] = items.find((f) => f.name === "key")!.type;
+	const owned = compareVersions(version, "1.21.1") <= 0;
+	return Object.entries(mappings).map(([id, name]) => ({ id: Number(id), name: owned ? name : name.replace(ATTRIBUTE_OWNERS, "") }));
+}
+
 export async function importLists(
 	source: Source,
 	paths: Record<string, Record<string, string>>,
@@ -216,9 +231,12 @@ export async function importLists(
 	for (const version of versions) {
 		const data = new Map<string, Named[]>();
 		for (const { kind } of LISTS.filter((l) => listed(l, version))) {
-			const file = kind === "objects" ? "entities" : kind;
+			const file = { objects: "entities", attributes: "protocol" }[kind] ?? kind;
 			const folder = paths[version]?.[file];
-			if (folder) data.set(kind, await source.json(`${folder}/${file}.json`) as Named[]);
+			if (!folder) continue;
+			const path = `${folder}/${file}.json`;
+			if (kind === "attributes") data.set(kind, attributes(version, JSON.parse(await source.rawText(path) ?? "")));
+			else data.set(kind, await source.json(path) as Named[]);
 		}
 		writeLists(dir, version, ({ kind }) => data.has(kind) ? fromData(version, kind, data.get(kind)!, data.get("blocks") ?? [], canonical) : undefined);
 		const login = paths[version]?.loginPacket;

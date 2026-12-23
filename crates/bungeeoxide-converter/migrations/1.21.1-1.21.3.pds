@@ -44,13 +44,6 @@ updated(SlotComponent) {
 		removed(secondsToEat, down: custom(tricky_food_seconds_down_1_21_1));
 		removed(usingConvertsTo, down: custom(tricky_food_remainder_down_1_21_1));
 	};
-	updated(attribute_modifiers) {
-		updated(attributes) {
-			updated(items) {
-				converted(typeId, up: custom(tricky_attribute_type_1_21_3), down: custom(tricky_attribute_type_down_1_21_1));
-			};
-		};
-	};
 	updated(tool) {
 		updated(rules) {
 			updated(items) {
@@ -155,25 +148,6 @@ namespace(play) {
 
 		updated(packet_craft_progress_bar) {
 			converted(windowId);
-		};
-
-		updated(packet_entity_update_attributes) {
-			updated(properties) {
-				updated(items) {
-					updated(key) {
-						renamed(generic_burning_time, to: burning_time);
-						renamed(generic_explosion_knockback_resistance, to: explosion_knockback_resistance);
-						renamed(player_mining_efficiency, to: mining_efficiency);
-						renamed(generic_movement_efficiency, to: movement_efficiency);
-						renamed(generic_oxygen_bonus, to: oxygen_bonus);
-						renamed(player_sneaking_speed, to: sneaking_speed);
-						renamed(player_submerged_mining_speed, to: submerged_mining_speed);
-						renamed(player_sweeping_damage_ratio, to: sweeping_damage_ratio);
-						renamed(generic_water_movement_efficiency, to: water_movement_efficiency);
-						added(tempt_range, down: drop);
-					};
-				};
-			};
 		};
 
 		updated(packet_open_horse_window) {
@@ -413,6 +387,10 @@ registry(sound_event) {
 	added("ui.hud.bubble_pop", down: "block.bubble_column.bubble_pop");
 	removed("entity.goat.screaming.horn_break", up: "entity.goat.horn_break");
 	removed("item.goat_horn.play", up: "item.goat_horn.sound.0");
+};
+
+registry(attribute) {
+	added(tempt_range, down: drop);
 };
 
 registry(block) {

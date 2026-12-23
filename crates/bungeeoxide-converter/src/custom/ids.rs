@@ -7,6 +7,7 @@ pub(crate) use crate::generated::convert::v1_13::block_state::BlockState;
 pub(crate) use crate::generated::convert::v1_13_2::item_id::ItemId;
 pub(crate) use crate::generated::convert::v1_14::entity_type::EntityType;
 pub(crate) use crate::generated::convert::v1_18_2::effect_id::EffectId;
+pub(crate) use crate::generated::convert::v1_20_5::attribute_id::AttributeId;
 pub(crate) use crate::generated::convert::v1_20_5::potion_id::PotionId;
 
 pub(super) fn packed_block(block: LegacyBlock) -> u32 {

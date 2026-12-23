@@ -18,7 +18,6 @@ updated(SlotComponent) {
 		updated(attributes) {
 			updated(items) {
 				removed(uuid, down: custom(tricky_attribute_uuid_down_1_20_5));
-				converted(typeId, up: custom(tricky_attribute_type_1_21_1), down: custom(tricky_attribute_type_down_1_20_5));
 				converted(name, up: custom(tricky_attribute_name_1_21_1), down: custom(tricky_attribute_name_down_1_20_5));
 			};
 		};
@@ -76,17 +75,6 @@ namespace(play) {
 		updated(packet_entity_update_attributes) {
 			updated(properties) {
 				updated(items) {
-					updated(key) {
-						added(generic_burning_time, down: drop);
-						added(generic_explosion_knockback_resistance, down: drop);
-						added(generic_movement_efficiency, down: drop);
-						added(generic_oxygen_bonus, down: drop);
-						added(generic_water_movement_efficiency, down: drop);
-						added(player_mining_efficiency, down: drop);
-						added(player_sneaking_speed, down: drop);
-						added(player_submerged_mining_speed, down: drop);
-						added(player_sweeping_damage_ratio, down: drop);
-					};
 					updated(modifiers) {
 						updated(items) {
 							updated(uuid, up: custom(tricky_modifier_id_1_21_1), down: custom(tricky_modifier_uuid_down_1_20_5));
@@ -167,4 +155,16 @@ registry(sound_event) {
 	added("music_disc.precipice", down: "music_disc.ward");
 	renamed("block.trial_spawner.ambient_charged", to: "block.trial_spawner.ambient_ominous");
 	renamed("block.trial_spawner.charge_activate", to: "block.trial_spawner.ominous_activate");
+};
+
+registry(attribute) {
+	added(burning_time, down: drop);
+	added(explosion_knockback_resistance, down: drop);
+	added(mining_efficiency, down: drop);
+	added(movement_efficiency, down: drop);
+	added(oxygen_bonus, down: drop);
+	added(sneaking_speed, down: drop);
+	added(submerged_mining_speed, down: drop);
+	added(sweeping_damage_ratio, down: drop);
+	added(water_movement_efficiency, down: drop);
 };

@@ -211,6 +211,7 @@ pub mod view;
 
 pub use self::armor_trim_material::Ty as ArmorTrimMaterial;
 pub use self::armor_trim_pattern::Ty as ArmorTrimPattern;
+pub use self::attribute_id::Ty as AttributeId;
 pub use self::banner_pattern::Ty as BannerPattern;
 pub use self::banner_pattern_layer::Ty as BannerPatternLayer;
 pub use self::block_id::Ty as BlockId;
@@ -472,6 +473,7 @@ pub use ::bungeeoxide_minecraft_v1_19_4::vec3f;
 pub use ::bungeeoxide_minecraft_v1_19_4::vec3f64;
 pub use ::bungeeoxide_minecraft_v1_19_4::vec4f;
 pub use ::bungeeoxide_minecraft_v1_20_2::chunk_block_entity;
+pub use ::bungeeoxide_minecraft_v1_20_5::attribute_id;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer;
 pub use ::bungeeoxide_minecraft_v1_20_5::entity_metadata_painting_variant;

@@ -1,6 +1,6 @@
 use super::common::{decode, effect_name};
 use super::text;
-use crate::custom::ids::{EffectId, ItemId, PotionId};
+use crate::custom::ids::{AttributeId, EffectId, ItemId, PotionId};
 use crate::generated::convert::{RegistryKey, Version};
 use crate::generated::convert::{v1_20_2 as legacy, v1_20_5 as new};
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
@@ -23,31 +23,6 @@ const HIDE_ADDITIONAL: i32 = 32;
 const HIDE_DYE: i32 = 64;
 const HIDE_TRIM: i32 = 128;
 const BACKUP: &str = "pds2:components";
-
-pub const ATTRIBUTES: &[&str] = &[
-	"generic.armor",
-	"generic.armor_toughness",
-	"generic.attack_damage",
-	"generic.attack_knockback",
-	"generic.attack_speed",
-	"player.block_break_speed",
-	"player.block_interaction_range",
-	"player.entity_interaction_range",
-	"generic.fall_damage_multiplier",
-	"generic.flying_speed",
-	"generic.follow_range",
-	"generic.gravity",
-	"generic.jump_strength",
-	"generic.knockback_resistance",
-	"generic.luck",
-	"generic.max_absorption",
-	"generic.max_health",
-	"generic.movement_speed",
-	"generic.safe_fall_distance",
-	"generic.scale",
-	"zombie.spawn_reinforcements",
-	"generic.step_height",
-];
 
 const PATTERNS: &[(&str, &str)] = &[
 	("b", "base"),
@@ -345,6 +320,16 @@ fn predicates(c: &[Entry], key: &str, show: bool) -> Option<new::slot_component_
 	})
 }
 
+pub fn attribute(name: &str) -> Option<AttributeId> {
+	let name = match strip(name) {
+		"horse.jump_strength" => "generic.jump_strength",
+		name => name,
+	};
+	RegistryKey::Attribute
+		.wire_id(NEW, name)
+		.map(|id| AttributeId(id as i32))
+}
+
 fn attributes(c: &[Entry], show: bool) -> Option<new::slot_component_attribute_modifiers::Ty> {
 	let list = c
 		.field("AttributeModifiers")
@@ -357,13 +342,7 @@ fn attributes(c: &[Entry], show: bool) -> Option<new::slot_component_attribute_m
 		list.iter()
 			.filter_map(|a| {
 				let a = a.as_compound()?;
-				let name = strip(a.field("AttributeName").and_then(Payload::as_str)?);
-				let name = if name == "horse.jump_strength" {
-					"generic.jump_strength"
-				} else {
-					name
-				};
-				let type_id = ATTRIBUTES.iter().position(|n| *n == name)? as i32;
+				let type_id = attribute(a.field("AttributeName").and_then(Payload::as_str)?)?;
 				let uuid = match a.field("UUID") {
 					Some(id @ Payload::IntArray(_)) => id.as_uuid()?,
 					_ => {

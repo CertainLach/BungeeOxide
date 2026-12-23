@@ -11,7 +11,6 @@ updated(SlotComponent) {
 	updated(attribute_modifiers) {
 		updated(items) {
 			added(display, up: custom(late_attribute_display_up_1_21_6));
-			converted(typeId, up: match(bool(./typeId >= 8)) { true => ./typeId + 1; false => ./typeId; }, down: custom(late_attribute_down_1_21_5));
 		};
 	};
 	updated(equippable) {
@@ -131,18 +130,6 @@ namespace(play) {
 								updated(description, up: self, down: custom(late_undialog_down_1_21_5));
 							};
 						};
-					};
-				};
-			};
-		};
-
-		updated(packet_entity_update_attributes) {
-			updated(properties) {
-				updated(items) {
-					updated(key) {
-						added(camera_distance, down: drop);
-						added(waypoint_receive_range, down: drop);
-						added(waypoint_transmit_range, down: drop);
 					};
 				};
 			};
@@ -277,6 +264,12 @@ registry(sound_event) {
 	removed("entity.puffer_fish.ambient", up: "entity.puffer_fish.flop");
 	renamed("entity.leash_knot.break", to: "item.lead.untied");
 	renamed("entity.leash_knot.place", to: "item.lead.tied");
+};
+
+registry(attribute) {
+	added(camera_distance, down: drop);
+	added(waypoint_receive_range, down: drop);
+	added(waypoint_transmit_range, down: drop);
 };
 
 registry(block) {

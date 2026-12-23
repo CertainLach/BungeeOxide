@@ -83,6 +83,13 @@ def(PotionId) {
 }
 => varint;
 
+def(AttributeId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ArmorTrimMaterial) => container {
 	field(assetBase) => string;
 
@@ -615,7 +622,7 @@ def(SlotComponent) => union(Tag: varint) {
 	variant(can_break, match: 12) => array(Count: varint) => ItemBlockPredicate;
 
 	variant(attribute_modifiers, match: 13) => array(Count: varint) => container {
-		field(typeId) => varint;
+		field(typeId) => AttributeId;
 
 		field(name) => string;
 
@@ -2957,73 +2964,7 @@ namespace(play) {
 			field(entityId) => varint;
 
 			field(properties) => array(Count: varint) => container {
-				field(key) => union(Tag: varint) {
-					variant(generic_armor, match: 0);
-
-					variant(generic_armor_toughness, match: 1);
-
-					variant(generic_fall_damage_multiplier, match: 10);
-
-					variant(generic_flying_speed, match: 11);
-
-					variant(generic_follow_range, match: 12);
-
-					variant(generic_gravity, match: 13);
-
-					variant(generic_jump_strength, match: 14);
-
-					variant(generic_knockback_resistance, match: 15);
-
-					variant(generic_luck, match: 16);
-
-					variant(generic_max_absorption, match: 17);
-
-					variant(generic_max_health, match: 18);
-
-					variant(mining_efficiency, match: 19);
-
-					variant(generic_attack_damage, match: 2);
-
-					variant(movement_efficiency, match: 20);
-
-					variant(generic_movement_speed, match: 21);
-
-					variant(oxygen_bonus, match: 22);
-
-					variant(generic_safe_fall_distance, match: 23);
-
-					variant(generic_scale, match: 24);
-
-					variant(sneaking_speed, match: 25);
-
-					variant(zombie_spawn_reinforcements, match: 26);
-
-					variant(generic_step_height, match: 27);
-
-					variant(submerged_mining_speed, match: 28);
-
-					variant(sweeping_damage_ratio, match: 29);
-
-					variant(generic_attack_knockback, match: 3);
-
-					variant(tempt_range, match: 30);
-
-					variant(water_movement_efficiency, match: 31);
-
-					variant(generic_attack_speed, match: 4);
-
-					variant(player_block_break_speed, match: 5);
-
-					variant(player_block_interaction_range, match: 6);
-
-					variant(burning_time, match: 7);
-
-					variant(explosion_knockback_resistance, match: 8);
-
-					variant(player_entity_interaction_range, match: 9);
-
-					default;
-				};
+				field(key) => AttributeId;
 
 				field(value) => f64;
 

@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentAttributeModifiersAttributesValue {
-	pub type_id: ::bungeeoxide_minecraft_root::Varint,
+	pub type_id: super::AttributeId,
 	pub uuid: ::bungeeoxide_minecraft_root::Uuid,
 	pub name: String,
 	pub value: ::bungeeoxide_minecraft_root::F64,
@@ -13,7 +13,7 @@ pub struct SlotComponentAttributeModifiersAttributesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.type_id, output)?;
+	super::attribute_id::serialize_bytes(&_0.type_id, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.value, output)?;
@@ -30,7 +30,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_typeId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_typeId = super::attribute_id::deserialize_bytes(input)?;
 	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	let f_value = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
@@ -50,7 +50,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.type_id)
+	super::attribute_id::size_of_bytes(&_0.type_id)
 		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
 		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
 		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.value)

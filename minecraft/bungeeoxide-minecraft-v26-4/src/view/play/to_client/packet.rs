@@ -139,7 +139,7 @@ pub enum Packet<'i> {
 	StepTick(::bungeeoxide_minecraft_root::Varint),
 	Transfer(super::super::super::PacketCommonTransfer<'i>),
 	Advancements(super::PacketAdvancements<'i>),
-	EntityUpdateAttributes(::bungeeoxide_minecraft_v26_2::view::play::to_client::PacketEntityUpdateAttributes<'i>),
+	EntityUpdateAttributes(::bungeeoxide_minecraft_v1_21_1::view::play::to_client::PacketEntityUpdateAttributes<'i>),
 	EntityEffect(::bungeeoxide_minecraft_v1_20_5::play::to_client::PacketEntityEffect),
 	DeclareRecipes(super::PacketDeclareRecipes<'i>),
 	Tags(::bungeeoxide_minecraft_v1_17::view::play::to_client::PacketTagsValueArrayInlineVarint<'i>),
@@ -860,7 +860,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::Packet) -> 
 			Ty::Advancements(super::packet_advancements::view(__v))
 		}
 		super::super::super::super::play::to_client::Packet::EntityUpdateAttributes(__v) => {
-			Ty::EntityUpdateAttributes(::bungeeoxide_minecraft_v26_2::view::play::to_client::packet_entity_update_attributes::view(__v))
+			Ty::EntityUpdateAttributes(::bungeeoxide_minecraft_v1_21_1::view::play::to_client::packet_entity_update_attributes::view(__v))
 		}
 		super::super::super::super::play::to_client::Packet::EntityEffect(__v) => {
 			Ty::EntityEffect(::core::clone::Clone::clone(__v))
@@ -1301,7 +1301,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 			Ty::Advancements(super::packet_advancements::into_view(__v))
 		}
 		super::super::super::super::play::to_client::Packet::EntityUpdateAttributes(__v) => {
-			Ty::EntityUpdateAttributes(::bungeeoxide_minecraft_v26_2::view::play::to_client::packet_entity_update_attributes::view(__v))
+			Ty::EntityUpdateAttributes(::bungeeoxide_minecraft_v1_21_1::view::play::to_client::packet_entity_update_attributes::view(__v))
 		}
 		super::super::super::super::play::to_client::Packet::EntityEffect(__v) => {
 			Ty::EntityEffect(::core::clone::Clone::clone(__v))
@@ -1691,7 +1691,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		}
 		Ty::Advancements(__v) => super::packet_advancements::serialize_bytes(__v, output),
 		Ty::EntityUpdateAttributes(__v) => {
-			::bungeeoxide_minecraft_v26_2::view::play::to_client::packet_entity_update_attributes::serialize_bytes(__v, output)
+			::bungeeoxide_minecraft_v1_21_1::view::play::to_client::packet_entity_update_attributes::serialize_bytes(__v, output)
 		}
 		Ty::EntityEffect(__v) => {
 			::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect::serialize_bytes(__v, output)
@@ -2279,7 +2279,7 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			Ok(Ty::Advancements(plain(super::packet_advancements::deserialize_bytes)(input)?))
 		}
 		135_i32 => Ok(Ty::EntityUpdateAttributes(
-			plain(::bungeeoxide_minecraft_v26_2::view::play::to_client::packet_entity_update_attributes::deserialize_bytes)(
+			plain(::bungeeoxide_minecraft_v1_21_1::view::play::to_client::packet_entity_update_attributes::deserialize_bytes)(
 				input,
 			)?,
 		)),
@@ -2669,7 +2669,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 			Ty::Transfer(__v) => super::super::super::packet_common_transfer::size_of_bytes(__v),
 			Ty::Advancements(__v) => super::packet_advancements::size_of_bytes(__v),
 			Ty::EntityUpdateAttributes(__v) => {
-				::bungeeoxide_minecraft_v26_2::view::play::to_client::packet_entity_update_attributes::size_of_bytes(__v)
+				::bungeeoxide_minecraft_v1_21_1::view::play::to_client::packet_entity_update_attributes::size_of_bytes(__v)
 			}
 			Ty::EntityEffect(__v) => {
 				::bungeeoxide_minecraft_v1_20_5::play::to_client::packet_entity_effect::size_of_bytes(__v)

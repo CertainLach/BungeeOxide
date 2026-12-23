@@ -6859,6 +6859,31 @@ registry(enchantment) => [
 	vanishing_curse,
 ];
 
+registry(attribute) => [
+	armor,
+	armor_toughness,
+	attack_damage,
+	attack_knockback,
+	attack_speed,
+	block_break_speed,
+	block_interaction_range,
+	entity_interaction_range,
+	fall_damage_multiplier,
+	flying_speed,
+	follow_range,
+	gravity,
+	jump_strength,
+	knockback_resistance,
+	luck,
+	max_absorption,
+	max_health,
+	movement_speed,
+	safe_fall_distance,
+	scale,
+	spawn_reinforcements,
+	step_height,
+];
+
 registry("worldgen/biome") => (
 	badlands: (
 		effects: (
@@ -11537,4 +11562,29 @@ registry(entity_type, data: true) => (
 			"biting",
 		],
 	),
+);
+
+registry(attribute, data: true) => (
+	armor: (name: "generic.armor"),
+	armor_toughness: (name: "generic.armor_toughness"),
+	attack_damage: (name: "generic.attack_damage"),
+	attack_knockback: (name: "generic.attack_knockback"),
+	attack_speed: (name: "generic.attack_speed"),
+	block_break_speed: (name: "player.block_break_speed"),
+	block_interaction_range: (name: "player.block_interaction_range"),
+	entity_interaction_range: (name: "player.entity_interaction_range"),
+	fall_damage_multiplier: (name: "generic.fall_damage_multiplier"),
+	flying_speed: (name: "generic.flying_speed"),
+	follow_range: (name: "generic.follow_range"),
+	gravity: (name: "generic.gravity"),
+	jump_strength: (name: "generic.jump_strength"),
+	knockback_resistance: (name: "generic.knockback_resistance"),
+	luck: (name: "generic.luck"),
+	max_absorption: (name: "generic.max_absorption"),
+	max_health: (name: "generic.max_health"),
+	movement_speed: (name: "generic.movement_speed"),
+	safe_fall_distance: (name: "generic.safe_fall_distance"),
+	scale: (name: "generic.scale"),
+	spawn_reinforcements: (name: "zombie.spawn_reinforcements"),
+	step_height: (name: "generic.step_height"),
 );

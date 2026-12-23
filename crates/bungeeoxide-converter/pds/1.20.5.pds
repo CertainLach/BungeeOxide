@@ -94,6 +94,13 @@ def(PotionId) {
 
 def(GridSize) => assert(assertion: ./$value <= 10) => varint;
 
+def(AttributeId) {
+	derive(Copy, Eq, Hash);
+
+	nominal;
+}
+=> varint;
+
 def(ArmorTrimMaterial) => container {
 	field(assetName) => string;
 
@@ -557,7 +564,7 @@ def(SlotComponent) => union(Tag: varint) {
 
 	variant(attribute_modifiers, match: 12) => container {
 		field(attributes) => array(Count: varint) => container {
-			field(typeId) => varint;
+			field(typeId) => AttributeId;
 
 			field(uuid) => UUID;
 
@@ -2525,53 +2532,7 @@ namespace(play) {
 			field(entityId) => varint;
 
 			field(properties) => array(Count: varint) => container {
-				field(key) => union(Tag: varint) {
-					variant(generic_armor, match: 0);
-
-					variant(generic_armor_toughness, match: 1);
-
-					variant(generic_follow_range, match: 10);
-
-					variant(generic_gravity, match: 11);
-
-					variant(generic_jump_strength, match: 12);
-
-					variant(generic_knockback_resistance, match: 13);
-
-					variant(generic_luck, match: 14);
-
-					variant(generic_max_absorption, match: 15);
-
-					variant(generic_max_health, match: 16);
-
-					variant(generic_movement_speed, match: 17);
-
-					variant(generic_safe_fall_distance, match: 18);
-
-					variant(generic_scale, match: 19);
-
-					variant(generic_attack_damage, match: 2);
-
-					variant(zombie_spawn_reinforcements, match: 20);
-
-					variant(generic_step_height, match: 21);
-
-					variant(generic_attack_knockback, match: 3);
-
-					variant(generic_attack_speed, match: 4);
-
-					variant(player_block_break_speed, match: 5);
-
-					variant(player_block_interaction_range, match: 6);
-
-					variant(player_entity_interaction_range, match: 7);
-
-					variant(generic_fall_damage_multiplier, match: 8);
-
-					variant(generic_flying_speed, match: 9);
-
-					default;
-				};
+				field(key) => AttributeId;
 
 				field(value) => f64;
 

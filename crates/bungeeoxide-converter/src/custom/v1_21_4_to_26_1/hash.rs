@@ -127,41 +127,6 @@ impl Keys<'_> {
 	}
 }
 
-const ATTRIBUTES: &[&str] = &[
-	"armor",
-	"armor_toughness",
-	"attack_damage",
-	"attack_knockback",
-	"attack_speed",
-	"block_break_speed",
-	"block_interaction_range",
-	"burning_time",
-	"explosion_knockback_resistance",
-	"entity_interaction_range",
-	"fall_damage_multiplier",
-	"flying_speed",
-	"follow_range",
-	"gravity",
-	"jump_strength",
-	"knockback_resistance",
-	"luck",
-	"max_absorption",
-	"max_health",
-	"mining_efficiency",
-	"movement_efficiency",
-	"movement_speed",
-	"oxygen_bonus",
-	"safe_fall_distance",
-	"scale",
-	"sneaking_speed",
-	"spawn_reinforcements",
-	"step_height",
-	"submerged_mining_speed",
-	"sweeping_damage_ratio",
-	"tempt_range",
-	"water_movement_efficiency",
-];
-
 const DYES: &[&str] = &[
 	"white",
 	"orange",
@@ -557,10 +522,7 @@ fn component(c: &b::slot_component::Ty, keys: &Keys) -> Option<H> {
 				S::Default(_) => return None,
 			};
 			Some(map(vec![
-				(
-					"type",
-					Some(key(ATTRIBUTES.get(usize::try_from(x.type_id).ok()?)?)),
-				),
+				("type", Some(name(RegistryKey::Attribute, x.type_id.0)?)),
 				("id", Some(key(&x.name))),
 				("amount", Some(H::Double(x.value))),
 				("operation", Some(str(operation))),

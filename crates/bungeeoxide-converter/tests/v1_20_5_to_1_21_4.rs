@@ -6,10 +6,16 @@ use bungeeoxide_converter::generated::convert::v1_13::block_state::BlockState;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
 use bungeeoxide_converter::generated::convert::v1_18_2::effect_id::EffectId;
+use bungeeoxide_converter::generated::convert::v1_20_5::attribute_id::AttributeId;
 use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_20_5 as a, v1_21_4 as d,
 };
 use bungeeoxide_converter::pds::{Input, Output};
+
+fn attribute(name: &str) -> AttributeId {
+	let id = RegistryKey::Attribute.id_of(Version::V1_20_5, name);
+	AttributeId(id.unwrap())
+}
 
 fn run<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
 	root: Root,
@@ -485,7 +491,7 @@ fn update_attributes_get_modifier_ids() {
 		&P::EntityUpdateAttributes(a::play_to_client_packet_entity_update_attributes::Ty {
 			entity_id: 1,
 			properties: vec![a::play_to_client_packet_entity_update_attributes_properties_items::Ty {
-				key: a::play_to_client_packet_entity_update_attributes_properties_items_key::Ty::GenericMovementSpeed,
+				key: attribute("movement_speed"),
 				value: 0.1,
 				modifiers: vec![a::play_to_client_packet_entity_update_attributes_properties_items_modifiers_items::Ty {
 					uuid: 0x662a6b8dda3e4c1c_881396ea6097278d,
@@ -780,7 +786,7 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			}),
 			a::slot_component::Ty::AttributeModifiers(a::slot_component_attribute_modifiers::Ty {
 				attributes: vec![a::slot_component_attribute_modifiers_attributes_items::Ty {
-					type_id: 2,
+					type_id: attribute("attack_damage"),
 					uuid: 0xcb3f55d3645c4f38_a4979c13a33db5cf,
 					name: "Weapon modifier".to_owned(),
 					value: 7.0,
@@ -859,7 +865,13 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			z: 0.5,
 			yaw: 0.0,
 			pitch: 0.0,
-			flags: a::play_to_client_position_update_relatives::Ty { x: false, y: false, z: false, yaw: false, pitch: false },
+			flags: a::play_to_client_position_update_relatives::Ty {
+				x: false,
+				y: false,
+				z: false,
+				yaw: false,
+				pitch: false,
+			},
 			teleport_id: 1,
 		}),
 		P::MapChunk(a::play_to_client_packet_map_chunk::Ty {
@@ -867,7 +879,12 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			z: 0,
 			heightmaps: tag(vec![]),
 			chunk_data: chunk,
-			block_entities: vec![a::chunk_block_entity::Ty { anon: a::chunk_block_entity_anon::Ty { x: 1, z: 1 }, y: 0, r#type: 7, nbt_data: None }],
+			block_entities: vec![a::chunk_block_entity::Ty {
+				anon: a::chunk_block_entity_anon::Ty { x: 1, z: 1 },
+				y: 0,
+				r#type: 7,
+				nbt_data: None,
+			}],
 			sky_light_mask: vec![],
 			block_light_mask: vec![],
 			empty_sky_light_mask: vec![],
@@ -875,25 +892,50 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			sky_light: vec![],
 			block_light: vec![],
 		}),
-		P::BlockChange(a::play_to_client_packet_block_change::Ty { location: pos(1, 70, 1), r#type: BlockState(state(Version::V1_20_5, "minecraft:oak_stairs[facing=east,half=top,shape=straight,waterlogged=true]")) }),
+		P::BlockChange(a::play_to_client_packet_block_change::Ty {
+			location: pos(1, 70, 1),
+			r#type: BlockState(state(
+				Version::V1_20_5,
+				"minecraft:oak_stairs[facing=east,half=top,shape=straight,waterlogged=true]",
+			)),
+		}),
 		P::MultiBlockChange(a::play_to_client_packet_multi_block_change::Ty {
-			chunk_coordinates: a::play_to_client_packet_multi_block_change_chunk_coordinates::Ty { x: 0, z: 0, y: 4 },
+			chunk_coordinates: a::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
+				x: 0,
+				z: 0,
+				y: 4,
+			},
 			records: vec![(stone << 12) | 0x123],
 		}),
 		spawn(10, "boat", 0),
-		spawn(11, "falling_block", state(Version::V1_20_5, "minecraft:sand")),
+		spawn(
+			11,
+			"falling_block",
+			state(Version::V1_20_5, "minecraft:sand"),
+		),
 		spawn(12, "zombie", 0),
 		P::EntityMetadata(a::play_to_client_packet_entity_metadata::Ty {
 			entity_id: 10,
-			metadata: vec![entry(11, a::entity_metadata_entry_value::Ty::Int(0)), entry(12, a::entity_metadata_entry_value::Ty::Boolean(false))],
+			metadata: vec![
+				entry(11, a::entity_metadata_entry_value::Ty::Int(0)),
+				entry(12, a::entity_metadata_entry_value::Ty::Boolean(false)),
+			],
 		}),
 		P::EntityMetadata(a::play_to_client_packet_entity_metadata::Ty {
 			entity_id: 12,
-			metadata: vec![entry(0, a::entity_metadata_entry_value::Ty::Byte(0)), entry(9, a::entity_metadata_entry_value::Ty::Float(20.0))],
+			metadata: vec![
+				entry(0, a::entity_metadata_entry_value::Ty::Byte(0)),
+				entry(9, a::entity_metadata_entry_value::Ty::Float(20.0)),
+			],
 		}),
 		P::EntityEquipment(a::play_to_client_packet_entity_equipment::Ty {
 			entity_id: 12,
-			equipments: vec![a::play_to_client_packet_entity_equipment_equipments_items::Ty { slot: 0, item: sword.clone() }],
+			equipments: vec![
+				a::play_to_client_packet_entity_equipment_equipments_items::Ty {
+					slot: 0,
+					item: sword.clone(),
+				},
+			],
 		}),
 		P::WindowItems(a::play_to_client_packet_window_items::Ty {
 			window_id: 0,
@@ -901,17 +943,42 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			items: vec![sword.clone(), a::slot::Ty::V0, item_a("apple", vec![])],
 			carried_item: a::slot::Ty::V0,
 		}),
-		P::SetSlot(a::play_to_client_packet_set_slot::Ty { window_id: 255, state_id: 2, slot: -1, item: item_a("stone", vec![]) }),
-		particles(a::particle::Ty::Dust(a::particle_dust::Ty { red: 1.0, green: 0.0, blue: 0.0, scale: 1.0 })),
+		P::SetSlot(a::play_to_client_packet_set_slot::Ty {
+			window_id: 255,
+			state_id: 2,
+			slot: -1,
+			item: item_a("stone", vec![]),
+		}),
+		particles(a::particle::Ty::Dust(a::particle_dust::Ty {
+			red: 1.0,
+			green: 0.0,
+			blue: 0.0,
+			scale: 1.0,
+		})),
 		particles(a::particle::Ty::Block(BlockState(stone))),
 		particles(a::particle::Ty::Item(sword)),
-		P::SoundEffect(a::play_to_client_packet_sound_effect::Ty { sound: sound.clone(), sound_category: a::sound_source::Ty::Block, x: 0, y: 560, z: 0, volume: 1.0, pitch: 1.0, seed: 1 }),
+		P::SoundEffect(a::play_to_client_packet_sound_effect::Ty {
+			sound: sound.clone(),
+			sound_category: a::sound_source::Ty::Block,
+			x: 0,
+			y: 560,
+			z: 0,
+			volume: 1.0,
+			pitch: 1.0,
+			seed: 1,
+		}),
 		P::Explosion(a::play_to_client_packet_explosion::Ty {
 			x: 0.0,
 			y: 70.0,
 			z: 0.0,
 			radius: 4.0,
-			affected_block_offsets: vec![a::play_to_client_packet_explosion_affected_block_offsets_items::Ty { x: 1, y: 0, z: -1 }],
+			affected_block_offsets: vec![
+				a::play_to_client_packet_explosion_affected_block_offsets_items::Ty {
+					x: 1,
+					y: 0,
+					z: -1,
+				},
+			],
 			player_motion_x: 0.1,
 			player_motion_y: 0.2,
 			player_motion_z: 0.0,
@@ -920,21 +987,54 @@ fn sample_packets() -> Vec<a::play_to_client_packet::Ty> {
 			large_explosion_particle: a::particle::Ty::ExplosionEmitter,
 			sound,
 		}),
-		P::UpdateTime(a::play_to_client_packet_update_time::Ty { age: 100, time: -6000 }),
+		P::UpdateTime(a::play_to_client_packet_update_time::Ty {
+			age: 100,
+			time: -6000,
+		}),
 		P::EntityUpdateAttributes(a::play_to_client_packet_entity_update_attributes::Ty {
 			entity_id: 12,
-			properties: vec![a::play_to_client_packet_entity_update_attributes_properties_items::Ty {
-				key: a::play_to_client_packet_entity_update_attributes_properties_items_key::Ty::GenericMaxHealth,
-				value: 20.0,
-				modifiers: vec![],
-			}],
+			properties: vec![
+				a::play_to_client_packet_entity_update_attributes_properties_items::Ty {
+					key: attribute("max_health"),
+					value: 20.0,
+					modifiers: vec![],
+				},
+			],
 		}),
-		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty { item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, "ender_pearl")), cooldown_ticks: 20 }),
-		P::EntityTeleport(a::play_to_client_packet_entity_teleport::Ty { entity_id: 12, x: 1.0, y: 70.0, z: 1.0, yaw: 32, pitch: 0, on_ground: true }),
-		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 2001, location: pos(0, 70, 0), data: stone, global: false }),
-		P::WorldEvent(a::play_to_client_packet_world_event::Ty { effect_id: 1010, location: pos(0, 70, 0), data: id(Version::V1_20_5, RegistryKey::Item, "music_disc_cat"), global: false }),
-		P::TileEntityData(a::play_to_client_packet_tile_entity_data::Ty { location: pos(1, 0, 1), action: 7, nbt_data: Some(tag(vec![])) }),
-		P::SetPassengers(a::play_to_client_packet_set_passengers::Ty { entity_id: 10, passengers: vec![12] }),
+		P::SetCooldown(a::play_to_client_packet_set_cooldown::Ty {
+			item_id: ItemId(id(Version::V1_20_5, RegistryKey::Item, "ender_pearl")),
+			cooldown_ticks: 20,
+		}),
+		P::EntityTeleport(a::play_to_client_packet_entity_teleport::Ty {
+			entity_id: 12,
+			x: 1.0,
+			y: 70.0,
+			z: 1.0,
+			yaw: 32,
+			pitch: 0,
+			on_ground: true,
+		}),
+		P::WorldEvent(a::play_to_client_packet_world_event::Ty {
+			effect_id: 2001,
+			location: pos(0, 70, 0),
+			data: stone,
+			global: false,
+		}),
+		P::WorldEvent(a::play_to_client_packet_world_event::Ty {
+			effect_id: 1010,
+			location: pos(0, 70, 0),
+			data: id(Version::V1_20_5, RegistryKey::Item, "music_disc_cat"),
+			global: false,
+		}),
+		P::TileEntityData(a::play_to_client_packet_tile_entity_data::Ty {
+			location: pos(1, 0, 1),
+			action: 7,
+			nbt_data: Some(tag(vec![])),
+		}),
+		P::SetPassengers(a::play_to_client_packet_set_passengers::Ty {
+			entity_id: 10,
+			passengers: vec![12],
+		}),
 		P::EntityDestroy(vec![10, 11]),
 	]
 }

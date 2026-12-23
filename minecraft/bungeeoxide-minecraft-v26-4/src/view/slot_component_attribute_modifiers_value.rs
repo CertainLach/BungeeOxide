@@ -4,7 +4,7 @@ use crate::pds::{Input, Output};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentAttributeModifiersValue<'i> {
-	pub type_id: ::bungeeoxide_minecraft_root::Varint,
+	pub type_id: ::bungeeoxide_minecraft_v1_20_5::AttributeId,
 	pub name: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 	pub value: ::bungeeoxide_minecraft_root::F64,
 	pub operation: super::super::SlotComponentAttributeModifiersValueOperation,
@@ -35,7 +35,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentAttributeModifiersVa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.type_id, output)?;
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.type_id, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::f64::serialize_bytes(&_0.value, output)?;
 	super::super::slot_component_attribute_modifiers_value_operation::serialize_bytes(
@@ -49,7 +49,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(13)?;
-	let f_typeId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_typeId = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
 	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	let f_value = ::bungeeoxide_minecraft_root::f64::deserialize_bytes(input)?;
 	let f_operation =
@@ -69,7 +69,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.type_id)
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.type_id)
 		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
 		+ ::bungeeoxide_minecraft_root::f64::size_of_bytes(&_0.value)
 		+ super::super::slot_component_attribute_modifiers_value_operation::size_of_bytes(&_0.operation)
