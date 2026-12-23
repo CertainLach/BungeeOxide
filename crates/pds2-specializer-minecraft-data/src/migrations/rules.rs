@@ -217,6 +217,7 @@ pub struct RegistryRules {
 	pub states: Vec<(Dir, EntryState, EntryState)>,
 	pub values: BTreeMap<(Dir, String), Vec<(String, String)>>,
 	pub variants: Vec<Variants>,
+	pub flattened: Vec<(String, Vec<(u16, u16)>, EntryState)>,
 }
 
 #[derive(Clone, Debug)]
@@ -311,6 +312,13 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 				to: substitute(op, dir.name(), &at)?,
 				name: entry.name,
 			});
+			continue;
+		}
+		if let ("renamed", Some(metadata)) = (kind, &entry.metadata) {
+			let at = format!("registry({name})/{kind}({entry})");
+			let metadata = metadata_ranges(metadata).with_context(|| at.clone())?;
+			let to = EntryState::parse(named(op, "to", &at)?).with_context(|| at.clone())?;
+			out.flattened.push((entry.name, metadata, to));
 			continue;
 		}
 		ensure!(

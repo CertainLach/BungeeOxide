@@ -22,6 +22,7 @@ pub struct RegistryData {
 	shapes: BTreeMap<u16, Shape>,
 	metadata: bool,
 	sent: bool,
+	data: bool,
 	contents: BTreeMap<u16, Nbt>,
 }
 
@@ -123,22 +124,30 @@ type Collected<'a> = Vec<(&'a [Ident], RegistryData)>;
 
 fn collect<'a>(uses: &[&'a DefinitionUse]) -> Result<Collected<'a>> {
 	let mut out: Collected = Vec::new();
+	let mut lonely = BTreeSet::new();
 	for u in uses {
 		let r: &RegistryData = u.data()?;
 		let same = out
 			.iter_mut()
 			.find(|(ns, o)| **ns == *u.namespace && o.name == r.name);
 		match same {
-			None => out.push((&u.namespace, r.clone())),
+			None => {
+				if r.data {
+					lonely.insert((&u.namespace, &r.name));
+				}
+				out.push((&u.namespace, r.clone()));
+			}
 			Some((_, o)) => {
-				let (list, contents) = match (o.sent, r.sent) {
+				let (list, contents) = match (o.sent || o.data, r.sent || r.data) {
 					(false, true) => (&*o, r),
 					(true, false) => (r, &*o),
 					_ => bail!("registry {} is given twice in {:?}", r.name, u.namespace),
 				};
+				lonely.remove(&(&u.namespace, &r.name));
 				let ids = index(list);
 				let mut merged = list.clone();
-				merged.sent = true;
+				merged.sent = contents.sent;
+				merged.data = contents.data;
 				for (id, value) in &contents.contents {
 					let name = &contents.entries[id];
 					let id = ids
@@ -147,13 +156,16 @@ fn collect<'a>(uses: &[&'a DefinitionUse]) -> Result<Collected<'a>> {
 					merged.contents.insert(*id, value.clone());
 				}
 				ensure!(
-					merged.contents.len() == merged.entries.len(),
+					merged.data || merged.contents.len() == merged.entries.len(),
 					"registry {}: entries of its list have no contents",
 					r.name
 				);
 				*o = merged;
 			}
 		}
+	}
+	if let Some((namespace, name)) = lonely.first() {
+		bail!("registry {name} of {namespace:?} has data, but no list");
 	}
 	Ok(out)
 }
@@ -402,6 +414,7 @@ impl RegistryData {
 			shapes,
 			metadata,
 			sent: false,
+			data: false,
 			contents: BTreeMap::new(),
 		};
 		ensure!(
@@ -412,14 +425,15 @@ impl RegistryData {
 		Ok(out)
 	}
 
-	fn with_contents(name: String, fields: &[(Ident, Value)]) -> Result<Self> {
+	fn with_contents(name: String, data: bool, fields: &[(Ident, Value)]) -> Result<Self> {
 		ensure!(fields.len() < NONE.into(), "too many entries");
 		let mut out = Self {
 			name,
 			entries: BTreeMap::new(),
 			shapes: BTreeMap::new(),
 			metadata: false,
-			sent: true,
+			sent: !data,
+			data,
 			contents: BTreeMap::new(),
 		};
 		for ((name, value), id) in fields.iter().zip(0..) {
@@ -465,16 +479,20 @@ impl Definition for Registries {
 			bail!("a registry needs a name");
 		};
 		let name = entry_name(name)?;
-		let metadata = match item.args.named_values().collect::<Vec<_>>().as_slice() {
-			[] => false,
-			[(key, value)] if key.as_str() == METADATA => entry_name(value)? == "true",
-			_ => bail!("registry {name} takes a name and `{METADATA}: true`"),
-		};
+		let (mut metadata, mut data) = (false, false);
+		for (key, value) in item.args.named_values() {
+			let flag = match key.as_str() {
+				METADATA => &mut metadata,
+				"data" => &mut data,
+				k => bail!("registry {name}: unknown argument `{k}`, expected {METADATA} or data"),
+			};
+			*flag = entry_name(value)? == "true";
+		}
 		ensure!(item.block.is_empty(), "registry {name} has no block");
 		let data = match chain.as_slice() {
-			[Value::List(values)] => RegistryData::parse(name.clone(), metadata, values),
+			[Value::List(values)] if !data => RegistryData::parse(name.clone(), metadata, values),
 			[Value::Record(fields)] if !metadata => {
-				RegistryData::with_contents(name.clone(), fields)
+				RegistryData::with_contents(name.clone(), data, fields)
 			}
 			_ => bail!("registry {name} needs `=> [entry, ...]` or `=> (entry: contents, ...)`"),
 		}
@@ -495,7 +513,7 @@ impl Definition for Registries {
 		let names = Names::of(&uses)?;
 		let shapes = Shapes::of(&uses);
 		let mut root = vec![names.module()?, shapes.module()];
-		if uses.iter().any(|(_, r)| r.sent) {
+		if uses.iter().any(|(_, r)| r.sent || r.data) {
 			root.push(nbt_module());
 		}
 		let mut out = vec![module(vec![], layout::paragraphs(root))];
@@ -505,7 +523,7 @@ impl Definition for Registries {
 		}
 		for (package, registries) in packages {
 			let mut statics = Vec::new();
-			if registries.iter().any(|r| r.sent) {
+			if registries.iter().any(|r| r.sent || r.data) {
 				let nbt = ctx.item_in(package, &[], &format!("{FILE}::Nbt"))?;
 				statics.push(quote!(use $nbt;));
 			}
@@ -518,7 +536,7 @@ impl Definition for Registries {
 					.map(|(namespace, _)| *namespace)
 					.expect("it is among them");
 				let ident = constant(&r.name);
-				if r.sent {
+				if r.sent || r.data {
 					let nbt = quote!(Nbt);
 					let mut entries = Vec::new();
 					for (id, value) in &r.contents {
@@ -544,7 +562,7 @@ impl Definition for Registries {
 						entries.push(quote!(($(*id), &$path)));
 					}
 					statics.push(quote! {
-						pub static $(&ident)_CONTENTS: &[(u16, &$nbt)] = $(layout::array_at("&[", entries, 1));
+						pub static $(&ident)_$(if r.sent { CONTENTS } else { DATA }): &[(u16, &$nbt)] = $(layout::array_at("&[", entries, 1));
 					});
 				}
 				let states = format!("{ident}_STATES");
@@ -1142,6 +1160,77 @@ impl Side<'_> {
 	}
 }
 
+fn flatten(
+	old: &RegistryData,
+	new: &RegistryData,
+	rules: &RegistryRules,
+	problems: &mut Vec<String>,
+) -> (Vec<rust::Tokens>, Vec<rust::Tokens>) {
+	let at = format!("registry({})", old.name);
+	let (from, to) = (index(old), index(new));
+	let firsts: BTreeMap<u16, usize> = new.states().map(|(id, first, _)| (id, first)).collect();
+	let mut pairs = Vec::new();
+	let (mut left, mut reached) = (BTreeSet::new(), BTreeSet::new());
+	for (name, ranges, target) in &rules.flattened {
+		let (Some(id), Some(target_id)) = (from.get(name.as_str()), to.get(target.name.as_str())) else {
+			let missing = match from.contains_key(name.as_str()) {
+				true => &target.name,
+				false => name,
+			};
+			problems.push(format!("{at}/renamed({name}): there is no {missing}"));
+			continue;
+		};
+		left.insert(name.as_str());
+		reached.insert(target.name.as_str());
+		let shape = new.shape(*target_id);
+		for (property, value) in &target.values {
+			if !shape.has(property, value) {
+				problems.push(format!("{at}: {target} has no {property}: {value}"));
+			}
+		}
+		let value = match new.shapes.is_empty() {
+			true => *target_id,
+			false => firsts[target_id] as u16 + shape.state(&target.values),
+		};
+		for (first, last) in ranges {
+			pairs.extend((*first..=*last).map(|m| (*id, m, value)));
+		}
+	}
+	for name in from.keys().filter(|n| !left.contains(*n)) {
+		if !rules.removed.contains_key(*name) {
+			problems.push(format!(
+				"{at}: add `renamed({}(metadata: ...), to: ...);` or `removed`",
+				shown(name)
+			));
+		}
+	}
+	let mut substitutes = Vec::new();
+	for (name, id) in to.iter().filter(|(n, _)| !reached.contains(*n)) {
+		match rules.added.get(*name) {
+			None => problems.push(format!("{at}: add `added({}, down: ...);`", shown(name))),
+			Some(None) => {}
+			Some(Some(other)) => match to.get(other.name.as_str()) {
+				Some(other) => substitutes.push(quote!(($(*id), $(*other)))),
+				None => problems.push(format!(
+					"{at}/added({name}): there is no {} in the newer version",
+					other.name
+				)),
+			},
+		}
+	}
+	for name in rules.added.keys() {
+		if reached.contains(name.as_str()) || !to.contains_key(name.as_str()) {
+			problems.push(format!("{at}/added({name}) is not needed"));
+		}
+	}
+	pairs.sort_unstable();
+	if let Some(w) = pairs.windows(2).find(|w| (w[0].0, w[0].1) == (w[1].0, w[1].1)) {
+		problems.push(format!("{at}: {}:{} is renamed twice", old.entries[&w[0].0], w[0].1));
+	}
+	let pairs = pairs.into_iter().map(|(id, m, to)| quote!(($id, $m, $to)));
+	(pairs.collect(), substitutes)
+}
+
 fn shown(name: &str) -> String {
 	let plain = name.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
 		&& name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
@@ -1176,6 +1265,7 @@ pub(crate) fn steps(
 	let mut states: [BTreeMap<&str, Vec<rust::Tokens>>; 2] = Default::default();
 	let mut metadata: [BTreeMap<&str, Vec<rust::Tokens>>; 2] = Default::default();
 	let mut functions: Vec<rust::Tokens> = Vec::new();
+	let mut flattenings: Vec<rust::Tokens> = Vec::new();
 	for (i, step) in data.steps.iter().enumerate() {
 		let label = format!("{} -> {}", data.versions[i].name, data.versions[i + 1].name);
 		let rules = step.as_ref().map(|m| &m.registries);
@@ -1203,9 +1293,20 @@ pub(crate) fn steps(
 				(by_version[i].get(name), by_version[i + 1].get(name)),
 				(Some(old), Some(new)) if old.metadata != new.metadata
 			);
-			if flattened && rules.is_some_and(|r| r.contains_key(*name)) {
+			if let (true, Some(old), Some(new)) =
+				(flattened, by_version[i].get(name), by_version[i + 1].get(name))
+			{
+				let rules = rules.and_then(|r| r.get(*name)).unwrap_or(&none);
+				let mut found = Vec::new();
+				let (pairs, substitutes) = flatten(old, new, rules, &mut found);
+				problems.extend(found.into_iter().map(|p| format!("{label}: {p}")));
+				flattenings.push(quote!(RegistryKey::$(variant(name)) => Some(&Flattening {
+					pairs: $(layout::array_at("&[", pairs, 4)),
+					substitutes: $(layout::array_at("&[", substitutes, 4)),
+				}),));
+			} else if rules.and_then(|r| r.get(*name)).is_some_and(|r| !r.flattened.is_empty()) {
 				problems.push(format!(
-					"{label}: registry({name}) has metadata in one version only, rules can't tell what becomes of it"
+					"{label}: registry({name}): metadata is renamed only in the step it goes away"
 				));
 			}
 			if let (Some(old), Some(new), true) = (
@@ -1303,23 +1404,27 @@ pub(crate) fn steps(
 		.flat_map(BTreeMap::values)
 		.any(|r| !r.shapes.is_empty());
 	let has_metadata = by_version.iter().flat_map(BTreeMap::values).any(|r| r.metadata);
-	let has_contents = uses.iter().any(|(_, r)| r.sent);
-	let content_lists = known
-		.iter()
-		.map(|name| {
-			let of = |v: usize| -> Result<rust::Tokens> {
-				Ok(match by_version[v].get(name) {
-					Some(r) if r.sent => {
-						let package = [Ident::new(&data.versions[v].package)];
-						let item = format!("{FILE}::{}_CONTENTS", constant(name));
-						quote!(Some($(ctx.item_in(namespace, &package, &item)?)))
-					}
-					_ => quote!(None),
-				})
-			};
-			(0..by_version.len()).map(of).collect::<Result<Vec<_>>>().map(list)
-		})
-		.collect::<Result<Vec<_>>>()?;
+	let has_contents = uses.iter().any(|(_, r)| r.sent || r.data);
+	let content_lists = |suffix: &str, given: fn(&RegistryData) -> bool| {
+		known
+			.iter()
+			.map(|name| {
+				let of = |v: usize| -> Result<rust::Tokens> {
+					Ok(match by_version[v].get(name) {
+						Some(r) if given(r) => {
+							let package = [Ident::new(&data.versions[v].package)];
+							let item = format!("{FILE}::{}_{suffix}", constant(name));
+							quote!(Some($(ctx.item_in(namespace, &package, &item)?)))
+						}
+						_ => quote!(None),
+					})
+				};
+				(0..by_version.len()).map(of).collect::<Result<Vec<_>>>().map(list)
+			})
+			.collect::<Result<Vec<_>>>()
+	};
+	let sent_lists = content_lists("CONTENTS", |r| r.sent)?;
+	let data_lists = content_lists("DATA", |r| r.data)?;
 	let nbt = ctx.item_in(namespace, &[], &format!("{FILE}::Nbt"))?;
 	let state_lists = known
 		.iter()
@@ -1371,6 +1476,16 @@ pub(crate) fn steps(
 			$(if has_contents {
 				pub fn contents(self, version: Version) -> Option<&'static [(u16, &'static Nbt)]> {
 					REGISTRY_CONTENTS[self as usize][version as usize]
+				}
+
+				pub fn data(self, version: Version) -> Option<&'static [(u16, &'static Nbt)]> {
+					REGISTRY_DATA[self as usize][version as usize]
+				}
+			})
+
+			$(if !flattenings.is_empty() {
+				pub fn flattening(self) -> Option<&'static Flattening> {
+					match self $(layout::block(flattenings.iter().cloned().chain([quote!(_ => None,)]).collect()))
 				}
 			})
 
@@ -1436,6 +1551,13 @@ pub(crate) fn steps(
 			Some(id.into())
 		}
 
+		$(if !flattenings.is_empty() {
+			pub struct Flattening {
+				pub pairs: &'static [(u16, u16, u16)],
+				pub substitutes: &'static [(u16, u16)],
+			}
+		})
+
 		enum Step {
 			Same,
 			Runs(&'static [(u16, u16)]),
@@ -1463,7 +1585,9 @@ pub(crate) fn steps(
 		$(if has_contents {
 			type Contents = &'static [(u16, &'static Nbt)];
 
-			static REGISTRY_CONTENTS: &[&[Option<Contents>]] = $(layout::array_at("&[", content_lists, 1));
+			static REGISTRY_CONTENTS: &[&[Option<Contents>]] = $(layout::array_at("&[", sent_lists, 1));
+
+			static REGISTRY_DATA: &[&[Option<Contents>]] = $(layout::array_at("&[", data_lists, 1));
 		})
 
 		$(if has_metadata {

@@ -670,7 +670,7 @@ fn metadata_picks_variants_and_is_carried_over() {
 		for (package, list) in [
 			("v1", "registry(block, metadata: true) => [air, stone, 17, log, 44, slab];"),
 			("v2", "registry(block, metadata: true) => [air, stone, 17, log, 44, slab, 126, wooden_slab, 162, log2, barrier];"),
-			("v3", "registry(block) => [air, stone, granite];"),
+			("v3", "registry(block, metadata: true) => [air, stone, 17, log, 44, slab, 126, wooden_slab, 162, log2, barrier];"),
 		] {
 			let at = text.find(&format!("package({package}) {{")).unwrap();
 			let at = at + text[at..].find(NATIVES).unwrap();
@@ -739,6 +739,69 @@ fn contents_of_entries_are_shared_between_versions() {
 		),
 	] {
 		let e = error(&broken);
+		assert!(e.contains(problem), "{e}");
+	}
+}
+
+#[test]
+fn flattening_goes_both_ways_and_entries_carry_data() {
+	let compile = |rules: &str, data: &str| {
+		let mut text = schema(&format!("{CONVERT_X} registry(block) {{ {rules} }};"));
+		let new = "registry(block) => [air, stone, granite, oak_log(axis: [x, y, z], default: (axis: y)), blue_ice];";
+		for (package, list) in [
+			("v1", "registry(block, metadata: true) => [air, stone, 17, log];"),
+			("v2", new),
+			("v3", &format!("{new} {data}")),
+		] {
+			let at = text.find(&format!("package({package}) {{")).unwrap();
+			let at = at + text[at..].find(NATIVES).unwrap();
+			text.insert_str(at, &format!("{list}\n"));
+		}
+		compile(&text)
+	};
+	let rules = "renamed(air(metadata: 0), to: air);
+		renamed(stone(metadata: 0), to: stone);
+		renamed(stone(metadata: 1), to: granite);
+		renamed(log(metadata: 0), to: oak_log);
+		renamed(log(metadata: 4), to: oak_log(axis: x));
+		added(blue_ice, down: stone);";
+	let data = "registry(block, data: true) => (stone: (hardness: 1.5));";
+	let out = compile(rules, data).unwrap();
+	let code = &out[&PathBuf::from("/host/src/convert.rs")];
+	let from = code.find("pub fn contents").unwrap();
+	let to = from + code[from..].find("pub fn remap_metadata").unwrap();
+	let mut shown = code[from..to].to_owned();
+	shown += &out[&PathBuf::from("mc-v3/src/registry.rs")];
+	insta::assert_snapshot!(shown);
+	let error = |rules: &str, data: &str| format!("{:#}", compile(rules, data).unwrap_err());
+	for (rules, data, problem) in [
+		(
+			rules.replace("added(blue_ice, down: stone);", ""),
+			data.to_owned(),
+			"add `added(blue_ice, down: ...);`",
+		),
+		(
+			rules.replace("renamed(stone(metadata: 1), to: granite);", ""),
+			data.to_owned(),
+			"add `added(granite, down: ...);`",
+		),
+		(
+			rules.replace("log(metadata: 4)", "log(metadata: 0)"),
+			data.to_owned(),
+			"log:0 is renamed twice",
+		),
+		(
+			rules.to_owned(),
+			data.replace("stone:", "dirt:"),
+			"dirt is not in its list",
+		),
+		(
+			rules.to_owned(),
+			data.replace("block", "biome"),
+			"has data, but no list",
+		),
+	] {
+		let e = error(&rules, &data);
 		assert!(e.contains(problem), "{e}");
 	}
 }

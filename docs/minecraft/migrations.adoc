@@ -361,7 +361,19 @@ registry(block) {
 };
 ----
 
-Lists with and without metadata have no step between them.
+In the step where metadata goes away, `renamed` tells what each value becomes, and
+holds in both directions. An entry nothing becomes needs `added` with another entry
+of the newer version, whose place it takes going down. `flattening()` gives both
+tables:
+
+[source,pds]
+----
+registry(block) {
+    renamed(stone(metadata: 1), to: granite);
+    renamed(log(metadata: 4), to: oak_log(axis: x));
+    added(blue_ice, down: packed_ice);
+};
+----
 
 A registry the server sends to the client is a record from the entries to their
 contents, as NBT. `true` and `false` are bytes, a number with a point is a float,
@@ -376,7 +388,17 @@ registry(jukebox_song) => (
 );
 ----
 
-If its ids have gaps, a list of the same registry gives them. Entries of these
+Facts the server doesn't send are written the same way next to a list, for the
+entries that have any, and `data(version)` reads them:
+
+[source,pds]
+----
+registry(entity_type, data: true) => (
+    magma_cube: (name: "LavaSlime", category: "mob"),
+);
+----
+
+If the ids of a sent registry have gaps, a list of the same registry gives them. Entries of these
 registries keep their names between versions, so they take no rules, and
 `contents(version)` reads the values.
 

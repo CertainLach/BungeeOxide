@@ -78,8 +78,8 @@ static REGISTRIES: &[&[Option<&Registry>]] = &[
 ];
 
 static REGISTRY_STEPS: [&[&[Step]]; 2] = [
-	&[&[Step::Same, Step::Missing]],
-	&[&[Step::Runs(BLOCK_DOWN_0), Step::Missing]],
+	&[&[Step::Same, Step::Same]],
+	&[&[Step::Runs(BLOCK_DOWN_0), Step::Same]],
 ];
 
 type Formula = fn(u16, u16) -> Option<(u16, u16)>;
