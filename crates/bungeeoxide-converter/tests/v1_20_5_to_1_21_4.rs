@@ -2155,6 +2155,10 @@ fn world_and_recipes_going_down() {
 		panic!("{out:?}")
 	};
 	assert_eq!(r.len(), 2, "stonecutter recipe kept alongside the book");
+	let mut without_lists = Session::new();
+	without_lists.set_versions(Version::V1_21_4, Version::V1_12_2);
+	let unlocked = client_down(&book, &mut without_lists);
+	assert!(matches!(unlocked.as_slice(), [A::UnlockRecipes(_)]));
 	assert!(
 		matches!(&r[1].data, a::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftCraftingShapeless(s) if s.ingredients.len() == 1)
 	);

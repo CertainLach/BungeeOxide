@@ -1505,7 +1505,13 @@ pub fn tricky_recipe_book_add_down_1_21_1(
 		}
 		false => a::play_to_client_packet_unlock_recipes_recipes2::Ty::Default(1),
 	};
-	Ok(vec![all_recipes(cx), unlock(cx, added, action)])
+	let unlocked = unlock(cx, added, action);
+	Ok(
+		match cx.client_version().is_some_and(|v| v < Version::V1_13) {
+			true => vec![unlocked],
+			false => vec![all_recipes(cx), unlocked],
+		},
+	)
 }
 
 pub fn tricky_recipe_book_remove_down_1_21_1(
