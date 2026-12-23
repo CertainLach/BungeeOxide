@@ -739,8 +739,6 @@ def(SlotComponent) => union(Tag: varint) {
 		field(customColor) => option => i32;
 
 		field(customEffects) => array(Count: varint) => ItemPotionEffect;
-
-		field(customName) => option => string;
 	};
 
 	variant(suspicious_stew_effects, match: 32) => array(Count: varint) => container {

@@ -15,7 +15,6 @@
 ~ SlotComponent [Renumbered, ArmsAdded, ArmsChanged]
     ~attribute_modifiers
     ~food
-    ~potion_contents
     +jukebox_playable
     ~block_state
     14 arms renumbered

@@ -492,16 +492,13 @@ fn components(name: &str, c: &[Entry]) -> Vec<C> {
 		.filter_map(|e| effect(e.as_compound()?))
 		.collect();
 	if potion.is_some() || color.is_some() || !effects.is_empty() {
-		out.push(C::PotionContents(Box::new(
-			new::slot_component_potion_contents::Ty {
-				potion_id: potion
-					.and_then(|p| RegistryKey::Potion.id_of(NEW, p))
-					.map(PotionId),
-				custom_color: color,
-				custom_effects: effects,
-				custom_name: None,
-			},
-		)));
+		out.push(C::PotionContents(new::slot_component_potion_contents::Ty {
+			potion_id: potion
+				.and_then(|p| RegistryKey::Potion.id_of(NEW, p))
+				.map(PotionId),
+			custom_color: color,
+			custom_effects: effects,
+		}));
 	}
 	if let Some(p) = c.field("SkullOwner").and_then(profile) {
 		out.push(C::Profile(Box::new(p)));

@@ -30,9 +30,6 @@ updated(SlotComponent) {
 	updated(food) {
 		added(usingConvertsTo, up: v0);
 	};
-	updated(potion_contents) {
-		removed(customName, down: none);
-	};
 };
 
 updated(SlotComponentType) {

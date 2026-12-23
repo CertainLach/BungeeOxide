@@ -29,7 +29,7 @@ pub enum SlotComponent {
 	ChargedProjectiles(Vec<super::Slot>),
 	Damage(::bungeeoxide_minecraft_root::Varint),
 	BundleContents(Vec<super::Slot>),
-	PotionContents(Box<super::SlotComponentPotionContents>),
+	PotionContents(super::SlotComponentPotionContents),
 	SuspiciousStewEffects(Vec<super::SlotComponentSuspiciousStewEffectsValue>),
 	WritableBookContent(Vec<super::ItemBookPage>),
 	WrittenBookContent(Box<super::SlotComponentWrittenBookContent>),
@@ -361,7 +361,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			Ok(Ty::BundleContents(super::slot_array_inline_varint::deserialize_bytes(input)?))
 		}
 		31_i32 => Ok(Ty::PotionContents(
-			Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?),
+			super::slot_component_potion_contents::deserialize_bytes(input)?,
 		)),
 		32_i32 => Ok(Ty::SuspiciousStewEffects(
 			super::slot_component_suspicious_stew_effects_value_array_inline_varint::deserialize_bytes(

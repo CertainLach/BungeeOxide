@@ -338,7 +338,7 @@ fn trim_patterns_name_items_the_client_knows() {
 		}
 	}
 	let mut cx = Session::new();
-	run!(ConfigurationToClient, v1_20_5 V1_20_5 => v1_20_3 V1_20_3, configuration_to_client_packet, patterns, &mut cx);
+	let _ = run!(ConfigurationToClient, v1_20_5 V1_20_5 => v1_20_3 V1_20_3, configuration_to_client_packet, patterns, &mut cx);
 	let finish = v1_20_5::configuration_to_client_packet::Ty::FinishConfiguration(
 		v1_20_5::configuration_to_client_packet_finish_configuration::Ty {},
 	);
@@ -394,6 +394,23 @@ fn explosions_name_their_sound_in_1_20_3() {
 	)
 	.unwrap();
 	assert_eq!(again, out);
+}
+
+#[test]
+fn potions_have_no_name_before_1_21_2() {
+	macro_rules! ends {
+		($module:ident) => {{
+			use $module::slot_component_potion_contents as potion;
+			let component = $module::slot_component::Ty::PotionContents(potion::Ty {
+				potion_id: None,
+				custom_color: None,
+				custom_effects: vec![],
+			});
+			encode(&component, $module::slot_component::serialize)
+		}};
+	}
+	assert_eq!(ends!(v1_20_5), [31, 0, 0, 0]);
+	assert_eq!(ends!(v1_21_1), [31, 0, 0, 0]);
 }
 
 #[test]

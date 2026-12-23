@@ -172235,7 +172235,7 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_SlotComponent_4195(
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(
-				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_potion_contents_4214(*p, cx)?,
+				up_v1_20_5_1_21_1_v1_21_1_SlotComponent_potion_contents_4214(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::SlotComponent::SuspiciousStewEffects(p) => {
@@ -175456,7 +175456,6 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4344(
 	v: ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::SlotComponentPotionContents> {
-	let __f_customName = None;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentPotionContents {
 		potion_id,
 		custom_color,
@@ -175468,7 +175467,6 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4344(
 			potion_id,
 			custom_color,
 			custom_effects,
-			custom_name: __f_customName,
 		},
 	)
 }
@@ -175999,7 +175997,7 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_SlotComponent_4325(
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::PotionContents(p) => {
 			::bungeeoxide_minecraft::v1_20_5::SlotComponent::PotionContents(
-				Box::new(down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4344(p, cx)?),
+				down_v1_20_5_1_21_1_v1_20_5_SlotComponent_potion_contents_4344(p, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::SlotComponent::SuspiciousStewEffects(p) => {
