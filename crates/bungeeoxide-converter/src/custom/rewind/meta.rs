@@ -239,6 +239,68 @@ pub(super) fn mob_1_10(ty: u32) -> (u32, Option<(u8, i32)>) {
 	(mob_back(Version::V1_11, Version::V1_10, ty), extra)
 }
 
+pub(super) fn split_1_11(ty: u8, items: &[E9]) -> u8 {
+	let int = |key| {
+		items.iter().find_map(|e| match e.value {
+			M9::V1(n) if e.key == key => Some(n),
+			_ => None,
+		})
+	};
+	let elder = || {
+		items
+			.iter()
+			.any(|e| e.key == 12 && matches!(e.value, M9::V0(b) if b & 4 != 0))
+	};
+	match ty {
+		51 => match int(12) {
+			Some(1) => 5,
+			Some(2) => 6,
+			_ => 51,
+		},
+		54 => match int(13) {
+			Some(1..=5) => 27,
+			Some(6) => 23,
+			_ => 54,
+		},
+		68 if elder() => 4,
+		100 => match int(14) {
+			Some(1) => 31,
+			Some(2) => 32,
+			Some(3) => 29,
+			Some(4) => 28,
+			_ => 100,
+		},
+		ty => ty,
+	}
+}
+
+pub(super) fn up_1_11(ty: u8, items: &[E9]) -> Vec<E9> {
+	let mut out = Vec::with_capacity(items.len());
+	for e in items {
+		let mapped = match (ty, e.key, e.value.clone()) {
+			(4 | 68, 12, M9::V0(b)) => Some((12, M9::V6(b & 2 != 0))),
+			(5 | 6 | 51, 12, _) => None,
+			(5 | 6 | 51, 13, v) => Some((12, v)),
+			(27, 13, M9::V1(n)) => Some((16, M9::V1((n - 1).clamp(0, 4)))),
+			(23 | 54 | 57, 13, _) => None,
+			(27, 14, v) => Some((15, v)),
+			(23 | 54 | 57, 14, _) => None,
+			(23 | 27 | 54 | 57, 15, v) => Some((14, v)),
+			(31 | 32, 13, M9::V0(b)) => {
+				out.push(e9(15, M9::V6(b & 8 != 0)));
+				Some((13, M9::V0(b)))
+			}
+			(28 | 29 | 31 | 32 | 100, 14, _) => None,
+			(28 | 29 | 31 | 32 | 100, 16, v) => Some((14, v)),
+			(100, 17, v) => Some((16, v)),
+			(28 | 29 | 31 | 32, 15 | 17, _) => None,
+			(_, key, v) => Some((key, v)),
+		};
+		out.extend(mapped.map(|(key, value)| e9(key, value)));
+	}
+	out
+}
+
 #[derive(Default, Clone, Copy)]
 pub(super) struct Horse {
 	chested: bool,
@@ -431,5 +493,57 @@ mod tests {
 				.collect::<Vec<_>>(),
 			vec![(13, M9::V0(12)), (16, M9::V11(None))]
 		);
+	}
+
+	#[test]
+	fn mobs_split_in_1_11_come_back() {
+		let int = |key, n| e9(key, M9::V1(n));
+		let flag = |key, b| e9(key, M9::V6(b));
+		let byte = |key, b| e9(key, M9::V0(b));
+		let owner = |key| e9(key, M9::V11(Some(7)));
+		for (old, new, items, expected) in [
+			(
+				68,
+				4,
+				vec![byte(12, 6), int(13, 9)],
+				vec![flag(12, true), int(13, 9)],
+			),
+			(68, 68, vec![byte(12, 0)], vec![flag(12, false)]),
+			(
+				51,
+				5,
+				vec![int(12, 1), flag(13, true)],
+				vec![flag(12, true)],
+			),
+			(
+				54,
+				23,
+				vec![int(13, 6), flag(15, true)],
+				vec![flag(14, true)],
+			),
+			(
+				54,
+				27,
+				vec![int(13, 3), flag(14, true)],
+				vec![int(16, 2), flag(15, true)],
+			),
+			(
+				100,
+				100,
+				vec![byte(13, 2), int(14, 0), int(15, 5), owner(16), int(17, 1)],
+				vec![byte(13, 2), int(15, 5), owner(14), int(16, 1)],
+			),
+			(
+				100,
+				31,
+				vec![byte(13, 8), int(14, 1), int(15, 0), int(17, 0)],
+				vec![flag(15, true), byte(13, 8)],
+			),
+			(90, 90, vec![flag(13, true)], vec![flag(13, true)]),
+		] {
+			let ty = split_1_11(old, &items);
+			assert_eq!((ty, up_1_11(ty, &items)), (new, expected));
+			assert_eq!(mob_1_10(ty.into()).0, u32::from(old));
+		}
 	}
 }

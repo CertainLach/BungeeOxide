@@ -36,6 +36,7 @@ pub(crate) fn forget_destroyed(version: Version, data: &[u8], cx: &mut Session) 
 	};
 	for id in destroyed(version, data).unwrap_or_default() {
 		cx.forget(id);
+		super::rewind::forget(cx, id);
 		super::prenetty::forget(cx, id);
 		super::v1_17_1_to_1_19_4::forget(cx, id);
 		super::v1_19_4_to_1_20_5::forget(cx, id);

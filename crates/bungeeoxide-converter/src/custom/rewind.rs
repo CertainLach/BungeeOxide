@@ -79,6 +79,14 @@ fn state(cx: &mut Session) -> &mut Rewind {
 	cx.state::<Rewind>()
 }
 
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	let st = state(cx);
+	for step in [Version::V1_10, Version::V1_11, Version::V1_12] {
+		st.kinds.remove(&(step, id));
+	}
+	st.horses.remove(&id);
+}
+
 fn kind(cx: &mut Session, step: Version, id: i32) -> Kind {
 	state(cx)
 		.kinds
@@ -922,6 +930,48 @@ pub fn legacy_down_entity_metadata_1_10(
 	p.metadata = meta::fix_1_11(ty, p.metadata, horse);
 	slots_down(Version::V1_10, Version::V1_11, &mut p.metadata);
 	Ok(vec![C10::EntityMetadata(p)])
+}
+
+pub fn legacy_mob_type_1_11(
+	p: &v1_10::play_to_client_packet_spawn_entity_living::Ty,
+	cx: &mut Session,
+) -> Result<i32> {
+	let ty = meta::split_1_11(p.r#type, &p.metadata);
+	state(cx)
+		.kinds
+		.insert((Version::V1_11, p.entity_id), Kind::Mob(ty));
+	Ok(ty.into())
+}
+
+pub fn legacy_mob_metadata_1_11(
+	p: &v1_10::play_to_client_packet_spawn_entity_living::Ty,
+	_cx: &mut Session,
+) -> Result<Vec<meta::E9>> {
+	let ty = meta::split_1_11(p.r#type, &p.metadata);
+	Ok(metadata_1_11(Kind::Mob(ty), &p.metadata))
+}
+
+pub fn legacy_entity_metadata_1_11(
+	p: &v1_10::play_to_client_packet_entity_metadata::Ty,
+	cx: &mut Session,
+) -> Result<Vec<meta::E9>> {
+	Ok(metadata_1_11(
+		kind(cx, Version::V1_11, p.entity_id),
+		&p.metadata,
+	))
+}
+
+fn metadata_1_11(kind: Kind, items: &[meta::E9]) -> Vec<meta::E9> {
+	let mut items = match kind {
+		Kind::Mob(ty) => meta::up_1_11(ty, items),
+		_ => items.to_vec(),
+	};
+	for e in &mut items {
+		if let meta::M9::V5(slot) = &mut e.value {
+			*slot = items::up(Version::V1_11, Version::V1_10, slot.clone());
+		}
+	}
+	items
 }
 
 pub fn legacy_down_named_entity_spawn_1_10(

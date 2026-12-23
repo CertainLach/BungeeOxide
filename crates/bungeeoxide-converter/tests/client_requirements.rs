@@ -1,5 +1,5 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_0_1, v1_7, v1_8, v1_9, v1_11, v1_12, v1_12_2, v1_15_2, v1_16,
+	Root, Version, convert, v1_0_1, v1_7, v1_8, v1_9, v1_10, v1_11, v1_12, v1_12_2, v1_15_2, v1_16,
 	v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
@@ -529,6 +529,53 @@ fn effects_of_potions_have_byte_ids_before_1_8() {
 	};
 	let nbt = gzip::read(item.nbt_data.as_deref().unwrap()).unwrap();
 	assert_eq!(nbt, tag(Payload::Byte(1)));
+}
+
+#[test]
+fn mobs_split_in_1_11_keep_their_type_and_metadata() {
+	use v1_9::entity_metadata_item::Ty as M;
+	use v1_9::entity_metadata_items::Ty as E;
+	use v1_10::play_to_client_packet::Ty as P10;
+	use v1_11::play_to_client_packet::Ty as P11;
+	const HORSE: u8 = 100;
+	const DONKEY: i32 = 31;
+	let item = |key, r#type, value| E { key, r#type, value };
+	let spawn = P10::SpawnEntityLiving(v1_10::play_to_client_packet_spawn_entity_living::Ty {
+		entity_id: 7,
+		entity_uuid: 1,
+		r#type: HORSE,
+		x: 0.0,
+		y: 0.0,
+		z: 0.0,
+		yaw: 0,
+		pitch: 0,
+		head_pitch: 0,
+		velocity: v1_9::vec3i16::Ty { x: 0, y: 0, z: 0 },
+		metadata: vec![
+			item(13, 0, M::V0(8)),
+			item(14, 1, M::V1(1)),
+			item(15, 1, M::V1(0)),
+			item(17, 1, M::V1(0)),
+		],
+	});
+	let mut cx = Session::new();
+	let out = run!(PlayToClient, v1_10 V1_10 => v1_11 V1_11, play_to_client_packet, spawn, &mut cx);
+	let [P11::SpawnEntityLiving(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	assert_eq!(p.r#type, DONKEY);
+	let donkey = vec![item(15, 6, M::V6(true)), item(13, 0, M::V0(8))];
+	assert_eq!(p.metadata, donkey);
+	let update = P10::EntityMetadata(v1_10::play_to_client_packet_entity_metadata::Ty {
+		entity_id: 7,
+		metadata: vec![item(16, 11, M::V11(Some(5))), item(17, 1, M::V1(0))],
+	});
+	let out =
+		run!(PlayToClient, v1_10 V1_10 => v1_11 V1_11, play_to_client_packet, update, &mut cx);
+	let [P11::EntityMetadata(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	assert_eq!(p.metadata, vec![item(14, 11, M::V11(Some(5)))]);
 }
 
 #[test]

@@ -17,7 +17,12 @@ namespace(play) {
 		};
 
 		updated(packet_spawn_entity_living) {
-			converted(type);
+			converted(type, up: custom(legacy_mob_type_1_11));
+			converted(metadata, up: custom(legacy_mob_metadata_1_11));
+		};
+
+		updated(packet_entity_metadata) {
+			converted(metadata, up: custom(legacy_entity_metadata_1_11));
 		};
 
 		updated(packet_title, up: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => (v3: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t + 1); }, down: match(self) { (v0: $t) => (v0: ./$t); (v1: $t) => (v1: ./$t); (v2: $t) => drop; (v3: $t) => (v2: (fadeIn: ./$t/fadeIn, stay: ./$t/stay, fadeOut: ./$t/fadeOut)); (default: $t) => (default: ./$t - 1); });
