@@ -1160,3 +1160,37 @@ pub(super) fn update_around(
 		}
 	}
 }
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn no_more_columns_than_a_client_sees_are_kept() {
+		let mut world = Columns::default();
+		for x in 0..MAX_COLUMNS as i32 + 10 {
+			world.load(x, 0, 0, &[]);
+		}
+		assert_eq!(world.map.len(), MAX_COLUMNS);
+		world.unload(0, 0);
+		world.load(-1, 0, 0, &[]);
+		assert_eq!(world.map.len(), MAX_COLUMNS);
+	}
+
+	#[test]
+	fn a_fence_is_updated_once() {
+		let fence = RegistryKey::Block.entry(FLAT, "oak_fence").unwrap();
+		let state = |west| {
+			let sides = ["east", "north", "south", "waterlogged"].map(|side| (side, "false"));
+			fence.state(&[&sides[..], &[("west", west)]].concat())
+		};
+		let mut world = Columns::default();
+		world.load(0, 0, 0, &[0; 4096]);
+		world.set(1, 5, 0, state("true"));
+		let mut out = Vec::new();
+		for _ in 0..100 {
+			update_around(&mut world, (0, 5, 0), &mut out);
+		}
+		assert_eq!(out, [((1, 5, 0), state("false"))]);
+	}
+}
