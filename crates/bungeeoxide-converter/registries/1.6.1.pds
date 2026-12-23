@@ -509,3 +509,37 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	abstract_minecart: (
+		extends: entity,
+		hurt: int(17),
+		hurtdir: int,
+		damage: float,
+		display_tile: int,
+		display_offset: int,
+		custom_display: byte,
+	),
+	boat: (extends: entity, hurt: int(17), hurtdir: int, damage: float),
+	ender_dragon: mob,
+	horse: (
+		extends: ageable_mob,
+		chest_flags: int(16),
+		type: byte(19),
+		type_variant: int,
+		owner: string,
+		armor: int,
+	),
+	leash_knot: entity,
+	living_entity: (
+		extends: entity,
+		health: float(6),
+		effect_color: int,
+		effect_ambience: byte,
+		arrow_count: byte,
+	),
+	mob: (extends: living_entity, custom_name: string(10), custom_name_visible: byte),
+	player: (extends: living_entity, hide_cape: byte(16), player_absorption: float, score: int),
+	wither: (extends: mob, target_a: int(17), target_b: int, target_c: int, inv: int),
+	wolf: (extends: tamable_animal, tail_health: float(18), interested: byte, collar_color: byte),
+);

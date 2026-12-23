@@ -1084,6 +1084,49 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	entity: (
+		shared_flags: byte(0),
+		air_supply: short,
+		custom_name: string,
+		custom_name_visible: byte,
+		silent: byte,
+	),
+	abstract_minecart: (
+		extends: entity,
+		hurt: int(17),
+		hurtdir: int,
+		damage: float,
+		display_block: int,
+		display_offset: int,
+		custom_display: byte,
+	),
+	ageable_mob: (extends: mob, age: byte(12)),
+	armor_stand: (
+		extends: living_entity,
+		client_flags: byte(10),
+		head_pose: rotations,
+		body_pose: rotations,
+		left_arm_pose: rotations,
+		right_arm_pose: rotations,
+		left_leg_pose: rotations,
+		right_leg_pose: rotations,
+	),
+	enderman: (extends: mob, carry_state: short(16), unused: byte, creepy: byte),
+	endermite: mob,
+	guardian: (extends: mob, flags: int(16), attack_target: int),
+	item_frame: (extends: entity, item: item_stack(8), rotation: byte),
+	mob: (extends: living_entity, no_ai: byte(15)),
+	player: (
+		extends: living_entity,
+		player_mode_customisation: byte(10),
+		hide_cape: byte(16),
+		player_absorption: float,
+		score: int,
+	),
+	rabbit: (extends: ageable_mob, type: byte(18)),
+);
+
 registry(entity_type, data: true) => (
 	mob: (name: "Mob", category: "mob"),
 	monster: (name: "Monster", category: "mob"),

@@ -457,3 +457,8 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	mob: (extends: entity, effect_color: int(8), effect_ambience: byte, arrow_count: byte),
+	player: (extends: mob, hide_cape: byte(16), unused: byte, score: int),
+);

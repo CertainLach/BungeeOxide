@@ -5787,6 +5787,28 @@ registry(command_argument_type) => [
 	uuid,
 ];
 
+registry(entity_type, keys: true) => (
+	allay: mob,
+	cat: (
+		extends: tamable_animal,
+		variant: cat_variant,
+		is_lying: boolean,
+		relax_state_one: boolean,
+		collar_color: int,
+	),
+	chest_boat: boat,
+	frog: (extends: ageable_mob, variant: frog_variant, tongue_target: optional_unsigned_int),
+	goat: (
+		extends: ageable_mob,
+		is_screaming_goat: boolean,
+		has_left_horn: boolean,
+		has_right_horn: boolean,
+	),
+	painting: (extends: entity, painting_variant: painting_variant),
+	tadpole: abstract_fish,
+	warden: (extends: mob, client_anger_level: int),
+);
+
 registry(chat_type) => (
 	chat: (
 		chat: (

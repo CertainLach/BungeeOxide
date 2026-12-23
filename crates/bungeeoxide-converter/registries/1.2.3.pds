@@ -399,3 +399,13 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	experience_bottle: entity,
+	iron_golem: (extends: mob, flags: byte(16)),
+	ocelot: (extends: tamable_animal, type: byte(18)),
+	potion: entity,
+	tamable_animal: (extends: ageable_mob, flags: byte(16), owner: string),
+	villager: (extends: ageable_mob, profession: int(16)),
+	wolf: (extends: tamable_animal, health: int(18)),
+);

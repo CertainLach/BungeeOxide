@@ -3346,6 +3346,61 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	entity: (
+		shared_flags: byte,
+		air_supply: int,
+		custom_name: optional_component,
+		custom_name_visible: boolean,
+		silent: boolean,
+		no_gravity: boolean,
+	),
+	abstract_fish: (extends: mob, from_bucket: boolean),
+	area_effect_cloud: (
+		extends: entity,
+		radius: float,
+		color: int,
+		waiting: boolean,
+		particle: particle,
+	),
+	boat: (
+		extends: entity,
+		hurt: int,
+		hurtdir: int,
+		damage: float,
+		type: int,
+		paddle_left: boolean,
+		paddle_right: boolean,
+		bubble_time: int,
+	),
+	cod: abstract_fish,
+	dolphin: (extends: mob, treasure_pos: block_pos, got_fish: boolean, moistness_level: int),
+	drowned: zombie,
+	lightning_bolt: entity,
+	phantom: (extends: mob, size: int),
+	pufferfish: (extends: abstract_fish, puff_state: int),
+	salmon: abstract_fish,
+	trident: (extends: abstract_arrow, loyalty: byte),
+	tropical_fish: (extends: abstract_fish, type_variant: int),
+	turtle: (
+		extends: ageable_mob,
+		home_pos: block_pos,
+		has_egg: boolean,
+		laying_egg: boolean,
+		travel_pos: block_pos,
+		going_home: boolean,
+		travelling: boolean,
+	),
+	wolf: (extends: tamable_animal, tail_health: float, interested: boolean, collar_color: int),
+	zombie: (
+		extends: mob,
+		baby: boolean,
+		special_type: int,
+		hands_up: boolean,
+		drowned_conversion: boolean,
+	),
+);
+
 registry(entity_type, data: true) => (
 	area_effect_cloud: (category: "mob"),
 	armor_stand: (category: "mob"),

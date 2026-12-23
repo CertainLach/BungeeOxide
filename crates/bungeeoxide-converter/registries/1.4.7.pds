@@ -460,3 +460,8 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	firework_rocket: (extends: entity, fireworks_item: item_stack(8)),
+	item: (extends: entity, item: item_stack(10)),
+);

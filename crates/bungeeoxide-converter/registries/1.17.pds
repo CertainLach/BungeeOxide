@@ -5359,6 +5359,26 @@ registry(enchantment) => [
 	vanishing_curse,
 ];
 
+registry(entity_type, keys: true) => (
+	entity: (
+		shared_flags: byte,
+		air_supply: int,
+		custom_name: optional_component,
+		custom_name_visible: boolean,
+		silent: boolean,
+		no_gravity: boolean,
+		pose: pose,
+		ticks_frozen: int,
+	),
+	axolotl: (extends: ageable_mob, variant: int, playing_dead: boolean, from_bucket: boolean),
+	glow_item_frame: item_frame,
+	glow_squid: (extends: mob, dark_ticks_remaining: int),
+	goat: (extends: ageable_mob, is_screaming_goat: boolean),
+	marker: entity,
+	shulker: (extends: mob, attach_face: direction, peek: byte, color: byte),
+	skeleton: (extends: mob, stray_conversion: boolean),
+);
+
 registry(dimension_type) => (
 	overworld: (
 		piglin_safe: false,

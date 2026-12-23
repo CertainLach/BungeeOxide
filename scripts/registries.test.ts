@@ -1,4 +1,5 @@
-import { loginContents, parseContents, withContents } from "./registry-contents.ts";
+import { Classes, namesOf, parseMappings, shown, tableOf, withKeys } from "./entity-keys.ts";
+import { loginContents, parseContents, withContents, withData } from "./registry-contents.ts";
 import { blockEntries, parseLists, withList } from "./registry-lists.ts";
 import { Flattening } from "./registry-flattening.ts";
 import { Migration } from "./registry-migration.ts";
@@ -208,6 +209,49 @@ Deno.test("the step that drops metadata needs a rule for each entry", () => {
 			.replace("	removed(web", '	added(ice, down: "?");\n	added(sugar_cane, down: "?");\n	removed(web'),
 	);
 	equal(step().missing(), []);
+});
+
+const PIGS: Classes = {
+	a: { parent: "java/lang/Object", keys: [["x", "p", "a"], ["y", "q", "a"]] },
+	b: { parent: "a", keys: [["x", "q", "b"]] },
+	c: { parent: "b", keys: [] },
+	d: { parent: "c", keys: [["x", "r", "d"]] },
+};
+const MAPPINGS = `# notes
+net.minecraft.Entity -> a:
+    int LIMIT -> l
+    1:2:int id(int) -> x
+    net.minecraft.Accessor DATA_SHARED_FLAGS_ID -> x
+    net.minecraft.Accessor DATA_AIR -> y
+net.minecraft.LivingEntity -> b:
+    net.minecraft.Accessor DATA_HEALTH_ID -> x
+net.minecraft.Wolf -> d:
+    net.minecraft.Accessor DATA_HEALTH_ID -> x
+net.minecraft.EntityDataSerializers -> s:
+    net.minecraft.Serializer BYTE -> p
+    net.minecraft.Serializer INT -> q
+    net.minecraft.Serializer BLOCK_STATE -> r
+`;
+
+Deno.test("metadata keys are named after the fields of vanilla", () => {
+	const found = { types: { wolf: "d" }, serializers: ["p", "q", "r"], classes: PIGS };
+	const table = tableOf("1.17", found, parseMappings(MAPPINGS), (n) => n);
+	const lines = [...shown(table).values()];
+	const keys = `registry(entity_type, keys: true) => (
+	entity: (shared_flags: byte, air: int),
+	living_entity: (extends: entity, health: int),
+	wolf: (extends: living_entity, tail_health: optional_block_state),
+);
+`;
+	equal(withKeys("", lines), keys);
+	equal(namesOf(table, "wolf"), ["shared_flags", "air", "health", "tail_health"]);
+	const text = `${LISTS}\n${keys}\n${SONG}`;
+	equal(withKeys(`${LISTS}\n${SONG}`, lines), text);
+	equal(withKeys(text, lines), text);
+	equal(withKeys(text, []), `${LISTS}\n${SONG}`);
+	const songs = [...parseContents(SONG)].map(([registry, entries]) => ({ registry, entries }));
+	equal(withData(withContents(text, songs), []), text);
+	equal(withList(text, "old", [[0, "stone"]], true), text);
 });
 
 Deno.test("server reports become registry data", async () => {

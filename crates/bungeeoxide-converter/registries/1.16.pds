@@ -4605,6 +4605,29 @@ registry("worldgen/biome") => [
 	basalt_deltas,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_arrow: (extends: entity, flags: byte, pierce_level: byte),
+	fishing_bobber: (extends: entity, hooked_entity: int, biting: boolean),
+	hoglin: (extends: ageable_mob, immune_to_zombification: boolean),
+	piglin: (
+		extends: mob,
+		baby: boolean,
+		immune_to_zombification: boolean,
+		is_charging_crossbow: boolean,
+		is_dancing: boolean,
+	),
+	potion: throwable_item_projectile,
+	strider: (extends: ageable_mob, boost_time: int, suffocating: boolean, saddle: boolean),
+	wolf: (
+		extends: tamable_animal,
+		interested: boolean,
+		collar_color: int,
+		remaining_anger_time: int,
+	),
+	zoglin: (extends: mob, baby: boolean),
+	zombified_piglin: zombie,
+);
+
 registry(dimension_type) => (
 	overworld: (
 		piglin_safe: false,

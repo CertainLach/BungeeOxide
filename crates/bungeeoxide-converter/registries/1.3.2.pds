@@ -426,3 +426,9 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	arrow: (extends: entity, flags: byte(16)),
+	enderman: (extends: mob, carried_block: byte(16), carried_metadata: byte, creepy: byte),
+	wolf: (extends: tamable_animal, health: int(18), interested: byte),
+);

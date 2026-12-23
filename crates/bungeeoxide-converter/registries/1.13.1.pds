@@ -3356,6 +3356,10 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_arrow: (extends: entity, flags: byte, owneruuid: optional_uuid),
+);
+
 registry(entity_type, data: true) => (
 	area_effect_cloud: (category: "mob"),
 	armor_stand: (category: "mob"),

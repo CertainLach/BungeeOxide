@@ -1635,6 +1635,24 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_illager: (extends: mob, flags: byte),
+	evoker: spellcaster_illager,
+	illusioner: spellcaster_illager,
+	parrot: (extends: tamable_animal, variant: int),
+	player: (
+		extends: living_entity,
+		player_absorption: float,
+		score: int,
+		player_mode_customisation: byte,
+		player_main_hand: byte,
+		shoulder_left: compound_tag,
+		shoulder_right: compound_tag,
+	),
+	spellcaster_illager: (extends: abstract_illager, spell_casting: byte),
+	vindicator: abstract_illager,
+);
+
 registry(entity_type, data: true) => (
 	item: (category: "mob"),
 	experience_orb: (name: "xp_orb", category: "mob"),

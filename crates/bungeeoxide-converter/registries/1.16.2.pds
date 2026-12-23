@@ -4533,6 +4533,17 @@ registry(enchantment) => [
 	vanishing_curse,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_piglin: (extends: mob, immune_to_zombification: boolean),
+	piglin: (
+		extends: abstract_piglin,
+		baby: boolean,
+		is_charging_crossbow: boolean,
+		is_dancing: boolean,
+	),
+	piglin_brute: abstract_piglin,
+);
+
 registry(dimension_type) => (
 	overworld: (
 		bed_works: true,

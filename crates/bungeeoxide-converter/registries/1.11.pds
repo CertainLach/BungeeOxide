@@ -1540,6 +1540,41 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_chested_horse: (extends: abstract_horse, chest: boolean),
+	abstract_horse: (extends: ageable_mob, flags: byte, owner_uuid: optional_uuid),
+	abstract_skeleton: (extends: mob, swinging_arms: boolean),
+	donkey: abstract_chested_horse,
+	elder_guardian: guardian,
+	evoker: (extends: mob, spell_casting: byte),
+	evoker_fangs: entity,
+	firework_rocket: (extends: entity, fireworks_item: item_stack, attached_to_target: int),
+	guardian: (extends: mob, moving: boolean, attack_target: int),
+	horse: (extends: abstract_horse, type_variant: int, armor: int),
+	husk: zombie,
+	llama: (extends: abstract_chested_horse, strength: int, swag: int, variant: int),
+	llama_spit: entity,
+	mule: abstract_chested_horse,
+	pig: (extends: ageable_mob, saddle: boolean, boost_time: int),
+	shulker: (
+		extends: mob,
+		attach_face: direction,
+		attach_pos: optional_block_pos,
+		peek: byte,
+		color: byte,
+	),
+	skeleton: abstract_skeleton,
+	skeleton_horse: abstract_horse,
+	snow_golem: (extends: mob, pumpkin: byte),
+	stray: abstract_skeleton,
+	vex: (extends: mob, flags: byte),
+	vindicator: (extends: mob, flags: byte),
+	wither_skeleton: abstract_skeleton,
+	zombie: (extends: mob, baby: boolean, special_type: int, hands_up: boolean),
+	zombie_horse: abstract_horse,
+	zombie_villager: (extends: zombie, converting: boolean, profession: int),
+);
+
 registry(entity_type, data: true) => (
 	item: (category: "mob"),
 	experience_orb: (name: "xp_orb", category: "mob"),

@@ -17,7 +17,7 @@ export type Meta = {
 	mainClass: string;
 	assets: string;
 	javaVersion?: { majorVersion: number };
-	downloads: { client: Artifact; server?: Artifact };
+	downloads: { client: Artifact; server?: Artifact; server_mappings?: Artifact };
 	assetIndex: { id: string; url: string; sha1: string };
 	libraries: Library[];
 	minecraftArguments?: string;
@@ -57,7 +57,7 @@ async function get(url: string) {
 	}
 }
 
-async function download({ url, sha1: expected }: Artifact, path: string) {
+export async function download({ url, sha1: expected }: Artifact, path: string) {
 	if (await exists(path)) return path;
 	const bytes = await get(url);
 	if (await sha1(bytes) !== expected) throw new Error(`${url}: sha1 mismatch`);

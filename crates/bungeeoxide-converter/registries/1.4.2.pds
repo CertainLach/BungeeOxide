@@ -456,3 +456,16 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	bat: (extends: mob, flags: byte(16)),
+	item_frame: (extends: entity, item: item_stack(2), quarter_rotation: byte),
+	mob: (extends: entity, effect_color: int(8), effect_ambience: byte),
+	skeleton: (extends: mob, type: byte(13)),
+	witch: (extends: mob, using_item: byte(21)),
+	wither: (extends: mob, health: int(16), target_a: int, target_b: int, target_c: int, inv: int),
+	wither_skull: (extends: entity, dangerous: byte(10)),
+	wolf: (extends: tamable_animal, health: int(18), interested: byte, collar_color: byte),
+	zombie: (extends: mob, baby: byte(12), villager: byte, converting: byte),
+	zombie_pigman: zombie,
+);

@@ -5736,6 +5736,10 @@ registry(block_entity_type) => [
 	sculk_shrieker,
 ];
 
+registry(entity_type, keys: true) => (
+	allay: (extends: mob, dancing: boolean, can_duplicate: boolean),
+);
+
 registry(chat_type) => (
 	chat: (
 		chat: (translation_key: "chat.type.text", parameters: ["sender", "content"]),

@@ -3962,6 +3962,12 @@ registry("worldgen/biome") => [
 	bamboo_jungle_hills,
 ];
 
+registry(entity_type, keys: true) => (
+	abstract_villager: (extends: ageable_mob, unhappy_counter: int),
+	villager: (extends: abstract_villager, villager_data: villager_data),
+	wandering_trader: abstract_villager,
+);
+
 registry(entity_type, data: true) => (
 	area_effect_cloud: (category: "mob"),
 	armor_stand: (category: "mob"),

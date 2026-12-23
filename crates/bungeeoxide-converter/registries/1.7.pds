@@ -766,6 +766,27 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	command_block_minecart: (
+		extends: abstract_minecart,
+		command_name: string(23),
+		last_output: string,
+	),
+	creeper: (extends: mob, swell_dir: byte(16), is_powered: byte, is_ignited: byte),
+	egg: entity,
+	falling_dragon_egg: falling_block,
+	fishing_bobber: entity,
+	horse: (
+		extends: ageable_mob,
+		chest_flags: int(16),
+		type: byte(19),
+		type_variant: int,
+		owner_uuid: string,
+		armor: int,
+	),
+	tamable_animal: (extends: ageable_mob, flags: byte(16), owneruuid: string),
+);
+
 registry(entity_type, data: true) => (
 	creeper: (name: "Creeper", category: "mob"),
 	skeleton: (name: "Skeleton", category: "mob"),

@@ -1419,6 +1419,27 @@ registry("worldgen/biome") => [
 	modified_badlands_plateau,
 ];
 
+registry(entity_type, keys: true) => (
+	entity: (
+		shared_flags: byte,
+		air_supply: int,
+		custom_name: string,
+		custom_name_visible: boolean,
+		silent: boolean,
+		no_gravity: boolean,
+	),
+	area_effect_cloud: (
+		extends: entity,
+		radius: float,
+		color: int,
+		waiting: boolean,
+		particle: int,
+		particle_param_1: int,
+		particle_param_2: int,
+	),
+	polar_bear: (extends: ageable_mob, standing: boolean),
+);
+
 registry(entity_type, data: true) => (
 	mob: (name: "Mob", category: "mob"),
 	monster: (name: "Monster", category: "mob"),

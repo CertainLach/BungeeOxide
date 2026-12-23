@@ -491,3 +491,29 @@ registry(item, metadata: true) => [
 registry(potion, metadata: true) => [
 	potion,
 ];
+
+registry(entity_type, keys: true) => (
+	abstract_minecart: (
+		extends: entity,
+		hurt: int(17),
+		hurtdir: int,
+		damage: int,
+		display_tile: int,
+		display_offset: int,
+		custom_display: byte,
+	),
+	chest_minecart: abstract_minecart,
+	furnace_minecart: (extends: abstract_minecart, fuel: byte(16)),
+	hopper_minecart: abstract_minecart,
+	minecart: abstract_minecart,
+	mob: (
+		extends: entity,
+		custom_name: string(5),
+		custom_name_visible: byte,
+		effect_color: int(8),
+		effect_ambience: byte,
+		arrow_count: byte,
+	),
+	spawner_minecart: abstract_minecart,
+	tnt_minecart: abstract_minecart,
+);
