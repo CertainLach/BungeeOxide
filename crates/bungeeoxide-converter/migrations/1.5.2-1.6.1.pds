@@ -36,6 +36,10 @@ namespace(play) {
 			converted(amount);
 		};
 
+		updated(packet_update_time) {
+			converted(time, down: abs(./time));
+		};
+
 		updated(packet_update_health) {
 			converted(health, up: f32(./health), down: match(bool(./health > 0.0)) { true => max(i16(round(./health)), 1); false => 0; });
 		};

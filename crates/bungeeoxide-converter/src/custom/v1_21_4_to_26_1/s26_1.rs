@@ -349,24 +349,45 @@ pub fn late_bypassed_down_1_21_11(
 	Ok(v.bypassed_by.clone().and_then(|s| set_tag(s).ok()))
 }
 
+#[derive(Clone, Copy, Default)]
+struct DayClock {
+	age: i64,
+	ticks: i64,
+	rate: f32,
+}
+
+fn day_clock(v: &b::play_to_client_packet_update_time::Ty, cx: &mut Session) -> DayClock {
+	let clock = cx.state::<DayClock>();
+	*clock = match v.clock_updates.iter().find(|c| c.id == 0) {
+		Some(c) => DayClock {
+			age: v.age,
+			ticks: c.total_ticks,
+			rate: c.rate,
+		},
+		None => {
+			let passed = v.age.saturating_sub(clock.age) as f64 * clock.rate as f64;
+			DayClock {
+				age: v.age,
+				ticks: clock.ticks.saturating_add(passed as i64),
+				rate: clock.rate,
+			}
+		}
+	};
+	*clock
+}
+
 pub fn late_day_time_down_1_21_11(
 	v: &b::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<i64> {
-	Ok(v.clock_updates
-		.iter()
-		.find(|c| c.id == 0)
-		.map_or(0, |c| c.total_ticks))
+	Ok(day_clock(v, cx).ticks)
 }
 
 pub fn late_tick_day_time_down_1_21_11(
 	v: &b::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
+	cx: &mut Session,
 ) -> Result<bool> {
-	Ok(v.clock_updates
-		.iter()
-		.find(|c| c.id == 0)
-		.is_some_and(|c| c.rate != 0.0))
+	Ok(day_clock(v, cx).rate != 0.0)
 }
 
 fn age_locked(cx: &mut Session) -> Option<u8> {

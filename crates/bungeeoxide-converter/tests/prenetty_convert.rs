@@ -988,3 +988,18 @@ fn strings_fit_the_limits_of_1_0_and_1_1() {
 		vec![window("Game Menu (Right Click)").0]
 	);
 }
+
+#[test]
+fn a_frozen_time_is_not_negative_before_1_6() {
+	let down = |time| {
+		run(
+			Root::PlayToClient,
+			Version::V1_6_1,
+			Version::V1_5_2,
+			&w(0x04).i64(9).i64(time).0,
+			&mut Session::new(),
+		)
+	};
+	assert_eq!(down(-6000), vec![w(0x04).i64(9).i64(6000).0]);
+	assert_eq!(down(6000), vec![w(0x04).i64(9).i64(6000).0]);
+}

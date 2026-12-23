@@ -818,6 +818,45 @@ fn sneaking_input_becomes_entity_action() {
 }
 
 #[test]
+fn the_time_of_day_goes_on_without_clock_updates() {
+	use z::play_to_client_packet_update_time as time;
+	let mut cx = Session::new();
+	let mut down = |age, clock: Option<(i64, f32)>| {
+		let packet = z::play_to_client_packet::Ty::UpdateTime(time::Ty {
+			age,
+			clock_updates: clock
+				.map(|(total_ticks, rate)| {
+					z::play_to_client_packet_update_time_clock_updates_items::Ty {
+						id: 0,
+						total_ticks,
+						partial_tick: 0.0,
+						rate,
+					}
+				})
+				.into_iter()
+				.collect(),
+		});
+		let out = run(
+			Root::PlayToClient,
+			Version::V26_1,
+			Version::V1_21_11,
+			&packet,
+			z::play_to_client_packet::serialize,
+			|input| v1_21_11::play_to_client_packet::deserialize(input),
+			&mut cx,
+		);
+		let [v1_21_11::play_to_client_packet::Ty::UpdateTime(t)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		(t.time, t.tick_day_time)
+	};
+	assert_eq!(down(100, Some((6000, 1.0))), (6000, true));
+	assert_eq!(down(120, None), (6020, true));
+	assert_eq!(down(140, Some((6000, 0.0))), (6000, false));
+	assert_eq!(down(160, None), (6000, false));
+}
+
+#[test]
 fn time_becomes_clock_updates() {
 	let p = a::play_to_client_packet::Ty::UpdateTime(a::play_to_client_packet_update_time::Ty {
 		age: 100,
