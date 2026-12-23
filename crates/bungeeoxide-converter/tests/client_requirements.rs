@@ -1,6 +1,6 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3,
-	v1_20_3, v1_20_5, v1_21_1, v1_21_3,
+	Root, Version, convert, v1_8, v1_12_2, v1_15_2, v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2,
+	v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, registry};
@@ -104,6 +104,29 @@ fn attributes_newer_than_1_15_are_left_out() {
 	};
 	let keys: Vec<&str> = p.properties.iter().map(|p| p.key.as_str()).collect();
 	assert_eq!(keys, ["generic.maxHealth", "generic.armor"]);
+}
+
+#[test]
+fn block_entity_updates_name_the_block_entity_before_1_18() {
+	use v1_18::play_to_client_packet_tile_entity_data as data;
+	let update = v1_18::play_to_client_packet::Ty::TileEntityData(data::Ty {
+		location: v1_18::position::Ty { x: 5, z: -6, y: 70 },
+		action: v1_18::block_entity_type::BlockEntityType(registry_id(Version::V1_18, "skull")),
+		nbt_data: None,
+	});
+	let out = run!(PlayToClient, v1_18 V1_18 => v1_8 V1_8, play_to_client_packet, update, &mut Session::new());
+	let [v1_8::play_to_client_packet::Ty::TileEntityData(p)] = out.as_slice() else {
+		panic!("{out:?}")
+	};
+	let nbt = format!("{:?}", p.nbt_data);
+	for field in ["\"id\"", "Int(5)", "Int(70)", "Int(-6)"] {
+		assert!(nbt.contains(field), "{nbt}");
+	}
+}
+
+fn registry_id(version: Version, name: &str) -> i32 {
+	use bungeeoxide_converter::generated::convert::RegistryKey;
+	RegistryKey::BlockEntityType.id_of(version, name).unwrap()
 }
 
 macro_rules! commands {

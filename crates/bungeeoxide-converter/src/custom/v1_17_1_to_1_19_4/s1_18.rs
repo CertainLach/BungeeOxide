@@ -211,18 +211,8 @@ pub fn caves_tile_entity_nbt_down_1_17_1(
 	src: &v1_18::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<Option<Entry>> {
-	let mut tag = src.nbt_data.clone();
-	if let (
-		BlockEntityType(8),
-		Some(Entry {
-			value: Payload::Compound(c),
-			..
-		}),
-	) = (src.action, &mut tag)
-	{
-		unwrap_spawn_data(c);
-	}
-	Ok(tag)
+	let at = (src.location.x, src.location.y.into(), src.location.z);
+	Ok(old_block_entity(&src.action, src.nbt_data.clone(), at).or_else(|| src.nbt_data.clone()))
 }
 
 fn block_entity_1_18(mut tag: Entry) -> Option<BlockEntity18> {
@@ -251,9 +241,13 @@ fn block_entity_1_18(mut tag: Entry) -> Option<BlockEntity18> {
 	})
 }
 
-fn block_entity_down_1_17_1(x: i32, z: i32, be: BlockEntity18) -> Option<Entry> {
-	let id = RegistryKey::BlockEntityType.name_of(NEW, be.r#type.0)?;
-	let mut c = match be.nbt_data.map(|e| e.value) {
+fn old_block_entity(
+	ty: &BlockEntityType,
+	nbt: Option<Entry>,
+	(x, y, z): (i32, i32, i32),
+) -> Option<Entry> {
+	let id = RegistryKey::BlockEntityType.name_of(NEW, ty.0)?;
+	let mut c = match nbt.map(|e| e.value) {
 		Some(Payload::Compound(c)) => c,
 		_ => Vec::new(),
 	};
@@ -261,10 +255,19 @@ fn block_entity_down_1_17_1(x: i32, z: i32, be: BlockEntity18) -> Option<Entry> 
 		unwrap_spawn_data(&mut c);
 	}
 	c.put("id", Payload::String(format!("minecraft:{id}")));
-	c.put("x", Payload::Int(x * 16 + be.anon.x as i32));
-	c.put("y", Payload::Int(be.y as i32));
-	c.put("z", Payload::Int(z * 16 + be.anon.z as i32));
+	c.put("x", Payload::Int(x));
+	c.put("y", Payload::Int(y));
+	c.put("z", Payload::Int(z));
 	Some(Entry::new("", Payload::Compound(c)))
+}
+
+fn block_entity_down_1_17_1(x: i32, z: i32, be: BlockEntity18) -> Option<Entry> {
+	let at = (
+		x * 16 + be.anon.x as i32,
+		be.y as i32,
+		z * 16 + be.anon.z as i32,
+	);
+	old_block_entity(&be.r#type, be.nbt_data, at)
 }
 
 pub fn caves_block_entities_1_18(list: Vec<Entry>) -> Vec<BlockEntity18> {
