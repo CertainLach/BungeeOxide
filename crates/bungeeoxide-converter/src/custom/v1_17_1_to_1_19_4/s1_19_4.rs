@@ -10,32 +10,6 @@ type Client194 = v1_19_4::play_to_client_packet::Ty;
 const OLD: V = V::V1_19_3;
 const NEW: V = V::V1_19_4;
 
-pub fn caves_particle_up_1_19_4(
-	v: v1_19_3::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_4::particle::Ty> {
-	particle(
-		OLD,
-		NEW,
-		&v,
-		v1_19_3::particle::serialize,
-		v1_19_4::particle::deserialize,
-	)
-}
-
-pub fn caves_particle_down_1_19_3(
-	v: v1_19_4::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::particle::Ty> {
-	particle(
-		NEW,
-		OLD,
-		&v,
-		v1_19_4::particle::serialize,
-		v1_19_3::particle::deserialize,
-	)
-}
-
 world_particles!(caves_world_particles_up_1_19_4, v1_19_3, v1_19_4, OLD, NEW);
 world_particles!(
 	caves_world_particles_down_1_19_3,

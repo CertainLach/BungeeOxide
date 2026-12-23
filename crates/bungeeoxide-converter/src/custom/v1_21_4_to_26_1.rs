@@ -21,7 +21,6 @@ mod s26_2;
 mod s26_3;
 mod s26_4;
 mod s26_4_1;
-mod s26_4_commands;
 
 pub(super) fn forget(cx: &mut crate::Session, id: i32) {
 	world::world(cx).entities.remove(&id);
@@ -39,5 +38,4 @@ pub use s26_2::*;
 pub use s26_3::*;
 pub use s26_4::*;
 pub use s26_4_1::*;
-pub use s26_4_commands::*;
 pub use tags::{late_config_tags, late_play_tags};

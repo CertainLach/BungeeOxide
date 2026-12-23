@@ -228,30 +228,6 @@ pub fn late_icon_down_1_21_11(
 	template_down(v.icon.clone(), cx)
 }
 
-macro_rules! dyes {
-	($($arm:ident: $up:ident, $down:ident;)*) => {
-		$(
-			pub fn $up(v: i32, _cx: &mut Session) -> Result<b::slot_component::Ty> {
-				Ok(b::slot_component::Ty::$arm(recode(&v, crate::pds_native::pds_varint::serialize, b::dye_color::deserialize)?))
-			}
-
-			pub fn $down(v: b::dye_color::Ty, _cx: &mut Session) -> Result<a::slot_component::Ty> {
-				Ok(a::slot_component::Ty::$arm(recode(&v, b::dye_color::serialize, crate::pds_native::pds_varint::deserialize)?))
-			}
-		)*
-	};
-}
-
-dyes! {
-	CatCollar: late_cat_collar_up_26_1, late_cat_collar_down_1_21_11;
-	SheepColor: late_sheep_color_up_26_1, late_sheep_color_down_1_21_11;
-	ShulkerColor: late_shulker_color_up_26_1, late_shulker_color_down_1_21_11;
-	BaseColor: late_base_color_up_26_1, late_base_color_down_1_21_11;
-	WolfCollar: late_wolf_collar_up_26_1, late_wolf_collar_down_1_21_11;
-	TropicalFishBaseColor: late_fish_base_up_26_1, late_fish_base_down_1_21_11;
-	TropicalFishPatternColor: late_fish_pattern_up_26_1, late_fish_pattern_down_1_21_11;
-}
-
 #[derive(Default)]
 struct Config {
 	registries: HashMap<String, Vec<String>>,

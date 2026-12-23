@@ -85,7 +85,7 @@ fn attribute_down(key: &str) -> String {
 }
 
 fn uuid_to_ints(c: &mut [Entry], name: &str) {
-	if let Some(mut v) = c.field_mut(name) {
+	if let Some(v) = c.field_mut(name) {
 		if let Some(uuid) = v.as_str().and_then(parse_uuid) {
 			*v = Payload::uuid(uuid);
 		}
@@ -93,7 +93,7 @@ fn uuid_to_ints(c: &mut [Entry], name: &str) {
 }
 
 fn uuid_to_string(c: &mut [Entry], name: &str) {
-	if let Some(mut v) = c.field_mut(name) {
+	if let Some(v) = c.field_mut(name) {
 		if let Some(uuid) = v.as_uuid() {
 			*v = P::String(format_uuid(uuid));
 		}

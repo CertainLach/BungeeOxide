@@ -1,5 +1,5 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
-use super::step_1_20::{object_data, record, spawn_data};
+use super::step_1_20::{object_data, spawn_data};
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::{Registry, RegistryKey, Root, Version};
@@ -452,21 +452,6 @@ pub fn trails_spawn_entity_1_20_2_to_1_20(
 	p.object_data = spawn_data(NEW, OLD, p.entity_id, p.r#type, p.object_data, cx);
 	Ok(vec![ClientOld::SpawnEntity(p)])
 }
-
-arm!(
-	trails_multi_block_change_1_20_to_1_20_2,
-	Client,
-	MultiBlockChange,
-	old::play_to_client_packet_multi_block_change::Ty,
-	|mut p, _cx| {
-		p.records = p
-			.records
-			.into_iter()
-			.map(|r| record(OLD, NEW, r as i64) as i32)
-			.collect();
-		p
-	}
-);
 
 macro_rules! world_particles {
 	($name:ident, $root:ty, $src:ident, $dst:ident, $from:expr_2021, $to:expr_2021, $item:expr_2021) => {

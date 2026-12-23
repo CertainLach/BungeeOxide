@@ -1,7 +1,5 @@
 updated(slot, both: custom(caves_slot));
 
-updated(particle, up: custom(caves_particle_up_1_19_4), down: custom(caves_particle_down_1_19_3));
-
 updated(command_node) {
 	updated(extraNodeData) {
 		updated(v2) {

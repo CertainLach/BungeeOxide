@@ -2,7 +2,6 @@ mod chunk_data;
 
 use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
-use bungeeoxide_converter::custom::{configuration_1_20_2, configuration_capture_1_20_2};
 use bungeeoxide_converter::generated::convert::RegistryKey;
 use bungeeoxide_converter::generated::convert::v1_13_2::item_id::ItemId;
 use bungeeoxide_converter::generated::convert::v1_14::entity_type::EntityType;
@@ -10,6 +9,7 @@ use bungeeoxide_converter::generated::convert::{
 	Root, convert, inspect, v1_19_4, v1_20, v1_20_2, v1_20_3, v1_20_5,
 };
 use bungeeoxide_converter::pds::{Input, Output};
+use bungeeoxide_converter::{configuration_capture_1_20_2, configuration_packets};
 use bungeeoxide_nbt::{Entry, List, ListItems, Payload};
 use chunk_data::{chunk_bytes, chunk_data};
 use serde_json::Value;
@@ -76,7 +76,7 @@ fn login_1_19_4() -> v1_19_4::play_to_client_packet::Ty {
 #[test]
 fn configuration_reaches_1_20_5() {
 	let mut cx = Session::new();
-	let packets = configuration_1_20_2(&mut cx).unwrap();
+	let packets = configuration_packets(&mut cx).unwrap();
 	assert_eq!(
 		names(Root::ConfigurationToClient, Version::V1_20_2, &packets),
 		[
@@ -168,7 +168,7 @@ fn join_game_reaches_1_20_5_and_feeds_configuration() {
 	)
 	.unwrap();
 	assert_eq!(names(Root::PlayToClient, Version::V1_20_2, &up), ["login"]);
-	let config = configuration_1_20_2(&mut cx).unwrap();
+	let config = configuration_packets(&mut cx).unwrap();
 	let v1_20_2::configuration_to_client_packet::Ty::RegistryData(codec) = decode(
 		&config[0],
 		v1_20_2::configuration_to_client_packet::deserialize,
@@ -743,7 +743,7 @@ fn newer_server_configuration_feeds_old_clients() {
 	)
 	.unwrap();
 	let mut server = Vec::new();
-	for p in &configuration_1_20_2(&mut client).unwrap() {
+	for p in &configuration_packets(&mut client).unwrap() {
 		server.extend(
 			convert(
 				Root::ConfigurationToClient,

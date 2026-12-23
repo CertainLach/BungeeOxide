@@ -553,7 +553,7 @@ impl<T> ChunkColumn<T> {
 				output.write(&s.count.to_be_bytes());
 			}
 			s.states.write(layout, &id, output)?;
-			for light in &s.light {
+			if let Some(light) = &s.light {
 				output.write(&light.block);
 				output.write(light.sky.as_deref().unwrap_or_default());
 			}

@@ -1282,7 +1282,7 @@ pub fn scoreboard_objective_1_7(
 	_cx: &mut Session,
 ) -> Result<Vec<Client7>> {
 	use v1_8::play_to_client_packet_scoreboard_objective_action::Ty as A;
-	let (displayText, action) = match p.action {
+	let (display_text, action) = match p.action {
 		A::V0(a) => (a.display_text, 0),
 		A::V2(a) => (a.display_text, 2),
 		A::Default(t) => (String::new(), t),
@@ -1290,7 +1290,7 @@ pub fn scoreboard_objective_1_7(
 	Ok(vec![Client7::ScoreboardObjective(
 		v1_7::play_to_client_packet_scoreboard_objective::Ty {
 			name: text::truncate(&p.name, 16),
-			display_text: text::truncate(&displayText, 32),
+			display_text: text::truncate(&display_text, 32),
 			action,
 		},
 	)])

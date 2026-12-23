@@ -1,5 +1,5 @@
-use super::common::{self, ParticleMap, Sound, block_state, decode, encode, sound_named, varint};
-use super::step_1_20::{object_data, remap_tags, sound_holder, tag_entries};
+use super::common::{self, ParticleMap, block_state, decode, encode, varint};
+use super::step_1_20::{object_data, remap_tags, tag_entries};
 use super::text;
 use crate::Session;
 use crate::custom::ids::ItemId;
@@ -263,19 +263,6 @@ world_particles!(
 	OLD
 );
 
-fn sound_bytes(s: Sound) -> Vec<u8> {
-	let mut out = Vec::new();
-	match s {
-		Sound::Id(id) => varint(&mut out, id + 1),
-		Sound::Named(name) => {
-			varint(&mut out, 0);
-			out.extend(common::mc_string(&name));
-			out.push(0);
-		}
-	}
-	out
-}
-
 pub fn trails_explosion_1_20_2_to_1_20_3(
 	p: old::play_to_client_packet_explosion::Ty,
 	_cx: &mut Session,
@@ -506,17 +493,6 @@ arm!(
 
 object_data!(trails_object_data_1_20_2_to_1_20_3, old, OLD, NEW);
 object_data!(trails_object_data_1_20_3_to_1_20_2, new, NEW, OLD);
-
-arm!(
-	trails_sound_effect_1_20_2_to_1_20_3,
-	Client,
-	SoundEffect,
-	old::play_to_client_packet_sound_effect::Ty,
-	|mut p, _cx| {
-		p.sound = sound_holder(OLD, NEW, p.sound)?;
-		p
-	}
-);
 
 arm!(
 	trails_tags_1_20_2_to_1_20_3,

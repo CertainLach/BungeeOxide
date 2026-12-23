@@ -583,7 +583,7 @@ impl Proxy {
 					login_c::Ty::Disconnect(reason) => {
 						bail!(
 							"server refused the login: {}",
-							bungeeoxide_converter::custom::localize::legacy(&reason)
+							bungeeoxide_converter::legacy_text(&reason)
 						)
 					}
 					login_c::Ty::EncryptionBegin(request) => {
@@ -695,15 +695,14 @@ impl Proxy {
 							bungeeoxide_nbt::json::text_from_nbt(&reason.value).to_string();
 						bail!(
 							"the server disconnected: {}",
-							bungeeoxide_converter::custom::localize::legacy(&reason)
+							bungeeoxide_converter::legacy_text(&reason)
 						);
 					}
 				}
 			}
 			for p in self.convert(Root::ConfigurationToClient, self.sv, base, data) {
-				let replies =
-					bungeeoxide_converter::custom::configuration_capture_1_20_2(&mut self.cx, &p)
-						.map_err(|e| anyhow!("configuration from the server: {e}"))?;
+				let replies = bungeeoxide_converter::configuration_capture_1_20_2(&mut self.cx, &p)
+					.map_err(|e| anyhow!("configuration from the server: {e}"))?;
 				for reply in replies {
 					self.send(Root::ConfigurationToServer, base, reply).await?;
 				}

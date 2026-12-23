@@ -2,7 +2,7 @@ use crate::custom::ids::DYES;
 use crate::custom::ids::{BlockId, BlockState, LegacyBlock, packed_block, split_block};
 use crate::custom::tracked::TrackedBlocks;
 use crate::generated::convert::v1_7::legacy_block_id::LegacyBlockId;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::sync::OnceLock;
 
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};

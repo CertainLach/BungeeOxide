@@ -2288,7 +2288,7 @@ fn food_and_sword_blocking() {
 			}],
 		})],
 	);
-	bungeeoxide_converter::custom::tricky_enable_legacy_combat(&mut cx);
+	bungeeoxide_converter::tricky_enable_legacy_combat(&mut cx);
 	let window = A::WindowItems(a::play_to_client_packet_window_items::Ty {
 		window_id: 0,
 		state_id: 1,

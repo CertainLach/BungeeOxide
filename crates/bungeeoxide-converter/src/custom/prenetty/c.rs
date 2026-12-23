@@ -11,7 +11,7 @@ use crate::pds::convert::Result;
 use crate::session::Session;
 
 macro_rules! blocks {
-	($to:expr_2021, $m:ident, $map_chunk:ident, $world_event:ident) => {
+	($to:expr_2021, $m:ident, $map_chunk:ident $(, $world_event:ident)?) => {
 		pub fn $map_chunk(
 			mut p: $m::play_to_client_packet_map_chunk::Ty,
 			_cx: &mut Session,
@@ -26,13 +26,13 @@ macro_rules! blocks {
 			Ok(vec![$m::play_to_client_packet::Ty::MapChunk(p)])
 		}
 
-		pub fn $world_event(
+		$(pub fn $world_event(
 			mut p: $m::play_to_client_packet_world_event::Ty,
 			_cx: &mut Session,
 		) -> Result<Vec<$m::play_to_client_packet::Ty>> {
 			p.data = super::world_event_data(p.effect_id, p.data, $to);
 			Ok(vec![$m::play_to_client_packet::Ty::WorldEvent(p)])
-		}
+		})?
 	};
 }
 
@@ -89,12 +89,7 @@ pub(super) fn remap_bulk(
 	chunk::deflate(&out)
 }
 
-blocks!(
-	Version::V1_3_2,
-	v1_3_2,
-	prenetty_map_chunk_1_3_2_down,
-	prenetty_world_event_1_3_2_down
-);
+blocks!(Version::V1_3_2, v1_3_2, prenetty_map_chunk_1_3_2_down);
 
 pub(super) fn meta_1_3_2(m: v1_4_2::entity_metadata::Ty) -> v1_3_2::entity_metadata::Ty {
 	m.into_iter()
@@ -254,10 +249,6 @@ pub fn prenetty_metadata_item_1_4_2(v: OldMetaItem, _cx: &mut Session) -> Result
 		}),
 		OldMetaItem::Default(t) => MidMetaItem::Default(t),
 	})
-}
-
-pub fn prenetty_metadata_item_1_3_2(v: MidMetaItem, _cx: &mut Session) -> Result<OldMetaItem> {
-	Ok(meta_item_1_3_2(v))
 }
 
 fn meta_item_1_3_2(v: MidMetaItem) -> OldMetaItem {

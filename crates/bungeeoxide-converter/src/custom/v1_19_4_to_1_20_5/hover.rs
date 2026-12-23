@@ -92,7 +92,7 @@ fn entity_name(hover: &mut Payload) {
 	let Some(c) = hover.as_compound_mut() else {
 		return;
 	};
-	let Some(mut value) = c.field_mut("value") else {
+	let Some(value) = c.field_mut("value") else {
 		return;
 	};
 	let Some(text) = value.as_str() else { return };

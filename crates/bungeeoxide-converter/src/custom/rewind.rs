@@ -795,7 +795,7 @@ pub fn legacy_down_tile_entity_data_1_8(
 	mut p: v1_9::play_to_client_packet_tile_entity_data::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<C8>> {
-	use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Payload};
+	use bungeeoxide_nbt::{CompoundExt, CompoundVecExt};
 	if p.action == SPAWNER {
 		if let Some(c) = p.nbt_data.as_mut().and_then(|e| e.value.as_compound_mut()) {
 			let name = c

@@ -78,7 +78,7 @@ fn add_height(e: &mut [Entry]) -> Vec<Entry> {
 fn strip_height(c: &mut Vec<Entry>) -> (i64, i64) {
 	let min_y = c.take("min_y").and_then(|p| p.as_i64()).unwrap_or(0);
 	let height = c.take("height").and_then(|p| p.as_i64()).unwrap_or(256);
-	if let Some(mut h) = c.field_mut("logical_height") {
+	if let Some(h) = c.field_mut("logical_height") {
 		if let P::Int(h) = &mut *h {
 			*h = (*h).min(256);
 		}

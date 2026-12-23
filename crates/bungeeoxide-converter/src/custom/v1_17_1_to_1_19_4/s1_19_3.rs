@@ -12,32 +12,6 @@ type Info193 = v1_19_3::play_to_client_packet_player_info::Ty;
 const OLD: V = V::V1_19_2;
 const NEW: V = V::V1_19_3;
 
-pub fn caves_particle_1_19_3(
-	v: v1_19_2::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_3::particle::Ty> {
-	particle(
-		OLD,
-		NEW,
-		&v,
-		v1_19_2::particle::serialize,
-		v1_19_3::particle::deserialize,
-	)
-}
-
-pub fn caves_particle_down_1_19_2(
-	v: v1_19_3::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19_2::particle::Ty> {
-	particle(
-		NEW,
-		OLD,
-		&v,
-		v1_19_3::particle::serialize,
-		v1_19_2::particle::deserialize,
-	)
-}
-
 world_particles!(caves_world_particles_1_19_3, v1_19_2, v1_19_3, OLD, NEW);
 world_particles!(
 	caves_world_particles_down_1_19_2,

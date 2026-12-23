@@ -16,32 +16,6 @@ pub fn caves_seed_1_19<S>(_src: &S, cx: &mut Session) -> Result<i64> {
 	Ok(world(cx).random())
 }
 
-pub fn caves_particle_1_19(
-	v: v1_18_2::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_19::particle::Ty> {
-	particle(
-		OLD,
-		NEW,
-		&v,
-		v1_18_2::particle::serialize,
-		v1_19::particle::deserialize,
-	)
-}
-
-pub fn caves_particle_down_1_18_2(
-	v: v1_19::particle::Ty,
-	_cx: &mut Session,
-) -> Result<v1_18_2::particle::Ty> {
-	particle(
-		NEW,
-		OLD,
-		&v,
-		v1_19::particle::serialize,
-		v1_18_2::particle::deserialize,
-	)
-}
-
 pub(super) fn greedy_string() -> (&'static str, Vec<u8>) {
 	("brigadier:string", vec![2])
 }

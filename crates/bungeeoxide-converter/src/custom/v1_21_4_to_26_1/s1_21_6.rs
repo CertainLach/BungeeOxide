@@ -54,8 +54,6 @@ pub fn late_shearing_sound_up_1_21_6(
 
 same_bytes!(late_teams_up_1_21_6: a::play_to_client_packet_teams => b::play_to_client_packet_teams);
 same_bytes!(late_teams_down_1_21_5: b::play_to_client_packet_teams => a::play_to_client_packet_teams);
-same_bytes!(late_recipe_settings_up_1_21_6: a::play_to_client_packet_recipe_book_settings => b::play_to_client_packet_recipe_book_settings);
-same_bytes!(late_recipe_settings_down_1_21_5: b::play_to_client_packet_recipe_book_settings => a::play_to_client_packet_recipe_book_settings);
 
 const HANGING: &[&str] = &["item_frame", "glow_item_frame", "painting"];
 

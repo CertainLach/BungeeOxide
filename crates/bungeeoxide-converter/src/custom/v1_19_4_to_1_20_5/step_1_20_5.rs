@@ -422,7 +422,7 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 				b.extend(payload);
 				(17, b)
 			}
-			V::WolfVariant(_) | V::ArmadilloState(_) | V::Particles(_) => continue,
+			V::WolfVariant(_) | V::ArmadilloState(_) => continue,
 			_ => match meta_type_down(source_type) {
 				Some(t) => (t, payload.to_vec()),
 				None => continue,
@@ -1548,20 +1548,6 @@ pub fn trails_entity_equipment_1_20_5_to_1_20_3(
 	}
 	Ok(out)
 }
-
-arm!(
-	trails_open_horse_window_1_20_5_to_1_20_3,
-	ClientOld,
-	OpenHorseWindow,
-	new::play_to_client_packet_open_horse_window::Ty,
-	|p, _cx| {
-		old::play_to_client_packet_open_horse_window::Ty {
-			window_id: p.window_id,
-			nb_slots: p.nb_slots + 1,
-			entity_id: p.entity_id,
-		}
-	}
-);
 
 pub fn trails_select_known_packs_1_20_5_to_1_20_3(
 	_packs: Vec<new::configuration_to_client_packet_select_known_packs_items::Ty>,

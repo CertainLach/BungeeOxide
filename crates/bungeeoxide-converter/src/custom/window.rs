@@ -5,7 +5,6 @@ use bungeeoxide_nbt::Payload;
 use super::chunks::{
 	BLOCKS, Biomes, BlockEntity, Column, Heightmap, Light, NIBBLES, Nibbles, Packed, Section,
 };
-use crate::generated::convert::Version;
 
 const LAYER: usize = 256;
 const LIGHT: usize = 18;

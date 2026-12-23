@@ -143,28 +143,6 @@ pub fn block_state(from: Version, to: Version, s: i32) -> i32 {
 	mapped(state_map(from, to), s)
 }
 
-pub enum Sound {
-	Id(i32),
-	Named(String),
-}
-
-pub fn sound(from: Version, to: Version, id: i32) -> Result<Sound> {
-	let Some(name) = RegistryKey::SoundEvent.name_of(from, id) else {
-		return Err(Error::Dropped);
-	};
-	Ok(match RegistryKey::SoundEvent.remap_id(from, to, id) {
-		Some(id) => Sound::Id(id),
-		None => sound_named(to, &format!("minecraft:{name}")),
-	})
-}
-
-pub fn sound_named(to: Version, name: &str) -> Sound {
-	match RegistryKey::SoundEvent.id_of(to, name) {
-		Some(id) => Sound::Id(id),
-		None => Sound::Named(name.to_owned()),
-	}
-}
-
 pub fn varint(out: &mut Vec<u8>, v: i32) {
 	let mut o = crate::pds::Output::from_vec(std::mem::take(out));
 	pds_varint::serialize(&v, &mut o).expect("a varint always fits");

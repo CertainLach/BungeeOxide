@@ -221,7 +221,7 @@ fn a_new_world_of_1_8_is_followed_by_its_spawn_position() {
 	use v1_9::play_to_client_packet::Ty as P9;
 	let mut cx = Session::new();
 	let at = v1_8::position::Ty { x: 5, z: -6, y: 70 };
-	run!(PlayToClient, v1_8 V1_8 => v1_9 V1_9, play_to_client_packet, P8::SpawnPosition(at), &mut cx);
+	let _ = run!(PlayToClient, v1_8 V1_8 => v1_9 V1_9, play_to_client_packet, P8::SpawnPosition(at), &mut cx);
 	let respawn = P8::Respawn(v1_8::play_to_client_packet_respawn::Ty {
 		dimension: -1,
 		difficulty: 1,

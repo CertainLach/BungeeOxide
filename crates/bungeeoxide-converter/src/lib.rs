@@ -1,4 +1,7 @@
-#![allow(
+#![allow(clippy::all)]
+
+mod custom;
+#[allow(
 	non_camel_case_types,
 	non_snake_case,
 	dead_code,
@@ -6,11 +9,8 @@
 	unused_variables,
 	unused_parens,
 	unused_mut,
-	unreachable_patterns,
-	clippy::all
+	unreachable_patterns
 )]
-
-pub mod custom;
 pub mod generated;
 pub mod languages;
 pub mod registry;
@@ -19,6 +19,8 @@ pub mod world;
 
 pub use bungeeoxide_minecraft as minecraft;
 
+pub use custom::localize::legacy as legacy_text;
+pub use custom::{configuration_capture_1_20_2, localize_status, tricky_enable_legacy_combat};
 pub use session::{Outgoing, Session};
 
 pub use generated::convert::{

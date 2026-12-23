@@ -278,7 +278,7 @@ pub fn netty_reply(config: &Config, upstream: Option<&Upstream>, protocol: i32) 
 	}
 	let mut text = reply.to_string();
 	if let Err(e) =
-		bungeeoxide_converter::custom::localize_status(&mut text, PIVOT, shown, &mut Session::new())
+		bungeeoxide_converter::localize_status(&mut text, PIVOT, shown, &mut Session::new())
 	{
 		warn!("can't translate the server list text: {e}");
 	}
@@ -287,7 +287,7 @@ pub fn netty_reply(config: &Config, upstream: Option<&Upstream>, protocol: i32) 
 
 pub fn legacy_motd(description: &Value) -> String {
 	let flat = downgrade(description, Version::V1_7).to_string();
-	bungeeoxide_converter::custom::localize::legacy(&flat)
+	bungeeoxide_converter::legacy_text(&flat)
 		.chars()
 		.map(|c| if c == '\n' || c == '\r' { ' ' } else { c })
 		.filter(|c| *c != '\0')

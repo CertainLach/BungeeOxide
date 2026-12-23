@@ -1,4 +1,4 @@
-use super::common::{self, ParticleMap, Sound, block_state, encode, sound};
+use super::common::{self, ParticleMap, block_state, encode};
 use crate::Session;
 use crate::custom::ids::{EntityType, ItemId};
 use crate::generated::convert::{RegistryKey, Version};
@@ -250,7 +250,7 @@ pub(super) fn registry_entries<'a>(
 }
 
 pub fn trails_codec_1_19_4_to_1_20(mut v: Entry, _cx: &mut Session) -> Result<Entry> {
-	if let Some(mut l) = registry_entries(&mut v.value, "damage_type") {
+	if let Some(l) = registry_entries(&mut v.value, "damage_type") {
 		let mut entries = l.values();
 		let names: Vec<String> = entries
 			.iter()
@@ -297,7 +297,7 @@ pub fn trails_codec_1_20_to_1_19_4(mut v: Entry, _cx: &mut Session) -> Result<En
 			}
 		}
 	}
-	if let Some(mut l) = registry_entries(&mut v.value, "trim_pattern") {
+	if let Some(l) = registry_entries(&mut v.value, "trim_pattern") {
 		let entries = l
 			.values()
 			.into_iter()
@@ -418,11 +418,6 @@ pub fn trails_block_entity_nbt_1_20(kind: i32, nbt: &mut Option<Entry>, up: bool
 			false => sign_1_20_to_1_19_4(c),
 		}
 	}
-}
-
-pub(super) fn record(from: Version, to: Version, r: i64) -> i64 {
-	let s = block_state(from, to, (r >> 12) as i32) as i64;
-	(s << 12) | (r & 0xfff)
 }
 
 pub fn trails_tile_entity_data_1_19_4_to_1_20(
@@ -554,24 +549,6 @@ pub(super) use object_data;
 
 object_data!(trails_object_data_1_19_4_to_1_20, old, OLD, NEW);
 object_data!(trails_object_data_1_20_to_1_19_4, new, NEW, OLD);
-
-pub(super) fn sound_holder(
-	from: Version,
-	to: Version,
-	s: old::item_sound_holder::Ty,
-) -> Result<old::item_sound_holder::Ty> {
-	use old::item_sound_holder::Ty as H;
-	Ok(match s {
-		H::Id(id) => match sound(from, to, id)? {
-			Sound::Id(id) => H::Id(id),
-			Sound::Named(sound_name) => H::Inline(old::item_sound_event::Ty {
-				sound_name,
-				fixed_range: None,
-			}),
-		},
-		inline => inline,
-	})
-}
 
 pub(super) fn tag_entries(
 	registry: &str,

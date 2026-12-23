@@ -295,7 +295,7 @@ fn dust_colors(registry: &str, tag: &mut Tag, to_int: bool) {
 		_ => return,
 	};
 	for name in names {
-		let Some(mut v) = options.field_mut(name) else {
+		let Some(v) = options.field_mut(name) else {
 			continue;
 		};
 		match (&*v, to_int) {

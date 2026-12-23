@@ -1,4 +1,4 @@
-updated(entityMetadataItem, up: custom(prenetty_metadata_item_1_4_2), down: custom(prenetty_metadata_item_1_3_2));
+updated(entityMetadataItem, up: custom(prenetty_metadata_item_1_4_2));
 
 namespace(play) {
 	namespace(toClient) {

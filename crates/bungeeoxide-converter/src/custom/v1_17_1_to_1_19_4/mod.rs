@@ -5,7 +5,7 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, ListItems, Paylo
 use super::chat_types;
 use crate::custom::chunks::dimension_height;
 use crate::custom::ids::{BlockEntityType, ItemId};
-use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1, v1_18};
+use crate::generated::convert::{RegistryKey, Version as V, v1_13_2, v1_17_1};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::pds_native::pds_nbt;
