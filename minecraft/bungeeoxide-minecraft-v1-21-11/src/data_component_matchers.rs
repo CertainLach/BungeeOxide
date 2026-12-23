@@ -9,6 +9,7 @@ pub struct DataComponentMatchers {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_array_inline_varint::serialize_bytes(&_0.exact_matchers, output)?;
 	super::data_component_matchers_partial_matchers_value_array_inline_varint::serialize_bytes(
 		&_0.partial_matchers,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		exact_matchers: f_exactMatchers,
 		partial_matchers: f_partialMatchers,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.exact_matchers.len() + _0.partial_matchers.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

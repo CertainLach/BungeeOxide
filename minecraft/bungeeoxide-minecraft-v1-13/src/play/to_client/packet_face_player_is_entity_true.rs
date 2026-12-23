@@ -9,6 +9,7 @@ pub struct PacketFacePlayerIsEntityTrue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.entity_feet_eyes, output)?;
 	Ok(())
@@ -23,6 +24,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entity_id: f_entityId,
 		entity_feet_eyes: f_entity_feet_eyes,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.entity_feet_eyes.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

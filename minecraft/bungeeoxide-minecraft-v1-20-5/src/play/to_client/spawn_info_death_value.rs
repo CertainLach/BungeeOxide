@@ -9,6 +9,7 @@ pub struct SpawnInfoDeathValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension_name, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		dimension_name: f_dimensionName,
 		location: f_location,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	9 + _0.dimension_name.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

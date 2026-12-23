@@ -10,6 +10,7 @@ pub struct PacketMultiBlockChangeRecordsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.horizontal_pos, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.y, output)?;
 	super::super::super::block_state::serialize_bytes(&_0.block_id, output)?;

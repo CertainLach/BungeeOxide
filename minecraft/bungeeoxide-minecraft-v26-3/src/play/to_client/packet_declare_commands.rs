@@ -9,6 +9,7 @@ pub struct PacketDeclareCommands {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::super::super::command_node_array_inline_varint::serialize_bytes(&_0.nodes, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.root_index, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		nodes: f_nodes,
 		root_index: f_rootIndex,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.nodes.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -104,16 +104,15 @@
         "shelly": "shelly"
       },
       "locked": {
-        "lastModified": 1798056300,
-        "owner": "deltarocks",
-        "repo": "pds2",
-        "rev": "1ad01408b2b785acaf1d325ac397f1e5bb302898",
-        "type": "github"
+        "lastModified": 1798069624,
+        "rev": "a07190d687861dfc9b154eb96f3bc62dd97b9d55",
+        "revCount": 183,
+        "type": "git",
+        "url": "file:///home/lach/Projects/deltarocks/pds2"
       },
       "original": {
-        "owner": "deltarocks",
-        "repo": "pds2",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/lach/Projects/deltarocks/pds2"
       }
     },
     "root": {

@@ -14,6 +14,7 @@ pub struct PacketDeclareRecipesValueDataMinecraftCraftingShaped {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category, output)?;
 	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&_0.width, output)?;
@@ -55,6 +56,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		result: f_result,
 		show_notification: f_showNotification,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5 + _0.group.len() + ::bungeeoxide_minecraft_v1_20_2::slot::estimate_bytes(&_0.result)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

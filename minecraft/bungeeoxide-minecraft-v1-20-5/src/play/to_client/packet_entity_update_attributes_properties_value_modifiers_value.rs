@@ -10,6 +10,7 @@ pub struct PacketEntityUpdateAttributesPropertiesValueModifiersValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(25);
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.amount, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.operation, output)?;

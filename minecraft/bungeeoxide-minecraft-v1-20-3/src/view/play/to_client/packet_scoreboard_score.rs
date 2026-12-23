@@ -33,6 +33,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.item_name, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.score_name, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.value, output)?;
@@ -73,6 +74,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		display_name: f_display_name,
 		styling: f_styling,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	5 + _0.item_name.len() + _0.score_name.len() + _0.display_name.iter().map(|v| 1).sum::<usize>() + super::packet_scoreboard_score_styling::estimate_bytes(&_0.styling)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

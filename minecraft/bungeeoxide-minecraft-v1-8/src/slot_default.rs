@@ -15,6 +15,7 @@ pub struct SlotDefault {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
 	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt_data, output)?;

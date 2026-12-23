@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Ex
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scaling, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed, output)?;
@@ -42,6 +43,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		scaling: f_scaling,
 		speed: f_speed,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	8 + super::super::super::particle::estimate_bytes(&_0.particle)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

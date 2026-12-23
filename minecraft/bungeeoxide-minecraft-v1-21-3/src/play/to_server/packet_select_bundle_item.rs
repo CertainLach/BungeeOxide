@@ -9,6 +9,7 @@ pub struct PacketSelectBundleItem {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.selected_item_index, output)?;
 	Ok(())

@@ -9,6 +9,7 @@ pub struct SlotComponentJukeboxPlayable {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_jukebox_playable_song::serialize_bytes(&_0.song, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_in_tooltip, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		song: f_song,
 		show_in_tooltip: f_showInTooltip,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::slot_component_jukebox_playable_song::estimate_bytes(&_0.song)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

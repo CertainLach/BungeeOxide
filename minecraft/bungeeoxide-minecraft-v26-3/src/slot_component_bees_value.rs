@@ -11,6 +11,7 @@ pub struct SlotComponentBeesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.nbt_data, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks_in_hive, output)?;

@@ -9,6 +9,7 @@ pub struct PacketCommonTransfer {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.host, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.port, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		host: f_host,
 		port: f_port,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.host.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

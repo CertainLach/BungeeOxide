@@ -9,6 +9,7 @@ pub struct SlotComponentCanBreak {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_20_5::item_block_predicate_array_inline_varint::serialize_bytes(
 		&_0.predicates,
 		output,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		predicates: f_predicates,
 		show_tooltip: f_showTooltip,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.predicates.len() * 3
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::UntrustedSlot) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
 	super::untrusted_slot_anon::debug_assert_tag(&_0.anon, &_0.item_count);
 	super::untrusted_slot_anon::serialize_bytes(&_0.anon, output)?;
@@ -42,6 +43,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		item_count: f_itemCount,
 		anon: f_ANON,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + super::untrusted_slot_anon::estimate_bytes(&_0.anon)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

@@ -13,7 +13,7 @@
     url = "github:ipetkov/crane";
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  inputs.pds2.url = "github:deltarocks/pds2";
+  inputs.pds2.url = "git+file:///home/lach/Projects/deltarocks/pds2";
   outputs = {
     self,
     nixpkgs,

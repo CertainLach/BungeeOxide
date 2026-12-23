@@ -35,6 +35,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Add(__v) => super::packet_teams_mode_add::serialize_bytes(__v, output),
@@ -67,6 +68,16 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?))
 		}
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Add(__v) => 1 + super::packet_teams_mode_add::estimate_bytes(__v),
+		Ty::Change(__v) => 1 + super::packet_teams_mode_change::estimate_bytes(__v),
+		Ty::Join(__v) => 2 + __v.len(),
+		Ty::Leave(__v) => 2 + __v.len(),
+		Ty::Remove | Ty::Default(_) => 1,
 	}
 }
 

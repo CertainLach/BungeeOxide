@@ -5,13 +5,12 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 pub type Ty = Vec<super::F32be>;
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(4 + _0.len() * 4);
 	super::i32be::serialize_bytes(
 		&_0.len().try_into().map_err(|_| super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::f32be::serialize_bytes(e, output)?;
-	}
+	output.write_be_slice(_0);
 	Ok(())
 }
 

@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketChatC
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.argument_name, output)?;
 	::bungeeoxide_minecraft_root::view::buffer::sized::check_count(
 		&_0.signature,
@@ -37,6 +38,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		argument_name: f_argumentName,
 		signature: f_signature,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + _0.argument_name.len() + _0.signature.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

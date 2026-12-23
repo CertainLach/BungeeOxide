@@ -9,6 +9,7 @@ pub struct PacketEntityVelocity {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(7);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_v1_0_1::vec3i16::serialize_bytes(&_0.velocity, output)?;
 	Ok(())

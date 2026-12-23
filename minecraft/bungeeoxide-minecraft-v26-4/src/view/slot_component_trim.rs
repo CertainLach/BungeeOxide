@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentTrim) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_trim_material::serialize_bytes(&_0.material, output)?;
 	super::slot_component_trim_pattern::serialize_bytes(&_0.pattern, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		material: f_material,
 		pattern: f_pattern,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

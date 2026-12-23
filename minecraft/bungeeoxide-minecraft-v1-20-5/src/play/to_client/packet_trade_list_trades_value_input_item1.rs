@@ -11,6 +11,7 @@ pub struct PacketTradeListTradesValueInputItem1 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
 	super::super::super::component_count::serialize_bytes(
@@ -41,6 +42,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		item_count: f_itemCount,
 		components: f_components,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.components.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -9,6 +9,7 @@ pub fn view<'i>(_0: &'i super::super::BufferInlineVarint) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(1 + _0.len());
 	super::super::varint::serialize_bytes(
 		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
 		output,

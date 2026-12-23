@@ -11,6 +11,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntit
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + _0.len() * 10);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
 		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,

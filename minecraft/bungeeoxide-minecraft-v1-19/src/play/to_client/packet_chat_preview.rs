@@ -9,6 +9,7 @@ pub struct PacketChatPreview {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.query_id, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.message, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		query_id: f_queryId,
 		message: f_message,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5 + _0.message.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

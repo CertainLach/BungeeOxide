@@ -14,6 +14,7 @@ pub struct ItemEffectDetail {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(6);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.amplifier, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ambient, output)?;

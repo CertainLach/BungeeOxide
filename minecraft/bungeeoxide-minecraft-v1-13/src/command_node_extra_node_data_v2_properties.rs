@@ -314,6 +314,20 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::BrigadierDouble(__v) => super::command_node_extra_node_data_v2_properties_brigadier_double::estimate_bytes(__v),
+		Ty::BrigadierFloat(__v) => super::command_node_extra_node_data_v2_properties_brigadier_float::estimate_bytes(__v),
+		Ty::BrigadierInteger(__v) => super::command_node_extra_node_data_v2_properties_brigadier_integer::estimate_bytes(__v),
+		Ty::BrigadierLong(__v) => super::command_node_extra_node_data_v2_properties_brigadier_long::estimate_bytes(__v),
+		Ty::BrigadierString(__v) => super::command_node_extra_node_data_v2_properties_brigadier_string::estimate_bytes(__v),
+		Ty::MinecraftResource(__v) => 1 + __v.len(),
+		Ty::MinecraftResourceOrTag(__v) => 1 + __v.len(),
+		Ty::BrigadierBool | Ty::MinecraftAngle | Ty::MinecraftBlockPos | Ty::MinecraftBlockPredicate | Ty::MinecraftBlockState | Ty::MinecraftColor | Ty::MinecraftColumnPos | Ty::MinecraftComponent | Ty::MinecraftDimension | Ty::MinecraftEntityAnchor | Ty::MinecraftEntitySummon | Ty::MinecraftFloatRange | Ty::MinecraftFunction | Ty::MinecraftGameProfile | Ty::MinecraftIntRange | Ty::MinecraftItemEnchantment | Ty::MinecraftItemPredicate | Ty::MinecraftItemSlot | Ty::MinecraftItemStack | Ty::MinecraftMessage | Ty::MinecraftMobEffect | Ty::MinecraftNbt | Ty::MinecraftNbtCompoundTag | Ty::MinecraftNbtPath | Ty::MinecraftObjective | Ty::MinecraftObjectiveCriteria | Ty::MinecraftOperation | Ty::MinecraftParticle | Ty::MinecraftResourceLocation | Ty::MinecraftRotation | Ty::MinecraftScoreboardSlot | Ty::MinecraftSwizzle | Ty::MinecraftTeam | Ty::MinecraftTime | Ty::MinecraftUuid | Ty::MinecraftVec2 | Ty::MinecraftVec3 | Ty::Default(_) => 0,
+		Ty::MinecraftEntity(_) | Ty::MinecraftRange(_) | Ty::MinecraftScoreHolder(_) => 1,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::BrigadierBool => 0,

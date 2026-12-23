@@ -27,6 +27,7 @@ pub fn view<'i>(_0: &'i super::super::UntrustedSlotComponentArraySized) -> Ty<'i
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	let _: ::bungeeoxide_minecraft_root::Varint = _0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?;
+	output.reserve(_0.len() * 2);
 	for e in _0.iter() {
 		super::untrusted_slot_component::serialize_bytes(e, output)?;
 	}

@@ -9,6 +9,7 @@ pub struct PacketSetCooldown {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	super::super::super::legacy_item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cooldown_ticks, output)?;
 	Ok(())

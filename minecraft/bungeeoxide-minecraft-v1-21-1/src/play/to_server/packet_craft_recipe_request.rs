@@ -10,6 +10,7 @@ pub struct PacketCraftRecipeRequest {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.recipe, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.make_all, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		recipe: f_recipe,
 		make_all: f_makeAll,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.recipe.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

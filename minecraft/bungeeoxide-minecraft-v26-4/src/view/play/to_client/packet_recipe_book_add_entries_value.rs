@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	super::packet_recipe_book_add_entries_value_recipe::serialize_bytes(&_0.recipe, output)?;
 	super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_flags::serialize_bytes(
 		&_0.flags,
@@ -41,6 +42,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		recipe: f_recipe,
 		flags: f_flags,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + super::packet_recipe_book_add_entries_value_recipe::estimate_bytes(&_0.recipe)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

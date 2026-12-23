@@ -28,6 +28,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketUpdat
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.target, output)?;
@@ -60,6 +61,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		selection_priority: f_selection_priority,
 		placement_priority: f_placement_priority,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	15 + _0.name.len() + _0.target.len() + _0.pool.len() + _0.final_state.len() + _0.joint_type.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

@@ -9,6 +9,7 @@ pub struct UntrustedSlot {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
 	super::untrusted_slot_anon::debug_assert_tag(&_0.anon, &_0.item_count);
 	super::untrusted_slot_anon::serialize_bytes(&_0.anon, output)?;
@@ -28,6 +29,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		item_count: f_itemCount,
 		anon: f_ANON,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::untrusted_slot_anon::estimate_bytes(&_0.anon)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

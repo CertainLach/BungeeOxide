@@ -11,6 +11,7 @@ pub struct SlotComponentBlocksAttacksDamageReductionsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.horizontal_blocking_angle, output)?;
 	::bungeeoxide_minecraft_v1_20_5::id_set_option::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.base, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		base: f_base,
 		factor: f_factor,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	13 + _0.r#type.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

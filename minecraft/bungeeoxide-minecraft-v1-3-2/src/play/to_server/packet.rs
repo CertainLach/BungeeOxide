@@ -107,6 +107,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
@@ -245,6 +246,35 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Login(__v) => 1 + super::packet_login::estimate_bytes(__v),
+		Ty::SetProtocol(__v) => 1 + super::packet_set_protocol::estimate_bytes(__v),
+		Ty::Chat(__v) => 3 + __v.len(),
+		Ty::Respawn(__v) => 1 + ::bungeeoxide_minecraft_v1_2_3::play::to_server::packet_respawn::estimate_bytes(__v),
+		Ty::BlockPlace(__v) => 1 + super::packet_block_place::estimate_bytes(__v),
+		Ty::WindowClick(__v) => 1 + super::packet_window_click::estimate_bytes(__v),
+		Ty::SetCreativeSlot(__v) => 1 + super::packet_set_creative_slot::estimate_bytes(__v),
+		Ty::UpdateSign(__v) => 1 + ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::estimate_bytes(__v),
+		Ty::TabComplete(__v) => 3 + __v.len(),
+		Ty::Settings(__v) => 1 + super::packet_settings::estimate_bytes(__v),
+		Ty::ClientCommand(__v) => 1 + super::packet_client_command::estimate_bytes(__v),
+		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::estimate_bytes(__v),
+		Ty::EncryptionBegin(__v) => 1 + super::packet_encryption_begin::estimate_bytes(__v),
+		Ty::KickDisconnect(__v) => 3 + __v.len(),
+		Ty::LegacyServerListPing(_) | Ty::Default(_) => 1,
+		Ty::Flying(_) | Ty::CloseWindow(_) => 2,
+		Ty::HeldItemSlot(_) | Ty::EnchantItem(_) => 3,
+		Ty::Abilities(_) => 4,
+		Ty::KeepAlive(_) | Ty::Transaction(_) => 5,
+		Ty::ArmAnimation(_) | Ty::EntityAction(_) => 6,
+		Ty::UseEntity(_) | Ty::Look(_) => 10,
+		Ty::BlockDig(_) => 12,
+		Ty::Position(_) => 34,
+		Ty::PositionLook(_) => 42,
 	}
 }
 

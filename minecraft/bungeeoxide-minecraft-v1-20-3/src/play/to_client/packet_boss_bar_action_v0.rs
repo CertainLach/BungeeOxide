@@ -12,6 +12,7 @@ pub struct PacketBossBarActionV0 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.title, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color, output)?;

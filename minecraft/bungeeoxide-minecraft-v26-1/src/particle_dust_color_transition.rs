@@ -10,6 +10,7 @@ pub struct ParticleDustColorTransition {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(12);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.from_color, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.to_color, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scale, output)?;

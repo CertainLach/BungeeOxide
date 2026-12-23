@@ -71,6 +71,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CookieRequest(__v) => {
@@ -191,6 +192,27 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CookieRequest(__v) => 2 + __v.len(),
+		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::estimate_bytes(__v),
+		Ty::RegistryData(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_registry_data::estimate_bytes(__v),
+		Ty::RemoveResourcePack(__v) => 2 + __v.iter().map(|v| 16).sum::<usize>(),
+		Ty::AddResourcePack(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_add_resource_pack::estimate_bytes(__v),
+		Ty::StoreCookie(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_store_cookie::estimate_bytes(__v),
+		Ty::Transfer(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_transfer::estimate_bytes(__v),
+		Ty::FeatureFlags(__v) => 2 + __v.len(),
+		Ty::Tags(__v) => 2 + __v.len() * 2,
+		Ty::SelectKnownPacks(__v) => 2 + __v.len() * 3,
+		Ty::CustomReportDetails(__v) => 2 + __v.len() * 2,
+		Ty::ServerLinks(__v) => 2 + __v.len() * 2,
+		Ty::FinishConfiguration(_) | Ty::ResetChat(_) | Ty::Default(_) => 1,
+		Ty::Disconnect(_) => 2,
+		Ty::Ping(_) => 5,
+		Ty::KeepAlive(_) => 9,
 	}
 }
 

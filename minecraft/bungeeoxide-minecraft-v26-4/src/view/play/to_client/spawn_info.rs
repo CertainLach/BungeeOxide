@@ -28,6 +28,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::SpawnInfo) 
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	super::super::super::super::play::to_client::spawn_info_gamemode::serialize_bytes(
@@ -64,6 +65,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		portal_cooldown: f_portalCooldown,
 		sea_level: f_seaLevel,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	7 + _0.name.len() + super::super::super::super::play::to_client::spawn_info_gamemode::estimate_bytes(&_0.gamemode) + _0.death.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::view::global_pos::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

@@ -32,6 +32,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Survival => Ok(()),
@@ -50,6 +51,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		2_i32 => Ok(Ty::Adventure),
 		3_i32 => Ok(Ty::Spectator),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Survival | Ty::Creative | Ty::Adventure | Ty::Spectator | Ty::Default(_) => 1,
 	}
 }
 

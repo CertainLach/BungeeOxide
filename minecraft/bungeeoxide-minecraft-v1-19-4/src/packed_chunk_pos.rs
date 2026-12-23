@@ -9,6 +9,7 @@ pub struct PackedChunkPos {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
 	Ok(())

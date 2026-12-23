@@ -11,6 +11,7 @@ pub struct SlotComponentCustomModelData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::f32be_array_inline_varint::serialize_bytes(&_0.floats, output)?;
 	::bungeeoxide_minecraft_root::bool_array_inline_varint::serialize_bytes(&_0.flags, output)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&_0.strings, output)?;
@@ -33,6 +34,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		strings: f_strings,
 		colors: f_colors,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.floats.len() * 4 + _0.flags.len() + _0.strings.len() + _0.colors.len() * 4
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

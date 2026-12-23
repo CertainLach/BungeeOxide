@@ -9,6 +9,7 @@ pub struct ParticleDataV43 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::particle_data_v43_position::serialize_bytes(&_0.position, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		position: f_position,
 		ticks: f_ticks,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::particle_data_v43_position::estimate_bytes(&_0.position)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

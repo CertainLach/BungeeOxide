@@ -9,6 +9,7 @@ pub struct ChatTypes {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	super::chat_type::serialize_bytes(&_0.chat, output)?;
 	super::chat_type::serialize_bytes(&_0.narration, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		chat: f_chat,
 		narration: f_narration,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	super::chat_type::estimate_bytes(&_0.chat) + super::chat_type::estimate_bytes(&_0.narration)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

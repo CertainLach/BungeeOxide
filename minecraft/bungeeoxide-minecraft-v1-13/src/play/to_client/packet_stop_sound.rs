@@ -29,6 +29,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V1(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
@@ -45,6 +46,15 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		2_i8 => Ok(Ty::V2(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?)),
 		3_i8 => Ok(Ty::V3(super::packet_stop_sound_v3::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::V2(__v) => 2 + __v.len(),
+		Ty::V3(__v) => 1 + super::packet_stop_sound_v3::estimate_bytes(__v),
+		Ty::Default(_) => 1,
+		Ty::V1(_) => 2,
 	}
 }
 

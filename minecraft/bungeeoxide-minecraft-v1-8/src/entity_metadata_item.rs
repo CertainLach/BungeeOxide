@@ -83,6 +83,18 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::String(__v) => 1 + __v.len(),
+		Ty::ItemStack(__v) => super::slot::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+		Ty::Byte(_) => 1,
+		Ty::Short(_) => 2,
+		Ty::Int(_) | Ty::Float(_) => 4,
+		Ty::BlockPos(_) | Ty::Rotations(_) => 12,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),

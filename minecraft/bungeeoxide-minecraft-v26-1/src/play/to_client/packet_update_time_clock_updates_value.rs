@@ -11,6 +11,7 @@ pub struct PacketUpdateTimeClockUpdatesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.total_ticks, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.partial_tick, output)?;

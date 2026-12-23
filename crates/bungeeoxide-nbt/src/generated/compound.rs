@@ -6,6 +6,7 @@ use crate::pds::{Input, Output};
 pub type Ty = Vec<super::Entry>;
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(1 + _0.len() * 3);
 	for e in _0.iter() {
 		super::entry::serialize_bytes(e, output)?;
 	}

@@ -12,6 +12,7 @@ pub struct PacketAdvancements {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reset, output)?;
 	super::packet_advancements_advancement_mapping_value_array_inline_varint::serialize_bytes(
 		&_0.advancement_mapping,
@@ -48,6 +49,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		progress_mapping: f_progressMapping,
 		show_advancements: f_showAdvancements,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5 + _0.advancement_mapping.len() * 5 + _0.identifiers.len() + _0.progress_mapping.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

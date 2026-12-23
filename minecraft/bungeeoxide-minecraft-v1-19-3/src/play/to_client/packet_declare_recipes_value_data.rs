@@ -297,6 +297,21 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::MinecraftBlasting(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftCampfireCooking(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftCraftingShaped(__v) => super::packet_declare_recipes_value_data_minecraft_crafting_shaped::estimate_bytes(__v),
+		Ty::MinecraftCraftingShapeless(__v) => super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::estimate_bytes(__v),
+		Ty::MinecraftSmelting(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftSmithing(__v) => super::packet_declare_recipes_value_data_minecraft_smithing::estimate_bytes(__v),
+		Ty::MinecraftSmoking(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftStonecutting(__v) => super::packet_declare_recipes_value_data_minecraft_stonecutting::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+		Ty::MinecraftCraftingSpecialArmordye(_) | Ty::MinecraftCraftingSpecialBanneraddpattern(_) | Ty::MinecraftCraftingSpecialBannerduplicate(_) | Ty::MinecraftCraftingSpecialBookcloning(_) | Ty::MinecraftCraftingSpecialFireworkRocket(_) | Ty::MinecraftCraftingSpecialFireworkStar(_) | Ty::MinecraftCraftingSpecialFireworkStarFade(_) | Ty::MinecraftCraftingSpecialMapcloning(_) | Ty::MinecraftCraftingSpecialMapextending(_) | Ty::MinecraftCraftingSpecialRepairitem(_) | Ty::MinecraftCraftingSpecialShielddecoration(_) | Ty::MinecraftCraftingSpecialShulkerboxcoloring(_) | Ty::MinecraftCraftingSpecialSuspiciousstew(_) | Ty::MinecraftCraftingSpecialTippedarrow(_) => 1,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::MinecraftBlasting(__v) => {

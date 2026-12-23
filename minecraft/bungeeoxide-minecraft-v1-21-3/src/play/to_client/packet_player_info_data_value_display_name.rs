@@ -48,6 +48,13 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::True(__v) => 1 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::True(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(__v),

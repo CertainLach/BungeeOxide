@@ -38,6 +38,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentBlocksAttacks) -> Ty
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(24, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.block_delay_seconds, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.disable_cooldown_scale, output)?;
 	super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::serialize_bytes(
@@ -84,6 +85,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		block_sound: f_blockSound,
 		disable_sound: f_disableSound,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	24 + _0.damage_reductions.len() * 13 + _0.bypassed_by.iter().map(|v| 1).sum::<usize>() + _0.block_sound.iter().map(|v| 1).sum::<usize>() + _0.disable_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

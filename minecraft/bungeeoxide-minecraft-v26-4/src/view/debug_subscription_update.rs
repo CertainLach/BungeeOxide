@@ -176,6 +176,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionUpdate) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::DedicatedServerTickTime => Ok(()),
@@ -295,6 +296,28 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			__tagv,
 			::bungeeoxide_minecraft_root::void_option::deserialize_bytes(input)?,
 		)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::Bees(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_bees_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::VillageSections(__v) => 2 + __v.iter().map(|v| 0).sum::<usize>(),
+		Ty::Raids(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 8).sum::<usize>(),
+		Ty::Structures(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 17).sum::<usize>(),
+		Ty::GameEventListeners(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::NeighborUpdates(__v) => 2 + __v.iter().map(|v| 8).sum::<usize>(),
+		Ty::GameEvents(__v) => 2 + __v.iter().map(|v| 25).sum::<usize>(),
+		Ty::Brains(__v) => 2 + __v.iter().map(|v| super::debug_subscription_update_brains_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::Breezes(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_breezes_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::GoalSelectors(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 3).sum::<usize>(),
+		Ty::EntityPaths(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_entity_paths_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::EntityBlockIntersections(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::BeeHives(__v) => 2 + __v.iter().map(|v| 4).sum::<usize>(),
+		Ty::Pois(__v) => 2 + __v.iter().map(|v| 10).sum::<usize>(),
+		Ty::RedstoneWireOrientations(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::Default(_, __v) => 2 + __v.iter().map(|v| 0).sum::<usize>(),
+		Ty::DedicatedServerTickTime => 1,
 	}
 }
 

@@ -50,6 +50,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentEquippable) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	super::super::slot_component_equippable_slot::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
 		&_0.sound,
@@ -103,6 +104,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		shearable: f_shearable,
 		shearing_sound: f_shearingSound,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	10 + super::super::slot_component_equippable_slot::estimate_bytes(&_0.slot) + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.model.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.camera_overlay.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.allowed_entities.iter().map(|v| 1).sum::<usize>() + _0.shearing_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

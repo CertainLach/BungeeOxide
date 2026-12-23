@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentEntityData) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.data, output)?;
 	Ok(())

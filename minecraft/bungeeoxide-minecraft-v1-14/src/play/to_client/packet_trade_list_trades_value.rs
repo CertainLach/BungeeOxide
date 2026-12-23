@@ -16,6 +16,7 @@ pub struct PacketTradeListTradesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(24, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.input_item1, output)?;
 	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.output_item, output)?;
 	::bungeeoxide_minecraft_v1_13_2::slot_option::serialize_bytes(&_0.input_item2, output)?;
@@ -50,6 +51,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		special_price: f_specialPrice,
 		price_multiplier: f_priceMultiplier,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	22 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.input_item1) + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.output_item) + _0.input_item2.iter().map(|v| ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

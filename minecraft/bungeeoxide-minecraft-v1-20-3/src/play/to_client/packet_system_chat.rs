@@ -9,6 +9,7 @@ pub struct PacketSystemChat {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.content, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_action_bar, output)?;
 	Ok(())

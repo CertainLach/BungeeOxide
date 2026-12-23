@@ -13,6 +13,7 @@ pub struct PacketTradeList {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
 	super::packet_trade_list_trades_value_array_inline_varint::serialize_bytes(&_0.trades, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.villager_level, output)?;
@@ -39,6 +40,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		is_regular_villager: f_isRegularVillager,
 		can_restock: f_canRestock,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	6 + _0.trades.len() * 30
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

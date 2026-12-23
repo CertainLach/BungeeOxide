@@ -13,6 +13,7 @@ pub struct SlotComponentWrittenBookContent {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.raw_title, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.filtered_title, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.author, output)?;
@@ -38,6 +39,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		pages: f_pages,
 		resolved: f_resolved,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	6 + _0.raw_title.len() + _0.filtered_title.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.author.len() + _0.pages.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		entity_id: f_entityId,
 		metadata: f_metadata,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2 + _0.metadata.len() * 2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

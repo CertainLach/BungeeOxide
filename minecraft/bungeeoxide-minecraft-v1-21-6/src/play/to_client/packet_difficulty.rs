@@ -9,6 +9,7 @@ pub struct PacketDifficulty {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::packet_difficulty_difficulty::serialize_bytes(&_0.difficulty, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.difficulty_locked, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		difficulty: f_difficulty,
 		difficulty_locked: f_difficultyLocked,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::packet_difficulty_difficulty::estimate_bytes(&_0.difficulty)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

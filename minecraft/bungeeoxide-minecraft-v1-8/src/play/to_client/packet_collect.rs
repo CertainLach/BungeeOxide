@@ -9,6 +9,7 @@ pub struct PacketCollect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.collected_entity_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.collector_entity_id, output)?;
 	Ok(())

@@ -11,6 +11,7 @@ pub struct PacketRecipeBookSettings {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	super::recipe_book_setting::serialize_bytes(&_0.crafting, output)?;
 	super::recipe_book_setting::serialize_bytes(&_0.furnace, output)?;
 	super::recipe_book_setting::serialize_bytes(&_0.blast, output)?;

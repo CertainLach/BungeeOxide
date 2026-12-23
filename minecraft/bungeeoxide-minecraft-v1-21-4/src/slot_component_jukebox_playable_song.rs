@@ -23,6 +23,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::False(__v) => {
@@ -43,6 +44,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		true => Ok(Ty::True(super::slot_component_jukebox_playable_song_true::deserialize_bytes(
 			input,
 		)?)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::False(__v) => 2 + __v.len(),
+		Ty::True(_) => 2,
 	}
 }
 

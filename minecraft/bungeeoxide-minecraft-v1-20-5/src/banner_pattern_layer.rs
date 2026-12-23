@@ -9,6 +9,7 @@ pub struct BannerPatternLayer {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::banner_pattern_layer_pattern::serialize_bytes(&_0.pattern, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color_id, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		pattern: f_pattern,
 		color_id: f_colorId,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

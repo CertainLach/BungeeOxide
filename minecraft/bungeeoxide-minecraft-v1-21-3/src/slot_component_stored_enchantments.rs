@@ -9,6 +9,7 @@ pub struct SlotComponentStoredEnchantments {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::serialize_bytes(
 		&_0.enchantments,
 		output,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		enchantments: f_enchantments,
 		show_in_tooltip: f_showInTooltip,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.enchantments.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -10,6 +10,7 @@ pub struct PacketWorldEvent {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(17);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.effect_id, output)?;
 	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.data, output)?;

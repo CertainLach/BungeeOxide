@@ -67,6 +67,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	}
 }
 
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::Default(_, __v) => super::untrusted_slot_anon_default::estimate_bytes(__v),
+		Ty::V0 => 0,
+	}
+}
+
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	match _0 {
 		Ty::V0 => 0,

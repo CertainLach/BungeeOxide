@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Ch
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	super::chat_type::serialize_bytes(&_0.chat, output)?;
 	super::chat_type::serialize_bytes(&_0.narration, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		chat: f_chat,
 		narration: f_narration,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	super::chat_type::estimate_bytes(&_0.chat) + super::chat_type::estimate_bytes(&_0.narration)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

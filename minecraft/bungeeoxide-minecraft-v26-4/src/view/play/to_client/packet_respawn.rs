@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketRespa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	super::spawn_info::serialize_bytes(&_0.world_state, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.copy_metadata, output)?;
 	Ok(())
@@ -29,6 +30,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		world_state: f_worldState,
 		copy_metadata: f_copyMetadata,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + super::spawn_info::estimate_bytes(&_0.world_state)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

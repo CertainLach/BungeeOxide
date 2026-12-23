@@ -30,6 +30,7 @@ pub fn view<'i>(_0: &'i super::super::PacketCommonSettings) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.locale, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.view_distance, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chat_flags, output)?;
@@ -68,6 +69,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		enable_server_listing: f_enableServerListing,
 		particle_status: f_particleStatus,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	8 + _0.locale.len() + super::super::packet_common_settings_particle_status::estimate_bytes(&_0.particle_status)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

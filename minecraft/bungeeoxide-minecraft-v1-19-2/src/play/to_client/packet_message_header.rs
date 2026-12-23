@@ -11,6 +11,7 @@ pub struct PacketMessageHeader {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::buffer_inline_varint_option::serialize_bytes(
 		&_0.previous_signature,
 		output,
@@ -35,6 +36,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		signature: f_signature,
 		message_hash: f_messageHash,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	19 + _0.previous_signature.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.signature.len() + _0.message_hash.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -10,6 +10,7 @@ pub struct SlotDisplaySmithingTrim {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.material, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.pattern, output)?;

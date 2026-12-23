@@ -9,6 +9,7 @@ pub struct SlotDisplayDyedSlotDemo {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	super::slot_display::serialize_guarded_bytes(&_0.dye, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.target, output)?;
 	Ok(())

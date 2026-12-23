@@ -9,6 +9,7 @@ pub struct ItemBlockProperty {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	super::item_block_property_value::serialize_bytes(&_0.value, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		name: f_name,
 		value: f_value,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + _0.name.len() + super::item_block_property_value::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

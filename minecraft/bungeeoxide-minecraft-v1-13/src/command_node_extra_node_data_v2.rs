@@ -15,6 +15,7 @@ pub struct CommandNodeExtraNodeDataV2 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.parser, output)?;
 	super::command_node_extra_node_data_v2_properties::debug_assert_tag(&_0.properties, &_0.parser);
@@ -46,6 +47,10 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 		properties: f_properties,
 		suggestion_type: f_suggestionType,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.name.len() + _0.parser.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&_0.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&_0.suggestion_type)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -24,6 +24,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntit
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::serialize_bytes(&_0.sound, output)?;
 	super::super::super::super::sound_source::serialize_bytes(&_0.sound_category, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
@@ -50,6 +51,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		pitch: f_pitch,
 		seed: f_seed,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	18 + super::super::super::super::sound_source::estimate_bytes(&_0.sound_category)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

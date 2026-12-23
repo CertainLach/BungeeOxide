@@ -11,6 +11,7 @@ pub struct PacketSculkVibrationSignal {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.source_position, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(
 		&_0.destination_identifier,
@@ -43,6 +44,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		destination: f_destination,
 		arrival_ticks: f_arrivalTicks,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + _0.destination_identifier.len() + super::packet_sculk_vibration_signal_destination::estimate_bytes(&_0.destination)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

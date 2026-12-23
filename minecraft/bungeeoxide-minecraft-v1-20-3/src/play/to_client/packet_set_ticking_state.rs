@@ -9,6 +9,7 @@ pub struct PacketSetTickingState {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.tick_rate, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_frozen, output)?;
 	Ok(())

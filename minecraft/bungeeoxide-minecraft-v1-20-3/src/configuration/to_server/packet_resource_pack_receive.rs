@@ -9,6 +9,7 @@ pub struct PacketResourcePackReceive {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(17);
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.result, output)?;
 	Ok(())

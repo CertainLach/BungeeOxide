@@ -11,6 +11,7 @@ pub struct PacketPrepareCraftingGrid {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.action_number, output)?;
 	super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::serialize_bytes(
@@ -40,6 +41,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		return_entry: f_returnEntry,
 		prepare_entry: f_prepareEntry,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7 + _0.return_entry.len() * 4 + _0.prepare_entry.len() * 4
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -35,6 +35,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V0(__v) => super::packet_boss_bar_action_v0::serialize_bytes(__v, output),
@@ -57,6 +58,17 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		4_i32 => Ok(Ty::V4(super::packet_boss_bar_action_v4::deserialize_bytes(input)?)),
 		5_i32 => Ok(Ty::V5(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::V0(__v) => 1 + super::packet_boss_bar_action_v0::estimate_bytes(__v),
+		Ty::V3(__v) => 2 + __v.len(),
+		Ty::Default(_) => 1,
+		Ty::V5(_) => 2,
+		Ty::V4(_) => 3,
+		Ty::V2(_) => 5,
 	}
 }
 

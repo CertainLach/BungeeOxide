@@ -10,6 +10,7 @@ pub struct PacketBed {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(14);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action, output)?;
 	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;

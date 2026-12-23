@@ -9,6 +9,7 @@ pub struct PacketOpenSignEntity {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(13);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.tile_entity_id, output)?;
 	::bungeeoxide_minecraft_v1_0_1::position_iii::serialize_bytes(&_0.location, output)?;
 	Ok(())

@@ -332,6 +332,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CustomData => Ok(()),
@@ -550,6 +551,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		98_i32 => Ok(Ty::LlamaVariant),
 		99_i32 => Ok(Ty::AxolotlVariant),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CustomData | Ty::MaxStackSize | Ty::ItemModel | Ty::CatVariant | Ty::CatCollar | Ty::SheepColor | Ty::ShulkerColor | Ty::Lore | Ty::Rarity | Ty::Enchantments | Ty::CanPlaceOn | Ty::CanBreak | Ty::AttributeModifiers | Ty::CustomModelData | Ty::TooltipDisplay | Ty::RepairCost | Ty::MaxDamage | Ty::CreativeSlotLock | Ty::EnchantmentGlintOverride | Ty::IntangibleProjectile | Ty::Food | Ty::Consumable | Ty::UseRemainder | Ty::UseCooldown | Ty::DamageResistant | Ty::Tool | Ty::Weapon | Ty::Damage | Ty::AttackRange | Ty::Enchantable | Ty::Equippable | Ty::Repairable | Ty::Glider | Ty::TooltipStyle | Ty::DeathProtection | Ty::BlocksAttacks | Ty::PiercingWeapon | Ty::KineticWeapon | Ty::Unbreakable | Ty::SwingAnimation | Ty::StoredEnchantments | Ty::DyedColor | Ty::MapColor | Ty::MapId | Ty::MapDecorations | Ty::MapPostProcessing | Ty::ChargedProjectiles | Ty::BundleContents | Ty::PotionContents | Ty::UseEffects | Ty::PotionDurationScale | Ty::SuspiciousStewEffects | Ty::WritableBookContent | Ty::WrittenBookContent | Ty::Trim | Ty::DebugStickState | Ty::EntityData | Ty::BucketEntityData | Ty::BlockEntityData | Ty::Instrument | Ty::CustomName | Ty::ProvidesTrimMaterial | Ty::OminousBottleAmplifier | Ty::JukeboxPlayable | Ty::ProvidesBannerPatterns | Ty::Recipes | Ty::LodestoneTracker | Ty::FireworkExplosion | Ty::Fireworks | Ty::Profile | Ty::NoteBlockSound | Ty::MinimumAttackCharge | Ty::BannerPatterns | Ty::BaseColor | Ty::PotDecorations | Ty::Container | Ty::BlockState | Ty::Bees | Ty::Lock | Ty::ContainerLoot | Ty::BreakSound | Ty::VillagerVariant | Ty::DamageType | Ty::WolfVariant | Ty::WolfSoundVariant | Ty::WolfCollar | Ty::FoxVariant | Ty::SalmonSize | Ty::ParrotVariant | Ty::TropicalFishPattern | Ty::TropicalFishBaseColor | Ty::TropicalFishPatternColor | Ty::MooshroomVariant | Ty::ItemName | Ty::RabbitVariant | Ty::PigVariant | Ty::CowVariant | Ty::ChickenVariant | Ty::ZombieNautilusVariant | Ty::FrogVariant | Ty::HorseVariant | Ty::PaintingVariant | Ty::LlamaVariant | Ty::AxolotlVariant | Ty::Default(_) => 1,
 	}
 }
 

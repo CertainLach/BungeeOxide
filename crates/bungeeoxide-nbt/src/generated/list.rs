@@ -10,6 +10,7 @@ pub struct List {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	super::u8::serialize_bytes(&super::list_items::virtual_tag(&_0.items), output)?;
 	super::list_items::serialize_bytes(&_0.items, output)?;
 	Ok(())
@@ -25,6 +26,10 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 		"virtual field type does not match its value source",
 	);
 	Ok(Ty { items: f_items })
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::list_items::estimate_bytes(&_0.items)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

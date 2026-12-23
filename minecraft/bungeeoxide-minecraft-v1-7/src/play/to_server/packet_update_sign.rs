@@ -12,6 +12,7 @@ pub struct PacketUpdateSign {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(14, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text1, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text2, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		text3: f_text3,
 		text4: f_text4,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	14 + _0.text1.len() + _0.text2.len() + _0.text3.len() + _0.text4.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

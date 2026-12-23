@@ -7,6 +7,7 @@ import("specializer:protodef", array, container, union);
 import("./native-models.pds", ModifiedUtf8);
 
 @view borrow
+@scalar string
 def_native(string) {
 	repr(rust::default) {
 		layout(size: 24, niche: true);

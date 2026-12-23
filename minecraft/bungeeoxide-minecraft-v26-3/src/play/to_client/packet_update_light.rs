@@ -15,6 +15,7 @@ pub struct PacketUpdateLight {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_x, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_z, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.sky_light_mask, output)?;
@@ -69,6 +70,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		sky_light: f_skyLight,
 		block_light: f_blockLight,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + _0.sky_light_mask.len() + _0.block_light_mask.len() + _0.empty_sky_light_mask.len() + _0.empty_block_light_mask.len() + _0.sky_light.len() + _0.block_light.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

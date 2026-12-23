@@ -10,6 +10,7 @@ pub struct PacketRecipeBook {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.book_id, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.book_open, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.filter_active, output)?;

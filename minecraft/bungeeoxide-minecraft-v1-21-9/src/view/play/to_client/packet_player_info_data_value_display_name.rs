@@ -72,6 +72,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	}
 }
 
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::True(__v) => 1 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	match _0 {
 		Ty::True(__v) => {

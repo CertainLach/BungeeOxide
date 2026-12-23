@@ -84,6 +84,18 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::V40(__v) => super::slot::estimate_bytes(__v),
+		Ty::V41(__v) => super::particle_data_v41::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+		Ty::V2(_) | Ty::V25(_) | Ty::V3(_) | Ty::V93(_) => 1,
+		Ty::V31(_) => 4,
+		Ty::V14(_) => 16,
+		Ty::V15(_) => 28,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::V14(__v) => super::particle_data_v14::size_of_bytes(__v),

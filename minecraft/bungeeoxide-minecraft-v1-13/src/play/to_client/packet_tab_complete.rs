@@ -11,6 +11,7 @@ pub struct PacketTabComplete {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.start, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.length, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		length: f_length,
 		matches: f_matches,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.matches.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

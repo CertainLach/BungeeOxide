@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ArmorTrimPattern) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.description, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.decal, output)?;
@@ -43,6 +44,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		description: f_description,
 		decal: f_decal,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	3 + _0.asset_id.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

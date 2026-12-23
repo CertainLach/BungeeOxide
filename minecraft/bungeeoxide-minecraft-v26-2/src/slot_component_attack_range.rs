@@ -13,6 +13,7 @@ pub struct SlotComponentAttackRange {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(24);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_range, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_range, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_creative_range, output)?;

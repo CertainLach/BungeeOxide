@@ -191,6 +191,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::BrigadierBool => Ok(()),
@@ -367,6 +368,24 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::MinecraftBlockPos),
 		9_i32 => Ok(Ty::MinecraftColumnPos),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::BrigadierFloat(__v) => 1 + super::command_node_extra_node_data_v2_properties_brigadier_float::estimate_bytes(__v),
+		Ty::BrigadierDouble(__v) => 1 + super::command_node_extra_node_data_v2_properties_brigadier_double::estimate_bytes(__v),
+		Ty::BrigadierInteger(__v) => 1 + super::command_node_extra_node_data_v2_properties_brigadier_integer::estimate_bytes(__v),
+		Ty::BrigadierLong(__v) => 1 + super::command_node_extra_node_data_v2_properties_brigadier_long::estimate_bytes(__v),
+		Ty::MinecraftResourceOrTag(__v) => 2 + __v.len(),
+		Ty::MinecraftResourceOrTagKey(__v) => 2 + __v.len(),
+		Ty::MinecraftResource(__v) => 2 + __v.len(),
+		Ty::MinecraftResourceKey(__v) => 2 + __v.len(),
+		Ty::MinecraftResourceSelector(__v) => 2 + __v.len(),
+		Ty::BrigadierString(__v) => 1 + super::command_node_extra_node_data_v2_properties_brigadier_string::estimate_bytes(__v),
+		Ty::BrigadierBool | Ty::MinecraftVec3 | Ty::MinecraftVec2 | Ty::MinecraftBlockState | Ty::MinecraftBlockPredicate | Ty::MinecraftItemStack | Ty::MinecraftItemPredicate | Ty::MinecraftColor | Ty::MinecraftHexColor | Ty::MinecraftComponent | Ty::MinecraftStyle | Ty::MinecraftMessage | Ty::MinecraftNbt | Ty::MinecraftNbtTag | Ty::MinecraftNbtPath | Ty::MinecraftObjective | Ty::MinecraftObjectiveCriteria | Ty::MinecraftOperation | Ty::MinecraftParticle | Ty::MinecraftAngle | Ty::MinecraftRotation | Ty::MinecraftScoreboardSlot | Ty::MinecraftSwizzle | Ty::MinecraftTeam | Ty::MinecraftItemSlot | Ty::MinecraftItemSlots | Ty::MinecraftResourceLocation | Ty::MinecraftFunction | Ty::MinecraftEntityAnchor | Ty::MinecraftIntRange | Ty::MinecraftFloatRange | Ty::MinecraftDimension | Ty::MinecraftGamemode | Ty::MinecraftTemplateMirror | Ty::MinecraftTemplateRotation | Ty::MinecraftHeightmap | Ty::MinecraftLootTable | Ty::MinecraftLootPredicate | Ty::MinecraftLootModifier | Ty::MinecraftDialog | Ty::MinecraftUuid | Ty::MinecraftGameProfile | Ty::MinecraftBlockPos | Ty::MinecraftColumnPos | Ty::Default(_) => 1,
+		Ty::MinecraftScoreHolder(_) | Ty::MinecraftEntity(_) => 2,
+		Ty::MinecraftTime(_) => 5,
 	}
 }
 

@@ -13,6 +13,7 @@ pub struct Node {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_21_9::vec3i32::serialize_bytes(&_0.position, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.walked_distance, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cost_malus, output)?;
@@ -38,6 +39,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		r#type: f_type,
 		f: f_f,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	25 + super::node_type::estimate_bytes(&_0.r#type)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

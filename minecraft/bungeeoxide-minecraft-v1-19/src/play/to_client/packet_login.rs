@@ -24,6 +24,7 @@ pub struct PacketLogin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(29, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_hardcore, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
@@ -86,6 +87,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		is_flat: f_isFlat,
 		death: f_death,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	29 + _0.world_names.len() + _0.world_type.len() + _0.world_name.len() + _0.death.iter().map(|v| super::packet_login_death_value::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

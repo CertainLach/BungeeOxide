@@ -18,6 +18,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketEditB
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
 		&_0.pages,
@@ -38,6 +39,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		pages: f_pages,
 		title: f_title,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	3 + _0.pages.len() + _0.title.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

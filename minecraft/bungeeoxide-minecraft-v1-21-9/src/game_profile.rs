@@ -10,6 +10,7 @@ pub struct GameProfile {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(18, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	super::game_profile_property_array_inline_varint::serialize_bytes(&_0.properties, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		name: f_name,
 		properties: f_properties,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	18 + _0.name.len() + _0.properties.len() * 3
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

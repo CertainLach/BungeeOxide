@@ -14,6 +14,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::Compound) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(1 + _0.len() * 3);
 	for e in _0.iter() {
 		super::entry::serialize_bytes(e, output)?;
 	}

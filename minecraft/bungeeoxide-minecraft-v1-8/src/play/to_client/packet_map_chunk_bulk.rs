@@ -10,6 +10,7 @@ pub struct PacketMapChunkBulk {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sky_light_sent, output)?;
 	super::packet_map_chunk_bulk_meta_value_array_inline_varint::serialize_bytes(&_0.meta, output)?;
 	::bungeeoxide_minecraft_root::rest_buffer::serialize_bytes(&_0.data, output)?;
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		meta: f_meta,
 		data: f_data,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.meta.len() * 10 + _0.data.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

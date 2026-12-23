@@ -15,6 +15,7 @@ pub struct PacketSpawnEntityItem {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(24);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_spawn_entity_item_item::serialize_bytes(&_0.item, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;

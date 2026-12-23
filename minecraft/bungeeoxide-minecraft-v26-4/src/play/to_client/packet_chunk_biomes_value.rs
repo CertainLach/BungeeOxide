@@ -9,6 +9,7 @@ pub struct PacketChunkBiomesValue {
 }
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve(8);
 	plain_output(::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos::serialize_bytes)(
 		&_0.position,
 		output,

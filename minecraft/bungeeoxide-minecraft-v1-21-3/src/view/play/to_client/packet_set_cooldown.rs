@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketSetCo
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.cooldown_group, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cooldown_ticks, output)?;
 	Ok(())
@@ -30,6 +31,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		cooldown_group: f_cooldownGroup,
 		cooldown_ticks: f_cooldownTicks,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2 + _0.cooldown_group.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

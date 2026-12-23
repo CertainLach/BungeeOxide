@@ -10,6 +10,7 @@ pub struct PacketEditBook {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::super::super::slot::serialize_bytes(&_0.new_book, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.signing, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		signing: f_signing,
 		hand: f_hand,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + super::super::super::slot::estimate_bytes(&_0.new_book)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

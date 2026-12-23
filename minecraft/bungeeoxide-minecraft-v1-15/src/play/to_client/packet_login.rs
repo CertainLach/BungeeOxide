@@ -16,6 +16,7 @@ pub struct PacketLogin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(22, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
@@ -50,6 +51,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		reduced_debug_info: f_reducedDebugInfo,
 		enable_respawn_screen: f_enableRespawnScreen,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	22 + _0.level_type.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -10,6 +10,7 @@ pub struct PacketCombatEventV2 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.player_id, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entity_id: f_entityId,
 		message: f_message,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	6 + _0.message.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

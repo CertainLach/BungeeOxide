@@ -9,6 +9,7 @@ pub struct ChatSessionValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	super::chat_session_value_public_key::serialize_bytes(&_0.public_key, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		uuid: f_uuid,
 		public_key: f_publicKey,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	16 + super::chat_session_value_public_key::estimate_bytes(&_0.public_key)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

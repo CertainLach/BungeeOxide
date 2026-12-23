@@ -13,6 +13,7 @@ pub struct PacketWindowClick {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mouse_button, output)?;

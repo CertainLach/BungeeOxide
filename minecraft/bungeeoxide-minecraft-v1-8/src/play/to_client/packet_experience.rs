@@ -10,6 +10,7 @@ pub struct PacketExperience {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(6);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience_bar, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.level, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.total_experience, output)?;

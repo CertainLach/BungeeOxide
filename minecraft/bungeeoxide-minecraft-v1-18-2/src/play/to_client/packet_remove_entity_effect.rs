@@ -9,6 +9,7 @@ pub struct PacketRemoveEntityEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::super::super::effect_id::serialize_bytes(&_0.effect_id, output)?;
 	Ok(())

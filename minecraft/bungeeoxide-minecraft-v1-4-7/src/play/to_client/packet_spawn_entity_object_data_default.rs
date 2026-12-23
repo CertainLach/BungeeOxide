@@ -10,6 +10,7 @@ pub struct PacketSpawnEntityObjectDataDefault {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(6);
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_x, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_y, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_z, output)?;

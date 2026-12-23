@@ -9,6 +9,7 @@ pub struct SlotComponentDyedColor {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.color, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_tooltip, output)?;
 	Ok(())

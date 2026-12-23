@@ -9,6 +9,7 @@ pub struct PacketSpawnPosition {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(12);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.angle, output)?;
 	Ok(())

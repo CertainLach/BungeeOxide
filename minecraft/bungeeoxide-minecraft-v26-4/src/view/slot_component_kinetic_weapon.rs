@@ -30,6 +30,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentKineticWeapon) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.contact_cooldown_ticks, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.delay_ticks, output)?;
 	::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::serialize_bytes(
@@ -87,6 +88,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		sound: f_sound,
 		hit_sound: f_hitSound,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	15 + _0.dismount_conditions.iter().map(|v| 9).sum::<usize>() + _0.knockback_conditions.iter().map(|v| 9).sum::<usize>() + _0.damage_conditions.iter().map(|v| 9).sum::<usize>() + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

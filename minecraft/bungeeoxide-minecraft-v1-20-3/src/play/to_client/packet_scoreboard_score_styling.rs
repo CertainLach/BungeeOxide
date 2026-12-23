@@ -59,6 +59,13 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	Ok(Ty::Default(__tag.clone()))
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Default(_) => 0,
+		Ty::V1(_) | Ty::V2(_) => 1,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::V1(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),

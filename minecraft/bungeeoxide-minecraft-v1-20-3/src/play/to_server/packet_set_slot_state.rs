@@ -10,6 +10,7 @@ pub struct PacketSetSlotState {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.state, output)?;

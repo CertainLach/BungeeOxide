@@ -11,6 +11,7 @@ pub struct SlotComponentPotDecorations {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	super::item_stack_template_option::serialize_bytes(&_0.back, output)?;
 	super::item_stack_template_option::serialize_bytes(&_0.left, output)?;
 	super::item_stack_template_option::serialize_bytes(&_0.right, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		right: f_right,
 		front: f_front,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.back.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.left.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.right.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.front.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

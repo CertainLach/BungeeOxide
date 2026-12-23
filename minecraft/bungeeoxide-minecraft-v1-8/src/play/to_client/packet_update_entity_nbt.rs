@@ -9,6 +9,7 @@ pub struct PacketUpdateEntityNbt {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&_0.tag, output)?;
 	Ok(())

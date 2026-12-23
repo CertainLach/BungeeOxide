@@ -14,6 +14,7 @@ pub struct ParticleDataV16 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(28);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_red, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_green, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_blue, output)?;

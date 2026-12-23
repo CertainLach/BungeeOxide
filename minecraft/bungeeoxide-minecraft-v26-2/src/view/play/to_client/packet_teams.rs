@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.team, output)?;
 	super::packet_teams_mode::serialize_bytes(&_0.mode, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		team: f_team,
 		mode: f_mode,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + _0.team.len() + super::packet_teams_mode::estimate_bytes(&_0.mode)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

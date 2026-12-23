@@ -10,6 +10,7 @@ pub struct PacketTitleV2 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(12);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_in, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.stay, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_out, output)?;

@@ -21,6 +21,7 @@ pub fn virtual_size(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	let _: ::bungeeoxide_minecraft_root::Varint = _0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?;
+	output.reserve(_0.len() * 2);
 	for e in _0.iter() {
 		super::packet_multi_block_change_coordinates_value::serialize_bytes(e, output)?;
 	}

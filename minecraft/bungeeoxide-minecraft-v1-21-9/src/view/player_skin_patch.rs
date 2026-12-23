@@ -20,6 +20,7 @@ pub fn view<'i>(_0: &'i super::super::PlayerSkinPatch) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.body, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.cape, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.elytra, output)?;
@@ -39,6 +40,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		elytra: f_elytra,
 		model: f_model,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	4 + _0.body.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.cape.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.elytra.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.model.iter().map(|v| super::super::player_skin_patch_model_value::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

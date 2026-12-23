@@ -11,6 +11,7 @@ pub struct Vec4f {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(16);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;

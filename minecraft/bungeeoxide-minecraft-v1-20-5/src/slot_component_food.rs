@@ -12,6 +12,7 @@ pub struct SlotComponentFood {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.nutrition, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.saturation_modifier, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_always_eat, output)?;
@@ -38,6 +39,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		seconds_to_eat: f_secondsToEat,
 		effects: f_effects,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	11 + _0.effects.len() * 11
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

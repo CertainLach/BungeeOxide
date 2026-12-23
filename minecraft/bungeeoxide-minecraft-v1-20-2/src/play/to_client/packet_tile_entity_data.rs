@@ -10,6 +10,7 @@ pub struct PacketTileEntityData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.action, output)?;
 	::bungeeoxide_minecraft_root::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;

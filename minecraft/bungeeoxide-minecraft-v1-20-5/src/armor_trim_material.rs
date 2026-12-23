@@ -11,6 +11,7 @@ pub struct ArmorTrimMaterial {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.asset_name, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ingredient_id, output)?;
 	super::armor_trim_material_override_armor_assets_value_array_inline_varint::serialize_bytes(
@@ -35,6 +36,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		override_armor_assets: f_overrideArmorAssets,
 		description: f_description,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.asset_name.len() + _0.override_armor_assets.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

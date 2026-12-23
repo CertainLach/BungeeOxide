@@ -386,6 +386,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CustomData => Ok(()),
@@ -640,6 +641,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		98_i32 => Ok(Ty::MooshroomVariant),
 		99_i32 => Ok(Ty::RabbitVariant),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CustomData | Ty::MaxStackSize | Ty::ItemModel | Ty::PigVariant | Ty::PigSoundVariant | Ty::CowVariant | Ty::CowSoundVariant | Ty::ChickenVariant | Ty::ChickenSoundVariant | Ty::ZombieNautilusVariant | Ty::FrogVariant | Ty::HorseVariant | Ty::PaintingVariant | Ty::Lore | Ty::LlamaVariant | Ty::AxolotlVariant | Ty::CatVariant | Ty::CatSoundVariant | Ty::CatCollar | Ty::SheepColor | Ty::ShulkerColor | Ty::ProvidesPotteryPattern | Ty::SignTextFront | Ty::SignTextBack | Ty::Rarity | Ty::Waxed | Ty::CushionColor | Ty::Enchantments | Ty::CanPlaceOn | Ty::CanBreak | Ty::AttributeModifiers | Ty::CustomModelData | Ty::TooltipDisplay | Ty::RepairCost | Ty::MaxDamage | Ty::CreativeSlotLock | Ty::EnchantmentGlintOverride | Ty::IntangibleProjectile | Ty::Food | Ty::Consumable | Ty::UseRemainder | Ty::UseCooldown | Ty::DamageResistant | Ty::Tool | Ty::Weapon | Ty::Damage | Ty::AttackRange | Ty::Enchantable | Ty::Equippable | Ty::Repairable | Ty::Glider | Ty::TooltipStyle | Ty::DeathProtection | Ty::BlocksAttacks | Ty::PiercingWeapon | Ty::KineticWeapon | Ty::Unbreakable | Ty::AttackAnimation | Ty::InteractAnimation | Ty::AdditionalTradeCost | Ty::BlockTransformer | Ty::VillagerFood | Ty::StoredEnchantments | Ty::Dye | Ty::DyedColor | Ty::MapId | Ty::MapDecorations | Ty::UseEffects | Ty::MapPostProcessing | Ty::ChargedProjectiles | Ty::BundleContents | Ty::PotionContents | Ty::PotionDurationScale | Ty::SuspiciousStewEffects | Ty::WritableBookContent | Ty::WrittenBookContent | Ty::Trim | Ty::DebugStickState | Ty::CustomName | Ty::EntityData | Ty::BucketEntityData | Ty::BlockEntityData | Ty::Instrument | Ty::ProvidesTrimMaterial | Ty::OminousBottleAmplifier | Ty::JukeboxPlayable | Ty::ProvidesBannerPatterns | Ty::Recipes | Ty::LodestoneTracker | Ty::MinimumAttackCharge | Ty::FireworkExplosion | Ty::Fireworks | Ty::Profile | Ty::NoteBlockSound | Ty::BannerPatterns | Ty::BaseColor | Ty::PotDecorations | Ty::Container | Ty::BlockState | Ty::Bees | Ty::DamageType | Ty::SulfurCubeContent | Ty::Lock | Ty::ContainerLoot | Ty::BreakSound | Ty::Compostable | Ty::CookingFuel | Ty::BrewingFuel | Ty::MobVisibility | Ty::VillagerVariant | Ty::WolfVariant | Ty::ItemName | Ty::WolfSoundVariant | Ty::WolfCollar | Ty::FoxVariant | Ty::SalmonSize | Ty::ParrotVariant | Ty::TropicalFishPattern | Ty::TropicalFishBaseColor | Ty::TropicalFishPatternColor | Ty::MooshroomVariant | Ty::RabbitVariant | Ty::Default(_) => 1,
 	}
 }
 

@@ -11,6 +11,7 @@ pub struct PacketSuccess {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.username, output)?;
 	super::packet_success_properties_value_array_inline_varint::serialize_bytes(
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		properties: f_properties,
 		strict_error_handling: f_strictErrorHandling,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	19 + _0.username.len() + _0.properties.len() * 3
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

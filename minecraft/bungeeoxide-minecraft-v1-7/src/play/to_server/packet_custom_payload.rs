@@ -9,6 +9,7 @@ pub struct PacketCustomPayload {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.channel, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.data, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		channel: f_channel,
 		data: f_data,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.channel.len() + _0.data.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

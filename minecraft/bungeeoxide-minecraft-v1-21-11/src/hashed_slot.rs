@@ -11,6 +11,7 @@ pub struct HashedSlot {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
 	super::hashed_slot_components_value_array_inline_varint::serialize_bytes(&_0.components, output)?;
@@ -32,6 +33,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		components: f_components,
 		remove_components: f_removeComponents,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.components.len() * 5 + _0.remove_components.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

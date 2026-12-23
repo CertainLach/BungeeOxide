@@ -92,6 +92,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
@@ -210,6 +211,32 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		22_i32 => Ok(Ty::ClientCommand(super::packet_client_command::deserialize_bytes(input)?)),
 		23_i32 => Ok(Ty::CustomPayload(super::packet_custom_payload::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Chat(__v) => 2 + __v.len(),
+		Ty::UseEntity(__v) => 1 + super::packet_use_entity::estimate_bytes(__v),
+		Ty::BlockPlace(__v) => 1 + ::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_block_place::estimate_bytes(__v),
+		Ty::EntityAction(__v) => 1 + super::packet_entity_action::estimate_bytes(__v),
+		Ty::WindowClick(__v) => 1 + ::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_window_click::estimate_bytes(__v),
+		Ty::SetCreativeSlot(__v) => 1 + ::bungeeoxide_minecraft_v1_3_2::play::to_server::packet_set_creative_slot::estimate_bytes(__v),
+		Ty::UpdateSign(__v) => 1 + super::packet_update_sign::estimate_bytes(__v),
+		Ty::TabComplete(__v) => 2 + __v.len(),
+		Ty::Settings(__v) => 1 + super::packet_settings::estimate_bytes(__v),
+		Ty::ClientCommand(__v) => 1 + super::packet_client_command::estimate_bytes(__v),
+		Ty::CustomPayload(__v) => 1 + super::packet_custom_payload::estimate_bytes(__v),
+		Ty::Default(_) => 1,
+		Ty::Flying(_) | Ty::CloseWindow(_) => 2,
+		Ty::HeldItemSlot(_) | Ty::EnchantItem(_) => 3,
+		Ty::KeepAlive(_) | Ty::Transaction(_) => 5,
+		Ty::ArmAnimation(_) => 6,
+		Ty::Look(_) | Ty::Abilities(_) => 10,
+		Ty::SteerVehicle(_) => 11,
+		Ty::BlockDig(_) => 12,
+		Ty::Position(_) => 34,
+		Ty::PositionLook(_) => 42,
 	}
 }
 

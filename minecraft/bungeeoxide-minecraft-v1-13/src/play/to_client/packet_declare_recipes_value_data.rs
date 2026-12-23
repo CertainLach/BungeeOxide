@@ -133,6 +133,15 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CraftingShaped(__v) => super::packet_declare_recipes_value_data_crafting_shaped::estimate_bytes(__v),
+		Ty::CraftingShapeless(__v) => super::packet_declare_recipes_value_data_crafting_shapeless::estimate_bytes(__v),
+		Ty::Smelting(__v) => super::packet_declare_recipes_value_data_smelting::estimate_bytes(__v),
+		Ty::CraftingSpecialArmordye | Ty::CraftingSpecialBanneraddpattern | Ty::CraftingSpecialBannerduplicate | Ty::CraftingSpecialBookcloning | Ty::CraftingSpecialFireworkRocket | Ty::CraftingSpecialFireworkStar | Ty::CraftingSpecialFireworkStarFade | Ty::CraftingSpecialMapcloning | Ty::CraftingSpecialMapextending | Ty::CraftingSpecialRepairitem | Ty::CraftingSpecialShielddecoration | Ty::CraftingSpecialShulkerboxcoloring | Ty::CraftingSpecialTippedarrow | Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::CraftingShaped(__v) => {

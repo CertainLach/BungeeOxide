@@ -14,6 +14,7 @@ pub struct PacketEntityMoveLook {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.d_x, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.d_y, output)?;

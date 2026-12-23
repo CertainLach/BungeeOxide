@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvan
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.key, output)?;
 	super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::serialize_bytes(
 		&_0.value,
@@ -34,6 +35,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		key: f_key,
 		value: f_value,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2 + _0.key.len() + _0.value.len() * 2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

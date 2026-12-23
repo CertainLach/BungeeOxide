@@ -10,6 +10,7 @@ pub struct RespawnData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	super::global_pos::serialize_bytes(&_0.global_pos, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		yaw: f_yaw,
 		pitch: f_pitch,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + super::global_pos::estimate_bytes(&_0.global_pos)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

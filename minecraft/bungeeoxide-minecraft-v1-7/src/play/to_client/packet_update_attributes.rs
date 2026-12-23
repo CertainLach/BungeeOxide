@@ -9,6 +9,7 @@ pub struct PacketUpdateAttributes {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_update_attributes_properties_value_array_inline_i32be::serialize_bytes(
 		&_0.properties,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entity_id: f_entityId,
 		properties: f_properties,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + _0.properties.len() * 11
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

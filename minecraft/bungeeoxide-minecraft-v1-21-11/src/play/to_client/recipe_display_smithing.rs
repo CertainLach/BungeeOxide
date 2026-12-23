@@ -12,6 +12,7 @@ pub struct RecipeDisplaySmithing {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::slot_display::serialize_guarded_bytes(&_0.template, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.addition, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		result: f_result,
 		crafting_station: f_craftingStation,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

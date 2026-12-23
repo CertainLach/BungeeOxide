@@ -14,6 +14,7 @@ pub struct PacketLogin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.level_type, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
@@ -42,6 +43,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		world_height: f_worldHeight,
 		max_players: f_maxPlayers,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	11 + _0.level_type.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -14,6 +14,7 @@ pub struct PacketBlockPlace {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(23);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	super::super::super::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.direction, output)?;

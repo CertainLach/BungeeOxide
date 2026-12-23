@@ -404,6 +404,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::AngryVillager => Ok(()),
@@ -702,6 +703,19 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		98_i32 => Ok(Ty::DrippingObsidianTear),
 		99_i32 => Ok(Ty::FallingObsidianTear),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Item(__v) => 1 + super::item_stack_template::estimate_bytes(__v),
+		Ty::Vibration(__v) => 1 + super::particle_vibration::estimate_bytes(__v),
+		Ty::AngryVillager | Ty::LandingObsidianTear | Ty::ReversePortal | Ty::WhiteAsh | Ty::SmallFlame | Ty::Snowflake | Ty::DrippingDripstoneLava | Ty::FallingDripstoneLava | Ty::DrippingDripstoneWater | Ty::FallingDripstoneWater | Ty::GlowSquidInk | Ty::Cloud | Ty::Glow | Ty::WaxOn | Ty::WaxOff | Ty::ElectricSpark | Ty::Scrape | Ty::EggCrack | Ty::DustPlume | Ty::TrialSpawnerDetection | Ty::TrialSpawnerDetectionOminous | Ty::CopperFireFlame | Ty::VaultConnection | Ty::OminousSpawning | Ty::RaidOmen | Ty::TrialOmen | Ty::Firefly | Ty::SulfurCubeGoo | Ty::Crit | Ty::DamageIndicator | Ty::DrippingLava | Ty::FallingLava | Ty::LandingLava | Ty::DrippingWater | Ty::FallingWater | Ty::ElderGuardian | Ty::EnchantedHit | Ty::Enchant | Ty::EndRod | Ty::ExplosionEmitter | Ty::Bubble | Ty::Explosion | Ty::Gust | Ty::SmallGust | Ty::GustEmitterLarge | Ty::GustEmitterSmall | Ty::SonicBoom | Ty::Firework | Ty::Fishing | Ty::Flame | Ty::SulfurBubbles | Ty::Infested | Ty::CherryLeaves | Ty::PaleOakLeaves | Ty::RedPoplarLeaves | Ty::OrangePoplarLeaves | Ty::YellowPoplarLeaves | Ty::SculkSoul | Ty::SculkChargePop | Ty::NoxiousGas | Ty::SoulFireFlame | Ty::Soul | Ty::HappyVillager | Ty::Composter | Ty::Heart | Ty::NoxiousGasCloud | Ty::PauseMobGrowth | Ty::ResetMobGrowth | Ty::ItemSlime | Ty::ItemCobweb | Ty::ItemSnowball | Ty::LargeSmoke | Ty::Lava | Ty::Mycelium | Ty::Note | Ty::Poof | Ty::Portal | Ty::Rain | Ty::Smoke | Ty::WhiteSmoke | Ty::Sneeze | Ty::Spit | Ty::SquidInk | Ty::SweepAttack | Ty::TotemOfUndying | Ty::Underwater | Ty::Splash | Ty::Witch | Ty::BubblePop | Ty::CurrentDown | Ty::BubbleColumnUp | Ty::Nautilus | Ty::Dolphin | Ty::CampfireCosySmoke | Ty::CampfireSignalSmoke | Ty::DrippingHoney | Ty::FallingHoney | Ty::LandingHoney | Ty::FallingNectar | Ty::FallingSporeBlossom | Ty::Ash | Ty::CrimsonSpore | Ty::WarpedSpore | Ty::SporeBlossomAir | Ty::DrippingObsidianTear | Ty::FallingObsidianTear | Ty::Default(_) => 1,
+		Ty::Block(_) | Ty::Shriek(_) | Ty::DustPillar(_) | Ty::BlockCrumble(_) | Ty::BlockMarker(_) | Ty::FallingDust(_) => 2,
+		Ty::GeyserPlume(_) | Ty::DragonBreath(_) | Ty::EntityEffect(_) | Ty::TintedLeaves(_) | Ty::SculkCharge(_) | Ty::Flash(_) | Ty::Geyser(_) => 5,
+		Ty::Dust(_) | Ty::Effect(_) | Ty::InstantEffect(_) | Ty::GeyserBase(_) | Ty::GeyserPoof(_) => 9,
+		Ty::DustColorTransition(_) => 13,
+		Ty::Trail(_) => 30,
 	}
 }
 

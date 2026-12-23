@@ -5,6 +5,7 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 pub type Ty = Vec<super::PacketAdvancementsAdvancementMappingValue>;
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + _0.len() * 13);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
 		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,

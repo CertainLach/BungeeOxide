@@ -9,6 +9,7 @@ pub struct Particle {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.particle_id, output)?;
 	super::particle_data::debug_assert_tag(
 		&_0.data,
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		particle_id: f_particleId,
 		data: f_data,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::particle_data::estimate_bytes(&_0.data)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

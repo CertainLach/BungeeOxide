@@ -9,6 +9,7 @@ pub struct ChunkSection {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.block_count, output)?;
 	super::chunk_section_states::serialize_bytes(&_0.states, output)?;
 	Ok(())

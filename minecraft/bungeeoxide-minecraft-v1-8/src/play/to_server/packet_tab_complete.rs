@@ -9,6 +9,7 @@ pub struct PacketTabComplete {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text, output)?;
 	super::super::super::position_option::serialize_bytes(&_0.block, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		text: f_text,
 		block: f_block,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.text.len() + _0.block.iter().map(|v| 8).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

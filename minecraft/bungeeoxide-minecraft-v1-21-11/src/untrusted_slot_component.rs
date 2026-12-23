@@ -9,6 +9,7 @@ pub struct UntrustedSlotComponent {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.data, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		r#type: f_type,
 		data: f_data,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::slot_component_type::estimate_bytes(&_0.r#type) + _0.data.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

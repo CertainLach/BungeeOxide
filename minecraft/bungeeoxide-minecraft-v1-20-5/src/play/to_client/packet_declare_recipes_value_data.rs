@@ -101,6 +101,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::MinecraftCraftingShaped(__v) => {
@@ -257,6 +258,22 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::MinecraftCraftingShaped(__v) => 1 + super::packet_declare_recipes_value_data_minecraft_crafting_shaped::estimate_bytes(__v),
+		Ty::MinecraftCraftingShapeless(__v) => 1 + super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::estimate_bytes(__v),
+		Ty::MinecraftSmelting(__v) => 1 + super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftBlasting(__v) => 1 + super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftSmoking(__v) => 1 + super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftCampfireCooking(__v) => 1 + super::super::super::minecraft_smelting_format::estimate_bytes(__v),
+		Ty::MinecraftStonecutting(__v) => 1 + super::packet_declare_recipes_value_data_minecraft_stonecutting::estimate_bytes(__v),
+		Ty::MinecraftSmithingTransform(__v) => 1 + super::packet_declare_recipes_value_data_minecraft_smithing_transform::estimate_bytes(__v),
+		Ty::MinecraftSmithingTrim(__v) => 1 + super::packet_declare_recipes_value_data_minecraft_smithing_trim::estimate_bytes(__v),
+		Ty::Default(_) => 1,
+		Ty::MinecraftCraftingSpecialBannerduplicate(_) | Ty::MinecraftCraftingSpecialShielddecoration(_) | Ty::MinecraftCraftingSpecialShulkerboxcoloring(_) | Ty::MinecraftCraftingSpecialSuspiciousstew(_) | Ty::MinecraftCraftingSpecialRepairitem(_) | Ty::MinecraftCraftingSpecialArmordye(_) | Ty::MinecraftCraftingDecoratedPot(_) | Ty::MinecraftCraftingSpecialBookcloning(_) | Ty::MinecraftCraftingSpecialMapcloning(_) | Ty::MinecraftCraftingSpecialMapextending(_) | Ty::MinecraftCraftingSpecialFireworkRocket(_) | Ty::MinecraftCraftingSpecialFireworkStar(_) | Ty::MinecraftCraftingSpecialFireworkStarFade(_) | Ty::MinecraftCraftingSpecialTippedarrow(_) => 2,
 	}
 }
 

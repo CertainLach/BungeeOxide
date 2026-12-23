@@ -18,6 +18,7 @@ pub fn view<'i>(_0: &'i super::super::RespawnData) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	super::global_pos::serialize_bytes(&_0.global_pos, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		yaw: f_yaw,
 		pitch: f_pitch,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	8 + super::global_pos::estimate_bytes(&_0.global_pos)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

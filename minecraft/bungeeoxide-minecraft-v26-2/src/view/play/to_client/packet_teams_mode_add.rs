@@ -41,6 +41,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.prefix, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.suffix, output)?;
@@ -91,6 +92,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		flags: f_flags,
 		players: f_players,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	6 + super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::estimate_bytes(&_0.name_tag_visibility) + super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::estimate_bytes(&_0.collision_rule) + _0.formatting.iter().map(|v| 1).sum::<usize>() + _0.players.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

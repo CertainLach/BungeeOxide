@@ -17,6 +17,7 @@ pub struct PacketWorldParticles {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(46, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
@@ -54,6 +55,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		amount: f_amount,
 		particle: f_particle,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	45 + super::super::super::particle::estimate_bytes(&_0.particle)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

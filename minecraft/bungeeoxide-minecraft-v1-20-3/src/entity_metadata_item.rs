@@ -276,6 +276,25 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::ItemStack(__v) => ::bungeeoxide_minecraft_v1_20_2::slot::estimate_bytes(__v),
+		Ty::OptionalBlockPos(__v) => 1 + __v.iter().map(|v| 8).sum::<usize>(),
+		Ty::OptionalComponent(__v) => 1 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::OptionalGlobalPos(__v) => 1 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::OptionalUuid(__v) => 1 + __v.iter().map(|v| 16).sum::<usize>(),
+		Ty::Particle(__v) => super::particle::estimate_bytes(__v),
+		Ty::String(__v) => 1 + __v.len(),
+		Ty::Default(_, _) => 0,
+		Ty::BlockState(_) | Ty::Boolean(_) | Ty::Byte(_) | Ty::CatVariant(_) | Ty::Component(_) | Ty::CompoundTag(_) | Ty::Direction(_) | Ty::FrogVariant(_) | Ty::Int(_) | Ty::Long(_) | Ty::OptionalBlockState(_) | Ty::OptionalUnsignedInt(_) | Ty::PaintingVariant(_) | Ty::Pose(_) | Ty::SnifferState(_) => 1,
+		Ty::VillagerData(_) => 3,
+		Ty::Float(_) => 4,
+		Ty::BlockPos(_) => 8,
+		Ty::Rotations(_) | Ty::Vector3(_) => 12,
+		Ty::Quaternion(_) => 16,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::BlockPos(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),

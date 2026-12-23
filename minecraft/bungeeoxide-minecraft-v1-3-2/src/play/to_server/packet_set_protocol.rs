@@ -11,6 +11,7 @@ pub struct PacketSetProtocol {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.protocol_version, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.username, output)?;
 	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.server_host, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		server_host: f_serverHost,
 		server_port: f_serverPort,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	9 + _0.username.len() + _0.server_host.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

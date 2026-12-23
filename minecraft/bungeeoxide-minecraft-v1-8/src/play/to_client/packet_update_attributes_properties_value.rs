@@ -10,6 +10,7 @@ pub struct PacketUpdateAttributesPropertiesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
 	super::packet_update_attributes_properties_value_modifiers_value_array_inline_varint::serialize_bytes(
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		value: f_value,
 		modifiers: f_modifiers,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + _0.key.len() + _0.modifiers.len() * 25
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

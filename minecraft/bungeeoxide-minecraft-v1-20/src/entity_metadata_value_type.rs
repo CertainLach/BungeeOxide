@@ -104,6 +104,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Byte => Ok(()),
@@ -170,6 +171,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::Boolean),
 		9_i32 => Ok(Ty::Rotations),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Byte | Ty::Int | Ty::BlockPos | Ty::OptionalBlockPos | Ty::Direction | Ty::OptionalUuid | Ty::BlockState | Ty::OptionalBlockState | Ty::CompoundTag | Ty::Particle | Ty::VillagerData | Ty::OptionalUnsignedInt | Ty::Long | Ty::Pose | Ty::CatVariant | Ty::FrogVariant | Ty::OptionalGlobalPos | Ty::PaintingVariant | Ty::SnifferState | Ty::Vector3 | Ty::Quaternion | Ty::Float | Ty::String | Ty::Component | Ty::OptionalComponent | Ty::ItemStack | Ty::Boolean | Ty::Rotations | Ty::Default(_) => 1,
 	}
 }
 

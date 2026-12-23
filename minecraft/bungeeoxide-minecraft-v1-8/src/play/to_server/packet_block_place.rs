@@ -13,6 +13,7 @@ pub struct PacketBlockPlace {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(14, || estimate_bytes(_0));
 	super::super::super::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.direction, output)?;
 	super::super::super::slot::serialize_bytes(&_0.held_item, output)?;
@@ -38,6 +39,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		cursor_y: f_cursorY,
 		cursor_z: f_cursorZ,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	12 + super::super::super::slot::estimate_bytes(&_0.held_item)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -16,6 +16,7 @@ pub struct PacketPlayerChat {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(38, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.signed_chat_content, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.unsigned_chat_content, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
@@ -52,6 +53,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		salt: f_salt,
 		signature: f_signature,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	38 + _0.signed_chat_content.len() + _0.unsigned_chat_content.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.sender_name.len() + _0.sender_team.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.signature.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

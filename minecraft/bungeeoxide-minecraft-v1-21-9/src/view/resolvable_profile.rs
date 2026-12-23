@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ResolvableProfile) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::resolvable_profile_anon::serialize_bytes(&_0.anon, output)?;
 	super::player_skin_patch::serialize_bytes(&_0.skin_patch, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		anon: f_ANON,
 		skin_patch: f_skinPatch,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	super::resolvable_profile_anon::estimate_bytes(&_0.anon) + super::player_skin_patch::estimate_bytes(&_0.skin_patch)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

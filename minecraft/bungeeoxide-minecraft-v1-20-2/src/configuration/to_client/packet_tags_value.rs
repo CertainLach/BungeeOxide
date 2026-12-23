@@ -9,6 +9,7 @@ pub struct PacketTagsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.tag_type, output)?;
 	::bungeeoxide_minecraft_v1_14::tags_value_array_inline_varint::serialize_bytes(&_0.tags, output)?;
 	Ok(())
@@ -23,6 +24,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		tag_type: f_tagType,
 		tags: f_tags,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.tag_type.len() + _0.tags.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

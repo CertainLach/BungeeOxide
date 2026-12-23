@@ -43,6 +43,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::Slot) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V0 => Ok(()),
@@ -58,6 +59,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			__tagv,
 			Box::new(super::slot_default::deserialize_bytes(input)?),
 		)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::Default(_, __v) => 1 + super::slot_default::estimate_bytes(__v),
+		Ty::V0 => 1,
 	}
 }
 

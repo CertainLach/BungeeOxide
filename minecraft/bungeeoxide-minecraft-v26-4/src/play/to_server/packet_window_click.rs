@@ -14,6 +14,7 @@ pub struct PacketWindowClick {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.state_id, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
@@ -47,6 +48,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		changed_slots: f_changedSlots,
 		cursor_item: f_cursorItem,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + _0.changed_slots.len() * 3 + _0.cursor_item.iter().map(|v| super::super::super::hashed_slot::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

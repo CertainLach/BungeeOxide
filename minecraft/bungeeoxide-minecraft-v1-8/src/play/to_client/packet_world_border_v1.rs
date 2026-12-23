@@ -10,6 +10,7 @@ pub struct PacketWorldBorderV1 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(17);
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_radius, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_radius, output)?;
 	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;

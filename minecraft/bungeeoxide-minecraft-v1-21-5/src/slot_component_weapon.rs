@@ -9,6 +9,7 @@ pub struct SlotComponentWeapon {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_damage_per_attack, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.disable_blocking_for_seconds, output)?;
 	Ok(())

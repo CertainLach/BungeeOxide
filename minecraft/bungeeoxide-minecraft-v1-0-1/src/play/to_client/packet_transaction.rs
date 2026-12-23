@@ -10,6 +10,7 @@ pub struct PacketTransaction {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.action, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.accepted, output)?;

@@ -61,6 +61,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	}
 }
 
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::V1(__v) => super::command_node_extra_node_data_v2_suggestion_type_v1::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	match _0 {
 		Ty::V1(__v) => {

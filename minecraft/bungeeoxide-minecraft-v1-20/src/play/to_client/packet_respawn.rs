@@ -17,6 +17,7 @@ pub struct PacketRespawn {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_name, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
@@ -54,6 +55,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		death: f_death,
 		portal_cooldown: f_portalCooldown,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	17 + _0.dimension.len() + _0.world_name.len() + _0.death.iter().map(|v| super::packet_respawn_death_value::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

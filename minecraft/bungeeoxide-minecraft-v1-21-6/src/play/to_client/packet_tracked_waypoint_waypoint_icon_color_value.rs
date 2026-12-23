@@ -10,6 +10,7 @@ pub struct PacketTrackedWaypointWaypointIconColorValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.red, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.green, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.blue, output)?;

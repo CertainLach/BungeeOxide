@@ -35,6 +35,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentWrittenBookContent) 
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.raw_title, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.filtered_title, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.author, output)?;
@@ -66,6 +67,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		pages: f_pages,
 		resolved: f_resolved,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	6 + _0.raw_title.len() + _0.filtered_title.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.author.len() + _0.pages.len() * 2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

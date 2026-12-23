@@ -9,6 +9,7 @@ pub struct PacketEntityEquipment {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::serialize_bytes(
 		&_0.equipments,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entity_id: f_entityId,
 		equipments: f_equipments,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + _0.equipments.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

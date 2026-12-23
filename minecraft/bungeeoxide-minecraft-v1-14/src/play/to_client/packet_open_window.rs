@@ -10,6 +10,7 @@ pub struct PacketOpenWindow {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.inventory_type, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.window_title, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		inventory_type: f_inventoryType,
 		window_title: f_windowTitle,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.window_title.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

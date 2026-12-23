@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::JukeboxSongData) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::serialize_bytes(
 		&_0.sound_event,
 		output,
@@ -53,6 +54,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		length_in_seconds: f_lengthInSeconds,
 		comparator_output: f_comparatorOutput,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	7
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

@@ -14,6 +14,7 @@ pub mod pds_string {
 	pub fn write(s: &str, output: &mut Output) -> Result<()> {
 		let size = encoded_len(s);
 		let len = u16::try_from(size).map_err(|_| IntegerOverflow {})?;
+		output.reserve(2 + size);
 		output.write(&len.to_be_bytes());
 		if size == s.len() {
 			output.write(s.as_bytes());

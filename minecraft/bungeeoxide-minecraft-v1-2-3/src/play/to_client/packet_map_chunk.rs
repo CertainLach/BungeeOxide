@@ -15,6 +15,7 @@ pub struct PacketMapChunk {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(21, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ground_up, output)?;
@@ -57,6 +58,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		unused: f_unused,
 		compressed_chunk_data: f_compressedChunkData,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	21 + _0.compressed_chunk_data.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

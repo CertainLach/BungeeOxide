@@ -9,6 +9,7 @@ pub struct HashedSlotComponentsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::slot_component_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.hash, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		r#type: f_type,
 		hash: f_hash,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + super::slot_component_type::estimate_bytes(&_0.r#type)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -10,6 +10,7 @@ pub struct PacketBlockAction {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(12);
 	super::super::super::position_isi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte1, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte2, output)?;

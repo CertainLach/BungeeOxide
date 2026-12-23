@@ -11,6 +11,7 @@ pub struct SlotComponentTool {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	super::slot_component_tool_rules_value_array_inline_varint::serialize_bytes(&_0.rules, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.default_mining_speed, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.damage_per_block, output)?;
@@ -32,6 +33,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		damage_per_block: f_damagePerBlock,
 		can_destroy_blocks_in_creative: f_canDestroyBlocksInCreative,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7 + _0.rules.len() * 3
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

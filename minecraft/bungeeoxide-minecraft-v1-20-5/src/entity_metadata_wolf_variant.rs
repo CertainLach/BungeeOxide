@@ -11,6 +11,7 @@ pub struct EntityMetadataWolfVariant {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.wild_texture, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.tame_texture, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.angry_texture, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		angry_texture: f_angryTexture,
 		biome: f_biome,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.wild_texture.len() + _0.tame_texture.len() + _0.angry_texture.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -59,6 +59,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(53, || estimate_bytes(_0));
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.always_show, output)?;
@@ -113,6 +114,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		amount: f_amount,
 		randomization_type: f_randomizationType,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	51 + super::super::super::particle::estimate_bytes(&_0.particle) + super::super::super::super::play::to_client::packet_world_particles_randomization_type::estimate_bytes(&_0.randomization_type)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

@@ -13,6 +13,7 @@ pub struct PacketPlayerInfoDataValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(16, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	super::packet_player_info_data_value_anon::serialize_bytes(&_0.anon, output)?;
 	Ok(())
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 		uuid: f_uuid,
 		anon: f_ANON,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	16 + super::packet_player_info_data_value_anon::estimate_bytes(&_0.anon)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

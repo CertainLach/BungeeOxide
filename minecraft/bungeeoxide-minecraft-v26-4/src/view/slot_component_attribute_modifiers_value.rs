@@ -35,6 +35,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentAttributeModifiersVa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.type_id, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
@@ -66,6 +67,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		slot: f_slot,
 		display: f_display,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	10 + _0.name.len() + super::super::slot_component_attribute_modifiers_value_operation::estimate_bytes(&_0.operation) + super::super::slot_component_attribute_modifiers_value_slot::estimate_bytes(&_0.slot) + super::slot_component_attribute_modifiers_value_display::estimate_bytes(&_0.display)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

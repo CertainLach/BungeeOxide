@@ -12,6 +12,7 @@ pub struct PacketEntitySoundEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(11);
 	::bungeeoxide_minecraft_v1_9::sound_id::serialize_bytes(&_0.sound_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sound_category, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;

@@ -17,6 +17,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	if _0.block.metadata != _0.block.id.wrapping_mul(16_u16).wrapping_add(_0.block.metadata as ::bungeeoxide_minecraft_root::U16be).wrapping_rem(16_u16) as ::bungeeoxide_minecraft_root::U8 {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.horizontal_pos, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.y, output)?;
 	::bungeeoxide_minecraft_root::u16be::serialize_bytes(

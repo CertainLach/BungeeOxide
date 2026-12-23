@@ -11,6 +11,7 @@ pub struct PacketTags {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.block_tags, output)?;
 	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.item_tags, output)?;
 	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.fluid_tags, output)?;
@@ -33,6 +34,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		fluid_tags: f_fluidTags,
 		entity_tags: f_entityTags,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.block_tags.len() * 2 + _0.item_tags.len() * 2 + _0.fluid_tags.len() * 2 + _0.entity_tags.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

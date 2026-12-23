@@ -68,6 +68,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::White => Ok(()),
@@ -110,6 +111,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::LightGray),
 		9_i32 => Ok(Ty::Cyan),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::White | Ty::Orange | Ty::Purple | Ty::Blue | Ty::Brown | Ty::Green | Ty::Red | Ty::Black | Ty::Magenta | Ty::LightBlue | Ty::Yellow | Ty::Lime | Ty::Pink | Ty::Gray | Ty::LightGray | Ty::Cyan | Ty::Default(_) => 1,
 	}
 }
 

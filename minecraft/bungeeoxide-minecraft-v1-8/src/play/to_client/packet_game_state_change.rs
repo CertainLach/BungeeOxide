@@ -9,6 +9,7 @@ pub struct PacketGameStateChange {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::packet_game_state_change_reason::serialize_bytes(&_0.reason, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.game_mode, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		reason: f_reason,
 		game_mode: f_gameMode,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + super::packet_game_state_change_reason::estimate_bytes(&_0.reason)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

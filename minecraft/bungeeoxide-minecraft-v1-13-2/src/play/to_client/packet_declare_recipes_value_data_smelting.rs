@@ -12,6 +12,7 @@ pub struct PacketDeclareRecipesValueDataSmelting {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
 	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.ingredient, output)?;
 	super::super::super::slot::serialize_bytes(&_0.result, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		experience: f_experience,
 		cook_time: f_cookTime,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7 + _0.group.len() + _0.ingredient.len() + super::super::super::slot::estimate_bytes(&_0.result)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

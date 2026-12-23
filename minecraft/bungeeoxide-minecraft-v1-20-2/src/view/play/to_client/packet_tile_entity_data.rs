@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.action, output)?;
 	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;

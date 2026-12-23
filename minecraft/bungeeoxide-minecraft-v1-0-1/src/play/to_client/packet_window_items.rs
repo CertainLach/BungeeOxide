@@ -9,6 +9,7 @@ pub struct PacketWindowItems {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
 	super::super::super::slot_array_inline_i16be::serialize_bytes(&_0.items, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		window_id: f_windowId,
 		items: f_items,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.items.len() * 2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -495,6 +495,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::CommandNodeExtraNodeDataV2Propert
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::MinecraftAngle => Ok(()),
@@ -715,6 +716,22 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		)),
 		9_i32 => Ok(Ty::MinecraftDialog),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::BrigadierDouble(__v) => 1 + super::super::command_node_extra_node_data_v2_properties_brigadier_double::estimate_bytes(__v),
+		Ty::BrigadierFloat(__v) => 1 + super::super::command_node_extra_node_data_v2_properties_brigadier_float::estimate_bytes(__v),
+		Ty::BrigadierInteger(__v) => 1 + super::super::command_node_extra_node_data_v2_properties_brigadier_integer::estimate_bytes(__v),
+		Ty::BrigadierLong(__v) => 1 + super::super::command_node_extra_node_data_v2_properties_brigadier_long::estimate_bytes(__v),
+		Ty::MinecraftPattern(__v) => 1 + super::command_node_extra_node_data_v2_properties_minecraft_pattern::estimate_bytes(__v),
+		Ty::MinecraftResource(__v) => 2 + __v.len(),
+		Ty::MinecraftResourceOrTag(__v) => 2 + __v.len(),
+		Ty::MinecraftResourceSelector(__v) => 2 + __v.len(),
+		Ty::MinecraftTime(__v) => 1 + super::super::command_node_extra_node_data_v2_properties_minecraft_time::estimate_bytes(__v),
+		Ty::MinecraftAngle | Ty::MinecraftBlockPos | Ty::MinecraftDimension | Ty::MinecraftEntityAnchor | Ty::MinecraftFeature | Ty::MinecraftFloatRange | Ty::MinecraftFunction | Ty::MinecraftGameProfile | Ty::MinecraftGamemode | Ty::MinecraftBlockPredicate | Ty::MinecraftGreedyString | Ty::MinecraftHeightmap | Ty::MinecraftHexColor | Ty::MinecraftIntRange | Ty::MinecraftItemPredicate | Ty::MinecraftItemSlot | Ty::MinecraftItemSlots | Ty::MinecraftItemStack | Ty::MinecraftBlockState | Ty::MinecraftMessage | Ty::MinecraftNbt | Ty::MinecraftNbtPath | Ty::MinecraftNbtTag | Ty::MinecraftObjective | Ty::MinecraftObjectiveCriteria | Ty::MinecraftOperation | Ty::BrigadierBool | Ty::MinecraftParticle | Ty::MinecraftQuotedString | Ty::MinecraftResourceLocation | Ty::MinecraftRotation | Ty::MinecraftScoreboardSlot | Ty::MinecraftColumnPos | Ty::MinecraftStyle | Ty::MinecraftSwingAnimation | Ty::MinecraftSwizzle | Ty::MinecraftTeam | Ty::MinecraftColor | Ty::MinecraftTemplateMirror | Ty::MinecraftTemplateRotation | Ty::MinecraftUuid | Ty::MinecraftComponent | Ty::MinecraftWord | Ty::MinecraftDialog | Ty::Default(_) => 1,
+		Ty::MinecraftEntity(_) | Ty::MinecraftLootModifier(_) | Ty::MinecraftLootPredicate(_) | Ty::MinecraftLootTable(_) | Ty::MinecraftScoreHolder(_) | Ty::MinecraftSlotSource(_) | Ty::MinecraftVec2(_) | Ty::MinecraftVec3(_) | Ty::MinecraftContextFloatProvider(_) | Ty::MinecraftContextIntProvider(_) => 2,
 	}
 }
 

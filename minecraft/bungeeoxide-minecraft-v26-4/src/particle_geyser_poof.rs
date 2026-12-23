@@ -9,6 +9,7 @@ pub struct ParticleGeyserPoof {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.water_blocks, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.burst_impulse_base, output)?;
 	Ok(())

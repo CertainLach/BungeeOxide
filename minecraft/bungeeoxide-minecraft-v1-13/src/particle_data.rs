@@ -59,6 +59,15 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::V27(__v) => super::slot::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+		Ty::V20(_) | Ty::V3(_) => 1,
+		Ty::V11(_) => 16,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::V11(__v) => super::particle_data_v11::size_of_bytes(__v),

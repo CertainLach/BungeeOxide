@@ -12,6 +12,7 @@ pub struct ItemFireworkExplosion {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::item_firework_explosion_shape::serialize_bytes(&_0.shape, output)?;
 	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(&_0.colors, output)?;
 	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(
@@ -39,6 +40,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		has_trail: f_hasTrail,
 		has_twinkle: f_hasTwinkle,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + super::item_firework_explosion_shape::estimate_bytes(&_0.shape) + _0.colors.len() * 4 + _0.fade_colors.len() * 4
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

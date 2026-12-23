@@ -8,6 +8,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	if _0.len() > 32 {
 		return Err(Error::from(InvalidLength {}).into());
 	}
+	output.reserve(1 + _0.len());
 	for e in _0.iter() {
 		super::entity_metadata_value::serialize_bytes(e, output)?;
 	}

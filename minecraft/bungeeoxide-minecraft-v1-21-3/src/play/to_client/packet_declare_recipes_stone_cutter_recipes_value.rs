@@ -9,6 +9,7 @@ pub struct PacketDeclareRecipesStoneCutterRecipesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::super::super::item_set::serialize_bytes(&_0.input, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.slot_display, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		input: f_input,
 		slot_display: f_slotDisplay,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

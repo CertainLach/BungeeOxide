@@ -22,6 +22,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::List) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	super::super::u8::serialize_bytes(&super::list_items::virtual_tag(&_0.items), output)?;
 	super::list_items::serialize_bytes(&_0.items, output)?;
 	Ok(())
@@ -37,6 +38,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult
 		"virtual field type does not match its value source",
 	);
 	Ok(Ty { items: f_items })
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + super::list_items::estimate_bytes(&_0.items)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

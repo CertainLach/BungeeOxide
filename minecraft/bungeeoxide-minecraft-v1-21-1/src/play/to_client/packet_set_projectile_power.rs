@@ -9,6 +9,7 @@ pub struct PacketSetProjectilePower {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.acceleration_power, output)?;
 	Ok(())

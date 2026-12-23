@@ -11,6 +11,7 @@ pub struct PacketAdvancementsAdvancementMappingValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
 	super::packet_advancements_advancement_mapping_value_value::serialize_bytes(&_0.value, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		x: f_x,
 		y: f_y,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	9 + _0.key.len() + super::packet_advancements_advancement_mapping_value_value::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -80,6 +80,15 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::AddPlayer(__v) => super::packet_player_info_data_value_anon_add_player::estimate_bytes(__v),
+		Ty::UpdateDisplayName(__v) => 1 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::RemovePlayer | Ty::Default(_) => 0,
+		Ty::UpdateGameMode(_) | Ty::UpdateLatency(_) => 1,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::AddPlayer(__v) => {

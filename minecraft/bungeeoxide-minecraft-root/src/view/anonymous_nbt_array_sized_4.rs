@@ -17,6 +17,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::AnonymousNbtArraySized4) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(_0.len());
 	for e in _0.iter() {
 		super::anonymous_nbt::serialize_bytes(e, output)?;
 	}

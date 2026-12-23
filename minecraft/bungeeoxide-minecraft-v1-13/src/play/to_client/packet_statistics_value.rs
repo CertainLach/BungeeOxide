@@ -10,6 +10,7 @@ pub struct PacketStatisticsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.statistic_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.value, output)?;

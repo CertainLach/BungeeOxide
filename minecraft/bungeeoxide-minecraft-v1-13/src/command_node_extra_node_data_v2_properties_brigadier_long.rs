@@ -10,6 +10,7 @@ pub struct CommandNodeExtraNodeDataV2PropertiesBrigadierLong {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	super::command_node_extra_node_data_v2_properties_brigadier_long_flags::serialize_bytes(
 		&_0.flags,
 		output,
@@ -55,6 +56,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		min: f_min,
 		max: f_max,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::command_node_extra_node_data_v2_properties_brigadier_long_min::estimate_bytes(&_0.min) + super::command_node_extra_node_data_v2_properties_brigadier_long_max::estimate_bytes(&_0.max)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

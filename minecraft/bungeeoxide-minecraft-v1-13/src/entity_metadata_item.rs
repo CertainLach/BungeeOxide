@@ -164,6 +164,24 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> ::b
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::OptionalBlockPos(__v) => 1 + __v.iter().map(|v| 8).sum::<usize>(),
+		Ty::OptionalUuid(__v) => 1 + __v.iter().map(|v| 16).sum::<usize>(),
+		Ty::Particle(__v) => super::particle::estimate_bytes(__v),
+		Ty::String(__v) => 1 + __v.len(),
+		Ty::Component(__v) => 1 + __v.len(),
+		Ty::OptionalComponent(__v) => 1 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::ItemStack(__v) => super::slot::estimate_bytes(__v),
+		Ty::Default(_, _) => 0,
+		Ty::Byte(_) | Ty::Int(_) | Ty::Direction(_) | Ty::OptionalBlockState(_) | Ty::Boolean(_) => 1,
+		Ty::CompoundTag(_) => 3,
+		Ty::Float(_) => 4,
+		Ty::BlockPos(_) => 8,
+		Ty::Rotations(_) => 12,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),

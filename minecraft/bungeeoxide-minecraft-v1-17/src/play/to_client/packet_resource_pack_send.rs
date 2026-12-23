@@ -11,6 +11,7 @@ pub struct PacketResourcePackSend {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.url, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.hash, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.forced, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		forced: f_forced,
 		prompt_message: f_promptMessage,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.url.len() + _0.hash.len() + _0.prompt_message.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

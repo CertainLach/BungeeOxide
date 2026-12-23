@@ -9,6 +9,7 @@ pub struct PacketAddEntityMotion {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::lp_vec3::serialize_bytes(&_0.impulse, output)?;
 	Ok(())

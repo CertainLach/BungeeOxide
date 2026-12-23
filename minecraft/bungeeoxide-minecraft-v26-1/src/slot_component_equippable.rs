@@ -18,6 +18,7 @@ pub struct SlotComponentEquippable {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	super::slot_component_equippable_slot::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.model, output)?;
@@ -63,6 +64,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		shearable: f_shearable,
 		shearing_sound: f_shearingSound,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + super::slot_component_equippable_slot::estimate_bytes(&_0.slot) + _0.model.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.camera_overlay.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.allowed_entities.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

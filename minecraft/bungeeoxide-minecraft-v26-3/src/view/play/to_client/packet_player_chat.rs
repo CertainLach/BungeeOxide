@@ -56,6 +56,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(42, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.global_index, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender_uuid, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.index, output)?;
@@ -123,6 +124,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		network_name: f_networkName,
 		network_target_name: f_networkTargetName,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	41 + _0.signature.iter().map(|v| v.len()).sum::<usize>() + _0.plain_message.len() + _0.previous_messages.len() + _0.unsigned_chat_content.iter().map(|v| 1).sum::<usize>() + super::packet_player_chat_filter_type_mask::estimate_bytes(&_0.filter_type_mask) + _0.network_target_name.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

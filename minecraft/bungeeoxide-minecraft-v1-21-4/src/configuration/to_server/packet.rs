@@ -50,6 +50,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Settings(__v) => {
@@ -124,6 +125,21 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Settings(__v) => 1 + ::bungeeoxide_minecraft_v1_21_3::packet_common_settings::estimate_bytes(__v),
+		Ty::CookieResponse(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::estimate_bytes(__v),
+		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::estimate_bytes(__v),
+		Ty::SelectKnownPacks(__v) => 2 + __v.len() * 3,
+		Ty::CustomReportDetails(__v) => 2 + __v.len() * 2,
+		Ty::ServerLinks(__v) => 2 + __v.len() * 2,
+		Ty::FinishConfiguration(_) | Ty::Default(_) => 1,
+		Ty::Pong(_) => 5,
+		Ty::KeepAlive(_) => 9,
+		Ty::ResourcePackReceive(_) => 18,
 	}
 }
 

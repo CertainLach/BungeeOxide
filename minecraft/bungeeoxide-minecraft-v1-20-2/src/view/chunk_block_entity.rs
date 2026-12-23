@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ChunkBlockEntity) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	super::super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.y, output)?;
 	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.r#type, output)?;

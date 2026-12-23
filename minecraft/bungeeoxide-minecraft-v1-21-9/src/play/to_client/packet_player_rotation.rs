@@ -11,6 +11,7 @@ pub struct PacketPlayerRotation {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.relative_yaw, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;

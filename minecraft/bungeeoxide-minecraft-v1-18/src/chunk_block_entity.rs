@@ -11,6 +11,7 @@ pub struct ChunkBlockEntity {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.y, output)?;
 	super::block_entity_type::serialize_bytes(&_0.r#type, output)?;

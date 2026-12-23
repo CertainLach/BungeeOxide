@@ -16,6 +16,7 @@ pub struct SlotComponentKineticWeapon {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.contact_cooldown_ticks, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.delay_ticks, output)?;
 	super::kinetic_weapon_condition_option::serialize_bytes(&_0.dismount_conditions, output)?;
@@ -55,6 +56,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		sound: f_sound,
 		hit_sound: f_hitSound,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	15 + _0.dismount_conditions.iter().map(|v| 9).sum::<usize>() + _0.knockback_conditions.iter().map(|v| 9).sum::<usize>() + _0.damage_conditions.iter().map(|v| 9).sum::<usize>() + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

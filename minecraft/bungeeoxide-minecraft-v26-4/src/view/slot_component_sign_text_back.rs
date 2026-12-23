@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentSignTextBack) -> Ty<
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::anonymous_nbt_array_sized_4::serialize_bytes(
 		&_0.messages,
 		output,
@@ -57,6 +58,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		color: f_color,
 		has_glowing_text: f_hasGlowingText,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	7 + _0.filtered_messages.iter().map(|v| 4).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

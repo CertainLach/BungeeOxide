@@ -10,6 +10,7 @@ pub struct RecipeDisplayCraftingShapeless {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::slot_display_array_inline_varint::serialize_bytes(&_0.ingredients, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		result: f_result,
 		crafting_station: f_craftingStation,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.ingredients.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

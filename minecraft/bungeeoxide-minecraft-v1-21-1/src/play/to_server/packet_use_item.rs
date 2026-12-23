@@ -10,6 +10,7 @@ pub struct PacketUseItem {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sequence, output)?;
 	super::super::super::vec2f::serialize_bytes(&_0.rotation, output)?;

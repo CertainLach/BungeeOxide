@@ -48,6 +48,13 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Default(_) => 0,
+		Ty::MinecraftEntity(_) => 4,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::MinecraftEntity(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),

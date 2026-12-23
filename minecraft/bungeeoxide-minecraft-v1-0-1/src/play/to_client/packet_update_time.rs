@@ -8,6 +8,7 @@ pub struct PacketUpdateTime {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.time, output)?;
 	Ok(())
 }

@@ -10,6 +10,7 @@ pub struct DebugSubscriptionEventPois {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.pos, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.poi_type, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.free_ticket_count, output)?;

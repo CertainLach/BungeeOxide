@@ -15,6 +15,7 @@ pub struct PacketSpawnEntityItem {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(21, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_v1_3_2::slot::serialize_bytes(&_0.item, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
@@ -46,6 +47,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		velocity_y: f_velocityY,
 		velocity_z: f_velocityZ,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	19 + ::bungeeoxide_minecraft_v1_3_2::slot::estimate_bytes(&_0.item)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -9,6 +9,7 @@ pub struct PacketBossBarActionV4 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.dividers, output)?;
 	Ok(())

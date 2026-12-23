@@ -10,6 +10,7 @@ pub struct ExplosionParticleInfo {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scaling, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		scaling: f_scaling,
 		speed: f_speed,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + super::super::super::particle::estimate_bytes(&_0.particle)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos::serialize_bytes(&_0.chunk_pos, output)?;
 	super::super::super::debug_subscription_update::serialize_bytes(&_0.update, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		chunk_pos: f_chunkPos,
 		update: f_update,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	8 + super::super::super::debug_subscription_update::estimate_bytes(&_0.update)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

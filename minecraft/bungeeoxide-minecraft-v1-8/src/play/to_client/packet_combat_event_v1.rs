@@ -9,6 +9,7 @@ pub struct PacketCombatEventV1 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	Ok(())

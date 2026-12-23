@@ -11,6 +11,7 @@ pub struct JukeboxSongData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound_event, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.description, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.length_in_seconds, output)?;
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		length_in_seconds: f_lengthInSeconds,
 		comparator_output: f_comparatorOutput,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

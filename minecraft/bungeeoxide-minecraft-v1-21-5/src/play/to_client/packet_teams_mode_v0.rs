@@ -15,6 +15,7 @@ pub struct PacketTeamsModeV0 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.friendly_fire, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.name_tag_visibility, output)?;
@@ -47,6 +48,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		suffix: f_suffix,
 		players: f_players,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + _0.players.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

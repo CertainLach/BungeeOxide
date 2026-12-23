@@ -11,6 +11,7 @@ pub struct ChunkSection {
 }
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve(4);
 	plain_output(::bungeeoxide_minecraft_root::i16be::serialize_bytes)(&_0.block_count, output)?;
 	plain_output(::bungeeoxide_minecraft_root::i16be::serialize_bytes)(&_0.fluid_count, output)?;
 	plain_output(super::chunk_section_states::serialize_bytes)(&_0.states, output)?;

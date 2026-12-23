@@ -9,6 +9,7 @@ pub struct ParticleDataV43PositionEntity {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(5);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.entity_eye_height, output)?;
 	Ok(())

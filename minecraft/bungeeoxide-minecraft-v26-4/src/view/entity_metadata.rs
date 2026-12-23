@@ -20,6 +20,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 	if _0.len() > 255 {
 		return Err(Error::from(InvalidLength {}).into());
 	}
+	output.reserve(1 + _0.len() * 2);
 	for e in _0.iter() {
 		super::entity_metadata_entry::serialize_bytes(e, output)?;
 	}

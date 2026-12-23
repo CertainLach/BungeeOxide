@@ -32,6 +32,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentConsumable) -> Ty<'i
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.consume_seconds, output)?;
 	super::super::slot_component_consumable_animation::serialize_bytes(&_0.animation, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
@@ -63,6 +64,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		makes_particles: f_makes_particles,
 		effects: f_effects,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	7 + super::super::slot_component_consumable_animation::estimate_bytes(&_0.animation) + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.effects.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

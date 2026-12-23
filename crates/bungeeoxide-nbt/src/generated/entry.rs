@@ -10,6 +10,7 @@ pub struct Entry {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::u8::serialize_bytes(&super::payload::virtual_tag(&_0.value), output)?;
 	super::string::serialize_bytes(&_0.name, output)?;
 	super::payload::serialize_bytes(&_0.value, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 		name: f_name,
 		value: f_value,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.name.len() + super::payload::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

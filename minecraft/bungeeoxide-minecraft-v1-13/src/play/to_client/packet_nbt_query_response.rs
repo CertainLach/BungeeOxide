@@ -9,6 +9,7 @@ pub struct PacketNbtQueryResponse {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
 	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt, output)?;
 	Ok(())

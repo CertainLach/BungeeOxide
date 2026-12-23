@@ -221,6 +221,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CustomData(__v) => {
@@ -535,6 +536,50 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		}
 		9_i32 => Ok(Ty::Rarity(super::slot_component_rarity::deserialize_bytes(input)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Enchantments(__v) => 1 + super::slot_component_enchantments::estimate_bytes(__v),
+		Ty::CanPlaceOn(__v) => 1 + super::slot_component_can_place_on::estimate_bytes(__v),
+		Ty::CanBreak(__v) => 1 + super::slot_component_can_break::estimate_bytes(__v),
+		Ty::AttributeModifiers(__v) => 1 + super::slot_component_attribute_modifiers::estimate_bytes(__v),
+		Ty::Consumable(__v) => 1 + super::slot_component_consumable::estimate_bytes(__v),
+		Ty::UseRemainder(__v) => 1 + super::slot::estimate_bytes(__v),
+		Ty::UseCooldown(__v) => 1 + super::slot_component_use_cooldown::estimate_bytes(__v),
+		Ty::DamageResistant(__v) => 2 + __v.len(),
+		Ty::Tool(__v) => 1 + super::slot_component_tool::estimate_bytes(__v),
+		Ty::Equippable(__v) => 1 + super::slot_component_equippable::estimate_bytes(__v),
+		Ty::TooltipStyle(__v) => 2 + __v.len(),
+		Ty::DeathProtection(__v) => 2 + __v.len(),
+		Ty::StoredEnchantments(__v) => 1 + super::slot_component_stored_enchantments::estimate_bytes(__v),
+		Ty::ChargedProjectiles(__v) => 2 + __v.len(),
+		Ty::BundleContents(__v) => 2 + __v.len(),
+		Ty::PotionContents(__v) => 1 + super::slot_component_potion_contents::estimate_bytes(__v),
+		Ty::SuspiciousStewEffects(__v) => 2 + __v.len() * 2,
+		Ty::WritableBookContent(__v) => 2 + __v.len() * 2,
+		Ty::WrittenBookContent(__v) => 1 + super::slot_component_written_book_content::estimate_bytes(__v),
+		Ty::Trim(__v) => 1 + super::slot_component_trim::estimate_bytes(__v),
+		Ty::JukeboxPlayable(__v) => 1 + super::slot_component_jukebox_playable::estimate_bytes(__v),
+		Ty::LodestoneTracker(__v) => 1 + super::slot_component_lodestone_tracker::estimate_bytes(__v),
+		Ty::FireworkExplosion(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::estimate_bytes(__v),
+		Ty::Fireworks(__v) => 1 + super::slot_component_fireworks::estimate_bytes(__v),
+		Ty::Profile(__v) => 1 + super::slot_component_profile::estimate_bytes(__v),
+		Ty::NoteBlockSound(__v) => 2 + __v.len(),
+		Ty::BannerPatterns(__v) => 2 + __v.len() * 2,
+		Ty::PotDecorations(__v) => 2 + __v.len(),
+		Ty::Container(__v) => 2 + __v.len(),
+		Ty::BlockState(__v) => 2 + __v.len() * 2,
+		Ty::Bees(__v) => 2 + __v.len() * 3,
+		Ty::ItemModel(__v) => 2 + __v.len(),
+		Ty::Lore(__v) => 2 + __v.len(),
+		Ty::Rarity(__v) => 1 + super::slot_component_rarity::estimate_bytes(__v),
+		Ty::HideAdditionalTooltip | Ty::HideTooltip | Ty::CreativeSlotLock | Ty::Glider | Ty::Default(_) => 1,
+		Ty::CustomData(_) | Ty::MaxStackSize(_) | Ty::CustomModelData(_) | Ty::RepairCost(_) | Ty::EnchantmentGlintOverride(_) | Ty::MaxDamage(_) | Ty::IntangibleProjectile(_) | Ty::Enchantable(_) | Ty::Repairable(_) | Ty::Damage(_) | Ty::MapId(_) | Ty::MapDecorations(_) | Ty::MapPostProcessing(_) | Ty::Unbreakable(_) | Ty::DebugStickState(_) | Ty::EntityData(_) | Ty::BucketEntityData(_) | Ty::BlockEntityData(_) | Ty::CustomName(_) | Ty::Instrument(_) | Ty::OminousBottleAmplifier(_) | Ty::Recipes(_) | Ty::ItemName(_) | Ty::BaseColor(_) | Ty::Lock(_) | Ty::ContainerLoot(_) => 2,
+		Ty::MapColor(_) => 5,
+		Ty::DyedColor(_) => 6,
+		Ty::Food(_) => 7,
 	}
 }
 

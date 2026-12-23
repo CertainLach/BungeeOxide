@@ -10,6 +10,7 @@ pub struct DebugSubscriptionEventEntityPaths {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(22, || estimate_bytes(_0));
 	super::path::serialize_bytes(&_0.path, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_node_distance, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.stuck_countdown, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		max_node_distance: f_maxNodeDistance,
 		stuck_countdown: f_stuckCountdown,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5 + super::path::estimate_bytes(&_0.path)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

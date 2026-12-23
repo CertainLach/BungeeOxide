@@ -12,6 +12,7 @@ pub struct SlotComponentConsumable {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.consume_seconds, output)?;
 	super::slot_component_consumable_animation::serialize_bytes(&_0.animation, output)?;
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		makes_particles: f_makes_particles,
 		effects: f_effects,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7 + super::slot_component_consumable_animation::estimate_bytes(&_0.animation) + _0.effects.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

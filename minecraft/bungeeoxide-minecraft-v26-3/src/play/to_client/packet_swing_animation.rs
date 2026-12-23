@@ -11,6 +11,7 @@ pub struct PacketSwingAnimation {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.animation_type, output)?;

@@ -10,6 +10,7 @@ pub struct PacketLook {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;

@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::DataComponentMatchersPartialMatch
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::super::data_component_matchers_partial_matchers_value_type::serialize_bytes(
 		&_0.r#type,
 		output,
@@ -41,6 +42,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		r#type: f_type,
 		predicate: f_predicate,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + super::super::data_component_matchers_partial_matchers_value_type::estimate_bytes(&_0.r#type)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

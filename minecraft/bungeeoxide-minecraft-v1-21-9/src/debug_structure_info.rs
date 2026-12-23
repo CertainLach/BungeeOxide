@@ -10,6 +10,7 @@ pub struct DebugStructureInfo {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_min, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_max, output)?;
 	super::debug_structure_info_pieces_value_array_inline_varint::serialize_bytes(
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		bounding_box_max: f_boundingBoxMax,
 		pieces: f_pieces,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	17 + _0.pieces.len() * 17
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

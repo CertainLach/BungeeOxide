@@ -10,6 +10,7 @@ pub struct ItemBlockPredicate {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::block_set_option::serialize_bytes(&_0.block_set, output)?;
 	super::item_block_property_array_inline_varint_option::serialize_bytes(&_0.properties, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		properties: f_properties,
 		nbt: f_nbt,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.block_set.iter().map(|v| 1).sum::<usize>() + _0.properties.iter().map(|v| 1 + v.len() * 2).sum::<usize>() + _0.nbt.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

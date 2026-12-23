@@ -50,6 +50,13 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::True(__v) => 1 + __v.iter().map(|v| ::bungeeoxide_minecraft_v1_19_3::chat_session_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::True(__v) => {

@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentPotDecorations) -> T
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	super::item_stack_template_option::serialize_bytes(&_0.back, output)?;
 	super::item_stack_template_option::serialize_bytes(&_0.left, output)?;
 	super::item_stack_template_option::serialize_bytes(&_0.right, output)?;
@@ -48,6 +49,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		right: f_right,
 		front: f_front,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	4 + _0.back.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.left.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.right.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.front.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

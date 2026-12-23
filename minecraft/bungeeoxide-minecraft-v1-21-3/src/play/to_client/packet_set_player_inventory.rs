@@ -9,6 +9,7 @@ pub struct PacketSetPlayerInventory {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
 	super::super::super::slot::serialize_guarded_bytes(&_0.contents, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		slot_id: f_slotId,
 		contents: f_contents,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::super::super::slot::estimate_bytes(&_0.contents)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

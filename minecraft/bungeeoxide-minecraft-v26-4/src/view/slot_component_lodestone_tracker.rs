@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentLodestoneTracker) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::serialize_bytes(
 		&_0.global_position,
 		output,
@@ -33,6 +34,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		global_position: f_globalPosition,
 		tracked: f_tracked,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2 + _0.global_position.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::view::global_pos::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

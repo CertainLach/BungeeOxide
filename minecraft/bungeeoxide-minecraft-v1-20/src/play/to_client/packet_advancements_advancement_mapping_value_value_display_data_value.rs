@@ -15,6 +15,7 @@ pub struct PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(16, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.title, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.description, output)?;
 	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.icon, output)?;
@@ -63,6 +64,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		x_cord: f_xCord,
 		y_cord: f_yCord,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	15 + _0.title.len() + _0.description.len() + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.icon) + super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::estimate_bytes(&_0.background_texture)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

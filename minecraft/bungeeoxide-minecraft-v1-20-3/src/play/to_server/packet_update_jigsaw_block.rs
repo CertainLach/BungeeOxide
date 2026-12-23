@@ -15,6 +15,7 @@ pub struct PacketUpdateJigsawBlock {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.target, output)?;
@@ -46,6 +47,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		selection_priority: f_selection_priority,
 		placement_priority: f_placement_priority,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	15 + _0.name.len() + _0.target.len() + _0.pool.len() + _0.final_state.len() + _0.joint_type.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

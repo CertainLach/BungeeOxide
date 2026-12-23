@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentMobVisibility) -> Ty
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_21_3::view::entity_set::serialize_bytes(&_0.entities, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.multiplier, output)?;
 	Ok(())
@@ -36,6 +37,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		entities: f_entities,
 		multiplier: f_multiplier,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	5
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

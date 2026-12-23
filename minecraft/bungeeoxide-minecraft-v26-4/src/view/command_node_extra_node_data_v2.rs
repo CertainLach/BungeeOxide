@@ -30,6 +30,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::CommandNodeExtraNodeDataV2) -> Ty
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	super::command_node_extra_node_data_v2_properties::serialize_bytes(&_0.properties, output)?;
 	super::command_node_extra_node_data_v2_suggestion_type::serialize_bytes(
@@ -54,6 +55,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 		properties: f_properties,
 		suggestion_type: f_suggestionType,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + _0.name.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&_0.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&_0.suggestion_type)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

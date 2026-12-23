@@ -20,6 +20,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentPiercingWeapon) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.deals_knockback, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.dismounts, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
@@ -47,6 +48,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		sound: f_sound,
 		hit_sound: f_hitSound,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	4 + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

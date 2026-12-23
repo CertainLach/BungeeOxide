@@ -10,6 +10,7 @@ pub struct SlotComponentUseEffects {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(6);
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_sprint, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.interact_vibrations, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed_multiplier, output)?;

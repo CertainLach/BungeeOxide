@@ -12,6 +12,7 @@ pub struct PacketUnlockRecipes {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
 		&super::packet_unlock_recipes_recipes2::virtual_tag(&_0.recipes2),
 		output,
@@ -44,6 +45,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		recipes1: f_recipes1,
 		recipes2: f_recipes2,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.recipes1.len() + super::packet_unlock_recipes_recipes2::estimate_bytes(&_0.recipes2)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

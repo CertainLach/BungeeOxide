@@ -10,6 +10,7 @@ pub struct DebugStructureInfoPiecesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(17);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_min, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_max, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_start, output)?;

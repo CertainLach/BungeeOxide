@@ -12,6 +12,7 @@ pub struct PacketSpawnEntityPainting {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(27, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.entity_uuid, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.title, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		location: f_location,
 		direction: f_direction,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	27 + _0.title.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

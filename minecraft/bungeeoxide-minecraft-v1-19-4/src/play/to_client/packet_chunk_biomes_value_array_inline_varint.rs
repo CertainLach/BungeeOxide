@@ -5,6 +5,7 @@ use crate::pds::{Backing, Error, Input, InvalidLength, Output, plain, plain_outp
 pub type Ty = Vec<super::PacketChunkBiomesValue>;
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve(1 + _0.len() * 8);
 	plain_output(::bungeeoxide_minecraft_root::varint::serialize_bytes)(
 		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,

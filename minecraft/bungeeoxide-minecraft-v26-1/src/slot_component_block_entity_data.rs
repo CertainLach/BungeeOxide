@@ -9,6 +9,7 @@ pub struct SlotComponentBlockEntityData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.data, output)?;
 	Ok(())

@@ -9,6 +9,7 @@ pub struct PacketMoveMinecart {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_move_minecart_steps_value_array_inline_varint::serialize_bytes(&_0.steps, output)?;
 	Ok(())
@@ -23,6 +24,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entity_id: f_entityId,
 		steps: f_steps,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.steps.len() * 54
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

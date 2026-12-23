@@ -9,6 +9,7 @@ pub struct ItemPotionEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.id, output)?;
 	super::item_effect_detail::serialize_guarded_bytes(&_0.details, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		id: f_id,
 		details: f_details,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

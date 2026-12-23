@@ -9,9 +9,7 @@ pub fn virtual_size(_0: &Ty) -> super::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	for e in _0.iter() {
-		super::i32be::serialize_bytes(e, output)?;
-	}
+	output.write_be_slice(_0.as_slice());
 	Ok(())
 }
 

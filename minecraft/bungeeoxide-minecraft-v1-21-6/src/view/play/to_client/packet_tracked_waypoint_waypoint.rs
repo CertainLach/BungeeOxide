@@ -18,6 +18,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTrack
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	super::packet_tracked_waypoint_waypoint_anon::serialize_bytes(&_0.anon, output)?;
 	super::packet_tracked_waypoint_waypoint_icon::serialize_bytes(&_0.icon, output)?;
 	super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_data::serialize_bytes(
@@ -39,6 +40,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		icon: f_icon,
 		data: f_data,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	super::packet_tracked_waypoint_waypoint_anon::estimate_bytes(&_0.anon) + super::packet_tracked_waypoint_waypoint_icon::estimate_bytes(&_0.icon) + super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_data::estimate_bytes(&_0.data)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

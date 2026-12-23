@@ -11,6 +11,7 @@ pub struct PacketEncryptionBegin {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.server_id, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.verify_token, output)?;
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		verify_token: f_verifyToken,
 		should_authenticate: f_shouldAuthenticate,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.server_id.len() + _0.public_key.len() + _0.verify_token.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

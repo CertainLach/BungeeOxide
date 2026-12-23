@@ -45,6 +45,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::PacketCommonServerLinksValueHasKn
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::False(__v) => {
@@ -61,6 +62,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			input,
 		)?)),
 		true => Ok(Ty::True(super::super::server_link_type::deserialize_bytes(input)?)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::True(__v) => 1 + super::super::server_link_type::estimate_bytes(__v),
+		Ty::False(_) => 2,
 	}
 }
 

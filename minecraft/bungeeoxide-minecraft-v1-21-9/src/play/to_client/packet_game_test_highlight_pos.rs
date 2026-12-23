@@ -9,6 +9,7 @@ pub struct PacketGameTestHighlightPos {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(16);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.absolute_pos, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.relative_pos, output)?;
 	Ok(())

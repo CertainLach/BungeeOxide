@@ -10,6 +10,7 @@ pub struct EntityMetadataValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.key, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
 	super::entity_metadata_item::debug_assert_tag(&_0.value, &_0.r#type);
@@ -32,6 +33,10 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		r#type: f_type,
 		value: f_value,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + super::entity_metadata_item::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

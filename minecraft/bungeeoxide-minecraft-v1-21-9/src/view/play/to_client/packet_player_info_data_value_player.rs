@@ -57,6 +57,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeo
 	}
 }
 
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::True(__v) => super::super::super::game_profile_name_prop::estimate_bytes(__v),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	match _0 {
 		Ty::True(__v) => super::super::super::game_profile_name_prop::size_of_bytes(__v),

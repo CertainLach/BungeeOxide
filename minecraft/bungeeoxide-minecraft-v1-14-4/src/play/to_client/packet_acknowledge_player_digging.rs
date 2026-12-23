@@ -11,6 +11,7 @@ pub struct PacketAcknowledgePlayerDigging {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(11);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(&_0.block, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.status, output)?;

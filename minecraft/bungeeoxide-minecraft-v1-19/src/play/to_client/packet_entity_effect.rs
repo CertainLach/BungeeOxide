@@ -13,6 +13,7 @@ pub struct PacketEntityEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.effect_id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.amplifier, output)?;
@@ -38,6 +39,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		hide_particles: f_hideParticles,
 		factor_codec: f_factorCodec,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	6 + _0.factor_codec.iter().map(|v| 3).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

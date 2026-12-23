@@ -11,6 +11,7 @@ pub struct CommandNode {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::command_node_flags::serialize_bytes(&_0.flags, output)?;
 	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.children, output)?;
 	super::command_node_redirect_node::debug_assert_tag(
@@ -50,6 +51,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		redirect_node: f_redirectNode,
 		extra_node_data: f_extraNodeData,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.children.len() + super::command_node_redirect_node::estimate_bytes(&_0.redirect_node) + super::command_node_extra_node_data::estimate_bytes(&_0.extra_node_data)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

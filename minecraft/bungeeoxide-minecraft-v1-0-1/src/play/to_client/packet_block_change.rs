@@ -14,6 +14,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::U8 as ::bungeeoxide_minecraft_root::U16be {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
+	output.reserve(11);
 	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(
 		&(_0.block.id as ::bungeeoxide_minecraft_root::U8),

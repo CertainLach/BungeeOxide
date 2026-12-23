@@ -9,13 +9,12 @@ pub fn view<'i>(_0: &'i super::super::I8ArrayInlineI32be) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(4 + _0.len());
 	super::super::i32be::serialize_bytes(
 		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::super::i8::serialize_bytes(e, output)?;
-	}
+	output.write_be_slice(*_0);
 	Ok(())
 }
 

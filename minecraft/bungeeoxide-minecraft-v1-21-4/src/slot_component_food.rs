@@ -10,6 +10,7 @@ pub struct SlotComponentFood {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(6);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.nutrition, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.saturation_modifier, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_always_eat, output)?;

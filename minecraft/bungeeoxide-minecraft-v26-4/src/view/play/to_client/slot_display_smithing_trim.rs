@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Sl
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.material, output)?;
 	super::slot_display_smithing_trim_pattern::serialize_bytes(&_0.pattern, output)?;

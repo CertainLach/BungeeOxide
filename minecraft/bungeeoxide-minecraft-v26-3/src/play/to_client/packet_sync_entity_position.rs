@@ -12,6 +12,7 @@ pub struct PacketSyncEntityPosition {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
 	super::packet_sync_entity_position_anon::serialize_bytes(&_0.anon, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		pitch: f_pitch,
 		on_ground: f_onGround,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + super::packet_sync_entity_position_anon::estimate_bytes(&_0.anon)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -28,6 +28,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketUpdat
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_x, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chunk_z, output)?;
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
@@ -85,6 +86,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		sky_light: f_skyLight,
 		block_light: f_blockLight,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	8 + _0.sky_light_mask.len() + _0.block_light_mask.len() + _0.empty_sky_light_mask.len() + _0.empty_block_light_mask.len() + _0.sky_light.len() + _0.block_light.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

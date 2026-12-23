@@ -9,6 +9,7 @@ pub struct PacketEnchantItem {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.enchantment, output)?;
 	Ok(())

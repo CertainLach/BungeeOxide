@@ -11,6 +11,7 @@ pub struct PacketServerData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.motd, output)?;
 	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.icon, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.previews_chat, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		previews_chat: f_previewsChat,
 		enforces_secure_chat: f_enforcesSecureChat,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.motd.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.icon.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

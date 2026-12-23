@@ -57,6 +57,13 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::V0(__v) => 1 + __v.len(),
+		Ty::Default(_) => 0,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::V0(__v) => ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(__v),

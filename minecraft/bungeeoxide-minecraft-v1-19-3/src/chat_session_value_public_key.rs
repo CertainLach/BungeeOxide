@@ -10,6 +10,7 @@ pub struct ChatSessionValuePublicKey {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.expire_time, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.key_bytes, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.key_signature, output)?;
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		key_bytes: f_keyBytes,
 		key_signature: f_keySignature,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + _0.key_bytes.len() + _0.key_signature.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

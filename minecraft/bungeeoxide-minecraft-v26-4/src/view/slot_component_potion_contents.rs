@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentPotionContents) -> T
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_20_5::potion_id_option::serialize_bytes(&_0.potion_id, output)?;
 	::bungeeoxide_minecraft_root::i32be_option::serialize_bytes(&_0.custom_color, output)?;
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::serialize_bytes(
@@ -53,6 +54,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		custom_effects: f_customEffects,
 		custom_name: f_customName,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	4 + _0.potion_id.iter().map(|v| 1).sum::<usize>() + _0.custom_color.iter().map(|v| 4).sum::<usize>() + _0.custom_effects.len() * 7 + _0.custom_name.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

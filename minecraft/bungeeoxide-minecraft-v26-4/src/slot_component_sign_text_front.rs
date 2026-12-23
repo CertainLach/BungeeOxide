@@ -11,6 +11,7 @@ pub struct SlotComponentSignTextFront {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::serialize_bytes(&_0.messages, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::serialize_bytes(
 		&_0.filtered_messages,
@@ -35,6 +36,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		color: f_color,
 		has_glowing_text: f_hasGlowingText,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	7 + _0.filtered_messages.iter().map(|v| 4).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

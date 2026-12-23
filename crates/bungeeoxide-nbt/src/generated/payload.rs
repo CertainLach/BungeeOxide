@@ -117,6 +117,22 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> super::BytesResul
 	}
 }
 
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::ByteArray(__v) => 4 + __v.len(),
+		Ty::String(__v) => 2 + __v.len(),
+		Ty::List(__v) => super::list::estimate_bytes(__v),
+		Ty::Compound(__v) => 1 + __v.len() * 3,
+		Ty::IntArray(__v) => 4 + __v.len() * 4,
+		Ty::LongArray(__v) => 4 + __v.len() * 8,
+		Ty::End => 0,
+		Ty::Byte(_) => 1,
+		Ty::Short(_) => 2,
+		Ty::Int(_) | Ty::Float(_) => 4,
+		Ty::Long(_) | Ty::Double(_) => 8,
+	}
+}
+
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	match _0 {
 		Ty::End => 0,

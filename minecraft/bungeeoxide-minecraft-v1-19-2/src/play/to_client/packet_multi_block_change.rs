@@ -10,6 +10,7 @@ pub struct PacketMultiBlockChange {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	super::packet_multi_block_change_chunk_coordinates::serialize_bytes(
 		&_0.chunk_coordinates,
 		output,
@@ -31,6 +32,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		suppress_light_updates: f_suppressLightUpdates,
 		records: f_records,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + _0.records.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -12,6 +12,7 @@ pub struct PacketEntityEquipment {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.id, output)?;

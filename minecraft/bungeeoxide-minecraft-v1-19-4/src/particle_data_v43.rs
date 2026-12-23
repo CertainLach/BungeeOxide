@@ -12,6 +12,7 @@ pub struct ParticleDataV43 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.position_type, output)?;
 	super::particle_data_v43_entity_id::debug_assert_tag(&_0.entity_id, &_0.position_type);
 	super::particle_data_v43_entity_id::serialize_bytes(&_0.entity_id, output)?;
@@ -55,6 +56,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		destination: f_destination,
 		ticks: f_ticks,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.position_type.len() + super::particle_data_v43_entity_id::estimate_bytes(&_0.entity_id) + super::particle_data_v43_entity_eye_height::estimate_bytes(&_0.entity_eye_height) + super::particle_data_v43_destination::estimate_bytes(&_0.destination)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

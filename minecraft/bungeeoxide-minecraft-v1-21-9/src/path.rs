@@ -12,6 +12,7 @@ pub struct Path {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reached, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.next_node_index, output)?;
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.target, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		nodes: f_nodes,
 		debug_data: f_debugData,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	14 + _0.nodes.len() * 26 + super::path_debug_data::estimate_bytes(&_0.debug_data)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -26,6 +26,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketChatC
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(20, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.command, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
@@ -66,6 +67,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		acknowledged: f_acknowledged,
 		checksum: f_checksum,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	20 + _0.command.len() + _0.argument_signatures.len() + _0.acknowledged.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

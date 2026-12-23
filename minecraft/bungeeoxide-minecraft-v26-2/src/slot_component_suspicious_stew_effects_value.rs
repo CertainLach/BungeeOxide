@@ -9,6 +9,7 @@ pub struct SlotComponentSuspiciousStewEffectsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.effect, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
 	Ok(())

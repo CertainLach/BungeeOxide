@@ -191,6 +191,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CustomData => Ok(()),
@@ -315,6 +316,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::Rarity),
 		9_i32 => Ok(Ty::Enchantments),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CustomData | Ty::MaxStackSize | Ty::CanPlaceOn | Ty::CanBreak | Ty::AttributeModifiers | Ty::CustomModelData | Ty::HideAdditionalTooltip | Ty::HideTooltip | Ty::RepairCost | Ty::CreativeSlotLock | Ty::EnchantmentGlintOverride | Ty::IntangibleProjectile | Ty::MaxDamage | Ty::Food | Ty::FireResistant | Ty::Tool | Ty::StoredEnchantments | Ty::DyedColor | Ty::MapColor | Ty::MapId | Ty::MapDecorations | Ty::MapPostProcessing | Ty::ChargedProjectiles | Ty::Damage | Ty::BundleContents | Ty::PotionContents | Ty::SuspiciousStewEffects | Ty::WritableBookContent | Ty::WrittenBookContent | Ty::Trim | Ty::DebugStickState | Ty::EntityData | Ty::BucketEntityData | Ty::BlockEntityData | Ty::Unbreakable | Ty::Instrument | Ty::OminousBottleAmplifier | Ty::JukeboxPlayable | Ty::Recipes | Ty::LodestoneTracker | Ty::FireworkExplosion | Ty::Fireworks | Ty::Profile | Ty::NoteBlockSound | Ty::BannerPatterns | Ty::CustomName | Ty::BaseColor | Ty::PotDecorations | Ty::Container | Ty::BlockState | Ty::Bees | Ty::Lock | Ty::ContainerLoot | Ty::ItemName | Ty::Lore | Ty::Rarity | Ty::Enchantments | Ty::Default(_) => 1,
 	}
 }
 

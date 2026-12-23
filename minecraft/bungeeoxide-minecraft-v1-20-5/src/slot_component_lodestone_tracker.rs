@@ -9,6 +9,7 @@ pub struct SlotComponentLodestoneTracker {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::slot_component_lodestone_tracker_global_position_value_option::serialize_bytes(
 		&_0.global_position,
 		output,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		global_position: f_globalPosition,
 		tracked: f_tracked,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.global_position.iter().map(|v| super::slot_component_lodestone_tracker_global_position_value::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

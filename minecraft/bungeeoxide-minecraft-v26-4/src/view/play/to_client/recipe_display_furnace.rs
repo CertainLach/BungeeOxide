@@ -35,6 +35,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Re
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	super::slot_display::serialize_guarded_bytes(&_0.ingredient, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.fuel, output)?;
 	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
@@ -60,6 +61,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		duration: f_duration,
 		experience: f_experience,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	9
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

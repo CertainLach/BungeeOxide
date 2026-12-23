@@ -10,6 +10,7 @@ pub struct PacketUpdateHealth {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.food, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.food_saturation, output)?;

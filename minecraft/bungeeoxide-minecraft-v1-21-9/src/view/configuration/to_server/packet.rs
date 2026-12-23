@@ -126,6 +126,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_s
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Settings(__v) => {
@@ -200,6 +201,20 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::Settings(__v) => 1 + ::bungeeoxide_minecraft_v1_21_3::view::packet_common_settings::estimate_bytes(__v),
+		Ty::CookieResponse(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::packet_common_cookie_response::estimate_bytes(__v),
+		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::view::configuration::to_server::packet_custom_payload::estimate_bytes(__v),
+		Ty::SelectKnownPacks(__v) => 2 + __v.len() * 3,
+		Ty::CustomClickAction(__v) => 1 + ::bungeeoxide_minecraft_v1_21_6::view::packet_common_custom_click_action::estimate_bytes(__v),
+		Ty::FinishConfiguration(_) | Ty::AcceptCodeOfConduct(_) | Ty::Default(_) => 1,
+		Ty::Pong(_) => 5,
+		Ty::KeepAlive(_) => 9,
+		Ty::ResourcePackReceive(_) => 18,
 	}
 }
 

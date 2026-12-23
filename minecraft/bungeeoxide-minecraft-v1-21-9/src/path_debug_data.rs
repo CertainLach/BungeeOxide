@@ -10,6 +10,7 @@ pub struct PathDebugData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::node_array_inline_varint::serialize_bytes(&_0.open_set, output)?;
 	super::node_array_inline_varint::serialize_bytes(&_0.closed_set, output)?;
 	super::node_array_inline_varint::serialize_bytes(&_0.target_nodes, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		closed_set: f_closedSet,
 		target_nodes: f_targetNodes,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.open_set.len() * 26 + _0.closed_set.len() * 26 + _0.target_nodes.len() * 26
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

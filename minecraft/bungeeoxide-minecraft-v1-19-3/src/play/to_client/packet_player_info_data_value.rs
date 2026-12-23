@@ -23,6 +23,7 @@ pub struct PacketPlayerInfoDataValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(16, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	super::packet_player_info_data_value_player::serialize_bytes(&_0.player, output)?;
 	super::packet_player_info_data_value_chat_session::serialize_bytes(&_0.chat_session, output)?;
@@ -81,6 +82,10 @@ pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_min
 		latency: f_latency,
 		display_name: f_displayName,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	16 + super::packet_player_info_data_value_player::estimate_bytes(&_0.player) + super::packet_player_info_data_value_chat_session::estimate_bytes(&_0.chat_session) + super::packet_player_info_data_value_gamemode::estimate_bytes(&_0.gamemode) + super::packet_player_info_data_value_listed::estimate_bytes(&_0.listed) + super::packet_player_info_data_value_latency::estimate_bytes(&_0.latency) + super::packet_player_info_data_value_display_name::estimate_bytes(&_0.display_name)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

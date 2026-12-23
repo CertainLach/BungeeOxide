@@ -12,6 +12,7 @@ pub struct PacketMapIconsValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.z, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		direction: f_direction,
 		display_name: f_displayName,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5 + _0.display_name.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

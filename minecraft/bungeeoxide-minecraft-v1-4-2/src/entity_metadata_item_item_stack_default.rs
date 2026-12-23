@@ -14,6 +14,7 @@ pub struct EntityMetadataItemItemStackDefault {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(3);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
 	Ok(())

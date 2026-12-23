@@ -9,6 +9,7 @@ pub struct SlotDisplayOnlyWithComponent {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	super::slot_display::serialize_guarded_bytes(&_0.source, output)?;
 	super::super::super::slot_component_type::serialize_bytes(&_0.component, output)?;
 	Ok(())

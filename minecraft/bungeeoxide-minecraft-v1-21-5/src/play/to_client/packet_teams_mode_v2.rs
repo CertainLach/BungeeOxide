@@ -14,6 +14,7 @@ pub struct PacketTeamsModeV2 {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(7);
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.friendly_fire, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.name_tag_visibility, output)?;

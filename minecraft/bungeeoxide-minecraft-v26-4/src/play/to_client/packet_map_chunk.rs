@@ -18,6 +18,7 @@ pub struct PacketMapChunk {
 }
 
 pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve_for(16, || estimate_bytes(_0));
 	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
 	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
 	plain_output(super::packet_map_chunk_heightmaps_value_array_inline_varint::serialize_bytes)(
@@ -94,6 +95,10 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		sky_light: f_skyLight,
 		block_light: f_blockLight,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	16 + _0.heightmaps.len() * 2 + _0.block_entities.len() * 5 + _0.sky_light_mask.len() + _0.block_light_mask.len() + _0.empty_sky_light_mask.len() + _0.empty_block_light_mask.len() + _0.sky_light.len() + _0.block_light.len()
 }
 
 pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {

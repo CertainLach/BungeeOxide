@@ -11,6 +11,7 @@ pub struct PacketChatSessionUpdate {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.session_uuid, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.expire_time, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
@@ -30,6 +31,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		public_key: f_publicKey,
 		signature: f_signature,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	26 + _0.public_key.len() + _0.signature.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

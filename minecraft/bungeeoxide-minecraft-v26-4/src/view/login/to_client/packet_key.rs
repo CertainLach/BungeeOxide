@@ -20,6 +20,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::login::to_client::PacketKey)
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.server_id, output)?;
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
@@ -43,6 +44,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		public_key: f_publicKey,
 		should_authenticate: f_shouldAuthenticate,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	11 + _0.server_id.len() + _0.public_key.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

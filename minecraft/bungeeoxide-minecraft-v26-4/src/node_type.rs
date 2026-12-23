@@ -101,6 +101,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Blocked => Ok(()),
@@ -165,6 +166,12 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		8_i32 => Ok(Ty::Lava),
 		9_i32 => Ok(Ty::Water),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Blocked | Ty::Open | Ty::WaterBorder | Ty::Rail | Ty::UnpassableRail | Ty::FireInNeighbor | Ty::Fire | Ty::DamagingInNeighbor | Ty::Damaging | Ty::DoorOpen | Ty::DoorWoodClosed | Ty::DoorIronClosed | Ty::Walkable | Ty::Breach | Ty::Leaves | Ty::Sticky | Ty::AvoidInAir | Ty::DamageCautious | Ty::OnTopOfDropDown | Ty::BigMobsCloseToDanger | Ty::WalkableDoor | Ty::DropDown | Ty::PowderSnow | Ty::OnTopOfPowderSnow | Ty::Fence | Ty::Lava | Ty::Water | Ty::Default(_) => 1,
 	}
 }
 

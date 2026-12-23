@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::login::to_server::PacketEncr
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
 		&_0.public_key,
 		output,
@@ -40,6 +41,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		public_key: f_publicKey,
 		signature: f_signature,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	1 + _0.public_key.len() + _0.signature.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

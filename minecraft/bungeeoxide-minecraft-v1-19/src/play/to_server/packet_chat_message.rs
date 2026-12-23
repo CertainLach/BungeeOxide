@@ -12,6 +12,7 @@ pub struct PacketChatMessage {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		signature: f_signature,
 		signed_preview: f_signedPreview,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	19 + _0.message.len() + _0.signature.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

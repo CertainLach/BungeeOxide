@@ -9,6 +9,7 @@ pub struct SlotComponentMobVisibility {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_21_3::entity_set::serialize_bytes(&_0.entities, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.multiplier, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		entities: f_entities,
 		multiplier: f_multiplier,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	5
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

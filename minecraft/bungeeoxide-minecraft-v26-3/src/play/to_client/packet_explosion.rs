@@ -15,6 +15,7 @@ pub struct PacketExplosion {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(37, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.center, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.radius, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.block_count, output)?;
@@ -51,6 +52,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		block_particles: f_blockParticles,
 		play_sound: f_playSound,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	36 + _0.player_knockback.iter().map(|v| 24).sum::<usize>() + super::super::super::particle::estimate_bytes(&_0.explosion_particle) + _0.block_particles.len() * 10
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -13,6 +13,7 @@ pub struct SlotComponentAttributeModifiersAttributesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(28, || estimate_bytes(_0));
 	super::attribute_id::serialize_bytes(&_0.type_id, output)?;
 	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
@@ -47,6 +48,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		operation: f_operation,
 		slot: f_slot,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	26 + _0.name.len() + super::slot_component_attribute_modifiers_attributes_value_operation::estimate_bytes(&_0.operation) + super::slot_component_attribute_modifiers_attributes_value_slot::estimate_bytes(&_0.slot)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

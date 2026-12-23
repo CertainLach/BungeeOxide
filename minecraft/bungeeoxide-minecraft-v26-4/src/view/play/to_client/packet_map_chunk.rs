@@ -50,6 +50,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i, S>(_0: &Ty<'i>, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve_for(16, || estimate_bytes(_0));
 	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
 	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
 	plain_output(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::serialize_bytes)(
@@ -131,6 +132,10 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 		sky_light: f_skyLight,
 		block_light: f_blockLight,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	16 + _0.heightmaps.len() * 2 + _0.block_entities.len() * 5 + _0.sky_light_mask.len() + _0.block_light_mask.len() + _0.empty_sky_light_mask.len() + _0.empty_block_light_mask.len() + _0.sky_light.len() + _0.block_light.len()
 }
 
 pub fn size_of_bytes<'i, S>(_0: &Ty<'i>, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {

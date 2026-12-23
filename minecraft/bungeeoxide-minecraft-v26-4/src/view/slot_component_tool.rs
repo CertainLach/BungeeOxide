@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentTool) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(_0));
 	super::slot_component_tool_rules_value_array_inline_varint::serialize_bytes(&_0.rules, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.default_mining_speed, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.damage_per_block, output)?;
@@ -50,6 +51,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		damage_per_block: f_damagePerBlock,
 		can_destroy_blocks_in_creative: f_canDestroyBlocksInCreative,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	7 + _0.rules.len() * 3
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

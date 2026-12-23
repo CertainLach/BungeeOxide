@@ -35,6 +35,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CraftingShapeless(__v) => {
@@ -69,6 +70,17 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			Box::new(super::recipe_display_smithing::deserialize_bytes(input)?),
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::CraftingShapeless(__v) => 1 + super::recipe_display_crafting_shapeless::estimate_bytes(__v),
+		Ty::CraftingShaped(__v) => 1 + super::recipe_display_crafting_shaped::estimate_bytes(__v),
+		Ty::Furnace(__v) => 1 + super::recipe_display_furnace::estimate_bytes(__v),
+		Ty::Stonecutter(__v) => 1 + super::recipe_display_stonecutter::estimate_bytes(__v),
+		Ty::Smithing(__v) => 1 + super::recipe_display_smithing::estimate_bytes(__v),
+		Ty::Default(_) => 1,
 	}
 }
 

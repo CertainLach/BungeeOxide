@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::PartialResolvableProfile) -> Ty<'
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(&_0.uuid, output)?;
 	super::game_profile_property_array_inline_varint::serialize_bytes(&_0.properties, output)?;
@@ -42,6 +43,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		uuid: f_uuid,
 		properties: f_properties,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	3 + _0.name.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.uuid.iter().map(|v| 16).sum::<usize>() + _0.properties.len() * 3
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

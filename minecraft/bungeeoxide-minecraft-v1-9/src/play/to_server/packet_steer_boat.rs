@@ -9,6 +9,7 @@ pub struct PacketSteerBoat {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(2);
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.left_paddle, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.right_paddle, output)?;
 	Ok(())

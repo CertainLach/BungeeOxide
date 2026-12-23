@@ -10,6 +10,7 @@ pub struct PacketGenerateStructure {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(10);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.levels, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.keep_jigsaws, output)?;

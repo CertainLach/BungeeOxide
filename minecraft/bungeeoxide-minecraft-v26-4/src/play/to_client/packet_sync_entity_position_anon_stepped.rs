@@ -9,6 +9,7 @@ pub struct PacketSyncEntityPositionAnonStepped {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::serialize_bytes(
 		&_0.steps,
 		output,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		steps: f_steps,
 		start_immediately: f_startImmediately,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.steps.len() * 25
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

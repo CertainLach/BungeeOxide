@@ -309,6 +309,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::CustomData(__v) => {
@@ -785,6 +786,58 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Enchantments(__v) => 2 + __v.len() * 2,
+		Ty::CanPlaceOn(__v) => 2 + __v.len() * 5,
+		Ty::CanBreak(__v) => 2 + __v.len() * 5,
+		Ty::AttributeModifiers(__v) => 2 + __v.len() * 13,
+		Ty::CustomModelData(__v) => 1 + super::slot_component_custom_model_data::estimate_bytes(__v),
+		Ty::TooltipDisplay(__v) => 1 + super::slot_component_tooltip_display::estimate_bytes(__v),
+		Ty::Consumable(__v) => 1 + super::slot_component_consumable::estimate_bytes(__v),
+		Ty::UseRemainder(__v) => 1 + super::slot::estimate_bytes(__v),
+		Ty::UseCooldown(__v) => 1 + super::slot_component_use_cooldown::estimate_bytes(__v),
+		Ty::DamageResistant(__v) => 2 + __v.len(),
+		Ty::Tool(__v) => 1 + super::slot_component_tool::estimate_bytes(__v),
+		Ty::Equippable(__v) => 1 + super::slot_component_equippable::estimate_bytes(__v),
+		Ty::TooltipStyle(__v) => 2 + __v.len(),
+		Ty::DeathProtection(__v) => 2 + __v.len(),
+		Ty::BlocksAttacks(__v) => 1 + super::slot_component_blocks_attacks::estimate_bytes(__v),
+		Ty::StoredEnchantments(__v) => 2 + __v.len() * 2,
+		Ty::ChargedProjectiles(__v) => 2 + __v.len(),
+		Ty::BundleContents(__v) => 2 + __v.len(),
+		Ty::PotionContents(__v) => 1 + super::slot_component_potion_contents::estimate_bytes(__v),
+		Ty::SuspiciousStewEffects(__v) => 2 + __v.len() * 2,
+		Ty::WritableBookContent(__v) => 2 + __v.len() * 2,
+		Ty::WrittenBookContent(__v) => 1 + super::slot_component_written_book_content::estimate_bytes(__v),
+		Ty::Trim(__v) => 1 + super::slot_component_trim::estimate_bytes(__v),
+		Ty::Instrument(__v) => 1 + super::slot_component_instrument::estimate_bytes(__v),
+		Ty::ProvidesTrimMaterial(__v) => 1 + super::slot_component_provides_trim_material::estimate_bytes(__v),
+		Ty::JukeboxPlayable(__v) => 1 + super::slot_component_jukebox_playable::estimate_bytes(__v),
+		Ty::ProvidesBannerPatterns(__v) => 2 + __v.len(),
+		Ty::LodestoneTracker(__v) => 1 + super::slot_component_lodestone_tracker::estimate_bytes(__v),
+		Ty::FireworkExplosion(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::estimate_bytes(__v),
+		Ty::Fireworks(__v) => 1 + super::slot_component_fireworks::estimate_bytes(__v),
+		Ty::Profile(__v) => 1 + super::resolvable_profile::estimate_bytes(__v),
+		Ty::NoteBlockSound(__v) => 2 + __v.len(),
+		Ty::BannerPatterns(__v) => 2 + __v.len() * 2,
+		Ty::PotDecorations(__v) => 2 + __v.len(),
+		Ty::Container(__v) => 2 + __v.len(),
+		Ty::BlockState(__v) => 2 + __v.len() * 2,
+		Ty::Bees(__v) => 2 + __v.len() * 4,
+		Ty::ItemModel(__v) => 2 + __v.len(),
+		Ty::Lore(__v) => 2 + __v.len(),
+		Ty::ChickenVariant(__v) => 1 + super::slot_component_chicken_variant::estimate_bytes(__v),
+		Ty::Rarity(__v) => 1 + super::slot_component_rarity::estimate_bytes(__v),
+		Ty::CreativeSlotLock | Ty::Glider | Ty::Unbreakable | Ty::Default(_) => 1,
+		Ty::CustomData(_) | Ty::MaxStackSize(_) | Ty::RepairCost(_) | Ty::EnchantmentGlintOverride(_) | Ty::IntangibleProjectile(_) | Ty::MaxDamage(_) | Ty::Enchantable(_) | Ty::Repairable(_) | Ty::Damage(_) | Ty::MapId(_) | Ty::MapDecorations(_) | Ty::MapPostProcessing(_) | Ty::DebugStickState(_) | Ty::CustomName(_) | Ty::BucketEntityData(_) | Ty::OminousBottleAmplifier(_) | Ty::Recipes(_) | Ty::ItemName(_) | Ty::BaseColor(_) | Ty::Lock(_) | Ty::ContainerLoot(_) | Ty::BreakSound(_) | Ty::VillagerVariant(_) | Ty::WolfVariant(_) | Ty::WolfSoundVariant(_) | Ty::WolfCollar(_) | Ty::FoxVariant(_) | Ty::SalmonSize(_) | Ty::ParrotVariant(_) | Ty::TropicalFishPattern(_) | Ty::TropicalFishBaseColor(_) | Ty::TropicalFishPatternColor(_) | Ty::MooshroomVariant(_) | Ty::RabbitVariant(_) | Ty::PigVariant(_) | Ty::CowVariant(_) | Ty::FrogVariant(_) | Ty::HorseVariant(_) | Ty::PaintingVariant(_) | Ty::LlamaVariant(_) | Ty::AxolotlVariant(_) | Ty::CatVariant(_) | Ty::CatCollar(_) | Ty::SheepColor(_) | Ty::ShulkerColor(_) => 2,
+		Ty::EntityData(_) | Ty::BlockEntityData(_) => 3,
+		Ty::DyedColor(_) | Ty::MapColor(_) | Ty::PotionDurationScale(_) => 5,
+		Ty::Weapon(_) => 6,
+		Ty::Food(_) => 7,
 	}
 }
 

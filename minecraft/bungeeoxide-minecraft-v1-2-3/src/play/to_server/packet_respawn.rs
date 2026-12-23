@@ -12,6 +12,7 @@ pub struct PacketRespawn {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.gamemode, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		world_height: f_worldHeight,
 		level_type: f_levelType,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	10 + _0.level_type.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -9,6 +9,7 @@ pub struct PacketRespawn {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(_0));
 	super::spawn_info::serialize_bytes(&_0.world_state, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.copy_metadata, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		world_state: f_worldState,
 		copy_metadata: f_copyMetadata,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::spawn_info::estimate_bytes(&_0.world_state)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

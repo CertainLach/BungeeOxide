@@ -59,6 +59,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionEventBrains) -> 
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.profession, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.xp, output)?;
@@ -130,6 +131,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		pois: f_pois,
 		potential_pois: f_potentialPois,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	26 + _0.name.len() + _0.profession.len() + _0.inventory.len() + _0.activities.len() + _0.behaviors.len() + _0.memories.len() + _0.gossips.len() + _0.pois.len() * 8 + _0.potential_pois.len() * 8
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

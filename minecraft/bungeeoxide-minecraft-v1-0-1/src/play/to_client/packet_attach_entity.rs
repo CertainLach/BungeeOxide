@@ -9,6 +9,7 @@ pub struct PacketAttachEntity {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(8);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.vehicle_id, output)?;
 	Ok(())

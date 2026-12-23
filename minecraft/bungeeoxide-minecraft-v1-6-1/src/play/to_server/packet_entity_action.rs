@@ -10,6 +10,7 @@ pub struct PacketEntityAction {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action_id, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.jump_boost, output)?;

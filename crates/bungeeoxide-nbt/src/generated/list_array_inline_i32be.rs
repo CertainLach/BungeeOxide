@@ -5,6 +5,7 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 pub type Ty = Vec<super::List>;
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(4 + _0.len());
 	super::i32be::serialize_bytes(
 		&_0.len().try_into().map_err(|_| super::LengthOverflow {})?,
 		output,

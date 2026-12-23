@@ -9,6 +9,7 @@ pub struct PacketRecipeBookAddEntriesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	super::packet_recipe_book_add_entries_value_recipe::serialize_bytes(&_0.recipe, output)?;
 	super::packet_recipe_book_add_entries_value_flags::serialize_bytes(&_0.flags, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		recipe: f_recipe,
 		flags: f_flags,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::packet_recipe_book_add_entries_value_recipe::estimate_bytes(&_0.recipe)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

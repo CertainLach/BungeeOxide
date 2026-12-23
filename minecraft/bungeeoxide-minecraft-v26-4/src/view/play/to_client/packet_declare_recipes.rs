@@ -23,6 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::packet_declare_recipes_recipes_value_array_inline_varint::serialize_bytes(
 		&_0.recipes,
 		output,
@@ -45,6 +46,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		recipes: f_recipes,
 		stone_cutter_recipes: f_stoneCutterRecipes,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	2 + _0.recipes.len() * 2 + _0.stone_cutter_recipes.len() * 2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

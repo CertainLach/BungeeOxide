@@ -10,6 +10,7 @@ pub struct PacketAbilities {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.flags, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.flying_speed, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.walking_speed, output)?;

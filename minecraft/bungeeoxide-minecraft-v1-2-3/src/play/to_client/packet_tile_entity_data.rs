@@ -12,6 +12,7 @@ pub struct PacketTileEntityData {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(23);
 	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.action, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom1, output)?;

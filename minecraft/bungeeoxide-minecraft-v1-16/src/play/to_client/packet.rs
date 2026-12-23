@@ -296,6 +296,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::SpawnEntity(__v) => {
@@ -950,6 +951,78 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 			)?))
 		}
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::Statistics(__v) => 2 + __v.len() * 3,
+		Ty::BossBar(__v) => 1 + ::bungeeoxide_minecraft_v1_9::play::to_client::packet_boss_bar::estimate_bytes(__v),
+		Ty::Difficulty(__v) => 1 + ::bungeeoxide_minecraft_v1_14::play::to_client::packet_difficulty::estimate_bytes(__v),
+		Ty::Chat(__v) => 1 + super::packet_chat::estimate_bytes(__v),
+		Ty::MultiBlockChange(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_multi_block_change::estimate_bytes(__v),
+		Ty::TabComplete(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_tab_complete::estimate_bytes(__v),
+		Ty::DeclareCommands(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_declare_commands::estimate_bytes(__v),
+		Ty::WindowItems(__v) => 1 + ::bungeeoxide_minecraft_v1_13_2::play::to_client::packet_window_items::estimate_bytes(__v),
+		Ty::SetSlot(__v) => 1 + ::bungeeoxide_minecraft_v1_13_2::play::to_client::packet_set_slot::estimate_bytes(__v),
+		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_custom_payload::estimate_bytes(__v),
+		Ty::NamedSoundEffect(__v) => 1 + ::bungeeoxide_minecraft_v1_10::play::to_client::packet_named_sound_effect::estimate_bytes(__v),
+		Ty::KickDisconnect(__v) => 2 + __v.len(),
+		Ty::Explosion(__v) => 1 + ::bungeeoxide_minecraft_v1_7::play::to_client::packet_explosion::estimate_bytes(__v),
+		Ty::GameStateChange(__v) => 1 + ::bungeeoxide_minecraft_v1_15::play::to_client::packet_game_state_change::estimate_bytes(__v),
+		Ty::MapChunk(__v) => 1 + super::packet_map_chunk::estimate_bytes(__v),
+		Ty::WorldParticles(__v) => 1 + super::packet_world_particles::estimate_bytes(__v),
+		Ty::UpdateLight(__v) => 1 + super::packet_update_light::estimate_bytes(__v),
+		Ty::Login(__v) => 1 + super::packet_login::estimate_bytes(__v),
+		Ty::Map(__v) => 1 + ::bungeeoxide_minecraft_v1_14::play::to_client::packet_map::estimate_bytes(__v),
+		Ty::TradeList(__v) => 1 + ::bungeeoxide_minecraft_v1_14_4::play::to_client::packet_trade_list::estimate_bytes(__v),
+		Ty::OpenWindow(__v) => 1 + ::bungeeoxide_minecraft_v1_14::play::to_client::packet_open_window::estimate_bytes(__v),
+		Ty::CraftRecipeResponse(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_craft_recipe_response::estimate_bytes(__v),
+		Ty::CombatEvent(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_combat_event::estimate_bytes(__v),
+		Ty::PlayerInfo(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_player_info::estimate_bytes(__v),
+		Ty::FacePlayer(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_face_player::estimate_bytes(__v),
+		Ty::UnlockRecipes(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_unlock_recipes::estimate_bytes(__v),
+		Ty::EntityDestroy(__v) => 2 + __v.len(),
+		Ty::ResourcePackSend(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_resource_pack_send::estimate_bytes(__v),
+		Ty::Respawn(__v) => 1 + super::packet_respawn::estimate_bytes(__v),
+		Ty::SelectAdvancementTab(__v) => 2 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::WorldBorder(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_world_border::estimate_bytes(__v),
+		Ty::ScoreboardDisplayObjective(__v) => 1 + ::bungeeoxide_minecraft_v1_14::play::to_client::packet_scoreboard_display_objective::estimate_bytes(__v),
+		Ty::EntityMetadata(__v) => 1 + super::packet_entity_metadata::estimate_bytes(__v),
+		Ty::EntityEquipment(__v) => 1 + super::packet_entity_equipment::estimate_bytes(__v),
+		Ty::ScoreboardObjective(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_scoreboard_objective::estimate_bytes(__v),
+		Ty::SetPassengers(__v) => 1 + ::bungeeoxide_minecraft_v1_9::play::to_client::packet_set_passengers::estimate_bytes(__v),
+		Ty::Teams(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_teams::estimate_bytes(__v),
+		Ty::ScoreboardScore(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_scoreboard_score::estimate_bytes(__v),
+		Ty::Title(__v) => 1 + ::bungeeoxide_minecraft_v1_11::play::to_client::packet_title::estimate_bytes(__v),
+		Ty::StopSound(__v) => 1 + ::bungeeoxide_minecraft_v1_13::play::to_client::packet_stop_sound::estimate_bytes(__v),
+		Ty::PlayerlistHeader(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_client::packet_playerlist_header::estimate_bytes(__v),
+		Ty::Advancements(__v) => 1 + ::bungeeoxide_minecraft_v1_13_2::play::to_client::packet_advancements::estimate_bytes(__v),
+		Ty::EntityUpdateAttributes(__v) => 1 + ::bungeeoxide_minecraft_v1_9::play::to_client::packet_entity_update_attributes::estimate_bytes(__v),
+		Ty::DeclareRecipes(__v) => 2 + __v.len() * 2,
+		Ty::Tags(__v) => 1 + ::bungeeoxide_minecraft_v1_14::play::to_client::packet_tags::estimate_bytes(__v),
+		Ty::Default(_) => 1,
+		Ty::CloseWindow(_) | Ty::Entity(_) | Ty::OpenBook(_) | Ty::Camera(_) | Ty::HeldItemSlot(_) | Ty::UpdateViewDistance(_) => 2,
+		Ty::Animation(_) | Ty::SetCooldown(_) | Ty::RemoveEntityEffect(_) | Ty::EntityHeadRotation(_) | Ty::UpdateViewPosition(_) | Ty::NbtQueryResponse(_) => 3,
+		Ty::Collect(_) => 4,
+		Ty::Transaction(_) | Ty::EntityLook(_) => 5,
+		Ty::CraftProgressBar(_) | Ty::EntityStatus(_) | Ty::EntityEffect(_) => 6,
+		Ty::OpenHorseWindow(_) | Ty::Experience(_) => 7,
+		Ty::EntityVelocity(_) => 8,
+		Ty::UnloadChunk(_) | Ty::KeepAlive(_) | Ty::RelEntityMove(_) | Ty::OpenSignEntity(_) | Ty::SpawnPosition(_) | Ty::AttachEntity(_) => 9,
+		Ty::BlockChange(_) | Ty::Abilities(_) | Ty::UpdateHealth(_) => 10,
+		Ty::BlockBreakAnimation(_) | Ty::TileEntityData(_) | Ty::EntityMoveLook(_) => 11,
+		Ty::AcknowledgePlayerDigging(_) | Ty::BlockAction(_) | Ty::EntitySoundEffect(_) => 12,
+		Ty::UpdateTime(_) => 17,
+		Ty::WorldEvent(_) => 18,
+		Ty::SoundEffect(_) => 23,
+		Ty::SpawnEntityExperienceOrb(_) | Ty::SpawnEntityPainting(_) => 28,
+		Ty::EntityTeleport(_) => 29,
+		Ty::VehicleMove(_) => 33,
+		Ty::Position(_) => 35,
+		Ty::NamedEntitySpawn(_) => 44,
+		Ty::SpawnEntityLiving(_) => 52,
+		Ty::SpawnEntity(_) => 55,
 	}
 }
 

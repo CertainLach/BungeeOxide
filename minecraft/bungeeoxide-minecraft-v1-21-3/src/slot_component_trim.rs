@@ -10,6 +10,7 @@ pub struct SlotComponentTrim {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	super::slot_component_trim_material::serialize_bytes(&_0.material, output)?;
 	super::slot_component_trim_pattern::serialize_bytes(&_0.pattern, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_in_tooltip, output)?;
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		pattern: f_pattern,
 		show_in_tooltip: f_showInTooltip,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

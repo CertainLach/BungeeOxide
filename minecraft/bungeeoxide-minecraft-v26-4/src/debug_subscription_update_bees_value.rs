@@ -11,6 +11,7 @@ pub struct DebugSubscriptionUpdateBeesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&_0.hive_pos, output)?;
 	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&_0.flower_pos, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.travel_ticks, output)?;
@@ -34,6 +35,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		travel_ticks: f_travelTicks,
 		blacklisted_hives: f_blacklistedHives,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.hive_pos.iter().map(|v| 8).sum::<usize>() + _0.flower_pos.iter().map(|v| 8).sum::<usize>() + _0.blacklisted_hives.len() * 8
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

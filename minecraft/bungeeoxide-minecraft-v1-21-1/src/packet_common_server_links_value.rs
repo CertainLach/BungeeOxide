@@ -9,6 +9,7 @@ pub struct PacketCommonServerLinksValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	super::packet_common_server_links_value_has_known_type::serialize_bytes(
 		&_0.has_known_type,
 		output,
@@ -26,6 +27,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		has_known_type: f_hasKnownType,
 		link: f_link,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::packet_common_server_links_value_has_known_type::estimate_bytes(&_0.has_known_type) + _0.link.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

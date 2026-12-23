@@ -15,6 +15,7 @@ pub struct PacketSoundEffect {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(30, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
 	super::super::super::sound_source::serialize_bytes(&_0.sound_category, output)?;
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
@@ -46,6 +47,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		pitch: f_pitch,
 		seed: f_seed,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	29 + super::super::super::sound_source::estimate_bytes(&_0.sound_category)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

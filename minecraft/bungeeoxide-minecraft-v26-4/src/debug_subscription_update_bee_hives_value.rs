@@ -11,6 +11,7 @@ pub struct DebugSubscriptionUpdateBeeHivesValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_v1_13::block_id::serialize_bytes(&_0.r#type, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.occupant_count, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.honey_level, output)?;

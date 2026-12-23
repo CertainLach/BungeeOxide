@@ -26,6 +26,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentToolRulesValue) -> T
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_20_5::view::block_set::serialize_bytes(&_0.blocks, output)?;
 	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.speed, output)?;
 	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(&_0.correct_drop_for_blocks, output)?;
@@ -43,6 +44,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		speed: f_speed,
 		correct_drop_for_blocks: f_correctDropForBlocks,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	3 + _0.speed.iter().map(|v| 4).sum::<usize>() + _0.correct_drop_for_blocks.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

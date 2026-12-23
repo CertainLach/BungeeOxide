@@ -9,6 +9,7 @@ pub struct PacketPlayerlistHeader {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.header, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.footer, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		header: f_header,
 		footer: f_footer,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	2 + _0.header.len() + _0.footer.len()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -137,6 +137,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
@@ -350,6 +351,28 @@ pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minec
 				::bungeeoxide_minecraft_root::metadata_extension::Args { r#type: b_tag },
 			)?,
 		)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::OptionalBlockPos(__v) => 2 + __v.iter().map(|v| 8).sum::<usize>(),
+		Ty::OptionalUuid(__v) => 2 + __v.iter().map(|v| 16).sum::<usize>(),
+		Ty::Particle(__v) => 1 + super::particle::estimate_bytes(__v),
+		Ty::Particles(__v) => 2 + __v.len(),
+		Ty::OptionalGlobalPos(__v) => 2 + __v.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::global_pos::estimate_bytes(v)).sum::<usize>(),
+		Ty::ResolvableProfile(__v) => 1 + ::bungeeoxide_minecraft_v1_21_9::resolvable_profile::estimate_bytes(__v),
+		Ty::HumanoidArm(__v) => 1 + super::entity_metadata_entry_value_humanoid_arm::estimate_bytes(__v),
+		Ty::String(__v) => 2 + __v.len(),
+		Ty::OptionalComponent(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
+		Ty::ItemStack(__v) => 1 + super::slot::estimate_bytes(__v),
+		Ty::Default(_, _) => 1,
+		Ty::Byte(_) | Ty::Int(_) | Ty::Direction(_) | Ty::BlockState(_) | Ty::OptionalBlockState(_) | Ty::OptionalUnsignedInt(_) | Ty::Long(_) | Ty::Pose(_) | Ty::CatVariant(_) | Ty::CowVariant(_) | Ty::WolfVariant(_) | Ty::WolfSoundVariant(_) | Ty::FrogVariant(_) | Ty::PigVariant(_) | Ty::ChickenVariant(_) | Ty::ZombieNautilusVariant(_) | Ty::PaintingVariant(_) | Ty::SnifferState(_) | Ty::ArmadilloState(_) | Ty::CopperGolemState(_) | Ty::WeatheringCopperGolemState(_) | Ty::Component(_) | Ty::Boolean(_) => 2,
+		Ty::VillagerData(_) => 4,
+		Ty::Float(_) => 5,
+		Ty::BlockPos(_) => 9,
+		Ty::Vector3(_) | Ty::Rotations(_) => 13,
+		Ty::Quaternion(_) => 17,
 	}
 }
 

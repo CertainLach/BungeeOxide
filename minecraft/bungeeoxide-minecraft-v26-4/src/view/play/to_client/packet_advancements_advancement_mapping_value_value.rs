@@ -29,6 +29,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.parent_id, output)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_option::serialize_bytes(
 		&_0.display_data,
@@ -58,6 +59,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		requirements: f_requirements,
 		sends_telemtry_data: f_sendsTelemtryData,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	4 + _0.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + _0.requirements.len()
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

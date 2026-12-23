@@ -9,6 +9,7 @@ pub struct PacketSetCreativeSlot {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
 	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&_0.item, output)?;
 	Ok(())

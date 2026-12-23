@@ -11,6 +11,7 @@ pub struct PacketScoreboardScore {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.item_name, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
 		&super::packet_scoreboard_score_value::virtual_tag(&_0.value),
@@ -39,6 +40,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		score_name: f_scoreName,
 		value: f_value,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	3 + _0.item_name.len() + _0.score_name.len() + super::packet_scoreboard_score_value::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

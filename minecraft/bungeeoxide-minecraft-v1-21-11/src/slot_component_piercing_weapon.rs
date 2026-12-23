@@ -11,6 +11,7 @@ pub struct SlotComponentPiercingWeapon {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.deals_knockback, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.dismounts, output)?;
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&_0.sound, output)?;
@@ -35,6 +36,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		sound: f_sound,
 		hit_sound: f_hitSound,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	4 + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

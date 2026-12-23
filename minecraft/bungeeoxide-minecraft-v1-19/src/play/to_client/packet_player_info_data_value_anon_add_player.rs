@@ -13,6 +13,7 @@ pub struct PacketPlayerInfoDataValueAnonAddPlayer {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
 	super::packet_player_info_data_value_anon_add_player_properties_value_array_inline_varint::serialize_bytes(
 		&_0.properties,
@@ -48,6 +49,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		display_name: f_displayName,
 		crypto: f_crypto,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	6 + _0.name.len() + _0.properties.len() * 3 + _0.display_name.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.crypto.iter().map(|v| super::packet_player_info_data_value_anon_add_player_crypto_value::estimate_bytes(v)).sum::<usize>()
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

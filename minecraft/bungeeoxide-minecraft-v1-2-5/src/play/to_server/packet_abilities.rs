@@ -11,6 +11,7 @@ pub struct PacketAbilities {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4);
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.invulnerable, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.flying, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_fly, output)?;

@@ -10,6 +10,7 @@ pub struct KineticWeaponCondition {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.max_duration_ticks, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_speed, output)?;
 	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_relative_speed, output)?;

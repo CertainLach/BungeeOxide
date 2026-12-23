@@ -2452,8 +2452,6 @@ dependencies = [
 [[package]]
 name = "pds-bytes-runtime"
 version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8e22c9591fc3045f60b8ebc8743931f84dc6756edc00ddbbdb5933435ec758f"
 dependencies = [
  "psm",
  "thiserror",

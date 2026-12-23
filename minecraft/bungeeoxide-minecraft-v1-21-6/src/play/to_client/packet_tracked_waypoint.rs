@@ -9,6 +9,7 @@ pub struct PacketTrackedWaypoint {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(_0));
 	super::packet_tracked_waypoint_operation::serialize_bytes(&_0.operation, output)?;
 	super::packet_tracked_waypoint_waypoint::serialize_bytes(&_0.waypoint, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		operation: f_operation,
 		waypoint: f_waypoint,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	super::packet_tracked_waypoint_operation::estimate_bytes(&_0.operation) + super::packet_tracked_waypoint_waypoint::estimate_bytes(&_0.waypoint)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

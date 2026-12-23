@@ -9,6 +9,7 @@ pub struct Tag {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	super::u8::serialize_bytes(&super::payload::virtual_tag(&_0.value), output)?;
 	super::payload::serialize_bytes(&_0.value, output)?;
 	Ok(())
@@ -24,6 +25,10 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 		"virtual field type does not match its value source",
 	);
 	Ok(Ty { value: f_value })
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	1 + super::payload::estimate_bytes(&_0.value)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

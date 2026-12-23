@@ -23,6 +23,7 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::False(__v) => super::slot_component_type::serialize_bytes(__v, output),
@@ -35,6 +36,13 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
 		false => Ok(Ty::False(super::slot_component_type::deserialize_bytes(input)?)),
 		true => Ok(Ty::True(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
+	}
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	match _0 {
+		Ty::False(__v) => 1 + super::slot_component_type::estimate_bytes(__v),
+		Ty::True(_) => 2,
 	}
 }
 

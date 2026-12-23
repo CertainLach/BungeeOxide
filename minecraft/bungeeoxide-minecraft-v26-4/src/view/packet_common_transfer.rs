@@ -18,6 +18,7 @@ pub fn view<'i>(_0: &'i super::super::PacketCommonTransfer) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.host, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.port, output)?;
 	super::packet_common_transfer_properties_value_array_inline_varint::serialize_bytes(
@@ -39,6 +40,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		port: f_port,
 		properties: f_properties,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	3 + _0.host.len() + _0.properties.len() * 2
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

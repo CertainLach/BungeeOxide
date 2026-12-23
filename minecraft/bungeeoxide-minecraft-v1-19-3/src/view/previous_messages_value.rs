@@ -34,6 +34,7 @@ pub fn view<'i>(_0: &'i super::super::PreviousMessagesValue) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
 	match _0 {
 		Ty::V0(__v) => {
@@ -55,6 +56,13 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 			::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &256_i32 },
 		)?)),
 		__tagv => Ok(Ty::Default(__tagv)),
+	}
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	match _0 {
+		Ty::V0(__v) => 1 + __v.len(),
+		Ty::Default(_) => 1,
 	}
 }
 

@@ -9,6 +9,7 @@ pub struct PacketPickItemFromBlock {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(9);
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.position, output)?;
 	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.include_data, output)?;
 	Ok(())

@@ -9,6 +9,7 @@ pub struct PacketUpdateTime {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.age, output)?;
 	super::packet_update_time_clock_updates_value_array_inline_varint::serialize_bytes(
 		&_0.clock_updates,
@@ -27,6 +28,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		age: f_age,
 		clock_updates: f_clockUpdates,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	9 + _0.clock_updates.len() * 10
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

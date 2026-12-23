@@ -16,6 +16,7 @@ pub fn view<'i>(_0: &'i super::super::SlotComponentBrewingFuel) -> Ty<'i> {
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v26_3::view::resolvable_int::serialize_bytes(&_0.uses, output)?;
 	::bungeeoxide_minecraft_v26_3::view::resolvable_float::serialize_bytes(
 		&_0.speed_multiplier,
@@ -33,6 +34,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		uses: f_uses,
 		speed_multiplier: f_speedMultiplier,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::estimate_bytes(&_0.uses) + ::bungeeoxide_minecraft_v26_3::view::resolvable_float::estimate_bytes(&_0.speed_multiplier)
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

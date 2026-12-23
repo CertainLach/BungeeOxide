@@ -9,6 +9,7 @@ pub struct PacketDebugBlockValue {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.block_pos, output)?;
 	super::super::super::debug_subscription_update::serialize_bytes(&_0.update, output)?;
 	Ok(())
@@ -22,6 +23,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		block_pos: f_blockPos,
 		update: f_update,
 	})
+}
+
+pub fn estimate_bytes(_0: &Ty) -> usize {
+	8 + super::super::super::debug_subscription_update::estimate_bytes(&_0.update)
 }
 
 pub fn size_of_bytes(_0: &Ty) -> usize {

@@ -12,6 +12,7 @@ pub struct PacketPositionOnly {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(33);
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.stance, output)?;

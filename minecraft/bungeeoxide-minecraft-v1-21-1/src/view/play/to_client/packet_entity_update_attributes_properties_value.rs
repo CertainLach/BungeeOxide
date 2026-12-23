@@ -18,6 +18,7 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntit
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(_0));
 	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.key, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
 	super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::serialize_bytes(
@@ -39,6 +40,10 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 		value: f_value,
 		modifiers: f_modifiers,
 	})
+}
+
+pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+	10 + _0.modifiers.len() * 10
 }
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {

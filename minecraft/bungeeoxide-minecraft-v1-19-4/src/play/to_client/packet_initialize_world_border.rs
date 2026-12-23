@@ -15,6 +15,7 @@ pub struct PacketInitializeWorldBorder {
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(36);
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
 	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_diameter, output)?;
