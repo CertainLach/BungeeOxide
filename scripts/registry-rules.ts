@@ -3,7 +3,7 @@ import { compareVersions, Entries, LISTS, parseLists, readIfExists } from "./reg
 import { DROP, given, Migration, Rule, UNKNOWN } from "./registry-migration.ts";
 import { compareStates } from "./registry-states.ts";
 import { NONE, Suggestions } from "./registry-suggest.ts";
-import { parseState, quoted } from "./registry-syntax.ts";
+import { parseState, quoted, showState } from "./registry-syntax.ts";
 
 const [data, dir, migrations, schema, cache, patches, pins, ...flags] = Deno.args;
 const fill = flags.includes("fill");
@@ -33,22 +33,24 @@ if (included !== packages) Deno.writeTextFileSync(schema, included);
 
 const registry = new Registry(data);
 const known = {
-	accepted: ({ kind, to }: { kind: string; to: string }) => new Set(lists.get(to)!.get(nameOf.get(kind)!)!.keys()),
+	accepted: ({ kind, to }: { kind: string; to: string }) => new Set(lists.get(to)!.get(nameOf.get(kind)!)!.entries.keys()),
 	extra: (version: string, kind: string, name: string) =>
-		kind === "blocks" ? new Set(lists.get(version)!.get("block")!.get(name)?.keys()) : registry.extra(version, kind, name),
+		kind === "blocks" ? new Set(lists.get(version)!.get("block")!.entries.get(name)?.keys()) : registry.extra(version, kind, name),
 };
 const suggestions = await Suggestions.open(known, registry, [cache, patches, pins], via);
 
-function problems(rule: Rule, older: string, newer: string, old: Entries, now: Entries): string[] {
+function problems(rule: Rule, older: string, newer: string, old: Entries, now: Entries, metadata: boolean): string[] {
 	const [from, own, to, other] = rule.op === "added" ? [newer, now, older, old] : [older, old, newer, now];
 	const target = given(rule);
-	const becomes = target && parseState(target.text)?.name;
-	if (!rule.entry || !becomes) return ["is not understood"];
+	const substitute = target && parseState(target.text);
+	if (!rule.entry || !substitute) return ["is not understood"];
 	const { name } = rule.entry;
+	const becomes = substitute.name;
 	const found: string[] = [];
 	if (!own.has(name)) found.push(`is not in ${from}`);
-	else if (other.has(name) && (rule.op !== "renamed" || own.has(becomes))) found.push("exists in both versions");
+	else if (other.has(name) && !rule.entry.metadata && (rule.op !== "renamed" || own.has(becomes))) found.push("exists in both versions");
 	if (target.text !== DROP && target.text !== UNKNOWN && !other.has(becomes)) found.push(`becomes ${becomes}, which is not in ${to}`);
+	if (!metadata && (rule.entry.metadata || substitute.metadata)) found.push("has metadata, which these versions lack");
 	return found;
 }
 
@@ -67,13 +69,12 @@ for (const [i, newer] of versions.entries()) {
 		},
 	};
 	for (const { name: list, kind } of LISTS) {
-		const sides = [older, newer].map((v) => lists.get(v)!);
-		const [old, now] = sides.map((v) => v.get(list));
-		if (!old || !now) {
-			const metadata = sides.some((v) => v.has(list) && !v.get(list));
-			if (migration.rules(list).length && !metadata) console.log(`${path}: registry(${list}) is not in both versions`);
+		const [before, after] = [older, newer].map((v) => lists.get(v)!.get(list));
+		if (!before || !after || before.metadata !== after.metadata) {
+			if (migration.rules(list).length) console.log(`${path}: registry(${list}) has no step between these versions`);
 			continue;
 		}
+		const [old, now] = [before.entries, after.entries];
 		const steps = [
 			{ op: "added", side: "down", from: now, to: old },
 			{ op: "removed", side: "up", from: old, to: now },
@@ -89,12 +90,12 @@ for (const [i, newer] of versions.entries()) {
 		for (const { op, text, entry } of migration.rules(list)) {
 			if (op === "converted" && entry) continue;
 			const rule = migration.rules(list).find((r) => r.text === text)!;
-			const label = `${path}: registry(${list})/${entry ? `${op}(${entry.name})` : text}`;
-			for (const p of problems(rule, older, newer, old, now)) console.log(`${label} ${p}`);
+			const label = `${path}: registry(${list})/${entry ? `${op}(${showState(entry)})` : text}`;
+			for (const p of problems(rule, older, newer, old, now, before.metadata)) console.log(`${label} ${p}`);
 			if (!entry) continue;
 			const down = op === "added";
-			if (seen.has(`${down} ${entry.name}`)) console.log(`${label} is listed twice`);
-			seen.add(`${down} ${entry.name}`);
+			if (seen.has(`${down} ${showState(entry)}`)) console.log(`${label} is listed twice`);
+			seen.add(`${down} ${showState(entry)}`);
 			if (given(rule)?.text !== UNKNOWN) continue;
 			const step = down ? { kind, from: newer, to: older } : { kind, from: older, to: newer };
 			const found = await suggestions.candidates(step, entry.name, targets, down);

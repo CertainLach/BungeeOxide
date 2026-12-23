@@ -48,8 +48,8 @@ server-reports reports version data_version="":
 	deno run --allow-read={{reports}},data,registries,src/registry/files.rs --allow-write=data,registries,src/registry/files.rs ../../scripts/server-reports.ts {{reports}} {{version}} data registries {{data_version}}
 	just registries
 
-synced-registries datapack version:
-	deno run --allow-read={{datapack}},data,src/registry/files.rs --allow-write=data,src/registry/files.rs ../../scripts/synced-registries.ts {{datapack}} {{version}} data
+synced-registries datapack version *flags:
+	deno run --allow-read={{datapack}},registries --allow-write=registries ../../scripts/synced-registries.ts {{datapack}} {{version}} registries {{flags}}
 
 names:
 	deno run --allow-read=pds --allow-write=pds ../../scripts/metadata-extension.ts pds/*.pds

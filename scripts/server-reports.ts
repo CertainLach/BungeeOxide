@@ -1,6 +1,7 @@
+import { parseContents } from "./registry-contents.ts";
 import { writeIndex } from "./registry-index.ts";
 import { Registry } from "./registry-data.ts";
-import { blockEntries, BlockStates, writeLists } from "./registry-lists.ts";
+import { blockEntries, BlockStates, readIfExists, writeLists } from "./registry-lists.ts";
 
 const [reports, version, data, lists, dataVersion] = Deno.args;
 if (!reports || !version || !data || !lists) {
@@ -81,7 +82,7 @@ for (const [kind, rows] of Object.entries(written)) {
 	Deno.writeTextFileSync(`${data}/${version}/${kind}.txt`, text);
 }
 
-const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds", "loginPacket"];
+const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds"];
 const rows = kinds.map((kind) => {
 	if (kind in folders) return [version, kind, folders[kind]];
 	const source = registry.folder(version, kind) ?? registry.folder(previous, kind)!;
@@ -95,5 +96,8 @@ const kept = Deno.readTextFileSync(`${data}/data-versions.tsv`).split("\n").filt
 writeIndex(data, rows, dataVersion ? [[version, dataVersion]] : kept.map((l) => l.split("\t")));
 writeLists(lists, version, ({ name, kind }) =>
 	name === "block" ? blockEntries(version, blocks) : registries[`minecraft:${name}`] && entries(name).map(([id, n]) => [id, registry.canonical(kind, n)]));
+if (!parseContents(readIfExists(`${lists}/${version}.pds`)).size) {
+	left.push(`${lists}/${version}.pds: contents of the registries the server sends, from just synced-registries`);
+}
 console.log(`wrote ${Object.entries(written).map(([k, r]) => `${r.length} ${k}`).join(", ")} of ${version}`);
 if (left.length) console.log(["left to do by hand:", ...left].join("\n\t"));

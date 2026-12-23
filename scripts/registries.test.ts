@@ -1,4 +1,5 @@
 import { Conversion } from "./registry-conversion.ts";
+import { loginContents, parseContents, withContents } from "./registry-contents.ts";
 import { blockEntries, parseLists, withList } from "./registry-lists.ts";
 import { Migration } from "./registry-migration.ts";
 import { compareStates } from "./registry-states.ts";
@@ -49,14 +50,19 @@ registry(block) => [
 	air,
 ];
 
-registry(block_entity, metadata: true) => [
-	stone(metadata: [0, 1]),
+registry(old, metadata: true) => [
+	stone,
 ];
 `;
 
 Deno.test("registry lists are replaced one by one", () => {
 	const names = parseLists(LISTS);
-	equal([...names].map(([k, v]) => [k, v && [...v.keys()]]), [["item", ["air", "stone", "record.13"]], ["block", ["air"]], ["block_entity", undefined]]);
+	equal([...names].map(([k, v]) => [k, v.metadata, [...v.entries.keys()]]), [
+		["item", false, ["air", "stone", "record.13"]],
+		["block", false, ["air"]],
+		["old", true, ["stone"]],
+	]);
+	equal(withList("", "item", [[1, "stone"]], true), "registry(item, metadata: true) => [\n	1,\n	stone,\n];\n");
 	equal(withList(LISTS, "item", [[256, "record.13"], [0, "air"], [1, "stone"]]), LISTS);
 	const effects = withList(LISTS, "mob_effect", [[1, "speed"]]);
 	equal(effects, LISTS + "\nregistry(mob_effect) => [\n	1,\n	speed,\n];\n");
@@ -137,7 +143,7 @@ const BLOCKS = `registry(block) {
 `;
 
 Deno.test("lost property values need a rule", () => {
-	const list = (text: string) => parseLists(`registry(block) => [\n${text}\n];\n`).get("block")!;
+	const list = (text: string) => parseLists(`registry(block) => [\n${text}\n];\n`).get("block")!.entries;
 	const old = list("wall(east: [true, false], north: [true, false]), cauldron(level: [0, 1, 2, 3])");
 	const now = list("wall(east: [none, low, up], north: [none, low]), cauldron(level: [0, 1]), tub");
 	const m = new Migration(BLOCKS);
@@ -146,6 +152,8 @@ Deno.test("lost property values need a rule", () => {
 		for (const { entry, property, value } of missing) m.convert("block", side, entry, property, value);
 		return [...problems];
 	};
+	equal(m.target("block", "down", "stone"), undefined);
+	equal(m.rules("block")[1].entry, { name: "stone", values: [], metadata: "1..6" });
 	equal(add("up"), ["converted(cauldron(level: 9), up) matches no state"]);
 	equal(add("down"), ["converted(east, down): gone is not needed"]);
 	equal(
@@ -158,12 +166,55 @@ Deno.test("lost property values need a rule", () => {
 	);
 });
 
+const tag = (type: string, value: unknown) => ({ type, value });
+const SONG = `registry(jukebox_song) => (
+	13: (
+		length: 0.1,
+		loud: true,
+		"minecraft:level": i8(5),
+		seed: i64(-4294967295),
+		half: f64(0.000001),
+		ids: ints(1, -2),
+		tags: ["a\\"b"],
+		none: [],
+		count: 3,
+	),
+);
+`.replace("0.000001", "1e-6");
+
+Deno.test("contents of sent registries keep their number types", () => {
+	const element = tag("compound", {
+		length: tag("float", 0.10000000149011612),
+		loud: tag("byte", 1),
+		"minecraft:level": tag("byte", 5),
+		seed: tag("long", [-1, 1]),
+		half: tag("double", 0.000001),
+		ids: tag("intArray", [1, -2]),
+		tags: tag("list", tag("string", ['a"b'])),
+		none: tag("list", tag("end", [])),
+		count: tag("int", 3),
+	});
+	const listed = loginContents({ "minecraft:jukebox_song": { entries: [{ key: "minecraft:13", value: element }] } });
+	equal(withContents("", listed), SONG);
+	equal(withContents(LISTS + "\n" + SONG, listed), LISTS + "\n" + SONG);
+	equal(withContents("", [...parseContents(SONG)].map(([registry, entries]) => ({ registry, entries }))), SONG);
+	const sent = [[4, "b"], [1, "a"]].map(([id, name]) => ({ id: tag("int", id), name: tag("string", name), element: tag("compound", {}) }));
+	const blob = loginContents({
+		type: "compound",
+		value: { "minecraft:biome": tag("compound", { value: tag("list", tag("compound", sent)) }) },
+	});
+	const gaps = "registry(biome) => [\n	1,\n	a,\n	4,\n	b,\n];\n\nregistry(biome) => (a: (), b: ());\n";
+	equal(withContents("", blob), gaps);
+	equal(withContents(gaps, blob), gaps);
+	equal([...parseLists(gaps)], []);
+});
+
 Deno.test("server reports become registry data", async () => {
 	const dir = await Deno.makeTempDir();
 	const [reports, data, lists] = [`${dir}/reports`, `${dir}/data`, `${dir}/registries`];
 	for (const d of [reports, lists, `${data}/1`, `${dir}/src/registry`]) await Deno.mkdir(d, { recursive: true });
 	const write = (path: string, text: string) => Deno.writeTextFile(`${dir}/${path}`, text);
-	const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds", "loginPacket"];
+	const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds"];
 	await write("data/versions.tsv", kinds.map((k) => `1\t${k}\t1\n`).join(""));
 	await write("data/data-versions.tsv", "1\t100\n");
 	for (const f of ["aliases.tsv", "fixed-until.tsv", "legacy.txt"]) await write(`data/${f}`, "");
@@ -199,7 +250,7 @@ Deno.test("server reports become registry data", async () => {
 	const [out, err] = [stdout, stderr].map((b) => new TextDecoder().decode(b));
 	if (!success) throw new Error(err);
 	equal(out.includes("metadata keys of cushion"), true);
-	equal(out.includes("loginPacket: 2 uses the file of 1"), true);
+	equal(out.includes("2.pds: contents of the registries"), true);
 	const read = (path: string) => Deno.readTextFile(`${data}/${path}`);
 	equal(await read("2/blocks.txt"), "0 air 0 0\n1 lamp 1 3 lit=true,false level=1,2\n");
 	equal(await read("2/entities.txt"), "0 cushion -\n1 pig animal shared_flags baby\n");
@@ -207,10 +258,10 @@ Deno.test("server reports become registry data", async () => {
 	equal(await read("data-versions.tsv"), "1\t100\n2\t200\n");
 	const list = parseLists(await Deno.readTextFile(`${lists}/2.pds`));
 	equal([...list.keys()], ["block", "item", "mob_effect", "entity_type", "particle_type", "sound_event"]);
-	equal([...list.get("entity_type")!.keys()], ["cushion", "pig"]);
-	equal([...list.get("mob_effect")!.keys()], ["speed", "night_vision"]);
-	equal([...list.get("block")!.get("lamp")!], [["lit", ["true", "false"]], ["level", ["1", "2"]]]);
+	equal([...list.get("entity_type")!.entries.keys()], ["cushion", "pig"]);
+	equal([...list.get("mob_effect")!.entries.keys()], ["speed", "night_vision"]);
+	equal([...list.get("block")!.entries.get("lamp")!], [["lit", ["true", "false"]], ["level", ["1", "2"]]]);
 	const folders = (await read("versions.tsv")).trim().split("\n").filter((l) => l.startsWith("2\t"));
-	equal(folders.map((l) => l.split("\t")[2]), ["2", "2", "2", "1", "1", "2", "1", "1", "1"]);
+	equal(folders.map((l) => l.split("\t")[2]), ["2", "2", "2", "1", "1", "2", "1", "1"]);
 	await Deno.remove(dir, { recursive: true });
 });

@@ -25,7 +25,7 @@ export function writeIndex(data: string, versions: string[][], dataVersions: str
 	};
 	merge(`${data}/data-versions.tsv`, dataVersions);
 	const rows = merge(`${data}/versions.tsv`, versions);
-	const json = new Set(["loginPacket", "tags"]);
+	const json = new Set(["tags"]);
 	const files = rows.map(([, kind, folder]) => `${folder}/${kind}.${json.has(kind) ? "json" : "txt"}`);
 	const rust = [
 		"pub const FILES: &[(&str, &str)] = &[",

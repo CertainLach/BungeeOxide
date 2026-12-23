@@ -266,20 +266,12 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.16.2/items.txt"),
 	),
 	(
-		"1.16.2/loginPacket.json",
-		include_str!("../../data/1.16.2/loginPacket.json"),
-	),
-	(
 		"1.16.2/sounds.txt",
 		include_str!("../../data/1.16.2/sounds.txt"),
 	),
 	(
 		"1.16/enchantments.txt",
 		include_str!("../../data/1.16/enchantments.txt"),
-	),
-	(
-		"1.16/loginPacket.json",
-		include_str!("../../data/1.16/loginPacket.json"),
 	),
 	(
 		"1.16/particles.txt",
@@ -311,20 +303,12 @@ pub const FILES: &[(&str, &str)] = &[
 	),
 	("1.17/items.txt", include_str!("../../data/1.17/items.txt")),
 	(
-		"1.17/loginPacket.json",
-		include_str!("../../data/1.17/loginPacket.json"),
-	),
-	(
 		"1.17/particles.txt",
 		include_str!("../../data/1.17/particles.txt"),
 	),
 	(
 		"1.17/sounds.txt",
 		include_str!("../../data/1.17/sounds.txt"),
-	),
-	(
-		"1.18.2/loginPacket.json",
-		include_str!("../../data/1.18.2/loginPacket.json"),
 	),
 	(
 		"1.18/biomes.txt",
@@ -339,10 +323,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.18/entities.txt"),
 	),
 	("1.18/items.txt", include_str!("../../data/1.18/items.txt")),
-	(
-		"1.18/loginPacket.json",
-		include_str!("../../data/1.18/loginPacket.json"),
-	),
 	(
 		"1.18/particles.txt",
 		include_str!("../../data/1.18/particles.txt"),
@@ -374,10 +354,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.19.2/items.txt",
 		include_str!("../../data/1.19.2/items.txt"),
-	),
-	(
-		"1.19.2/loginPacket.json",
-		include_str!("../../data/1.19.2/loginPacket.json"),
 	),
 	(
 		"1.19.2/particles.txt",
@@ -440,10 +416,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.19.4/items.txt"),
 	),
 	(
-		"1.19.4/loginPacket.json",
-		include_str!("../../data/1.19.4/loginPacket.json"),
-	),
-	(
 		"1.19.4/particles.txt",
 		include_str!("../../data/1.19.4/particles.txt"),
 	),
@@ -472,10 +444,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.19/entities.txt"),
 	),
 	("1.19/items.txt", include_str!("../../data/1.19/items.txt")),
-	(
-		"1.19/loginPacket.json",
-		include_str!("../../data/1.19/loginPacket.json"),
-	),
 	(
 		"1.19/particles.txt",
 		include_str!("../../data/1.19/particles.txt"),
@@ -519,10 +487,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.20.2/items.txt",
 		include_str!("../../data/1.20.2/items.txt"),
-	),
-	(
-		"1.20.2/loginPacket.json",
-		include_str!("../../data/1.20.2/loginPacket.json"),
 	),
 	(
 		"1.20.2/sounds.txt",
@@ -577,10 +541,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.20.5/items.txt"),
 	),
 	(
-		"1.20.5/loginPacket.json",
-		include_str!("../../data/1.20.5/loginPacket.json"),
-	),
-	(
 		"1.20.5/particles.txt",
 		include_str!("../../data/1.20.5/particles.txt"),
 	),
@@ -610,10 +570,6 @@ pub const FILES: &[(&str, &str)] = &[
 	),
 	("1.20/items.txt", include_str!("../../data/1.20/items.txt")),
 	(
-		"1.20/loginPacket.json",
-		include_str!("../../data/1.20/loginPacket.json"),
-	),
-	(
 		"1.20/particles.txt",
 		include_str!("../../data/1.20/particles.txt"),
 	),
@@ -628,10 +584,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.1/items.txt",
 		include_str!("../../data/1.21.1/items.txt"),
-	),
-	(
-		"1.21.1/loginPacket.json",
-		include_str!("../../data/1.21.1/loginPacket.json"),
 	),
 	(
 		"1.21.1/sounds.txt",
@@ -662,10 +614,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.21.11/items.txt"),
 	),
 	(
-		"1.21.11/loginPacket.json",
-		include_str!("../../data/1.21.11/loginPacket.json"),
-	),
-	(
 		"1.21.11/particles.txt",
 		include_str!("../../data/1.21.11/particles.txt"),
 	),
@@ -688,10 +636,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.3/items.txt",
 		include_str!("../../data/1.21.3/items.txt"),
-	),
-	(
-		"1.21.3/loginPacket.json",
-		include_str!("../../data/1.21.3/loginPacket.json"),
 	),
 	(
 		"1.21.3/particles.txt",
@@ -720,10 +664,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.4/items.txt",
 		include_str!("../../data/1.21.4/items.txt"),
-	),
-	(
-		"1.21.4/loginPacket.json",
-		include_str!("../../data/1.21.4/loginPacket.json"),
 	),
 	(
 		"1.21.4/particles.txt",
@@ -758,10 +698,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.21.5/items.txt"),
 	),
 	(
-		"1.21.5/loginPacket.json",
-		include_str!("../../data/1.21.5/loginPacket.json"),
-	),
-	(
 		"1.21.5/particles.txt",
 		include_str!("../../data/1.21.5/particles.txt"),
 	),
@@ -792,10 +728,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.6/items.txt",
 		include_str!("../../data/1.21.6/items.txt"),
-	),
-	(
-		"1.21.6/loginPacket.json",
-		include_str!("../../data/1.21.6/loginPacket.json"),
 	),
 	(
 		"1.21.6/particles.txt",
@@ -830,10 +762,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/1.21.8/items.txt"),
 	),
 	(
-		"1.21.8/loginPacket.json",
-		include_str!("../../data/1.21.8/loginPacket.json"),
-	),
-	(
 		"1.21.8/particles.txt",
 		include_str!("../../data/1.21.8/particles.txt"),
 	),
@@ -864,10 +792,6 @@ pub const FILES: &[(&str, &str)] = &[
 	(
 		"1.21.9/items.txt",
 		include_str!("../../data/1.21.9/items.txt"),
-	),
-	(
-		"1.21.9/loginPacket.json",
-		include_str!("../../data/1.21.9/loginPacket.json"),
 	),
 	(
 		"1.21.9/particles.txt",
@@ -1002,10 +926,6 @@ pub const FILES: &[(&str, &str)] = &[
 	),
 	("26.1/items.txt", include_str!("../../data/26.1/items.txt")),
 	(
-		"26.1/loginPacket.json",
-		include_str!("../../data/26.1/loginPacket.json"),
-	),
-	(
 		"26.1/particles.txt",
 		include_str!("../../data/26.1/particles.txt"),
 	),
@@ -1026,10 +946,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/26.2/entities.txt"),
 	),
 	("26.2/items.txt", include_str!("../../data/26.2/items.txt")),
-	(
-		"26.2/loginPacket.json",
-		include_str!("../../data/26.2/loginPacket.json"),
-	),
 	(
 		"26.2/particles.txt",
 		include_str!("../../data/26.2/particles.txt"),
@@ -1060,10 +976,6 @@ pub const FILES: &[(&str, &str)] = &[
 	),
 	("26.3/items.txt", include_str!("../../data/26.3/items.txt")),
 	(
-		"26.3/loginPacket.json",
-		include_str!("../../data/26.3/loginPacket.json"),
-	),
-	(
 		"26.3/particles.txt",
 		include_str!("../../data/26.3/particles.txt"),
 	),
@@ -1088,10 +1000,6 @@ pub const FILES: &[(&str, &str)] = &[
 		include_str!("../../data/26.4/entities.txt"),
 	),
 	("26.4/items.txt", include_str!("../../data/26.4/items.txt")),
-	(
-		"26.4/loginPacket.json",
-		include_str!("../../data/26.4/loginPacket.json"),
-	),
 	(
 		"26.4/particles.txt",
 		include_str!("../../data/26.4/particles.txt"),

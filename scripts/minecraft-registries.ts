@@ -5,8 +5,8 @@ import { importLists, stateValues } from "./registry-lists.ts";
 const [mcdata, out, lists, patches, pinFile] = Deno.args;
 if (!mcdata || !out || !lists) throw new Error("usage: minecraft-registries.ts <minecraft-data cache> <out dir> <registry lists dir> [patches dir] [pins file]");
 
-const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds", "loginPacket", "tags"];
-const json = new Set(["loginPacket", "tags"]);
+const kinds = ["blocks", "items", "entities", "particles", "biomes", "effects", "enchantments", "sounds", "tags"];
+const json = new Set(["tags"]);
 const commit = (await Deno.readTextFile(`${mcdata}/commit`)).trim();
 const source = await Source.open(mcdata, commit, patches, await readPins(pinFile));
 const dataPaths = ((await source.json("dataPaths.json")) as { pc: Record<string, Record<string, string>> }).pc;

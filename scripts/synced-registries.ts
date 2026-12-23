@@ -1,17 +1,12 @@
-import { writeIndex } from "./registry-index.ts";
-import { Registry } from "./registry-data.ts";
+import { Contents, Nbt, parseContents, withContents } from "./registry-contents.ts";
+import { compareVersions, readIfExists, update } from "./registry-lists.ts";
 
-const [datapack, version, data, ...flags] = Deno.args;
-if (!datapack || !version || !data) {
-	throw new Error("usage: synced-registries.ts <data/minecraft of an unpacked server jar> <version> <registry data dir> [--check]");
+const [datapack, version, dir, ...flags] = Deno.args;
+if (!datapack || !version || !dir) {
+	throw new Error("usage: synced-registries.ts <data/minecraft of an unpacked server jar> <version> <registry lists dir> [--check]");
 }
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
-type Typed = { type: string; value: unknown };
-type List = { type: string; value: unknown[] };
-type Entry = { key: string; value?: Typed };
-type Codec = Record<string, { id: string; entries: Entry[] }>;
-type Login = Record<string, Json> & { dimensionCodec: Codec };
 
 const serverOnly = new Map(Object.entries({
 	"worldgen/biome": ["carvers", "creature_spawn_probability", "features", "spawn_costs", "spawners"],
@@ -27,96 +22,61 @@ const uncaptured = new Map(Object.entries({
 	"worldgen/biome/effects/music_volume": "float",
 }));
 
-const registry = new Registry(data);
-const at = registry.order.indexOf(version);
-if (at < 0) throw new Error(`${version} is not in ${data}/versions.tsv`);
-const read = (folder: string) => JSON.parse(Deno.readTextFileSync(`${data}/${folder}/loginPacket.json`)) as Login;
-const own = registry.folder(version, "loginPacket");
-const near = [...new Set(
-	registry.order
-		.map((v, i) => [Math.abs(i - at), registry.folder(v, "loginPacket")] as const)
-		.sort(([a], [b]) => a - b)
-		.map(([, folder]) => folder)
-		.filter((f): f is string => f !== undefined && f !== version),
-)];
-const captured = near
-	.map((folder) => ({ folder, login: read(folder) }))
-	.filter(({ login }) => Object.values(login.dimensionCodec).every((r) => Array.isArray(r.entries)));
+const versions = [...Deno.readDirSync(dir)].filter((f) => f.name.endsWith(".pds")).map((f) => f.name.slice(0, -".pds".length));
+const order = [...new Set([...versions, version])].sort(compareVersions);
+const own = parseContents(readIfExists(`${dir}/${version}.pds`));
+const others = order
+	.filter((v) => v !== version)
+	.map((v) => ({ at: order.indexOf(v), contents: parseContents(readIfExists(`${dir}/${v}.pds`)) }))
+	.reverse();
 
-const kind = (v: Json) => v === null ? "null" : Array.isArray(v) ? "list" : typeof v === "object" ? "compound" : typeof v;
-const kinds: Record<string, string> = {
-	byte: "number",
-	short: "number",
-	int: "number",
-	long: "number",
-	float: "number",
-	double: "number",
-	string: "string",
-	list: "list",
-	compound: "compound",
-};
-
-type Seen = { numbers: Map<string, string>; lists: Map<string, string> };
-function learn(path: string, { type, value }: Typed, seen: Seen) {
-	if (kinds[type] === "number") seen.numbers.set(path, type);
-	if (type.endsWith("Array")) seen.lists.set(path, type);
-	if (type === "compound") {
-		for (const [k, v] of Object.entries(value as Record<string, Typed>)) learn(`${path}/${k}`, v, seen);
-	} else if (type === "list") {
-		const list = value as List;
-		seen.lists.set(path, list.type);
-		for (const item of list.value) learn(`${path}[]`, { type: list.type, value: item }, seen);
-	}
+type Seen = Map<string, Nbt["type"]>;
+function learn(path: string, nbt: Nbt, seen: Seen) {
+	if (nbt.type === "compound") {
+		for (const [k, v] of nbt.value) learn(`${path}/${k}`, v, seen);
+	} else if (nbt.type === "list") {
+		for (const v of nbt.value) learn(`${path}[]`, v, seen);
+	} else if (nbt.type !== "string") seen.set(path, nbt.type);
 }
 
-const learned = captured.map(({ login }) => {
-	const seen: Seen = { numbers: new Map(), lists: new Map() };
-	for (const [id, { entries }] of Object.entries(login.dimensionCodec)) {
-		for (const e of entries) if (e.value) learn(bare(id), e.value, seen);
+const distance = (at: number) => Math.abs(at - order.indexOf(version));
+const learned = others.toSorted((a, b) => distance(a.at) - distance(b.at)).map(({ contents }) => {
+	const seen: Seen = new Map();
+	for (const [name, entries] of contents) {
+		for (const [, nbt] of entries) learn(name, nbt, seen);
 	}
 	return seen;
 });
+const known = (path: string) => learned.find((seen) => seen.has(path))?.get(path);
 
-function bare(name: string): string {
-	return name.replace(/^minecraft:/, "");
-}
-
-function known(kind: keyof Seen, path: string): string | undefined {
-	for (const seen of learned) {
-		const type = seen[kind].get(path);
-		if (type !== undefined) return type;
-	}
-}
-
-function typed(path: string, v: Json): Typed {
-	switch (kind(v)) {
-		case "boolean":
-			return { type: "byte", value: v ? 1 : 0 };
-		case "string":
-			return { type: "string", value: v };
-		case "number": {
-			const type = known("numbers", path) ?? uncaptured.get(path);
-			if (!type) throw new Error(`${path}: number ${v} of an unknown type`);
-			if (type === "float") return { type, value: Math.fround(v as number) };
-			if (type === "long") {
-				const n = BigInt(v as number);
-				return { type, value: [Number(BigInt.asIntN(32, n >> 32n)), Number(BigInt.asIntN(32, n))] };
-			}
-			return { type, value: v };
+function typed(path: string, v: Json): Nbt {
+	if (typeof v === "boolean") return { type: "byte", value: Number(v) };
+	if (typeof v === "string") return { type: "string", value: v };
+	if (typeof v === "number") {
+		const type = known(path) ?? uncaptured.get(path);
+		switch (type) {
+			case "byte":
+			case "short":
+			case "int":
+			case "double":
+				return { type, value: v };
+			case "float":
+				return { type, value: Math.fround(v) };
+			case "long":
+				return { type, value: BigInt(v) };
+			default:
+				throw new Error(`${path}: number ${v} of an unknown type`);
 		}
-		case "list": {
-			const array = known("lists", path);
-			if (array?.endsWith("Array")) return { type: array, value: v };
-			const items = (v as Json[]).map((x) => typed(`${path}[]`, x));
-			const types = new Set(items.map((i) => i.type));
-			if (types.size > 1) throw new Error(`${path}: a list of ${[...types].join(" and ")}`);
-			return { type: "list", value: { type: items[0]?.type ?? "end", value: items.map((i) => i.value) } };
-		}
-		case "compound":
-			return { type: "compound", value: Object.fromEntries(Object.entries(v as Record<string, Json>).map(([k, x]) => [k, typed(`${path}/${k}`, x)])) };
-		default:
-			throw new Error(`${path}: null`);
 	}
+	if (Array.isArray(v)) {
+		if (known(path) === "intArray") return { type: "intArray", value: v as number[] };
+		const items = v.map((x) => typed(`${path}[]`, x));
+		const types = new Set(items.map((i) => i.type));
+		if (types.size > 1) throw new Error(`${path}: a list of ${[...types].join(" and ")}`);
+		return { type: "list", value: items };
+	}
+	if (v) return { type: "compound", value: Object.entries(v).map(([k, x]) => [k, typed(`${path}/${k}`, x)]) };
+	throw new Error(`${path}: null`);
 }
 
 function files(name: string): string[] | undefined {
@@ -131,71 +91,56 @@ function files(name: string): string[] | undefined {
 	}
 }
 
-const order: string[] = [];
-for (const { login } of [...captured].sort((a, b) => registry.order.indexOf(b.folder) - registry.order.indexOf(a.folder))) {
-	const ids = Object.keys(login.dimensionCodec);
-	ids.forEach((id, i) => {
-		if (!order.includes(id)) order.splice(i === 0 ? 0 : order.indexOf(ids[i - 1]) + 1, 0, id);
+const registries = [...own.keys()];
+for (const { contents } of others) {
+	const names = [...contents.keys()];
+	names.forEach((name, i) => {
+		if (!registries.includes(name)) registries.splice(i === 0 ? 0 : registries.indexOf(names[i - 1]) + 1, 0, name);
 	});
 }
 
-const dimensionCodec: Codec = {};
 const failed: string[] = [];
-for (const id of order) {
-	const name = bare(id);
-	const names = files(name);
-	if (!names) continue;
-	const dropped = serverOnly.get(name) ?? [];
-	dimensionCodec[id] = {
-		id,
-		entries: names.flatMap((n) => {
-			const json = JSON.parse(Deno.readTextFileSync(`${datapack}/${name}/${n}.json`)) as Record<string, Json>;
-			for (const key of dropped) delete json[key];
-			try {
-				return [{ key: `minecraft:${n}`, value: typed(name, json) }];
-			} catch (e) {
-				failed.push(`${id} ${n}: ${e instanceof Error ? e.message : e}`);
-				return [];
-			}
-		}),
-	};
-}
+const contents = registries.flatMap((registry): Contents[] => {
+	const names = files(registry);
+	if (!names) return [];
+	const entries = names.flatMap((name): [string, Nbt][] => {
+		const json = JSON.parse(Deno.readTextFileSync(`${datapack}/${registry}/${name}.json`)) as Record<string, Json>;
+		for (const key of serverOnly.get(registry) ?? []) delete json[key];
+		try {
+			return [[name, typed(registry, json)]];
+		} catch (e) {
+			failed.push(`${registry} ${name}: ${e instanceof Error ? e.message : e}`);
+			return [];
+		}
+	});
+	return [{ registry, entries }];
+});
 if (failed.length) throw new Error(["these values were never captured, add their types by hand:", ...failed].join("\n\t"));
 
-function canonical(v: unknown): string {
-	return JSON.stringify(v, (_, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x);
+function canonical(nbt: Nbt): string {
+	return JSON.stringify(nbt, (_, x) => typeof x === "bigint" ? String(x) : x?.type === "compound" ? { ...x, value: x.value.toSorted() } : x);
 }
 
 if (flags.includes("--check")) {
-	const sent = read(own!).dimensionCodec;
 	let different = 0;
-	for (const id of new Set([...Object.keys(sent), ...Object.keys(dimensionCodec)])) {
-		const [a, b] = [sent[id]?.entries ?? [], dimensionCodec[id]?.entries ?? []];
-		if (canonical(a.map((e) => e.key)) !== canonical(b.map((e) => e.key))) {
+	const found = new Map(contents.map((c) => [c.registry, c.entries]));
+	for (const registry of new Set([...own.keys(), ...found.keys()])) {
+		const [a, b] = [own.get(registry) ?? [], found.get(registry) ?? []];
+		if (a.map(([name]) => name).join() !== b.map(([name]) => name).join()) {
 			different++;
-			console.log(`${id}: ${a.length} entries in ${own}, ${b.length} in the datapack`);
+			console.log(`${registry}: ${a.length} entries in ${dir}/${version}.pds, ${b.length} in the datapack`);
 		}
-		for (const e of b) {
-			const other = a.find((x) => x.key === e.key);
-			if (other && canonical(other) !== canonical(e)) {
+		for (const [name, value] of b) {
+			const other = a.find(([n]) => n === name);
+			if (other && canonical(other[1]) !== canonical(value)) {
 				different++;
-				console.log(`${id} ${e.key}: other values than in ${own}`);
+				console.log(`${registry} ${name}: other values than in ${dir}/${version}.pds`);
 			}
 		}
 	}
-	console.log(`${version}: ${different} differences from ${own}, ${Object.values(dimensionCodec).reduce((n, r) => n + r.entries.length, 0)} entries in ${Object.keys(dimensionCodec).length} registries`);
+	console.log(`${version}: ${different} differences, ${contents.reduce((n, c) => n + c.entries.length, 0)} entries in ${contents.length} registries`);
 	Deno.exit(different ? 1 : 0);
 }
 
-const login = { ...read(own ?? near[0]), dimensionCodec };
-const text = JSON.stringify(login) + "\n";
-const same = captured.find(({ login: l }) => canonical(l.dimensionCodec) === canonical(dimensionCodec));
-if (!same) {
-	Deno.mkdirSync(`${data}/${version}`, { recursive: true });
-	Deno.writeTextFileSync(`${data}/${version}/loginPacket.json`, text);
-}
-const kept = (name: string) =>
-	Deno.readTextFileSync(`${data}/${name}`).split("\n").filter((l) => l.startsWith(`${version}\t`)).map((l) => l.split("\t"));
-const rows = kept("versions.tsv").map(([v, k, folder]) => [v, k, k === "loginPacket" ? same?.folder ?? version : folder]);
-writeIndex(data, rows, kept("data-versions.tsv"));
-console.log(`${version}: ${Object.values(dimensionCodec).map((r) => `${bare(r.id)} ${r.entries.length}`).join(", ")}${same ? ` (same as ${same.folder})` : ""}`);
+update(dir, version, (text) => withContents(text, contents));
+console.log(`${version}: ${contents.map((c) => `${c.registry} ${c.entries.length}`).join(", ")}`);

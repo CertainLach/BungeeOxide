@@ -56,7 +56,7 @@ export class Migration {
 	target(registry: string, side: Side, name: string): State | typeof DROP | undefined {
 		for (const rule of this.rules(registry)) {
 			const to = given(rule);
-			if (!to || !rule.entry) continue;
+			if (!to || !rule.entry || rule.entry.metadata) continue;
 			if (rule.op === "renamed" && side === "down") {
 				if (unquoted(to.text) === name) return rule.entry;
 			} else if (rule.entry.name === name && (rule.op === "renamed" || KEYS[rule.op as Op] === side)) {
