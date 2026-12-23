@@ -651,6 +651,25 @@ registry(entity_type, data: true) => (
 );
 ----
 
+The metadata of an entity has a key for each value, and `keys: true` gives their names
+and types. An entity has the keys of the one it `extends` first, and its own ones count
+on from there. A number in brackets sets the key, for versions with gaps between them:
+
+[source,pds]
+----
+registry(entity_type, keys: true) => (
+    entity: (shared_flags: byte, air_supply: short),
+    mob: (extends: entity, no_ai: byte(15)),
+    creeper: (extends: mob, swell_dir: byte, is_powered: byte),
+    zombie: (extends: mob, baby: byte(12), villager: byte),
+    zombie_pigman: zombie,
+);
+----
+
+A version gives only the entities that differ from the version before it. Every entry of
+`registry(entity_type)` and `registry(object)` needs its keys, once a version has given
+some, and until its data has a list `metadata` with the names instead.
+
 If the ids of a sent registry have gaps, a list of the same registry gives them. Entries of these
 registries keep their names between versions, so they take no rules, and
 `contents(version)` reads the values.

@@ -1459,3 +1459,39 @@ fn rules_of_every_step_rest_where_their_ids_stay() {
 	assert!(!convert.contains("fn up_v2_3_v1_play_toClient_packet_block"), "{convert}");
 	assert!(!convert.contains("fn up_v2_3_v1_ItemId"), "{convert}");
 }
+
+#[test]
+fn metadata_keys_are_checked() {
+	let compile = |[k1, k2, k3]: [&str; 3]| {
+		let mut text = schema(CONVERT_X);
+		for (package, keys) in [("v1", k1), ("v2", k2), ("v3", k3)] {
+			let at = text.find(&format!("package({package}) {{")).unwrap();
+			let at = at + text[at..].find(NATIVES).unwrap();
+			let data = match keys.strip_prefix("metadata") {
+				Some(_) => "registry(entity_type, data: true) => (pig: (metadata: [\"baby\"]));".to_owned(),
+				None if keys.is_empty() => String::new(),
+				None => format!("registry(entity_type, keys: true) => ({keys});"),
+			};
+			text.insert_str(at, &format!("registry(entity_type) => [pig];\n{data}\n"));
+		}
+		compile(&text)
+	};
+	let v1 = "entity: (flags: byte, air: short), mob: (extends: entity, no_ai: byte(15)), pig: (extends: mob, age: byte(12))";
+	assert_eq!(
+		compile([v1, "pig: (extends: mob, baby: byte(12))", ""]).unwrap(),
+		compile(["", "", ""]).unwrap()
+	);
+	compile([v1, "metadata", "metadata"]).unwrap();
+	let error = |keys: [&str; 3]| format!("{:#}", compile(keys).unwrap_err());
+	for (keys, problem) in [
+		([v1, "", "pig: cow"], "3: cow has no metadata keys"),
+		(["entity: ()", "", ""], "1: pig has no metadata keys"),
+		([v1, "entity: mob", ""], "2: entity is its own parent"),
+		([v1, "mob: (extends: entity, air: byte(15))", ""], "2: mob has two keys air"),
+		([v1, "mob: (extends: entity, no_ai: byte(1))", ""], "2: mob: air and no_ai both have the key 1"),
+		([v1, "mob: (no_ai: byte(1, 2))", ""], "no_ai: a type takes only the index of the key"),
+	] {
+		let error = error(keys);
+		assert!(error.contains(problem), "{error}");
+	}
+}

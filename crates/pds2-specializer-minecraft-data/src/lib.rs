@@ -4,6 +4,7 @@ use pds2_specializer_protodef::UpgradeRegistry;
 
 mod chunks;
 mod metadata;
+mod metadata_keys;
 pub mod migrations;
 pub mod named;
 pub mod registries;

@@ -10,11 +10,13 @@ use pds2_core::definition::{
 use pds2_core::generator::layout;
 use pds2_core::generator::rust::DefinitionRustCtx;
 
+use crate::metadata_keys::{Changes, MetadataKeys};
 use crate::migrations::{Dir, IdRule, MigrationsData, RegistryRules};
 
 const NONE: u16 = u16::MAX;
 const FILE: &str = "registry";
 const METADATA: &str = "metadata";
+const ENTITIES: &str = "entity_type";
 
 #[derive(Clone)]
 pub struct RegistryData {
@@ -126,7 +128,7 @@ type Collected<'a> = Vec<(&'a [Ident], RegistryData)>;
 fn collect<'a>(uses: &[&'a DefinitionUse]) -> Result<Collected<'a>> {
 	let mut out: Collected = Vec::new();
 	let mut lonely = BTreeSet::new();
-	for u in uses {
+	for u in uses.iter().filter(|u| u.data::<Changes>().is_err()) {
 		let r: &RegistryData = u.data()?;
 		let same = out
 			.iter_mut()
@@ -480,16 +482,28 @@ impl Definition for Registries {
 			bail!("a registry needs a name");
 		};
 		let name = entry_name(name)?;
-		let (mut metadata, mut data) = (false, false);
+		let (mut metadata, mut data, mut keys) = (false, false, false);
 		for (key, value) in item.args.named_values() {
 			let flag = match key.as_str() {
 				METADATA => &mut metadata,
 				"data" => &mut data,
-				k => bail!("registry {name}: unknown argument `{k}`, expected {METADATA} or data"),
+				"keys" => &mut keys,
+				k => bail!("registry {name}: unknown argument `{k}`, expected {METADATA}, data or keys"),
 			};
 			*flag = entry_name(value)? == "true";
 		}
 		ensure!(item.block.is_empty(), "registry {name} has no block");
+		if keys {
+			ensure!(name == ENTITIES, "only {ENTITIES} has metadata keys, not {name}");
+			let [Value::Record(fields)] = chain.as_slice() else {
+				bail!("metadata keys need `=> (entity: (extends: parent, key: type, ...), ...)`");
+			};
+			return Ok(Lowered {
+				statements: vec![],
+				data: Box::new(Changes::parse(fields)?),
+				paths: Vec::new(),
+			});
+		}
 		let data = match chain.as_slice() {
 			[Value::List(values)] if !data => RegistryData::parse(name.clone(), metadata, values),
 			[Value::Record(fields)] if !metadata => {
@@ -1246,6 +1260,39 @@ fn shown(name: &str) -> String {
 	}
 }
 
+fn metadata_problems(
+	data: &MigrationsData,
+	definitions: &[&DefinitionUse],
+	lists: &[BTreeMap<&str, &RegistryData>],
+) -> Result<Vec<String>> {
+	let mut keys = MetadataKeys::default();
+	let mut problems = Vec::new();
+	for (version, lists) in data.versions.iter().zip(lists) {
+		let given = definitions
+			.iter()
+			.filter(|u| u.namespace.iter().map(Ident::as_str).eq([version.package.as_str()]))
+			.filter_map(|u| u.data::<Changes>().ok());
+		for changes in given {
+			keys.update(changes);
+		}
+		let lists = || [ENTITIES, "object"].iter().filter_map(|l| lists.get(l));
+		let named = |facts: &Nbt| {
+			matches!(facts, Nbt::Compound(facts) if facts.iter().any(|(k, _)| k == METADATA))
+		};
+		if keys.names().next().is_none() || lists().any(|l| l.contents.values().any(named)) {
+			continue;
+		}
+		let listed = lists().flat_map(|l| l.entries.values()).map(String::as_str);
+		let names: BTreeSet<&str> = listed.chain(keys.names()).collect();
+		for name in names {
+			if let Err(e) = keys.of(name) {
+				problems.push(format!("{}: {e:#}", version.name));
+			}
+		}
+	}
+	Ok(problems)
+}
+
 fn by_version<'a>(
 	data: &MigrationsData,
 	uses: &'a Collected,
@@ -1368,9 +1415,10 @@ pub(crate) fn steps(
 	ctx: &DefinitionRustCtx,
 	namespace: &[Ident],
 ) -> Result<Option<rust::Tokens>> {
-	let uses = collect(&ctx.definitions("registry"))?;
-	let mut problems = Vec::new();
+	let definitions = ctx.definitions("registry");
+	let uses = collect(&definitions)?;
 	let by_version = by_version(data, &uses);
+	let mut problems = metadata_problems(data, &definitions, &by_version)?;
 	let known: BTreeSet<&str> = by_version.iter().flat_map(BTreeMap::keys).copied().collect();
 	let none = RegistryRules::default();
 	let mut tables: Vec<rust::Tokens> = Vec::new();
