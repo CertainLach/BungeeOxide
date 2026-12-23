@@ -1237,3 +1237,40 @@ fn new_mobs_become_old_ones_and_keep_only_shared_metadata() {
 		assert_eq!(kept, keys, "{name}");
 	}
 }
+
+#[test]
+fn optional_block_states_have_plain_ids() {
+	let versions = [
+		(Version::V1_19_4, 0x52),
+		(Version::V1_20, 0x52),
+		(Version::V1_20_2, 0x54),
+		(Version::V1_20_3, 0x56),
+		(Version::V1_20_5, 0x58),
+	];
+	let packet = |(version, id): (Version, u8), state: u32| {
+		let mut out = Output::new();
+		bungeeoxide_converter::minecraft::varint::serialize(&(state as i32), &mut out).unwrap();
+		let mut data = vec![id, 5, 16, 15];
+		data.extend(out.into_inner());
+		data.push(0xff);
+		let name = inspect(Root::PlayToClient, version, &data);
+		assert_eq!(name.as_deref(), Ok("entity_metadata"));
+		data
+	};
+	let mut moved = 0;
+	for pair in versions.windows(2) {
+		for (from, to) in [(pair[0], pair[1]), (pair[1], pair[0])] {
+			let block = RegistryKey::Block;
+			let remap = |s: u32| block.remap_state(from.0, to.0, s).unwrap_or(0);
+			let states = block.states(from.0).unwrap().len();
+			for state in (1..states).filter(|s| remap(*s) != remap(s - 1) + 1) {
+				moved += 1;
+				let data = packet(from, state);
+				let out = convert(Root::PlayToClient, from.0, to.0, &data, &mut Session::new());
+				let expected = packet(to, remap(state));
+				assert_eq!(out.unwrap(), [expected], "{state}: {} -> {}", from.0, to.0);
+			}
+		}
+	}
+	assert!(moved > 0);
+}

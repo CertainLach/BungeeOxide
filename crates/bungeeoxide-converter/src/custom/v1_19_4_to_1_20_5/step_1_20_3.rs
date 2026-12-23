@@ -2,8 +2,7 @@ use super::common::{
 	self, ParticleMap, Sound, block_state, decode, encode, item, sound_named, varint,
 };
 use super::step_1_20::{
-	entity_sound, object_data, optional_state, record, remap_tags, sound_holder, tag_entries,
-	world_event_data,
+	entity_sound, object_data, record, remap_tags, sound_holder, tag_entries, world_event_data,
 };
 use super::text;
 use crate::Session;
@@ -150,7 +149,7 @@ pub fn trails_metadata_1_20_2_to_1_20_3(
 				old::entity_metadata_item::serialize,
 			)?,
 			V::OptionalBlockState(s) => encode(
-				&V::OptionalBlockState(optional_state(OLD, NEW, s)),
+				&V::OptionalBlockState(block_state(OLD, NEW, s)),
 				old::entity_metadata_item::serialize,
 			)?,
 			V::ItemStack(s) => encode(
@@ -185,7 +184,7 @@ pub fn trails_metadata_1_20_3_to_1_20_2(
 				new::entity_metadata_item::serialize,
 			)?,
 			V::OptionalBlockState(s) => encode(
-				&V::OptionalBlockState(optional_state(NEW, OLD, s)),
+				&V::OptionalBlockState(block_state(NEW, OLD, s)),
 				new::entity_metadata_item::serialize,
 			)?,
 			V::ItemStack(s) => encode(

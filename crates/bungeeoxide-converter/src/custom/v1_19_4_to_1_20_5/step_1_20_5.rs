@@ -2,7 +2,7 @@ use super::common::{
 	self, BLOCK_PARTICLES, block_state, decode, encode, item, meta_key, read_varint, varint,
 };
 use super::items::{self, non_empty, to_components, to_legacy};
-use super::step_1_20::{object_data, optional_state, record, tag_entries, world_event_data};
+use super::step_1_20::{object_data, record, tag_entries, world_event_data};
 use crate::Session;
 use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version};
@@ -367,7 +367,7 @@ pub fn trails_entity_metadata_1_20_3_to_1_20_5(
 				encode(&slot, new::slot::serialize)?
 			}
 			V::BlockState(s) => varint_bytes(block_state(OLD, NEW, s)),
-			V::OptionalBlockState(s) => varint_bytes(optional_state(OLD, NEW, s)),
+			V::OptionalBlockState(s) => varint_bytes(block_state(OLD, NEW, s)),
 			V::Int(color) if kind == "arrow" && name == Some("effect_color") => {
 				varint_bytes(if color == -1 {
 					-1
@@ -459,7 +459,7 @@ pub fn trails_entity_metadata_1_20_5_to_1_20_3(
 			),
 			V::ItemStack(s) => (7, encode(&to_legacy(s), old::slot::serialize)?),
 			V::BlockState(s) => (14, varint_bytes(block_state(NEW, OLD, s.0))),
-			V::OptionalBlockState(s) => (15, varint_bytes(optional_state(NEW, OLD, s.0))),
+			V::OptionalBlockState(s) => (15, varint_bytes(block_state(NEW, OLD, s.0))),
 			V::Particle(particle) => {
 				let Ok((id, _, payload, _)) = old_particle(&particle) else {
 					continue;

@@ -1,6 +1,6 @@
 use super::common::{self, ParticleMap, block_state, decode, encode, meta_key};
 use super::step_1_20::{
-	entity_sound, object_data, optional_state, record, sound_holder, spawn_data, world_event_data,
+	entity_sound, object_data, record, sound_holder, spawn_data, world_event_data,
 };
 use crate::Session;
 use crate::custom::ids::EntityType;
@@ -201,9 +201,7 @@ macro_rules! metadata {
 						Err(e) => return Err(e),
 					},
 					V::BlockState(s) => N::BlockState(block_state($from, $to, s)),
-					V::OptionalBlockState(s) => {
-						N::OptionalBlockState(optional_state($from, $to, s))
-					}
+					V::OptionalBlockState(s) => N::OptionalBlockState(block_state($from, $to, s)),
 					V::ItemStack(s) => N::ItemStack($slot(s, cx)?),
 					V::CompoundTag(t) => N::CompoundTag($nbt(t)),
 					v => decode(&encode(&v, $src::entity_metadata_item::serialize)?, |i| {

@@ -120,13 +120,6 @@ pub(super) fn particle_1_20_to_1_19_4(
 	})
 }
 
-pub(super) fn optional_state(from: Version, to: Version, s: i32) -> i32 {
-	match s {
-		0 => 0,
-		s => block_state(from, to, s - 1) + 1,
-	}
-}
-
 fn rotate_y180(q: old::vec4f::Ty) -> old::vec4f::Ty {
 	old::vec4f::Ty {
 		x: -q.z,
@@ -175,7 +168,7 @@ macro_rules! metadata {
 						}
 						V::BlockState(s) => N::BlockState(block_state($from, $to, s)),
 						V::OptionalBlockState(s) => {
-							N::OptionalBlockState(optional_state($from, $to, s))
+							N::OptionalBlockState(block_state($from, $to, s))
 						}
 						V::ItemStack(s) => N::ItemStack(remap_slot(s, $from, $to)),
 						v => common::decode(
