@@ -211,6 +211,7 @@ An action is one of:
 * `converted(...)`, `for`, functions and joined texts, see <<Rule expressions>>;
 * `custom(fn)`, calling `crate::custom::fn`;
 * `registry(name)`, looking the ids of a type up, see <<Ids of a registry>>;
+* `tags`, converting a packet of tags, see <<Tags>>;
 * `drop`: inside a list the element is left out, inside an option it becomes
   empty, anywhere else the packet is not sent;
 * `default`: an arm becomes the target union's payload-less `default` arm with
@@ -268,7 +269,7 @@ every(from: "1.13") {
 | `converted(T(value))` | the number `value` as the `T` of the source version, converted to that of the target version
 | `converted(value, missing: other)` | `other` if the conversion drops `value`, as an id without a counterpart. Without `missing` the drop goes on: the element, option or packet around it goes. Where an option is expected it becomes empty.
 | `converted(self)` | in a rule of a packet arm, the packet; in a rule of a whole type, the conversion the type has without the rule
-| `drop`, `default`, `unsupported`, `custom(f)` | the actions, as the value of a `match` arm too; in a list of packets `custom(f)` adds those `f` makes
+| `drop`, `default`, `unsupported`, `custom(f)` | the actions, as the value of a `match` arm too; in a list of packets `custom(f)` adds those `f` makes of a reference to the payload
 | `(default: $tag) => value` | binds the tag of a union's `default` arm without a payload, `(default: 4)` matches one
 | `[a, b] => value` | a `match` arm for several patterns
 | `none => value` | matches an empty option; the other patterns match what an option holds
@@ -376,6 +377,68 @@ versions wherever the listed one is. `crate::Session` needs a field
 | `remap_metadata(&self, RegistryKey, from, to, id: i32, metadata: i32) -> Option<(i32, i32)>` | registries with metadata
 |===
 
+=== Tags
+
+`tags(registry) => (tag: [entries])` next to a registry lists what a version changes of
+the tags the version before has: a tag with its entries is new or replaced, `added` and
+`removed` change some entries, and `drop` says that the tag is gone. `"#other"` stands for the entries of
+another tag. The first version with tags lists all of them, and a tag stated as it was before is an error:
+
+[source,pds]
+----
+tags(block) => (
+    climbable: [ladder, vine],
+    logs: ["#oak_logs", "#birch_logs"],
+    planks: (added: [cherry_planks], removed: [old_planks]),
+    carpets: drop,
+);
+----
+
+A step names the tags which only changed their name, the others need no rule:
+
+[source,pds]
+----
+tags(item) {
+    renamed(carpets, to: wool_carpets);
+};
+----
+
+`tags` converts a packet of tags. It is a list of registries, each a name and a list of tags, or a
+container of such lists, for which `tags(field: registry)` tells the registries. A
+tag is a name and a list of ids. The two versions may differ in this:
+
+[source,pds]
+----
+every(from: "1.13", until: "1.20") {
+    namespace(play) { namespace(toClient) {
+        updated(packet_tags, both: tags(blockTags: block, itemTags: item, complete: true));
+    }; };
+};
+every(from: "1.20.2") {
+    namespace(play) { namespace(toClient) { updated(packet_tags, both: tags); }; };
+};
+----
+
+* Ids follow their registry, and those without a counterpart are left out: another entry
+  that stands in for them elsewhere doesn't get the tag. Where the step has `removed(a, up: b)`,
+  though, `b` has the tags of `a`, and going down `a` those of `b`. The ids of a registry without a
+  list in one of the versions stay, and so do those of one the server sends which the session didn't learn.
+* Tags the target version has and the packet lacks are added. If the version it comes from had
+  them too they are empty, otherwise they have the entries the target version lists. Tags no
+  version lists are kept.
+* A registry which only the source version has is left out, and of one listed twice the last
+  is used, as clients do.
+* `complete: true` is for packets which hold the tags of all registries: the registries they lack
+  are added as well.
+
+A step in which neither ids nor tags change passes the packet on.
+
+The generated `vanilla_tags(registry, version, cx)` gives the tags a version lists, `missing_tags(from, to, cx)` all of
+the version `from` converted to `to`, to send if the server sent none, and `tag_groups`
+converts registries which don't come from a packet. `crate::Session`'s `registries` also needs
+`learned(&self, version: Version, registry: &str) -> bool` and
+`id(&self, version: Version, registry: &str, name: &str) -> Option<i32>`.
+
 === Actions on whole types
 
 `converted(items)` casts list elements whose numeric type changed.
@@ -413,7 +476,7 @@ hooked(message, ...) } }`) runs even in steps that convert that packet arm by
 hand.
 
 `every` holds hooks that apply to every step, written like a step but with
-`hooked` and `updated` rules, `converted` with expressions and `custom(...)` or `registry(...)` of whole types only. Each step merges them
+`hooked` and `updated` rules, `converted` with expressions and `custom(...)`, `registry(...)` or `tags` of whole types only. Each step merges them
 into its own rules wherever the named definitions, fields and arms exist in
 its source version; a step only has to convert a type because of them in the
 hook's direction. A rule of `every` that no step uses is an error.

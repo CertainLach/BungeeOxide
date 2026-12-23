@@ -1495,3 +1495,88 @@ fn metadata_keys_are_checked() {
 		assert!(error.contains(problem), "{error}");
 	}
 }
+
+const TAG_VERSION: &str = r#"package(NAME) {
+	@!protocol [PROTOCOL]
+	import("specializer:bytes", varint);
+	import("specializer:protodef", array, container, pstring, union);
+	def(string) => pstring(Count: varint);
+	def(tags) => array(Count: varint) => container { field(tagName) => string; field(entries) => array(Count: varint) => varint; };
+	LISTS
+	namespace(play) { namespace(toClient) {
+		def(packet_tags) => PACKET;
+		def(packet) => union(Tag: varint) { variant(tags, match: 0) => packet_tags; };
+	}; };
+};
+"#;
+
+const TAG_RULES: &str = "updated(packet_tags, both: tags(blockTags: block, itemTags: item, complete: true));";
+
+fn tagged(lists: [&str; 4], step: &str, rule: &str) -> Result<String> {
+	let fields = "container { field(blockTags) => tags; field(itemTags) => tags; }";
+	let groups = "array(Count: varint) => container { field(tagType) => string; field(tags) => tags; }";
+	let packages: String = lists
+		.iter()
+		.zip([fields, groups, groups, groups])
+		.zip(1..)
+		.map(|((lists, packet), i)| {
+			TAG_VERSION
+				.replace("NAME", &format!("v{i}"))
+				.replace("PROTOCOL", &i.to_string())
+				.replace("LISTS", lists)
+				.replace("PACKET", packet)
+		})
+		.collect();
+	let schema = format!(
+		"@!deduplicate true\n{packages}package(convert) {{ migrations {{ version(v1, name: \"1\"); version(v2, name: \"2\") {{ {step} }}; version(v3, name: \"3\"); version(v4, name: \"4\"); every {{ namespace(play) {{ namespace(toClient) {{ {rule} }}; }}; }}; }}; }};\n"
+	);
+	Ok(compile(&schema)?[&PathBuf::from("/host/src/convert.rs")].clone())
+}
+
+const TAG_LISTS: [&str; 4] = [
+	"registry(block) => [air, wool, log]; registry(item) => [stick]; tags(block) => (carpets: [wool], burns: [\"#logs\", wool], logs: [log]);",
+	"registry(block) => [air, cloth, stone, log]; registry(item) => [stick]; tags(block) => (carpets: drop, wool_carpets: [cloth], burns: (added: [cloth], removed: [wool]), hard: [stone]);",
+	"registry(block) => [air, cloth, stone, log]; registry(item) => [stick]; tags(item) => (sticks: [stick]);",
+	"registry(block) => [air, cloth, stone, log]; registry(item) => [stick];",
+];
+const TAG_STEP: &str = "registry(block) { removed(wool, up: cloth); added(cloth, down: wool); added(stone, down: log); }; tags(block) { renamed(carpets, to: wool_carpets); }; namespace(play) { namespace(toClient) { updated(packet) { converted(tags, up: [custom(seen), converted(self)]); }; }; };";
+
+#[test]
+fn tags_follow_their_registries() {
+	let out = tagged(TAG_LISTS, TAG_STEP, TAG_RULES).unwrap();
+	assert!(out.contains("(Root::PlayToClient, Version::V3, Version::V4)"), "{out}");
+	assert!(!out.contains("fn up_v3_4"), "{out}");
+	insta::assert_snapshot!(&out[out.find("pub fn up_v1_2").unwrap()..out.find("pub trait Tag ").unwrap()]);
+}
+
+#[test]
+fn tags_state_only_what_changes() {
+	let error = |version: usize, find: &str, with: &str| {
+		let mut lists = TAG_LISTS.map(str::to_owned);
+		assert!(lists[version].contains(find));
+		lists[version] = lists[version].replace(find, with);
+		format!("{:#}", tagged(std::array::from_fn(|i| lists[i].as_str()), TAG_STEP, TAG_RULES).unwrap_err())
+	};
+	for (version, find, with, problem) in [
+		(0, "logs: [log]", "logs: [twig]", "version 1: tags(block): logs: there is no twig"),
+		(0, "[\"#logs\", wool]", "[\"#twigs\"]", "burns: there is no \"#twigs\""),
+		(0, "logs: [log]", "logs: [\"#burns\"]", "holds itself"),
+		(0, "logs: [log]", "logs: [log, log]", "an entry is listed twice"),
+		(1, "hard: [stone]", "logs: [log]", "tags(block): logs: the version before has the same"),
+		(1, "hard: [stone]", "hard: (added: [stone])", "the version before has no such tag"),
+		(1, "hard: [stone]", "hard: drop", "the version before has the same"),
+		(1, "removed: [wool]", "removed: [air]", "it had no air"),
+		(2, "tags(item)", "tags(fluid)", "version 3: tags(fluid): there is no registry(fluid)"),
+	] {
+		let e = error(version, find, with);
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
+	for (step, rule, problem) in [
+		(&*TAG_STEP.replace("to: wool_carpets", "to: rugs"), TAG_RULES, "tags(block)/renamed(carpets): version 2 has no rugs"),
+		(TAG_STEP, "updated(packet_tags, both: tags(blockTags: block));", "`tags` convert lists of a registry's name"),
+		(TAG_STEP, "updated(packet_tags, both: tags(blockTags: block, itemTags: rock));", "there is no registry(rock) in both versions"),
+	] {
+		let e = format!("{:#}", tagged(TAG_LISTS, step, rule).unwrap_err());
+		assert!(e.contains(problem), "{problem}: {e}");
+	}
+}

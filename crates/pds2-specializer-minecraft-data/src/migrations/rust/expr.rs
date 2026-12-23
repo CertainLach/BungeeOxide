@@ -211,7 +211,9 @@ impl<'g> Gen<'g> {
 				Some("array" | "terminated" | "entityMetadataLoop" | "topBitSetTerminatedArray")
 			)
 		};
-		several(v) && !(matches!(v, Value::List(_)) && payload.is_some_and(list))
+		let itself = |v: &Value| matches!(called(v, "converted"), Some([v]) if word(v) == Some("self"));
+		let elements = |v: &Value| matches!(v, Value::List(items) if !items.iter().any(itself));
+		several(v) && !(elements(v) && payload.is_some_and(list))
 			|| self.names_packet(v, to, payload)
 	}
 
@@ -1000,8 +1002,12 @@ impl Rule<'_, '_> {
 							}
 							_ => unreachable!("built by each"),
 						},
-						e if called_rule(e) == Some("custom") => {
-							Ok(quote!(items.extend($(self.lower(e)?));))
+						Expr::Call(_, args, _) if called_rule(e) == Some("custom") => {
+							let [Expr::Const(mir::Value::String(f)), value] = args.as_slice() else {
+								unreachable!("built by custom");
+							};
+							let value = self.lower_ref(value)?;
+							Ok(quote!(items.extend($(self.g.custom(f))($value, cx)?);))
 						}
 						e => Ok(pushed(e, self.lower(e)?)),
 					})

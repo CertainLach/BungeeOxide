@@ -19,11 +19,13 @@ use pds2_specializer_protodef::{container, union};
 use crate::chunks;
 
 mod expr;
+mod tags;
 
 use expr::{Arm, Place as Rule};
 use pds2_core::generator::common::bind_local;
 
 use super::rules::{Action, IdRule, Missing, RegistryRules, Rules, merge_rules};
+use crate::tags::TagLists;
 use super::{Dir, MigrationsData};
 use crate::registries::{IdLists, Ids, variant};
 
@@ -127,6 +129,9 @@ struct Gen<'a> {
 	taken: RefCell<BTreeSet<String>>,
 	version_variants: Vec<String>,
 	id_lists: IdLists,
+	tag_lists: TagLists,
+	tag_types: RefCell<BTreeSet<(TypeId, [String; 2])>>,
+	tag_groups: RefCell<BTreeSet<(TypeId, [String; 2], TypeId)>>,
 	tags: Vec<String>,
 	data: &'a MigrationsData,
 }
@@ -593,6 +598,10 @@ impl<'a> Gen<'a> {
 				self.error(format!("{at}: `registry(...)` converts a whole type, write it on `updated`"));
 				None
 			}
+			Action::Tags(_) => {
+				self.error(format!("{at}: `tags` convert a whole type, write them on `updated`"));
+				None
+			}
 			Action::Drop => Some(quote!(return Err(crate::pds::convert::Error::Dropped))),
 			Action::Unsupported => Some(self.unsupported(at)),
 			Action::Custom(f) => {
@@ -742,6 +751,13 @@ impl<'a> Gen<'a> {
 		kept: &mut BTreeSet<(Dir, String)>,
 	) {
 		for dir in [Dir::Up, Dir::Down] {
+			if let Some(Action::Tags(_)) = r.whole.get(dir)
+				&& !self.tag_lists.changed(self.data, step, dir)
+				&& !self.id_lists.renumbered(step, dir, registries)
+			{
+				r.whole.remove(dir);
+				self.used(r.path.clone());
+			}
 			let Some(Action::Registry(id)) = r.whole.get(dir) else {
 				continue;
 			};
@@ -1063,6 +1079,7 @@ impl<'a> Gen<'a> {
 					let id = self.looked_up_holder(step, dir, from, to, rule, at)?;
 					self.holder(step, dir, from, to, rules, id, at)
 				}
+				Action::Tags(rule) if !root => self.converted_tags(step.index, dir, from, to, rule, at),
 				Action::Registry(rule) if !root => self.looked_up(step, dir, from, to, rule, at),
 				Action::Custom(f) | Action::Both(f)
 					if self.types[from].nominal || self.types[to].nominal =>
@@ -1770,6 +1787,10 @@ impl<'a> Gen<'a> {
 					Action::Drop if root => quote!(return Ok(vec![])),
 					Action::Drop => quote!(return Err(crate::pds::convert::Error::Dropped)),
 					Action::Unsupported => self.unsupported(&arm_at),
+					Action::Tags(_) => {
+						self.field_value(action, &place, to);
+						continue;
+					}
 					Action::Custom(_) | Action::Both(_) => {
 						let call = match action {
 							Action::Both(f) => self.both(step, dir, f, unboxed),
@@ -2211,6 +2232,7 @@ pub fn generate(
 	);
 	let tags: Vec<String> = data.versions.iter().map(|v| v.package.clone()).collect();
 	let base = data.base.clone();
+	let id_lists = IdLists::new(data, ctx)?;
 	let g = Gen {
 		types,
 		names: ctx.names_in(namespace)?,
@@ -2257,7 +2279,10 @@ pub fn generate(
 		tests: needs.values().cloned().collect::<BTreeSet<_>>().into_iter().collect(),
 		taken: RefCell::default(),
 		version_variants: variant_names.clone(),
-		id_lists: IdLists::new(data, ctx)?,
+		tag_lists: TagLists::new(data, &id_lists, ctx)?,
+		id_lists,
+		tag_types: RefCell::default(),
+		tag_groups: RefCell::default(),
 		tags: tags.clone(),
 		data,
 	};
@@ -3175,6 +3200,10 @@ pub fn generate(
 		$(for a in arms join($['\n']) => $a)
 
 		$(for c in code.iter() join($['\n']) => $c)
+
+		$(for i in g.tag_impls() join($['\n']) => $i)
+
+		$(if !g.tag_types.borrow().is_empty() { $(g.tag_lists.module(data, &g.id_lists)?) })
 	};
 	Ok(quote! {
 		$("#![allow(unreachable_code)]")

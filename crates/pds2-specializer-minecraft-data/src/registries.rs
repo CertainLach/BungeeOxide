@@ -1250,7 +1250,7 @@ fn flatten(
 	(pairs.collect(), substitutes)
 }
 
-fn shown(name: &str) -> String {
+pub(crate) fn shown(name: &str) -> String {
 	let plain = name.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
 		&& name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
 	if plain {
@@ -1334,6 +1334,47 @@ impl IdLists {
 		Ok(Self {
 			versions: by_version(data, &uses).into_iter().map(owned).collect(),
 			kept: RefCell::default(),
+		})
+	}
+
+	pub(crate) fn entries(&self, version: usize, registry: &str) -> Option<BTreeSet<&str>> {
+		let list = self.versions[version].get(registry)?;
+		Some(list.entries.values().map(String::as_str).collect())
+	}
+
+	pub(crate) fn sent(&self) -> bool {
+		self.versions.iter().flat_map(BTreeMap::values).any(|r| r.sent || r.data)
+	}
+
+	pub(crate) fn replaced(
+		&self,
+		data: &MigrationsData,
+		tagged: impl Fn(&str) -> bool,
+	) -> Vec<rust::Tokens> {
+		let mut out = Vec::new();
+		for (step, version) in data.steps.iter().zip(data.variants().into_iter().skip(1)) {
+			let registries = step.iter().flat_map(|m| &m.registries);
+			for (registry, rules) in registries.filter(|(r, _)| tagged(r)) {
+				let removed = rules.removed.iter().filter_map(|(old, to)| Some((old, &to.as_ref()?.name)));
+				out.extend(removed.map(|(old, new)| {
+					let key = variant(registry);
+					quote!((Version::$(&version), RegistryKey::$key, $(quoted(old)), $(quoted(new))))
+				}));
+			}
+		}
+		out
+	}
+
+	pub(crate) fn renumbered(&self, step: usize, dir: Dir, rules: &BTreeMap<String, RegistryRules>) -> bool {
+		let (from, to) = match dir {
+			Dir::Up => (step, step + 1),
+			Dir::Down => (step + 1, step),
+		};
+		self.versions[from].keys().any(|registry| {
+			let id = IdRule::plain(registry);
+			let rules = rules.get(registry);
+			let same = matches!(self.between(step, dir, &id, rules), Ok(Ids::Same));
+			!self.versions[to].contains_key(registry) || !same && !self.keeps(step, dir, &id, rules)
 		})
 	}
 

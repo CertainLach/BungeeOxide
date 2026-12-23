@@ -54,7 +54,7 @@ pub fn up_v1_2_v2_play_toClient_packet(
 			match &(_0.kind > 0_i32 && _0.data > 0_i32) {
 				true => {
 					let mut items = Vec::new();
-					items.extend(crate::custom::before(_0.clone(), cx)?);
+					items.extend(crate::custom::before(_0, cx)?);
 					items.push(::mc::v2::play::to_client::Packet::Event(up_v1_2_v1_play_toClient_packet_event(_0.clone(), cx)?));
 					items
 				},

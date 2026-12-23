@@ -16,6 +16,7 @@ pub enum Action {
 	Custom(String),
 	Both(String),
 	Registry(IdRule),
+	Tags(TagRule),
 	Expr(Value),
 }
 
@@ -24,6 +25,29 @@ pub struct IdRule {
 	pub registry: String,
 	pub states: bool,
 	pub missing: Missing,
+}
+
+#[derive(Clone, Default, Debug)]
+pub struct TagRule {
+	pub complete: bool,
+	pub fields: BTreeMap<String, String>,
+}
+
+impl TagRule {
+	fn parse(item: &Item) -> Result<Self> {
+		ensure!(item.args.positional().is_empty(), "`tags` takes `complete: true` and `field: registry`");
+		let mut rule = Self::default();
+		for (key, value) in item.args.named_values() {
+			let value = entry_name(value)?;
+			match key.as_str() {
+				"complete" => rule.complete = value == "true",
+				field => {
+					rule.fields.insert(field.to_owned(), value);
+				}
+			}
+		}
+		Ok(rule)
+	}
 }
 
 #[derive(Clone, Debug)]
@@ -35,15 +59,19 @@ pub enum Missing {
 }
 
 impl IdRule {
+	pub(crate) fn plain(registry: &str) -> Self {
+		Self {
+			registry: registry.to_owned(),
+			states: false,
+			missing: Missing::Drop,
+		}
+	}
+
 	fn parse(item: &Item) -> Result<Self> {
 		let [registry] = item.args.positional() else {
 			bail!("`registry` needs one name");
 		};
-		let mut rule = Self {
-			registry: entry_name(registry)?,
-			states: false,
-			missing: Missing::Drop,
-		};
+		let mut rule = Self::plain(&entry_name(registry)?);
 		for (key, value) in item.args.named_values() {
 			let word = match value {
 				Value::Item(i) if i.args.is_empty() => i.name.item.as_str(),
@@ -151,11 +179,11 @@ impl Rules {
 			[&self.whole.up, &self.whole.down]
 				.into_iter()
 				.flatten()
-				.all(|a| matches!(a, Action::Custom(_) | Action::Both(_) | Action::Registry(_) | Action::Expr(_)))
+				.all(|a| matches!(a, Action::Custom(_) | Action::Both(_) | Action::Registry(_) | Action::Tags(_) | Action::Expr(_)))
 				&& self.added.is_empty()
 				&& self.removed.is_empty()
 				&& self.renamed.is_empty(),
-			"{}: rules for every step can only be `hooked`, `updated`, `converted` with an expression or a type's `custom(...)` or `registry(...)`",
+			"{}: rules for every step can only be `hooked`, `updated`, `converted` with an expression or a type's `custom(...)`, `registry(...)` or `tags`",
 			self.path
 		);
 		for (name, change) in &self.converted {
@@ -194,6 +222,7 @@ fn action(item: &Item, key: &str, fns: &Functions) -> Result<Option<Action>> {
 			Action::Custom(first_name(i).unwrap_or_default())
 		}
 		Value::Item(i) if i.name.item.as_str() == "registry" => Action::Registry(IdRule::parse(i)?),
+		Value::Item(i) if i.name.item.as_str() == "tags" && i.block.is_empty() => Action::Tags(TagRule::parse(i)?),
 		v => Action::Expr(v.clone()),
 	}))
 }
@@ -375,6 +404,7 @@ pub struct Variants {
 pub struct Migration {
 	pub rules: BTreeMap<String, Rules>,
 	pub registries: BTreeMap<String, RegistryRules>,
+	pub tags: BTreeMap<String, BTreeMap<String, String>>,
 	pub all: BTreeSet<String>,
 	pub needs: BTreeMap<String, String>,
 }
@@ -492,6 +522,27 @@ fn registry_rules(name: &str, block: &Block) -> Result<RegistryRules> {
 	Ok(out)
 }
 
+fn tag_rules(head: &Item) -> Result<(String, BTreeMap<String, String>)> {
+	let [registry] = head.args.positional() else {
+		bail!("`tags` needs a registry");
+	};
+	let registry = entry_name(registry)?;
+	let mut out = BTreeMap::new();
+	for stmt in &head.block.statements {
+		let Some(Value::Item(op)) = stmt.items.first() else {
+			bail!("tags({registry}): expected a rule");
+		};
+		let ("renamed", [old]) = (op.name.item.as_str(), op.args.positional()) else {
+			bail!("tags({registry}): expected `renamed(old, to: new)`");
+		};
+		let old = entry_name(old)?;
+		let at = format!("tags({registry})/renamed({old})");
+		let new = entry_name(named(op, "to", &at)?)?;
+		ensure!(out.insert(old, new).is_none(), "{at} is given twice");
+	}
+	Ok((registry, out))
+}
+
 pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 	fn walk(
 		block: &Block,
@@ -549,6 +600,19 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 		}
 		Ok(())
 	}
+	let mut rest = block.clone();
+	let mut tags = BTreeMap::new();
+	for stmt in &block.statements {
+		if let Some(head) = stmt.head().filter(|h| h.head_name() == Some("tags")) {
+			let (registry, rules) = tag_rules(head)?;
+			ensure!(
+				tags.insert(registry.clone(), rules).is_none(),
+				"tags({registry}) are given twice"
+			);
+		}
+	}
+	rest.statements.retain(|s| s.head().and_then(Item::head_name) != Some("tags"));
+	let block = &rest;
 	let mut fns = shared.clone();
 	for stmt in &block.statements {
 		if let Some((Value::Item(head), chain)) = stmt.items.split_first()
@@ -571,6 +635,7 @@ pub fn parse_migration(block: &Block, shared: &Functions) -> Result<Migration> {
 	Ok(Migration {
 		rules,
 		registries,
+		tags,
 		all,
 		needs: BTreeMap::new(),
 	})
@@ -608,7 +673,7 @@ pub fn parse_every(block: &Block, shared: &Functions) -> Result<Migration> {
 	let mut m = parse_migration(&rules, shared)?;
 	m.needs = needs;
 	ensure!(
-		m.registries.is_empty(),
+		m.registries.is_empty() && m.tags.is_empty(),
 		"entries of a registry change in one step, not in every one"
 	);
 	m.rules.values_mut().try_for_each(Rules::disown)?;
