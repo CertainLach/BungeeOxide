@@ -31,18 +31,11 @@
 - LegacyItemId
 - LegacyState
 = entityMetadata (references changed)
-~ entityMetadataItem [ArmsAdded, ArmsChanged]
-    ~v10
-    ~v11
-    ~v12
-    ~v13
-    +v14
-    +v15
-    ~v5
-    ~v6
-    ~v7
-    ~v8
-    ~v9
+~ entityMetadataItem [Renumbered, ArmsAdded, ArmsChanged]
+    ~optional_block_state
+    +particle
+    +optional_component
+    9 arms renumbered
 ~ login::toClient::packet [ArmsAdded]
     +login_plugin_request
 ~ login::toServer::packet [ArmsAdded]

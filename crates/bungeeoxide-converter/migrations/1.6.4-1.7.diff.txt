@@ -31,7 +31,7 @@
 ~ LegacyBlockId [Other]
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]
-    +v7
+    +rotations
 ~ play::toClient::packet [Renumbered, ArmsRemoved, TagChanged]
     tag union(Tag: u8); -> union(Tag: varint);
     -flying

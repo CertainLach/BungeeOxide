@@ -6,7 +6,7 @@
 + play::toServer::packet_prepare_crafting_grid
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]
-    +v13
+    +compound_tag
 ~ play::toClient::packet [Renumbered, ArmsAdded]
     +unlock_recipes
     +select_advancement_tab

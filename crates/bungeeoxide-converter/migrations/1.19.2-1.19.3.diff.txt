@@ -17,26 +17,9 @@
 ~ command_node [FieldsRetypedNested]
     ~extraNodeData: nested change
 = entityMetadata (references changed)
-~ entityMetadataItem [ArmsAdded, ArmsChanged]
-    ~v10
-    ~v11
-    ~v12
-    ~v13
-    ~v14
-    ~v15
-    ~v16
-    ~v17
-    ~v18
-    ~v2
-    ~v21
-    ~v22
-    +v23
-    ~v3
-    ~v5
-    ~v6
-    ~v7
-    ~v8
-    ~v9
+~ entityMetadataItem [Renumbered, ArmsAdded]
+    +long
+    21 arms renumbered
 = login::toServer::packet (references changed)
 ~ login::toServer::packet_encryption_begin [FieldsAdded, FieldsRemoved]
     +verifyToken: field() => buffer(Count: varint);

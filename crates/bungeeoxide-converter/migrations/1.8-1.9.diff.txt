@@ -19,17 +19,18 @@
 - play::toClient::packet_update_entity_nbt
 ~ LegacyItemId [Other]
 ~ entityMetadata [Other]
-~ entityMetadataItem [ArmsAdded, ArmsChanged]
-    ~v1
-    +v10
-    +v11
-    +v12
-    ~v2
-    ~v3
-    ~v6
-    +v8
-    +v9
+~ entityMetadataItem [Renumbered, ArmsAdded, ArmsRemoved, ArmsChanged]
+    ~int
+    +direction
+    +optional_uuid
+    +optional_block_state
+    +component
+    +boolean
+    ~block_pos
+    +optional_block_pos
     ~default
+    -short
+    4 arms renumbered
 ~ play::toClient::packet [Renumbered, ArmsAdded, ArmsRemoved]
     +boss_bar
     +set_cooldown

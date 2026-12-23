@@ -16,9 +16,9 @@
 - play::toClient::tags
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]
-    +v16
-    +v17
-    +v18
+    +villager_data
+    +optional_unsigned_int
+    +pose
 = particle (references changed)
 ~ particleData [ArmsAdded, ArmsRemoved]
     +v14

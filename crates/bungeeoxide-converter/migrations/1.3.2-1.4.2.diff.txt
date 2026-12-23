@@ -1,6 +1,6 @@
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsChanged]
-    ~v5
+    ~item_stack
 = play::toClient::packet (references changed)
 = play::toClient::packet_entity_metadata (references changed)
 = play::toClient::packet_named_entity_spawn (references changed)

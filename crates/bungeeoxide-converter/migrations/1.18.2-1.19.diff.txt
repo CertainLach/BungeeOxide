@@ -15,10 +15,10 @@
     ~extraNodeData: nested change
 = entityMetadata (references changed)
 ~ entityMetadataItem [ArmsAdded]
-    +v19
-    +v20
-    +v21
-    +v22
+    +cat_variant
+    +frog_variant
+    +optional_global_pos
+    +painting_variant
 = login::toClient::packet (references changed)
 ~ login::toClient::packet_success [FieldsAdded]
     +properties: field() => array(Count: varint) => container { field(name) => string; field(value) => string; field(signature) => option => string; };
