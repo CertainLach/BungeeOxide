@@ -237,6 +237,42 @@ fn attributes_in_enchantments_have_the_names_of_the_client() {
 }
 
 #[test]
+fn biomes_keep_their_ids_in_registries_without_ids() {
+	let codec = registry::synced::codec(Version::V1_16_2).unwrap();
+	let ids: Vec<(String, i32)> = codec
+		.field("minecraft:worldgen/biome")
+		.unwrap()
+		.field("value")
+		.unwrap()
+		.clone()
+		.values()
+		.iter()
+		.map(|b| {
+			let name = b.field("name").and_then(|n| n.as_str()).unwrap().to_owned();
+			(name, b.field("id").and_then(|i| i.to_i32()).unwrap())
+		})
+		.collect();
+	assert!(ids.iter().any(|(_, id)| *id as usize > ids.len()));
+	let data =
+		v1_20_3::configuration_to_client_packet::Ty::RegistryData(bungeeoxide_nbt::Tag::new(codec));
+	let out = run!(ConfigurationToClient, v1_20_3 V1_20_3 => v1_20_5 V1_20_5, configuration_to_client_packet, data, &mut Session::new());
+	let biomes = out
+		.iter()
+		.find_map(|p| match p {
+			v1_20_5::configuration_to_client_packet::Ty::RegistryData(r)
+				if r.id == "minecraft:worldgen/biome" =>
+			{
+				Some(r)
+			}
+			_ => None,
+		})
+		.unwrap();
+	for (name, id) in ids {
+		assert_eq!(biomes.entries[id as usize].key, name);
+	}
+}
+
+#[test]
 fn trim_patterns_name_items_the_client_knows() {
 	let mut patterns = vanilla!(v1_20_5 V1_20_5, "minecraft:trim_pattern");
 	let v1_20_5::configuration_to_client_packet::Ty::RegistryData(p) = &mut patterns else {

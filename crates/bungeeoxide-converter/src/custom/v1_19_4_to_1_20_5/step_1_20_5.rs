@@ -570,6 +570,21 @@ fn dimension_names(cx: &mut Session) -> Vec<String> {
 	}
 }
 
+const MAX_GAPS: usize = 1024;
+
+fn without_gaps(entries: Vec<(i32, String, Payload)>) -> Vec<(String, Payload)> {
+	let mut out: Vec<(String, Payload)> = Vec::with_capacity(entries.len());
+	let mut gaps = 0;
+	for (id, name, value) in entries {
+		while (out.len() as i64) < id as i64 && gaps < MAX_GAPS && id != i32::MAX {
+			gaps += 1;
+			out.push((format!("minecraft:unused_{}", out.len()), value.clone()));
+		}
+		out.push((name, value));
+	}
+	out
+}
+
 pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Result<Vec<Config>> {
 	let Payload::Compound(root) = codec.value else {
 		return unconvertible("registry data is not a compound");
@@ -597,8 +612,7 @@ pub fn trails_registry_data_1_20_3_to_1_20_5(codec: Tag, cx: &mut Session) -> Re
 			})
 			.collect();
 		entries.sort_by_key(|(id, _, _)| *id);
-		let mut entries: Vec<(String, Payload)> =
-			entries.into_iter().map(|(_, n, e)| (n, e)).collect();
+		let mut entries = without_gaps(entries);
 		if short == "damage_type" {
 			for (key, value) in vanilla_entries("minecraft:damage_type") {
 				if !entries.iter().any(|(k, _)| strip(k) == strip(&key)) {
