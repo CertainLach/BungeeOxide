@@ -320,3 +320,24 @@ fn trim_patterns_name_items_the_client_knows() {
 	assert!(out.contains("trim_smithing_template"));
 	assert!(!out.contains("flow_armor_trim_smithing_template"));
 }
+
+#[test]
+fn recipe_types_have_the_ids_of_vanilla() {
+	macro_rules! id {
+		($module:ident) => {{
+			use $module::play_to_client_packet_declare_recipes_items as recipe;
+			let recipes = $module::play_to_client_packet::Ty::DeclareRecipes(vec![recipe::Ty {
+				name: "r".to_owned(),
+				data: $module::play_to_client_packet_declare_recipes_items_data::Ty::MinecraftStonecutting(Box::new(
+					$module::play_to_client_packet_declare_recipes_items_data_minecraft_stonecutting::Ty {
+						group: String::new(),
+						ingredient: vec![],
+						result: $module::slot::Ty::V0,
+					},
+				)),
+			}]);
+			encode(&recipes, $module::play_to_client_packet::serialize)[4]
+		}};
+	}
+	assert_eq!((id!(v1_20_5), id!(v1_21_1)), (19, 19));
+}

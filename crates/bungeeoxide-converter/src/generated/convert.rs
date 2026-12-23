@@ -174399,11 +174399,6 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data
 				p,
 			)
 		}
-		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBanneraddpattern(p) => {
-			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBanneraddpattern(
-				p,
-			)
-		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialShielddecoration(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialShielddecoration(
 				p,
@@ -174444,17 +174439,17 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data
 				Box::new(up_v1_20_5_1_21_1_v1_21_1_minecraft_smelting_format_4309(*p, cx)?),
 			)
 		}
-		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
-			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(
-				p,
-			)
-		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
 				Box::new(up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4310(
 					*p,
 					cx,
 				)?),
+			)
+		}
+		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
+			::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(
+				p,
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {
@@ -178107,11 +178102,6 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_da
 				p,
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBanneraddpattern(p) => {
-			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialBanneraddpattern(
-				p,
-			)
-		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialShielddecoration(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialShielddecoration(
 				p,
@@ -178152,17 +178142,17 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_da
 				Box::new(down_v1_20_5_1_21_1_v1_20_5_minecraft_smelting_format_4434(*p, cx)?),
 			)
 		}
-		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
-			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(
-				p,
-			)
-		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(p) => {
 			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftStonecutting(
 				Box::new(down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_declare_recipes_Value_data_minecraft_stonecutting_4435(
 					*p,
 					cx,
 				)?),
+			)
+		}
+		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(p) => {
+			::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketDeclareRecipesValueData::MinecraftCraftingSpecialArmordye(
+				p,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketDeclareRecipesValueData::MinecraftSmithingTransform(p) => {

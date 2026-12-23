@@ -7,7 +7,6 @@ pub enum PacketDeclareRecipesValueData {
 	MinecraftCraftingShaped(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShaped>),
 	MinecraftCraftingShapeless(Box<super::PacketDeclareRecipesValueDataMinecraftCraftingShapeless>),
 	MinecraftCraftingSpecialBannerduplicate(::bungeeoxide_minecraft_root::Varint),
-	MinecraftCraftingSpecialBanneraddpattern(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialShielddecoration(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialShulkerboxcoloring(::bungeeoxide_minecraft_root::Varint),
 	MinecraftCraftingSpecialSuspiciousstew(::bungeeoxide_minecraft_root::Varint),
@@ -16,8 +15,8 @@ pub enum PacketDeclareRecipesValueData {
 	MinecraftBlasting(Box<super::super::super::MinecraftSmeltingFormat>),
 	MinecraftSmoking(Box<super::super::super::MinecraftSmeltingFormat>),
 	MinecraftCampfireCooking(Box<super::super::super::MinecraftSmeltingFormat>),
-	MinecraftCraftingSpecialArmordye(::bungeeoxide_minecraft_root::Varint),
 	MinecraftStonecutting(Box<super::PacketDeclareRecipesValueDataMinecraftStonecutting>),
+	MinecraftCraftingSpecialArmordye(::bungeeoxide_minecraft_root::Varint),
 	MinecraftSmithingTransform(Box<super::PacketDeclareRecipesValueDataMinecraftSmithingTransform>),
 	MinecraftSmithingTrim(Box<super::PacketDeclareRecipesValueDataMinecraftSmithingTrim>),
 	MinecraftCraftingDecoratedPot(::bungeeoxide_minecraft_root::Varint),
@@ -38,9 +37,6 @@ pub fn name(_0: &Ty) -> &'static str {
 		Ty::MinecraftCraftingSpecialBannerduplicate(_) => {
 			"minecraft_crafting_special_bannerduplicate"
 		}
-		Ty::MinecraftCraftingSpecialBanneraddpattern(_) => {
-			"minecraft_crafting_special_banneraddpattern"
-		}
 		Ty::MinecraftCraftingSpecialShielddecoration(_) => {
 			"minecraft_crafting_special_shielddecoration"
 		}
@@ -55,8 +51,8 @@ pub fn name(_0: &Ty) -> &'static str {
 		Ty::MinecraftBlasting(_) => "minecraft_blasting",
 		Ty::MinecraftSmoking(_) => "minecraft_smoking",
 		Ty::MinecraftCampfireCooking(_) => "minecraft_campfire_cooking",
-		Ty::MinecraftCraftingSpecialArmordye(_) => "minecraft_crafting_special_armordye",
 		Ty::MinecraftStonecutting(_) => "minecraft_stonecutting",
+		Ty::MinecraftCraftingSpecialArmordye(_) => "minecraft_crafting_special_armordye",
 		Ty::MinecraftSmithingTransform(_) => "minecraft_smithing_transform",
 		Ty::MinecraftSmithingTrim(_) => "minecraft_smithing_trim",
 		Ty::MinecraftCraftingDecoratedPot(_) => "minecraft_crafting_decorated_pot",
@@ -80,20 +76,19 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 		Ty::MinecraftCraftingShaped(_) => 0_i32,
 		Ty::MinecraftCraftingShapeless(_) => 1_i32,
 		Ty::MinecraftCraftingSpecialBannerduplicate(_) => 10_i32,
-		Ty::MinecraftCraftingSpecialBanneraddpattern(_) => 11_i32,
-		Ty::MinecraftCraftingSpecialShielddecoration(_) => 12_i32,
-		Ty::MinecraftCraftingSpecialShulkerboxcoloring(_) => 13_i32,
-		Ty::MinecraftCraftingSpecialSuspiciousstew(_) => 14_i32,
-		Ty::MinecraftCraftingSpecialRepairitem(_) => 15_i32,
-		Ty::MinecraftSmelting(_) => 16_i32,
-		Ty::MinecraftBlasting(_) => 17_i32,
-		Ty::MinecraftSmoking(_) => 18_i32,
-		Ty::MinecraftCampfireCooking(_) => 19_i32,
+		Ty::MinecraftCraftingSpecialShielddecoration(_) => 11_i32,
+		Ty::MinecraftCraftingSpecialShulkerboxcoloring(_) => 12_i32,
+		Ty::MinecraftCraftingSpecialSuspiciousstew(_) => 13_i32,
+		Ty::MinecraftCraftingSpecialRepairitem(_) => 14_i32,
+		Ty::MinecraftSmelting(_) => 15_i32,
+		Ty::MinecraftBlasting(_) => 16_i32,
+		Ty::MinecraftSmoking(_) => 17_i32,
+		Ty::MinecraftCampfireCooking(_) => 18_i32,
+		Ty::MinecraftStonecutting(_) => 19_i32,
 		Ty::MinecraftCraftingSpecialArmordye(_) => 2_i32,
-		Ty::MinecraftStonecutting(_) => 20_i32,
-		Ty::MinecraftSmithingTransform(_) => 21_i32,
-		Ty::MinecraftSmithingTrim(_) => 22_i32,
-		Ty::MinecraftCraftingDecoratedPot(_) => 23_i32,
+		Ty::MinecraftSmithingTransform(_) => 20_i32,
+		Ty::MinecraftSmithingTrim(_) => 21_i32,
+		Ty::MinecraftCraftingDecoratedPot(_) => 22_i32,
 		Ty::MinecraftCraftingSpecialBookcloning(_) => 3_i32,
 		Ty::MinecraftCraftingSpecialMapcloning(_) => 4_i32,
 		Ty::MinecraftCraftingSpecialMapextending(_) => 5_i32,
@@ -115,9 +110,6 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::serialize_bytes(__v, output)
 		}
 		Ty::MinecraftCraftingSpecialBannerduplicate(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftCraftingSpecialBanneraddpattern(__v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
 		}
 		Ty::MinecraftCraftingSpecialShielddecoration(__v) => {
@@ -144,11 +136,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		Ty::MinecraftCampfireCooking(__v) => {
 			super::super::super::minecraft_smelting_format::serialize_bytes(__v, output)
 		}
-		Ty::MinecraftCraftingSpecialArmordye(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
-		}
 		Ty::MinecraftStonecutting(__v) => {
 			super::packet_declare_recipes_value_data_minecraft_stonecutting::serialize_bytes(__v, output)
+		}
+		Ty::MinecraftCraftingSpecialArmordye(__v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
 		}
 		Ty::MinecraftSmithingTransform(__v) => {
 			super::packet_declare_recipes_value_data_minecraft_smithing_transform::serialize_bytes(__v, output)
@@ -200,50 +192,47 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 		10_i32 => Ok(Ty::MinecraftCraftingSpecialBannerduplicate(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		11_i32 => Ok(Ty::MinecraftCraftingSpecialBanneraddpattern(
+		11_i32 => Ok(Ty::MinecraftCraftingSpecialShielddecoration(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		12_i32 => Ok(Ty::MinecraftCraftingSpecialShielddecoration(
+		12_i32 => Ok(Ty::MinecraftCraftingSpecialShulkerboxcoloring(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		13_i32 => Ok(Ty::MinecraftCraftingSpecialShulkerboxcoloring(
+		13_i32 => Ok(Ty::MinecraftCraftingSpecialSuspiciousstew(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		14_i32 => Ok(Ty::MinecraftCraftingSpecialSuspiciousstew(
+		14_i32 => Ok(Ty::MinecraftCraftingSpecialRepairitem(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		15_i32 => Ok(Ty::MinecraftCraftingSpecialRepairitem(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		16_i32 => Ok(Ty::MinecraftSmelting(
+		15_i32 => Ok(Ty::MinecraftSmelting(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
-		17_i32 => Ok(Ty::MinecraftBlasting(
+		16_i32 => Ok(Ty::MinecraftBlasting(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
-		18_i32 => Ok(Ty::MinecraftSmoking(
+		17_i32 => Ok(Ty::MinecraftSmoking(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
 		)),
-		19_i32 => Ok(Ty::MinecraftCampfireCooking(
+		18_i32 => Ok(Ty::MinecraftCampfireCooking(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
+		)),
+		19_i32 => Ok(Ty::MinecraftStonecutting(
+			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
 		)),
 		2_i32 => Ok(Ty::MinecraftCraftingSpecialArmordye(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
-		20_i32 => Ok(Ty::MinecraftStonecutting(
-			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
-		)),
-		21_i32 => Ok(Ty::MinecraftSmithingTransform(
+		20_i32 => Ok(Ty::MinecraftSmithingTransform(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_transform::deserialize_bytes(
 				input,
 			)?),
 		)),
-		22_i32 => Ok(Ty::MinecraftSmithingTrim(
+		21_i32 => Ok(Ty::MinecraftSmithingTrim(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_smithing_trim::deserialize_bytes(
 				input,
 			)?),
 		)),
-		23_i32 => Ok(Ty::MinecraftCraftingDecoratedPot(
+		22_i32 => Ok(Ty::MinecraftCraftingDecoratedPot(
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
 		)),
 		3_i32 => Ok(Ty::MinecraftCraftingSpecialBookcloning(
@@ -283,9 +272,6 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::MinecraftCraftingSpecialBannerduplicate(__v) => {
 				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
 			}
-			Ty::MinecraftCraftingSpecialBanneraddpattern(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
 			Ty::MinecraftCraftingSpecialShielddecoration(__v) => {
 				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
 			}
@@ -310,11 +296,11 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 			Ty::MinecraftCampfireCooking(__v) => {
 				super::super::super::minecraft_smelting_format::size_of_bytes(__v)
 			}
-			Ty::MinecraftCraftingSpecialArmordye(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
 			Ty::MinecraftStonecutting(__v) => {
 				super::packet_declare_recipes_value_data_minecraft_stonecutting::size_of_bytes(__v)
+			}
+			Ty::MinecraftCraftingSpecialArmordye(__v) => {
+				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
 			}
 			Ty::MinecraftSmithingTransform(__v) => {
 				super::packet_declare_recipes_value_data_minecraft_smithing_transform::size_of_bytes(__v)

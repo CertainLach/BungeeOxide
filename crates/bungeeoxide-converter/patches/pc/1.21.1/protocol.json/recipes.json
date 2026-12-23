@@ -1,0 +1,40 @@
+[
+	{
+		"op": "test",
+		"path": "/play/toClient/types/packet_declare_recipes/1/0/type/1/type/1/1/type/1/mappings/11",
+		"value": "minecraft:crafting_special_banneraddpattern"
+	},
+	{
+		"op": "replace",
+		"path": "/play/toClient/types/packet_declare_recipes/1/0/type/1/type/1/1/type/1/mappings",
+		"value": {
+			"0": "minecraft:crafting_shaped",
+			"1": "minecraft:crafting_shapeless",
+			"2": "minecraft:crafting_special_armordye",
+			"3": "minecraft:crafting_special_bookcloning",
+			"4": "minecraft:crafting_special_mapcloning",
+			"5": "minecraft:crafting_special_mapextending",
+			"6": "minecraft:crafting_special_firework_rocket",
+			"7": "minecraft:crafting_special_firework_star",
+			"8": "minecraft:crafting_special_firework_star_fade",
+			"9": "minecraft:crafting_special_tippedarrow",
+			"10": "minecraft:crafting_special_bannerduplicate",
+			"11": "minecraft:crafting_special_shielddecoration",
+			"12": "minecraft:crafting_special_shulkerboxcoloring",
+			"13": "minecraft:crafting_special_suspiciousstew",
+			"14": "minecraft:crafting_special_repairitem",
+			"15": "minecraft:smelting",
+			"16": "minecraft:blasting",
+			"17": "minecraft:smoking",
+			"18": "minecraft:campfire_cooking",
+			"19": "minecraft:stonecutting",
+			"20": "minecraft:smithing_transform",
+			"21": "minecraft:smithing_trim",
+			"22": "minecraft:crafting_decorated_pot"
+		}
+	},
+	{
+		"op": "remove",
+		"path": "/play/toClient/types/packet_declare_recipes/1/0/type/1/type/1/2/type/1/fields/minecraft:crafting_special_banneraddpattern"
+	}
+]

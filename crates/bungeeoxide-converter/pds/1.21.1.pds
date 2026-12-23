@@ -2421,33 +2421,27 @@ namespace(play) {
 				variant(minecraft_crafting_special_bannerduplicate, match: 10)
 				=> minecraft_simple_recipe_format;
 
-				variant(minecraft_crafting_special_banneraddpattern, match: 11)
+				variant(minecraft_crafting_special_shielddecoration, match: 11)
 				=> minecraft_simple_recipe_format;
 
-				variant(minecraft_crafting_special_shielddecoration, match: 12)
+				variant(minecraft_crafting_special_shulkerboxcoloring, match: 12)
 				=> minecraft_simple_recipe_format;
 
-				variant(minecraft_crafting_special_shulkerboxcoloring, match: 13)
+				variant(minecraft_crafting_special_suspiciousstew, match: 13)
 				=> minecraft_simple_recipe_format;
 
-				variant(minecraft_crafting_special_suspiciousstew, match: 14)
+				variant(minecraft_crafting_special_repairitem, match: 14)
 				=> minecraft_simple_recipe_format;
 
-				variant(minecraft_crafting_special_repairitem, match: 15)
-				=> minecraft_simple_recipe_format;
+				variant(minecraft_smelting, match: 15) => minecraft_smelting_format;
 
-				variant(minecraft_smelting, match: 16) => minecraft_smelting_format;
+				variant(minecraft_blasting, match: 16) => minecraft_smelting_format;
 
-				variant(minecraft_blasting, match: 17) => minecraft_smelting_format;
+				variant(minecraft_smoking, match: 17) => minecraft_smelting_format;
 
-				variant(minecraft_smoking, match: 18) => minecraft_smelting_format;
+				variant(minecraft_campfire_cooking, match: 18) => minecraft_smelting_format;
 
-				variant(minecraft_campfire_cooking, match: 19) => minecraft_smelting_format;
-
-				variant(minecraft_crafting_special_armordye, match: 2)
-				=> minecraft_simple_recipe_format;
-
-				variant(minecraft_stonecutting, match: 20) => container {
+				variant(minecraft_stonecutting, match: 19) => container {
 					field(group) => string;
 
 					field(ingredient) => ingredient;
@@ -2455,7 +2449,10 @@ namespace(play) {
 					field(result) => Slot;
 				};
 
-				variant(minecraft_smithing_transform, match: 21) => container {
+				variant(minecraft_crafting_special_armordye, match: 2)
+				=> minecraft_simple_recipe_format;
+
+				variant(minecraft_smithing_transform, match: 20) => container {
 					field(template) => ingredient;
 
 					field(base) => ingredient;
@@ -2465,7 +2462,7 @@ namespace(play) {
 					field(result) => Slot;
 				};
 
-				variant(minecraft_smithing_trim, match: 22) => container {
+				variant(minecraft_smithing_trim, match: 21) => container {
 					field(template) => ingredient;
 
 					field(base) => ingredient;
@@ -2473,7 +2470,7 @@ namespace(play) {
 					field(addition) => ingredient;
 				};
 
-				variant(minecraft_crafting_decorated_pot, match: 23) => minecraft_simple_recipe_format;
+				variant(minecraft_crafting_decorated_pot, match: 22) => minecraft_simple_recipe_format;
 
 				variant(minecraft_crafting_special_bookcloning, match: 3)
 				=> minecraft_simple_recipe_format;
