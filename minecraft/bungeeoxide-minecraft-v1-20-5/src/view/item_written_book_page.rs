@@ -5,26 +5,26 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemWrittenBookPage<'i> {
 	pub content: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
-	pub filtered_content: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
+	pub filtered_content: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
 pub fn view<'i>(_0: &'i super::super::ItemWrittenBookPage) -> Ty<'i> {
 	Ty {
 		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.content),
-		filtered_content: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&_0.filtered_content),
+		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.filtered_content),
 	}
 }
 
 pub fn into_view<'i>(_0: &'i mut super::super::ItemWrittenBookPage) -> Ty<'i> {
 	Ty {
 		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.content),
-		filtered_content: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut _0.filtered_content),
+		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.filtered_content),
 	}
 }
 
 pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(
 		&_0.filtered_content,
 		output,
 	)?;
@@ -35,7 +35,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	input.expect(2)?;
 	let f_content = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	let f_filteredContent =
-		::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		content: f_content,
 		filtered_content: f_filteredContent,
@@ -44,7 +44,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 
 pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.filtered_content)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.filtered_content)
 }
 
 pub use self::{

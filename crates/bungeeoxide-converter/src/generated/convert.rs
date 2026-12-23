@@ -67173,6 +67173,7 @@ pub mod v26_2 {
 pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_inline_varint as slot_component_lore;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_4 as slot_component_sign_text_front_messages;
+	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_option as slot_component_sign_text_front_filtered_messages;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_option as configuration_to_client_packet_registry_data_entries_items_value;
 	pub use ::bungeeoxide_minecraft::bool_array_inline_varint as slot_component_custom_model_data_flags;
 	pub use ::bungeeoxide_minecraft::bool_option as slot_component_tool_rules_items_correct_drop_for_blocks;
@@ -67811,6 +67812,7 @@ pub mod v26_3 {
 pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_inline_varint as slot_component_lore;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_4 as slot_component_sign_text_front_messages;
+	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_option as slot_component_sign_text_front_filtered_messages;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_option as configuration_to_client_packet_registry_data_entries_items_value;
 	pub use ::bungeeoxide_minecraft::bool_array_inline_varint as slot_component_custom_model_data_flags;
 	pub use ::bungeeoxide_minecraft::bool_option as slot_component_tool_rules_items_correct_drop_for_blocks;
@@ -68461,6 +68463,7 @@ pub mod v26_4 {
 pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_inline_varint as slot_component_lore;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_4 as slot_component_sign_text_front_messages;
+	pub use ::bungeeoxide_minecraft::anonymous_nbt_array_sized_option as slot_component_sign_text_front_filtered_messages;
 	pub use ::bungeeoxide_minecraft::anonymous_nbt_option as configuration_to_client_packet_registry_data_entries_items_value;
 	pub use ::bungeeoxide_minecraft::bool_array_inline_varint as slot_component_custom_model_data_flags;
 	pub use ::bungeeoxide_minecraft::bool_option as slot_component_tool_rules_items_correct_drop_for_blocks;

@@ -1,0 +1,62 @@
+use bungeeoxide_converter::generated::convert::{v1_20_5, v1_21_5, v26_3, v26_4};
+use bungeeoxide_converter::pds::{Input, Output};
+
+macro_rules! read {
+	($module:ident :: $ty:ident, $bytes:expr) => {{
+		let bytes: Vec<u8> = $bytes;
+		let mut input = Input::new(&bytes);
+		let value = $module::$ty::deserialize(&mut input).unwrap();
+		assert_eq!(input.remaining(), 0, "left over bytes");
+		let mut out = Output::new();
+		$module::$ty::serialize(&value, &mut out).unwrap();
+		assert_eq!(out.into_inner(), bytes);
+		value
+	}};
+}
+
+fn nbt_text(s: &str) -> Vec<u8> {
+	[&[8, 0, s.len() as u8], s.as_bytes()].concat()
+}
+
+#[test]
+fn filtered_texts_are_optional() {
+	let page = |filtered: &[u8]| [&nbt_text("raw")[..], filtered].concat();
+	let filtered = [&[1], &nbt_text("clean")[..]].concat();
+	assert!(
+		read!(v1_20_5::item_written_book_page, page(&[0]))
+			.filtered_content
+			.is_none()
+	);
+	assert!(
+		read!(v1_20_5::item_written_book_page, page(&filtered))
+			.filtered_content
+			.is_some()
+	);
+	let lines: Vec<u8> = ["a", "b", "c", "d"].map(nbt_text).concat();
+	let sign = |id: u8, filtered: &[u8]| [&[id], &lines[..], filtered, &[15, 1]].concat();
+	let filtered = [&[1], &lines[..]].concat();
+	for filtered in [&[0][..], &filtered] {
+		read!(v26_3::slot_component, sign(118, filtered));
+		read!(v26_4::slot_component, sign(119, filtered));
+		read!(v26_4::slot_component, sign(120, filtered));
+	}
+}
+
+#[test]
+fn block_predicates_have_optional_nbt() {
+	let compound = [10, 1, 0, 1, b'a', 5, 0];
+	let predicate = [&[0, 0, 1][..], &compound].concat();
+	assert!(
+		read!(v1_20_5::item_block_predicate, predicate.clone())
+			.nbt
+			.is_some()
+	);
+	read!(v1_20_5::item_block_predicate, vec![0, 0, 0]);
+	let with_components = [&predicate[..], &[0, 0]].concat();
+	assert!(
+		read!(v1_21_5::item_block_predicate, with_components.clone())
+			.nbt
+			.is_some()
+	);
+	read!(v26_4::item_block_predicate, with_components);
+}

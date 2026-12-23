@@ -5,14 +5,14 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct SlotComponentSignTextBack {
 	pub messages: [::bungeeoxide_minecraft_root::AnonymousNbt; 4],
-	pub filtered_messages: [::bungeeoxide_minecraft_root::AnonymousNbt; 4],
+	pub filtered_messages: Option<[::bungeeoxide_minecraft_root::AnonymousNbt; 4]>,
 	pub color: ::bungeeoxide_minecraft_root::Varint,
 	pub has_glowing_text: ::bungeeoxide_minecraft_root::Bool,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::serialize_bytes(&_0.messages, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::serialize_bytes(
+	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::serialize_bytes(
 		&_0.filtered_messages,
 		output,
 	)?;
@@ -22,11 +22,11 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(10)?;
+	input.expect(7)?;
 	let f_messages =
 		::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::deserialize_bytes(input)?;
 	let f_filteredMessages =
-		::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::deserialize_bytes(input)?;
 	let f_color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	let f_hasGlowingText = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
@@ -39,7 +39,9 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::size_of_bytes(&_0.messages)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::size_of_bytes(&_0.filtered_messages)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::size_of_bytes(
+			&_0.filtered_messages,
+		)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color)
 		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.has_glowing_text)
 }

@@ -28,6 +28,7 @@ pub mod anon_optional_nbt_array_inline_varint;
 pub mod anonymous_nbt;
 pub mod anonymous_nbt_array_inline_varint;
 pub mod anonymous_nbt_array_sized_4;
+pub mod anonymous_nbt_array_sized_option;
 pub mod anonymous_nbt_option;
 pub mod assertion_failed;
 pub mod bool;
@@ -141,6 +142,7 @@ pub use self::anon_optional_nbt_array_inline_varint::Ty as AnonOptionalNbtArrayI
 pub use self::anonymous_nbt::Ty as AnonymousNbt;
 pub use self::anonymous_nbt_array_inline_varint::Ty as AnonymousNbtArrayInlineVarint;
 pub use self::anonymous_nbt_array_sized_4::Ty as AnonymousNbtArraySized4;
+pub use self::anonymous_nbt_array_sized_option::Ty as AnonymousNbtArraySizedOption;
 pub use self::anonymous_nbt_option::Ty as AnonymousNbtOption;
 pub use self::assertion_failed::AssertionFailed;
 pub use self::bool::Ty as Bool;

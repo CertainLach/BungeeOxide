@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub struct ItemBlockPredicate {
 	pub block_set: Option<::bungeeoxide_minecraft_v1_20_5::BlockSet>,
 	pub properties: Option<Vec<::bungeeoxide_minecraft_v1_20_5::ItemBlockProperty>>,
-	pub nbt: ::bungeeoxide_minecraft_root::AnonOptionalNbt,
+	pub nbt: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 	pub components: super::DataComponentMatchers,
 }
 
@@ -16,7 +16,7 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 		&_0.properties,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::anon_optional_nbt::serialize_bytes(&_0.nbt, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
 	super::data_component_matchers::serialize_bytes(&_0.components, output)?;
 	Ok(())
 }
@@ -27,7 +27,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	let f_properties = ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::deserialize_bytes(
 		input,
 	)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::anon_optional_nbt::deserialize_bytes(input)?;
+	let f_nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	let f_components = super::data_component_matchers::deserialize_bytes(input)?;
 	Ok(Ty {
 		block_set: f_blockSet,
@@ -42,7 +42,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		+ ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::size_of_bytes(
 			&_0.properties,
 		)
-		+ ::bungeeoxide_minecraft_root::anon_optional_nbt::size_of_bytes(&_0.nbt)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.nbt)
 		+ super::data_component_matchers::size_of_bytes(&_0.components)
 }
 

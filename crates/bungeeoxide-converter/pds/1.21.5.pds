@@ -249,7 +249,7 @@ def(ItemBlockPredicate) => container {
 
 	field(properties) => option => array(Count: varint) => ItemBlockProperty;
 
-	field(nbt) => anonOptionalNbt;
+	field(nbt) => option => anonymousNbt;
 
 	field(components) => DataComponentMatchers;
 };
@@ -349,7 +349,7 @@ def(ItemSoundHolder) => registryEntryHolder(baseName: "soundId") {
 def(ItemWrittenBookPage) => container {
 	field(content) => anonymousNbt;
 
-	field(filteredContent) => anonOptionalNbt;
+	field(filteredContent) => option => anonymousNbt;
 };
 
 def(JukeboxSongData) => container {

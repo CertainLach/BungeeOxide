@@ -5,12 +5,15 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemWrittenBookPage {
 	pub content: ::bungeeoxide_minecraft_root::AnonymousNbt,
-	pub filtered_content: ::bungeeoxide_minecraft_root::AnonOptionalNbt,
+	pub filtered_content: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_root::anon_optional_nbt::serialize_bytes(&_0.filtered_content, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(
+		&_0.filtered_content,
+		output,
+	)?;
 	Ok(())
 }
 
@@ -18,7 +21,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(2)?;
 	let f_content = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	let f_filteredContent =
-		::bungeeoxide_minecraft_root::anon_optional_nbt::deserialize_bytes(input)?;
+		::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
 		content: f_content,
 		filtered_content: f_filteredContent,
@@ -27,7 +30,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::anon_optional_nbt::size_of_bytes(&_0.filtered_content)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.filtered_content)
 }
 
 pub use self::{

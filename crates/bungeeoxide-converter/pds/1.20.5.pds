@@ -231,7 +231,7 @@ def(ItemBlockPredicate) => container {
 
 	field(properties) => option => array(Count: varint) => ItemBlockProperty;
 
-	field(nbt) => anonOptionalNbt;
+	field(nbt) => option => anonymousNbt;
 };
 
 def(ItemBlockProperty) => container {
@@ -311,7 +311,7 @@ def(ItemSoundHolder) => registryEntryHolder(baseName: "soundId") {
 def(ItemWrittenBookPage) => container {
 	field(content) => anonymousNbt;
 
-	field(filteredContent) => anonOptionalNbt;
+	field(filteredContent) => option => anonymousNbt;
 };
 
 def(Particle) => union(Tag: varint) {

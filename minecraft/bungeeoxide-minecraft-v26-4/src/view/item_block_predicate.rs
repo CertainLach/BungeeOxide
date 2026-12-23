@@ -6,7 +6,7 @@ use crate::pds::{Input, Output};
 pub struct ItemBlockPredicate<'i> {
 	pub block_set: ::bungeeoxide_minecraft_v1_20_5::view::BlockSetOption<'i>,
 	pub properties: ::bungeeoxide_minecraft_v1_20_5::view::ItemBlockPropertyArrayInlineVarintOption<'i>,
-	pub nbt: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
+	pub nbt: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 	pub components: super::DataComponentMatchers<'i>,
 }
 
@@ -14,7 +14,7 @@ pub fn view<'i>(_0: &'i super::super::ItemBlockPredicate) -> Ty<'i> {
 	Ty {
 		block_set: ::bungeeoxide_minecraft_v1_20_5::view::block_set_option::view(&_0.block_set),
 		properties: ::bungeeoxide_minecraft_v1_20_5::view::item_block_property_array_inline_varint_option::view(&_0.properties),
-		nbt: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&_0.nbt),
+		nbt: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.nbt),
 		components: super::data_component_matchers::view(&_0.components),
 	}
 }
@@ -23,7 +23,7 @@ pub fn into_view<'i>(_0: &'i mut super::super::ItemBlockPredicate) -> Ty<'i> {
 	Ty {
 		block_set: ::bungeeoxide_minecraft_v1_20_5::view::block_set_option::into_view(&mut _0.block_set),
 		properties: ::bungeeoxide_minecraft_v1_20_5::view::item_block_property_array_inline_varint_option::view(&mut _0.properties),
-		nbt: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut _0.nbt),
+		nbt: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.nbt),
 		components: super::data_component_matchers::into_view(&mut _0.components),
 	}
 }
@@ -34,7 +34,7 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 		&_0.properties,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
 	super::data_component_matchers::serialize_bytes(&_0.components, output)?;
 	Ok(())
 }
@@ -46,7 +46,7 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	let f_properties = ::bungeeoxide_minecraft_v1_20_5::view::item_block_property_array_inline_varint_option::deserialize_bytes(
 		input,
 	)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
+	let f_nbt = ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	let f_components = super::data_component_matchers::deserialize_bytes(input)?;
 	Ok(Ty {
 		block_set: f_blockSet,
@@ -61,7 +61,7 @@ pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
 		+ ::bungeeoxide_minecraft_v1_20_5::view::item_block_property_array_inline_varint_option::size_of_bytes(
 			&_0.properties,
 		)
-		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.nbt)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.nbt)
 		+ super::data_component_matchers::size_of_bytes(&_0.components)
 }
 

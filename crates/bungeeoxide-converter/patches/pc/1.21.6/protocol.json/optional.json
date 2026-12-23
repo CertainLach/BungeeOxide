@@ -1,0 +1,28 @@
+[
+	{
+		"op": "test",
+		"path": "/types/ItemWrittenBookPage/1/1/type",
+		"value": "anonOptionalNbt"
+	},
+	{
+		"op": "replace",
+		"path": "/types/ItemWrittenBookPage/1/1/type",
+		"value": [
+			"option",
+			"anonymousNbt"
+		]
+	},
+	{
+		"op": "test",
+		"path": "/types/ItemBlockPredicate/1/2/type",
+		"value": "anonOptionalNbt"
+	},
+	{
+		"op": "replace",
+		"path": "/types/ItemBlockPredicate/1/2/type",
+		"value": [
+			"option",
+			"anonymousNbt"
+		]
+	}
+]

@@ -1,0 +1,78 @@
+[
+	{
+		"op": "test",
+		"path": "/types/ItemWrittenBookPage/1/1/type",
+		"value": "anonOptionalNbt"
+	},
+	{
+		"op": "replace",
+		"path": "/types/ItemWrittenBookPage/1/1/type",
+		"value": [
+			"option",
+			"anonymousNbt"
+		]
+	},
+	{
+		"op": "test",
+		"path": "/types/ItemBlockPredicate/1/2/type",
+		"value": "anonOptionalNbt"
+	},
+	{
+		"op": "replace",
+		"path": "/types/ItemBlockPredicate/1/2/type",
+		"value": [
+			"option",
+			"anonymousNbt"
+		]
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/sign_text_front/1/1/type",
+		"value": [
+			"array",
+			{
+				"count": 4,
+				"type": "anonymousNbt"
+			}
+		]
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/sign_text_front/1/1/type",
+		"value": [
+			"option",
+			[
+				"array",
+				{
+					"count": 4,
+					"type": "anonymousNbt"
+				}
+			]
+		]
+	},
+	{
+		"op": "test",
+		"path": "/types/SlotComponent/1/1/type/1/fields/sign_text_back/1/1/type",
+		"value": [
+			"array",
+			{
+				"count": 4,
+				"type": "anonymousNbt"
+			}
+		]
+	},
+	{
+		"op": "replace",
+		"path": "/types/SlotComponent/1/1/type/1/fields/sign_text_back/1/1/type",
+		"value": [
+			"option",
+			[
+				"array",
+				{
+					"count": 4,
+					"type": "anonymousNbt"
+				}
+			]
+		]
+	}
+]
