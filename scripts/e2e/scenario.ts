@@ -1,11 +1,12 @@
 import { Display } from "./display.ts";
 import { Process } from "./process.ts";
 import { COMPONENTS, TAGS } from "./components.ts";
-import { registry, since } from "./versions.ts";
+import { mobs } from "./mobs.ts";
+import { registry, since, summoned } from "./versions.ts";
 
-export type Stage = "basic" | "blocks" | "items" | "components" | "entities" | "effects" | "play" | "death" | "worlds";
+export type Stage = "basic" | "blocks" | "items" | "components" | "entities" | "mobs" | "effects" | "play" | "death" | "worlds";
 export const OLD_STAGES: Stage[] = ["basic"];
-export const STAGES: Stage[] = ["blocks", "items", "components", "entities", "effects", "play", "worlds", "death"];
+export const STAGES: Stage[] = ["blocks", "items", "components", "entities", "mobs", "effects", "play", "worlds", "death"];
 
 const CAMEL = [
 	"Creeper", "Skeleton", "Spider", "Giant", "Zombie", "Slime", "Ghast", "PigZombie", "Enderman", "CaveSpider", "Silverfish", "Blaze", "LavaSlime",
@@ -205,7 +206,7 @@ export class Scenario {
 		await this.platform(ENTITIES, 56, 56);
 		for (let i = 0; i < names.length; i++) {
 			const [x, z] = [ENTITIES.x + 2 + (i % 13) * 4, ENTITIES.z + 2 + Math.floor(i / 13) * 4];
-			await this.run(`summon ${this.at("1.11") ? "minecraft:" : ""}${names[i]} ${x} ${ENTITIES.y + 0.5} ${z} {NoAI:1b,Silent:1b,PersistenceRequired:1b,Fuse:30000}`);
+			await this.run(`summon ${this.at("1.11") ? `minecraft:${summoned(this.version, names[i])}` : names[i]} ${x} ${ENTITIES.y + 0.5} ${z} {NoAI:1b,Silent:1b,PersistenceRequired:1b,Fuse:30000}`);
 		}
 		await this.sync();
 		await this.look("entities");
@@ -216,6 +217,37 @@ export class Scenario {
 		await this.run(this.at("1.13") ? `effect give ${all} minecraft:glowing 5` : `effect ${all} minecraft:invisibility 1`, `tp ${all} ~ ~0.2 ~ 90 0`);
 		if (this.at("1.13")) await this.run(`execute as ${all} at @s run tp @s ~ ~ ~1 90 0`);
 		await this.sync();
+		await this.run(`kill ${all}`);
+		await this.sync();
+		await this.run(`kill ${all}`);
+		await this.sync();
+	}
+
+	async mobs() {
+		const p = this.player;
+		const states = mobs(this.version);
+		await this.run("time set 6000", "setblock 226 108 312 minecraft:glass", `tp ${p} 226.5 109 312.5 0 35`);
+		await this.sync();
+		await this.platform(ENTITIES, 56, 56);
+		for (const [i, [name, nbt]] of states.entries()) {
+			const [x, z] = [ENTITIES.x + 2 + (i % 18) * 3, ENTITIES.z + 2 + Math.floor(i / 18) * 3];
+			await this.run(`summon ${this.at("1.11") ? "minecraft:" : ""}${name} ${x} ${ENTITIES.y + 0.5} ${z} {NoAI:1b,Silent:1b,PersistenceRequired:1b${nbt && `,${nbt}`}}`);
+		}
+		await this.sync();
+		await this.look("mobs");
+		const all = this.at("1.13") ? "@e[type=!minecraft:player]" : this.at("1.11") ? "@e[type=!player]" : "@e[type=!Player]";
+		if (this.at("1.13")) {
+			for (const nbt of ["Fire:200s,Glowing:1b", "Age:-24000,IsBaby:1b", "Age:0,IsBaby:0b", "NoAI:0b", "NoAI:1b,CustomNameVisible:0b,Invisible:1b"]) {
+				await this.run(`execute as ${all} run data merge entity @s {${nbt}}`);
+				await this.sync();
+			}
+		} else {
+			for (const nbt of ["Fire:200s", "Age:-24000,IsBaby:1b", "Age:0,IsBaby:0b", "NoAI:0b", "NoAI:1b,CustomNameVisible:0b"]) {
+				await this.run(`entitydata ${all} {${nbt}}`);
+				await this.sync();
+			}
+		}
+		await this.look("mobs-changed");
 		await this.run(`kill ${all}`);
 		await this.sync();
 		await this.run(`kill ${all}`);

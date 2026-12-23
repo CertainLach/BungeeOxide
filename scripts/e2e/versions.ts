@@ -14,3 +14,9 @@ export function registry(version: string, name: string): string[] {
 	if (!list) return [];
 	return [...list.matchAll(/^\t"?([a-z_][a-z0-9_:/]*)"?/gm)].map((m) => m[1].replace(/^minecraft:/, ""));
 }
+
+export function summoned(version: string, name: string): string {
+	const text = Deno.readTextFileSync(new URL(`${known(version)}.pds`, REGISTRIES));
+	const data = [...text.matchAll(/^registry\((?:entity_type|object), data: true\) => \(\n([\s\S]*?)^\);/gm)].map((m) => m[1]).join("");
+	return data.match(new RegExp(`^\\t${name}: \\(\\s*name: "([^"]+)"`, "m"))?.[1] ?? name;
+}
