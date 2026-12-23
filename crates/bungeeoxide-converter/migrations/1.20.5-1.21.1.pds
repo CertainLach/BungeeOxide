@@ -28,7 +28,7 @@ updated(SlotComponent) {
 		};
 	};
 	updated(food) {
-		added(usingConvertsTo, up: custom(tricky_food_remainder_1_21_1));
+		added(usingConvertsTo, up: v0);
 	};
 	updated(potion_contents) {
 		removed(customName, down: none);
@@ -85,11 +85,11 @@ namespace(play) {
 		};
 
 		updated(packet_profileless_chat) {
-			updated(type, up: custom(tricky_chat_type_1_21_1));
+			updated(type, up: (id: self));
 		};
 
 		updated(packet_player_chat) {
-			updated(type, up: custom(tricky_chat_type_1_21_1));
+			updated(type, up: (id: self));
 		};
 
 		updated(packet_set_projectile_power) {
@@ -110,10 +110,10 @@ namespace(play) {
 		updated(packet_entity_velocity, down: custom(tricky_entity_velocity_down_1_20_5));
 
 		updated(packet_game_state_change) {
-			converted(gameMode, down: custom(tricky_game_state_value_down_1_20_5));
+			converted(gameMode, down: match(./reason) { win_game => 1.0; _ => ./gameMode; });
 		};
 
-		updated(packet_open_window, up: custom(tricky_open_window_1_21_1), down: custom(tricky_open_window_down_1_20_5));
+		updated(packet_open_window, up: custom(tricky_open_window), down: custom(tricky_open_window));
 
 		updated(packet_craft_progress_bar) {
 			converted(value, up: custom(tricky_window_property_1_21_1), down: custom(tricky_window_property_down_1_20_5));

@@ -5,9 +5,9 @@ updated(EntityMetadataPaintingVariant) {
 
 updated(Particle) {
 	added(block_crumble, down: custom(tricky_block_crumble_down_1_21_1));
-	added(trail, down: custom(tricky_trail_down_1_21_1));
-	converted(dust, up: custom(tricky_dust_1_21_3), down: custom(tricky_dust_down_1_21_1));
-	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: custom(tricky_dust_transition_down_1_21_1));
+	added(trail, down: (entity_effect: ./color));
+	converted(dust, up: custom(tricky_dust_1_21_3), down: (red: f32be(u32be(./color) / 65536 % 256) / 255.0, green: f32be(u32be(./color) / 256 % 256) / 255.0, blue: f32be(u32be(./color) % 256) / 255.0, scale: ./scale));
+	converted(dust_color_transition, up: custom(tricky_dust_transition_1_21_3), down: (fromRed: f32be(u32be(./fromColor) / 65536 % 256) / 255.0, fromGreen: f32be(u32be(./fromColor) / 256 % 256) / 255.0, fromBlue: f32be(u32be(./fromColor) % 256) / 255.0, scale: ./scale, toRed: f32be(u32be(./toColor) / 65536 % 256) / 255.0, toGreen: f32be(u32be(./toColor) / 256 % 256) / 255.0, toBlue: f32be(u32be(./toColor) % 256) / 255.0));
 };
 
 updated(Slot) {
@@ -22,7 +22,7 @@ updated(SlotComponent) {
 	added(death_protection, down: drop);
 	added(enchantable, down: drop);
 	added(equippable, down: drop);
-	removed(fire_resistant, up: custom(tricky_fire_resistant_1_21_3));
+	removed(fire_resistant, up: (damage_resistant: "minecraft:is_fire"));
 	added(glider, down: drop);
 	added(item_model, down: drop);
 	added(repairable, down: drop);
@@ -135,7 +135,7 @@ namespace(play) {
 			converted(entity_teleport, up: custom(tricky_teleport_1_21_3), down: custom(tricky_teleport_down_1_21_1));
 			converted(explosion, up: custom(tricky_explosion_1_21_3), down: custom(tricky_explosion_down_1_21_1));
 			converted(craft_recipe_response, up: drop, down: drop);
-			converted(entity_destroy, up: custom(tricky_destroy_1_21_3), down: custom(tricky_destroy_down_1_21_1));
+			hooked(entity_destroy, up: custom(tricky_destroy), down: custom(tricky_destroy));
 			converted(map_chunk, up: custom(tricky_map_chunk_1_21_3));
 			converted(bundle_delimiter, up: custom(tricky_bundle_1_21_3));
 			converted(position, down: custom(tricky_position_down_1_21_1));
@@ -156,7 +156,7 @@ namespace(play) {
 			};
 			updated(data) {
 				updated(items) {
-					added(listPriority, up: custom(tricky_list_priority_1_21_3));
+					added(listPriority, up: (default: false));
 				};
 			};
 		};
@@ -190,11 +190,11 @@ namespace(play) {
 
 		updated(packet_update_time) {
 			added(tickDayTime, up: ./time >= 0);
-			converted(time, up: custom(tricky_day_time_1_21_3), down: custom(tricky_day_time_down_1_21_1));
+			converted(time, up: match(bool(./time < 0)) { true => 0 - ./time; false => ./time; }, down: match(./tickDayTime) { true => ./time; false => match(./time) { 0 => -1; $t => 0 - ./$t; }; });
 		};
 
 		updated(packet_entity_metadata) {
-			converted(entityId, up: custom(tricky_meta_entity_1_21_3), down: custom(tricky_meta_entity_down_1_21_1));
+			hooked(entityId, up: custom(tricky_meta_entity), down: custom(tricky_meta_entity));
 		};
 
 		updated(packet_spawn_entity) {
@@ -219,7 +219,7 @@ namespace(play) {
 			converted(entityId, up: custom(tricky_login_entity_1_21_3), down: custom(tricky_login_entity_down_1_21_1));
 		};
 
-		updated(packet_set_passengers, up: custom(tricky_passengers_1_21_3), down: custom(tricky_passengers_down_1_21_1));
+		updated(packet_set_passengers, up: custom(tricky_passengers), down: custom(tricky_passengers));
 	};
 };
 

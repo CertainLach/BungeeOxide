@@ -426,13 +426,6 @@ pub fn tricky_stored_enchantment_down_1_20_5(
 	enchantment_down(cx, src.id).ok_or(Error::Dropped)
 }
 
-pub fn tricky_food_remainder_1_21_1(
-	_src: &a::slot_component_food::Ty,
-	_cx: &mut Session,
-) -> Result<b::slot::Ty> {
-	Ok(b::slot::Ty::V0)
-}
-
 pub fn tricky_attribute_name_1_21_1(
 	src: &a::slot_component_attribute_modifiers_attributes_items::Ty,
 	_cx: &mut Session,
@@ -511,13 +504,6 @@ pub fn tricky_painting_down_1_20_5(p: Painting, cx: &mut Session) -> Result<Meta
 		}
 	};
 	Ok(MetaA::PaintingVariant(id))
-}
-
-pub fn tricky_chat_type_1_21_1(
-	id: i32,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_chat_types_holder::Ty> {
-	Ok(b::play_to_client_chat_types_holder::Ty::Id(id))
 }
 
 fn decoration(chat: b::play_to_client_chat_type::Ty) -> Decoration {
@@ -749,31 +735,13 @@ pub fn tricky_sound_down_1_20_5(holder: SoundHolder, _cx: &mut Session) -> Resul
 	Ok(sound(TO, FROM, holder))
 }
 
-pub fn tricky_game_state_value_down_1_20_5(
-	src: &b::play_to_client_packet_game_state_change::Ty,
-	_cx: &mut Session,
-) -> Result<f32> {
-	Ok(match src.reason {
-		b::play_to_client_packet_game_state_change_reason::Ty::WinGame => 1.0,
-		_ => src.game_mode,
-	})
-}
-
 #[derive(Default)]
 struct Menus(HashMap<i32, i32>);
 
-pub fn tricky_open_window_1_21_1(
+pub fn tricky_open_window(
 	p: a::play_to_client_packet_open_window::Ty,
 	cx: &mut Session,
 ) -> Result<b::play_to_client_packet_open_window::Ty> {
-	cx.state::<Menus>().0.insert(p.window_id, p.inventory_type);
-	Ok(p)
-}
-
-pub fn tricky_open_window_down_1_20_5(
-	p: b::play_to_client_packet_open_window::Ty,
-	cx: &mut Session,
-) -> Result<a::play_to_client_packet_open_window::Ty> {
 	cx.state::<Menus>().0.insert(p.window_id, p.inventory_type);
 	Ok(p)
 }

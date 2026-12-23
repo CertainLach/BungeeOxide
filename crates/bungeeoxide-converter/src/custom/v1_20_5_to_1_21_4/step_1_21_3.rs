@@ -416,10 +416,6 @@ stashing! {
 	tricky_trade_item2_down_1_21_1: play_to_client_packet_trade_list_trades_items_input_item2_items;
 }
 
-pub fn tricky_fire_resistant_1_21_3(_: (), _cx: &mut Session) -> Result<ComponentB> {
-	Ok(ComponentB::DamageResistant("minecraft:is_fire".to_owned()))
-}
-
 pub fn tricky_damage_resistant_down_1_21_1(types: String, _cx: &mut Session) -> Result<ComponentA> {
 	match strip(&types) {
 		"is_fire" => Ok(ComponentA::FireResistant),
@@ -611,16 +607,6 @@ pub fn tricky_dust_1_21_3(p: a::particle_dust::Ty, _cx: &mut Session) -> Result<
 	}))
 }
 
-pub fn tricky_dust_down_1_21_1(p: b::particle_dust::Ty, _cx: &mut Session) -> Result<ParticleA> {
-	let (red, green, blue) = rgb(p.color);
-	Ok(ParticleA::Dust(a::particle_dust::Ty {
-		red,
-		green,
-		blue,
-		scale: p.scale,
-	}))
-}
-
 pub fn tricky_dust_transition_1_21_3(
 	p: a::particle_dust_color_transition::Ty,
 	_cx: &mut Session,
@@ -634,47 +620,18 @@ pub fn tricky_dust_transition_1_21_3(
 	))
 }
 
-pub fn tricky_dust_transition_down_1_21_1(
-	p: b::particle_dust_color_transition::Ty,
-	_cx: &mut Session,
-) -> Result<ParticleA> {
-	let (from_red, from_green, from_blue) = rgb(p.from_color);
-	let (to_red, to_green, to_blue) = rgb(p.to_color);
-	Ok(ParticleA::DustColorTransition(
-		a::particle_dust_color_transition::Ty {
-			from_red,
-			from_green,
-			from_blue,
-			scale: p.scale,
-			to_red,
-			to_green,
-			to_blue,
-		},
-	))
-}
-
-pub fn tricky_trail_down_1_21_1(p: b::particle_trail::Ty, _cx: &mut Session) -> Result<ParticleA> {
-	Ok(ParticleA::EntityEffect(p.color))
-}
-
 pub fn tricky_block_crumble_down_1_21_1(state: BlockState, _cx: &mut Session) -> Result<ParticleA> {
 	Ok(ParticleA::Block(BlockState(state_down(state.0))))
 }
 
-pub fn tricky_meta_entity_1_21_3(
-	src: &a::play_to_client_packet_entity_metadata::Ty,
+pub fn tricky_meta_entity(
+	entity: &mut i32,
+	from: Version,
+	_to: Version,
 	cx: &mut Session,
-) -> Result<i32> {
-	metadata_of(cx, FROM, src.entity_id);
-	Ok(src.entity_id)
-}
-
-pub fn tricky_meta_entity_down_1_21_1(
-	src: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	metadata_of(cx, TO, src.entity_id);
-	Ok(src.entity_id)
+) -> Result<()> {
+	metadata_of(cx, from, *entity);
+	Ok(())
 }
 
 fn boat(ty: &str) -> bool {
@@ -892,31 +849,6 @@ pub fn tricky_cooldown_item_down_1_21_1(
 		.id_of(TO, &src.cooldown_group)
 		.map(|id| ItemId(item_down(id)))
 		.ok_or(Error::Dropped)
-}
-
-pub fn tricky_day_time_1_21_3(
-	src: &a::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(src.time.wrapping_abs())
-}
-
-pub fn tricky_day_time_down_1_21_1(
-	src: &b::play_to_client_packet_update_time::Ty,
-	_cx: &mut Session,
-) -> Result<i64> {
-	Ok(match (src.tick_day_time, src.time) {
-		(true, t) => t,
-		(false, 0) => -1,
-		(false, t) => -t,
-	})
-}
-
-pub fn tricky_list_priority_1_21_3(
-	_src: &a::play_to_client_packet_player_info_data_items::Ty,
-	_cx: &mut Session,
-) -> Result<b::play_to_client_packet_player_info_data_items_list_priority::Ty> {
-	Ok(b::play_to_client_packet_player_info_data_items_list_priority::Ty::Default(false))
 }
 
 #[derive(Default)]
@@ -1796,18 +1728,10 @@ fn passengers(cx: &mut Session, vehicle: i32, riders: &[i32]) {
 	}
 }
 
-pub fn tricky_passengers_1_21_3(
+pub fn tricky_passengers(
 	p: a::play_to_client_packet_set_passengers::Ty,
 	cx: &mut Session,
 ) -> Result<b::play_to_client_packet_set_passengers::Ty> {
-	passengers(cx, p.entity_id, &p.passengers);
-	Ok(p)
-}
-
-pub fn tricky_passengers_down_1_21_1(
-	p: b::play_to_client_packet_set_passengers::Ty,
-	cx: &mut Session,
-) -> Result<a::play_to_client_packet_set_passengers::Ty> {
 	passengers(cx, p.entity_id, &p.passengers);
 	Ok(p)
 }
@@ -1819,14 +1743,14 @@ fn destroyed(cx: &mut Session, ids: &[i32]) {
 	}
 }
 
-pub fn tricky_destroy_1_21_3(p: Vec<i32>, cx: &mut Session) -> Result<Vec<ClientB>> {
-	destroyed(cx, &p);
-	Ok(vec![ClientB::EntityDestroy(p)])
-}
-
-pub fn tricky_destroy_down_1_21_1(p: Vec<i32>, cx: &mut Session) -> Result<Vec<ClientA>> {
-	destroyed(cx, &p);
-	Ok(vec![ClientA::EntityDestroy(p)])
+pub fn tricky_destroy(
+	ids: &mut Vec<i32>,
+	_from: Version,
+	_to: Version,
+	cx: &mut Session,
+) -> Result<()> {
+	destroyed(cx, ids);
+	Ok(())
 }
 
 fn moved(

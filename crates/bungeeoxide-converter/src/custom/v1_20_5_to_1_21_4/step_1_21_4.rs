@@ -320,17 +320,6 @@ pub fn tricky_play_tags_down_1_21_3(
 	Ok(vec![ClientB::Tags(p)])
 }
 
-pub fn tricky_custom_model_data_up_1_21_4(v: i32, _cx: &mut Session) -> Result<ComponentC> {
-	Ok(ComponentC::CustomModelData(Box::new(
-		c::slot_component_custom_model_data::Ty {
-			floats: vec![v as f32],
-			flags: vec![],
-			strings: vec![],
-			colors: vec![],
-		},
-	)))
-}
-
 pub fn tricky_custom_model_data_down_1_21_3(
 	v: c::slot_component_custom_model_data::Ty,
 	_cx: &mut Session,
@@ -505,22 +494,6 @@ pub fn tricky_requirements_down_1_21_3(
 		.map(|r| r.into_iter().map(items_down).collect()))
 }
 
-pub fn tricky_meta_entity_up_1_21_4(
-	src: &b::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	metadata_of(cx, FROM, src.entity_id);
-	Ok(src.entity_id)
-}
-
-pub fn tricky_meta_entity_down_1_21_3(
-	src: &c::play_to_client_packet_entity_metadata::Ty,
-	cx: &mut Session,
-) -> Result<i32> {
-	metadata_of(cx, TO, src.entity_id);
-	Ok(src.entity_id)
-}
-
 pub fn tricky_meta_key_up_1_21_4(
 	src: &b::entity_metadata_entry::Ty,
 	cx: &mut Session,
@@ -630,13 +603,6 @@ pub fn tricky_sound_up_1_21_4(holder: SoundHolder, _cx: &mut Session) -> Result<
 
 pub fn tricky_sound_down_1_21_3(holder: SoundHolder, _cx: &mut Session) -> Result<SoundHolder> {
 	Ok(sound(TO, FROM, holder))
-}
-
-pub fn tricky_show_hat_up_1_21_4(
-	_src: &b::play_to_client_packet_player_info_data_items::Ty,
-	_cx: &mut Session,
-) -> Result<c::play_to_client_packet_player_info_data_items_show_hat::Ty> {
-	Ok(c::play_to_client_packet_player_info_data_items_show_hat::Ty::Default(false))
 }
 
 pub fn tricky_window_items_up_1_21_4(
