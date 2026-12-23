@@ -13,7 +13,7 @@ pub struct PacketTradeListTradesValueInputItem1 {
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+	::bungeeoxide_minecraft_v1_20_5::component_count::serialize_bytes(
 		&super::super::super::slot_component_array_sized::virtual_size(&_0.components),
 		output,
 	)?;
@@ -25,7 +25,8 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	input.expect(3)?;
 	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
 	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_addedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_addedComponentCount =
+		::bungeeoxide_minecraft_v1_20_5::component_count::deserialize_bytes(input)?;
 	let f_components = super::super::super::slot_component_array_sized::deserialize_bytes(
 		input,
 		super::super::super::slot_component_array_sized::Args {
@@ -46,7 +47,7 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		+ ::bungeeoxide_minecraft_v1_20_5::component_count::size_of_bytes(
 			&super::super::super::slot_component_array_sized::virtual_size(&_0.components),
 		)
 		+ super::super::super::slot_component_array_sized::size_of_bytes(&_0.components)

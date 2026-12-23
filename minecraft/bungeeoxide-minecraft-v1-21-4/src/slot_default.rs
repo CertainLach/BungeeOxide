@@ -13,11 +13,11 @@ pub struct SlotDefault {
 
 pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+	::bungeeoxide_minecraft_v1_20_5::component_count::serialize_bytes(
 		&super::slot_component_array_sized::virtual_size(&_0.components),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(
+	::bungeeoxide_minecraft_v1_20_5::component_count::serialize_bytes(
 		&::bungeeoxide_minecraft_v1_21_3::slot_component_type_array_sized::virtual_size(&_0.remove_components),
 		output,
 	)?;
@@ -32,8 +32,10 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
 	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
-	let f_addedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_removedComponentCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let f_addedComponentCount =
+		::bungeeoxide_minecraft_v1_20_5::component_count::deserialize_bytes(input)?;
+	let f_removedComponentCount =
+		::bungeeoxide_minecraft_v1_20_5::component_count::deserialize_bytes(input)?;
 	let f_components = super::slot_component_array_sized::deserialize_bytes(
 		input,
 		super::slot_component_array_sized::Args {
@@ -63,10 +65,10 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 
 pub fn size_of_bytes(_0: &Ty) -> usize {
 	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		+ ::bungeeoxide_minecraft_v1_20_5::component_count::size_of_bytes(
 			&super::slot_component_array_sized::virtual_size(&_0.components),
 		)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		+ ::bungeeoxide_minecraft_v1_20_5::component_count::size_of_bytes(
 			&::bungeeoxide_minecraft_v1_21_3::slot_component_type_array_sized::virtual_size(&_0.remove_components),
 		)
 		+ super::slot_component_array_sized::size_of_bytes(&_0.components)

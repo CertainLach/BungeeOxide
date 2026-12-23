@@ -259,6 +259,7 @@ pub use self::command_node_extra_node_data_v2_suggestion_type::CommandNodeExtraN
 pub use self::command_node_extra_node_data_v2_suggestion_type_v1::CommandNodeExtraNodeDataV2SuggestionTypeV1;
 pub use self::command_node_flags::CommandNodeFlags;
 pub use self::command_node_redirect_node::CommandNodeRedirectNode;
+pub use self::component_count::Ty as ComponentCount;
 pub use self::container_id::Ty as ContainerId;
 pub use self::context_provider_holder::Ty as ContextProviderHolder;
 pub use self::damage_type_data::Ty as DamageTypeData;
@@ -488,6 +489,7 @@ pub use ::bungeeoxide_minecraft_v1_20_2::chunk_block_entity;
 pub use ::bungeeoxide_minecraft_v1_20_5::attribute_id;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern;
 pub use ::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer;
+pub use ::bungeeoxide_minecraft_v1_20_5::component_count;
 pub use ::bungeeoxide_minecraft_v1_20_5::entity_metadata_painting_variant;
 pub use ::bungeeoxide_minecraft_v1_20_5::id_set;
 pub use ::bungeeoxide_minecraft_v1_20_5::item_block_property;

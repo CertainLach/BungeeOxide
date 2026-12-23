@@ -63,6 +63,7 @@ pub mod command_node_extra_node_data_v2_properties_minecraft_score_holder;
 pub mod command_node_extra_node_data_v2_suggestion_type;
 pub mod command_node_flags;
 pub mod command_node_redirect_node;
+pub mod component_count;
 pub mod configuration;
 pub mod entity_metadata;
 pub mod entity_metadata_entry;
@@ -215,6 +216,7 @@ pub use self::command_node_extra_node_data_v2_properties_minecraft_score_holder:
 pub use self::command_node_extra_node_data_v2_suggestion_type::CommandNodeExtraNodeDataV2SuggestionType;
 pub use self::command_node_flags::CommandNodeFlags;
 pub use self::command_node_redirect_node::CommandNodeRedirectNode;
+pub use self::component_count::Ty as ComponentCount;
 pub use self::effect_id::Ty as EffectId;
 pub use self::entity_metadata::Ty as EntityMetadata;
 pub use self::entity_metadata_entry::EntityMetadataEntry;

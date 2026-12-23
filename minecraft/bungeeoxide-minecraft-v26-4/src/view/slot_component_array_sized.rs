@@ -3,12 +3,12 @@
 use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub struct Args<'a> {
-	pub count: &'a ::bungeeoxide_minecraft_root::Varint,
+	pub count: &'a ::bungeeoxide_minecraft_v1_20_5::ComponentCount,
 }
 
 pub type Ty<'i> = Vec<super::SlotComponent<'i>>;
 
-pub fn check_count<'i>(_0: &Ty<'i>, count: &::bungeeoxide_minecraft_root::Varint) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn check_count<'i>(_0: &Ty<'i>, count: &::bungeeoxide_minecraft_v1_20_5::ComponentCount) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	if usize::try_from(*count).ok() != Some(_0.len()) {
 		return Err(::bungeeoxide_minecraft_root::LengthMismatch {}.into());
 	}

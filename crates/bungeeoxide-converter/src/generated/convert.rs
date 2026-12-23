@@ -29703,6 +29703,7 @@ pub mod v1_20_5 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_extra_node_data_v2_suggestion_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_flags;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_redirect_node;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet as configuration_to_client_packet;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
@@ -30135,6 +30136,7 @@ pub mod v1_21_1 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_extra_node_data_v2_suggestion_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_flags;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_redirect_node;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -30574,6 +30576,7 @@ pub mod v1_21_3 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_extra_node_data_v2_suggestion_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_flags;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_redirect_node;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -31059,6 +31062,7 @@ pub mod v1_21_4 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_extra_node_data_v2_suggestion_type;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_flags;
 	pub use ::bungeeoxide_minecraft::v1_20_5::command_node_redirect_node;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -31506,6 +31510,7 @@ pub mod v1_21_5 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -32017,6 +32022,7 @@ pub mod v1_21_6 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -32557,6 +32563,7 @@ pub mod v1_21_8 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -33092,6 +33099,7 @@ pub mod v1_21_9 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -33686,6 +33694,7 @@ pub mod v1_21_11 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -34288,6 +34297,7 @@ pub mod v26_1 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -34900,6 +34910,7 @@ pub mod v26_2 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -35513,6 +35524,7 @@ pub mod v26_3 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -36145,6 +36157,7 @@ pub mod v26_4 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;
@@ -36790,6 +36803,7 @@ pub mod v26_4_1 {
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_array_inline_varint as slot_component_banner_patterns;
 	pub use ::bungeeoxide_minecraft::v1_20_5::banner_pattern_layer_pattern;
+	pub use ::bungeeoxide_minecraft::v1_20_5::component_count;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data as configuration_to_client_packet_registry_data;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value as configuration_to_client_packet_registry_data_entries_items;
 	pub use ::bungeeoxide_minecraft::v1_20_5::configuration::to_client::packet_registry_data_entries_value_array_inline_varint as configuration_to_client_packet_registry_data_entries;

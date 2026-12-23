@@ -201,3 +201,16 @@ field("play::toClient::packet_map_chunk/chunkData", from: "1.15", until: "1.17.1
 field("play::toClient::packet_map_chunk/chunkData", from: "1.18", until: "1.19.4") => chunkSections(Count: varint, padded: true) => ChunkSection;
 field("play::toClient::packet_map_chunk/chunkData", from: "1.20") => chunkSections(Count: varint, padded: false) => ChunkSection;
 field("play::toClient::packet_chunk_biomes/items/data", from: "1.19.4") => chunkSections(Count: varint, padded: false) => ChunkBiomes;
+
+def(ComponentCount) => assert(assertion: ./$value <= 256) => varint;
+
+type(ComponentCount, from: "1.20.5") => [
+	"Slot/default/addedComponentCount",
+	"Slot/default/removedComponentCount",
+	"UntrustedSlot/ANON/default/addedComponentCount",
+	"UntrustedSlot/ANON/default/removedComponentCount",
+	"ItemStackTemplate/addedComponentCount",
+	"ItemStackTemplate/removedComponentCount",
+	"play::toClient::packet_trade_list/trades/items/inputItem1/addedComponentCount",
+	"play::toClient::packet_trade_list/trades/items/inputItem2/value/addedComponentCount",
+];

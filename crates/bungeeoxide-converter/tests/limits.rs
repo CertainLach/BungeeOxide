@@ -365,3 +365,27 @@ fn maps_have_a_color_for_every_pixel() {
 	assert_eq!(map(128 * 128).unwrap().len(), 2 + 128);
 	assert!(map(128 * 128 - 1).is_err());
 }
+
+#[test]
+fn slots_have_no_more_components_than_there_are_types() {
+	let slot = |components: usize| {
+		let item = v1_21_5::slot_default::Ty {
+			item_id: v1_21_5::item_id::ItemId(1),
+			components: vec![v1_21_5::slot_component::Ty::Unbreakable; components],
+			remove_components: vec![],
+		};
+		let slot = v1_21_5::play_to_client_packet_set_slot::Ty {
+			window_id: 0,
+			state_id: 0,
+			slot: 36,
+			item: v1_21_5::slot::Ty::Default(1, item),
+		};
+		Packet::from(v1_21_5::play_to_client_packet::Ty::SetSlot(slot)).encode()
+	};
+	let mut data = slot(256).unwrap();
+	assert!(Packet::decode(Root::PlayToClient, Version::V1_21_5, &data).is_ok());
+	assert!(slot(257).is_err());
+	let count = data.windows(2).position(|w| w == [0x80, 2]).unwrap();
+	data[count] = 0x81;
+	assert!(Packet::decode(Root::PlayToClient, Version::V1_21_5, &data).is_err());
+}

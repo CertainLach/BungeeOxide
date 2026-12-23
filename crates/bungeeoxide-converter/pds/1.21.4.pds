@@ -37,6 +37,10 @@ import(
 	union,
 );
 
+import("specializer:generic", assert);
+
+def(ComponentCount) => assert(assertion: ./$value <= 256) => varint;
+
 def(ItemId) {
 	derive(Copy, Eq, Hash);
 
@@ -598,9 +602,11 @@ def(Slot) => union(Tag: varint) {
 	default => container {
 		field(itemId) => ItemId;
 
-		virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
+		virtual_field(addedComponentCount, value: ComponentCount(varint(./components/@size)))
+		=> ComponentCount;
 
-		virtual_field(removedComponentCount, value: varint(./removeComponents/@size)) => varint;
+		virtual_field(removedComponentCount, value: ComponentCount(varint(./removeComponents/@size)))
+		=> ComponentCount;
 
 		field(components) => array(count: ../addedComponentCount) => SlotComponent;
 
@@ -3627,7 +3633,11 @@ namespace(play) {
 
 					field(itemCount) => varint;
 
-					virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
+					virtual_field(
+						addedComponentCount,
+						value: ComponentCount(varint(./components/@size)),
+					)
+					=> ComponentCount;
 
 					field(components) => array(count: ../addedComponentCount) => SlotComponent;
 				};
@@ -3639,7 +3649,11 @@ namespace(play) {
 
 					field(itemCount) => varint;
 
-					virtual_field(addedComponentCount, value: varint(./components/@size)) => varint;
+					virtual_field(
+						addedComponentCount,
+						value: ComponentCount(varint(./components/@size)),
+					)
+					=> ComponentCount;
 
 					field(components) => array(count: ../addedComponentCount) => SlotComponent;
 				};
