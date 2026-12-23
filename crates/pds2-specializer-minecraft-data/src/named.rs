@@ -73,6 +73,12 @@ struct Named {
 	paths: Vec<Pattern>,
 }
 
+struct Payload {
+	value: Value,
+	range: Range,
+	unions: Vec<Pattern>,
+}
+
 enum Source {
 	Tag(Option<String>),
 	Field(Ident),
@@ -90,6 +96,7 @@ struct Join {
 pub struct NamedTypes {
 	named: Vec<Named>,
 	joins: Vec<Join>,
+	payloads: Vec<Payload>,
 	structs: Vec<Statement>,
 	imports: Vec<Statement>,
 }
@@ -199,6 +206,7 @@ impl NamedTypes {
 		let mut out = Self {
 			named: Vec::new(),
 			joins: Vec::new(),
+			payloads: Vec::new(),
 			structs: Vec::new(),
 			imports: Vec::new(),
 		};
@@ -212,6 +220,18 @@ impl NamedTypes {
 				continue;
 			}
 			let (_, head, values) = s.pop_item()?;
+			if head.head_name() == Some("default") {
+				let [value] = head.args.positional() else {
+					bail!("expected `default(payload) => [\"path\", ...];`");
+				};
+				known_args(&head.args, &["from", "until"])?;
+				out.payloads.push(Payload {
+					value: value.clone(),
+					range: Range::parse(&head.args)?,
+					unions: paths(&Ident::new("default"), &values)?,
+				});
+				continue;
+			}
 			let name: Ident = head.args.arg(0, "type name")?;
 			let range = Range::parse(&head.args).with_context(|| format!("{name:?}"))?;
 			match head.head_name() {
@@ -246,7 +266,7 @@ impl NamedTypes {
 					});
 				}
 				_ => bail!(
-					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];` or a `def`"
+					"expected `type(Name) => [\"path\", ...];`, `join(Name, as: field) => [...];`, `default(payload) => [\"path\", ...];` or a `def`"
 				),
 			}
 		}
@@ -299,8 +319,10 @@ impl NamedTypes {
 			.iter()
 			.flat_map(|n| n.paths.iter().map(|p| (&n.name, p)))
 			.chain(joined)
+			.map(|(name, p)| (name.as_str(), p))
+			.chain(self.payloads.iter().flat_map(|d| d.unions.iter().map(|p| ("default", p))))
 			.filter(|(_, p)| !p.used.get())
-			.map(|(name, p)| format!("{}: {}", name.as_str(), p.text))
+			.map(|(name, p)| format!("{name}: {}", p.text))
 	}
 
 	pub fn apply(&self, version: &str, schema: &mut Block) -> Result<()> {
@@ -561,6 +583,11 @@ impl NamedTypes {
 	) -> Result<()> {
 		visit(block, namespace, path, &mut |s, path| {
 			let last = s.items.last_mut().expect("visited statements have a type");
+			for payload in self.payloads.iter().filter(|p| p.range.holds(version)) {
+				if payload.unions.iter().filter(|p| p.matches(path)).count() > 0 {
+					fill(last, &payload.value).with_context(|| path.join("/"))?;
+				}
+			}
 			self.name(version, last, path, encodings)
 		})
 	}
@@ -610,6 +637,24 @@ impl NamedTypes {
 		*value = Value::new_simple_item(name.clone());
 		Ok(())
 	}
+}
+
+fn fill(union: &mut Value, payload: &Value) -> Result<()> {
+	let Value::Item(union) = union else {
+		bail!("not a union");
+	};
+	let default = union
+		.block
+		.statements
+		.iter_mut()
+		.find(|s| s.head().and_then(Item::head_name) == Some("default"))
+		.context("no `default` arm")?;
+	match &default.items[1..] {
+		[] => default.items.push(payload.clone()),
+		[own] if format!("{own:?}") == format!("{payload:?}") => {}
+		_ => bail!("the `default` arm has another payload"),
+	}
+	Ok(())
 }
 
 type Visitor<'v> = dyn FnMut(&mut Statement, &[String]) -> Result<()> + 'v;
@@ -767,6 +812,30 @@ type(ItemId) => [
 		let other = types("def(GridSize) => assert(assertion: ./$value <= 10) => u8;");
 		let e = apply(&other, schema).unwrap_err();
 		assert!(e.to_string().contains("not over varint"), "{e}");
+	}
+
+	#[test]
+	fn a_default_arm_gets_a_payload() {
+		let types = NamedTypes::parse(
+			"default(extension(type: varint(../$tag)), from: \"1.9\") => [\"item\", \"entry/value\"];",
+		)
+		.unwrap();
+		let apply = |version: &str, text: &str| {
+			let mut schema = ast::parse(text).unwrap();
+			types.apply(version, &mut schema).map(|()| ast::format(&schema))
+		};
+		let old = "def(item) { argument(tag) => u8; } => union(tag: $tag) { variant(a, match: 0) => u8; default; };";
+		let filled = apply("1.9", old).unwrap();
+		insta::assert_snapshot!(filled);
+		assert_eq!(apply("1.9", &filled).unwrap(), filled);
+		assert!(!apply("1.8", old).unwrap().contains("extension"));
+		assert_eq!(types.unused().collect::<Vec<_>>(), ["default: entry/value"]);
+		let new = "def(entry) => container { field(value) => union(Tag: u8) { variant(a, match: 0); default; }; };";
+		assert!(apply("1.20.5", new).unwrap().contains("default => extension("));
+		let error = |text: &str| format!("{:#}", apply("1.9", text).unwrap_err());
+		assert!(error(&old.replace("default;", "")).contains("no `default` arm"));
+		assert!(error(&old.replace("default;", "default => u8;")).contains("another payload"));
+		assert!(error("def(item) => u8;").contains("no `default` arm"));
 	}
 
 	#[test]
