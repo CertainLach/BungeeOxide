@@ -23,6 +23,12 @@ mod s26_4;
 mod s26_4_1;
 mod s26_4_commands;
 
+pub(super) fn forget(cx: &mut crate::Session, id: i32) {
+	world::world(cx).entities.remove(&id);
+	s1_21_5::forget(cx, id);
+	s26_4::forget(cx, id);
+}
+
 pub use s1_21_5::*;
 pub use s1_21_6::*;
 pub use s1_21_8::*;

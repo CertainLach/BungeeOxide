@@ -73,6 +73,13 @@ fn state(cx: &mut Session) -> &mut State {
 	cx.state::<State>()
 }
 
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	let st = state(cx);
+	st.kinds.remove(&id);
+	st.stand_ins.remove(&id);
+	st.pending.remove(&id);
+}
+
 fn older(item: LegacyItem, to: Version) -> LegacyItem {
 	let (id, damage) = registry::older_item(to, item.id, item.damage);
 	LegacyItem { id, damage }

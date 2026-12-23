@@ -170,6 +170,12 @@ fn world(cx: &mut Session) -> &mut World {
 	cx.state::<World>()
 }
 
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	let w = world(cx);
+	w.entities.remove(&id);
+	w.paintings.remove(&id);
+}
+
 pub fn caves_known_sections(cx: &Session) -> Option<usize> {
 	cx.peek::<World>()?.known_sections()
 }

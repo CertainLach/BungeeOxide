@@ -336,17 +336,26 @@ fn carry<A: TryFrom<Packet, Error = Error>, T>(
 
 #[derive(Default)]
 struct Tracker {
-	types: HashMap<(Version, i32), &'static str>,
+	types: HashMap<i32, Vec<(Version, &'static str)>>,
 	entity: HashMap<Version, i32>,
 	key: HashMap<Version, u8>,
 }
 
+impl Tracker {
+	fn kind(&self, version: Version, entity: i32) -> Option<&'static str> {
+		let types = self.types.get(&entity)?;
+		types.iter().find(|(v, _)| *v == version).map(|(_, ty)| *ty)
+	}
+}
+
 fn spawned(cx: &mut Session, version: Version, entity: i32, ty: Option<&'static str>) {
-	let t = cx.state::<Tracker>();
-	match ty {
-		Some(ty) => t.types.insert((version, entity), ty),
-		None => t.types.remove(&(version, entity)),
-	};
+	let types = cx.state::<Tracker>().types.entry(entity).or_default();
+	types.retain(|(v, _)| *v != version);
+	types.extend(ty.map(|ty| (version, ty)));
+}
+
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	cx.state::<Tracker>().types.remove(&id);
 }
 
 fn spawn_data(
@@ -377,15 +386,12 @@ fn metadata_key(cx: &mut Session, version: Version, key: u8) -> Option<&'static 
 	let t = cx.state::<Tracker>();
 	t.key.insert(version, key);
 	let entity = *t.entity.get(&version)?;
-	t.types.get(&(version, entity)).copied()
+	t.kind(version, entity)
 }
 
 fn current_entry(cx: &mut Session, version: Version) -> (Option<&'static str>, u8) {
 	let t = cx.state::<Tracker>();
-	let ty = t
-		.entity
-		.get(&version)
-		.and_then(|e| t.types.get(&(version, *e)).copied());
+	let ty = t.entity.get(&version).and_then(|e| t.kind(version, *e));
 	(ty, t.key.get(&version).copied().unwrap_or(u8::MAX))
 }
 

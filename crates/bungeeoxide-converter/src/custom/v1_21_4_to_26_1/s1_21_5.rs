@@ -1532,6 +1532,10 @@ fn value_down(
 #[derive(Default)]
 struct Horses(HashMap<i32, (i8, bool)>);
 
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	cx.state::<Horses>().0.remove(&id);
+}
+
 fn entry(key: u8, value: a::entity_metadata_entry_value::Ty) -> a::entity_metadata_entry::Ty {
 	a::entity_metadata_entry::Ty { key, value }
 }

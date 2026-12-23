@@ -77,6 +77,14 @@ impl Session {
 		Some(vehicle)
 	}
 
+	pub(crate) fn forget(&mut self, entity: i32) {
+		self.kinds.remove(&entity);
+		self.dismount(entity);
+		for passenger in self.passengers.remove(&entity).unwrap_or_default() {
+			self.vehicles.remove(&passenger);
+		}
+	}
+
 	pub fn state<T: Default + Send + 'static>(&mut self) -> &mut T {
 		self.states
 			.entry(TypeId::of::<T>())

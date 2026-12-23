@@ -27,6 +27,12 @@ mod step_1_20_3;
 mod step_1_20_5;
 mod text;
 
+pub(super) fn forget(cx: &mut crate::Session, id: i32) {
+	let s = common::state(cx);
+	s.entities.remove(&id);
+	s.displays.remove(&id);
+}
+
 pub use hover::{trails_text_1_20_3_to_1_20_5, trails_text_1_20_5_to_1_20_3};
 pub use step_1_20::*;
 pub use step_1_20_2::*;

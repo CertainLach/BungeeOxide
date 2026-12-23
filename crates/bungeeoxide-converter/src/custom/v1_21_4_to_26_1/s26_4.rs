@@ -549,6 +549,10 @@ struct Heads {
 	yaw: HashMap<i32, i8>,
 }
 
+pub(super) fn forget(cx: &mut Session, id: i32) {
+	cx.state::<Heads>().yaw.remove(&id);
+}
+
 fn unpack_degrees(v: i8) -> f32 {
 	v as f32 * 360.0 / 256.0
 }

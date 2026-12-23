@@ -1,6 +1,7 @@
 mod chat_types;
 mod chunks;
 pub(crate) mod copies;
+mod entities;
 mod flattening;
 pub mod ids;
 mod json;
@@ -54,6 +55,7 @@ pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32
 	}
 }
 
+pub(crate) use entities::forget_destroyed;
 pub use flattening::*;
 pub use localize::{localize, localize_nbt, localize_status};
 pub use prenetty::*;
