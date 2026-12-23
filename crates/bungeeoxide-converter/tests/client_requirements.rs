@@ -1,6 +1,7 @@
 use bungeeoxide_converter::generated::convert::{
-	Root, Version, convert, v1_0_1, v1_7, v1_8, v1_9, v1_10, v1_11, v1_12, v1_12_2, v1_15_2, v1_16,
-	v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2, v26_3,
+	Root, Version, convert, v1_0_1, v1_7, v1_8, v1_9, v1_10, v1_11, v1_12, v1_12_2, v1_14, v1_15_2,
+	v1_16, v1_16_1, v1_16_2, v1_18, v1_18_2, v1_19_3, v1_20_3, v1_20_5, v1_21_1, v1_21_3, v26_2,
+	v26_3,
 };
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Session, registry};
@@ -232,6 +233,37 @@ fn a_new_world_of_1_8_is_followed_by_its_spawn_position() {
 		matches!(&out[..], [P9::Respawn(_), P9::SpawnPosition(p)] if (p.x, p.y, p.z) == (5, 70, -6)),
 		"{out:?}"
 	);
+}
+
+#[test]
+fn clients_get_no_attributes_newer_than_themselves() {
+	macro_rules! keys {
+		($from:ident $fv:ident => $to:ident $tv:ident) => {{
+			use $from::play_to_client_packet_entity_update_attributes as attributes;
+			let property = |key: &str| $from::play_to_client_packet_entity_update_attributes_properties_items::Ty {
+				key: key.to_owned(),
+				value: 1.0,
+				modifiers: vec![],
+			};
+			let update =
+				$from::play_to_client_packet::Ty::EntityUpdateAttributes(attributes::Ty {
+					entity_id: 5,
+					properties: ["generic.flyingSpeed", "generic.attackKnockback", "generic.armor"]
+						.map(property)
+						.to_vec(),
+				});
+			let out = run!(PlayToClient, $from $fv => $to $tv, play_to_client_packet, update, &mut Session::new());
+			let [$to::play_to_client_packet::Ty::EntityUpdateAttributes(p)] = out.as_slice() else {
+				panic!("{out:?}")
+			};
+			p.properties.iter().map(|p| p.key.clone()).collect::<Vec<_>>()
+		}};
+	}
+	assert_eq!(
+		keys!(v1_14 V1_14 => v1_12_2 V1_12_2),
+		["generic.flyingSpeed", "generic.armor"]
+	);
+	assert_eq!(keys!(v1_14 V1_14 => v1_11 V1_11), ["generic.armor"]);
 }
 
 fn registry_id(version: Version, name: &str) -> i32 {

@@ -70,6 +70,10 @@ namespace(play) {
 			hooked(nbtData, down: custom(legacy_signs_1_11));
 		};
 
+		updated(packet_entity_update_attributes) {
+			converted(properties, down: for(./properties) { $p => match(./$p/key) { "generic.flyingSpeed" => drop; _ => ./$p; }; });
+		};
+
 		updated(packet_map_chunk) {
 			hooked(blockEntities, down: custom(legacy_signs_1_11));
 		};
