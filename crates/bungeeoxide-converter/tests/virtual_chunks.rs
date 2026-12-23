@@ -5,9 +5,10 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
 use bungeeoxide_converter::custom::chunks::{
-	Biomes, BlockEntity, Column, Light, Nibbles, Packet, Section, decode, encode_chunk,
+	Biomes, BlockEntity, ChunkPacket, Column, Light, Nibbles, Section, decode, encode_chunk,
 };
-use bungeeoxide_converter::generated::convert::{Root, convert, step};
+use bungeeoxide_converter::generated::convert::{Root, convert};
+use bungeeoxide_converter::step;
 use bungeeoxide_converter::{Session, version_range};
 
 const ROOT: Root = Root::PlayToClient;
@@ -102,12 +103,12 @@ fn normal_column(mut c: Column) -> Column {
 
 fn normalize(version: Version, data: &[u8]) -> Norm {
 	match decode(version, data) {
-		Ok(Some(Packet::Chunk(c))) => Norm::Chunk(Box::new(normal_column(c))),
-		Ok(Some(Packet::Bulk(c, sky))) => {
+		Ok(Some(ChunkPacket::Chunk(c))) => Norm::Chunk(Box::new(normal_column(c))),
+		Ok(Some(ChunkPacket::Bulk(c, sky))) => {
 			Norm::Bulk(c.into_iter().map(normal_column).collect(), sky)
 		}
-		Ok(Some(Packet::Light(x, z, l))) => Norm::Light(x, z, l),
-		Ok(Some(Packet::Unload(x, z))) => Norm::Unload(x, z),
+		Ok(Some(ChunkPacket::Light(x, z, l))) => Norm::Light(x, z, l),
+		Ok(Some(ChunkPacket::Unload(x, z))) => Norm::Unload(x, z),
 		Ok(None) => Norm::Other(data.to_vec()),
 		Err(e) => {
 			Norm::Other(format!("undecodable {} packet ({e}): {data:?}", version).into_bytes())
@@ -367,7 +368,7 @@ fn recorded_traffic_reaches_1_8() {
 	let mut columns = 0;
 	for p in &packets {
 		for out in convert(ROOT, Version::V26_1, Version::V1_8, p, &mut cx).unwrap_or_default() {
-			if let Ok(Some(Packet::Chunk(c))) = decode(Version::V1_8, &out) {
+			if let Ok(Some(ChunkPacket::Chunk(c))) = decode(Version::V1_8, &out) {
 				columns += 1;
 				assert_eq!(
 					(c.block(0, 0, 0), c.block(0, 3, 0), c.block(0, 4, 0)),
@@ -875,8 +876,8 @@ fn tall_world_switches_and_floors() {
 
 #[test]
 fn switch_columns_skip_the_wire() {
-	use bungeeoxide_converter::custom::virtual_wire;
-	use bungeeoxide_converter::generated::convert::Carrier;
+	use bungeeoxide_converter::custom::virtual_packet;
+	use bungeeoxide_converter::generated::convert::{Carrier, Packet};
 	let mut cx = Session::new();
 	let mut columns = Vec::new();
 	for p in &switch_packets(Version::V1_18) {
@@ -885,9 +886,9 @@ fn switch_columns_skip_the_wire() {
 			continue;
 		}
 		let down = convert(ROOT, Version::V1_18, Version::V1_17, p, &mut cx).unwrap();
-		let carried = virtual_wire(ROOT, Version::V1_17, Version::V1_16_2, &down[0], &mut cx)
-			.unwrap()
-			.unwrap();
+		let packet = Packet::decode(ROOT, Version::V1_17, &down[0]).unwrap();
+		let carried =
+			virtual_packet(ROOT, Version::V1_17, Version::V1_16_2, packet, &mut cx).unwrap();
 		columns.push(
 			carried
 				.iter()
@@ -973,7 +974,7 @@ fn padded_server_chunks_stay_on_the_chunk_model() {
 		),
 	] {
 		let chunk = captured(chunk);
-		let Ok(Some(Packet::Chunk(c))) = decode(from, &chunk) else {
+		let Ok(Some(ChunkPacket::Chunk(c))) = decode(from, &chunk) else {
 			panic!("{from}: chunk does not decode")
 		};
 		assert_eq!(c.sections.len(), 24, "{from}");

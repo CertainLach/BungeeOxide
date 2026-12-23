@@ -44,7 +44,7 @@ type U202 = v1_20_2::play_to_client_packet_unload_chunk::Ty;
 type E18 = v1_18::chunk_block_entity::Ty;
 type E202 = v1_20_2::chunk_block_entity::Ty;
 
-pub enum Packet {
+pub enum ChunkPacket {
 	Chunk(Column),
 	Bulk(Vec<Column>, bool),
 	Light(i32, i32, Light),
@@ -1307,26 +1307,30 @@ fn decode_unload_body(version: Version, data: &[u8]) -> Result<(i32, i32)> {
 	}
 }
 
-pub fn decode(version: Version, data: &[u8]) -> Result<Option<Packet>> {
+pub fn decode(version: Version, data: &[u8]) -> Result<Option<ChunkPacket>> {
 	decode_in(version, data, None)
 }
 
-pub fn decode_in(version: Version, data: &[u8], sections: Option<usize>) -> Result<Option<Packet>> {
+pub fn decode_in(
+	version: Version,
+	data: &[u8],
+	sections: Option<usize>,
+) -> Result<Option<ChunkPacket>> {
 	let mut r = Reader::new(data);
 	let Ok(id) = r.varint() else { return Ok(None) };
 	let body = &data[data.len() - r.remaining()..];
 	let ids = ids(version);
 	if Some(id) == ids.chunk {
-		return decode_chunk_body(version, body, sections).map(|c| Some(Packet::Chunk(c)));
+		return decode_chunk_body(version, body, sections).map(|c| Some(ChunkPacket::Chunk(c)));
 	}
 	if Some(id) == ids.bulk {
-		return decode_bulk_body(version, body).map(|(c, sky)| Some(Packet::Bulk(c, sky)));
+		return decode_bulk_body(version, body).map(|(c, sky)| Some(ChunkPacket::Bulk(c, sky)));
 	}
 	if Some(id) == ids.light {
-		return decode_light_body(version, body).map(|(x, z, l)| Some(Packet::Light(x, z, l)));
+		return decode_light_body(version, body).map(|(x, z, l)| Some(ChunkPacket::Light(x, z, l)));
 	}
 	if Some(id) == ids.unload {
-		return decode_unload_body(version, body).map(|(x, z)| Some(Packet::Unload(x, z)));
+		return decode_unload_body(version, body).map(|(x, z)| Some(ChunkPacket::Unload(x, z)));
 	}
 	Ok(None)
 }

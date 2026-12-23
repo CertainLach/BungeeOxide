@@ -4,7 +4,6 @@ use super::text;
 use super::{Kind, falling_block, state};
 use crate::custom::ids::undamaged_item;
 use crate::generated::convert::{Root, Version, v1_5_2, v1_6_1, v1_6_2};
-use crate::pds::Output;
 use crate::pds::convert::Result;
 use crate::session::Session;
 
@@ -407,10 +406,7 @@ pub fn prenetty_block_place_1_6_1(
 				},
 			},
 		);
-		let mut out = Output::new();
-		if crate::minecraft::v1_6_2::play::to_client::packet::serialize(&packet, &mut out).is_ok() {
-			cx.send(Root::PlayToClient, Version::V1_6_2, out.into_inner());
-		}
+		cx.send(Root::PlayToClient, Version::V1_6_2, packet)?;
 	}
 	Ok(vec![v1_6_1::play_to_server_packet::Ty::BlockPlace(p)])
 }

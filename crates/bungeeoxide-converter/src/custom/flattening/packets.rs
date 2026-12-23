@@ -11,7 +11,6 @@ use super::wire::{Reader, put as put_value, put_string, put_varint};
 use super::world::{item_of_legacy, sound_name_down};
 use crate::custom::ids::{ItemId, LegacyItem};
 use crate::generated::convert::{RegistryKey, Root, v1_12_2 as a, v1_13 as b};
-use crate::pds::Output;
 use crate::pds::convert::{Error, Result};
 use crate::session::Session;
 
@@ -34,19 +33,6 @@ struct Legacy {
 	usernames: HashMap<u128, String>,
 	request: Option<(i32, String, bool)>,
 	counter: i32,
-}
-
-fn send<T, E: std::fmt::Debug>(
-	cx: &mut Session,
-	root: Root,
-	version: crate::generated::convert::Version,
-	packet: &T,
-	f: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
-) {
-	let mut o = Output::new();
-	if f(packet, &mut o).is_ok() {
-		cx.send(root, version, o.into_inner());
-	}
 }
 
 const BLOCK_TAGS: &[(&str, &[&str])] = &[
@@ -1047,13 +1033,7 @@ pub fn flattening_login_plugin_request_1_12_2(
 			data: None,
 		},
 	);
-	send(
-		cx,
-		Root::LoginToServer,
-		FLAT,
-		&answer,
-		b::login_to_server_packet::serialize,
-	);
+	cx.send(Root::LoginToServer, FLAT, answer)?;
 	Ok(vec![])
 }
 
@@ -1857,13 +1837,7 @@ pub fn flattening_server_tab_complete_1_13(
 		suggestions.sort();
 		legacy.request = None;
 		let answer = Client12::TabComplete(suggestions);
-		send(
-			cx,
-			Root::PlayToClient,
-			OLD,
-			&answer,
-			a::play_to_client_packet::serialize,
-		);
+		cx.send(Root::PlayToClient, OLD, answer)?;
 		return Ok(vec![]);
 	}
 	let text = match command.strip_prefix('/') {

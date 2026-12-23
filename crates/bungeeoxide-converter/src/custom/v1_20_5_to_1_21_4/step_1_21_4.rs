@@ -47,9 +47,7 @@ fn equipment_up(slots: Vec<b::slot::Ty>, cx: &mut Session) -> Result<Vec<c::slot
 	let mut slots: Vec<c::slot::Ty> = carry(
 		Root::PlayToClient,
 		(FROM, TO),
-		&packet,
-		b::play_to_client_packet::serialize,
-		|input| c::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientC::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -81,9 +79,7 @@ fn equipment_down(slots: Vec<c::slot::Ty>, cx: &mut Session) -> Result<Vec<b::sl
 	carry(
 		Root::PlayToClient,
 		(TO, FROM),
-		&packet,
-		c::play_to_client_packet::serialize,
-		|input| b::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientB::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -762,12 +758,10 @@ pub fn tricky_set_player_inventory_up_1_21_4(
 }
 
 fn player_loaded(cx: &mut Session) -> Result<()> {
-	send(
-		cx,
+	cx.send(
 		Root::PlayToServer,
 		TO,
-		&ServerC::PlayerLoaded(c::play_to_server_packet_player_loaded::Ty {}),
-		c::play_to_server_packet::serialize,
+		ServerC::PlayerLoaded(c::play_to_server_packet_player_loaded::Ty {}),
 	)
 }
 

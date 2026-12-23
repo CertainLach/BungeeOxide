@@ -4,9 +4,8 @@ use super::blocks::{
 };
 use super::items::{item_down, item_up, legacy_item, legacy_of_item, slot_earlier, slot_later};
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
+use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
-use crate::registry;
 use crate::session::Session;
 
 type Data13 = b::particle_data::Ty;

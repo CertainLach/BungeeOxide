@@ -96,15 +96,6 @@ pub fn remap(data: &mut [u8], shape: Shape, to: Version) -> Result<()> {
 	Ok(())
 }
 
-pub fn remap_compressed(data: &[u8], shape: Shape, to: Version) -> Result<Vec<u8>> {
-	if !ids::block_changes(to) || shape.bitmap == 0 {
-		return Ok(data.to_vec());
-	}
-	let mut raw = inflate(data)?;
-	remap(&mut raw, shape, to)?;
-	deflate(&raw)
-}
-
 pub fn with_sky(data: &[u8], shape: Shape) -> Result<Vec<u8>> {
 	if shape.sky {
 		return Ok(data.to_vec());

@@ -2,8 +2,9 @@ use bungeeoxide_converter::Session;
 use bungeeoxide_converter::Version;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_block::LegacyBlock;
 use bungeeoxide_converter::generated::convert::v1_0_1::legacy_item::LegacyItem;
-use bungeeoxide_converter::generated::convert::{Root, step, v1_7, v1_8};
+use bungeeoxide_converter::generated::convert::{Root, v1_7, v1_8};
 use bungeeoxide_converter::pds::{Input, Output};
+use bungeeoxide_converter::step;
 
 type C7 = v1_7::play_to_client_packet::Ty;
 type C8 = v1_8::play_to_client_packet::Ty;

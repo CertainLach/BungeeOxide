@@ -8,7 +8,6 @@ use super::localize::localize;
 use crate::Session;
 use crate::generated::convert::{RegistryKey, Root, Version, v1_21_1};
 use crate::pds::convert::{Error, Result};
-use crate::pds::{Input, Output};
 use crate::registry::{self, synced::vanilla};
 
 mod chunk;
@@ -180,15 +179,6 @@ fn registry_index(cx: &mut Session, version: Version, registry: &str, key: &str)
 	cx.registries.id(version, registry, key)
 }
 
-fn registry_remap(
-	cx: &mut Session,
-	(from, to): (Version, Version),
-	registry: &str,
-	id: i32,
-) -> Option<i32> {
-	cx.registries.remap(registry, from, to, id)
-}
-
 fn registry_up(
 	cx: &mut Session,
 	(from, to): (Version, Version),
@@ -354,40 +344,17 @@ fn rename_strings(value: &mut Payload, from: &str, to: &str) {
 	}
 }
 
-fn encoding(e: impl std::fmt::Debug) -> Error {
-	Error::Encoding(format!("{e:?}"))
-}
+use crate::generated::convert::Packet;
 
-fn carry<A, B, T, E: std::fmt::Debug, F: std::fmt::Debug>(
+fn carry<A: TryFrom<Packet, Error = Error>, T>(
 	root: Root,
-	(from, to): (Version, Version),
-	packet: &A,
-	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
-	de: fn(&mut Input) -> crate::pds::Result<B, F>,
-	pick: impl Fn(B) -> Option<T>,
+	versions: (Version, Version),
+	packet: impl Into<Packet>,
+	pick: impl Fn(A) -> Option<T>,
 	cx: &mut Session,
 ) -> Result<T> {
-	let mut out = Output::new();
-	ser(packet, &mut out).map_err(encoding)?;
-	for bytes in crate::generated::convert::step(root, from, to, &out.into_inner(), cx)? {
-		if let Some(v) = pick(de(&mut Input::new(&bytes)).map_err(encoding)?) {
-			return Ok(v);
-		}
-	}
-	Err(Error::Dropped)
-}
-
-fn send<A, E: std::fmt::Debug>(
-	cx: &mut Session,
-	root: Root,
-	version: Version,
-	packet: &A,
-	ser: fn(&A, &mut Output) -> crate::pds::Result<(), E>,
-) -> Result<()> {
-	let mut out = Output::new();
-	ser(packet, &mut out).map_err(encoding)?;
-	cx.send(root, version, out.into_inner());
-	Ok(())
+	let out = super::nested(root, versions, packet, cx)?;
+	out.into_iter().find_map(pick).ok_or(Error::Dropped)
 }
 
 #[derive(Default)]
@@ -423,10 +390,6 @@ fn spawn_data(
 		Some("falling_block") => state(from, to, data),
 		_ => data,
 	})
-}
-
-fn tracked(cx: &mut Session, version: Version, entity: i32) -> Option<&'static str> {
-	cx.state::<Tracker>().types.get(&(version, entity)).copied()
 }
 
 fn metadata_of(cx: &mut Session, version: Version, entity: i32) {

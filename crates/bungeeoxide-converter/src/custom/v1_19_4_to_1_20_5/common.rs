@@ -1,6 +1,6 @@
 use crate::Session;
 use crate::custom::ids::ItemId;
-use crate::generated::convert::{RegistryKey, Root, Version};
+use crate::generated::convert::{RegistryKey, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::pds::{Input, Output};
 use crate::registry;
@@ -27,18 +27,6 @@ pub struct State {
 
 pub fn state(cx: &mut Session) -> &mut State {
 	cx.state::<State>()
-}
-
-pub fn reply<T, E: std::fmt::Debug>(
-	cx: &mut Session,
-	root: Root,
-	version: Version,
-	packet: &T,
-	serialize: fn(&T, &mut Output) -> crate::pds::Result<(), E>,
-) -> Result<()> {
-	let data = encode(packet, serialize)?;
-	cx.send(root, version, data);
-	Ok(())
 }
 
 pub fn meta_index(version: Version, kind: &str, key: &str) -> Option<u8> {

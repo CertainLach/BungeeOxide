@@ -6,7 +6,7 @@ use super::text;
 use crate::custom::ids::{LegacyItem, replaced_item};
 use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
 use crate::pds::convert::{Error, Result};
-use crate::registry::{self, numeric};
+use crate::registry::numeric;
 use crate::session::Session;
 
 type Slot7 = v1_7::slot::Ty;

@@ -15,7 +15,6 @@ use super::text::legacy_to_json;
 use super::wire::{Reader, put_varint};
 use crate::generated::convert::{RegistryKey, v1_12_2 as a, v1_13 as b, v1_13_1 as c};
 use crate::pds::convert::{Result, unconvertible};
-use crate::registry;
 use crate::session::Session;
 
 type Client12 = a::play_to_client_packet::Ty;

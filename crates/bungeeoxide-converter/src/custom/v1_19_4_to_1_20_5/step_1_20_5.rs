@@ -8,7 +8,7 @@ use crate::custom::ids::ItemId;
 use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::generated::convert::{v1_20_3 as old, v1_20_5 as new};
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::registry::{self, synced::vanilla};
+use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, List, Payload, Tag};
 
 const OLD: Version = Version::V1_20_3;
@@ -1798,12 +1798,10 @@ pub fn trails_select_known_packs_1_20_5_to_1_20_3(
 	_packs: Vec<new::configuration_to_client_packet_select_known_packs_items::Ty>,
 	cx: &mut Session,
 ) -> Result<Vec<ConfigOld>> {
-	common::reply(
-		cx,
+	cx.send(
 		Root::ConfigurationToServer,
 		NEW,
-		&new::configuration_to_server_packet::Ty::SelectKnownPacks(vec![]),
-		new::configuration_to_server_packet::serialize,
+		new::configuration_to_server_packet::Ty::SelectKnownPacks(vec![]),
 	)?;
 	Ok(vec![])
 }
@@ -1816,12 +1814,10 @@ pub fn trails_login_cookie_request_1_20_5_to_1_20_3(
 	key: String,
 	cx: &mut Session,
 ) -> Result<Vec<old::login_to_client_packet::Ty>> {
-	common::reply(
-		cx,
+	cx.send(
 		Root::LoginToServer,
 		NEW,
-		&new::login_to_server_packet::Ty::CookieResponse(cookie(key)),
-		new::login_to_server_packet::serialize,
+		new::login_to_server_packet::Ty::CookieResponse(cookie(key)),
 	)?;
 	Ok(vec![])
 }
@@ -1830,12 +1826,10 @@ pub fn trails_config_cookie_request_1_20_5_to_1_20_3(
 	key: String,
 	cx: &mut Session,
 ) -> Result<Vec<ConfigOld>> {
-	common::reply(
-		cx,
+	cx.send(
 		Root::ConfigurationToServer,
 		NEW,
-		&new::configuration_to_server_packet::Ty::CookieResponse(cookie(key)),
-		new::configuration_to_server_packet::serialize,
+		new::configuration_to_server_packet::Ty::CookieResponse(cookie(key)),
 	)?;
 	Ok(vec![])
 }
@@ -1844,12 +1838,10 @@ pub fn trails_cookie_request_1_20_5_to_1_20_3(
 	key: String,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	common::reply(
-		cx,
+	cx.send(
 		Root::PlayToServer,
 		NEW,
-		&new::play_to_server_packet::Ty::CookieResponse(cookie(key)),
-		new::play_to_server_packet::serialize,
+		new::play_to_server_packet::Ty::CookieResponse(cookie(key)),
 	)?;
 	Ok(vec![])
 }

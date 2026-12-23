@@ -4,7 +4,7 @@ use bungeeoxide_nbt::{Entry, Payload};
 
 use super::chunk::{self, Shape};
 use super::ids;
-use super::{LegacySlot, OldMetaItem, Slot, falling_block, legacy_slot, state, world_event_data};
+use super::{LegacySlot, Slot, falling_block, legacy_slot, state, world_event_data};
 use crate::generated::convert::{v1_2_5, v1_3_2};
 use crate::pds::convert::{Error, Result};
 use crate::pds_native::pds_legacySlot::{self, Item};

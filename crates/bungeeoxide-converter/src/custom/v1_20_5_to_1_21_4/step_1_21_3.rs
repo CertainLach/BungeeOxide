@@ -92,9 +92,7 @@ fn equipment_up(slots: Vec<a::slot::Ty>, cx: &mut Session) -> Result<Vec<b::slot
 	carry(
 		Root::PlayToClient,
 		(FROM, TO),
-		&packet,
-		a::play_to_client_packet::serialize,
-		|input| b::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientB::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -122,9 +120,7 @@ fn equipment_down(slots: Vec<b::slot::Ty>, cx: &mut Session) -> Result<Vec<a::sl
 	carry(
 		Root::PlayToClient,
 		(TO, FROM),
-		&packet,
-		b::play_to_client_packet::serialize,
-		|input| a::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientA::EntityEquipment(e) => Some(e.equipments.into_iter().map(|e| e.item).collect()),
 			_ => None,
@@ -160,9 +156,7 @@ fn particle_up(particle: ParticleA, cx: &mut Session) -> Result<ParticleB> {
 	carry(
 		Root::PlayToClient,
 		(FROM, TO),
-		&packet,
-		a::play_to_client_packet::serialize,
-		|input| b::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientB::WorldParticles(w) => Some(w.particle),
 			_ => None,
@@ -187,9 +181,7 @@ fn particle_down(particle: ParticleB, cx: &mut Session) -> Result<ParticleA> {
 	carry(
 		Root::PlayToClient,
 		(TO, FROM),
-		&packet,
-		b::play_to_client_packet::serialize,
-		|input| a::play_to_client_packet::deserialize(input),
+		packet,
 		|p| match p {
 			ClientA::WorldParticles(w) => Some(w.particle),
 			_ => None,
@@ -1452,13 +1444,7 @@ pub fn tricky_player_rotation_down_1_21_1(
 		pitch: p.pitch,
 		flags: ground_flags(on_ground),
 	});
-	send(
-		cx,
-		Root::PlayToServer,
-		TO,
-		&rotation,
-		b::play_to_server_packet::serialize,
-	)?;
+	cx.send(Root::PlayToServer, TO, rotation)?;
 	Ok(vec![look])
 }
 

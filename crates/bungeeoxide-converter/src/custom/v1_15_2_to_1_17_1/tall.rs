@@ -3,7 +3,7 @@ use std::sync::OnceLock;
 use super::chunk;
 use super::meta::Pos;
 use crate::custom::chunks::{
-	Column, Heightmap, Packet, Virtual, decode, encode_chunk, encode_light, settle,
+	ChunkPacket, Column, Heightmap, Virtual, decode, encode_chunk, encode_light, settle,
 };
 use crate::custom::window::{Dialect, Emit, Window};
 use crate::generated::convert::{Carrier, Root, Version, v1_16_2, v1_17};
@@ -75,12 +75,6 @@ pub(super) fn window_for(cx: &Session) -> i32 {
 
 fn encoding(e: impl std::fmt::Debug) -> Error {
 	Error::Encoding(format!("{e:?}"))
-}
-
-pub(super) fn framed(p: &Out) -> Result<Vec<u8>> {
-	let mut o = Output::new();
-	v1_16_2::play_to_client_packet::serialize(p, &mut o).map_err(encoding)?;
-	Ok(o.into_inner())
 }
 
 fn typed(bytes: &[u8]) -> Result<Out> {
@@ -163,7 +157,7 @@ pub(super) fn send(cx: &mut Session, emits: Vec<Emit<Painting>>, view: i32) -> R
 			),
 			e => {
 				for p in packets(e, view) {
-					cx.send(Root::PlayToClient, Modern::AT, framed(&p)?);
+					cx.send(Root::PlayToClient, Modern::AT, p)?;
 				}
 			}
 		}
@@ -171,19 +165,15 @@ pub(super) fn send(cx: &mut Session, emits: Vec<Emit<Painting>>, view: i32) -> R
 	Ok(())
 }
 
-pub(super) fn carriers(emits: Vec<Emit<Painting>>, view: i32) -> Result<Vec<Carrier>> {
+pub(super) fn carriers(emits: Vec<Emit<Painting>>, view: i32) -> Vec<Carrier> {
 	let mut out = Vec::new();
 	for e in emits {
 		match e {
 			Emit::Column(col) => out.push(Carrier::Virtual(Virtual::Chunk(Box::new(col)))),
-			e => {
-				for p in packets(e, view) {
-					out.push(Carrier::Wire(framed(&p)?));
-				}
-			}
+			e => out.extend(packets(e, view).into_iter().map(Carrier::from)),
 		}
 	}
-	Ok(out)
+	out
 }
 
 fn remapped(mut col: Column) -> Column {
@@ -215,7 +205,7 @@ pub(super) fn wire_chunk(
 ) -> Result<Vec<Out>> {
 	let mut o = Output::new();
 	v1_17::play_to_client_packet::serialize(&New::MapChunk(p), &mut o).map_err(encoding)?;
-	let Some(Packet::Chunk(col)) = decode(NEW, &o.into_inner())? else {
+	let Some(ChunkPacket::Chunk(col)) = decode(NEW, &o.into_inner())? else {
 		return unconvertible("1.17 map_chunk does not decode");
 	};
 	match t.column(remapped(col)) {
@@ -230,7 +220,7 @@ pub(super) fn wire_light(
 ) -> Result<v1_16_2::play_to_client_packet_update_light::Ty> {
 	let mut o = Output::new();
 	v1_17::play_to_client_packet::serialize(&New::UpdateLight(v), &mut o).map_err(encoding)?;
-	let Some(Packet::Light(x, z, light)) = decode(NEW, &o.into_inner())? else {
+	let Some(ChunkPacket::Light(x, z, light)) = decode(NEW, &o.into_inner())? else {
 		return unconvertible("1.17 update_light does not decode");
 	};
 	let shown = t.light(x, z, &light);

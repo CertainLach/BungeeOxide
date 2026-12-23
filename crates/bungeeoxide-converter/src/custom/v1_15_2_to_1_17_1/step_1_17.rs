@@ -9,10 +9,9 @@ use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
 use crate::custom::chunks::{BlockEntity, Column};
 use crate::custom::window::{Emit, Teleport as Move};
-use crate::generated::convert::{Carrier, Root};
+use crate::generated::convert::Carrier;
 use crate::generated::convert::{v1_16_2 as old, v1_17 as new};
-use crate::pds::Output;
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use crate::session::Session;
 
 const FROM: Version = Version::V1_16_2;
@@ -358,39 +357,13 @@ pub fn nether_column_1_16_2(col: Column, cx: &mut Session) -> Result<Vec<Carrier
 	tall::native(col, tall_state(cx))
 }
 
-fn position_id() -> i32 {
-	static ID: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
-	*ID.get_or_init(|| {
-		let p = new::play_to_client_packet_position::Ty {
-			x: 0.0,
-			y: 0.0,
-			z: 0.0,
-			yaw: 0.0,
-			pitch: 0.0,
-			flags: 0,
-			teleport_id: 0,
-			dismount_vehicle: false,
-		};
-		let mut o = Output::new();
-		match new::play_to_client_packet::serialize(&NewRoot::Position(p), &mut o) {
-			Ok(()) => chunk::Reader::new(&o.into_inner()).varint().unwrap_or(-1),
-			Err(_) => -1,
-		}
-	})
-}
-
-pub fn nether_wire_1_16_2(data: &[u8], cx: &mut Session) -> Result<Option<Vec<Carrier>>> {
-	if !tall_state(cx).tall() || chunk::Reader::new(data).varint().ok() != Some(position_id()) {
-		return Ok(None);
-	}
-	let Ok(NewRoot::Position(p)) =
-		new::play_to_client_packet::deserialize(&mut crate::pds::Input::new(data))
-	else {
-		return Ok(None);
-	};
+pub fn nether_position_carriers_1_16_2(
+	p: new::play_to_client_packet_position::Ty,
+	cx: &mut Session,
+) -> Result<Vec<Carrier>> {
 	let t = tall_state(cx);
 	let emits = t.server_teleport(teleport(&p));
-	Ok(Some(tall::carriers(emits, t.view())?))
+	Ok(tall::carriers(emits, t.view()))
 }
 
 type ServerPosition = old::play_to_server_packet_position::Ty;

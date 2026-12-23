@@ -1,13 +1,11 @@
 use std::collections::{HashMap, VecDeque};
 
 use super::chunk::{self, Shape};
-use super::ids;
 use crate::custom::chunks::{Column, legacy_column, legacy_data};
 use crate::custom::ids::{LegacyBlock, older_block, packed_block, split_block};
 use crate::custom::window::{Dialect, Emit, Teleport, Window};
 use crate::generated::convert::{Root, Version, v1_1, v1_2_3};
-use crate::pds::Output;
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use crate::session::Session;
 
 type Client11 = v1_1::play_to_client_packet::Ty;
@@ -207,10 +205,7 @@ fn client_packets(
 
 fn send(cx: &mut Session, packets: Vec<Client11>) -> Result<()> {
 	for p in packets {
-		let mut o = Output::new();
-		v1_1::play_to_client_packet::serialize(&p, &mut o)
-			.map_err(|e| Error::Encoding(format!("{e:?}")))?;
-		cx.send(Root::PlayToClient, Version::V1_1, o.into_inner());
+		cx.send(Root::PlayToClient, Version::V1_1, p)?;
 	}
 	Ok(())
 }

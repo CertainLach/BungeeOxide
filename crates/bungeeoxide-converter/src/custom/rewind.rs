@@ -13,7 +13,6 @@ use crate::generated::convert::{
 	RegistryKey, Version, v1_8, v1_9, v1_9_2, v1_9_4, v1_10, v1_11, v1_12, v1_12_1, v1_12_2,
 };
 use crate::pds::convert::Result;
-use crate::registry;
 use crate::session::{Kind, Session};
 
 type C8 = v1_8::play_to_client_packet::Ty;

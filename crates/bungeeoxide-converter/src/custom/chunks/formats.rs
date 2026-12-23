@@ -12,7 +12,6 @@ use super::model::{
 	BLOCKS, Biomes, CELLS, Column, Light, NIBBLES, Nibbles, Section, expand_cells, sample_cells,
 };
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::registry;
 
 const MAX_STATE: u32 = 1 << 20;
 

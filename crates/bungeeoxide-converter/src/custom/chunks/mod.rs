@@ -8,13 +8,14 @@ mod tables;
 pub(crate) use formats::padding;
 pub use model::*;
 pub use packets::{
-	Ids, Packet, decode, decode_in, encode_bulk, encode_chunk, encode_light, encode_unload, ids,
+	ChunkPacket, Ids, decode, decode_in, encode_bulk, encode_chunk, encode_light, encode_unload,
+	ids,
 };
 pub use tables::{composed, probe, probe_column, settle, step_table};
 
 use crate::Session;
 use crate::generated::convert::Version;
-use crate::generated::convert::{Carrier, Root, step};
+use crate::generated::convert::{Carrier, Packet, Root, step, v1_17};
 use crate::pds::convert::Result;
 
 pub enum Virtual {
@@ -39,10 +40,10 @@ pub fn virtual_start(
 	}
 	Ok(
 		match decode_in(from, data, crate::custom::caves_known_sections(cx)) {
-			Ok(Some(Packet::Chunk(col))) => {
+			Ok(Some(ChunkPacket::Chunk(col))) => {
 				Some(vec![Carrier::Virtual(Virtual::Chunk(Box::new(col)))])
 			}
-			Ok(Some(Packet::Bulk(columns, sky))) => {
+			Ok(Some(ChunkPacket::Bulk(columns, sky))) => {
 				Some(vec![Carrier::Virtual(Virtual::Bulk(columns, sky))])
 			}
 			_ => None,
@@ -99,19 +100,23 @@ pub(crate) fn legacy_data(col: &Column) -> (u32, u32, bool, Vec<u8>) {
 	(m.mask, m.add, formats::has_sky(col), raw)
 }
 
-pub fn virtual_wire(
+pub fn virtual_packet(
 	root: Root,
 	at: Version,
 	next: Version,
-	data: &[u8],
+	packet: Packet,
 	cx: &mut Session,
-) -> Result<Option<Vec<Carrier>>> {
-	match (root, at, next) {
-		(Root::PlayToClient, Version::V1_17, Version::V1_16_2) => {
-			crate::custom::nether_wire_1_16_2(data, cx)
-		}
-		_ => Ok(None),
-	}
+) -> Result<Vec<Carrier>> {
+	let packet = match (root, next, packet) {
+		(
+			Root::PlayToClient,
+			Version::V1_16_2,
+			Packet::PlayToClientV1_17(v1_17::play_to_client_packet::Ty::Position(p)),
+		) => return crate::custom::nether_position_carriers_1_16_2(p, cx),
+		(_, _, packet) => packet,
+	};
+	let packets = step(root, at, next, packet, cx)?;
+	Ok(packets.into_iter().map(Carrier::Packet).collect())
 }
 
 pub fn virtual_step(
@@ -125,9 +130,9 @@ pub fn virtual_step(
 		let mut out = Vec::new();
 		for bytes in virtual_finish(root, from, model, cx)? {
 			out.extend(
-				step(root, from, to, &bytes, cx)?
+				step(root, from, to, Packet::decode(root, from, &bytes)?, cx)?
 					.into_iter()
-					.map(Carrier::Wire),
+					.map(Carrier::Packet),
 			);
 		}
 		return Ok(out);

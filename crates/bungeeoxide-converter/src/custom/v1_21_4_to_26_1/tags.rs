@@ -4,7 +4,7 @@ use crate::generated::convert::v1_21_5::{
 	play_to_client_packet_tags_items as play_tags,
 };
 use crate::generated::convert::{RegistryKey, Version};
-use crate::registry::{self, session::Registries};
+use crate::registry::session::Registries;
 
 fn known(to: Version, registry: &str) -> bool {
 	let since = match registry.strip_prefix("minecraft:").unwrap_or(registry) {

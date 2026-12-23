@@ -176,10 +176,6 @@ impl<D: Dialect> Window<D> {
 		self.input
 	}
 
-	pub(crate) fn window(&self) -> i32 {
-		self.window
-	}
-
 	pub(crate) fn tall(&self) -> bool {
 		self.height > self.window
 	}

@@ -385,12 +385,10 @@ pub fn trails_chunk_batch_finished_1_20_2_to_1_20(
 	_size: i32,
 	cx: &mut Session,
 ) -> Result<Vec<ClientOld>> {
-	common::reply(
-		cx,
+	cx.send(
 		Root::PlayToServer,
 		NEW,
-		&new::play_to_server_packet::Ty::ChunkBatchReceived(64.0),
-		new::play_to_server_packet::serialize,
+		new::play_to_server_packet::Ty::ChunkBatchReceived(64.0),
 	)?;
 	Ok(vec![])
 }
@@ -402,13 +400,7 @@ pub fn trails_start_configuration_1_20_2_to_1_20(
 	let ack = new::play_to_server_packet::Ty::ConfigurationAcknowledged(
 		new::play_to_server_packet_configuration_acknowledged::Ty {},
 	);
-	common::reply(
-		cx,
-		Root::PlayToServer,
-		NEW,
-		&ack,
-		new::play_to_server_packet::serialize,
-	)?;
+	cx.send(Root::PlayToServer, NEW, ack)?;
 	Ok(vec![])
 }
 

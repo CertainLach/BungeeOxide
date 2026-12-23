@@ -2,7 +2,8 @@ use bungeeoxide_converter::Version;
 use std::collections::BTreeMap;
 
 use bungeeoxide_converter::Session;
-use bungeeoxide_converter::generated::convert::{Root, inspect, step};
+use bungeeoxide_converter::generated::convert::{Root, inspect};
+use bungeeoxide_converter::step;
 
 fn main() -> anyhow::Result<()> {
 	let mut args = std::env::args().skip(1);

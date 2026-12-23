@@ -1628,7 +1628,7 @@ fn pot_sherds_become_sides_and_back() {
 #[test]
 fn pot_sherds_in_chunks() {
 	use bungeeoxide_converter::custom::chunks::{
-		BlockEntity, Column, Light, Packet, Section, decode as decode_chunk, encode_chunk,
+		BlockEntity, ChunkPacket, Column, Light, Section, decode as decode_chunk, encode_chunk,
 	};
 	let mut cx = Session::new();
 	let mut col = Column::new(0, 0, true, Version::V26_2);
@@ -1658,7 +1658,7 @@ fn pot_sherds_in_chunks() {
 	let entities: Vec<BlockEntity> = converted
 		.iter()
 		.filter_map(|b| match decode_chunk(Version::V26_3, b).unwrap() {
-			Some(Packet::Chunk(c)) => Some(c.entities),
+			Some(ChunkPacket::Chunk(c)) => Some(c.entities),
 			_ => None,
 		})
 		.flatten()
@@ -1686,7 +1686,7 @@ fn pot_sherds_in_chunks() {
 	let entities: Vec<BlockEntity> = back
 		.iter()
 		.filter_map(|b| match decode_chunk(Version::V26_2, b).unwrap() {
-			Some(Packet::Chunk(c)) => Some(c.entities),
+			Some(ChunkPacket::Chunk(c)) => Some(c.entities),
 			_ => None,
 		})
 		.flatten()

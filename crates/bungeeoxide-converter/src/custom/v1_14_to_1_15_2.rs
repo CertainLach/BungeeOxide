@@ -8,8 +8,8 @@ use super::v1_13_2_to_1_14::{
 use crate::generated::convert::{
 	RegistryKey, Root, Version, v1_14, v1_14_1, v1_14_3, v1_14_4, v1_15,
 };
+use crate::pds::Input;
 use crate::pds::convert::{Error, Result, unconvertible};
-use crate::pds::{Input, Output};
 use crate::registry;
 use crate::session::Session;
 
@@ -519,13 +519,10 @@ pub fn village_update_health_1_14_4(
 	cx: &mut Session,
 ) -> Result<Vec<Client144>> {
 	if p.health <= 0.0 && cx.state::<State15>().immediate_respawn {
-		let mut o = Output::new();
 		let respawn = v1_15::play_to_server_packet::Ty::ClientCommand(
 			v1_15::play_to_server_packet_client_command::Ty::PerformRespawn,
 		);
-		v1_15::play_to_server_packet::serialize(&respawn, &mut o)
-			.map_err(|e| Error::Encoding(format!("{e:?}")))?;
-		cx.send(Root::PlayToServer, NEW, o.into_inner());
+		cx.send(Root::PlayToServer, NEW, respawn)?;
 	}
 	Ok(vec![Client144::UpdateHealth(p)])
 }

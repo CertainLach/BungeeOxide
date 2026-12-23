@@ -96,12 +96,19 @@ impl Session {
 			.expect("states are keyed by their type")
 	}
 
-	pub fn send(&mut self, root: crate::generated::convert::Root, version: Version, data: Vec<u8>) {
+	pub fn send(
+		&mut self,
+		root: crate::generated::convert::Root,
+		version: Version,
+		packet: impl Into<crate::generated::convert::Packet>,
+	) -> crate::pds::convert::Result<()> {
+		let data = packet.into().encode()?;
 		self.outgoing.push(Queued {
 			root,
 			version,
 			payload: Payload::Bytes(data),
 		});
+		Ok(())
 	}
 
 	pub fn send_model(

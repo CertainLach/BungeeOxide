@@ -1,6 +1,5 @@
 use super::items;
 use crate::generated::convert::{RegistryKey, Version, v1_8, v1_9, v1_12};
-use crate::registry;
 use crate::session::Kind;
 
 pub(super) type M9 = v1_9::entity_metadata_item::Ty;

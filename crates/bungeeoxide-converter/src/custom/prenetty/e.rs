@@ -5,7 +5,6 @@ use super::text;
 use super::{falling_block, state, world_event_data};
 use crate::custom::ids::undamaged_item;
 use crate::generated::convert::{Root, Version, v1_6_4, v1_7};
-use crate::pds::Output;
 use crate::pds::convert::Result;
 use crate::session::Session;
 
@@ -763,15 +762,11 @@ pub fn prenetty_client_command_1_6_4(
 					})
 				})
 				.collect();
-			let mut out = Output::new();
-			if crate::minecraft::v1_7::play::to_client::packet::serialize(
-				&Client17::Statistics(stats),
-				&mut out,
-			)
-			.is_ok()
-			{
-				cx.send(Root::PlayToClient, Version::V1_7, out.into_inner());
-			}
+			cx.send(
+				Root::PlayToClient,
+				Version::V1_7,
+				Client17::Statistics(stats),
+			)?;
 			Ok(vec![])
 		}
 		_ => Ok(vec![]),

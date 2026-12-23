@@ -6,7 +6,6 @@ use super::text::{json_to_legacy, legacy_to_json};
 use super::world::{particle_data_down, particle_data_earlier, particle_data_later, particle_up};
 use crate::generated::convert::{RegistryKey, Version, v1_12_2 as a, v1_13 as b};
 use crate::pds::convert::{Error, Result};
-use crate::registry;
 use crate::session::Session;
 
 type M12 = a::entity_metadata_item::Ty;

@@ -7,7 +7,7 @@ use super::slots::{self, exact_matchers, untrusted_step};
 use super::tags::Derived;
 use super::util::{encode, read_varint};
 use crate::Session;
-use crate::generated::convert::{Version, v1_21_5, v1_21_9 as a, v1_21_11 as b};
+use crate::generated::convert::{Version, v1_21_9 as a, v1_21_11 as b};
 use crate::pds::convert::{Error, Result};
 use bungeeoxide_nbt::{CompoundExt, Entry, List, Payload};
 use std::collections::HashSet;

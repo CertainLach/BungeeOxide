@@ -23,8 +23,8 @@ pub use custom::chunks;
 pub use session::{Outgoing, Session};
 
 pub use generated::convert::{
-	LEGACY_PROTOCOLS, PROTOCOLS, Root, STEPS, VERSIONS, Version, legacy_version_of, reachable,
-	version_of,
+	LEGACY_PROTOCOLS, PROTOCOLS, Packet, Root, STEPS, VERSIONS, Version, legacy_version_of,
+	reachable, version_of,
 };
 
 pub const STACK_BUDGET: usize = 512 << 10;
@@ -39,6 +39,20 @@ pub fn convert(
 	pds::stack::budget(STACK_BUDGET, || {
 		generated::convert::convert(root, from, to, data, cx)
 	})
+}
+
+pub fn step(
+	root: Root,
+	from: Version,
+	to: Version,
+	data: &[u8],
+	cx: &mut Session,
+) -> pds::convert::Result<Vec<Vec<u8>>> {
+	let packet = Packet::decode(root, from, data)?;
+	generated::convert::step(root, from, to, packet, cx)?
+		.iter()
+		.map(Packet::encode)
+		.collect()
 }
 
 pub fn inspect(root: Root, version: Version, data: &[u8]) -> Result<String, String> {

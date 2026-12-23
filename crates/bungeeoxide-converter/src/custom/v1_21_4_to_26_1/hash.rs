@@ -1,10 +1,8 @@
 use super::components;
-use super::remap;
 use super::util::{decode, write_varint};
 use crate::generated::convert::{RegistryKey, Version, v1_21_5 as b};
 use crate::registry::session::Registries;
 use bungeeoxide_nbt::Payload;
-use std::collections::HashMap;
 use std::sync::LazyLock;
 
 const V: Version = Version::V1_21_5;

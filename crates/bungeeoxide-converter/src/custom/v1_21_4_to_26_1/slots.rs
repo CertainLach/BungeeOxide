@@ -80,9 +80,7 @@ macro_rules! untrusted_step {
 				$from,
 				$to,
 				crate::generated::convert::Root::PlayToClient,
-				&packet,
-				$a::play_to_client_packet::serialize,
-				|input| $b::play_to_client_packet::deserialize(input),
+				packet,
 				cx,
 			)?;
 			match out {
@@ -123,9 +121,7 @@ macro_rules! exact_matchers {
 				$from,
 				$to,
 				crate::generated::convert::Root::PlayToClient,
-				&$a::play_to_client_packet::Ty::SetCursorItem(slot),
-				$a::play_to_client_packet::serialize,
-				|input| $b::play_to_client_packet::deserialize(input),
+				$a::play_to_client_packet::Ty::SetCursorItem(slot),
 				cx,
 			)?;
 			match out {

@@ -213,7 +213,7 @@ mod tests {
 
 	#[test]
 	fn virtual_columns_write_block_biomes() {
-		use crate::custom::chunks::{self, Biomes, Column, Packet};
+		use crate::custom::chunks::{self, Biomes, ChunkPacket, Column};
 		let stone = RegistryKey::Block.default_state(NEW, "stone").unwrap();
 		let mut col = Column::new(1, 2, true, NEW);
 		col.sections = vec![Some(chunks::Section::filled(stone, None)), None];
@@ -236,7 +236,7 @@ mod tests {
 		assert_eq!(read[0].blocks, vec![stone; 4096]);
 		assert_eq!((read[1].count, read[1].fluids), (0, 0));
 		match chunks::decode(NEW, &packet) {
-			Ok(Some(Packet::Chunk(c))) => assert_eq!(c.biomes, col.biomes),
+			Ok(Some(ChunkPacket::Chunk(c))) => assert_eq!(c.biomes, col.biomes),
 			_ => panic!("26.4 chunk does not decode"),
 		}
 	}

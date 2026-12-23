@@ -454,12 +454,11 @@ fn acknowledged(cx: &mut Session, sequence: i32) -> Result<()> {
 		requested(cx, sequence);
 		return Ok(());
 	}
-	let ack = encode(
-		&Client19::AcknowledgePlayerDigging(sequence),
-		v1_19::play_to_client_packet::serialize,
-	)?;
-	cx.send(crate::generated::convert::Root::PlayToClient, NEW, ack);
-	Ok(())
+	cx.send(
+		crate::generated::convert::Root::PlayToClient,
+		NEW,
+		Client19::AcknowledgePlayerDigging(sequence),
+	)
 }
 
 fn acknowledge(cx: &mut Session, mut out: Vec<Client19>, now: bool) -> Vec<Client19> {

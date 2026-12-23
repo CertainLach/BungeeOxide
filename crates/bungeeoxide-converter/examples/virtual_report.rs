@@ -2,7 +2,8 @@ use bungeeoxide_converter::Version;
 use std::time::{Duration, Instant};
 
 use bungeeoxide_converter::Session;
-use bungeeoxide_converter::generated::convert::{Root, convert, inspect, step};
+use bungeeoxide_converter::generated::convert::{Root, convert, inspect};
+use bungeeoxide_converter::step;
 
 fn chain(
 	from: Version,

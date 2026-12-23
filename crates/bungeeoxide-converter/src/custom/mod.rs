@@ -18,7 +18,21 @@ mod v1_7_to_1_8;
 mod v1_8_to_1_12_2;
 mod window;
 
-use crate::generated::convert::Version;
+use crate::Session;
+use crate::generated::convert::{Packet, Root, Version, step};
+use crate::pds::convert::{Error, Result};
+
+pub(crate) fn nested<T: TryFrom<Packet, Error = Error>>(
+	root: Root,
+	(from, to): (Version, Version),
+	packet: impl Into<Packet>,
+	cx: &mut Session,
+) -> Result<Vec<T>> {
+	step(root, from, to, packet.into(), cx)?
+		.into_iter()
+		.map(T::try_from)
+		.collect()
+}
 
 pub(crate) fn legacy_state(from: Version, to: Version, state: u32) -> Option<u32> {
 	match to {

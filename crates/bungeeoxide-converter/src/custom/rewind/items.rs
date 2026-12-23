@@ -2,7 +2,7 @@ use bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload};
 
 use crate::custom::ids::{LegacyItem, replaced_item};
 use crate::generated::convert::{RegistryKey, Version, v1_8};
-use crate::registry::{self, numeric};
+use crate::registry::numeric;
 
 pub(super) type Slot = v1_8::slot::Ty;
 

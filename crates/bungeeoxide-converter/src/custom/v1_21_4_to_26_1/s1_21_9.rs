@@ -611,12 +611,11 @@ pub fn late_code_of_conduct_down_1_21_8(
 	let accept = b::configuration_to_server_packet::Ty::AcceptCodeOfConduct(
 		b::configuration_to_server_packet_accept_code_of_conduct::Ty {},
 	);
-	let data = super::util::encode(&accept, b::configuration_to_server_packet::serialize)?;
 	cx.send(
 		crate::generated::convert::Root::ConfigurationToServer,
 		Version::V1_21_9,
-		data,
-	);
+		accept,
+	)?;
 	Ok(Vec::new())
 }
 
@@ -858,24 +857,20 @@ fn player_spawn(id: i32, m: &Mannequin) -> Result<a::play_to_client_packet::Ty> 
 	))
 }
 
-fn queue_old(cx: &mut Session, p: &a::play_to_client_packet::Ty) -> Result<()> {
-	let data = super::util::encode(p, a::play_to_client_packet::serialize)?;
+fn queue_old(cx: &mut Session, p: a::play_to_client_packet::Ty) -> Result<()> {
 	cx.send(
 		crate::generated::convert::Root::PlayToClient,
 		Version::V1_21_8,
-		data,
-	);
-	Ok(())
+		p,
+	)
 }
 
-fn queue_new(cx: &mut Session, p: &b::play_to_client_packet::Ty) -> Result<()> {
-	let data = super::util::encode(p, b::play_to_client_packet::serialize)?;
+fn queue_new(cx: &mut Session, p: b::play_to_client_packet::Ty) -> Result<()> {
 	cx.send(
 		crate::generated::convert::Root::PlayToClient,
 		Version::V1_21_9,
-		data,
-	);
-	Ok(())
+		p,
+	)
 }
 
 fn profile_properties(p: &b::resolvable_profile::Ty) -> Vec<a::game_profile_properties_items::Ty> {
@@ -931,7 +926,7 @@ fn mannequin_metadata(
 	if profile.is_some() {
 		respawn_mannequin(cx, p.entity_id)?;
 	}
-	for u in &updates {
+	for u in updates {
 		queue_old(cx, u)?;
 	}
 	Ok(())
@@ -956,13 +951,13 @@ fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {
 	old.push(a::play_to_client_packet::Ty::PlayerRemove(vec![m.uuid]));
 	old.push(player_info_add(&m));
 	old.push(player_spawn(id, &m)?);
-	for p in &old {
+	for p in old {
 		queue_old(cx, p)?;
 	}
 	if !m.metadata.is_empty() {
 		queue_new(
 			cx,
-			&b::play_to_client_packet::Ty::EntityMetadata(
+			b::play_to_client_packet::Ty::EntityMetadata(
 				b::play_to_client_packet_entity_metadata::Ty {
 					entity_id: id,
 					metadata: m.metadata.clone(),
@@ -973,7 +968,7 @@ fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {
 	if !m.passengers.is_empty() {
 		queue_old(
 			cx,
-			&a::play_to_client_packet::Ty::SetPassengers(
+			a::play_to_client_packet::Ty::SetPassengers(
 				a::play_to_client_packet_set_passengers::Ty {
 					entity_id: id,
 					passengers: m.passengers.clone(),
@@ -984,7 +979,7 @@ fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {
 	if !m.equipment.is_empty() {
 		queue_new(
 			cx,
-			&b::play_to_client_packet::Ty::EntityEquipment(
+			b::play_to_client_packet::Ty::EntityEquipment(
 				b::play_to_client_packet_entity_equipment::Ty {
 					entity_id: id,
 					equipments: m.equipment.clone(),
@@ -993,7 +988,7 @@ fn respawn_mannequin(cx: &mut Session, id: i32) -> Result<()> {
 		)?;
 	}
 	if !bundling {
-		queue_old(cx, &a::play_to_client_packet::Ty::BundleDelimiter)?;
+		queue_old(cx, a::play_to_client_packet::Ty::BundleDelimiter)?;
 	}
 	mannequins(cx).by_id.insert(id, m);
 	Ok(())
@@ -1088,7 +1083,7 @@ pub fn late_respawn_down_1_21_8(
 	let gone = std::mem::take(&mut mannequins(cx).by_id);
 	for m in gone.values() {
 		for packet in forget(m) {
-			queue_old(cx, &packet)?;
+			queue_old(cx, packet)?;
 		}
 	}
 	Ok(p.copy_metadata)

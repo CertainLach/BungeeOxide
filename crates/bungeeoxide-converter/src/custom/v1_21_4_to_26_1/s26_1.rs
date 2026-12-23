@@ -178,9 +178,7 @@ fn slot_up(s: a::slot::Ty, cx: &mut Session) -> Result<b::slot::Ty> {
 		Version::V1_21_11,
 		Version::V26_1,
 		Root::PlayToClient,
-		&packet,
-		a::play_to_client_packet::serialize,
-		|input| b::play_to_client_packet::deserialize(input),
+		packet,
 		cx,
 	)? {
 		b::play_to_client_packet::Ty::SetCursorItem(s) => Ok(s),
@@ -194,9 +192,7 @@ fn slot_down(s: b::slot::Ty, cx: &mut Session) -> Result<a::slot::Ty> {
 		Version::V26_1,
 		Version::V1_21_11,
 		Root::PlayToClient,
-		&packet,
-		b::play_to_client_packet::serialize,
-		|input| a::play_to_client_packet::deserialize(input),
+		packet,
 		cx,
 	)? {
 		a::play_to_client_packet::Ty::SetCursorItem(s) => Ok(s),

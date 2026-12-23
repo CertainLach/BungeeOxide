@@ -2,9 +2,9 @@ use std::sync::OnceLock;
 
 use super::formats::{Format, domain, format};
 use super::model::{BLOCKS, Biomes, Column, Light, Section};
-use super::packets::{Packet, decode, encode_chunk};
+use super::packets::{ChunkPacket, decode, encode_chunk};
 use crate::Session;
-use crate::generated::convert::{RegistryKey, Root, Version, step};
+use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::version_range;
 
 type Cache = OnceLock<Vec<OnceLock<Box<[u32]>>>>;
@@ -44,9 +44,9 @@ pub fn probe(a: Version, b: Version) -> Option<Vec<u32>> {
 	let col = probe_column(a);
 	let packets = encode_chunk(a, &col).ok()?;
 	let mut cx = Session::new();
-	let outs = step(Root::PlayToClient, a, b, packets.last()?, &mut cx).ok()?;
+	let outs = crate::step(Root::PlayToClient, a, b, packets.last()?, &mut cx).ok()?;
 	let out = outs.iter().find_map(|o| match decode(b, o) {
-		Ok(Some(Packet::Chunk(c))) => Some(c),
+		Ok(Some(ChunkPacket::Chunk(c))) => Some(c),
 		_ => None,
 	})?;
 	let mut table = Vec::with_capacity(domain(a));

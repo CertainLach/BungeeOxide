@@ -1,9 +1,8 @@
-use super::util::{decode, encode};
 use super::world;
 use crate::Session;
 use crate::custom::ids::EntityType;
 use crate::generated::convert::v1_21_5::configuration_to_client_packet_registry_data as registry_data;
-use crate::generated::convert::{RegistryKey, Root, Version, step};
+use crate::generated::convert::{RegistryKey, Root, Version};
 use crate::pds::convert::{Error, Result, unconvertible};
 use crate::registry::synced::vanilla;
 use bungeeoxide_nbt::Payload;
@@ -64,19 +63,20 @@ pub fn object_data(
 	}
 }
 
-pub fn via_step<A, B, E: std::fmt::Debug, F: std::fmt::Debug>(
+use crate::custom::nested;
+use crate::generated::convert::Packet;
+
+pub fn via_step<T: TryFrom<Packet, Error = Error>>(
 	from: Version,
 	to: Version,
 	root: Root,
-	packet: &A,
-	ser: impl Fn(&A, &mut crate::pds::Output) -> crate::pds::Result<(), E>,
-	de: impl Fn(&mut crate::pds::Input) -> crate::pds::Result<B, F>,
+	packet: impl Into<Packet>,
 	cx: &mut Session,
-) -> Result<B> {
-	let out = step(root, from, to, &encode(packet, ser)?, cx)?;
-	match out.as_slice() {
-		[bytes] => decode(bytes, de),
-		[] => Err(Error::Dropped),
+) -> Result<T> {
+	let mut out = nested(root, (from, to), packet, cx)?;
+	match (out.pop(), out.is_empty()) {
+		(Some(packet), true) => Ok(packet),
+		(None, _) => Err(Error::Dropped),
 		_ => unconvertible("a nested conversion produced several packets"),
 	}
 }

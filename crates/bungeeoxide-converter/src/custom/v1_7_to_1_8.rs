@@ -7,9 +7,8 @@ use std::collections::{HashMap, HashSet};
 
 use crate::custom::ids::{LegacyItem, undamaged_item};
 use crate::generated::convert::{RegistryKey, Version, v1_7, v1_8};
-use crate::pds::convert::{Error, Result};
+use crate::pds::convert::Result;
 use crate::pds::{Input, Output};
-use crate::registry;
 use crate::session::{Kind, Session};
 
 pub(super) use item::item_1_7 as older_item;

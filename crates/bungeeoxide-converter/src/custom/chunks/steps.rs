@@ -4,16 +4,14 @@ use super::Virtual;
 use super::formats::{has_sky, light_array};
 use super::model::{Biomes, BlockEntity, CELLS, Column, HeightKind, Light, Nibbles, Section};
 use super::packets::{
-	Packet, body, decode, encode_chunk, encode_light, encode_unload, entities_18, from_light_14,
-	from_light_17, heightmap_id, heightmap_name, heightmaps_entry, heightmaps_named, light_14,
-	light_17, list_18, list_202, named_entities, named_list,
+	body, encode_light, encode_unload, entities_18, from_light_14, from_light_17, heightmap_id,
+	heightmap_name, heightmaps_entry, heightmaps_named, light_14, light_17, list_18, list_202,
+	named_entities, named_list,
 };
 use super::tables::{settle, step_table};
 use crate::Session;
 use crate::custom as m;
-use crate::generated::convert::{
-	Carrier, Root, Version, step, v1_13, v1_14, v1_17, v1_18, v1_20_2, v1_21_3,
-};
+use crate::generated::convert::{Carrier, Version, v1_17, v1_20_2, v1_21_3};
 use crate::pds::convert::{Error, Result};
 
 type Modern = v1_20_2::chunk_block_entity::Ty;
@@ -60,7 +58,7 @@ fn flattening(a: Version, b: Version, mut col: Column, cx: &mut Session) -> Resu
 	col.at = b;
 	let mut out = vec![chunk(col)];
 	for p in flat.neighbors {
-		out.push(wire(body(&p, v1_13::play_to_client_packet::serialize)?));
+		out.push(p.into());
 	}
 	Ok(out)
 }
@@ -89,7 +87,7 @@ fn village_up(a: Version, b: Version, mut col: Column, cx: &mut Session) -> Resu
 	col.at = b;
 	let mut out = Vec::with_capacity(village.before.len() + 1);
 	for p in village.before {
-		out.push(wire(body(&p, v1_14::play_to_client_packet::serialize)?));
+		out.push(p.into());
 	}
 	out.push(chunk(col));
 	Ok(out)
@@ -147,7 +145,7 @@ fn caves_up(col: &mut Column, cx: &mut Session) -> Result<Vec<Carrier>> {
 	let mut before = Vec::new();
 	if let Some(light) = col.light.take() {
 		for p in m::caves_update_light_1_18(light_17(x, z, &light), cx)? {
-			before.push(wire(body(&p, v1_18::play_to_client_packet::serialize)?));
+			before.push(p.into());
 		}
 	}
 	let caves = m::caves_column_1_18(cx, x, z);

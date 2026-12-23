@@ -16,7 +16,6 @@ use crate::generated::convert::{
 	RegistryKey, v1_12_2 as a, v1_13 as b, v1_13_1 as c, v1_13_2 as d,
 };
 use crate::pds::convert::Result;
-use crate::registry;
 use crate::session::Session;
 
 const ORIGINAL: &str = "pds2|id";
@@ -62,11 +61,6 @@ pub(super) fn legacy_of_item(id: u32) -> Option<(i16, i16)> {
 		})
 		.get(&id)
 		.copied()
-}
-
-pub(super) fn legacy_id(id: u32) -> Option<u32> {
-	let (old, _) = legacy_of_item(id).or_else(|| substitute_of_item(id))?;
-	u32::try_from(old).ok()
 }
 
 fn substitute_of_item(id: u32) -> Option<(i16, i16)> {

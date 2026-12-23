@@ -302,11 +302,7 @@ pub fn late_menu_down_26_3(
 	match v.inventory_type {
 		JUKEBOX_MENU => {
 			let close = b::play_to_server_packet::Ty::CloseWindow(v.window_id);
-			cx.send(
-				Root::PlayToServer,
-				NEW,
-				encode(&close, b::play_to_server_packet::serialize)?,
-			);
+			cx.send(Root::PlayToServer, NEW, close)?;
 			Err(Error::Dropped)
 		}
 		t if t > JUKEBOX_MENU => Ok(t - 1),
@@ -443,15 +439,7 @@ fn particle_vessel_up(p: &a::particle::Ty, cx: &mut Session) -> Result<b::partic
 				a::play_to_client_packet_world_particles_randomization_type::Ty::default,
 		},
 	);
-	match shared::via_step(
-		OLD,
-		NEW,
-		Root::PlayToClient,
-		&packet,
-		a::play_to_client_packet::serialize,
-		|input| b::play_to_client_packet::deserialize(input),
-		cx,
-	)? {
+	match shared::via_step(OLD, NEW, Root::PlayToClient, packet, cx)? {
 		b::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),
 		_ => Err(Error::Dropped),
 	}
@@ -477,15 +465,7 @@ fn particle_vessel_down(p: &b::particle::Ty, cx: &mut Session) -> Result<a::part
 				b::play_to_client_packet_world_particles_randomization_type::Ty::default,
 		},
 	);
-	match shared::via_step(
-		NEW,
-		OLD,
-		Root::PlayToClient,
-		&packet,
-		b::play_to_client_packet::serialize,
-		|input| a::play_to_client_packet::deserialize(input),
-		cx,
-	)? {
+	match shared::via_step(NEW, OLD, Root::PlayToClient, packet, cx)? {
 		a::play_to_client_packet::Ty::WorldParticles(w) => Ok(w.particle),
 		_ => Err(Error::Dropped),
 	}
