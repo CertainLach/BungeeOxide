@@ -1577,7 +1577,7 @@ pub(crate) fn steps(
 		return Ok(None);
 	}
 	let ty = ctx.item_in(namespace, &[], &format!("{FILE}::Registry"))?;
-	let states_ty = ctx.item_in(namespace, &[], &format!("{FILE}::{{EntryStates, Property, States}}"))?;
+	let registry = ctx.item_in(namespace, &[], FILE)?;
 	let variants: Vec<String> = known.iter().map(|n| variant(n)).collect();
 	ensure!(
 		variants.iter().collect::<BTreeSet<_>>().len() == variants.len(),
@@ -1656,7 +1656,7 @@ pub(crate) fn steps(
 	};
 	Ok(Some(quote! {
 		pub use $ty;
-		$(if has_states { pub use $states_ty; })
+		$(if has_states { pub use $registry::{EntryStates, Property, States}; })
 		$(if has_contents { pub use $nbt; })
 
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

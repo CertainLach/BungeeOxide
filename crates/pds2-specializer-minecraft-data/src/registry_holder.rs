@@ -13,7 +13,20 @@ use pds2_core::specializer::expr::{Elaborator, ValueModel};
 use pds2_core::specializer::reflect::{use_of, variant_of};
 use pds2_core::specializer::{AstHir, BoxCost, ViewPolicy, specialization_use};
 use pds2_core::struct_ir::{StructEnv, StructIr, StructLowering, SumRepr, Type, Variant};
-use pds2_specializer_protodef::upgrade::{NativeSig, NativeSigVariant, Upgrade, UpgradeCtx};
+use pds2_specializer_protodef::upgrade::{
+	NativeSig, NativeSigVariant, Upgrade, UpgradeCtx, declare,
+};
+
+fn typed_fields() -> Vec<ast::Statement> {
+	vec![ast::Statement::simple(
+		declare("item", "field")
+			.block(ast::Block {
+				statements: vec![ast::Statement::simple(declare("type", "Value").build_values())],
+				..Default::default()
+			})
+			.build_values(),
+	)]
+}
 
 fn upgrade_registry_holder(
 	name: &str,
@@ -191,7 +204,7 @@ impl Upgrade for RegistryEntryHolder {
 			specializer: Some("minecraft_data::registryEntryHolder".to_owned()),
 			default: NativeSigVariant {
 				args: BTreeSet::from_iter(["baseName".to_owned()]),
-				accepts_body: Some("item(field) { type(Value); };"),
+				accepts_body: Some(typed_fields()),
 				..Default::default()
 			},
 			..Default::default()
@@ -381,7 +394,7 @@ impl Upgrade for RegistryEntryHolderSet {
 			specializer: Some("minecraft_data::registryEntryHolderSet".to_owned()),
 			default: NativeSigVariant {
 				args: BTreeSet::from_iter(["baseName".to_owned()]),
-				accepts_body: Some("item(field) { type(Value); };"),
+				accepts_body: Some(typed_fields()),
 				..Default::default()
 			},
 			..Default::default()

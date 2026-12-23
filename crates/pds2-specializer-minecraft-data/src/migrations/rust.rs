@@ -2131,38 +2131,31 @@ fn root_variant(name: &str) -> String {
 }
 
 fn version_range_macro(variants: &[String]) -> rust::Tokens {
-	let all = variants.join(" ");
-	let mut arms = vec![
-		"($a:ident ..= $b:ident) => { $crate::version_range!(@from $a [= $b]) };".to_owned(),
-		"($a:ident .. $b:ident) => { $crate::version_range!(@from $a [$b]) };".to_owned(),
-		"($a:ident ..) => { $crate::version_range!(@from $a []) };".to_owned(),
-		format!("(..= $b:ident) => {{ $crate::version_range!(@take [= $b] [] {all}) }};"),
-		format!("(.. $b:ident) => {{ $crate::version_range!(@take [$b] [] {all}) }};"),
+	let from = |i: usize| -> rust::Tokens { quote!($(for v in &variants[i..] join ( ) => $v)) };
+	let all = &from(0);
+	let mut arms: Vec<rust::Tokens> = vec![
+		quote!(($$a:ident ..= $$b:ident) => { $$crate::version_range!(@from $$a [= $$b]) };),
+		quote!(($$a:ident .. $$b:ident) => { $$crate::version_range!(@from $$a [$$b]) };),
+		quote!(($$a:ident ..) => { $$crate::version_range!(@from $$a []) };),
+		quote!((..= $$b:ident) => { $$crate::version_range!(@take [= $$b] [] $all) };),
+		quote!((.. $$b:ident) => { $$crate::version_range!(@take [$$b] [] $all) };),
 	];
 	for (i, v) in variants.iter().enumerate() {
-		let rest = variants[i..].join(" ");
-		arms.push(format!(
-			"(@from {v} $end:tt) => {{ $crate::version_range!(@take $end [] {rest}) }};"
-		));
+		arms.push(quote!((@from $v $$end:tt) => { $$crate::version_range!(@take $$end [] $(from(i))) };));
 	}
 	for v in variants {
-		arms.push(format!(
-			"(@take [= {v}] [$($acc:ident)*] {v} $($rest:ident)*) => {{ $(Version::$acc |)* Version::{v} }};"
-		));
-		arms.push(format!(
-			"(@take [{v}] [] {v} $($rest:ident)*) => {{ compile_error!(\"empty version range\") }};"
-		));
-		arms.push(format!(
-			"(@take [{v}] [$($acc:ident)+] {v} $($rest:ident)*) => {{ $(Version::$acc)|+ }};"
-		));
+		arms.extend([
+			quote!((@take [= $v] [$$($$acc:ident)*] $v $$($$rest:ident)*) => { $$(Version::$$acc |)* Version::$v };),
+			quote!((@take [$v] [] $v $$($$rest:ident)*) => { compile_error!("empty version range") };),
+			quote!((@take [$v] [$$($$acc:ident)+] $v $$($$rest:ident)*) => { $$(Version::$$acc)|+ };),
+		]);
 	}
 	arms.extend([
-		"(@from $a:ident $end:tt) => { compile_error!(concat!(\"unknown version \", stringify!($a))) };".to_owned(),
-		"(@take [] [$($acc:ident)*]) => { $(Version::$acc)|* };".to_owned(),
-		"(@take $end:tt [$($acc:ident)*]) => { compile_error!(concat!(\"version range end not reached: \", stringify!($end))) };".to_owned(),
-		"(@take $end:tt [$($acc:ident)*] $head:ident $($rest:ident)*) => { $crate::version_range!(@take $end [$($acc)* $head] $($rest)*) };".to_owned(),
+		quote!((@from $$a:ident $$end:tt) => { compile_error!(concat!("unknown version ", stringify!($$a))) };),
+		quote!((@take [] [$$($$acc:ident)*]) => { $$(Version::$$acc)|* };),
+		quote!((@take $$end:tt [$$($$acc:ident)*]) => { compile_error!(concat!("version range end not reached: ", stringify!($$end))) };),
+		quote!((@take $$end:tt [$$($$acc:ident)*] $$head:ident $$($$rest:ident)*) => { $$crate::version_range!(@take $$end [$$($$acc)* $$head] $$($$rest)*) };),
 	]);
-	let arms = arms.into_iter().map(|a| quote!($a)).collect();
 	quote! {
 		#[macro_export]
 		macro_rules! version_range $(layout::block(arms))

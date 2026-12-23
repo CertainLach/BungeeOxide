@@ -15,7 +15,7 @@ impl Upgrade for EntityMetadataLoop {
 			specializer: Some("minecraft_data::entityMetadataLoop".to_owned()),
 			default: NativeSigVariant {
 				value_generic: true,
-				accepts_body: Some(""),
+				accepts_body: Some(Vec::new()),
 				args: BTreeSet::from_iter(["end".to_owned()]),
 				arg_types: BTreeMap::from_iter([("end".to_owned(), "End")]),
 				generics: BTreeSet::from_iter(["End".to_owned()]),
