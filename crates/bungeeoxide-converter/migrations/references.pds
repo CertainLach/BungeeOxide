@@ -1,0 +1,234 @@
+hook(remap_hovers, when: bytes(names_hover));
+hook(localize_hovers, when: bytes(names_text));
+
+updated(Slot) {
+	updated(default) {
+		updated(components) {
+			updated(items) {
+				hooked(custom_name, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(item_name, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(lore, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+		};
+	};
+};
+
+updated(entityMetadata) {
+	updated(items) {
+		updated(value) {
+			hooked(component, up: custom(remap_hovers), down: custom(localize_hovers));
+			hooked(optional_component, up: custom(remap_hovers), down: custom(localize_hovers));
+		};
+	};
+};
+
+namespace(configuration) {
+	namespace(toClient) {
+		updated(packet) {
+			hooked(disconnect, up: custom(remap_hovers), down: custom(localize_hovers));
+			hooked(show_dialog, up: custom(remap_hovers), down: custom(localize_hovers));
+			updated(add_resource_pack) {
+				hooked(promptMessage, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+		};
+	};
+};
+
+namespace(play) {
+	namespace(toClient) {
+		updated(packet) {
+			hooked(kick_disconnect, up: custom(remap_hovers), down: custom(localize_hovers));
+			hooked(action_bar, up: custom(remap_hovers), down: custom(localize_hovers));
+			hooked(set_title_text, up: custom(remap_hovers), down: custom(localize_hovers));
+			hooked(set_title_subtitle, up: custom(remap_hovers), down: custom(localize_hovers));
+
+			updated(show_dialog) {
+				hooked(data, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(chat) {
+				hooked(message, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(system_chat) {
+				hooked(content, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(player_chat) {
+				hooked(unsignedChatContent, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(senderName, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(senderTeam, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(networkName, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(networkTargetName, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(profileless_chat) {
+				hooked(message, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(name, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(target, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(chat_preview) {
+				hooked(message, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(title) {
+				hooked(v0, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(v1, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(v2, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(combat_event) {
+				updated(v2) {
+					hooked(message, up: custom(remap_hovers), down: custom(localize_hovers));
+				};
+			};
+
+			updated(death_combat_event) {
+				hooked(message, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(playerlist_header) {
+				hooked(header, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(footer, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(player_info) {
+				updated(data) {
+					updated(items) {
+						updated(ANON) {
+							updated(add_player) {
+								hooked(displayName, up: custom(remap_hovers), down: custom(localize_hovers));
+							};
+							hooked(update_display_name, up: custom(remap_hovers), down: custom(localize_hovers));
+						};
+						updated(displayName) {
+							hooked(true, up: custom(remap_hovers), down: custom(localize_hovers));
+						};
+					};
+				};
+			};
+
+			updated(boss_bar) {
+				updated(action) {
+					updated(v0) {
+						hooked(title, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+					hooked(v3, up: custom(remap_hovers), down: custom(localize_hovers));
+				};
+			};
+
+			updated(scoreboard_objective) {
+				updated(action) {
+					updated(v0) {
+						hooked(displayText, up: custom(remap_hovers), down: custom(localize_hovers));
+						updated(styling) {
+							hooked(v2, up: custom(remap_hovers), down: custom(localize_hovers));
+						};
+					};
+					updated(v2) {
+						hooked(displayText, up: custom(remap_hovers), down: custom(localize_hovers));
+						updated(styling) {
+							hooked(v2, up: custom(remap_hovers), down: custom(localize_hovers));
+						};
+					};
+				};
+			};
+
+			updated(scoreboard_score) {
+				hooked(display_name, up: custom(remap_hovers), down: custom(localize_hovers));
+				updated(styling) {
+					hooked(v2, up: custom(remap_hovers), down: custom(localize_hovers));
+				};
+			};
+
+			updated(teams) {
+				updated(mode) {
+					updated(v0) {
+						hooked(name, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(prefix, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(suffix, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+					updated(v2) {
+						hooked(name, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(prefix, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(suffix, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+					updated(add) {
+						hooked(name, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(prefix, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(suffix, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+					updated(change) {
+						hooked(name, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(prefix, up: custom(remap_hovers), down: custom(localize_hovers));
+						hooked(suffix, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+				};
+			};
+
+			updated(open_window) {
+				hooked(windowTitle, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(update_sign) {
+				hooked(text1, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(text2, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(text3, up: custom(remap_hovers), down: custom(localize_hovers));
+				hooked(text4, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(tile_entity_data) {
+				hooked(nbtData, down: custom(localize_nbt));
+			};
+
+			updated(advancements) {
+				updated(advancementMapping) {
+					updated(items) {
+						updated(value) {
+							updated(displayData) {
+								updated(value) {
+									hooked(title, up: custom(remap_hovers), down: custom(localize_hovers));
+									hooked(description, up: custom(remap_hovers), down: custom(localize_hovers));
+								};
+							};
+						};
+					};
+				};
+			};
+
+			updated(map) {
+				updated(icons) {
+					updated(items) {
+						hooked(displayName, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+					updated(value) {
+						updated(items) {
+							hooked(displayName, up: custom(remap_hovers), down: custom(localize_hovers));
+						};
+					};
+				};
+			};
+
+			updated(tab_complete) {
+				updated(matches) {
+					updated(items) {
+						hooked(tooltip, up: custom(remap_hovers), down: custom(localize_hovers));
+					};
+				};
+			};
+
+			updated(server_data) {
+				hooked(motd, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(resource_pack_send) {
+				hooked(promptMessage, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+
+			updated(add_resource_pack) {
+				hooked(promptMessage, up: custom(remap_hovers), down: custom(localize_hovers));
+			};
+		};
+	};
+};

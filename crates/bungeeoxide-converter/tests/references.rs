@@ -1,7 +1,8 @@
 use bungeeoxide_converter::generated::convert::RegistryKey;
-use bungeeoxide_converter::generated::convert::{v26_3, v26_4};
+use bungeeoxide_converter::generated::convert::{v1_20_3, v1_21_4, v1_21_8, v1_21_9, v26_3, v26_4};
 use bungeeoxide_converter::pds::{Input, Output};
 use bungeeoxide_converter::{Root, Session, Version, convert};
+use bungeeoxide_nbt::{Tag, snbt};
 
 macro_rules! converted {
 	($from:ident $old:ident => $to:ident $new:ident, $packet:expr) => {{
@@ -19,6 +20,69 @@ macro_rules! converted {
 		.map(|p| $new::play_to_client_packet::deserialize(&mut Input::new(p)).unwrap())
 		.collect::<Vec<_>>()
 	}};
+}
+
+macro_rules! chat {
+	($from:ident $old:ident => $to:ident $new:ident, $text:expr) => {{
+		let out = converted!($from $old => $to $new, $old::play_to_client_packet::Ty::SystemChat(
+			$old::play_to_client_packet_system_chat::Ty {
+				content: tag($text),
+				is_action_bar: false,
+			},
+		));
+		let [$new::play_to_client_packet::Ty::SystemChat(m)] = out.as_slice() else {
+			panic!("{out:?}")
+		};
+		m.content.clone()
+	}};
+}
+
+fn tag(text: &str) -> Tag {
+	Tag::new(snbt::parse(text).unwrap())
+}
+
+#[test]
+fn hovered_entities_and_items_exist_on_the_client() {
+	assert_eq!(
+		chat!(V26_4 v26_4 => V26_3 v26_3, r#"{text:"a",extra:[{text:"b",hover_event:{action:"show_entity",id:"minecraft:frostbite",uuid:"u"}}]}"#),
+		tag(
+			r#"{text:"a",extra:[{text:"b",hover_event:{action:"show_entity",id:"minecraft:zombie",uuid:"u"}}]}"#
+		)
+	);
+	assert_eq!(
+		chat!(V26_4 v26_4 => V26_3 v26_3, r#"{text:"a",hover_event:{action:"show_item",id:"minecraft:ice_ball",components:{"minecraft:dispense_behavior":{},"minecraft:damage":3}}}"#),
+		tag(
+			r#"{text:"a",hover_event:{action:"show_item",id:"minecraft:snowball",components:{"minecraft:damage":3}}}"#
+		)
+	);
+}
+
+#[test]
+fn hovers_follow_the_format_and_the_names_of_every_step() {
+	assert_eq!(
+		chat!(V26_4 v26_4 => V1_21_4 v1_21_4, r#"{text:"a",hover_event:{action:"show_entity",id:"minecraft:frostbite",uuid:"u"}}"#),
+		tag(
+			r#"{text:"a",hoverEvent:{action:"show_entity",contents:{type:"minecraft:zombie",id:"u"}}}"#
+		)
+	);
+	assert_eq!(
+		chat!(V1_21_8 v1_21_8 => V1_21_9 v1_21_9, r#"{text:"a",hover_event:{action:"show_item",id:"minecraft:chain"}}"#),
+		tag(r#"{text:"a",hover_event:{action:"show_item",id:"minecraft:iron_chain"}}"#)
+	);
+	assert_eq!(
+		chat!(V26_4 v26_4 => V1_20_3 v1_20_3, r#"{text:"a",hover_event:{action:"show_item",id:"minecraft:ice_ball"}}"#),
+		tag(r#"{text:"a",hoverEvent:{action:"show_item",contents:{id:"minecraft:snowball"}}}"#)
+	);
+}
+
+#[test]
+fn text_and_unknown_names_stay() {
+	for text in [
+		r#"{text:"minecraft:frostbite",hover_event:{action:"show_text",value:"minecraft:ice_ball"}}"#,
+		r#"{text:"a",hover_event:{action:"show_item",id:"example:thing",components:{"example:data":1}}}"#,
+	] {
+		assert_eq!(chat!(V26_4 v26_4 => V26_3 v26_3, text), tag(text));
+	}
 }
 
 #[test]

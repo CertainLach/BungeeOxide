@@ -936,6 +936,14 @@ package(convert) {
 			include("migrations/every.pds");
 		};
 
+		every(until: "1.20.3") {
+			include("migrations/localize.pds");
+		};
+
+		every(from: "1.20.3") {
+			include("migrations/references.pds");
+		};
+
 		every(from: "1.13.1", until: "1.20.5") {
 			include("migrations/every-1.13.pds");
 		};
