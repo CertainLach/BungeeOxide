@@ -2609,14 +2609,18 @@ dependencies = [
 
 [[package]]
 name = "pds-bits-runtime"
-version = "0.2.8"
+version = "0.2.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eec77d94999badbc4cecee150a2f8e4c1b88a19022c87af966ca4565dfd01744"
 dependencies = [
  "pds-bytes-runtime",
 ]
 
 [[package]]
 name = "pds-bytes-runtime"
-version = "0.3.4"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33ec195321fd009225e3d89ca23bc3763889d0198b322421e99b3c3506a80352"
 dependencies = [
  "psm",
  "thiserror",
@@ -2624,7 +2628,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-cli"
-version = "0.4.4"
+version = "0.4.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f5d5678c51751f509c55c6cef7475042b4c6abfbf705ba9d689ac9ed74645c6"
 dependencies = [
  "anyhow",
  "clap",
@@ -2635,7 +2641,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-core"
-version = "0.4.4"
+version = "0.4.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "22ba301cb02107c0a2f82ae6aa18df846dcf621e82ed96d543eb291663bf088a"
 dependencies = [
  "anyhow",
  "bitflags",
@@ -2651,7 +2659,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-specializer-bits"
-version = "0.2.4"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ba9db46cdd8d461e30704bf0ec8c25925289dc4b4604d3f072a93ecd2d0e304"
 dependencies = [
  "anyhow",
  "genco",
@@ -2661,7 +2671,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-specializer-bytes"
-version = "0.3.4"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "880beabb20c7ce56c7ea0d5b6114d48d6327a6943cba359062291eeb5097e501"
 dependencies = [
  "anyhow",
  "genco",
@@ -2672,7 +2684,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-specializer-generic"
-version = "0.3.4"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b2fba7bf1167961a6a2a4260536d7f359cd24c644cbe1cdc8dc21dc3a8347642"
 dependencies = [
  "anyhow",
  "genco",
@@ -2699,7 +2713,9 @@ dependencies = [
 
 [[package]]
 name = "pds2-specializer-protodef"
-version = "0.3.4"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c647221cbe3d5fe5e5f522fc5d5c8ea02d63b0953b432b688d002725956f1d1"
 dependencies = [
  "Inflector",
  "anyhow",
